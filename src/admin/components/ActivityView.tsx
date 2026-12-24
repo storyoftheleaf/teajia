@@ -135,7 +135,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
             <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
-            <CapsTabs ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
+            <CapsTabs compact ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
             {countUnavailable && (
               <Button
                 variant="plain"
@@ -398,7 +398,7 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
   const group: InquirySlot['group'] = ({ open, shown, toggle }) => (
     <>
       <GroupHead id="waiting-inquiries" label="Inquiries" count={accountReady && isError ? '(?)' : inquiries.length > 0 ? inquiries.length : undefined}>
-        <CapsTabs ariaLabel="Inquiries by status" active={filter} onChange={setFilter} tabs={INQUIRY_FILTERS} />
+        <CapsTabs compact ariaLabel="Inquiries by status" active={filter} onChange={setFilter} tabs={INQUIRY_FILTERS} />
       </GroupHead>
 
       {accountReady && isLoading && (

@@ -139,8 +139,9 @@ export const PageHead: React.FC<{
   /** Its place in the Wisdom web. Given, the head is the plate (WisdomPlate.tsx). */
   at?: string;
 }> = ({ kind, title, chineseName, note, aka, at }) => {
-  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
-  if (!at) return plain;
+  if (!at) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
+  // The note and alternative names follow the plate in either state.
+  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} />;
   return (
     <>
       <WisdomPlate at={at} kind={kind === 'Holding' ? 'Reference section' : kind} title={title} chineseName={chineseName} fallback={plain} />

@@ -2,7 +2,7 @@ import { PageTop } from '../components/shared/PageTop';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
-import { GroupHead, IndexRowButton } from '../components/people/immersive';
+import { Button } from '../components/shared/Button';
 import { InquiryForm } from '../components/advise/InquiryForm';
 import { fetchStore } from '../lib/storefrontApi';
 import { DEFAULT_STORE_SLUG } from '../lib/publicCartDomain';
@@ -60,10 +60,9 @@ export default function ContactPage() {
       </Helmet>
       <PageTop label="Contact" title="Write to Teajia" line={about ? <span data-testid="contact-about">About {about}</span> : undefined} />
       {ways}
-      <section aria-label="Write here">
-        <GroupHead label="Or write here" />
-        <IndexRowButton onClick={() => setWriting(true)} title="Write to Teajia" dek="A note, without leaving the page." />
-      </section>
+      <Button type="button" variant="secondary" size="lg" fullWidth icon={<Icons.Edit aria-hidden="true" />} className="mt-3 !max-w-none gap-2" onClick={() => setWriting(true)}>
+        Write a note here
+      </Button>
       <InquiryForm isOpen={writing} onClose={() => setWriting(false)} note elsewhere={ways} opening={about ? `About ${about}: ` : undefined} />
     </div>
   );

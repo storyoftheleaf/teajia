@@ -179,8 +179,10 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   await page.goto(path + '#part-2');
   await expect(page.getByRole('heading', { name: chapter })).toBeInViewport();
   const attachedTea = page.getByRole('link', { name: 'A fictional tea mentioned here' });
+  // Start at the physical midpoint. scrollIntoView centers above the phone bar.
   await attachedTea.evaluate(link => {
-    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const bounds = link.getBoundingClientRect();
+    window.scrollTo({ top: scrollY + bounds.top + (bounds.height - innerHeight) / 2, behavior: 'instant' });
     link.focus({ preventScroll: true });
   });
   await expect(attachedTea).toBeFocused();
@@ -199,5 +201,10 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   const maximum = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   expect(maximum).toBeLessThan(departure);
   await expect(attachedTea).toBeFocused({ timeout: 7000 });
-  await expect(attachedTea).toBeInViewport();
+  await expect(attachedTea).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => attachedTea.evaluate(link => {
+    const box = link.getBoundingClientRect();
+    const bar = document.querySelector('[data-testid="bottom-tab-bar"]')?.getBoundingClientRect();
+    return !bar?.height || box.bottom <= bar.top;
+  })).toBe(true);
 });

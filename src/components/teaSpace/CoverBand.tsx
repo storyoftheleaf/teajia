@@ -90,7 +90,7 @@ export const CoverBand: React.FC<{
     </div>
     <div className="tsb-cover-shade" aria-hidden="true" />
     {back && <div className="tsb-cover-back">{back}</div>}
-    <header className="tsb-wrap tsb-cover-words" data-reveal="text">
+    <header className={`tsb-wrap tsb-cover-words${short ? '' : ' pb-nav-gap'}`} data-reveal="text">
       {kicker && <BandKicker>{kicker}</BandKicker>}
       <h1 className="tsb-title"><Titled title={title} italic={italic} /></h1>
       {lede && <p className="tsb-lede">{lede}</p>}

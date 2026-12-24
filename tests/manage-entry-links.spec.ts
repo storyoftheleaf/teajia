@@ -78,6 +78,11 @@ test('narrow sales rows keep the order status and wholesale quantities legible',
   await expect(inquiry).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(await inquiry.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  for (const name of ['Sales', 'Inquiries by status']) {
+    const choices = page.getByRole('group', { name, exact: true }).getByRole('button');
+    const positions = await choices.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+    expect(new Set(positions).size, name).toBe(1);
+  }
   await page.getByRole('button', { name: 'Open order', exact: true }).first().click({ trial: true });
   await page.getByRole('group', { name: 'Sales' }).getByRole('button', { name: 'Wholesale' }).click();
   const order = page.getByRole('button', { name: /Sandbox Australia/ });
