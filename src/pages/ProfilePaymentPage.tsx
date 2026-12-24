@@ -6,10 +6,12 @@ import { PaymentChooser } from '../components/profile/PaymentChooser';
 import { PayInvoiceTeas } from '../components/profile/PayInvoiceTeas';
 import { PayInvoiceGift } from '../components/profile/PayInvoiceGift';
 import { PayInvoiceAfter, PayInvoiceSend, invoiceJoinPath, invoiceKeepTeas, useInvoiceKeep } from '../components/profile/PayInvoiceGuide';
+import { invoiceDay } from '../components/profile/invoiceDay';
 import { PayInvoiceDiscount } from '../components/profile/PayInvoiceDiscount';
 import { Button } from '../components/shared/Button';
 import { MarkPaidButton } from '../components/shared/MarkPaidButton';
 import { sentInvoicePath } from '../lib/sentPaths';
+import { useStepParam } from '../hooks/useStepParam';
 import { useReturnPlace } from '../hooks/useReturnPlace';
 import type { InventoryItem } from '../types';
 import { CurrencySelect } from '../components/shop/CurrencySelect';
@@ -52,6 +54,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const queryClient = useQueryClient();
   const accountSlug = search.get('account') || search.get('store');
   const shareToken = search.get(SHARE_TOKEN_PARAM);
+  // The receipt behind a sent order's page is a step, so Back returns to the teas.
+  const [receiptStep, setReceiptStep] = useStepParam('receipt');
   const askOnArrival = search.get('ask') === '1';
   const context = parsePaymentContext(search);
 
@@ -314,13 +318,30 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     const sentDay = invoiceDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
+    const joinPath = (mode: 'signup' | 'signin', productId?: string) => navigate(invoiceJoinPath(joinTeaser, mode, productId));
+    // Paid and sent, the link is the buyer's own page for the teas (Adrian,
+    // 2026-12-24): say it arrived, tell the shop what they found, have it again.
+    const parcel = receipt && shareToken && access.invoice?.sent ? access.invoice : null;
+    const addForSeller = sellerSlug && onAddToCart
+      ? (item: InventoryItem, grams: number, total: number) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined;
+    if (parcel && !receiptStep) {
+      return (
+        <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-4 text-tea-text md:px-6 md:pt-8 lg:px-10" data-testid="pay-sheet">
+          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={parcel.invoice_number} sellerSlug={sellerSlug} onAddToCart={addForSeller}
+            signedIn={access.viewer.signed_in} onJoin={mode => joinPath(mode)}
+            parcel={{ slug, token: shareToken!, invoice: parcel, buyer: invoiceTo, seller: first, onReceipt: () => setReceiptStep('1'),
+              onChanged: () => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] }) }} />
+          {notKept && <PayInvoiceAfter kept={false} notKept={notKept} retryKeep={retryKeep} />}
+        </div>
+      );
+    }
     return (
       <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <nav aria-label="Where you are" className="flex flex-wrap items-center gap-x-2 gap-y-1 label-caps text-tea-text-sec">
             <a href={profileHref} className="tap-target hover:text-tea-text transition-colors">{access.contributor.display_name}</a>
             <span aria-hidden="true" className="text-tea-text-dim">/</span>
-            <span>Your invoice</span>
+            {parcel ? <button type="button" onClick={() => setReceiptStep(null)} className="tap-target hover:text-tea-text transition-colors" data-testid="pay-receipt-back">Your teas</button> : <span>Your invoice</span>}
           </nav>
           <CurrencySelect />
         </div>
@@ -353,7 +374,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             </h1>
             {!access.viewer.signed_in && (
               <Button variant="secondary" type="button" className="tap-target shrink-0" data-testid="pay-log-in-to-save"
-                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
+                onClick={() => joinPath('signin')}>
                 Log in to keep
               </Button>
             )}
@@ -369,11 +390,11 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         </header>
         <div className="mt-2">
           <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
-            onAddToCart={sellerSlug && onAddToCart ? (item, grams, total) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined}
+            onAddToCart={addForSeller}
             onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in
-              ? keepInvoice : productId => navigate(invoiceJoinPath(joinTeaser, 'signin', productId))}
+              ? keepInvoice : productId => joinPath('signin', productId)}
             signedIn={access.viewer.signed_in}
-            onJoin={mode => navigate(invoiceJoinPath(joinTeaser, mode))}
+            onJoin={mode => joinPath(mode)}
             discountEditor={access.invoice?.yours_to_send && access.invoice.discount_editable && shareToken ? (
               <PayInvoiceDiscount slug={slug} token={shareToken} percent={access.invoice.discount?.percent ?? null}
                 onChanged={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
@@ -407,13 +428,6 @@ export default function ProfilePaymentPage({ onAddToCart }: {
       {accountOffer}
     </Sheet>
   );
-}
-
-/** "Nov 26, 2026" from the worker's UTC stamp; nothing when there is none. */
-function invoiceDay(stamp: string | null | undefined): string | null {
-  if (!stamp) return null;
-  const day = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(stamp) ? stamp : `${stamp.replace(' ', 'T')}Z`);
-  return Number.isNaN(day.getTime()) ? null : day.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // Keep the share token on the account-switch links, or switching stores would

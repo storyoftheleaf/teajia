@@ -237,6 +237,8 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 | Request another reset link from sign-in or an unusable reset link | `PasswordRecovery` | `src/components/auth/PasswordRecovery.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
 | What someone is keeping (an invoice's teas, a seat at a table, one tea), at the head of sign-in and sign-up in place of "Welcome back" | `KeepTeaserHead` with `keepTeaserFor(destination)` | `src/components/auth/KeepTeaserHead.tsx`, `src/lib/keepTeaser.ts` |
+| A sent order's own page on its invoice link, no account needed: paid, sent, "It arrived", a card per tea (the buyer's private words to the shop, Taste, More of this) and the same order again as a message they send | `PayInvoiceTeas` with `parcel`, which draws `InvoiceParcel` | `src/components/profile/InvoiceParcel.tsx`; the words are kept by `worker/src/buyerWords.ts` |
+| The message for the same order again, or for more of one tea | `sameOrderMessage()`, `moreOfTeaMessage()` | `shared/orderAgain.ts`, used by the order page and the invoice link |
 | An invoice's teas as one row a tea (two packs added up) | `invoiceKeepTeas(lines)` | `src/components/profile/PayInvoiceGuide.tsx` |
 | Asking whether Teajia or a host may email someone about tea (a box, its words, the saved answer) | `EmailConsentBox`, words in `src/lib/emailConsent.ts`, `emailConsentApi`; senders ask `mayEmailAboutTea` | `src/components/shared/EmailConsentBox.tsx`, `src/lib/emailConsentApi.ts`, `worker/src/emailConsent.ts` |
 

@@ -440,6 +440,8 @@ export interface SendRecord {
     saved_by: string[];
     tasted_by: Array<{ name: string; at: string | null }>;
     ordered: boolean;
+    /** What the buyer wrote about it on their invoice's link, for the shop alone. */
+    said?: string | null;
   }>;
   opens: {
     times: number;
@@ -464,4 +466,6 @@ export interface SendRecord {
   } | null;
   orders: Array<{ id: string; invoice_number: string | null; created_at: string | null; status: string | null; payment_status: string | null; total_usd: number }>;
   status: string | null;
+  /** When the buyer said the parcel reached them. */
+  received_at?: string | null;
 }

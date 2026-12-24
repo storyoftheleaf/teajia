@@ -159,6 +159,9 @@ import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefau
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
+import { markInvoiceReceived, orderReceivedResponse } from './orderReceived';
+import { readBuyerWords, saveBuyerWords } from './buyerWords';
+import { sameOrderMessage } from '../../shared/orderAgain';
 import { internationalWhatsAppNumber } from '../../src/lib/whatsappContact';
 import { buildCustomerOrderNotificationInsert, processPendingCustomerOrderNotifications } from './whatsappOrderNotifications';
 import { FX_FEED_CURRENCY_MAP, refreshedCurrencyName } from './exchangeRateFeed';
@@ -27285,8 +27288,7 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
         : null,
     };
   });
-  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
-    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  const message = sameOrderMessage(invoice.shop_name, invoice.invoice_number, items);
   // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
   const number = internationalWhatsAppNumber(invoice.whatsapp_number);
   return {
@@ -27618,20 +27620,11 @@ const handleMarkMyOrderReceived: Handler = async (request, env, params) => {
   if (!ctx) return json({ error: 'Sign in to view your orders' }, 401);
   const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
   const invoice = await env.DB.prepare(
-    `SELECT i.id, i.account_id, i.status, i.fulfilled_at, i.buyer_received_at,
-            EXISTS(SELECT 1 FROM inquiries q WHERE q.converted_invoice_id = i.id AND LOWER(q.status) = 'shipped') AS said_sent
+    `SELECT i.id, i.account_id
        FROM invoices i WHERE i.id = ? AND i.deleted_at IS NULL AND ${ownership.predicate} LIMIT 1`,
   ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
   if (!invoice) return json({ error: 'Order not found' }, 404);
-  if (invoice.buyer_received_at) return json({ received_at: invoice.buyer_received_at });
-  if (String(invoice.status || '') === 'Void' || !(invoice.fulfilled_at || Number(invoice.said_sent) === 1)) {
-    return json({ error: 'This order has not been sent yet.' }, 409);
-  }
-  const receivedAt = new Date().toISOString();
-  await env.DB.prepare(
-    'UPDATE invoices SET buyer_received_at = ? WHERE id = ? AND account_id = ? AND buyer_received_at IS NULL',
-  ).bind(receivedAt, invoice.id, invoice.account_id).run();
-  return json({ received_at: receivedAt });
+  return orderReceivedResponse(await markInvoiceReceived(env, invoice.account_id, invoice.id));
 };
 
 // POST /api/me/orders/:id/keep-in-chest { lineId }: the buyer's one tap.
@@ -30418,7 +30411,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
+  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; received_at: string | null; paid_at: string | null; words: Record<string, string>; contact: { whatsapp: string | null; email: string | null }; outstanding_usd: number; paid: boolean;
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
@@ -30464,8 +30457,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           ? await sendsInvoice(env, link.account_id, ledgerInvoice.id, viewer.userId, contributor.user_id)
           : false;
         const discount = await readInvoiceDiscount(env, link.account_id, ledgerInvoice.id);
-        const written = await env.DB.prepare(`SELECT i.created_at, i.fulfilled_at, i.tracking_number, a.slug AS shop_slug, a.name AS shop_name FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id WHERE i.id = ? AND i.account_id = ?`)
-          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null; shop_slug: string | null; shop_name: string | null }>();
+        const written = await env.DB.prepare(`SELECT i.created_at, i.fulfilled_at, i.buyer_received_at, i.payment_date, i.tracking_number, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number, a.contact_email FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id WHERE i.id = ? AND i.account_id = ?`)
+          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; buyer_received_at: string | null; payment_date: string | null; tracking_number: string | null; shop_slug: string | null; shop_name: string | null; whatsapp_number: string | null; contact_email: string | null }>();
         // The collection these teas were chosen from, while its link is live.
         const collection = await env.DB.prepare(
           `SELECT c.title, cp.slug FROM invoices i
@@ -30481,6 +30474,10 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
           // Once the order is sent, the link says so: the day and the carrier's number, for a buyer with no account.
           sent: written?.fulfilled_at ? { at: written.fulfilled_at, tracking_number: written.tracking_number?.trim() || null } : null,
+          // The buyer's own word that it reached them, and how to write to the shop, as their order page has both.
+          received_at: written?.buyer_received_at ?? null, paid_at: written?.payment_date ?? null,
+          words: await readBuyerWords(env, ledgerInvoice.id),
+          contact: { whatsapp: written?.whatsapp_number || null, email: written?.contact_email || null },
           // Paid means money came and nothing is owed: a $0 invoice is not "paid".
           outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
           // The sheet's own sums: teas and shipping make the total, and the
@@ -30604,6 +30601,44 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params, executio
     name: viewer?.name || invoice.customer_name,
     contact: viewer?.email ?? null,
   }, executionCtx);
+};
+
+// The buyer speaking on their invoice's own link, for the routes below: it
+// needs no account, the link's token is the permission, and the shop that sent
+// the invoice never speaks for them.
+async function buyerOnPayLink(
+  request: Request, env: Env, params: Record<string, string>, limit: { key: string; tries: number },
+): Promise<{ refused: Response } | { accountId: string; invoiceId: string; body: Record<string, unknown> }> {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!checkRateLimit(`${limit.key}:${ip}`, limit.tries, 600000)) return { refused: restError(429, 'Too many tries. Try again shortly.', 'rate_limited') };
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return { refused: json({ error: 'Not found' }, 404) };
+  const body = (await request.json().catch(() => null) ?? {}) as Record<string, unknown>;
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const { link } = await resolvePayAccess(env, contributor, viewer, typeof body.token === 'string' ? body.token : null);
+  if (!link?.invoice_id) return { refused: json({ error: 'Not found' }, 404) };
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return { refused: json({ error: 'This is your own invoice', code: 'own_invoice' }, 403) };
+  }
+  return { accountId: link.account_id, invoiceId: link.invoice_id, body };
+}
+
+// POST /api/public/people/:slug/pay-access/received { token }
+// "It arrived": the same word as the order page's, on a sent order only. It
+// tells nobody and sends nothing.
+const handlePayLinkReceived: Handler = async (request, env, params) => {
+  const buyer = await buyerOnPayLink(request, env, params, { key: 'payreceived', tries: 12 });
+  if ('refused' in buyer) return buyer.refused;
+  return orderReceivedResponse(await markInvoiceReceived(env, buyer.accountId, buyer.invoiceId));
+};
+
+// POST /api/public/people/:slug/pay-access/words { token, tea, words }
+// What the buyer found in one tea, for the shop alone (buyerWords.ts).
+const handlePayLinkWords: Handler = async (request, env, params) => {
+  const buyer = await buyerOnPayLink(request, env, params, { key: 'paywords', tries: 40 });
+  if ('refused' in buyer) return buyer.refused;
+  const saved = await saveBuyerWords(env, buyer.accountId, buyer.invoiceId, buyer.body.tea, buyer.body.words);
+  return saved.ok ? json({ ok: true }) : json({ error: saved.error }, saved.status);
 };
 
 // Who may change an invoice from its own pay link: the same people Manage
@@ -36647,6 +36682,8 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/public/people/:slug/pay-access/request', handleRequestPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
   ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
+  ['POST', '/api/public/people/:slug/pay-access/received', handlePayLinkReceived],
+  ['POST', '/api/public/people/:slug/pay-access/words', handlePayLinkWords],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
   ['POST', '/api/public/people/:slug/pay-access/mark-paid', handleMarkPayInvoicePaid],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
