@@ -4,12 +4,11 @@
 // reads these; no contact details are shown or kept here.
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
 import type { HostedTableGuest } from '../../lib/hostingApi';
-import { hostSmallText, hostText, type HostTablePartProps } from './hostTableParts';
+import { hostLabel, hostSubhead, tableQuiet, type HostTablePartProps } from './hostTableParts';
 
 const NOTE_MAX = 500;
 
@@ -21,16 +20,11 @@ export function GuestBookPrivate({ tableId, detail }: HostTablePartProps) {
     ...PART_QUERY,
   });
   const notesView = partView(notes);
-  const teas = detail.teas.map(tea => tea.name).filter((name): name is string => Boolean(name));
 
+  if (came.length === 0) return null;
   return (
     <section aria-labelledby="host-guest-book" data-host-guest-book className="space-y-3">
-      <h3 id="host-guest-book" className={TYPOGRAPHY_CLASSES.h3}>Your guest book</h3>
-      <p className={hostText}>Only you can see these.</p>
-      {teas.length > 0 && (
-        <p className={hostSmallText} data-host-poured>Poured: {teas.join(', ')}</p>
-      )}
-      {came.length === 0 && <p className={hostSmallText}>Once you mark who came, each guest has a line here.</p>}
+      <h3 id="host-guest-book" className={hostSubhead}>Your guest book, for you alone</h3>
       {notesView.state === 'failed' && <LoadFailed sentence="Could not open your notes just now." onRetry={notesView.retry} />}
       {notes.isSuccess && came.length > 0 && (
         <ul className="space-y-3">
@@ -63,10 +57,10 @@ function NoteField({ tableId, guest, saved }: { tableId: string; guest: HostedTa
   const id = `host-note-${guest.id}`;
   return (
     <li className="space-y-1">
-      <label htmlFor={id} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>{guest.full_name}</label>
-      <textarea id={id} className="btn-field block min-h-tap w-full min-w-0" rows={2} maxLength={NOTE_MAX}
+      <label htmlFor={id} className={hostLabel}>{guest.full_name}</label>
+      <textarea id={id} className="htp-write" rows={1} placeholder="A line to remember them by" maxLength={NOTE_MAX}
         value={value} onChange={event => setValue(event.target.value)} onBlur={() => void save()} />
-      {status && <p className={hostSmallText} role="status">{status}</p>}
+      {status && <p className={tableQuiet} role="status">{status}</p>}
     </li>
   );
 }

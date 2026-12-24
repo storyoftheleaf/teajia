@@ -48,7 +48,7 @@ function useSpaceCover(space: TableCardSpace | undefined): string | null {
 }
 
 /** The hour line's words and its quieter tail: "4:00 to 6:00" and "in the afternoon". */
-function hourLine(start: string, until: string): [string, string, string] {
+export function hourLine(start: string, until: string): [string, string, string] {
   if (!start) return ['', 'What hour?', ''];
   const words = until ? rangeWords(start, until) : hourWords(start);
   // One part of the day, at the end, becomes the tail; across midday the words stay whole.
@@ -58,13 +58,13 @@ function hourLine(start: string, until: string): [string, string, string] {
 }
 
 /** The plan: a few written lines. */
-const PlanGlyph = () => (
+export const PlanGlyph = () => (
   <svg className="tsb-dr htc-glyph" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M3 7 H5 M3 12 H5 M3 17 H5 M8 7 H21 M8 12 H21 M8 17 H16" />
   </svg>
 );
 
-const Chevron = () => (
+export const Chevron = () => (
   <svg className="htc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4 L6 8 L10 4" /></svg>
 );
 
@@ -83,7 +83,7 @@ function Moon({ day, size = 5 }: { day: Date; size?: number }) {
   );
 }
 
-function SunGlyph({ time }: { time: string }) {
+export function SunGlyph({ time }: { time: string }) {
   const [h, m] = (time || '12:00').split(':').map(Number);
   const at = h + (m || 0) / 60;
   if (time && at >= 19) {
@@ -98,7 +98,7 @@ function SunGlyph({ time }: { time: string }) {
   );
 }
 
-function DayGlyph({ date }: { date: string }) {
+export function DayGlyph({ date }: { date: string }) {
   if (!date) return <svg className="tsb-dr htc-glyph" viewBox="-12 -12 24 24" aria-hidden="true"><circle className="tsb-dash" r="8" /></svg>;
   return <span className="htc-glyph htc-glyph-moon"><Moon day={readDay(date)} size={8} /></span>;
 }
@@ -401,7 +401,9 @@ function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; pi
 }
 
 /** The photograph and the words over it: area, name, and which space. */
-function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId, pageTitle }: {
+export function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId, pageTitle, nameFixed, onAreaDone }: {
+  /** On a table already made: the area can still be written on the photograph, the name stands. */
+  nameFixed?: boolean; onAreaDone?: () => void;
   value: TableCardValue; space: TableCardSpace | undefined; editing: boolean;
   onChange?: (next: Partial<TableCardValue>) => void; onOpen?: (tray: TableCardTray | null) => void; open?: TableCardTray | null;
   canSwitch?: boolean; areaTestId?: string; pageTitle?: boolean;
@@ -417,16 +419,19 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, are
       {editing ? (
         <>
           <input className="htc-area" name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
-            readOnly={space?.theirs} onChange={event => onChange?.({ area: event.target.value })} />
+            readOnly={space?.theirs} onChange={event => onChange?.({ area: event.target.value })}
+            onBlur={onAreaDone} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
           {canSwitch && (
             <button type="button" className="htc-other" aria-expanded={open === 'space'} onClick={() => onOpen?.(open === 'space' ? null : 'space')}>
               {space ? 'Other spaces' : 'A space'}<Chevron />
             </button>
           )}
           <span className="htc-words">
-            <input className="htc-name" name="name" value={value.name} placeholder="Name the table" maxLength={120} aria-label="Name"
-              onChange={event => onChange?.({ name: event.target.value })} />
-            {space && <span className="htc-at">at {space.name}</span>}
+            {nameFixed
+              ? <span className="htc-name" role={pageTitle ? 'heading' : undefined} aria-level={pageTitle ? 1 : undefined}>{title}</span>
+              : <input className="htc-name" name="name" value={value.name} placeholder="Name the table" maxLength={120} aria-label="Name"
+                onChange={event => onChange?.({ name: event.target.value })} />}
+            {space && (!nameFixed || value.name.trim()) && <span className="htc-at">at {space.name}</span>}
           </span>
         </>
       ) : (
@@ -442,7 +447,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, are
   );
 }
 
-function Tray({ children }: { children: ReactNode }) {
+export function Tray({ children }: { children: ReactNode }) {
   return <div className="htc-tray">{children}</div>;
 }
 

@@ -5,7 +5,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient, type UseMutationResult } from '@tanstack/react-query';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useStepParam } from '../../hooks/useStepParam';
 import { recapPath } from '../../lib/publicSitConnections';
 import { hostThanksApi, type HostThanks } from '../../lib/tableThanks';
@@ -14,7 +13,7 @@ import { Button } from '../shared/Button';
 import { PhotoSheet } from '../teaTable/PhotoSheet';
 import { PieceBy, PieceLine, TablePiece } from '../teaTable/TablePieces';
 import { thanksDay } from '../thanks/ThanksView';
-import { hostSmallText, hostText } from './hostTableParts';
+import { hostSubhead, tableQuiet, tableText } from './hostTableParts';
 
 export function HostTablePost({ tableId, thanks, pictures, act }: {
   tableId: string; thanks: HostThanks; pictures: Record<string, string>;
@@ -40,10 +39,9 @@ export function HostTablePost({ tableId, thanks, pictures, act }: {
   });
   const nameOf = (id: string) => page.photos.find(photo => photo.id === id)?.by;
   return (
-    <section aria-labelledby="host-post" className="space-y-3 border-t border-tea-border pt-5" data-host-table-post>
-      <h3 id="host-post" className={TYPOGRAPHY_CLASSES.h3}>The evening on the Tea table</h3>
-      <p className={hostText}>{post.on ? 'It is on the Tea table, for everyone.'
-        : missing.length ? `Add ${missing.join(' and ')} first.` : 'Choose the photographs and show the evening to everyone.'}</p>
+    <section aria-labelledby="host-post" className="space-y-2" data-host-table-post>
+      <h3 id="host-post" className={hostSubhead}>The evening on the Tea table</h3>
+      {(post.on || missing.length > 0) && <p className={tableQuiet}>{post.on ? 'It is on the Tea table.' : `Still to add: ${missing.join(' and ')}.`}</p>}
       <div className="flex flex-wrap items-center justify-end gap-2">
         {post.on && <Link to={recapPath(post.slug)} className="btn-quiet tap-target mr-auto">See it</Link>}
         {(post.on || !missing.length) && <Button type="button" variant="secondary" className="tap-target" onClick={() => setStep('post')}>{post.on ? 'Change it' : 'Choose photographs'}</Button>}
@@ -58,8 +56,8 @@ export function HostTablePost({ tableId, thanks, pictures, act }: {
             {page.teas.length > 0 && <p className="break-words font-body text-ui-15 text-tea-text">{page.teas.map(tea => tea.name).join(' · ')}</p>}
           </TablePiece>
           <div>
-            <p className={hostText}>Tap a photograph to put it in or leave it out.</p>
-            {post.no_photographs.length > 0 && <p className={`${hostText} mt-1`}>{post.no_photographs.join(' and ')} asked not to be photographed.</p>}
+            <p className={tableText}>Tap a photograph to put it in or leave it out.</p>
+            {post.no_photographs.length > 0 && <p className={`${tableText} mt-1`}>{post.no_photographs.join(' and ')} asked not to be photographed.</p>}
             <div className="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Photographs">
               {post.photos.map((photo, index) => {
                 const on = chosen.includes(photo.id);
@@ -73,7 +71,7 @@ export function HostTablePost({ tableId, thanks, pictures, act }: {
               })}
             </div>
           </div>
-          {act.isError && <p className={hostSmallText} role="alert">{act.error.message}</p>}
+          {act.isError && <p className={tableQuiet} role="alert">{act.error.message}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2">
             {post.on ? <Button type="button" variant="quiet" className="tap-target" disabled={act.isPending} onClick={() => save(false)}>Take it off</Button>
               : <Button type="button" variant="quiet" className="tap-target" onClick={() => { setPicked(null); setStep(null); }}>Cancel</Button>}

@@ -10,7 +10,6 @@
 import { useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ImagePlus, Navigation, Trash2 } from 'lucide-react';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
@@ -20,7 +19,7 @@ import { Button } from '../shared/Button';
 import { WayStepPhoto } from '../events/WayStepPhoto';
 import { WayStepFilm } from '../events/WayStepFilm';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
-import { hostSmallText, hostText, type HostTablePartProps } from './hostTableParts';
+import { hostHead, hostLabel, hostSubhead, tableQuiet, type HostTablePartProps } from './hostTableParts';
 
 const STEP_MAX = 280;
 const NOTE_MAX = 500;
@@ -105,9 +104,8 @@ export function WalkthroughEditor({ tableId, detail }: HostTablePartProps) {
   const view = partView(way);
   return (
     <section aria-labelledby="host-part-way" data-host-part="way" className="space-y-5">
-      <h2 id="host-part-way" className={TYPOGRAPHY_CLASSES.h2}>The way in</h2>
-      <p className={hostText}>Guests see this only after your yes, and only until the session ends. A guest can still take a screenshot.</p>
-      {way.isPending && <p className={hostSmallText} role="status">Opening the way in…</p>}
+      <h2 id="host-part-way" className={hostHead}>The way in</h2>
+      {way.isPending && <p className={tableQuiet} role="status">Opening the way in…</p>}
       {view.state === 'failed' && <LoadFailed sentence="Could not open the way in just now." onRetry={view.retry} />}
       {way.data && <WayForm tableId={tableId} answer={way.data} tableArea={detail?.table?.area_hint ?? null} />}
     </section>
@@ -251,7 +249,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
     <div className="space-y-6">
       {reusable.length > 0 && (
         <div className="space-y-2" data-way-reuse>
-          <h3 className={TYPOGRAPHY_CLASSES.h3}>A way you kept</h3>
+          <h3 className={hostSubhead}>A way you kept</h3>
           <div className="flex flex-wrap gap-2">
             {reusable.map(place => (
               <Button key={place.id} type="button" size="sm" variant="secondary" className="tap-target btn-words" disabled={busy} onClick={() => copyWayFrom(place)}>
@@ -263,22 +261,19 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       )}
 
       <div className="space-y-3">
-        <h3 className={TYPOGRAPHY_CLASSES.h3}>The tea space</h3>
+        <h3 className={hostSubhead}>The tea space</h3>
         <WayStepPhoto step={0} of="the tea space" imageUrl={draft.space_image_url || undefined}
           upload={file => trackUpload(api.tables.uploadWayPhoto(tableId, file))}
           onChange={url => change(() => ({ space_image_url: url }))} />
-        <h3 className={TYPOGRAPHY_CLASSES.h3}>Steps</h3>
-        {draft.steps.length === 0 && (
-          <p className={hostSmallText}>No steps yet. Add one for each point where a guest might wonder which way to go.</p>
-        )}
+        <h3 className={hostSubhead}>Steps</h3>
         <ol className="space-y-4">
           {draft.steps.map((step, index) => {
             const n = index + 1;
             const key = draft.keys[index];
             const lineId = `${ids}-${key}`;
             return (
-              <li key={key} className="space-y-2 rounded border border-tea-border bg-tea-surface p-3" data-way-step={n}>
-                <label htmlFor={lineId} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Step {n}</label>
+              <li key={key} className="htp-row space-y-2" data-way-step={n}>
+                <label htmlFor={lineId} className={hostLabel}>Step {n}</label>
                 <input id={lineId} type="text" className="btn-field block w-full min-w-0" maxLength={STEP_MAX}
                   value={step.description} placeholder="The blue gate after the warung"
                   onChange={event => changeStep(key, { description: event.target.value })} />
@@ -319,14 +314,14 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       </div>
 
       <div className="space-y-3">
-        <h3 className={TYPOGRAPHY_CLASSES.h3}>If it helps</h3>
+        <h3 className={hostSubhead}>If it helps</h3>
         {([
           ['parking_notes', 'Where to park', 'Scooters by the wall'],
           ['arrival_notes', 'What to bring or wear', 'Something warm for the evening'],
           ['lost_phone', 'A number to call if lost', '+62 812 0000 0000'],
         ] as const).map(([field, label, placeholder]) => (
           <div key={field} className="space-y-1">
-            <label htmlFor={`${ids}-${field}`} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>{label}</label>
+            <label htmlFor={`${ids}-${field}`} className={hostLabel}>{label}</label>
             <input id={`${ids}-${field}`} type={field === 'lost_phone' ? 'tel' : 'text'} className="btn-field block w-full min-w-0"
               maxLength={NOTE_MAX} placeholder={placeholder} value={draft[field]}
               onChange={event => change({ [field]: event.target.value } as Partial<Draft>)} />
@@ -335,15 +330,15 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       </div>
 
       <div className="space-y-3">
-        <h3 className={TYPOGRAPHY_CLASSES.h3}>The address</h3>
-        <p className={hostSmallText}>Shown only to guests you have said yes to</p>
+        <h3 className={hostSubhead}>The address</h3>
+        <p className={tableQuiet}>Shown only to guests you have said yes to, until the table ends</p>
         <div className="space-y-1">
-          <label htmlFor={`${ids}-address`} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Address</label>
+          <label htmlFor={`${ids}-address`} className={hostLabel}>Address</label>
           <input id={`${ids}-address`} type="text" className="btn-field block w-full min-w-0" maxLength={300}
             value={draft.address} onChange={event => change({ address: event.target.value })} />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${ids}-map`} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Map link</label>
+          <label htmlFor={`${ids}-map`} className={hostLabel}>Map link</label>
           <input id={`${ids}-map`} type="url" inputMode="url" className="btn-field block w-full min-w-0" maxLength={1000}
             placeholder="https://maps.app.goo.gl/…" value={draft.map_link} onChange={event => change({ map_link: event.target.value })} />
         </div>
@@ -355,18 +350,17 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-3">
-        {!busy && notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
+        {!busy && notice && <p className={`${tableQuiet} mr-auto`} role="status">{notice}</p>}
         <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending}
           aria-label="Save the way in" aria-busy={save.isPending} onClick={() => save.mutate({ way: draft })}>
           Save the way in
         </Button>
       </div>
-      {failure && <p className={hostSmallText} role="alert">{failure.message || 'Could not save. Try again.'}</p>}
+      {failure && <p className={tableQuiet} role="alert">{failure.message || 'Could not save. Try again.'}</p>}
 
       <div className="space-y-2 border-t border-tea-border pt-4" data-way-keep>
-        <h3 className={TYPOGRAPHY_CLASSES.h3}>Keep this for next time</h3>
-        <p className={hostSmallText}>Name the place, and the next table there can use this way in.</p>
-        <label htmlFor={`${ids}-place`} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Place name</label>
+        <h3 className={hostSubhead}>Keep this for next time</h3>
+        <label htmlFor={`${ids}-place`} className={hostLabel}>Place name</label>
         <div className="flex flex-wrap items-center gap-2">
           <input id={`${ids}-place`} type="text" className="btn-field block min-w-0 flex-1" maxLength={120}
             placeholder="Home" value={placeName} onChange={event => setPlaceName(event.target.value)} />
@@ -378,7 +372,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
         </div>
         {offer && (
           <div className="flex flex-wrap items-center gap-2" data-way-make-table>
-            <p className={`${hostSmallText} min-w-0 flex-1`}>Make {offer.place.name} your table? People would see only “{offer.area}”, never the address or the way in.</p>
+            <p className={`${tableQuiet} min-w-0 flex-1`}>Make {offer.place.name} your table? People would see only “{offer.area}”, never the address or the way in.</p>
             <Button type="button" className="tap-target" loading={makeTable.isPending} disabled={makeTable.isPending}
               onClick={() => makeTable.mutate({ place_id: offer.place.id, area_hint: offer.area })}>
               Make this your tea space

@@ -29,6 +29,7 @@
  * check is soft, so a step that fails does not stop the ones after it.
  * What the steps share is kept in a small file per size.
  */
+import { openLine } from './hostTableLines';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -402,6 +403,7 @@ for (const size of SIZES) {
         await signIn(host.page, stranger!.email, PASSWORD);
         await check(host, 'the host says yes', `2-${tag}`, async () => {
           await hostAnswers(host.page, t1!.id, name, true);
+          await openLine(host.page, 'coming');
           await expect(host.page.locator('[data-host-group="coming"]').getByText(name)).toBeVisible();
           await expect(host.page.getByText(/1 of 1 seats? taken/)).toBeVisible();
         });
@@ -486,6 +488,7 @@ for (const size of SIZES) {
           await expect(host.page.locator('[data-seat-notice="returned"]').getByText(new RegExp(`${nameB}, who was waiting, is asking for it`))).toBeVisible();
           await expect(host.page.locator('[data-host-group="waiting"]').getByText(nameB)).toBeVisible();
           await host.page.getByRole('button', { name: `Yes to ${nameB}` }).click();
+          await openLine(host.page, 'coming');
           await expect(host.page.locator('[data-host-group="coming"]').getByText(nameB)).toBeVisible();
         });
         await check(guestB!, 'the second guest now has the seat and the way in', `3-${tag}`, async () => {
@@ -499,6 +502,7 @@ for (const size of SIZES) {
           expect(table.seats_taken).toBeLessThanOrEqual(table.seats);
           await host.page.goto(`/account/host/${t1!.id}`);
           await expect(host.page.getByText(/1 of 1 seats? taken/)).toBeVisible();
+          await openLine(host.page, 'coming');
           await expect(host.page.locator('[data-host-group="coming"]').getByText(nameB)).toBeVisible();
           await expect(host.page.locator('[data-host-group="coming"]').getByText(a!.name)).toHaveCount(0);
           await expect(host.page.getByText(/can't come|gave back/)).toBeVisible();
@@ -541,6 +545,7 @@ for (const size of SIZES) {
         await check(host, 'say yes to C, D and E', `4-${tag}`, async () => {
           for (const [table, name] of [[tasting!, names.c], [tasting!, names.d], [plain!, names.e]] as const) {
             await hostAnswers(host.page, table.id, name, true);
+            await openLine(host.page, 'coming');
             await expect(host.page.locator('[data-host-group="coming"]').getByText(name)).toBeVisible();
           }
         });
@@ -643,6 +648,7 @@ for (const size of SIZES) {
         // A photograph is "with the host" until they include it.
         await check(host, 'the host includes both photographs', `5-${tag}`, async () => {
           await host.page.goto(`/account/host/${tasting!.id}?part=after`);
+          await openLine(host.page, 'came');
           const review = host.page.getByRole('region', { name: 'Guest Book contributions' });
           await expect(review).toBeVisible();
           for (let n = 0; n < 2; n += 1) {
