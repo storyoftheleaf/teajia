@@ -36,8 +36,8 @@
 .wisdom-plate .plate-hero { position: relative; min-height: var(--wisdom-plate-hero-h); border-radius: var(--radius-lg, 10px); overflow: hidden; background: var(--tea-sunken); box-shadow: var(--wisdom-shadow-hero); }
 .wisdom-plate .plate-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .wisdom-plate .plate-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tea-bg-rgb) / 0) 25%, rgb(var(--tea-bg-rgb) / 0.8) 62%, var(--tea-bg) 96%); }
-.wisdom-plate .plate-photo.is-stand-in { opacity: 0.85; filter: saturate(0.8) blur(0.6px); }
-.wisdom-plate .plate-shade.is-stand-in { background: linear-gradient(190deg, rgb(var(--tea-bg-rgb) / 0.12) 0%, rgb(var(--tea-bg-rgb) / 0.5) 38%, rgb(var(--tea-bg-rgb) / 0.88) 68%, var(--tea-bg) 96%); }
+.wisdom-plate .plate-photo.is-stand-in { opacity: 0.62; filter: saturate(0.55) blur(2.5px); }
+.wisdom-plate .plate-shade.is-stand-in { background: radial-gradient(120% 78% at 72% 8%, rgb(var(--tea-bg-rgb) / 0) 0%, rgb(var(--tea-bg-rgb) / 0.55) 45%, var(--tea-bg) 88%); }
 .wisdom-plate .plate-words { position: absolute; left: 34px; right: 34px; bottom: 30px; }
 .wisdom-plate .plate-brush { font-family: var(--font-brush); font-size: var(--fs-wisdom-brush); line-height: 1; color: var(--tea-text); opacity: 0.92; text-shadow: var(--wisdom-shadow-brush); margin-bottom: 8px; }
 .wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long); }
