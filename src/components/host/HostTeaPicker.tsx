@@ -11,7 +11,6 @@ import { Plus } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { DEFAULT_STORE_SLUG } from '../../lib/publicCartDomain';
 import { fetchStoreProducts } from '../../lib/storefrontApi';
@@ -21,7 +20,7 @@ import type { PickTea } from '../shared/teaPick';
 import type {
   HostedTableDetail, HostedTableTea, HostedTableTeaInput, HostedTableTeaSource,
 } from '../../lib/hostingApi';
-import { hostSmallText, hostTableQueryKey, hostText, type HostTablePartProps } from './hostTableParts';
+import { hostHead, tableQuiet, hostTableQueryKey, type HostTablePartProps } from './hostTableParts';
 
 const FROM_MAX = 200;
 const SOURCE_WORDS: Record<HostedTableTeaSource, string | null> = {
@@ -94,11 +93,9 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
   };
   return (
     <section aria-labelledby="host-part-teas" data-host-part="teas" className="space-y-4">
-      <h2 id="host-part-teas" className={TYPOGRAPHY_CLASSES.h2}>Teas</h2>
-      {teas.length === 0
-        ? <p className={hostText} data-host-teas-empty>No teas listed. That is fine.</p>
-        : (
-          <ol className="space-y-3" aria-label="Teas on the table, in pouring order" data-host-teas>
+      <h2 id="host-part-teas" className={hostHead}>Teas</h2>
+      {teas.length > 0 && (
+          <ol aria-label="Teas on the table, in pouring order" data-host-teas>
             {teas.map((tea, index) => (
               <TeaRow key={tea.id} tableId={tableId} tea={tea} position={index + 1} busy={busy}
                 onRemove={() => void remove(tea)} onChange={patch => change(tea, patch)} />
@@ -121,7 +118,7 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
             </div>
           )} />
       )}
-      {!picking.open && status && <p className={hostSmallText} role="status">{status}</p>}
+      {!picking.open && status && <p className={tableQuiet} role="status">{status}</p>}
     </section>
   );
 }
@@ -152,30 +149,25 @@ function TeaRow({ tableId, tea, position, busy, onRemove, onChange }: {
   }
 
   return (
-    <li className="space-y-2 rounded border border-tea-border bg-tea-surface p-3" data-host-tea={tea.id}>
+    <li className="htp-row space-y-1" data-host-tea={tea.id}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className={`${TYPOGRAPHY_CLASSES.body} text-tea-text break-words`}>
-            <span className="text-tea-text-sec">{position}. </span>{tea.name}
-          </p>
-          {source && <p className={hostSmallText}>{source}</p>}
+          <p className="htp-name break-words"><i className="htp-numeral">{position}<span className="sr-only">. </span></i>{tea.name}</p>
+          {source && <p className={tableQuiet}>{source}</p>}
         </div>
-        <Button type="button" size="sm" variant="secondary" className="tap-target" disabled={busy} onClick={onRemove}
-          aria-label={`Take ${tea.name} off the table`}>Take off</Button>
       </div>
       {tea.photo_url && (
         <img src={tea.photo_url} alt={`Photograph of ${tea.name}`} className="max-h-64 w-auto max-w-full rounded border border-tea-border" loading="lazy" />
       )}
-      <div className="space-y-1">
-        <label htmlFor={fromId} className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Where it is from</label>
-        <input id={fromId} type="text" className="btn-field block min-h-tap w-full min-w-0" maxLength={FROM_MAX}
+      <div>
+        <input id={fromId} type="text" className="htp-write" maxLength={FROM_MAX} placeholder="Where it is from" aria-label="Where it is from"
           value={from} onChange={event => setFrom(event.target.value)}
           onBlur={() => { if (from.trim() !== (tea.from ?? '')) void onChange({ from: from.trim() || null }); }} />
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <input ref={fileRef} type="file" accept="image/*" className="hidden" data-host-tea-photo-input={tea.id}
           onChange={event => void addPhoto(event.target.files?.[0])} />
-        <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy} onClick={() => fileRef.current?.click()}>
+        <Button type="button" variant="quiet" size="sm" className="tap-target -ml-2" disabled={busy} onClick={() => fileRef.current?.click()}>
           {tea.photo_url ? 'Change the photograph' : 'Add a photograph'}
         </Button>
         {tea.photo_url && (
@@ -183,8 +175,10 @@ function TeaRow({ tableId, tea, position, busy, onRemove, onChange }: {
             Take the photograph off
           </Button>
         )}
+        <Button type="button" size="sm" variant="quiet" className="tap-target ml-auto" disabled={busy} onClick={onRemove}
+          aria-label={`Take ${tea.name} off the table`}>Take off</Button>
       </div>
-      {photoStatus && <p className={hostSmallText} role="status">{photoStatus}</p>}
+      {photoStatus && <p className={tableQuiet} role="status">{photoStatus}</p>}
       {photoEditor}
     </li>
   );

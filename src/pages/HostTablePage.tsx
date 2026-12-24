@@ -20,7 +20,7 @@ import { doorOf } from '../components/host/hostTableParts';
 import { ShareLinkRow } from '../components/shared/ShareLinkRow';
 import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
-  TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
+  TableCardEditor, TableCardSealed, WrittenLink, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
 import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
 import { dayWords, tableClock } from '../lib/tableWords';
@@ -370,7 +370,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
       </div>
       {!waiting && (
         <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+          <WrittenLink url={link} label="Table link" />
           <ShareLinkRow linkShown className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
         </div>
       )}

@@ -299,6 +299,62 @@ describe('what a guest does on the page', () => {
     expect((await seats()).past).toEqual([]);
   });
 
+  it('puts the evening on the Tea table by the host’s own tap, and closes it again', async () => {
+    const add = async (form: FormData) => (await read(await call(`${T}/photos`, { who: 'cy', method: 'POST', body: form }))).body;
+    const post = async (body: unknown, who = 'cy') => read(await call(`${T}/post`, { who, method: 'PUT', body }));
+    const table = async () => (await read(await call('/api/tea-table'))).body.items as any[];
+    const recap = async () => read(await call('/api/public/sit-recaps/slug-t'));
+    const lin = phone();
+    await lin('/me', 'PUT', { name: 'Lin Tan' });
+    const kept = (await lin('/photos', 'POST', picture())).body.photos[0].id;
+    const both = (await lin('/photos?may_post=1', 'POST', picture())).body.photos;
+    const agreed = both.find((photo: any) => photo.id !== kept).id;
+    for (const id of [kept, agreed]) await call(`${T}/photos/${id}`, { who: 'cy', method: 'PUT', body: { shown: true } });
+    const own = (await add(picture())).page.photos.find((photo: any) => !photo.by).id;
+
+    // Only a host Adrian lists publicly, and only their own table.
+    expect((await host()).post).toBeUndefined();
+    expect((await post({ on: true, photos: [own] })).body.code).toBe('table_post_reach');
+    db.sqlite.prepare(`UPDATE users SET host_reach = 'listed' WHERE id IN ('cy', 'bo')`).run();
+    expect((await post({ on: true, photos: [own] }, 'bo')).status).toBe(404);
+    expect((await host()).post).toEqual({ on: false, slug: 'slug-t', photos: [{ id: own, chosen: false }, { id: agreed, chosen: false }], no_photographs: [] });
+    expect((await post({ on: true, photos: [] })).body.code).toBe('table_post_photos');
+    // A guest who did not say the site may show it is never public, whatever the host sends.
+    expect((await post({ on: true, photos: [own, kept] })).body.code).toBe('table_post_photos');
+    expect(await table()).toEqual([]);
+    expect((await recap()).status).toBe(404);
+
+    expect((await post({ on: true, photos: [own, agreed] })).body.post).toMatchObject({ on: true, photos: [{ id: own, chosen: true }, { id: agreed, chosen: true }] });
+    expect(await table()).toMatchObject([{ kind: 'recap', slug: 'slug-t', host: 'cy', writing: said.words }]);
+    const shown = await recap();
+    expect(shown.body.recap.table.map((photo: any) => photo.by?.name ?? null)).toEqual([null, 'Lin']);
+    expect(JSON.stringify([shown.body, await table()])).not.toMatch(/Secret|Tan|Mei|62 ?811/);
+    const src = shown.body.recap.table[1].src;
+    expect((await call(src)).status).toBe(200);
+    expect((await call(src.replace(agreed, kept))).status).toBe(404);
+    // Still a table by its link: no list of tables carries it.
+    expect(db.sqlite.prepare(`SELECT public_visibility v, network_discovery n FROM events WHERE id = 't'`).get()).toEqual({ v: 'unlisted', n: 0 });
+
+    // Correcting the words from the table's page leaves the evening where it is.
+    const corrected = await call('/api/me/tables/t/recap', { who: 'cy', method: 'PUT', body: { words: 'Two oolongs and rain.', publish: false } });
+    expect(corrected.status).toBe(200);
+    expect(await table()).toMatchObject([{ slug: 'slug-t', writing: 'Two oolongs and rain.' }]);
+
+    // The guest takes theirs back, then the host takes the evening off.
+    await lin(`/photos/${agreed}`, 'DELETE');
+    expect((await call(src)).status).toBe(404);
+    const ownSrc = shown.body.recap.table[0].src;
+    expect((await post({ on: false })).body.post).toMatchObject({ on: false, photos: [{ id: own, chosen: false }] });
+    expect((await call(ownSrc)).status).toBe(404);
+    expect((await recap()).status).toBe(404);
+    expect(await table()).toEqual([]);
+
+    // What Teajia's owner took off stays off.
+    db.sqlite.prepare(`UPDATE events SET tea_table_hidden_at = datetime('now') WHERE id = 't'`).run();
+    expect((await post({ on: true, photos: [own] })).body.code).toBe('table_post_hidden');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('goes when the guest’s account is erased, their photograph queued with it', async () => {
     const bo = phone('bo');
     await bo('/me', 'PUT', { name: 'Bo', keep: true });

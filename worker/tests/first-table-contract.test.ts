@@ -42,6 +42,8 @@ async function credential() {
 
 beforeEach(() => {
   db = new SqliteD1('migrations', '0179');
+  // The public-recap rule reads one later column (0206).
+  db.exec('ALTER TABLE events ADD COLUMN recap_posted_at TEXT');
   seedIdentity(db, { userId: 'guest', accountId: 'shop-a' });
   seedIdentity(db, { userId: 'other-user', accountId: 'shop-b' });
   db.exec(`

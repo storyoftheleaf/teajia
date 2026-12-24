@@ -86,7 +86,7 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   const saves: unknown[] = [];
   const state = tableState();
   await openTeas(page, state, saves);
-  await expect(page.getByText('No teas listed. That is fine.')).toBeVisible();
+  await expect(page.locator('[data-host-tea]')).toHaveCount(0);
   await noSideScroll(page);
 
   await page.getByRole('button', { name: 'Add a tea', exact: true }).click();

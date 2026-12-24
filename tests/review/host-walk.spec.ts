@@ -14,6 +14,7 @@
  *   REVIEW_CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome \
  *     npx playwright test -c tests/review/review.config.ts tests/review/host-walk.spec.ts --trace off
  */
+import { openLine } from '../hostTableLines';
 import { mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page, TestInfo } from '@playwright/test';
@@ -118,12 +119,8 @@ async function formFieldsAsked(w: Walk) {
 
 async function openTable(w: Walk, id: string, part?: string) {
   await w.page.goto(`/account/host/${encodeURIComponent(id)}${part ? `?part=${part}` : ''}`);
-  await expect(w.page.getByRole('group', { name: 'Parts of the table' })).toBeVisible({ timeout: 20_000 });
+  await expect(w.page.locator('[data-host-lines]')).toBeVisible({ timeout: 20_000 });
   await expect(w.page.getByRole('main')).toHaveCount(1);
-}
-
-async function partTab(w: Walk, name: 'Guests' | 'Teas' | 'The way in' | 'After') {
-  await w.page.getByRole('group', { name: 'Parts of the table' }).getByRole('button', { name }).click();
 }
 
 async function addWayStep(w: Walk, n: number, line: string) {
@@ -161,12 +158,12 @@ test('A recap can be retried and a slow save preserves continued typing', async 
     await gate;
     return request.fulfill({ response });
   });
-  await page.goto('/account/host/fh-event?part=after');
+  await page.goto('/account/host/fh-event?part=words');
   const retry = page.getByTestId('load-failed').filter({ hasText: 'recap' }).getByRole('button', { name: 'Try again' });
   await expect(retry).toBeVisible();
   interrupted = false;
   await retry.click();
-  const field = page.getByRole('textbox', { name: 'The recap' });
+  const field = page.getByRole('textbox', { name: 'The words' });
   const form = page.locator('form[data-host-recap]');
   const save = form.getByRole('button', { name: 'Save', exact: true });
   const first = `The first pour, ${RUN}`;
@@ -348,7 +345,7 @@ for (const who of ['ana', 'jun'] as const) {
 
     // ── 5. The way to the house, three photographs through the shared editor (per photograph 2) ──
     await step(w, '5a', 'open the way in', 1, async () => {
-      await partTab(w, 'The way in');
+      await openLine(w.page, 'way');
       await expect(w.page.getByRole('heading', { name: 'The way in', level: 2 })).toBeVisible();
       // No photograph goes up without the editor: the page has no visible file input.
       await expect(w.page.locator('input[type=file]:visible')).toHaveCount(0);
@@ -417,9 +414,10 @@ for (const who of ['ana', 'jun'] as const) {
       for (const name of ['Seat One', 'Seat Two', 'Seat Three']) await rsvp(linkSlug, name, false);
 
       await openTable(w, requestTable);
-      await step(w, '6a', 'see a request and confirm it', 1, async () => {
+      await step(w, '6a', 'see a request and confirm it', 2, async () => {
         await expect(w.page.getByText(`Asks One ${RUN}`)).toBeVisible();
         await w.page.getByRole('button', { name: `Yes to Asks One ${RUN}` }).click();
+        await openLine(w.page, 'coming');
         await expect(w.page.locator('[data-host-group="coming"]').getByText(`Asks One ${RUN}`)).toBeVisible();
       });
       // The second yes and two later askers, through the API: the table is full, so the later ones wait.
@@ -433,13 +431,16 @@ for (const who of ['ana', 'jun'] as const) {
         note(w, 'waiting-group', waiting.replace(/\s+/g, ' '));
         await expect(w.page.locator('[data-host-group="waiting"]')).toContainText('Waiting for a seat to open');
       });
-      await step(w, '6c', 'give back a seat', { clicks: 2 }, async () => {
+      await step(w, '6c', 'give back a seat', { clicks: 3 }, async () => {
+        await openLine(w.page, 'coming');
         await w.page.getByRole('button', { name: `Release the seat of Asks One ${RUN}` }).click();
         await w.page.getByRole('button', { name: `Yes, release the seat of Asks One ${RUN}` }).click();
+        await openLine(w.page, 'asked');
         await expect(w.page.getByRole('button', { name: `Yes to Asks Three ${RUN}` })).toBeVisible({ timeout: 15_000 });
       });
-      await step(w, '6d', 'say yes to the one who waited longest, now asking again', 1, async () => {
+      await step(w, '6d', 'say yes to the one who waited longest, now asking again', 2, async () => {
         await w.page.getByRole('button', { name: `Yes to Asks Three ${RUN}` }).click();
+        await openLine(w.page, 'coming');
         await expect(w.page.locator('[data-host-group="coming"]').getByText(`Asks Three ${RUN}`)).toBeVisible({ timeout: 15_000 });
       });
     }
@@ -448,8 +449,8 @@ for (const who of ['ana', 'jun'] as const) {
     if (isAna) {
       await openTable(w, 'fh-event');
       await step(w, '8a', 'open After', 1, async () => {
-        await partTab(w, 'After');
-        await expect(w.page.getByRole('heading', { name: 'After', level: 2 })).toBeVisible();
+        await openLine(w.page, 'came');
+        await expect(w.page.locator('[data-host-part="after"]')).toBeVisible();
       });
       note(w, 'after-text', (await w.page.locator('[data-host-page="table"]').innerText()).replace(/\s+/g, ' ').slice(0, 1500));
       // The fixture already records Rui as present. Verify that taking them off
@@ -469,23 +470,23 @@ for (const who of ['ana', 'jun'] as const) {
         await expect(w.page.getByText(/Copied\. Send it only to Rui Guest/)).toBeVisible();
       });
       await step(w, '8c', 'review the guest book', 0, async () => {
-        await expect(w.page.getByRole('region', { name: 'Guest Book contributions' })).toBeVisible();
-        await expect(w.page.getByRole('region', { name: 'Your guest book' })).toContainText('Rui Guest');
+        await expect(w.page.getByRole('region', { name: /Your guest book/ })).toContainText('Rui Guest');
       });
       // This invitation is private. Its recap is written here and can be
       // read by guests who came. Publishing it to the Tea Table would be wrong.
       const recap = w.page.locator('form[data-host-recap]');
       const words = `The green tea stayed sweet. ${RUN}`;
-      await step(w, '8d', 'write a private recap on the table', { clicks: 1, fields: 1 }, async () => {
-        await recap.getByLabel('The recap').fill(words);
+      await step(w, '8d', 'write a private recap on the table', { clicks: 2, fields: 1 }, async () => {
+        await openLine(w.page, 'words');
+        await recap.getByLabel('The words').fill(words);
         await recap.getByRole('button', { name: 'Save', exact: true }).click();
         await expect(recap.getByRole('status')).toHaveText('Saved.');
         await expect(recap.getByRole('button', { name: 'Publish' })).toHaveCount(0);
       });
       await step(w, '8e', 'return to the saved recap without opening Manage', 1, async () => {
         await openTable(w, 'fh-event');
-        await partTab(w, 'After');
-        await expect(recap.getByLabel('The recap')).toHaveValue(words);
+        await openLine(w.page, 'words');
+        await expect(recap.getByLabel('The words')).toHaveValue(words);
         await expect(recap.getByRole('link', { name: 'See the recap' })).toHaveCount(0);
       });
     }
@@ -517,6 +518,7 @@ for (const who of ['ana', 'jun'] as const) {
       });
       await openTable(w, linkTable);
       await step(w, '9d', 'ask an earlier guest back', 2, async () => {
+        await openLine(w.page, 'coming');
         const ask = w.page.getByRole('button', { name: 'Ask to this table' }).first();
         await expect(ask).toBeVisible({ timeout: 15_000 });
         await ask.click();
@@ -595,7 +597,7 @@ for (const who of ['ana', 'jun'] as const) {
     await w.page.goto('/account/host');
     await step(w, '12b', 'return to the first table from the host’s list', 1, async () => {
       await w.page.getByRole('region', { name: 'Your tables' }).locator(`a[href="/account/host/${first}"]`).click();
-      await expect(w.page.getByRole('group', { name: 'Parts of the table' })).toBeVisible();
+      await expect(w.page.locator('[data-host-lines]')).toBeVisible();
     });
 
     watch.check(`${who} walk`);

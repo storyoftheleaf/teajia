@@ -15742,8 +15742,10 @@ const handleUpsertPostSession: Handler = async (request, env, params) => {
     requestedRecapStatus,
   );
 
+  // Taking a published recap back closes it, also where its host put the evening on the Tea table (tablePost.ts).
   const recapWrite = env.DB.prepare(
-    `UPDATE events SET recap_status = ?, updated_at = datetime('now')
+    `UPDATE events SET recap_posted_at = CASE WHEN recap_status = 'published' AND ? = 'draft' THEN NULL ELSE recap_posted_at END,
+       recap_status = ?, updated_at = datetime('now')
      WHERE id = ? AND account_id = ?
        AND (? <> 'published' OR lifecycle_status = 'completed')
        AND (
@@ -15753,7 +15755,7 @@ const handleUpsertPostSession: Handler = async (request, env, params) => {
            WHERE event_id = events.id AND account_id = events.account_id
          )
        )`
-  ).bind(requestedRecapStatus, params.id, accountId, requestedRecapStatus);
+  ).bind(requestedRecapStatus, requestedRecapStatus, params.id, accountId, requestedRecapStatus);
   const [postResult, recapResult] = await env.DB.batch([postSessionWrite, recapWrite]);
   if (
     Number(postResult.meta?.changes || 0) === 0
@@ -19242,9 +19244,12 @@ const handleHostedTableRecap: Handler = async (request, env, params) => {
   if (request.method === 'GET') return hostTableJson(await readHostTableRecap(env.DB, own.table));
   const change = readRecapChange(await request.json().catch(() => null));
   if ('refused' in change) return restError(change.refused.status, change.refused.error, change.refused.code);
+  // Only Publish and Take it back move an evening on or off the Tea table. A plain Save
+  // leaves one its host posted where it is (tablePost.ts), such as a table that goes by its link.
+  const takingBack = !change.publish && (await readHostTableRecap(env.DB, own.table)).published;
   const saved = await saveHostTableRecap(env.DB, own.table, change);
   if ('refused' in saved) return restError(saved.refused.status, saved.refused.error, saved.refused.code);
-  await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
+  if (change.publish || takingBack) await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
   return hostTableJson(saved);
 };
 
