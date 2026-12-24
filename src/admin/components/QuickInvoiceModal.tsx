@@ -710,11 +710,17 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         lineItems: payload.lineItems.map((line, index) => ({
           ...line, previous_line_id: lineItems[index].previousLineId,
         })),
-        shipping_cost_usd: shipping, notes,
+        ...(opened.quote_before_payment ? {} : { shipping_cost_usd: shipping }), notes,
         ...(customerQuery.trim() && customerQuery.trim() !== opened.customer_name ? { customer_name: customerQuery.trim() } : {}),
       });
       if (!inDraftView()) { sendTab?.close(); return; }
       onSuccess();
+      if (opened.quote_before_payment) {
+        sendTab?.close();
+        showToast(`Draft ${opened.invoice_number} updated. Review shipping in Orders.`, 'success');
+        close();
+        return;
+      }
       const share = await api.invoices.mintPayLink(opened.id).catch(() => null);
       if (!inDraftView()) { sendTab?.close(); return; }
       if (thenSend && share) {
@@ -1199,8 +1205,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             <Button variant="plain" aria-expanded={more === '1'} className="flex w-full min-h-tap items-center justify-between text-left"
               // history: refine
               onClick={() => setMore(more === '1' ? null : '1', { refine: true })}>
-              <span className={`${CAPS} text-tea-text-sec`}>Currency, shipping, notes</span>
-              <span className="num text-ui-12 text-tea-text-dim">{currency}{shipping > 0 ? ` · $${shipping} shipping` : ''}</span>
+              <span className={`${CAPS} text-tea-text-sec`}>{opened?.quote_before_payment ? 'Currency, notes' : 'Currency, shipping, notes'}</span>
+              <span className="num text-ui-12 text-tea-text-dim">{currency}{shipping > 0 || (opened?.quote_before_payment && opened.shipping_cost_usd !== null) ? ` · $${shipping} shipping` : ''}</span>
             </Button>
             {more === '1' && (
               <div className="space-y-5 pb-2">
@@ -1216,7 +1222,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                     </button>
                   ))}
                 </div>
-                <label className="flex items-center justify-between gap-3">
+                {!opened?.quote_before_payment && <label className="flex items-center justify-between gap-3">
                   <span className="text-ui-13 text-tea-text-sec">Shipping (USD)</span>
                   <span className="relative w-24">
                     <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim text-ui-12 pointer-events-none">$</span>
@@ -1227,7 +1233,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                       className="w-full min-h-tap bg-tea-surface border border-tea-border rounded-md pl-6 pr-2 text-ui-16 sm:text-ui-13 text-tea-text outline-none focus:border-tea-gold num text-right"
                     />
                   </span>
-                </label>
+                </label>}
                 <textarea
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
@@ -1236,14 +1242,14 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                   placeholder="Notes for this invoice"
                   className="w-full bg-transparent border-0 border-b border-tea-border pb-2 text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold transition-colors resize-none placeholder:italic placeholder:text-tea-text-dim"
                 />
-                <div className="rounded-md border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
+                {!opened?.quote_before_payment && <div className="rounded-md border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
                   <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
                   {firstNameFor && (
                     <p className="mt-1 text-ui-14 text-tea-text">
                       {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
                     </p>
                   )}
-                </div>
+                </div>}
               </div>
             )}
           </div>
@@ -1271,12 +1277,15 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           )}
           <div className="flex items-center gap-3 pt-2">
             <span className="shrink-0">
-              <span className={`block ${CAPS} text-tea-text-sec`}>{lineCount}</span>
+              <span className={`block ${CAPS} text-tea-text-sec`}>{opened?.quote_before_payment && opened.shipping_cost_usd === null ? 'Before shipping' : lineCount}</span>
               <span className="block font-display text-ui-24 leading-none tabular-nums text-tea-text" data-testid="invoice-total">
                 {formatCurrency(total, currency, rates)}
               </span>
             </span>
-            {sale && !opened ? (
+            {opened?.quote_before_payment ? (
+              <Button className="min-w-0 flex-1 btn-words" disabled={lineItems.length === 0} loading={saving}
+                onClick={() => void saveToOpened(false, null)}>Save to {opened.invoice_number}</Button>
+            ) : sale && !opened ? (
               <Button className="min-w-0 flex-1 btn-words" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || lineItems.length === 0} loading={saving}
                 onClick={() => { saveAsPaidRef.current = true; void handleSave(false); }} data-testid="invoice-save-as-paid">
                 Save as paid
@@ -1293,7 +1302,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               </Button>
             )}
           </div>
-          {!creationUnconfirmed && (
+          {!creationUnconfirmed && !opened?.quote_before_payment && (
             <div className="flex flex-wrap items-center gap-x-4">
               <Button variant="quiet" size="sm" onClick={() => { saveAsPaidRef.current = false; if (opened) void saveToOpened(false, null); else void handleSave(false); }} disabled={saving || recoveringCreate}>
                 {opened ? `Save to ${opened.invoice_number}` : 'Save draft'}

@@ -1,12 +1,27 @@
 import { sendStates, sentDay } from './sendStates';
 import type { InvoiceWithItems, SendSummary } from '../types';
 import { refundProgress } from '../../lib/orderTrackingDomain';
+import { enteredNumber } from '../productUpdatePayload';
 
 /** One row of GET /api/invoices: the invoice with what the worker adds up for it. */
 export type OrderFacts = InvoiceWithItems & { computed_total?: number; buyer_received_at?: string | null };
 
 /** Where an order stands, as the words over the Sales list sort it. */
 export type OrderPlace = 'draft' | 'unpaid' | 'ship' | 'done' | 'void';
+
+export const isQuoteDraft = (order: Pick<OrderFacts, 'status' | 'quote_before_payment'>) =>
+  order.status === 'Draft' && order.quote_before_payment === true;
+
+/** Only the saved revision can be accepted. A requested quote can also carry a stored zero. */
+export function quoteAcceptance(order: Pick<OrderFacts, 'status' | 'quote_before_payment' | 'shipping_quote_status' | 'shipping_quote_revision' | 'shipping_cost_usd' | 'computed_total'>) {
+  if (!isQuoteDraft(order) || order.shipping_quote_status !== 'confirmed') return null;
+  const revision = order.shipping_quote_revision;
+  const shipping = enteredNumber(order.shipping_cost_usd);
+  const subtotal = enteredNumber(order.computed_total);
+  if (revision === undefined || !Number.isSafeInteger(revision) || revision < 0 ||
+      shipping === null || shipping < 0 || subtotal === null || subtotal < 0) return null;
+  return { revision, shipping, total: Math.round((subtotal + shipping) * 100) / 100 };
+}
 
 export const orderTotal = (order: OrderFacts) => (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
 const owed = (order: OrderFacts) => Number(order.payment?.outstanding_usd) || 0;
@@ -37,6 +52,7 @@ export function canShipNoChargeOrder(order: OrderFacts): boolean {
 export function orderTrouble(order: OrderFacts): string | null {
   if (order.status === 'Void') return refundProgress(order);
   if (order.stock_exception) return order.payment_status === 'paid' ? 'Paid, stock needs attention' : 'Stock needs attention';
+  if (isQuoteDraft(order)) return quoteAcceptance(order) ? 'Shipping saved' : 'Shipping quote needed';
   if (order.status === 'Draft' && order.source_inquiry_id) return 'Pending request';
   if (order.status === 'Pending' && order.shipping_quote_status === 'requested') return order.payment_status === 'paid' ? 'Tea paid, shipping quote needed' : 'Shipping quote needed';
   if (order.status === 'Pending' && order.inventory_deducted && owed(order) > 0) return 'Shipping balance due';

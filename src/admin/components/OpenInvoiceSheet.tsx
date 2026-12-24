@@ -19,6 +19,7 @@ export interface OpenableInvoice {
   customer_name: string;
   customer_id: string | null;
   display_currency: string | null;
+  quote_before_payment?: boolean;
   shipping_cost_usd: number | null;
   notes: string | null;
   total_usd: number;
@@ -40,7 +41,8 @@ export async function loadOpenableInvoices(): Promise<OpenableInvoice[]> {
     customer_name: String(row.customer_name ?? ''),
     customer_id: row.customer_id ?? null,
     display_currency: row.display_currency ?? null,
-    shipping_cost_usd: row.shipping_cost_usd == null ? null : Number(row.shipping_cost_usd),
+    quote_before_payment: row.quote_before_payment === true,
+    shipping_cost_usd: row.shipping_cost_usd == null || (row.quote_before_payment && row.shipping_quote_status !== 'confirmed') ? null : Number(row.shipping_cost_usd),
     notes: row.notes ?? null,
     total_usd: Number(row.computed_total || 0) + Number(row.shipping_cost_usd || 0),
     created_at: String(row.created_at ?? ''),
@@ -96,7 +98,7 @@ export const OpenInvoiceSheet: React.FC<Props> = ({ isOpen, onClose, prefix, ope
             <TeaSaveTile name={invoice.invoice_number} saved={false} background="var(--tea-accent-sub)" savedColor="var(--tea-gold)" mark={dayOf(invoice.created_at)} caption="Unpaid" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-display text-ui-18 font-medium leading-tight text-tea-text">{invoice.customer_name || 'No name'}</span>
-              <span className="block truncate font-body text-ui-13 italic text-tea-text-sec">{invoice.invoice_number}</span>
+            <span className="block truncate font-body text-ui-13 italic text-tea-text-sec">{invoice.invoice_number}{invoice.quote_before_payment && invoice.shipping_cost_usd === null && ' · Before shipping'}</span>
             </span>
             <span className="flex h-9 shrink-0 items-center rounded-md border border-tea-border px-2.5 num text-ui-12 font-medium tabular-nums text-tea-text">{fmtShopPrice(invoice.total_usd)}</span>
           </button>
