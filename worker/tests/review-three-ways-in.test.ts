@@ -727,6 +727,21 @@ describe('tea spaces: the page and the host key, the same', () => {
   });
 });
 
+describe('the thank-you for a table: PUT /api/me/tables/:id/thanks, prepare_table_thanks', () => {
+  it('previews what will be saved, saves exactly that, and neither opens a link nor reaches another host\'s table', async () => {
+    db.sqlite.prepare(`UPDATE events SET event_date = ? WHERE id IN ('t-ana', 't-bo')`).run(new Date(Date.now() - 2 * 86400000).toISOString());
+    const said = { table_id: 't-ana', came: [{ name: 'Mei', phone: '+62811222333' }], teas: [{ name: 'Morning shou' }], words: 'Thank you.' };
+    const preview = await call(anaKey, 'prepare_table_thanks', said);
+    expect(JSON.stringify(preview)).toContain('tea_by_name');
+    expect(count(`SELECT COUNT(*) AS n FROM event_attendees WHERE event_id = 't-ana'`)).toBe(0);
+    const saved = await call(anaKey, 'prepare_table_thanks', { confirm: preview.confirmation_token });
+    expect(saved).toMatchObject({ committed: true, table_page: { note: 'Thank you.', teas: [{ name: 'Morning shou' }] } });
+    expect(count(`SELECT COUNT(*) AS n FROM event_attendees WHERE event_id = 't-ana' AND attended = 1`)).toBe(1);
+    expect(count('SELECT COUNT(*) AS n FROM table_thanks')).toBe(0);
+    expect((await call(anaKey, 'prepare_table_thanks', { ...said, table_id: 't-bo' })).error).toBe('table_not_found');
+  });
+});
+
 // ── The table of ways in ────────────────────────────────────────────────────
 
 describe('actions with an empty cell in the table', () => {
@@ -740,6 +755,7 @@ describe('actions with an empty cell in the table', () => {
     const wanted: Record<string, string> = {
       'PUT /api/me/tables/:id (door, seats, area)': 'change_my_table',
       'PUT /api/me/tables/:id/came': 'mark_who_came',
+      'PUT /api/me/tables/:id/thanks': 'prepare_table_thanks',
       'POST /api/me/tables/:id/guests/:id/thanks-link': 'get_guest_thanks_link',
       'POST /api/me/tables/:id/guest-book/:id/review': 'review_guest_book',
       'PUT /api/me/tables/:id/way': 'set_table_way',

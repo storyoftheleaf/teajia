@@ -139,7 +139,7 @@ const PHONE_KEPT_FOR = new Set(['confirmed', 'requested', 'waitlist']);
 /** The guests of one of the host's tables, for the host only. Never the guest's private link. */
 export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable, 'id' | 'account_id'>): Promise<HostTableGuest[]> {
   const { results } = await db.prepare(`
-    SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent,
+    SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent, source,
            CASE WHEN status = 'waitlist' AND claim_expires_at IS NOT NULL AND datetime(claim_expires_at) > datetime('now')
                 THEN claim_expires_at END AS offer_until,
            offer_lapsed_at, asked_again_at, asked_again_note
@@ -161,8 +161,9 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     // The seat form's "Please, no photographs of me" (H10) sends photo_consent
     // false, stored as 0; a guest who said nothing is stored NULL since H5
     // (seatRequest.photoConsentValue), so only a real no reads as one. Seats
-    // taken before H5 kept 0 for silence and were not rewritten.
-    no_photographs: row.photo_consent === 0,
+    // taken before H5 kept 0 for silence and were not rewritten. A
+    // guest the host added by hand was never asked: the column's own 0 is not a no.
+    no_photographs: row.photo_consent === 0 && row.source !== 'host_added',
     offer_until: typeof row.offer_until === 'string' ? row.offer_until : null,
     offer_lapsed: row.status === 'waitlist' && typeof row.offer_lapsed_at === 'string',
     asked_again: typeof row.asked_again_at === 'string',
