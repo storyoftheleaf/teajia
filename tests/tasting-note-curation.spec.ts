@@ -1,4 +1,5 @@
 import { expect, tapFloor, test, type Page } from './fixtures';
+import { tabAboveBar } from './shared/tab-clearance';
 
 test.use({ serviceWorkers: 'block' });
 
@@ -176,6 +177,15 @@ async function setup(page: Page, { failStar = false }: { failStar?: boolean } = 
   });
   return { journal: () => journal, placements, offer: () => offer, clearDescriptors: () => { showDescriptors = false; } };
 }
+
+test('Tab keeps the last Guest notes action above the bottom bar', async ({ page }) => {
+  await setup(page);
+  await page.setViewportSize({ width: 320, height: 1000 });
+  await page.goto(reviewedPath);
+  await expect(page.getByText('No excerpts are waiting for review.')).toBeVisible();
+  await tabAboveBar(page, page.getByRole('button', { name: 'Passed', exact: true }),
+    page.getByRole('button', { name: 'Read every note with its rating' }));
+});
 
 test('Publish leads to Guest notes on a narrow phone and marks the current screen', async ({ page, isMobile }) => {
   await setup(page);

@@ -165,7 +165,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
   }
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
+    <div className="fit-sheet h-full flex flex-col overflow-y-auto bg-tea-bg">
       <div className="flex-shrink-0 px-4 md:px-6 lg:px-10">
         <PageTop
           room
@@ -208,7 +208,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="fit-sheet-body flex-1">
         {!scope.ready || isLoading ? (
           <div className="flex items-center justify-center h-40 text-tea-text-dim text-sm gap-2">
             <Loader2 size={16} className="animate-spin" />

@@ -181,7 +181,7 @@ export default function SignInPage() {
   };
 
   return (
-    <div className={`w-full max-w-sm mx-auto px-5 ${keeping ? 'pt-4' : 'pt-6'} sm:pt-10 pb-nav-gap`}>
+    <div className={`w-full max-w-sm mx-auto px-5 ${keeping ? 'pt-4' : 'pt-6'} sm:pt-10 pb-nav-gap auth-page`}>
       {keeping ? <KeepTeaserHead keeping={keeping} className="mb-3" /> : (
       <header className="mb-5">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Sign in</h1>

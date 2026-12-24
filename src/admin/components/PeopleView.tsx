@@ -60,7 +60,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
   if (movedTo) return <Navigate to={movedTo} replace />;
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
+    <div className="fit-sheet h-full flex flex-col overflow-y-auto bg-tea-bg">
       <div className="mx-auto w-full max-w-7xl flex-shrink-0 px-4 md:px-6 lg:px-10">
         <PageTop
           room
@@ -70,7 +70,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
         />
       </div>
 
-      <div className="flex-1 overflow-auto min-h-0">
+      <div className="fit-sheet-body flex-1">
         {activeTab === 'customers' && <CustomersView />}
         {activeTab === 'sources' && canSeeSources && <SourcesView />}
         {activeTab === 'tags' && <ContactTagsView embedded />}

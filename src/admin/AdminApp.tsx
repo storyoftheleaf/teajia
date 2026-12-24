@@ -509,7 +509,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
         <AdminHistoryBar />
         <ManageRoomTabs />
 
-        <div className={`flex-1 relative min-h-0 ${isOnInventory || isOnCapture || isOnIntake ? 'overflow-hidden' : 'overflow-y-auto pb-[calc(56px+env(safe-area-inset-bottom,0px))] lg:pb-0'}`}>
+        <div className={`flex-1 relative min-h-0 ${isOnInventory || isOnCapture || isOnIntake ? 'overflow-hidden' : 'overflow-y-auto pb-nav scroll-pb-nav'}`}>
           <Routes>
               <Route path="/" element={null} />
               <Route path="home" element={<Navigate to={carryQuery("../compass", location.search)} replace />} />

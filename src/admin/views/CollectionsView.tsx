@@ -93,7 +93,7 @@ export const CollectionsView: React.FC = () => {
   const refreshSpinning = isRefetching || inboundQuery.isRefetching;
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
+    <div className="fit-sheet h-full flex flex-col overflow-y-auto bg-tea-bg">
       <div className="mx-auto w-full max-w-3xl flex-shrink-0 px-4 md:px-6">
         {/* One row of tabs: this shop's own by where they stand, then what other shops sent. */}
         <PageTop
@@ -135,7 +135,7 @@ export const CollectionsView: React.FC = () => {
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto pb-nav-gap-lg">
+      <div className="fit-sheet-body flex-1 pb-8">
         <div className="max-w-3xl mx-auto w-full px-4 md:px-6 py-6">
           {mode === 'inbound' ? (
             inboundQuery.isLoading ? (

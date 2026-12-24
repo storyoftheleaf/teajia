@@ -240,6 +240,8 @@ Never write `/signin?returnTo=...` by hand.
 |---|---|---|
 | Back at the top left of a page (Your Table's pages, an order, a sample, a table card) | `PageBack` (`fallback` for a page opened straight from a link; `onBack` only when the page closes a step of its own) | `src/components/shared/PageBack.tsx` |
 | The browser tab's name | a public page names itself (`Helmet` or `useHeldTitle`); a page of Your Table is one line in `PAGES` of `tabTitle`; a Manage room takes its word from `manageNav.ts` | `src/lib/tabTitle.ts` |
+| A list that loses its rows under a tall header | Use `fit-sheet` on the scrolling column and `fit-sheet-body` on the list. When short, the header and content scroll together. | `src/styles/tokens.css`, `src/admin/views/MagazineView.tsx` |
+| Keyboard focus above the phone bar | The document clears the bar automatically. Use `pb-nav scroll-pb-nav` when a page scrolls in a separate container. | `src/styles/card-utilities.css` |
 | The words on the rail and the bottom bar | `navSections` (ask Adrian before changing) | `src/components/navSections.ts` |
 | Manage rooms | `manageNav` | `src/components/manageNav.ts` |
 | A page whose own background runs edge to edge past main's side buffer (Adrian, 2026-12-19), and the buffer itself | `page-bleed` on the page's outer box; `main-pad` / `main-pad-desk` on main (`--main-pad-x`); `PageHeader` already bleeds | `src/styles/card-utilities.css` |
