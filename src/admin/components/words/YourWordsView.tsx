@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft } from 'lucide-react';
 import { BottomSheet } from '../../../components/shared/BottomSheet';
+import { Button } from '../../../components/shared/Button';
 import { CapsTabs } from '../../../components/shared/CapsTabs';
 import { HighlightText } from '../../../components/shared/HighlightText';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
@@ -87,22 +88,6 @@ export function YourWordsView() {
     catch { change(piece.id, { practical: piece.practical }); showToast('That did not save. Try again.', 'error'); }
   };
 
-  // New notes are sorted once, while the page is open. If the reader is away they stay among the words.
-  const sorted = useRef(false);
-  const unsorted = teas?.some(item => item.pieces.some(piece => piece.noteId && piece.practical === null));
-  useEffect(() => {
-    if (!unsorted || sorted.current) return;
-    sorted.current = true;
-    void (async () => {
-      for (let round = 0; round < 5; round += 1) {
-        const done = await yourWordsApi.sort();
-        showNotesPractical(done.practical, true);
-        if (done.sorted.length < 100) break;
-      }
-      await queryClient.invalidateQueries({ queryKey });
-    })().catch(() => {});
-  }, [unsorted, queryClient, queryKey]);
-
   const [sought, setSought] = useState<{ tea: string; quote: string } | null>(null);
   const reading = useRef<HTMLDivElement>(null);
   const openLine = (teaId: string, quote: string) => {
@@ -128,6 +113,35 @@ export function YourWordsView() {
   }[tab.id];
   const unavailable = read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : null;
   const retry = read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>;
+  // Reading a tea never sends it to a provider. Only the batch counted beside
+  // the button can be sorted, even if more notes arrive before the request.
+  const [sortingTea, setSortingTea] = useState<string | null>(null);
+  const toSort = !unavailable && tab.id === 'all' && (tea?.productId || tea?.sampleId)
+    ? pieces.flatMap(piece => piece.noteId && piece.practical === null ? [piece.noteId] : []).slice(0, 100)
+    : [];
+  const sortNotes = async () => {
+    if (!tea || !accountId || !userId || sortingTea || !toSort.length) return;
+    const stillHere = () => {
+      const state = useAppStore.getState();
+      return state.activeAccountId === accountId && state.activeUserId === userId;
+    };
+    setSortingTea(tea.id);
+    try {
+      const { sorted, practical } = await yourWordsApi.sort(tea.id, toSort, { accountId, userId });
+      if (!stillHere()) return;
+      if (practical.length) showNotesPractical(practical, true);
+      await queryClient.invalidateQueries({ queryKey });
+      if (!stillHere()) return;
+      if (!sorted.length) showToast('These notes changed. Check the updated list.');
+      else if (practical.length) showToast(`Moved ${practical.length} ${practical.length === 1 ? 'note' : 'notes'} to Practical.`, 'success');
+      else showToast(sorted.length === 1 ? '1 note sorted.' : `${sorted.length} notes sorted.`, 'success');
+    } catch {
+      if (stillHere()) showToast('Could not sort these notes. Try again.', 'error');
+    } finally {
+      setSortingTea(null);
+    }
+  };
+
   const anyPractical = teas?.some(item => item.pieces.some(piece => piece.practical));
   const tabs = <CapsTabs compact ariaLabel="Which words" active={tab.id} onChange={id => setShow(id === 'all' ? null : id)}
     tabs={TABS.filter(({ id }) => id !== 'practical' || anyPractical || tab.id === id).map(({ id, label }) => ({ id, label }))} />;
@@ -163,6 +177,15 @@ export function YourWordsView() {
       {tea && <article className="your-words__body">
         <h1>{tea.productId ? <Link to={`/admin/stock?panel=${encodeURIComponent(tea.productId)}`}>{tea.name}</Link> : tea.name}</h1>
         <p className="your-words__count" role="status">{!pieces.length ? emptyTea : pieces.length === 1 ? '1 entry' : `${pieces.length} entries`}</p>
+        {toSort.length > 0 && <div className="mb-4">
+          <Button variant="quiet" size="sm" type="button" className="tap-target" aria-describedby="sort-notes-info"
+            disabled={sortingTea !== null} onClick={() => void sortNotes()}>
+            {sortingTea === tea.id ? 'Sorting…' : 'Sort notes with AI'}
+          </Button>
+          <p id="sort-notes-info" className="mt-1 text-ui-13 text-tea-text-sec">
+            Sends {toSort.length} {toSort.length === 1 ? 'note excerpt' : 'note excerpts'} from this tea to Anthropic.
+          </p>
+        </div>}
         {pieces.map(piece => <section key={piece.id} id={`words-${piece.id}`}>
           <div className="your-words__meta">
             <span>{[piece.at && noteDay(piece.at), HOW[piece.how]].filter(Boolean).join(' · ')}</span>

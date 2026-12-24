@@ -149,6 +149,67 @@ test.describe('Manage search history', () => {
     expect(await page.locator('.your-words__read').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
 
+  test('AI sorting waits for a tap and stays on the tea being read', async ({ page }) => {
+    const note = (id: string, text: string, practical: boolean | null = null) =>
+      ({ id: 'note:' + id, noteId: id, text, how: 'typed', practical, marks: [] });
+    const first = note('a', 'Check the label');
+    const teas = [
+      { id: 'moon', productId: 'moon', name: 'Moonlight White', pieces: [first, note('b', 'Honey', false)] },
+      { id: 'silver', productId: 'silver', name: 'Silver Needle', pieces: [note('c', 'A trace of pine')] },
+    ];
+    const sent: unknown[] = [];
+    await page.route('**/api/your-words', route => route.fulfill({ json: { teas } }));
+    await page.route('**/api/your-words/*', route => {
+      const request = route.request();
+      sent.push([new URL(request.url()).pathname, request.postDataJSON()]);
+      if (sent.length === 1) return route.fulfill({ status: 502, json: { error: 'Unavailable' } });
+      first.practical = true;
+      return route.fulfill({ json: { sorted: ['a'], practical: ['a'] } });
+    });
+    await page.goto('/admin/stock/words');
+    await page.getByRole('button', { name: /^Moonlight White/ }).click();
+    await expect(page.getByText('Check the label')).toBeVisible();
+    expect(sent).toEqual([]);
+    const sort = page.getByRole('button', { name: 'Sort notes with AI' });
+    await expect(sort).toHaveAccessibleDescription('Sends 1 note excerpt from this tea to Anthropic.');
+    await sort.click();
+    await expect(page.getByText('Could not sort these notes. Try again.')).toBeVisible();
+    const wanted = ['/api/your-words/sort-tea', { tea: 'moon', note_ids: ['a'] }];
+    expect(sent).toEqual([wanted]);
+    await sort.click();
+    await expect(sort).toHaveCount(0);
+    await expect(page.getByText('Honey', { exact: true })).toBeVisible();
+    await page.getByRole('group', { name: 'Which words' }).getByRole('button', { name: 'Practical' }).click();
+    await expect(page.getByText('Check the label')).toBeVisible();
+    await page.goto('/admin/stock/words?tea=silver');
+    await expect(page.getByText('A trace of pine')).toBeVisible();
+    await expect(sort).toBeVisible();
+    expect(sent).toEqual([wanted, wanted]);
+  });
+
+  test('sorting a sample sends one displayed batch, with no automatic follow-up', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    const pieces = Array.from({ length: 101 }, (_, i) => ({
+      id: 'note:' + i, noteId: String(i), text: 'Tea note ' + i, how: 'voice', practical: null as boolean | null, marks: [],
+    }));
+    const tea = { id: 'sample:white', sampleId: 'white', name: 'White sample', pieces };
+    const sent: unknown[] = [];
+    await page.route('**/api/your-words', route => route.fulfill({ json: { teas: [tea] } }));
+    await page.route('**/api/your-words/*', route => {
+      sent.push(route.request().postDataJSON());
+      const batch = pieces.slice(0, 100);
+      batch.forEach(piece => { piece.practical = false; });
+      return route.fulfill({ json: { sorted: batch.map(piece => piece.noteId), practical: [] } });
+    });
+    await page.goto('/admin/stock/words?tea=sample%3Awhite');
+    const sort = page.getByRole('button', { name: 'Sort notes with AI' });
+    await expect(sort).toHaveAccessibleDescription('Sends 100 note excerpts from this tea to Anthropic.');
+    await expect(sort).toBeInViewport({ ratio: 1 });
+    await sort.press('Enter');
+    await expect(sort).toHaveAccessibleDescription('Sends 1 note excerpt from this tea to Anthropic.');
+    expect(sent).toEqual([{ tea: tea.id, note_ids: pieces.slice(0, 100).map(piece => piece.noteId) }]);
+  });
+
   test('a missing or interrupted words link can never open the first tea instead', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     let interrupted = true;
