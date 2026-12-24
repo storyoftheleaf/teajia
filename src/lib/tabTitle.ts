@@ -5,7 +5,7 @@
  * section's name. Manage's words come from its own room list (manageNav.ts).
  */
 import type { Section } from '../types';
-import { buildManageItems, isManagePathActive, roomTabs } from '../components/manageNav';
+import { buildManageItems, isManagePathActive, roomPages } from '../components/manageNav';
 import { sectionTitle } from './siteMeta';
 
 const PAGES: Record<string, string> = {
@@ -36,7 +36,7 @@ const MANAGE_PAGES: Record<string, string> = {
 
 const EVERY_ROOM = buildManageItems({
   hasCatalog: true, hasSell: true, hasPublish: true, hasStock: true, isAdmin: true, isOwnerTier: true, platformRole: null,
-}).flatMap(room => [...roomTabs(room).slice(1), { id: room.id, path: room.path, label: room.label }]);
+}).flatMap(roomPages);
 
 function named(pages: Record<string, string>, pathname: string): string | undefined {
   const path = Object.keys(pages)

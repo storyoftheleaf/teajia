@@ -28402,12 +28402,15 @@ const handleListSessions: Handler = async (request, env) => {
   const limit = Math.min(100, parseInt(url.searchParams.get('limit') || '50', 10));
 
   let query = `
-    SELECT s.id, s.title, s.status, s.created_at, s.completed_at, s.created_by_user_id,
+    SELECT s.id, s.title, s.status, s.created_at, s.completed_at, s.created_by_user_id, s.event_id,
+           (SELECT j.code FROM tasting_join_codes j
+             WHERE j.session_id = s.id AND s.status = 'active' AND j.revoked_at IS NULL AND j.expires_at > ?
+             ORDER BY j.created_at DESC LIMIT 1) AS join_code,
            (SELECT COUNT(*) FROM tasting_session_members m WHERE m.session_id = s.id) AS member_count,
            (SELECT COUNT(*) FROM tasting_session_teas t WHERE t.session_id = s.id) AS tea_count
     FROM tasting_sessions s
     WHERE s.account_id = ?`;
-  const binds: any[] = [accountId];
+  const binds: any[] = [new Date().toISOString(), accountId];
   if (status === 'active' || status === 'completed') {
     query += ' AND s.status = ?';
     binds.push(status);

@@ -105,11 +105,11 @@ export function TastingControlRoom() {
       <header className="shrink-0 px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto h-16 flex items-end pb-3 gap-3">
         <button
           type="button"
-          onClick={() => navigate('/admin/tasting-events')}
+          onClick={() => navigate('/admin/events')}
           className="text-tea-text-sec hover:text-tea-text inline-flex items-center gap-1 tap-target -ml-1"
         >
           <ChevronLeft size={16} aria-hidden="true" />
-          <span className="text-ui-13">Tasting events</span>
+          <span className="text-ui-13">Sessions</span>
         </button>
         <div className="flex-1 min-w-0 flex items-baseline gap-3 justify-end">
           <h1 className="h2 text-tea-text truncate" aria-busy={isLoading}>

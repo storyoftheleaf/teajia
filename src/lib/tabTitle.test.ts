@@ -11,7 +11,7 @@ describe('tabTitle', () => {
 
   it('names a Manage page by the word its room or tab carries', () => {
     expect(tabTitle('/admin/stock', '', 'HOME')).toBe('Stock · Manage · Teajia');
-    expect(tabTitle('/admin/venues', '', 'HOME')).toBe('Venues · Manage · Teajia');
+    expect(tabTitle('/admin/venues', '', 'HOME')).toBe('Places · Manage · Teajia');
     expect(tabTitle('/admin/events/123', '', 'HOME')).toBe('Sessions · Manage · Teajia');
     expect(tabTitle('/admin/network', '?tab=catalog', 'HOME')).toBe('Network · Manage · Teajia');
     expect(tabTitle('/admin/nowhere', '', 'HOME')).toBe('Manage · Teajia');

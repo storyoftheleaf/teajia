@@ -38,3 +38,6 @@ export const STATUS_PILL_VARIANTS: Record<StatusPillVariant, string> = {
 
 export const STATUS_PILL_BASE =
   'inline-flex items-center px-2 py-0.5 rounded-full text-ui-9 uppercase font-sans tracking-caps';
+
+/** The pill a table's or tasting's state wears; anything else is a draft. */
+export const SESSION_STATUS_PILL: Record<string, StatusPillVariant> = { active: 'active', open: 'active', completed: 'success', archived: 'archived', closed: 'archived' };
