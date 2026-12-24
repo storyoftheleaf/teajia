@@ -339,6 +339,41 @@ test('a long collection picker shows a failed add and the newly checked collecti
   await expect(picker.getByRole('alert')).toHaveCount(0);
 });
 
+test('a collection made during a failed list refresh stays confirmed without a second creation', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const title = 'Late spring teas';
+  let creates = 0;
+  let offline = true;
+  await page.route('**/api/me/collections**', route => {
+    if (route.request().method() === 'POST') {
+      creates++;
+      return route.fulfill({ status: 201, json: { id: 'made', slug: 'spring', item_count: 1, left_out: 0 } });
+    }
+    if (creates && offline) return route.fulfill({ status: 503, json: { error: 'Connection interrupted' } });
+    return route.fulfill({ json: { collections: creates ? [{
+      id: 'made', title, source: 'made', product_ids: ['tea-1'],
+    }] : [] } });
+  });
+  await page.goto('/shop');
+  await page.getByRole('button', { name: 'Keep Moonlight White', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to a collection' }).click();
+  const picker = page.getByTestId('save-picker');
+  await picker.getByRole('menuitem', { name: 'New collection' }).click();
+  await picker.getByRole('textbox', { name: 'Collection name' }).fill(title);
+  await picker.getByRole('button', { name: 'Make', exact: true }).click();
+  const refresh = picker.getByRole('button', { name: 'Refresh list' });
+  await expect(refresh).toBeInViewport({ ratio: 0.99 });
+  await expect(picker.getByRole('status')).toContainText('“Late spring teas” was created.');
+  offline = false;
+  await refresh.click();
+  await expect(picker.getByRole('menuitemcheckbox', { name: title })).toHaveAttribute('aria-checked', 'true');
+  await expect(refresh).toHaveCount(0);
+  expect(creates).toBe(1);
+});
+
 test('the desktop collection menu stays in reach when a long list loads after it opens', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1280, height: 768 });
   const teas = Array.from({ length: 15 }, (_, i) => ({ ...PRODUCTS[0], id: 'tea-' + i, product_name: 'Moonlight White ' + i }));

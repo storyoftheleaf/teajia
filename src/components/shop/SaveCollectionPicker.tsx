@@ -8,7 +8,7 @@ import { authPagePath } from '../../lib/authNavigation';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { useAppStore } from '../../lib/store';
 import { addToMadeCollection, makeCollection, removeFromMadeCollection } from '../../lib/madeCollectionsApi';
-import { MY_COLLECTIONS_KEY, useCollectionOwner, useMyCollections } from '../../hooks/useMyCollections';
+import { MY_COLLECTIONS_KEY, useCollectionOwner, useCollectionShelf } from '../../hooks/useMyCollections';
 import type { SavedCollectionRow } from '../../types';
 import { createHold } from './holdPress';
 import { afterSaveTap, clearSaveNote, useSaveNote } from './saveNote';
@@ -47,7 +47,7 @@ const CAPS = 'text-ui-10 uppercase tracking-[0.18em]';
 export const SaveCollectionPicker: React.FC<{ productId?: string; name?: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name = '', children }) => {
   const owner = useCollectionOwner();
   if (!productId || !owner) return <>{children(NO_HOLD)}</>;
-  return <Picker productId={productId} name={name}>{children}</Picker>;
+  return <Picker key={owner} productId={productId} name={name}>{children}</Picker>;
 };
 
 const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name, children }) => {
@@ -162,10 +162,11 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
 export const CollectButton: React.FC<{ productId: string; name: string; kept: boolean; onShare: () => void; shareCopied: boolean; className: string; children: React.ReactNode }> = ({ productId, name, kept, onShare, shareCopied, className, children }) => {
   const [open, setOpen] = useState(false);
   const wide = useIsWide();
-  const signedIn = useCollectionOwner() !== null;
+  const owner = useCollectionOwner();
+  const signedIn = owner !== null;
   // Drawn once first asked for: nothing of the list is on the page (or in a server render) before.
   const [asked, setAsked] = useState(false);
-  const list = <PickerRows productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
+  const list = <PickerRows key={owner} productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
   const toggle = () => { setAsked(true); setOpen(value => !value); };
   if (wide) return (
     <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={open} onOpenChange={setOpen} trigger={menu => (
@@ -202,13 +203,21 @@ const revealResult = (node: HTMLElement | null) => node?.scrollIntoView({ block:
 const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: boolean; share?: { onShare: () => void; copied: boolean } }> = ({ productId, close, signedIn = true, share }) => {
   const queryClient = useQueryClient();
   const wide = useIsWide();
-  const made = useMyCollections().filter(row => row.source === 'made');
+  const shelf = useCollectionShelf();
+  const made = shelf.rows.filter(row => row.source === 'made');
   const liked = useAppStore(state => state.favoriteTeas.includes(productId));
   const toggleLike = useAppStore(state => state.toggleFavoriteTea);
   const [busy, setBusy] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);
   const [title, setTitle] = useState('');
-  const [feedback, setFeedback] = useState<{ id: string; error?: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ id: string; error?: string; confirmed?: string; included?: boolean } | null>(null);
+  // A successful write and the following read have separate outcomes. If the
+  // shelf still looks unchanged, offer only a read for the confirmed action.
+  const changed = made.find(row => row.id === feedback?.id);
+  const awaitingUpdate = Boolean(feedback?.confirmed && (!changed || Boolean(changed.product_ids?.includes(productId)) !== feedback.included));
+  useEffect(() => {
+    if (feedback?.confirmed && !awaitingUpdate) setFeedback(null);
+  }, [feedback, awaitingUpdate]);
 
   const keep = () => {
     const state = useAppStore.getState();
@@ -229,21 +238,24 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
       setBusy(null);
     }
   };
-  const toggle = (row: SavedCollectionRow) => {
-    const inIt = row.product_ids?.includes(productId) ?? false;
+  const toggle = async (row: SavedCollectionRow, inIt: boolean) => {
     if (!inIt) keep();
-    void run(row.id, () => (inIt ? removeFromMadeCollection(row.id, productId) : addToMadeCollection(row.id, productId)), row.slug);
+    const updated = await run(row.id, () => (inIt ? removeFromMadeCollection(row.id, productId) : addToMadeCollection(row.id, productId)), row.slug);
+    if (updated) setFeedback({
+      id: row.id, included: !inIt,
+      confirmed: inIt ? `Removed from “${row.title}”.` : `Added to “${row.title}”.`,
+    });
   };
   const makeNew = async (event: React.FormEvent) => {
     event.preventDefault();
     const name = title.trim();
-    if (!name) return;
+    if (!name || busy !== null) return;
     keep();
     const created = await run('new', () => makeCollection({ title: name, product_ids: [productId] }));
     if (created) {
       setNaming(false);
       setTitle('');
-      setFeedback({ id: created.id });
+      setFeedback({ id: created.id, included: true, confirmed: `“${name}” was created.` });
     }
   };
 
@@ -267,10 +279,11 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
         </button>
       </div>
       {made.map(row => {
-        const inIt = row.product_ids?.includes(productId) ?? false;
+        const inIt = awaitingUpdate && feedback?.id === row.id
+          ? Boolean(feedback.included) : row.product_ids?.includes(productId) ?? false;
         return (
           <div key={row.id} ref={feedback?.id === row.id && !feedback.error ? revealResult : undefined} className={`${line} flex-wrap`}>
-            <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={pick}>
+            <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => void toggle(row, inIt)} className={pick}>
               <span className={name(inIt)}>{row.title}</span>
               {mark(inIt)}
             </button>
@@ -310,6 +323,16 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
         </button>
       )}
       {failure('new')}
+      {signedIn && !busy && (shelf.isError || awaitingUpdate) && (
+        <div ref={revealResult} className={`${line} justify-between py-1`}>
+          <span role="status" className="min-w-0 break-words text-balance text-ui-13 text-tea-text-sec">
+            {awaitingUpdate ? feedback?.confirmed : 'Collections couldn’t be refreshed.'}
+          </span>
+          <Button type="button" variant="quiet" disabled={shelf.isFetching} className="shrink-0" onClick={() => void shelf.refetch()}>
+            Refresh list
+          </Button>
+        </div>
+      )}
       {signedIn && <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
         Your collections
         <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />
