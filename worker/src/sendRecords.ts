@@ -309,6 +309,12 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
   const opened = teaOpenCounts(signals);
 
   let subtotal = 0;
+  // Two packs of one tea are two lines and one word: it is shown once.
+  const takeWords = (key: string) => {
+    const said = words[key] ?? null;
+    delete words[key];
+    return said;
+  };
   const teas: SendTea[] = teaLines.map(line => {
     const quantity = num(line.quantity) ?? 0;
     const price = num(line.price_at_sale) ?? 0;
@@ -324,7 +330,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
       saved_by: pid ? saved.get(pid) ?? [] : [],
       tasted_by: pid ? tasted.get(pid) ?? [] : [],
       ordered: true,
-      said: words[orderTeaKey({ product_id: pid, name: String(line.custom_name || line.product_name || 'Tea').trim() })] ?? null,
+      said: takeWords(orderTeaKey({ product_id: pid, name: String(line.custom_name || line.product_name || 'Tea').trim() })),
     };
   });
   const discountUsd = discountLine ? money(-(num(discountLine.quantity) ?? 0) * (num(discountLine.price_at_sale) ?? 0)) : 0;

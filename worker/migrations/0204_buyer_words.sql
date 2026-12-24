@@ -3,9 +3,9 @@
 -- One word per tea on an invoice; writing again replaces it, and seen_at is
 -- the shop's look at it. One new table; no existing row is read or changed.
 CREATE TABLE IF NOT EXISTS buyer_words (
-  invoice_id TEXT NOT NULL REFERENCES invoices(id),
+  invoice_id TEXT NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
   tea        TEXT NOT NULL,
-  account_id TEXT NOT NULL REFERENCES accounts(id),
+  account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
   words      TEXT NOT NULL,
   said_at    TEXT NOT NULL,
   seen_at    TEXT,

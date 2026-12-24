@@ -6,11 +6,11 @@ import { PaymentChooser } from '../components/profile/PaymentChooser';
 import { PayInvoiceTeas } from '../components/profile/PayInvoiceTeas';
 import { PayInvoiceGift } from '../components/profile/PayInvoiceGift';
 import { PayInvoiceAfter, PayInvoiceSend, invoiceJoinPath, invoiceKeepTeas, useInvoiceKeep } from '../components/profile/PayInvoiceGuide';
-import { invoiceDay } from '../components/profile/invoiceDay';
 import { PayInvoiceDiscount } from '../components/profile/PayInvoiceDiscount';
 import { Button } from '../components/shared/Button';
 import { MarkPaidButton } from '../components/shared/MarkPaidButton';
 import { sentInvoicePath } from '../lib/sentPaths';
+import { stampDay } from '../lib/serverStamp';
 import { useStepParam } from '../hooks/useStepParam';
 import { useReturnPlace } from '../hooks/useReturnPlace';
 import type { InventoryItem } from '../types';
@@ -314,8 +314,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     const joinTeaser = { from: access.contributor.display_name, teas: invoiceKeepTeas(invoiceLines) };
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
-    const invoiceDate = invoiceDay(access.invoice?.date);
-    const sentDay = invoiceDay(access.invoice?.sent?.at);
+    const invoiceDate = stampDay(access.invoice?.date);
+    const sentDay = stampDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     const joinPath = (mode: 'signup' | 'signin', productId?: string) => navigate(invoiceJoinPath(joinTeaser, mode, productId));

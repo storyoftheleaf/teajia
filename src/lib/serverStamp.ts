@@ -27,9 +27,9 @@ function readDay(value: string | number | Date | null | undefined): Date | null 
   return date && !Number.isNaN(date.getTime()) ? date : null;
 }
 
-/** How the site writes a day: "Dec 23, 2026". Empty when there is none. */
-export function stampDay(value: string | number | Date | null | undefined): string {
-  return readDay(value)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) ?? '';
+/** How the site writes a day: "Dec 23, 2026", or "Dec 23" with `year: false`. Empty when there is none. */
+export function stampDay(value: string | number | Date | null | undefined, { year = true }: { year?: boolean } = {}): string {
+  return readDay(value)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year ? { year: 'numeric' as const } : {}) }) ?? '';
 }
 
 /** How the site writes a day with its hour: "Dec 23, 2026, 10:16 AM". */

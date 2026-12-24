@@ -5,7 +5,7 @@ vi.mock('../../lib/api', () => ({ api: { people: { sayOnPayLink: vi.fn() } } }))
 
 import type { InventoryItem } from '../../types';
 import { InvoiceParcel, parcelTeas, type InvoiceParcelProps } from './InvoiceParcel';
-import { invoiceDay } from './invoiceDay';
+import { stampDay } from '../../lib/serverStamp';
 
 const row = (id: string, quantity: number, shop: Partial<InventoryItem> | null = {}, line: object = {}) => ({
   id: `${id}-${quantity}`,
@@ -29,6 +29,7 @@ describe('a sent order on its own link', () => {
   it('gives no price for a tea that is gone, short, unlisted or a pot', () => {
     expect(parcelTeas([row('a', 50, { stock_g: 0 })])[0]).toMatchObject({ gone: true, sold: false, againUsd: null });
     expect(parcelTeas([row('b', 100, { stock_g: 60 })])[0]).toMatchObject({ gone: false, sold: true, againUsd: null });
+    expect(parcelTeas([row('p', 50, { ordersPaused: true })])[0]).toMatchObject({ gone: false, sold: false, againUsd: null });
     expect(parcelTeas([row('c', 50, null)])[0]).toMatchObject({ gone: false, sold: false, againUsd: null });
     expect(parcelTeas([row('d', 1, null, { unit: 'piece', type: 'Teaware' })])[0]).toMatchObject({ gone: false, againUsd: null });
   });
@@ -54,8 +55,8 @@ describe('a sent order on its own link', () => {
   });
 
   it('reads a plain day as that day', () => {
-    expect(invoiceDay('2026-12-08', true)).toBe('Dec 8');
-    expect(invoiceDay('rubbish')).toBeNull();
-    expect(invoiceDay(null)).toBeNull();
+    expect(stampDay('2026-12-08', { year: false })).toBe('Dec 8');
+    expect(stampDay('rubbish')).toBe('');
+    expect(stampDay(null)).toBe('');
   });
 });

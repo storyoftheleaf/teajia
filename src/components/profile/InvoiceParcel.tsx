@@ -1,14 +1,15 @@
 import { useState, type ReactNode } from 'react';
-import { moreOfTeaMessage, orderTeaKey, sameOrderMessage } from '../../../shared/orderAgain';
+import { againAmount, moreOfTeaMessage, orderTeaKey, sameOrderMessage } from '../../../shared/orderAgain';
 import type { InventoryItem } from '../../types';
 import { api } from '../../lib/api';
 import { resolveContactChannels } from '../../lib/contact';
+import { stampDay } from '../../lib/serverStamp';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { countWord } from '../people/profileFormat';
 import { Button } from '../shared/Button';
 import { TeaCup } from '../TeaCupIcon';
-import { invoiceDay } from './invoiceDay';
+import { invoiceTeaTotals } from './PayInvoiceGuide';
 import type { PayAccessResponse, PayLinkTeaLine } from './types';
 
 const BOX = 'border border-[color:var(--tea-keyline)] bg-tea-surface';
@@ -42,22 +43,20 @@ interface ParcelTea {
 }
 
 export function parcelTeas(rows: InvoiceParcelProps['rows']): ParcelTea[] {
-  const teas = new Map<string, ParcelTea & { shop?: InventoryItem }>();
-  for (const { id, line, shop } of rows) {
+  const shops = new Map(rows.map(row => [orderTeaKey(row.line), row.shop]));
+  const teas = invoiceTeaTotals(rows.map(row => row.line)).map(({ line, quantity }) => {
     const key = orderTeaKey(line);
-    const tea = teas.get(key);
-    if (tea) tea.quantity += line.quantity;
-    else teas.set(key, { key, id, name: shop?.name ?? line.name, quantity: line.quantity, unit: line.unit, image: line.image_url, productId: line.product_id, againUsd: null, sold: false, gone: false, shop });
-  }
-  return [...teas.values()].map(({ shop, ...tea }) => {
+    const shop = shops.get(key);
+    return { key, id: rows.find(row => row.line === line)!.id, name: shop?.name ?? line.name, quantity, unit: line.unit, image: line.image_url, productId: line.product_id, againUsd: null, sold: false, gone: false, shop };
+  });
+  return teas.map(({ shop, ...tea }): ParcelTea => {
     if (!shop || shop.category !== 'tea' || tea.unit !== 'g') return tea;
     const quote = teaPurchaseQuote(shop, tea.quantity);
+    // A tea being counted is not gone: it is asked for with no price.
     // Less on the shelf than last time is still a tea to ask for, without a price for an amount nobody can send.
-    return { ...tea, sold: !!quote, gone: !quote, againUsd: quote && quote.grams === tea.quantity ? quote.totalUsd : null };
+    return { ...tea, sold: !!quote, gone: !quote && !shop.ordersPaused, againUsd: quote && quote.grams === tea.quantity ? quote.totalUsd : null };
   });
 }
-
-const amountWords = (tea: Pick<ParcelTea, 'quantity' | 'unit'>) => tea.unit === 'g' ? `${tea.quantity} g` : `${tea.quantity} ${tea.quantity === 1 ? 'piece' : 'pieces'}`;
 
 function parcelTitle(rows: InvoiceParcelProps['rows'], count: number, buyer: string | null): string {
   const allTea = rows.every(row => row.line.type !== 'Teaware');
@@ -88,8 +87,8 @@ export function InvoiceParcel({ slug, token, invoice, buyer, seller, rows, forma
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start lg:gap-5">
         <div className="grid min-w-0 gap-4 lg:gap-5">
           <div className={`grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-3 ${BOX}`} data-testid="parcel-strip">
-            <Stage label="Paid" day={invoiceDay(invoice.paid_at ?? invoice.date, true)} />
-            <Stage label="Sent" day={invoiceDay(invoice.sent?.at, true)} note={invoice.sent?.tracking_number} />
+            <Stage label="Paid" day={stampDay(invoice.paid_at ?? invoice.date, { year: false })} />
+            <Stage label="Sent" day={stampDay(invoice.sent?.at, { year: false })} note={invoice.sent?.tracking_number} />
             <Arrived slug={slug} token={token} receivedAt={invoice.received_at ?? null} onChanged={onChanged} />
           </div>
           <ul className="m-0 grid list-none gap-4 p-0 lg:gap-5">
@@ -97,7 +96,7 @@ export function InvoiceParcel({ slug, token, invoice, buyer, seller, rows, forma
               // On the shelf, more of it is the shop's own page for the tea; otherwise it is a question to the shop.
               const ask = tea.sold ? null : write(moreOfTeaMessage(invoice.shop_name, order, tea, { soldOut: true }));
               return (
-                <li key={tea.key} data-testid="parcel-tea" className={`flex min-w-0 flex-col lg:flex-row ${BOX}`}>
+                <li key={`${tea.key}|${tea.unit}`} data-testid="parcel-tea" className={`flex min-w-0 flex-col lg:flex-row ${BOX}`}>
                   {tea.image && (
                     <img src={mediaUrl(tea.image)} alt="" loading="lazy"
                       className="aspect-[16/9] w-full border-b border-tea-border object-cover lg:aspect-square lg:w-[210px] lg:shrink-0 lg:self-stretch lg:border-b-0 lg:border-r" />
@@ -105,7 +104,7 @@ export function InvoiceParcel({ slug, token, invoice, buyer, seller, rows, forma
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
                       <h2 className="min-w-0 break-words font-display text-ui-22 font-medium leading-tight text-tea-text">{tea.name}</h2>
-                      <span className="num shrink-0 text-ui-14 text-tea-text-sec">{amountWords(tea)}</span>
+                      <span className="num shrink-0 text-ui-14 text-tea-text-sec">{againAmount(tea)}</span>
                     </div>
                     <Found slug={slug} token={token} tea={tea} seller={seller} said={invoice.words?.[tea.key] ?? ''} onChanged={onChanged} />
                     {(tea.sold || ask || (onTaste && tea.productId)) && (
@@ -150,7 +149,7 @@ function Stage({ label, day, note, children }: { label: string; day?: string | n
 function Arrived({ slug, token, receivedAt, onChanged }: { slug: string; token: string; receivedAt: string | null; onChanged: () => void }) {
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
   const [at, setAt] = useState(receivedAt);
-  const day = invoiceDay(at ?? receivedAt, true);
+  const day = stampDay(at ?? receivedAt, { year: false });
   if (day) return <Stage label="Arrived" day={day} />;
   const say = async () => {
     setState('sending');
@@ -171,6 +170,13 @@ function Found({ slug, token, tea, seller, said, onChanged }: { slug: string; to
   const [saved, setSaved] = useState(said);
   const [words, setWords] = useState(said);
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
+  // A later read of the link (another phone, say) replaces what is shown, never what is being typed.
+  const [read, setRead] = useState(said);
+  if (said !== read) {
+    setRead(said);
+    setSaved(said);
+    if (words.trim() === saved) setWords(said);
+  }
   const changed = words.trim() !== saved;
   const send = async () => {
     const next = words.trim();
@@ -178,7 +184,8 @@ function Found({ slug, token, tea, seller, said, onChanged }: { slug: string; to
     try {
       await api.people.sayOnPayLink(slug, 'words', { token, tea: tea.key, words: next });
       setSaved(next);
-      setWords(next);
+      // Anything typed while it was on its way stays, still to be sent.
+      setWords(current => (current.trim() === next ? next : current));
       setState('idle');
       onChanged();
     } catch { setState('error'); }
@@ -187,7 +194,7 @@ function Found({ slug, token, tea, seller, said, onChanged }: { slug: string; to
     <div className="px-4 pb-4 pt-3">
       <textarea
         value={words}
-        onChange={event => { setWords(event.target.value); setState('idle'); }}
+        onChange={event => { setWords(event.target.value); setState(current => (current === 'sending' ? current : 'idle')); }}
         rows={words.length > 40 || words.includes('\n') ? 3 : 1}
         maxLength={1000}
         aria-label={`What did you find in ${tea.name}?`}
@@ -221,10 +228,10 @@ function Again({ teas, formatPrice, write, message }: {
       <h2 className="border-b border-tea-border px-4 py-3 font-display text-ui-22 font-medium leading-tight text-tea-text">The same again</h2>
       <ul className="m-0 list-none p-0">
         {teas.map(tea => (
-          <li key={tea.key} className="flex items-baseline justify-between gap-3 border-b border-tea-border px-4 py-2.5 font-body text-ui-15">
+          <li key={`${tea.key}|${tea.unit}`} className="flex items-baseline justify-between gap-3 border-b border-tea-border px-4 py-2.5 font-body text-ui-15">
             <span className="min-w-0 break-words text-tea-text">{tea.name}</span>
             <span className="num shrink-0 text-tea-text-sec">
-              {tea.gone ? 'None left' : [amountWords(tea), tea.againUsd !== null && formatPrice(tea.againUsd)].filter(Boolean).join(' · ')}
+              {tea.gone ? 'None left' : [againAmount(tea), tea.againUsd !== null && formatPrice(tea.againUsd)].filter(Boolean).join(' · ')}
             </span>
           </li>
         ))}
