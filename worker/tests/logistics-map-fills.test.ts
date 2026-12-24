@@ -38,7 +38,7 @@ describe('logistics map fills kept in the shop', () => {
     const f = fixture();
     expect(isShopFillKey('cn-air:rate')).toBe(false);
     expect(isShopFillKey('bill:cn-air:photo')).toBe(false);
-    expect(isShopFillKey('seller:Lao Zhang:place')).toBe(false);
+    expect(isShopFillKey('seller:Lao Cheng:place')).toBe(false);
     await expect(saveMapFill(f.env, f.shop, 'cn-air:rate', { n: 1, cur: 'Yuan' })).rejects.toMatchObject({ status: 400 });
     await expect(saveMapFill(f.env, f.shop, 'border:au:paper', 'yes')).rejects.toThrow('Paperwork');
     await expect(saveMapFill(f.env, f.shop, 'cn-air:carrier', 5)).rejects.toThrow('text');

@@ -214,7 +214,7 @@ export interface LooseFace {
   preview: string;
 }
 
-/** The words in a photo's file name, so "huang-wei-weeee36.jpg" reads "huang wei weeee36". */
+/** The words in a photo's file name, so "hazel-wen-pine880.jpg" reads "hazel wen pine880". */
 export function fileNameWords(fileName: string): string[] {
   return fileName
     .replace(/\.[a-z0-9]+$/i, '')

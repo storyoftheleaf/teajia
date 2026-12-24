@@ -5,8 +5,6 @@ type: Teaware
 teawareCategory: accessory
 grams: 1
 stock: 1
-cost: "189.9 HKD"
-vendor: "HK Platform"
 ---
 
 <!-- No lore yet -->

@@ -7,8 +7,6 @@ year: 2018
 origin: "Yunnan, China"
 grams: 250
 stock: 100
-cost: "1500 NT"
-vendor: "Lidia"
 tastingNotes:
   - "wild herbs"
   - "dried flowers"

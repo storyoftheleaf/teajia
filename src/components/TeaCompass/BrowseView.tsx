@@ -40,7 +40,7 @@ import { mapAdminProduct } from '../../admin/productAdapter';
 import type { Product } from '../../admin/types';
 import { Button } from '../shared/Button';
 import { ActiveFilterSummary, activeLibraryFilterCount } from './ActiveFilterSummary';
-import { api } from '../../lib/api';
+import { api, ApiError } from '../../lib/api';
 import type { CurateJourney, CurateVisit } from './types';
 import { useAppStore } from '../../lib/store';
 import { buildEntryPossessionMap } from './libraryPossession';
@@ -254,12 +254,15 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     }
     setContextErrors({});
     const current = () => contextRequestRef.current === request && useAppStore.getState().activeAccountId === account;
+    // Trips open to the people who source tea. For anyone else there is nothing
+    // to retry, so nothing is said.
+    const notTheirs = (error: unknown) => error instanceof ApiError && error.status === 403;
     api.curateContext.listJourneys()
       .then((data) => { if (current()) setJourneys(data.journeys); })
-      .catch(() => { if (current()) setContextErrors((errors) => ({ ...errors, journeys: true })); });
+      .catch((error) => { if (current() && !notTheirs(error)) setContextErrors((errors) => ({ ...errors, journeys: true })); });
     api.curateContext.listVisits()
       .then((data) => { if (current()) setVisits(data.visits); })
-      .catch(() => { if (current()) setContextErrors((errors) => ({ ...errors, visits: true })); });
+      .catch((error) => { if (current() && !notTheirs(error)) setContextErrors((errors) => ({ ...errors, visits: true })); });
   }, [activeAccountId, contextRetry]);
 
   React.useEffect(() => {

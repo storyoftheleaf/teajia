@@ -17,13 +17,13 @@ describe('vendor faces', () => {
   });
 
   it('only counts the vendor\'s own face as a face', () => {
-    expect(toFaceVendor({ id: 'a', name: 'Master Bo', storefront_photo: 'shop.jpg' })).toMatchObject({ photo: 'shop.jpg', hasFace: false });
-    expect(toFaceVendor({ id: 'a', name: 'Master Bo', face_photo: 'face.jpg' })).toMatchObject({ photo: 'face.jpg', hasFace: true });
+    expect(toFaceVendor({ id: 'a', name: 'Maple Bay', storefront_photo: 'shop.jpg' })).toMatchObject({ photo: 'shop.jpg', hasFace: false });
+    expect(toFaceVendor({ id: 'a', name: 'Maple Bay', face_photo: 'face.jpg' })).toMatchObject({ photo: 'face.jpg', hasFace: true });
   });
 
   it('narrows by name, shop, Chinese name or country', () => {
     const vendors = [
-      toFaceVendor({ id: '1', name: 'Master Bo', company: 'Bo Tea House', country: 'China' }),
+      toFaceVendor({ id: '1', name: 'Maple Bay', company: 'Bo Tea House', country: 'China' }),
       toFaceVendor({ id: '2', name: 'Lin', chinese_name: '林', country: 'Taiwan' }),
     ];
     expect(filterFaceVendors(vendors, 'tea house').map(v => v.id)).toEqual(['1']);
@@ -33,13 +33,13 @@ describe('vendor faces', () => {
   });
 
   it('finds a vendor by V code and shows the Chinese name under the face', () => {
-    const pin = toFaceVendor({ id: '34', name: 'Pin Zhi Jia', chinese_name: '品之家', country: 'China', vendor_short_code: 'V34' });
-    const song = toFaceVendor({ id: '33', name: 'Song Shang Pin', chinese_name: '宋上品', company: 'Song Shang Pin', vendorCode: 'V33' });
+    const pin = toFaceVendor({ id: '34', name: 'Pan Xin Ge', chinese_name: '盘心阁', country: 'China', vendor_short_code: 'V34' });
+    const song = toFaceVendor({ id: '33', name: 'Shan Ming Pin', chinese_name: '山茗品', company: 'Shan Ming Pin', vendorCode: 'V33' });
     expect(pin.code).toBe('V34');
     expect(filterFaceVendors([pin, song], 'v34').map(v => v.id)).toEqual(['34']);
     expect(filterFaceVendors([pin, song], 'V3')).toHaveLength(0);
-    expect(faceVendorLine(pin)).toBe('品之家 · China');
-    expect(faceVendorLine(song)).toBe('宋上品');
+    expect(faceVendorLine(pin)).toBe('盘心阁 · China');
+    expect(faceVendorLine(song)).toBe('山茗品');
   });
 
   it('puts the vendors with a photo first, each group in name order', () => {
@@ -54,18 +54,18 @@ describe('vendor faces', () => {
   });
 
   it('falls back to initials when there is no photo', () => {
-    expect(vendorInitials('Master Bo')).toBe('MB');
+    expect(vendorInitials('Maple Bay')).toBe('MB');
     expect(vendorInitials('Lin')).toBe('LI');
     expect(vendorInitials('')).toBe('·');
-    const html = renderToStaticMarkup(<VendorFace name="Master Bo" />);
+    const html = renderToStaticMarkup(<VendorFace name="Maple Bay" />);
     expect(html).toContain('MB');
     expect(html).not.toContain('<img');
   });
 
   it('renders the face when there is one', () => {
-    const html = renderToStaticMarkup(<VendorFace name="Master Bo" photo="https://img.example/face.jpg" shape="tile" />);
+    const html = renderToStaticMarkup(<VendorFace name="Maple Bay" photo="https://img.example/face.jpg" shape="tile" />);
     expect(html).toContain('<img');
-    expect(html).toContain('alt="Master Bo"');
+    expect(html).toContain('alt="Maple Bay"');
   });
 
   it('puts the vendors still needing a face first, links each face to its vendor, and offers a camera on every tile', () => {
@@ -93,17 +93,17 @@ describe('vendor faces', () => {
   });
 
   it('reads a photo file name as words', () => {
-    expect(fileNameWords('huang-wei-weeee36.jpeg')).toEqual(['huang', 'wei', 'weeee36']);
+    expect(fileNameWords('hazel-wen-pine880.jpeg')).toEqual(['hazel', 'wen', 'pine880']);
     expect(fileNameWords('林 老师.JPG')).toEqual(['林', '老师']);
   });
 
   it('points a face at the one vendor its file name names, and at nobody when it is unclear', () => {
     const vendors = [
-      toFaceVendor({ id: 'hw', name: 'Huang Wei' }),
+      toFaceVendor({ id: 'hw', name: 'Hazel Wen' }),
       toFaceVendor({ id: 'hl', name: 'Huang Li' }),
       toFaceVendor({ id: 'lin', name: 'Teacher Lin', chinese_name: '林老师' }),
     ];
-    expect(suggestVendorForFile('huang-wei-weeee36.jpg', vendors)?.id).toBe('hw');
+    expect(suggestVendorForFile('hazel-wen-pine880.jpg', vendors)?.id).toBe('hw');
     expect(suggestVendorForFile('林老师.jpg', vendors)?.id).toBe('lin');
     expect(suggestVendorForFile('huang.jpg', vendors)).toBeUndefined();
     expect(suggestVendorForFile('IMG_2041.jpg', vendors)).toBeUndefined();
@@ -139,13 +139,13 @@ describe('pasted face photos', () => {
   it('gives each copied picture its own name and leaves copied files and text alone', async () => {
     const { pastedPhotos } = await import('./facePhotoFile');
     const shot = new File(['x'], 'image.png', { type: 'image/png' });
-    const named = new File(['y'], 'huang-wei.jpg', { type: 'image/jpeg' });
+    const named = new File(['y'], 'hazel-wen.jpg', { type: 'image/jpeg' });
     const text = new File(['z'], 'notes.txt', { type: 'text/plain' });
     const data = { files: [shot, named, text], items: [] } as unknown as DataTransfer;
     const out = pastedPhotos(data);
     expect(out).toHaveLength(2);
     expect(out[0].name).toMatch(/^pasted-\d+-\d+\.png$/);
-    expect(out[1].name).toBe('huang-wei.jpg');
+    expect(out[1].name).toBe('hazel-wen.jpg');
     expect(pastedPhotos(null)).toEqual([]);
   });
 });

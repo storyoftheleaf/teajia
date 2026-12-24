@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { findTeas, matchesPick, pickGroups, pickSteps, quickAmounts, startAmount, type PickTea } from './teaPick';
 
 const tea = (over: Partial<PickTea>): PickTea => ({ id: over.name ?? 'a', name: 'A', type: 'Dark', unit: 'g', left: 950, ...over });
-const huang = { key: 'V12', title: 'Huang Wei', code: 'V12' };
-const edward = { key: 'V3', title: 'Edward', code: 'V3' };
+const huang = { key: 'V12', title: 'Hazel Wen', code: 'V12' };
+const edmund = { key: 'V3', title: 'Edmund', code: 'V3' };
 
 describe('the teas in the picker', () => {
   it('stand in the order the shop lists its types, with what is gone last', () => {
@@ -13,8 +13,8 @@ describe('the teas in the picker', () => {
   });
 
   it('by seller: a face first, then by number, and a tea with no seller last', () => {
-    const groups = pickGroups([tea({ name: 'a' }), tea({ name: 'b', source: huang }), tea({ name: 'c', source: edward }), tea({ name: 'd', source: { ...huang, key: 'V40', code: 'V40', title: 'Rong', photo: '/r.jpg' } })], 'seller');
-    expect(groups.map(group => group.title)).toEqual(['Rong', 'Edward', 'Huang Wei', 'No seller']);
+    const groups = pickGroups([tea({ name: 'a' }), tea({ name: 'b', source: huang }), tea({ name: 'c', source: edmund }), tea({ name: 'd', source: { ...huang, key: 'V40', code: 'V40', title: 'Reed', photo: '/r.jpg' } })], 'seller');
+    expect(groups.map(group => group.title)).toEqual(['Reed', 'Edmund', 'Hazel Wen', 'No seller']);
   });
 
   it('are found by every word typed, accents and codes included', () => {

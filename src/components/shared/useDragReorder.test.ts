@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { inSavedOrder, moveKey } from './useDragReorder';
 
 describe('moveKey', () => {
-  const keys = ['hangjia', 'edward', 'master bo', 'lidia'];
+  const keys = ['songyun', 'edmund', 'maple bay', 'linda'];
   it('moves a line down to just above the insertion point', () => {
-    expect(moveKey(keys, 'hangjia', 4)).toEqual(['edward', 'master bo', 'lidia', 'hangjia']);
-    expect(moveKey(keys, 'hangjia', 2)).toEqual(['edward', 'hangjia', 'master bo', 'lidia']);
+    expect(moveKey(keys, 'songyun', 4)).toEqual(['edmund', 'maple bay', 'linda', 'songyun']);
+    expect(moveKey(keys, 'songyun', 2)).toEqual(['edmund', 'songyun', 'maple bay', 'linda']);
   });
   it('moves a line up', () => {
-    expect(moveKey(keys, 'lidia', 0)).toEqual(['lidia', 'hangjia', 'edward', 'master bo']);
+    expect(moveKey(keys, 'linda', 0)).toEqual(['linda', 'songyun', 'edmund', 'maple bay']);
   });
   it('leaves the order alone when dropped where it was', () => {
-    expect(moveKey(keys, 'edward', 1)).toEqual(keys);
-    expect(moveKey(keys, 'edward', 2)).toEqual(keys);
+    expect(moveKey(keys, 'edmund', 1)).toEqual(keys);
+    expect(moveKey(keys, 'edmund', 2)).toEqual(keys);
   });
 });
 

@@ -6,8 +6,6 @@ material: "Paper"
 teawareCategory: decorative
 grams: 1
 stock: 1
-cost: "42 Yuan"
-vendor: "Bali Cargo"
 ---
 
 <!-- No lore yet -->

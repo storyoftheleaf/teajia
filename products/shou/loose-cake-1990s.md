@@ -7,8 +7,6 @@ year: 1990s
 origin: "Yunnan, China"
 grams: 225
 stock: Unknown
-cost: "1000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "soft earth"

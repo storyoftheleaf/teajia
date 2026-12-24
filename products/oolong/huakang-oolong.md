@@ -7,8 +7,6 @@ year: Unknown
 origin: "Taiwan"
 grams: 75
 stock: Unknown
-cost: "1100 NT"
-vendor: "Edward"
 tastingNotes:
   - "toasted grain"
   - "light floral"

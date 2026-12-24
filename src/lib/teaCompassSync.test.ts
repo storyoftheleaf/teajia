@@ -256,13 +256,13 @@ describe('Compass sync acknowledgements', () => {
   });
 
   it('roundtrips private shop and transport fields through the server codec', async () => {
-    listMock.mockResolvedValue({ entries: [{ ...entry('sourcing'), shop_name: '惜物堂', transport_mode: 'air', photos: '[]', audio_clips: '[]' }] });
+    listMock.mockResolvedValue({ entries: [{ ...entry('sourcing'), shop_name: '沐云堂', transport_mode: 'air', photos: '[]', audio_clips: '[]' }] });
     await hydrateCompassEntries('acct-a');
-    expect(useTeaCompassStore.getState().entries[0]).toMatchObject({ shopName: '惜物堂', transportMode: 'air', synced: true });
+    expect(useTeaCompassStore.getState().entries[0]).toMatchObject({ shopName: '沐云堂', transportMode: 'air', synced: true });
     useTeaCompassStore.getState().updateEntry('sourcing', { notes: 'changed' });
     syncMock.mockResolvedValue({ success: true });
     await syncCompassEntries('acct-a');
-    expect(syncMock.mock.calls[0][0][0]).toMatchObject({ shop_name: '惜物堂', transport_mode: 'air' });
+    expect(syncMock.mock.calls[0][0][0]).toMatchObject({ shop_name: '沐云堂', transport_mode: 'air' });
   });
 
   it('roundtrips structured sourcing fields, route arrays, zero and explicit clears', async () => {
@@ -286,7 +286,7 @@ describe('Compass sync acknowledgements', () => {
     const route = { id: 'zero-route', mode: 'air', amount: 0, currency: 'HKD', basis: 'kg', basis_quantity: 1, price_kind: 'landed' };
     const hydrated = { id: 'PE1', name: 'Original', account_id: 'acct-a', import_item_id: 'receipt-line',
       archived_at: null, deleted_at: null, merged_into_id: null, stock_grams: 0,
-      origin_country: 'China', vendor_item_number: 'LKY-PE1', price_amount: 0,
+      origin_country: 'China', vendor_item_number: 'HTH-PE1', price_amount: 0,
       grade: null, discount_percent: 0, route_quotes: JSON.stringify([route]),
       photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' };
     listMock.mockResolvedValue({ entries: [hydrated] });
@@ -300,7 +300,7 @@ describe('Compass sync acknowledgements', () => {
     });
     expect(await syncCompassEntries('acct-a')).toBe(1);
     const payload = syncMock.mock.calls[0][0][0];
-    expect(payload).toMatchObject({ id: 'PE1', name: 'Edited', origin_country: 'China', vendor_item_number: 'LKY-PE1',
+    expect(payload).toMatchObject({ id: 'PE1', name: 'Edited', origin_country: 'China', vendor_item_number: 'HTH-PE1',
       price_amount: 0, grade: null, discount_percent: 0, route_quotes: [route] });
     for (const key of ['account_id','import_item_id','archived_at','deleted_at','merged_into_id','stock_grams','sampleGrams',
       'sampleVerdict','sampleWouldBuy','tasteOrder','tastingHistory','vendorDetails','synced']) expect(payload).not.toHaveProperty(key);

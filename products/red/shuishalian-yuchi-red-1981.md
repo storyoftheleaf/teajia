@@ -7,8 +7,6 @@ year: 1981
 origin: "Yuchi, Nantou, Taiwan"
 grams: 300
 stock: 0
-cost: "6000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "dried longan"

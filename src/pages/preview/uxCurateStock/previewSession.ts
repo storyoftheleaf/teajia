@@ -91,7 +91,7 @@ const day = (n: number) => new Date(Date.UTC(2026, 10, n)).toISOString();
 /** One batch of four Dancong samples, as the Samples sheet's lower half lists it. */
 function seedSamples() {
   const set: SampleSet = {
-    id: 'batch-dancong', accountId: PREVIEW_ACCOUNT, name: 'Dancong samples, November', sourceName: 'Jingpintang', sourceId: 'vendor-v17',
+    id: 'batch-dancong', accountId: PREVIEW_ACCOUNT, name: 'Dancong samples, November', sourceName: 'Jianyetang', sourceId: 'vendor-v17',
     sampleIds: [], purpose: 'sourcing', createdAt: day(18), updatedAt: day(24), synced: true,
   };
   const rows: Array<[string, string, TeaSample['status']]> = [
@@ -99,7 +99,7 @@ function seedSamples() {
     ['v17t5', 'Huang Zhi Xiang Dancong', 'untasted'], ['v17t9', 'Ye Lai Xiang Dancong', 'passed'],
   ];
   const samples = rows.map(([code, name, status]) => ({
-    id: `sample-${code}`, accountId: PREVIEW_ACCOUNT, setId: set.id, name, type: 'Oolong', sourceName: 'Jingpintang', sourceId: 'vendor-v17',
+    id: `sample-${code}`, accountId: PREVIEW_ACCOUNT, setId: set.id, name, type: 'Oolong', sourceName: 'Jianyetang', sourceId: 'vendor-v17',
     compassEntryId: `card-${code}`, grams: 25, status, tastings: [], createdAt: day(18), updatedAt: day(24), synced: true,
   }) as unknown as TeaSample);
   set.sampleIds = samples.map(sample => sample.id);
@@ -124,7 +124,7 @@ export function startPreviewSession(): void {
   const ledger = useLedgerStore.getState();
   ledger.switchAccount(PREVIEW_ACCOUNT);
   if (useLedgerStore.getState().transactions.length === 0) {
-    const order = ledger.createTransaction('purchase', 'Jingpintang', 'Yuan', 'vendor-v17');
+    const order = ledger.createTransaction('purchase', 'Jianyetang', 'Yuan', 'vendor-v17');
     ledger.addLineItem(order, { name: 'Gui Hua Xiang Dancong', type: 'Oolong', quantityGrams: 500, pricePerUnit: 1, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t11' });
     ledger.addLineItem(order, { name: 'Ya Shi Xiang Dancong', type: 'Oolong', quantityGrams: 250, pricePerUnit: 1.3, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t10' });
     useLedgerStore.setState({ activeTransactionId: order });
@@ -154,6 +154,6 @@ export function startPreviewSession(): void {
   cart.switchAccount(PREVIEW_ACCOUNT);
   if (useSampleCartStore.getState().items.length === 0) {
     cart.addItem({ id: 'card-v37t4', name: 'Bulang Gushu', type: 'Sheng', vendorName: 'San He', compassEntryId: 'card-v37t4', grams: 25 });
-    cart.addItem({ id: 'card-v1t6', name: 'Bai Hao Yin Zhen', type: 'White', vendorName: 'Huang Wei', compassEntryId: 'card-v1t6', grams: 10 });
+    cart.addItem({ id: 'card-v1t6', name: 'Bai Hao Yin Zhen', type: 'White', vendorName: 'Hazel Wen', compassEntryId: 'card-v1t6', grams: 10 });
   }
 }

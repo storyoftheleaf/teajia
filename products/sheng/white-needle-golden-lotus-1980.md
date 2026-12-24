@@ -7,8 +7,6 @@ year: 1980
 origin: "Yunnan, China"
 grams: 300
 stock: 200
-cost: "3500 NT"
-vendor: "Yingge Puer"
 tastingNotes:
   - "aged sweetness"
   - "light camphor"

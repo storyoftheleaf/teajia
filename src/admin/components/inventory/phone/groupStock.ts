@@ -84,7 +84,7 @@ function rawLabel(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): s
   return 'All';
 }
 
-// "Lidia" and "lidia" are one supplier typed twice, and splitting them hides
+// "Linda" and "linda" are one supplier typed twice, and splitting them hides
 // half her teas from the other half. The key ignores case; the label is the
 // spelling most of the group's teas use.
 function keyFor(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): string {

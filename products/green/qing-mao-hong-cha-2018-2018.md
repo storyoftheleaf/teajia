@@ -7,8 +7,6 @@ year: 2018
 origin: "Yunnan, China"
 grams: 150
 stock: 150
-cost: "Unknown NT"
-vendor: "Sheng Dealer"
 tastingNotes:
   - "wild honey"
   - "herbal sweetness"

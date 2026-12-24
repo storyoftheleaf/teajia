@@ -7,8 +7,6 @@ year: 1980
 origin: "Menghai, Yunnan, China"
 grams: 250
 stock: 400
-cost: "850 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "earth"

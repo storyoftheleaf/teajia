@@ -7,8 +7,6 @@ year: 2009
 origin: "Menghai, Yunnan, China"
 grams: 1750
 stock: 1750
-cost: "945 Yuan"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "aged sweetness"

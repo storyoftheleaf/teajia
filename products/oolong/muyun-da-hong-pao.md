@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 250
 stock: Unknown
-cost: "800 RMB"
-vendor: "Wuyi Women"
 restockable: true
 tastingNotes:
   - "deep mineral"

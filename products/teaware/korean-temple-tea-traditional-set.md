@@ -6,8 +6,6 @@ material: "Porcelain"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "45.95 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Korean temple tea (다도, dado) follows Zen Buddhist principles of simplicity and mindfulness.

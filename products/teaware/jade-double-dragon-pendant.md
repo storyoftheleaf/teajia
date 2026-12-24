@@ -6,8 +6,6 @@ material: "Jade"
 teawareCategory: decorative
 grams: 2
 stock: 2
-cost: "24.9 HKD"
-vendor: "HK Platform"
 ---
 
 <!-- No lore yet -->

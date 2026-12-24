@@ -7,8 +7,6 @@ year: 2006
 origin: "Yiwu, Yunnan, China"
 grams: 24
 stock: 24
-cost: "87 Yuan"
-vendor: "Lao Tong Zhi"
 personal: true
 sample: true
 tastingNotes: []

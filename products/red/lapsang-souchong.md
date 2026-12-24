@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 50
 stock: Unknown
-cost: "130 RMB"
-vendor: "Rong"
 restockable: true
 tastingNotes:
   - "longan"

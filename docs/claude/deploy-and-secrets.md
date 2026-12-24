@@ -81,6 +81,17 @@ the SQL would have shown it.
 
 When Adrian says **"ship"**, push the reviewed task revision directly to `origin/main` to trigger the existing deployment. Isolate the task in a clean worktree if the shared checkout contains unrelated work. Confirm that the runner started for the exact revision and record its status and resumption link. Report **publishing in background** while it runs. Report **shipped** with the build identifier only after the deployed revision and affected live surface have been independently verified.
 
+## Backups
+
+Every night at 03:40 in Bali the **Database backup** workflow (`scripts/database-backup.mjs`) copies the whole live database, restores the copy into an empty file, checks it, compares every table's row count with live, and only then keeps it. A copy that does not restore turns the run red and replaces nothing. Kept: one per day of the month and one per month, in the private bucket `teajia-atlas-private` under `db-backups/` (`day-24.sql.gz`, `month-12.sql.gz`). Run it by hand from the Actions page, for example before a migration that rewrites rows.
+
+- **Check a kept copy:** `(cd worker && npx wrangler r2 object get teajia-atlas-private/db-backups/day-24.sql.gz --file=/tmp/copy.sql.gz --remote)`, then `node scripts/database-backup.mjs --check /tmp/copy.sql.gz`, which restores it into a new file beside the copy. Both hold customers' details, so delete both when done.
+- **Bring the shop back from a copy:** make a new database (`npx wrangler d1 create teajia-restored`), load the unzipped file into it (`npx wrangler d1 execute teajia-restored --remote --file=copy.sql`), look at it, and only then point `database_id` in `worker/wrangler.toml` at it. Never load a copy over the live database.
+- **Undo a bad hour:** Cloudflare can rewind the live database about 30 days (`npx wrangler d1 time-travel info teajia-db --timestamp=...`). A rewind overwrites live and loses everything written since, so it waits for Adrian's word.
+- **Why not one plain export:** `wrangler d1 export` refuses a database that holds a search table (`notes_fts`), so the script exports table by table and adds the indexes, views, triggers and search table after the rows.
+- **Proved 2026-12-24:** the whole live database was copied and restored into a separate file on Adrian's Mac in about 12 seconds: all 236 tables, stock, invoice totals and payments matched live.
+- **Not covered:** photos have no second copy, and the nightly copies sit in the same Cloudflare account as the shop.
+
 ## Secrets — Infisical is the source of truth (set up 2026-05-24)
 Worker secrets live in Infisical (project: Teajia, env: dev). The repo no longer carries a tracked `.env.local` or `worker/.dev.vars`; both are generated on demand or ignored.
 

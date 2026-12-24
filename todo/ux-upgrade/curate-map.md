@@ -312,7 +312,7 @@ Files: `src/components/TeaCompass/SampleOrderAction.tsx`, `SampleCartPanel.tsx`,
 The Samples tab was removed on 2026-11-29 and became the pill, because four rows at the top were too many.
 
 - **Sample list.** [29] Teas you mean to ask for. Each has 5g / 10g / 15g / 25g / 50g and a remove. "Clear all", "Save as sample batch", "Print", "WhatsApp". Empty: "Your Sample list is empty · Tap the flask icon on any tea to add it here." with "Capture tea" / "Browse Library".
-- **Sample batches.** [30] "Operational batches · 3 batches · All →". "+ New batch" ("Batch name"). Rows like "Huang Wei samples · Sourcing · 3 / 3 tasted". A batch is made by itself for a supplier when one of their teas gets a sample state.
+- **Sample batches.** [30] "Operational batches · 3 batches · All →". "+ New batch" ("Batch name"). Rows like "Hazel Wen samples · Sourcing · 3 / 3 tasted". A batch is made by itself for a supplier when one of their teas gets a sample state.
 - **An open batch.** [31] Back, name, print labels, "Import from Library", "SELECT", "+ ADD", supplier chip with face picker, "Batch details".
   - Counts: requested, received, untasted, tasted, favorite, to order, passed, graduated.
   - Search, and filters ALL / REQUESTED / RECEIVED / UNTASTED / TASTED / FAVORITE / TO ORDER / ORDERED / PASSED.

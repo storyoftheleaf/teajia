@@ -3,7 +3,7 @@
  *
  * A supplier is a `customers` row tagged vendor, and its name is copied by hand
  * into a dozen other places: the teas a person tasted, the shelf, the orders,
- * the visits, the arrivals. Fixing "Master Bo" on the supplier card alone left
+ * the visits, the arrivals. Fixing "Maple Bay" on the supplier card alone left
  * every one of those saying the old name, so a rename has to walk all of them.
  *
  * Two ways a row can belong to a supplier, and they are treated differently:

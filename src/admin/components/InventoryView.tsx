@@ -1884,7 +1884,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // Hooks above every early return below (Incoming, loading, error), or React
   // crashes with "Rendered more hooks" when the view switches.
   // On the phone, previous / next on the tea page step through the tea's own
-  // group ("1 / 20 from Lidia"), so walking one supplier's shelf stays in it.
+  // group ("1 / 20 from Linda"), so walking one supplier's shelf stays in it.
   const panelGroup = useMemo(() => {
     if (!phoneList || !panelProduct || phoneGroupBy === 'none') return null;
     return groupStock(processedProducts, phoneGroupBy, effectiveIncomingByProductId).find(g => g.products.some(p => p.id === panelProduct.id)) ?? null;

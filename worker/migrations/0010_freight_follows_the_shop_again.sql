@@ -55,7 +55,7 @@ UPDATE products
          - 12
        ) < 0.5;
 
--- 2. The three Huang Wei teas, finalized 2026-08-31 through the curate intake
+-- 2. The three V1 teas, finalized 2026-08-31 through the curate intake
 --    path when its default was still 10 USD/kg. Adrian authorised clearing
 --    these on 2026-09-05. Named by id rather than matched on 10, because a
 --    rate of 10 somewhere else in the shop might be one he meant.

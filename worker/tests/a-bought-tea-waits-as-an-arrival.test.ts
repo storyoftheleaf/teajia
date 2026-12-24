@@ -42,7 +42,7 @@ function database() {
   const db = new SqliteD1('migrations');
   databases.push(db);
   seedIdentity(db, { userId: OWNER, accountId: ACCOUNT, role: 'owner', bundles: ['catalog', 'stock', 'publish', 'sell'] });
-  db.sqlite.prepare(`INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor-1', ?, 'Huang Wei', '["vendor"]')`).run(ACCOUNT);
+  db.sqlite.prepare(`INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor-1', ?, 'Hazel Wen', '["vendor"]')`).run(ACCOUNT);
   return { db, env: { DB: db, curateReceipts: { accept: (_scope: unknown, id: string) => acceptThroughTheApp(db, id) } } as any };
 }
 
@@ -52,7 +52,7 @@ const proposals = (db: SqliteD1) => db.sqlite.prepare('SELECT * FROM curate_rece
 
 describe('a tea bought and on the way', () => {
   const ON_THE_WAY = {
-    name: 'Yiwu Gushu', vendor_name: 'Huang Wei', type: 'Sheng',
+    name: 'Yiwu Gushu', vendor_name: 'Hazel Wen', type: 'Sheng',
     bought: { quantity: { amount: 2, unit: 'kg' }, state: 'in_transit' },
     agent: 'GrokBot',
   };
@@ -101,7 +101,7 @@ describe('a tea already here', () => {
   it('goes into stock on confirmation, through the service the arrivals screen calls', async () => {
     const { db, env } = database();
     const args = {
-      name: 'Shop Floor Shou', vendor_name: 'Huang Wei', type: 'Shou',
+      name: 'Shop Floor Shou', vendor_name: 'Hazel Wen', type: 'Shou',
       bought: { quantity: { amount: 1, unit: 'jin' }, state: 'received' },
     };
     const preview = await addTea(env, args);
@@ -117,7 +117,7 @@ describe('a tea already here', () => {
   it('counts pieces as pieces when nobody has said what one weighs, for teaware', async () => {
     const { db, env } = database();
     const args = {
-      name: 'Zhuni Teapot', category: 'teaware', vendor_name: 'Huang Wei',
+      name: 'Zhuni Teapot', category: 'teaware', vendor_name: 'Hazel Wen',
       bought: { quantity: { amount: 2, unit: 'piece' }, state: 'received' },
     };
     const preview = await addTea(env, args);
@@ -159,7 +159,7 @@ describe('sample grams and stock grams stay separate', () => {
   it('moves bought grams into stock while the sample portion stays unknown until it is weighed', async () => {
     const { db, env } = database();
     const args = {
-      name: 'Two Shelves', vendor_name: 'Huang Wei',
+      name: 'Two Shelves', vendor_name: 'Hazel Wen',
       sample: true, sample_state: 'received',
       bought: { quantity: { amount: 1, unit: 'kg' }, state: 'received' },
     };

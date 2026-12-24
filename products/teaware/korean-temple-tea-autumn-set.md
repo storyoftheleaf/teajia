@@ -6,8 +6,6 @@ material: "Porcelain"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "49.5 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Korean temple tea set in autumn tones.

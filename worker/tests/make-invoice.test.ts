@@ -25,9 +25,9 @@ async function setup(scopes = ['inventory:read', 'stock:write', 'customers:read'
   db.sqlite.exec(`
     UPDATE accounts SET default_shipping_rate_per_kg = 85, default_shipping_rate_currency = 'Yuan' WHERE id = '${SHOP}';
     INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd) VALUES ('Yuan', 6.675), ('USD', 1);
-    INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor', '${SHOP}', 'Song Shang Pin', '["vendor"]');
+    INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor', '${SHOP}', 'Shan Ming Pin', '["vendor"]');
     INSERT INTO tea_compass_entries (id, account_id, user_id, name, type, vendor_id, vendor_name, price_amount, price_currency, price_per_unit_grams, photos)
-      VALUES ('shuixian', '${SHOP}', '${OWNER}', 'Shuixian Dancong', 'Oolong', 'vendor', 'Song Shang Pin', 400, 'Yuan', 1000, '[]');
+      VALUES ('shuixian', '${SHOP}', '${OWNER}', 'Shuixian Dancong', 'Oolong', 'vendor', 'Shan Ming Pin', 400, 'Yuan', 1000, '[]');
     INSERT INTO curate_receipt_proposals (id, account_id, compass_entry_id, product_id, product_name, product_type, purpose, quantity, unit, acquisition_kind, idempotency_key, proposed_by_user_id)
       VALUES ('arrival', '${SHOP}', 'shuixian', NULL, 'Shuixian Dancong', 'Oolong', 'working', 5000, 'g', 'purchase', 'manual', '${OWNER}');
     INSERT INTO products (id, account_id, type, product_name, status, stock_grams, cost_amount, cost_currency, quantity_purchased)

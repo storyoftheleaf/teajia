@@ -145,12 +145,12 @@ describe('filling in later changes only what is given', () => {
 
   it('a rename on its own is previewed and committed, never refused as nothing to change', async () => {
     const db = makeDb();
-    await confirm(db, 'curate_add_tea', { name: 'LKY-PE8 Yunnan Pu Erh Tea' });
+    await confirm(db, 'curate_add_tea', { name: 'HTH-PE8 Yunnan Pu Erh Tea' });
     const id = entries(db)[0].id;
-    const p = await call(db, 'curate_update_tea', { tea_id: id, name: 'LKY-PE8 Top Aged Yunnan Pu Erh' });
-    expect(JSON.stringify(p.preview)).toContain('rename to: LKY-PE8 Top Aged Yunnan Pu Erh');
+    const p = await call(db, 'curate_update_tea', { tea_id: id, name: 'HTH-PE8 Top Aged Yunnan Pu Erh' });
+    expect(JSON.stringify(p.preview)).toContain('rename to: HTH-PE8 Top Aged Yunnan Pu Erh');
     await call(db, 'curate_update_tea', { tea_id: id, confirm: p.confirmation_token });
-    expect(entries(db)[0].name).toBe('LKY-PE8 Top Aged Yunnan Pu Erh');
+    expect(entries(db)[0].name).toBe('HTH-PE8 Top Aged Yunnan Pu Erh');
   });
 
   it('tasting merges by category and keeps the score and the others', async () => {

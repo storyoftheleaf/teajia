@@ -17,7 +17,7 @@ function setup() {
   const env = { DB: db as unknown as D1Database } as ToolEnv;
   const po = (id: string, status: string, account = A, mode: string | null = 'air') => db.prepare(
     `INSERT INTO purchase_orders (id, account_id, vendor_name, items_json, display_currency, status, ship_mode, created_at, updated_at)
-     VALUES (?, ?, 'Boyuan Tea Shop', '[{"name":"1958 Aged Raw","quantity":1}]', 'Yuan', ?, ?, '2026-10-10', '2026-10-10')`,
+     VALUES (?, ?, 'Pinewood Tea Shop', '[{"name":"1958 Aged Raw","quantity":1}]', 'Yuan', ?, ?, '2026-10-10', '2026-10-10')`,
   ).bind(id, account, status, mode).run();
   return { db, env, po };
 }

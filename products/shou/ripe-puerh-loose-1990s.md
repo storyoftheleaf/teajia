@@ -7,8 +7,6 @@ year: "1990s"
 origin: "Yunnan, China"
 grams: 1000
 stock: 1000
-cost: "400 CNY"
-vendor: "广易茶文化"
 tastingNotes: []
 ---
 A ripe puerh (shou) from Yunnan, kept loose rather than pressed into a cake.

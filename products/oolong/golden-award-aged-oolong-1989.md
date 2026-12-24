@@ -7,8 +7,6 @@ year: 1989
 origin: "Taiwan"
 grams: 150
 stock: Unknown
-cost: "900 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "roasted honey"

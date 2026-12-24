@@ -4,7 +4,7 @@ Finished work, moved here from TODO.md. Nothing is deleted; lineage is kept.
 
 ## Five Curate teas kept as placeholders (2026-11-03)
 
-- [x] Fulugong (Lidia), Pu-erh (no vendor), Liu (Yingge Puer) and the two unnamed teas from Yee On Tea and Yingge Puer stay under their placeholder names, on Adrian's word: he edits them by hand and may delete them later. No label photos or Chinese names are being sought.
+- [x] Fulugong (V8), Pu-erh (no vendor), Liu and the two other unnamed teas stay under their placeholder names, on Adrian's word: he edits them by hand and may delete them later. No label photos or Chinese names are being sought.
 
 ## Home page photographs (2026-09-28)
 

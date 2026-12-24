@@ -8,8 +8,6 @@ origin: "Mahei, Yiwu, Xishuangbanna, Yunnan, China"
 grams: 1000
 stock: 100
 stock_known_at: null
-cost: "470 Yuan"
-vendor: "Kunming Xiongda"
 restockable: true
 teaser: ""
 tastingNotes:

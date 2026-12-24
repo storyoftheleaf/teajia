@@ -7,8 +7,6 @@ year: "1980s"
 origin: "Yunnan, China"
 grams: 50
 stock: 50
-cost: "180 CNY"
-vendor: "楚桓茶业"
 tastingNotes: []
 ---
 A raw puerh (sheng) from Yunnan, aged since the 1980s.

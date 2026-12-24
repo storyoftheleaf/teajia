@@ -6,8 +6,6 @@ material: "Jingdezhen porcelain"
 teawareCategory: cup
 grams: 10
 stock: 10
-cost: "13.5 HKD"
-vendor: "HK Platform"
 ---
 
 Bai Linglong (白玲珑) is a Jingdezhen porcelain style featuring delicate rice-grain perforations filled with translucent glaze. When held to light, the perforations glow.

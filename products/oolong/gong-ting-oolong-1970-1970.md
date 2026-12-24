@@ -7,8 +7,6 @@ year: 1970
 origin: "Taiwan"
 grams: 250
 stock: Unknown
-cost: "6000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "deep caramel"

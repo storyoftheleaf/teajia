@@ -7,8 +7,6 @@ year: 2024
 origin: "Nantou, Taiwan"
 grams: 750
 stock: Unknown
-cost: "6250 NT"
-vendor: "Lidia"
 tastingNotes:
   - "ripe tropical fruit"
   - "warm honey"

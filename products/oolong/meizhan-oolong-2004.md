@@ -8,8 +8,6 @@ year: 2004
 origin: "Wuyi Mountains, Fujian, China"
 grams: 1000
 stock: 900
-cost: "12000 NT"
-vendor: "Lidia"
 tastingNotes:
   - "plum blossom"
   - "toasted grain"

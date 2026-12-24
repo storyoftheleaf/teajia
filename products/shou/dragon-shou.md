@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 1300
 stock: Unknown
-cost: "1176 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "smooth earth"

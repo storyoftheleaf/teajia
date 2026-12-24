@@ -11,10 +11,10 @@ const auth = { accountId: 'a', userId: 'owner', tokenId: 'token', userEmail: 'ow
 function setup(shape: 'schema' | 'migrations') {
   const db = new SqliteD1(shape); databases.push(db);
   seedIdentity(db, { accountId: 'a', userId: 'owner' });
-  db.sqlite.exec("INSERT INTO customers(id,account_id,name) VALUES ('vendor','a','LKY')");
+  db.sqlite.exec("INSERT INTO customers(id,account_id,name) VALUES ('vendor','a','HTH')");
   return db;
 }
-const unknown = { vendor_id: 'vendor', reference: 'LKY', discount_percent: 25, discount_condition_type: 'unknown', minimum_order_amount: 2000, currency: 'HKD' };
+const unknown = { vendor_id: 'vendor', reference: 'HTH', discount_percent: 25, discount_condition_type: 'unknown', minimum_order_amount: 2000, currency: 'HKD' };
 async function write(db: SqliteD1, input: any, id?: string) {
   const prepared = await prepareCurateQuoteWrite(db as any, auth, input, id);
   db.batch(prepared.statements as any);

@@ -6,8 +6,6 @@ material: "Copper"
 teawareCategory: accessory
 grams: 1
 stock: 1
-cost: "209 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A copper pot stand (壶承) provides a dedicated resting place for the teapot between pours.

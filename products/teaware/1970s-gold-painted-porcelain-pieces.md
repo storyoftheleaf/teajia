@@ -6,8 +6,6 @@ material: "Ceramic"
 teawareCategory: decorative
 grams: 5
 stock: 5
-cost: "46 Yuan"
-vendor: "Bali Cargo"
 ---
 
 <!-- No lore yet -->

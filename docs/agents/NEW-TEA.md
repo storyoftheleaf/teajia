@@ -115,7 +115,7 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   (`WhoseTeaButton` in `src/components/curate/WhoseTeaButton.tsx` opens on `whose=1`). His tap saves
   the vendor on the tea; read it back with `curate_get_tea`.
 - **The V number shows big beside every name** ("so over time I remember it just
-  through the words"), and in chat a vendor is always named with it: "V34 Pin Zhi Jia".
+  through the words"), and in chat a vendor is always named with it, the V number first (the name stays in chat, never in a file here).
 - **On the site:** a Curate tea with no vendor shows "Whose tea is it?" where
   the supplier goes, and Curate's New tea and New teaware open the same faces
   first (`BringInSheet` with `VendorFaceSheet`): every vendor's face, Chinese name

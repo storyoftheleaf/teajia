@@ -15,7 +15,7 @@ import {
 /**
  * The Supplier sheet: one place to see a supplier and correct it.
  *
- * Adrian, 2026-10-11: "I see someone called Master Bo. If that's not his name,
+ * Adrian, 2026-10-11: "I see someone called Maple Bay. If that's not his name,
  * there needs to be a button that I can click and change the name and it will
  * update it across not only all the records, but permanently. From this place I
  * can access a way to update everything including the methods that I use when I

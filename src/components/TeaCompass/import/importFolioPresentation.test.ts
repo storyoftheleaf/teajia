@@ -136,7 +136,7 @@ describe('import folio presentation', () => {
       batch: { id: 'batch-1', title: 'List', review_state: 'reviewing', journey_id: null, visit_id: null },
       sources: [],
       groups: [
-        { id: 'vendor-1', batch_id: 'batch-1', position: 0, proposed_vendor_name: 'Huang Wei', resolved_vendor_customer_id: 'customer-1', resolved_vendor_name: 'Huang Wei', uncertainty: {} },
+        { id: 'vendor-1', batch_id: 'batch-1', position: 0, proposed_vendor_name: 'Hazel Wen', resolved_vendor_customer_id: 'customer-1', resolved_vendor_name: 'Hazel Wen', uncertainty: {} },
         { id: 'vendor-2', batch_id: 'batch-1', position: 1, proposed_vendor_name: 'Second vendor', resolved_vendor_customer_id: 'customer-2', resolved_vendor_name: 'Second vendor', uncertainty: {} },
       ],
       items: [
@@ -151,7 +151,7 @@ describe('import folio presentation', () => {
       ...reviewDetail,
       groups: [reviewDetail.groups[0]],
       items: [{ ...reviewDetail.items[0], total_quantity_grams: 1001, line_cost: null }],
-    })).toBe('1 tea · Huang Wei · 1,001 g');
+    })).toBe('1 tea · Hazel Wen · 1,001 g');
   });
 
   it('counts repeated resolved vendor groups once while preserving their display name', () => {

@@ -7,8 +7,6 @@ year: 2007
 origin: "Yunnan, China"
 grams: 357
 stock: 200
-cost: "10000 NT"
-vendor: "Lidia"
 tastingNotes:
   - "intense bitterness converting to sweetness"
   - "wild berry"

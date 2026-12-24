@@ -7,8 +7,6 @@ year: Unknown
 origin: "Taiwan"
 grams: 150
 stock: Unknown
-cost: "1600 NT"
-vendor: "Dihua"
 tastingNotes:
   - "warm citrus"
   - "toasted grain"

@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 100
 stock: Unknown
-cost: "240 RMB"
-vendor: "Rong"
 restockable: true
 tastingNotes:
   - "roasted cinnamon"

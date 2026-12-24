@@ -6,8 +6,6 @@ material: "Rock mine clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "98 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Side-handle (侧把) teapots are an alternative to overhead-handle designs, offering a different pouring ergonomic suited to small-cup gongfu service.

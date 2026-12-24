@@ -135,17 +135,6 @@ The 7.2 in worker/schema.sql is only the SEED default — the sync overrides it.
 Pricing uses the live rate. The earlier hand-computed table used 7.2 (stale);
 use the live-rate numbers below.
 
-Correct retail at the LIVE rate (6.746, ×3):
-| Tea | cost_amount | stock_g | correct retail/50g |
-|---|---|---|---|
-| Malaysian Returned Liu Bao 9b5b05f1 | 960 | 600 | ~$35.6 |
-| San He Liu Bao b11a8bad | 460 | 600 | ~$17.1 |
-| Large Basket Liu Bao a3e29766 | 385 | 550 | ~$15.6 |
-| Ripe Puerh Loose 6876236c | 400 | 1000 | ~$8.9 |
-| Small Basket Liu Bao 4b25399d | 200 | 50 | ~$83 |
-| Huangpian Ripe 997225e0 | 20 | 50 | ~$8 |
-| Yuandu Sheng 721bd8f9 | 180 | 50 | ~$75 |
-
 Verify on public endpoint after fix: price shows ÷7.2, not ÷1.
 
 ## STATUS: COMPLETE (2026-08-30)

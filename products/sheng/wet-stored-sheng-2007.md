@@ -8,8 +8,6 @@ year: 2007
 origin: "Yunnan, China"
 grams: 357
 stock: 2000
-cost: "1200 NT"
-vendor: "Edward"
 tastingNotes:
   - "dark earth"
   - "aged sweetness"

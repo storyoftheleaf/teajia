@@ -20,12 +20,12 @@ async function setup(role: 'owner' | 'viewer' | 'staff' = 'owner', managed = fal
   db.sqlite.prepare('INSERT INTO tea_sample_sets (id,account_id,name) VALUES (?,?,?)').run('set', ACCOUNT, 'Vendor samples');
   for (const [id, grams, known] of [['known', 12, 1], ['unknown', 10, 0], ['zero', 0, 1]] as const) {
     db.sqlite.prepare(`INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_name,vendor_item_number,sample_state)
-      VALUES (?,?,'reader',?,'LKY',?,'received')`).run(id, ACCOUNT, `${id} tea`, `LKY-PE${id === 'known' ? 3 : id}`);
+      VALUES (?,?,'reader',?,'HTH',?,'received')`).run(id, ACCOUNT, `${id} tea`, `HTH-PE${id === 'known' ? 3 : id}`);
     db.sqlite.prepare(`INSERT INTO tea_samples (id,account_id,set_id,compass_entry_id,name,grams,grams_known)
       VALUES (?,?, 'set',?,?,?,?)`).run(`portion-${id}`, ACCOUNT, id, `${id} portion`, grams, known);
   }
   db.sqlite.prepare(`INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_name)
-    VALUES ('foreign','other-account','other','Foreign secret','LKY')`).run();
+    VALUES ('foreign','other-account','other','Foreign secret','HTH')`).run();
   return db;
 }
 async function rpc(db: SqliteD1, method: string, params?: unknown) {
@@ -57,7 +57,7 @@ async function call(db: SqliteD1, name: string, args = {}) {
 describe('ordinary inventory discovery includes separate Curate holdings', () => {
   it('finds vendor item numbers, exposes portion ids, and keeps sample grams separate from sale stock', async () => {
     const db = await setup();
-    const result = await call(db, 'search_tea', { query: 'LKY-PE3', limit: 1 });
+    const result = await call(db, 'search_tea', { query: 'HTH-PE3', limit: 1 });
     expect(result.matches).toEqual([]);
     expect(result.curate_holdings).toEqual([expect.objectContaining({
       entity_type: 'curate_tea', curate_tea_id: 'known', sample_grams: 12, stock_grams: 120,
@@ -71,20 +71,20 @@ describe('ordinary inventory discovery includes separate Curate holdings', () =>
     expect(await call(db, 'get_tea', { id: 'unknown', source: 'curate' })).toMatchObject({ sample_grams: null, stock_grams: 0, sample_portions: [{ grams: null }] });
     expect(await call(db, 'get_tea', { id: 'zero', source: 'curate' })).toMatchObject({ sample_grams: 0, sample_portions: [{ grams: 0 }] });
     expect(await call(db, 'get_tea', { id: 'foreign', source: 'curate' })).toEqual({ error: 'not_found' });
-    const all = await call(db, 'search_tea', { query: 'LKY' });
+    const all = await call(db, 'search_tea', { query: 'HTH' });
     expect(all.curate_holdings).toHaveLength(3);
     db.close();
   });
   it('requires Curate management even for a token with inventory read', async () => {
     const db = await setup('viewer');
-    expect((await call(db, 'search_tea', { query: 'LKY' })).curate_holdings).toEqual([]);
+    expect((await call(db, 'search_tea', { query: 'HTH' })).curate_holdings).toEqual([]);
     expect(await call(db, 'get_tea', { id: 'known', source: 'curate' })).toEqual({ error: 'curate_management_required' });
     expect((await call(db, 'search_tea', { query: 'Plum' })).matches[0]).toMatchObject({ id: 'product', stock_grams: 120 });
     db.close();
   });
   it('allows staff with explicit Curate permission and leaves product get/search and low-stock shapes intact', async () => {
     const db = await setup('staff', true);
-    expect((await call(db, 'search_tea', { query: 'LKY' })).curate_holdings).toHaveLength(3);
+    expect((await call(db, 'search_tea', { query: 'HTH' })).curate_holdings).toHaveLength(3);
     const product = await call(db, 'get_tea', { id: 'product' });
     expect(product).toMatchObject({ id: 'product', display_name: 'Plum', stock_grams: 120, recent_ledger: [] });
     expect(product).not.toHaveProperty('sample_grams');

@@ -68,7 +68,7 @@ for (const s of SIZES) {
     await P.at('/admin/people/c-ayu', 'customer-profile', 'A customer profile.', undefined, true);
     await P.at('/admin/people/c-marc', 'customer-profile-wholesale', 'A wholesale customer profile.', undefined, true);
     await P.at('/admin/vendors/vendor-huang', 'supplier-profile', 'A supplier profile.', undefined, true);
-    await P.at('/admin/people?tab=suppliers', 'supplier-opened', 'A supplier opened from the list.', () => click(page, page.getByText('Huang Wei'), 1500), true);
+    await P.at('/admin/people?tab=suppliers', 'supplier-opened', 'A supplier opened from the list.', () => click(page, page.getByText('Hazel Wen'), 1500), true);
     await P.at('/admin/people', 'add-person', 'Add a person (the plus control).', () => click(page, page.getByRole('button', { name: /^(Add|New|Create)\b|Add (person|contact)/i }), 1200), true);
 
     const E = room(page, s, 'sessions');

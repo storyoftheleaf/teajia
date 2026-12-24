@@ -6,8 +6,6 @@ material: "Chaozhou clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "260 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A dedicated Chaozhou gongfu pot.

@@ -1,0 +1,51 @@
+name: Database backup
+
+# Every night, 03:40 in Bali: a whole copy of the live database, restored and
+# compared with live before it is kept in the private bucket
+# (scripts/database-backup.mjs). The run turns red if the copy does not restore.
+# This repository's logs and artifacts are public, so the copy is never
+# uploaded as an artifact and nothing prints a row.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 19 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/database-backup.mjs
+      - .github/workflows/database-backup.yml
+
+concurrency:
+  group: database-backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install worker dependencies
+        working-directory: worker
+        run: npm ci
+
+      - name: Restore rules still hold
+        run: node --test scripts/database-backup.test.mjs
+
+      - name: Copy, restore, compare, keep
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/database-backup.mjs

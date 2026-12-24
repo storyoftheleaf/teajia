@@ -7,8 +7,6 @@ capacity: 1000
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "237.72 HKD"
-vendor: "HK Platform"
 ---
 
 Titanium is the newest material in traditional tea brewing.

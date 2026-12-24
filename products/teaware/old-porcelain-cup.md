@@ -6,8 +6,6 @@ material: "Porcelain"
 teawareCategory: cup
 grams: 20
 stock: 20
-cost: "10.22 HKD"
-vendor: "HK Platform"
 ---
 
 Vintage Chinese porcelain cups.

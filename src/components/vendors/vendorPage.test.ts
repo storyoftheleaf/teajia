@@ -12,8 +12,8 @@ describe('vendor contacts', () => {
   });
 
   it('shows contacts written in the older {type, value} shape', () => {
-    expect(vendorContacts({ contacts: [{ type: 'wechat', value: 'Weee36' }] as never }))
-      .toEqual([{ type: 'wechat', value: 'Weee36', channel: 'wechat', handle: 'Weee36' }]);
+    expect(vendorContacts({ contacts: [{ type: 'wechat', value: 'Pine88' }] as never }))
+      .toEqual([{ type: 'wechat', value: 'Pine88', channel: 'wechat', handle: 'Pine88' }]);
   });
 
   it('keeps the old columns in step when the list is saved', () => {
@@ -35,8 +35,8 @@ describe('vendor sales summary', () => {
 
 describe('the line under a vendor name', () => {
   it('does not repeat a shop recorded under their own name', () => {
-    expect(vendorSubtitle({ name: 'Huang Wei', company: 'Huang Wei', city: 'Guangzhou', country: 'China' })).toBe('Guangzhou, China');
-    expect(vendorSubtitle({ name: 'Huang Wei', company: 'Fangcun Tea', city: 'Guangzhou' })).toBe('Fangcun Tea · Guangzhou');
+    expect(vendorSubtitle({ name: 'Hazel Wen', company: 'Hazel Wen', city: 'Guangzhou', country: 'China' })).toBe('Guangzhou, China');
+    expect(vendorSubtitle({ name: 'Hazel Wen', company: 'Fangcun Tea', city: 'Guangzhou' })).toBe('Fangcun Tea · Guangzhou');
   });
 });
 
@@ -45,7 +45,7 @@ describe('where a vendor page links', () => {
     expect(contactHref('whatsapp', '+62 812-3456-789')).toBe('https://wa.me/628123456789');
     expect(contactHref('email', 'a@b.co')).toBe('mailto:a@b.co');
     expect(contactHref('website', 'teajia.com')).toBe('https://teajia.com');
-    expect(contactHref('wechat', 'Weeee36')).toBeNull();
+    expect(contactHref('wechat', 'pine880')).toBeNull();
   });
   it('links a type or place only to a Wisdom page that exists', () => {
     expect(wisdomTypeLink('Shou Puer')?.href).toBe('/wisdom/type/shou');

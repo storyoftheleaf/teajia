@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 500
 stock: Unknown
-cost: "600 RMB"
-vendor: "Rong"
 restockable: true
 tastingNotes:
   - "cinnamon bark"

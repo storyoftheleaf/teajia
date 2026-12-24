@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 280
 stock: Unknown
-cost: "400 RMB"
-vendor: "Rong"
 restockable: true
 tastingNotes:
   - "smooth earth"

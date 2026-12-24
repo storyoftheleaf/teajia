@@ -7,8 +7,6 @@ year: 1990
 origin: "Yunnan, China"
 grams: 500
 stock: 500
-cost: "800 CNY"
-vendor: "静趣礼承 Jingqu Licheng (D & T Collectors)"
 tastingNotes:
   - "mineral"
   - "woody"

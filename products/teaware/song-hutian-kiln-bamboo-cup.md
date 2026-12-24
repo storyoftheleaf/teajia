@@ -6,8 +6,6 @@ material: "Kiln-fired ceramic"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "45 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A cup referencing the Hutian kilns of Song Dynasty Jingdezhen.
