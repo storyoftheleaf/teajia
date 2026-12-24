@@ -216,7 +216,7 @@ interface QuickInvoiceModalProps {
   products: Product[];
   showToast: (msg: string, type?: string) => void;
   prefill?: QuickInvoiceModalPrefill;
-  /** A sale already made and paid for: saving it also marks it paid, and nothing is sent. */
+  /** A sale already made and paid for: saving it also marks it paid. A buyer with an email gets the receipt Mark paid always sends. */
   sale?: boolean;
 }
 
