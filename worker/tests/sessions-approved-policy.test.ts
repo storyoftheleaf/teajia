@@ -54,6 +54,26 @@ describe('RSVP origin and private tasting notes', () => {
     } finally { db.close(); }
   });
 
+  it('lists each tasting with its table and only the code guests can still use', async () => {
+    const db = fixture();
+    try {
+      db.exec(`
+        INSERT INTO tasting_sessions (id,account_id,created_by_user_id,title,status,invite_token,created_at,event_id)
+        VALUES ('live','a','host','Live','active','i1','2026-11-19','event-a'), ('lapsed','a','host','Lapsed','active','i2','2026-11-18',NULL),
+               ('ended','a','host','Ended','completed','i3','2026-11-17',NULL), ('foreign','b','other','Foreign','active','i4','2026-11-17',NULL);
+        INSERT INTO tasting_join_codes (code,session_id,account_id,created_by_user_id,created_at,expires_at,revoked_at)
+        VALUES ('111111','live','a','host','2026-11-19T01:00:00Z','2999-01-01T00:00:00Z','2026-11-19T02:00:00Z'),
+               ('222222','live','a','host','2026-11-19T00:00:00Z','2999-01-01T00:00:00Z',NULL),
+               ('333333','lapsed','a','host','2026-11-18T00:00:00Z','2020-01-01T00:00:00Z',NULL),
+               ('444444','ended','a','host','2026-11-17T00:00:00Z','2999-01-01T00:00:00Z',NULL);
+      `);
+      const { sessions } = await (await request(db, '/api/sessions?status=active', 'host')).json() as any;
+      expect(sessions.map((s: any) => [s.id, s.event_id, s.join_code])).toEqual([['live', 'event-a', '222222'], ['lapsed', null, null]]);
+      const all = await (await request(db, '/api/sessions', 'host')).json() as any;
+      expect(all.sessions.find((s: any) => s.id === 'ended').join_code).toBeNull();
+    } finally { db.close(); }
+  });
+
   it('keeps prose and sensory notes with the author while the live matrix retains ratings', async () => {
     const db = fixture();
     try {

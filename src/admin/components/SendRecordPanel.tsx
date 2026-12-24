@@ -96,6 +96,9 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
                     ))}
                   </span>
                 )}
+                {tea.said && (
+                  <p className="basis-full whitespace-pre-line break-words pt-1 font-body text-ui-15 italic leading-relaxed text-tea-text" data-testid="send-tea-said">“{tea.said}”</p>
+                )}
               </li>
             );
           })}
@@ -134,6 +137,9 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
           <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">
             You previewed it {record.opens.by_you === 1 ? 'once' : `${record.opens.by_you} times`}.
           </p>
+        )}
+        {record.received_at && (
+          <p className="font-body text-ui-13 italic leading-relaxed text-tea-text">They said it arrived, {when(record.received_at)}.</p>
         )}
         {record.kept_by.length > 0 && (
           <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">

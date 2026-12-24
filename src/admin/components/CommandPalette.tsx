@@ -198,10 +198,10 @@ export const CommandPalette = ({ onAddProduct, externalOpen, onOpenChange }: { o
 
             <Command.Group heading="Navigation" className="text-ui-10 uppercase tracking-[0.2em] font-bold text-tea-text-sec px-2 py-2">
               <Command.Item onSelect={() => runCommand(() => navigate('/admin/tasting-events/new'))} className="flex items-center gap-3 px-3 py-3.5 rounded-xl hover:bg-tea-surface cursor-pointer text-tea-text aria-selected:bg-tea-surface aria-selected:text-tea-gold transition-colors font-serif">
-                <Sparkles size={16} className="text-tea-text-sec" /> New tasting event
+                <Sparkles size={16} className="text-tea-text-sec" /> New tasting
               </Command.Item>
-              <Command.Item onSelect={() => runCommand(() => navigate('/admin/tasting-events'))} className="flex items-center gap-3 px-3 py-3.5 rounded-xl hover:bg-tea-surface cursor-pointer text-tea-text aria-selected:bg-tea-surface aria-selected:text-tea-gold transition-colors font-serif">
-                <TeaCup size={16} className="text-tea-text-sec" /> Tasting events
+              <Command.Item onSelect={() => runCommand(() => navigate('/admin/events'))} className="flex items-center gap-3 px-3 py-3.5 rounded-xl hover:bg-tea-surface cursor-pointer text-tea-text aria-selected:bg-tea-surface aria-selected:text-tea-gold transition-colors font-serif">
+                <TeaCup size={16} className="text-tea-text-sec" /> Sessions
               </Command.Item>
               <Command.Item onSelect={() => runCommand(() => navigate('/admin/stock'))} className="flex items-center gap-3 px-3 py-3.5 rounded-xl hover:bg-tea-surface cursor-pointer text-tea-text aria-selected:bg-tea-surface aria-selected:text-tea-gold transition-colors font-serif">
                 <Leaf size={16} className="text-tea-text-sec" /> Tea Glossary

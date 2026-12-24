@@ -76,7 +76,6 @@ const CustomerNotesView = lazyPreload(() => import('./views/CustomerNotesView'))
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../wisdom/reference/previewMode';
 const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })), ViewFallback);
 const EventDetail = lazyPreload(() => import('./components/EventDetail').then((m) => ({ default: m.EventDetail })));
-const TastingEventsList = lazyPreload(() => import('./components/tasting/TastingEventsList').then((m) => ({ default: m.TastingEventsList })));
 const TastingEventForm = lazyPreload(() => import('./components/tasting/TastingEventForm').then((m) => ({ default: m.TastingEventForm })));
 const TastingControlRoom = lazyPreload(() => import('./components/tasting/TastingControlRoom').then((m) => ({ default: m.TastingControlRoom })));
 const VenueManager = lazyPreload(() => import('./components/VenueManager').then((m) => ({ default: m.VenueManager })));
@@ -196,7 +195,7 @@ const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/stock/walk', ShelfWalkView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
   ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
-  ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
+  ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
   ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
   ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
   ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView],
@@ -567,7 +566,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventsManager /></AdminPage></ProtectedRoute>} />
               <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventDetail /></AdminPage></ProtectedRoute>} />
               {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><SessionCardPage /></AdminPage></ProtectedRoute>} />}
-              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventsList /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events" element={<Navigate to={carryQuery("/admin/events", location.search)} replace />} />
               <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventForm /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />

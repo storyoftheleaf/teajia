@@ -50,17 +50,17 @@ async function seedRecords(page: Page, role: 'owner' | 'staff' = 'owner', accoun
   await page.route('**/api/admin/events/pending-attendees', route => route.fulfill({ json: [] }));
 }
 
-test('the sessions toolbar keeps New session alongside the other actions on a narrow phone', async ({ page }) => {
+test('the sessions toolbar keeps New alongside the other actions on a narrow phone', async ({ page }) => {
   await seedRecords(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/admin/events');
   await expect(page.getByText('Unrelated tea', { exact: true })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  const actions = ['Pour', 'Tastings', 'Venues', 'New session'].map(name => page.getByRole('button', { name, exact: true }));
+  const actions = ['Places', 'Pour', 'New'].map(name => page.getByRole('button', { name, exact: true }));
   for (const action of actions) await expect(action).toBeInViewport({ ratio: 1 });
   const boxes = await Promise.all(actions.map(action => action.boundingBox()));
   expect(Math.max(...boxes.map(box => box!.y)) - Math.min(...boxes.map(box => box!.y))).toBeLessThan(10);
-  await actions[3].click({ trial: true });
+  await actions[2].click({ trial: true });
 });
 
 test('narrow sales rows keep the order status and wholesale quantities legible', async ({ page }) => {
@@ -159,7 +159,7 @@ test('a saved sale finds a past session by title on click and fresh entry', asyn
   await seedRecords(page);
   await page.goto('/admin/activity?tab=orders');
   await page.getByTitle('Attributed to: ' + title).filter({ visible: true }).first().click();
-  await expect(page.getByRole('textbox', { name: 'Search events' })).toHaveValue(title);
+  await expect(page.getByRole('textbox', { name: 'Search sessions' })).toHaveValue(title);
   await expect(page.getByText(title, { exact: true })).toBeVisible();
   await expect(page.getByText('Unrelated tea', { exact: true })).toHaveCount(0);
 
@@ -217,7 +217,7 @@ test('a sales-only member cannot open linked Stock or Sessions records', async (
 test('a second shop opening the addresses only sees its own records', async ({ page }) => {
   await seedRecords(page, 'owner', 'acct-other');
   await page.goto(sessionPath);
-  await expect(page.getByRole('textbox', { name: 'Search events' })).toHaveValue(title);
+  await expect(page.getByRole('textbox', { name: 'Search sessions' })).toHaveValue(title);
   await expect(page.getByText('Nothing matched. Try different words.')).toBeVisible();
   await expect(page.getByText(title, { exact: true })).toHaveCount(0);
 

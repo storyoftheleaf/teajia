@@ -1,14 +1,11 @@
 # The shared parts: look here before building anything
-
 Teajia is one connected system. Every screen is built from the same shared
 parts, so when Adrian tunes one of them (the photo editor, the shop's tea
 page, the cart) the change lands everywhere at once. This file is the list of
 those parts and where each one lives. (Adrian, 2026-11-27: "I would rather
 have it be one module that everything links to and as I update that module it
 updates site-wide.")
-
 ## The rule
-
 1. **Before building a screen, part or feature, find it here first**, then
    search the code (`rg -l "<what it does>" src`) for anything that already
    does the job.
@@ -22,13 +19,10 @@ updates site-wide.")
 4. **A new shared part goes in this file** in the same commit that makes it.
 5. **Something unused leaves.** A shared part nothing imports is deleted, so
    this list and the code agree.
-
 The `review-pr` skill checks every pull request against this file (step 2b).
 `src/admin/guards/onePhotoEditor.test.ts` fails a build that adds a second
 cropper or a photo picker that skips the editor.
-
 ## Photos
-
 | Need | Use | Lives in |
 |---|---|---|
 | Anyone adds a photo: crop, drag, zoom, straighten, turn, light and colour | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
@@ -51,12 +45,9 @@ cropper or a photo picker that skips the editor.
 | Shrinking before upload | `compressImage` | `src/lib/imageCompressor.ts` |
 | A YouTube film or Instagram reel: thumbnail, play button, embed loads on tap from youtube-nocookie; `play` starts it from a button elsewhere. Read stories place one with a `film` block | `VideoEmbed` (`videoId` or `instagramId`) | `src/components/shared/VideoEmbed.tsx` |
 | A package photo read onto a tea: only its empty fields, a price only with its money, every other word to the notes, then one line saying what was read. Every capture form, a tea's details, the Library card and Stock's sample cards use it; outside the capture forms the line has Undo | `parseExtractResult`, `labelScanPatch`; `useFillFromLabel` saves it | `src/lib/labelScanFill.ts`, `src/components/curate/useFillFromLabel.ts` |
-
 Photos the shop's analysis reads whole (package scans, imports, receipts,
 evidence) skip the editor; the guard above lists each one with its reason.
-
 ## What a pasted link shows
-
 | Need | Use | Lives in |
 |---|---|---|
 | The site's title, line, preview picture and Instagram address | `SITE_TITLE`, `SITE_DESCRIPTION`, `SITE_PREVIEW_IMAGE_PATH`, `INSTAGRAM_URL` (index.html carries the same words; a test holds them together) | `src/lib/siteMeta.ts` |
@@ -65,10 +56,8 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The amounts a tea or piece is sold in, with each total | `productOffers(source)` | `src/lib/productOffers.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 | A date the worker stamped ("2026-12-16 06:18:46", UTC with no zone written) | `serverStampDate(stamp)`: the UTC moment, or null; never `new Date(stamp)` or a hand-made `replace(' ', 'T') + 'Z'` | `src/lib/serverStamp.ts` |
-| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)`, `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
-
+| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
 ## A tea, as the shop shows it
-
 | Need | Use | Lives in |
 |---|---|---|
 | A tea's full page or card: photo, facts, writing, tasting, amount, Add | `AlcoveCard` (and `ProductDetailContent`) | `src/components/shop/AlcoveCard.tsx`, parts in `src/components/shop/alcove/` |
@@ -104,14 +93,11 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | A tea as a horizontal card: photo left (its Chinese name upright, or its kind in words, when there is none), kind and year on a tinted band, name, place, a line of tasting words, figures, and a foot for tools and the one answer or action. Every Stock tea uses it in Cards, and a Curate sample is `BrowseCard wide`, the Library card in this shape. The shop's own card stays upright | `TeaWideCard`; `StockTeaCard`, `StockCardGrid` fill it | `src/components/tea/TeaWideCard.tsx`, `src/styles/tea-wide-card.css`, `src/admin/components/inventory/stock/StockCardGrid.tsx` |
 | Teas gliding from their row to their card when a list changes its look (photo and name travel by `data-glide`; still for anyone who asks for less motion) | `measureTeas`, `glideTeas` | `src/admin/components/inventory/stock/stockGlide.ts` |
 | Tea identity as a framed card at the top of an admin panel | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
-
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra
 through `top` or `footer`. If the slot it needs does not exist, add the slot
 there, so the shop page keeps being the one place the tea is drawn.
-
 ## Prices, amounts, the cart
-
 | Need | Use | Lives in |
 |---|---|---|
 | A price in the viewer's currency | `useShopPrice()` | `src/components/shop/shopPrice.ts` |
@@ -177,6 +163,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage; `plain` inside a sheet), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
+| Tables and tastings as one list: which tab a session stands in, its day, place and code in words, and what a search finds | `sessionRows`, `pickSessions` (drawn by `EventsManager`; tastings and Places have no page tab, they open from Sessions) | `src/admin/components/sessionRows.ts` |
 | A framed index in Manage, as Sales sets its lists: one row (the shop's tile, a name in the display face, a figure, a line of what happened, a state) and what goes round it | `IndexRow` (the whole look of a row; `onToggle` opens it, `nameLink` is a way through to the name's own page, `press` and `aside` hold words to press beside it), `Figure`, `Settled`, `IndexFrame`, `GroupHead`, `SubHead` (with `onFold` a settled group put away until pressed), `Book` with `SheetUnder` (the sheet beside the index on a wide screen, under its row on a phone), `useIsWide`; one sheet that keeps what is typed while it moves between the two places `useSheetHost` with `SheetSlot` | `src/admin/components/IndexRow.tsx` |
 | The groups of a long index as words to jump by, each with its count | `JumpLine` | `src/admin/components/IndexRow.tsx` |
 | One thing written out the way an invoice reads, beside the index or under its row | `Sheet` (the `next` band holds the move on something that waits; `titleLink` leads to the person's page), `SheetSection`, `SheetLine`, `SheetFoot`; an action as a word `ActionWord`, the one boxed control `BoxAction` | `src/admin/components/Sheet.tsx` |
@@ -196,11 +183,8 @@ there, so the shop page keeps being the one place the tea is drawn.
 | An address into the Sales list: one invoice, one invoice with its delete question asked, the paid invoices, and where an old `/admin/sent` link now goes | `sentInvoicePath(id, 'delete'?)`, `SENT_PAID_PATH`, `salesPathFromSent(search)` | `src/lib/sentPaths.ts` |
 | Mark paid: the seller's one tap that settles what an invoice still owes (confirms the buyer's fitting reports, records the rest). On every place a seller sees their own invoice: its pay link, each unpaid row in Sales, each waiting invoice in Your Table, and the invoice itself (the Payments panel `OrderPaymentsPanel`, in Sales and opened in place) | `MarkPaidButton` (`invoiceId`, or `payLink` on the pay page) | `src/components/shared/MarkPaidButton.tsx`; server `POST /api/invoices/:id/mark-paid` and `POST /api/public/people/:slug/pay-access/mark-paid`, both `settleInvoiceAsPaid` in `worker/src/index.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
-
 There is one cart. A collection's or invoice's Add goes into it.
-
 ## Tasting
-
 | Need | Use | Lives in |
 |---|---|---|
 | A tasting, or a longer continuation | `TastingSession` | `src/components/tasting/TastingSession.tsx` |
@@ -224,13 +208,10 @@ There is one cart. A collection's or invoice's Add goes into it.
 | The teas of a sit (sit link, after-sit page; `look="cards"` on the Tea table draws each as a porcelain card, `SessionTeaCard`: picture, name, characters, then Taste, Save (held for collections) and Order, or Ask the pourer for a tea not for sale, no price; with `host` the teas group under each pourer when more than one poured, `byPourer`): each poured tea in the shop's own row (`SessionTeaRow` on `TeaLedgerRow`; `photoLook="leaf"`, which `SessionTeas` sets, lays the rows on the shop list's plates with the dry leaf behind a tea that has that photo, and a typed name takes a plate with a cup): Save plate (hold for collections), name, kind and place, price box, and a quiet Taste (`onTaste`, opens the tea's page on its tasting, `useOpenLinkTea` `open(id, { taste: true })`); a tap on the row opens the shop's own page over the page; a tea with no shop row shows by name with "Brought by" and, when its pourer offered it, `AskAboutTea` with the price and "Ask {name}" on WhatsApp | `SessionTeas`, `AskAboutTea` | `src/components/sessions/SessionTeas.tsx`, `src/components/sessions/SessionTeaRow.tsx` |
 | After the sit: the teas served in the shop's own rows (`SessionTeas`, from the recap's `served`), Save in place of the old Keep, a note, the Guest Book and photos, opened by a host's thank-you link (`/after-sit`) and by the guest's own seat link (`/m/<token>`) once the host marked them as come to a finished sit; a seat no account holds yet (asked with a name and a number) offers Keep this sit, which opens the email code and links the seat to her account on the way back (`POST /api/after-sit/claim`, `linkAfterSitSeat`; the pass does the same from `POST /api/rsvp/:token/keep`, and both carry her name and number into an empty account with `carrySeatContact`) ; it leads on to the host's page, the tea space, the public recap and, once the seat is hers, Your tables, each only when it is public (`sitDoors`) | `AfterSitContent`; `afterSitFromSeat`; `keepSitInAccount`; `sitDoors`, `publishedPageOf` | `src/pages/AfterSitPage.tsx`, `src/lib/afterSitAccess.ts`, `worker/src/afterSitAccess.ts`, `worker/src/sitDoors.ts` |
 | The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |
-
 The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 (`npm run dev:test`), described in
 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#tea-cards-detail-panels-and-tasting).
-
 ## Sign in, sign up, and coming back
-
 | Need | Use | Lives in |
 |---|---|---|
 | A link to sign in or sign up that brings the person back | `authPagePath('signin' \| 'signup', returnTo)` | `src/lib/authNavigation.ts` |
@@ -239,13 +220,12 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 | Request another reset link from sign-in or an unusable reset link | `PasswordRecovery` | `src/components/auth/PasswordRecovery.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
 | What someone is keeping (an invoice's teas, a seat at a table, an evening, one tea), at the head of sign-in and sign-up in place of "Welcome back" | `KeepTeaserHead` with `keepTeaserFor(destination)` | `src/components/auth/KeepTeaserHead.tsx`, `src/lib/keepTeaser.ts` |
-| An invoice's teas as one row a tea (two packs added up) | `invoiceKeepTeas(lines)` | `src/components/profile/PayInvoiceGuide.tsx` |
+| A sent order's own page on its invoice link, no account needed: paid, sent, "It arrived", a card per tea (the buyer's private words to the shop, Taste, More of this) and the same order again as a message they send | `PayInvoiceTeas` with `parcel`, which draws `InvoiceParcel` | `src/components/profile/InvoiceParcel.tsx`; the words are kept by `worker/src/buyerWords.ts` |
+| The message for the same order again, or for more of one tea | `sameOrderMessage()`, `moreOfTeaMessage()` | `shared/orderAgain.ts`, used by the order page and the invoice link |
+| An invoice's teas as one row a tea (two packs added up) | `invoiceTeaTotals(lines)`; `invoiceKeepTeas(lines)` for names and amounts | `src/components/profile/PayInvoiceGuide.tsx` |
 | Asking whether Teajia or a host may email someone about tea (a box, its words, the saved answer) | `EmailConsentBox`, words in `src/lib/emailConsent.ts`, `emailConsentApi`; senders ask `mayEmailAboutTea` | `src/components/shared/EmailConsentBox.tsx`, `src/lib/emailConsentApi.ts`, `worker/src/emailConsent.ts` |
-
 Never write `/signin?returnTo=...` by hand.
-
 ## Page frame, navigation, history
-
 | Need | Use | Lives in |
 |---|---|---|
 | Back at the top left of a page (Your Table's pages, an order, a sample, a table card) | `PageBack` (`fallback` for a page opened straight from a link; `onBack` only when the page closes a step of its own) | `src/components/shared/PageBack.tsx` |
@@ -298,9 +278,7 @@ Never write `/signin?returnTo=...` by hand.
 | A tea table written as its card (Host a table, `/account/host`): the tea space's photograph with the name and area typed onto it, three written lines (day, hours from and until, cups) that open their choices in place, an optional plan line, a "Name your tea space" tile that names a new space inside the card (`NameSpaceTile`), and who gets a seat always open as three ways, each saying what happens; the host's own cup leads every row of cups, set apart; sealed, the table as made, a gold keyline drawn round it and the cups steaming; on the table's own guest page (`/event/:slug`), the same card with a cup poured for each taken seat and the doors (Join, WhatsApp the host for a confirmed guest, See the space). Its choosers stand alone too: the moon calendar (a whole month with its arrows, each day's moon, the new and full moon marked without moving the grid, true to a few minutes), six warm hours, the seats as cups (N seats for guests, held to run or typed; the host's own cup always filled), the three drawn doors. Words from `src/lib/tableWords.ts` | `TableCardEditor`, `TableCardSealed`, `TableGuestCard`, `MoonCalendar`, `WarmHours`, `HourRange`, `CupSeats`, `CupRow`, `DoorChoice`; drawings `SeatCup`, `DoorDrawing`, `CUP` | `src/components/host/tableCard/TableCard.tsx`, `src/components/host/tableCard/tableCard.css`, `src/components/teaSpace/drawings.tsx`, `src/lib/tableWords.ts` |
 | A table the host poured before Teajia (Adrian, 2026-12-16): a name, a past day and, if they have tea spaces, which one; made finished through `POST /api/me/tables` with `past: true` (`tableInstant`'s `past`, `hosted_table_future_day` for a coming day) and opened on its after part. Day from `dayValue` | `EarlierTable` | `src/components/host/EarlierTable.tsx`, `worker/src/hostTable.ts` |
 | A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the tabs of Sales and where its orders stand); `count` sets a figure after a word | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
-
 ## Building blocks
-
 | Need | Use | Lives in |
 |---|---|---|
 | A part the page can live without (search, background sync) that must never take the page down if its file fails to load | `ErrorBoundary fallback={null}` (the shared one, not the admin one that reloads) around its `Suspense` | `src/components/shared/ErrorBoundary.tsx` |
@@ -359,9 +337,7 @@ Never write `/signin?returnTo=...` by hand.
 | "Record a note": one tap starts, the same tap stops, drawn from a recorder's state (`useVoiceRecorder`); used by Source's notes and the Reject sheet | `RecordNoteButton` | `src/components/shared/RecordNoteButton.tsx` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
-
 ## What needs you
-
 | Need | Use | Lives in |
 |---|---|---|
 | What waits on the owner across the Library, each tea once under its next step (one rule for the site and the worker) | `needsYou()`, `teaPath()`, group titles and order in `kinds.ts` | `shared/needsYou/` |
@@ -381,11 +357,8 @@ Never write `/signin?returnTo=...` by hand.
 | What agents left (finds, to-dos), shares from other shops, imports to finish and suppliers with no way to reach them, as Waiting groups; `&group=<id>` scrolls Waiting to a group. Every group's heading and rows are `WaitingGroupSection`. In the Curate redesign each tea is its Library card with a guide line (`LibraryWaiting`'s `renderCard`), long groups show three and "Show all" (`WaitingRows`), and the rows that are not teas lead with `WaitingFace`, a supplier's face or a tea's photo | `WaitingGroupSection`, `WaitingFace`, `WaitingFinds`, `WaitingShares`, `WaitingImports`, `WaitingTodos`, `WaitingSuppliers`, `WaitingAgentFailed`, `WaitingScrollToGroup`, `WaitingRows`; reads `useAgentLists()`; the supplier rule `suppliersToReach()` in `shared/needsYou/` | `src/components/curate/WaitingFromOthers.tsx` |
 | Where Curate photos are copied: connect, reconnect, open the folder, copy now (shown in Settings; Waiting shows only a broken link) | `DriveLine`, `DRIVE_KEY`; Waiting's row `WaitingDrive` with `useDriveBroken()` | `src/components/curate/DriveLine.tsx`, `src/components/curate/WaitingFromOthers.tsx` |
 | A Stock tea with no Library card, as a Waiting row (Open in Stock) | `StockOnlyWaitingRow`; the rule is `stockOnlyTea()` in `shared/needsYou/needsYou.ts` | `src/components/curate/StockOnlyWaitingRow.tsx` |
-
 ### The Curate redesign (behind one switch)
-
 Off, with no provider, is today's Curate exactly. The admin Curate (`/admin/compass`) wears it: `CompassWithMode` in `AdminApp.tsx` wraps it in `CurateRedesignProvider` with `NEW_CURATE`, which also sets the page's `data-curate-*` attributes that `src/styles/curate-directions.css` reads. The UX preview (`/ux-preview/curate-stock`, development only) shows it beside today's. One flag per question in `todo/ux-upgrade/curate-redesign.md`.
-
 | Need | Use | Lives in |
 |---|---|---|
 | The redesign's answers, one flag per question; `null` is today's Curate. The slider's marks are the standard weights for the form (loose 50 g to 1 kg with both jin, cakes at their pressed sizes); `weightWord()` reads 1000 as 1 kg | `CurateRedesignProvider`, `useCurateRedesign()`, `NEW_CURATE`, `quoteWeightsFor()`, `weightWord()` | `src/components/curate/curateRedesign.tsx` |
@@ -401,11 +374,8 @@ Off, with no provider, is today's Curate exactly. The admin Curate (`/admin/comp
 | Bringing in a list: the unfinished lists, starting, reopening and deleting one, and the panel they are confirmed in, shared by Curate and Stock's + (`StockBringIn`) | `useSavedImports` | `src/components/curate/useSavedImports.tsx` |
 | A sample's two ways in: "Ask for one" (onto the Sample list, with its gram chips) or "It is here" (received, weighing optional) | `SampleChoice` | `src/components/curate/SampleChoice.tsx` |
 | The tasting's one added row after Save: "Do you want it?" (Want to purchase lights Want). Passed to `TastingSession` as `endQuestion` | `TastingEndQuestion` | `src/components/curate/TastingEndQuestion.tsx` |
-
 New optional props on shared parts, all off by default: `GramSlider` `tapMarks` (evenly spaced marks you tap), `PricingRow` `weights` (the marks; the ruler and its sheet go), `TastingSession` `endQuestion` and `closeRequest`, `NoteThread` `keepDraftRef` (Save keeps what is typed), `autoFocus`, and `newestFirst`, `limit` and `brief` (with `useThreadNotes()`, `notesInOrder()` and `noteWhen()`, for Source's notes), `CaptureFlowLayout` `sourceNotes` and `sourceNoteList`, `PhotoCapture` `iconButton` (the photos on the photo spot, no strip), `PhotoCapture` `onReorder` (with `iconButton`: hold a photo and drag it to set the order, through `useDragReorder` grid), `PhotoCapture` `plate` (the first photo large, two beside it, the rest in threes), `SyncIndicator` and `CaptureContextChips` `beforeSave` and `autosaves` (no Save at the top, only Retry after a failed save), `CaptureFlowLayout` `panel` and `save`, and `SampleSetCreator` `onOpenBatch` and `onBackToList` (the Samples sheet keeps the open batch in the address, `?samples=1&batch=<id>`).
-
 ## Server side
-
 | Need | Use | Lives in |
 |---|---|---|
 | A site problem for the builder | `recordHealthProblem`, `clearHealthProblem` | `worker/src/incidents.ts` |
@@ -414,9 +384,7 @@ New optional props on shared parts, all off by default: `GramSlider` `tapMarks` 
 | A guest's tea request on a sit, and the host's answer | `teaRequestRoutes` | `worker/src/teaRequests.ts` |
 | A seat asked for without an account kept by the account that signs in | `seatKeepRoutes` | `worker/src/seatKeep.ts` |
 | Voice transcription words | `shared/words.ts`, `shared/teaWords.ts` | `shared/` |
-
 ## Known second copies, being replaced
-
 - **Curate** has one old folder, `src/components/TeaCompass/` (live at
   `/admin/compass`), frozen to fixes by `src/admin/guards/curateFoldersFrozen.test.ts`.
   New Curate work goes in `src/components/curate/`. Don't copy from it.

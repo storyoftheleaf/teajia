@@ -628,10 +628,10 @@ const EditForm: React.FC<EditFormProps> = ({ initialData, onClose, onSuccess }) 
           >
             <X size={16} />
           </button>
-          <h3 className="h3 text-tea-text">Manage venues</h3>
+          <h3 className="h3 text-tea-text">Places</h3>
         </div>
         <div className="flex-1 overflow-y-auto">
-          <VenueManager />
+          <VenueManager embedded />
         </div>
       </div>
     )}

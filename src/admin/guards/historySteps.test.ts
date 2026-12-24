@@ -41,7 +41,6 @@ const REPLACE = /replace: true/;
 const REFINE = /history: refine/;
 const REPLACE_SNAPSHOT: Record<string, number> = {
   "src/admin/AdminApp.tsx": 4,
-  "src/admin/components/EventsManager.tsx": 1,
   "src/admin/components/InventoryView.tsx": 9,
   "src/admin/components/OrdersView.tsx": 1,
   "src/admin/components/inventory/PurchaseTrackingView.tsx": 2,
