@@ -1004,7 +1004,7 @@ test('a US tracking link waits through a saved quote, then shows one balance and
     await expect(page.getByTestId('order-journey-label')).toBeInViewport();
     const another = page.getByRole('textbox', { name: 'Look up another order' });
     await expect(another).toHaveValue('');
-    await expect(another).toHaveAttribute('placeholder', 'Private tracking code');
+    await expect(another).toHaveAttribute('placeholder', 'Private code');
     await expect(page.getByText('Looking up a private tracking link')).toHaveCount(0);
     await expect(page.getByText('Estimated subtotal', { exact: true })).toBeVisible();
     await expect(page.getByText(/charged separately|Balance|Invoice total|Pay by|Reserved until/i)).toHaveCount(0);
@@ -1040,8 +1040,20 @@ test('a US tracking link waits through a saved quote, then shows one balance and
   await page.getByRole('textbox', { name: 'Look up another order' }).fill(second);
   await page.getByRole('button', { name: 'Look up', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Order TJ-SECOND' })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Look up another order' })).toHaveValue('');
+  const lookup = page.getByRole('textbox', { name: 'Look up another order' });
+  await expect(lookup).toHaveValue('');
   await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 705 });
+  // Text in a placeholder can be cut off even when the input itself fits.
+  const room = await lookup.evaluate(async (input: HTMLInputElement) => {
+    await document.fonts.ready;
+    const style = getComputedStyle(input);
+    const context = document.createElement('canvas').getContext('2d')!;
+    context.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+    return input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      - context.measureText(input.placeholder).width;
+  });
+  expect(room).toBeGreaterThanOrEqual(0);
 });
 
 test('reopens the saved invoice conversation from its private status page after reload', async ({ page }) => {

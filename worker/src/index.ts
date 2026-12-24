@@ -5476,8 +5476,8 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   return { stage, label: copy.label, detail, at: journeyAt(stage, input) };
 }
 
-function unacceptedUsJourney(status: string | null, requestedAt: string | null): OrderJourney {
-  if (status === 'Void') return {
+function unacceptedUsJourney(cancelled: boolean, requestedAt: string | null): OrderJourney {
+  if (cancelled) return {
     stage: 'closed', label: 'Order cancelled', at: null,
     detail: 'Nothing is due. Write to us if this was a mistake.',
   };
@@ -5542,7 +5542,7 @@ async function resolveOrderJourneys(
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
     if (invoice.quote_before_payment) {
-      journeys.set(invoice.id, unacceptedUsJourney(invoice.status, request?.requestedAt ?? invoice.created_at));
+      journeys.set(invoice.id, unacceptedUsJourney(invoice.status === 'Void', request?.requestedAt ?? invoice.created_at));
       continue;
     }
     journeys.set(invoice.id, deriveOrderJourney({
@@ -17555,7 +17555,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   });
   if (order?.quote_before_payment) {
     payment = null;
-    journey = unacceptedUsJourney(order.status, row.created_at);
+    journey = unacceptedUsJourney(order.status === 'Void', row.created_at);
   } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',

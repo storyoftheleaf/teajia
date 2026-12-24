@@ -675,7 +675,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               <span className="min-w-0 break-words num text-ui-13 text-tea-text-sec">{placedOrder.request.reference}</span>
             </a>
           </h3>
-          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Keep your private order-status link. It shows the latest status even if a separate message does not arrive. {placedOrder.remembered ? 'It is also under Recent requests in this cart, on this browser.' : 'This browser could not save it, so bookmark the page.'}</p>
+          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Keep your private order-status link. {placedOrder.remembered ? 'Find it in this browser’s cart under Recent requests.' : 'This browser could not save it, so bookmark the page.'}</p>
           <button type="button" onClick={copyReceipt} className="checkout-text-action text-ui-13">Copy order details and link</button>
           {copyStatus && <p role="status" className="font-body text-ui-13 text-tea-text-sec">{copyStatus}</p>}
         </section>

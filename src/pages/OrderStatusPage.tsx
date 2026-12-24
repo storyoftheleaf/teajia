@@ -370,7 +370,7 @@ const OrderStatusPage: React.FC = () => {
             type="text"
             value={lookupToken}
             onChange={e => setLookupToken(e.target.value)}
-            placeholder="Private tracking code"
+            placeholder={inquiry ? 'Private code' : 'Enter code'}
             className="checkout-input"
             autoComplete="off"
             autoCapitalize="none"
