@@ -7,6 +7,7 @@ const graph = web as unknown as { teas: Array<{ id: string }> };
 const shop: ShopTeaInput[] = graph.teas.map(tea => ({ id: tea.id, name: tea.id, href: `/shop/product/${tea.id}`, type: 'Sheng Puer', notes: [] }));
 shop.push({ id: 'yancha-test', name: 'Rock tea', href: '/shop/product/yancha-test', type: 'Oolong', originRegion: 'Wuyi Mountains, Fujian', notes: ['dried apricot', 'mineral'] });
 shop.push({ id: 'yancha-two', name: 'Rock tea two', href: '/shop/product/yancha-two', type: 'Oolong', originRegion: 'Wuyi Mountains', notes: ['apricot'] });
+shop.push({ id: 'muzha-test', name: 'Muzha tea', href: '/shop/product/muzha-test', type: 'Oolong', originRegion: 'Muzha', notes: [] });
 const built = buildWeb(shop);
 const groups = (id: string) => Object.fromEntries(groupsFor(built, id, { allTeas: true }).map(group => [group.cap, group.ids]));
 
@@ -39,7 +40,9 @@ describe('the Wisdom web, read', () => {
 
   it('finds a tea whose place stops above a narrower place it knows', () => {
     const { shallow } = webGaps(built);
-    expect(shallow.some(gap => gap.node.id === 't:yancha-test')).toBe(false);
+    // Wuyi Mountains has narrower pages (Zhengyan, Tongmu); Muzha has none.
+    expect(shallow.some(gap => gap.node.id === 't:yancha-test')).toBe(true);
+    expect(shallow.some(gap => gap.node.id === 't:muzha-test')).toBe(false);
     expect(shallow.every(gap => gap.node.kind === 'tea')).toBe(true);
   });
 });

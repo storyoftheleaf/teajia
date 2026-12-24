@@ -2,9 +2,10 @@
   "id": "jingmai",
   "name": "Jingmai",
   "country": "China",
-  "province": null,
-  "altitude": null,
-  "climate": null,
+  "province": "Yunnan",
+  "altitude": "about 1000 to 1600 m",
+  "climate": "Old tea grows in the shade of standing forest.",
+  "description": "A tea mountain in Lancang County where Blang and Dai villages stand inside old tea forests, a World Heritage site since 2023.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

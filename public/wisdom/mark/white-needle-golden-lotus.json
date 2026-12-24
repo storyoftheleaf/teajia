@@ -1,0 +1,20 @@
+{
+  "id": "white-needle-golden-lotus",
+  "name": "White Needle Golden Lotus",
+  "chineseName": "白针金莲",
+  "altNames": [
+    "Bai Zhen Jin Lian",
+    "白針金蓮",
+    "Golden Needle White Lotus",
+    "Jin Zhen Bai Lian",
+    "金针白莲",
+    "金針白蓮"
+  ],
+  "appliesToTypes": [
+    "Shou"
+  ],
+  "description": "A name for a bud rich ripe pu'er tied to the Menghai Tea Factory, with a lotus scent in its description.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

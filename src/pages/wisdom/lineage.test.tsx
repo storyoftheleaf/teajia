@@ -39,20 +39,18 @@ describe('the public tea reference', () => {
   });
 
   it('does not break a name at the letter x', () => {
-    // "(Jin Xuan x Qing Xin) x Cui Yu" once read as Jin / uan / Qing / in / Cui Yu,
+    // "Jin Xuan x Qing Xin" once read as Jin / uan / Qing / in,
     // because the cross separator also matched the x inside a name.
     const html = render('/wisdom/cultivar/chin-hsin');
     expect(html).toContain('/wisdom/cultivar/jin-xuan');
     expect(html).toContain('/wisdom/cultivar/qing-xin');
-    expect(html).toContain('/wisdom/cultivar/cui-yu');
     expect(html).not.toContain('"name":"uan"');
   });
 
   it('does not link a breeding code to a plant that only shares its digits', () => {
-    // TRES-2022 contains TRES #20, which is Ying Xiang. It is a different plant.
-    const html = render('/wisdom/cultivar/cui-yu');
-    expect(html).toContain('TRES-2022');
-    expect(html).not.toMatch(/TRES-2022[\s\S]{0,400}wisdom\/cultivar\/ying-xiang/);
+    // Tainung #2022 contains TRES #20, which is Ying Xiang. It is a different plant.
+    const lineage = readLineage({ id: 'x', name: 'X', altNames: [], parentage: 'Tainung #2022 x Jin Xuan' });
+    expect(lineage.parents.map(parent => (typeof parent === 'string' ? parent : parent.id))).toEqual(['Tainung #2022', 'jin-xuan']);
   });
 
   it('uses the visible Lineage heading as the section label without duplicating h2', () => {

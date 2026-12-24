@@ -7,35 +7,29 @@
     "Formosan Wild Tea"
   ],
   "originCountry": "Taiwan",
-  "originRegion": "Various",
-  "developedYear": 0,
-  "parentage": "Native, indigenous species to Taiwan.",
-  "description": "The native, indigenous tea species of Taiwan, genetically distinct from the more common Camellia sinensis. It grows wild in the central mountain range. While not a major commercial crop, it is wild-harvested for specialty teas and is crucially important as genetic stock for breeding, most famously as a parent of the Hong Yu #18 'Ruby' cultivar.",
-  "plantType": "Wild-growing tree that can become very large and old (Camellia formosensis).",
-  "environment": "Grows wild in the protected, biodiverse forests of Taiwan's central mountain range at various altitudes.",
-  "processing": "Processing is often experimental and done by boutique producers. The wild-harvested leaves are precious and are typically handled with care to express their unique, wild character.",
-  "oxidation": "Typically undergoes full oxidation to be made into black tea, which seems to best complement its wild, woody, and herbaceous notes.",
-  "roasting": "No roasting. The tea is dried with hot air.",
-  "versatility": "Not a commercial production cultivar, but a specialty item and a vital genetic resource. It is a wild plant, not a cultivated one in the traditional sense.",
+  "originRegion": "Central, southern and eastern Taiwan",
+  "developedYear": null,
+  "parentage": "Native wild species, Camellia formosensis.",
+  "description": "The wild tea tree native to Taiwan, a species of its own named Camellia formosensis. It grows in the mountains of the centre, south and east of the island, and its leaf is mostly made into black tea. It is a parent of Hong Yu.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
   "distribution": {
     "taiwan": [
-      "Central Mountain Range (various counties)"
+      "Central Taiwan",
+      "Southern Taiwan",
+      "Eastern Taiwan"
     ]
   },
   "expressions": {
-    "Specialty Tea": {
-      "Wild Black Tea": "When processed as a black tea, it has a unique, wild, and herbaceous character.",
-      "Scented Tea": "Its unique leaves are sometimes used as a base for scented or blended teas."
-    },
-    "Breeding": {
-      "Genetic Stock": "Its most important role, providing unique genes for creating modern hybrids like Hong Yu #18."
+    "Black Tea": {
+      "Wild Black Tea": "The tea most often made from it."
     }
   },
-  "sensory": {
-    "aroma": "Wild, herbaceous, forest floor, mushroom, sweet wood",
-    "flavor": "Unique and complex, with notes of sweet wood, herbs, and a deep, wild sweetness.",
-    "mouthfeel_liquor": "Surprisingly smooth and clean with a deep, lingering aftertaste. The liquor can be reddish-brown or dark amber."
-  },
+  "sensory": null,
   "authorshipRung": "drafted",
   "holding": "cultivars",
   "license": "CC BY 4.0, see LICENSE.txt",

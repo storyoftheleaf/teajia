@@ -1,0 +1,17 @@
+{
+  "id": "kang-brick",
+  "name": "Kang brick",
+  "chineseName": "康砖",
+  "altNames": [
+    "Kang Zhuan",
+    "Kangzhuan",
+    "康磚"
+  ],
+  "appliesToTypes": [
+    "Dark"
+  ],
+  "description": "The leafier and more widely drunk of the pressed bricks of Ya'an Tibetan tea.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

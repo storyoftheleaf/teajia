@@ -1,0 +1,26 @@
+{
+  "id": "hua-juan",
+  "name": "Hua juan, the Anhua rolled logs",
+  "chineseName": "花卷茶",
+  "altNames": [
+    "Hua Juan",
+    "Huajuan",
+    "Qian Liang",
+    "Qianliang",
+    "千两",
+    "千兩",
+    "Bai Liang Cha",
+    "Bailiang",
+    "百两茶",
+    "百兩茶",
+    "Thousand Tael",
+    "Hundred Tael"
+  ],
+  "appliesToTypes": [
+    "Dark"
+  ],
+  "description": "Anhua dark tea pressed into a woven bamboo basket as a long, hard log and named by its old weight.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

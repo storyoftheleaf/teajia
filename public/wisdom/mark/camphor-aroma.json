@@ -1,0 +1,16 @@
+{
+  "id": "camphor-aroma",
+  "name": "Camphor aroma",
+  "chineseName": "樟香",
+  "altNames": [
+    "Zhang Xiang",
+    "Zhangxiang",
+    "Camphor Fragrance",
+    "Camphor Scent"
+  ],
+  "appliesToTypes": [],
+  "description": "A cool, woody, camphor-like scent named in aged tea, above all in pu'er.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

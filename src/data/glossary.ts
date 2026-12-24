@@ -564,6 +564,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'origin',
     definition: 'Tea grown at elevations above 1,000 meters. Cooler temperatures, more fog, and slower growth create sweeter, more aromatic teas.',
     exampleUsage: 'Taiwan\'s high mountain oolongs are renowned worldwide.',
+    wisdomHref: '/wisdom/grade/high-mountain',
   },
   {
     id: 'first-flush',

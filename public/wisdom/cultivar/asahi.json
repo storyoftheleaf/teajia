@@ -7,30 +7,26 @@
   ],
   "originCountry": "Japan",
   "originRegion": "Kyoto (Uji)",
-  "developedYear": 1950,
-  "parentage": "Selected from the native Uji Zairai population.",
-  "description": "'Morning Sun'. An old and revered elite cultivar from Uji, Kyoto. It is considered one of the absolute highest-grade cultivars for Matcha production, prized for its supremely elegant, profoundly sweet, and umami-rich profile with almost no bitterness. It is often used for top-tier, ceremonial-grade Matcha.",
-  "plantType": "Delicate, slow-growing, semi-upright bush with thin leaves (Camellia sinensis var. sinensis).",
-  "environment": "Requires the specific, stable, and rich terroir of Uji. It is a demanding cultivar with a low yield, reserved for the best plots.",
-  "processing": "Asahi is a shading master. It must be shaded for an extended period (20+ days) to develop its unique chemical composition, which is high in L-theanine and low in catechins. The leaves are very delicate and must be handled with extreme care.",
-  "oxidation": "Zero oxidation. The leaves are lightly steamed immediately after harvest to preserve their delicate character.",
-  "roasting": "No roasting. The leaves are processed into Tencha by being dried flat in a specialized 'tencha-ro' oven, which prepares them for stone-grinding without altering their pure flavor.",
-  "versatility": "Extremely specialized. Asahi is a 'thoroughbred' cultivar used exclusively for producing the most premium, ceremonial-grade Matcha in Japan.",
+  "developedYear": 1954,
+  "parentage": "Selected from Uji native seedlings by Hirano Jinnojo.",
+  "description": "'Morning Sun'. An Uji plant chosen from local seedlings by the grower Hirano Jinnojo and dated by Kyoto Prefecture to 1954. Its leaf is grown in shade and dried flat as tencha, the tea that is ground into matcha.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
   "distribution": {
     "japan": [
       "Kyoto (Uji)"
     ]
   },
   "expressions": {
-    "Matcha & Tencha": {
-      "Ultra-Premium Ceremonial Matcha": "Its sole and highest expression. When shaded, it produces Tencha that is stone-ground into the finest Matcha, known for its incredible sweetness and elegance."
+    "Green Tea": {
+      "Tencha and matcha": "Shaded leaf, dried flat and ground."
     }
   },
-  "sensory": {
-    "aroma": "Subtle, sweet, clean, and milky",
-    "flavor": "Profound and elegant umami with an exceptional, lasting sweetness and virtually zero bitterness.",
-    "mouthfeel_liquor": "Incredibly smooth, creamy, and refined, creating a very luxurious bowl of Matcha. The liquor is a bright, vibrant green."
-  },
+  "sensory": null,
   "authorshipRung": "drafted",
   "holding": "cultivars",
   "license": "CC BY 4.0, see LICENSE.txt",

@@ -39,6 +39,9 @@ import {
 import { EntryResearchSection } from './EntryResearchSection';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { mapSearchLink } from './mapLinks';
+import { ReferenceFacts } from './ReferenceFactSections';
+import { usePageStatements } from './pageStatements';
+import { publicWisdomData } from './wisdomPilotData';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMode';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
@@ -70,6 +73,11 @@ const RegionPage: React.FC = () => {
         return true;
       });
   }, [placesWithin]);
+
+  // The researched statements stand on their own: a place reads in full whether or not the shop has a tea from it.
+  const data = publicWisdomData();
+  const sourced = data.pages.find(page => page.id === region?.id && GENERATED_ORIGIN_IDS.has(page.id));
+  const { statements, factDetail } = usePageStatements(sourced, data);
 
   const structuredData = useMemo(() => {
     if (!region) return null;
@@ -196,8 +204,10 @@ const RegionPage: React.FC = () => {
             the longest runs to 239 characters, four lines of body type. Set on
             a value line it broke the baseline the three facts above it agree
             on. It keeps the same hung label and drops clear of it. */}
-        <Passage label="Climate" text={region.climate} className="mt-5" />
+        {!sourced && <Passage label="Climate" text={region.climate} className="mt-5" />}
       </div>
+
+      {sourced && <ReferenceFacts facts={statements} factDetail={factDetail} />}
 
       {placesWithin.length > 0 && (
         <section className={SPACE.section}>

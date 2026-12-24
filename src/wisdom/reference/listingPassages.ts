@@ -14,7 +14,7 @@ import {
 } from './claims';
 
 /** Axes that never appear on a listing, whatever a ledger entry says. */
-const NEVER_ON_A_LISTING: ReadonlySet<ClaimAxis> = new Set(['maker_history', 'terminology']);
+const NEVER_ON_A_LISTING: ReadonlySet<ClaimAxis> = new Set(['maker_history', 'terminology', 'plant']);
 /**
  * Care sections (how to keep or brew a kind of tea) are never a tea's passage: they are about a fresh tea in
  * general, not this one, and on an aged lot they read as wrong (Adrian, 2026-12-15: "Keeping Dancong" told
@@ -56,6 +56,7 @@ export function appliesTo(when: ClaimAppliesWhen, facts: ListingFacts): boolean 
   if (when.named_tea !== undefined && when.named_tea !== facts.namedTeaId) return false;
   if (when.type !== undefined && when.type !== facts.type) return false;
   if (when.grade !== undefined && when.grade !== facts.grade) return false;
+  if (when.cultivar !== undefined && when.cultivar !== facts.cultivar) return false;
   if (when.form !== undefined && when.form !== facts.form) return false;
   if (when.origin_includes !== undefined) {
     if (!hasValues(when.origin_includes)) return false;
@@ -81,6 +82,7 @@ export function conditionCount(when: ClaimAppliesWhen): number {
   return (when.named_tea !== undefined ? 1 : 0)
     + (when.type !== undefined ? 1 : 0)
     + (when.grade !== undefined ? 1 : 0)
+    + (when.cultivar !== undefined ? 1 : 0)
     + (when.form !== undefined ? 1 : 0)
     + (when.origin_includes?.length ?? 0)
     + (when.name_includes?.length ?? 0)
@@ -123,6 +125,7 @@ export function wisdomHrefFor(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sect
     case 'named_tea_history': return `/wisdom/named/${page}${anchor}`;
     case 'grade': return `/wisdom/grade/${page}${anchor}`;
     case 'place': return `/wisdom/region/${page}${anchor}`;
+    case 'plant': return `/wisdom/cultivar/${page}${anchor}`;
     default: return `/wisdom/type/${page}${anchor}`;
   }
 }

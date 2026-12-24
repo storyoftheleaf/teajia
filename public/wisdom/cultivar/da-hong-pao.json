@@ -2,12 +2,14 @@
   "id": "da-hong-pao",
   "name": "Da Hong Pao",
   "chineseName": "大红袍",
-  "altNames": [],
+  "altNames": [
+    "Big Red Robe"
+  ],
   "originCountry": "China",
   "originRegion": "Wuyi Mountains (Fujian)",
   "developedYear": null,
   "parentage": null,
-  "description": "'Big Red Robe'. The most legendary and revered of all Wuyi Rock Oolongs. While the name refers to a few specific mother trees, most Da Hong Pao on the market is a masterful blend of other high-quality Wuyi cultivars (like Rou Gui and Shui Xian) made in the DHP style. It is the benchmark for the complex 'rock rhyme' (Yan Yun)—a unique mineral taste and texture derived from its rocky terroir.",
+  "description": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
   "plantType": null,
   "environment": null,
   "processing": null,

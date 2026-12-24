@@ -5,7 +5,7 @@ import path from 'node:path';
 import { buildWisdom } from '../../tea-reference-markdown/lib/page-builder.mjs';
 import { readEntries } from './entries.mjs';
 
-const KIND = { tea_family: 'Tea family', tea_type: 'Style', major_region: 'Region', tea_area: 'Place', leaf_grade: 'Grade', named_tea: 'Named tea', reference_topic: 'Topic' };
+const KIND = { tea_family: 'Tea family', tea_type: 'Style', major_region: 'Region', tea_area: 'Place', leaf_grade: 'Grade', cultivar: 'Plant', named_tea: 'Named tea', reference_topic: 'Topic' };
 
 /**
  * Waiting sections (draft or pending) and unapproved entries. With `keys`, exactly
