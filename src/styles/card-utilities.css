@@ -3398,6 +3398,11 @@ input[type="number"]::-webkit-outer-spin-button {
 /* Tab can land on a control that the browser considers visible behind the bar.
    Public pages scroll the document. Manage scrolls its own page container. */
 @media (width < 1024px) {
+  /* A full page inside AnimatedRoutes can already reserve the space for
+     the bar. Count it once so short screens keep the last action in view. */
+  #main-content.pb-nav-gap-lg:has(> div:only-child > :is(.pb-nav, .pb-nav-gap, .pb-nav-gap-lg):only-child) {
+    padding-bottom: 0;
+  }
   html:has(.bottom-nav-bar), .scroll-pb-nav {
     scroll-padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-4));
   }

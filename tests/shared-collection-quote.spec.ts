@@ -56,7 +56,20 @@ test('shared cards show the opening pack or piece with the actual price and avai
   await expect(detail.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
   await expect(detail.getByRole('button', { name: 'Keep' })).toBeVisible();
   await page.goto(url(['gone']));
-  await expect(page.getByRole('heading', { name: 'Collection not found' })).toBeVisible();
+  const heading = page.getByRole('heading', { name: 'Collection not found' });
+  await expect(heading).toBeVisible();
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+  });
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  const browse = page.getByRole('link', { name: 'Browse shop', exact: true });
+  await expect(browse).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => browse.evaluate(el => {
+    const { bottom, left, width } = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(left + width / 2, bottom - 2));
+  })).toBe(true);
 });
 
 test('collection edits stay on their tea until the picker closes', async ({ page, isMobile }) => {

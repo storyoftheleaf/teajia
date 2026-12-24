@@ -52,9 +52,20 @@ test('public favorites can be shared without a clipboard', async ({ page }) => {
   await mockCreatorApi(page);
   await page.route('**/api/public/people/kenji-tanaka/favorites', route => route.fulfill({ json: { favorites: [] } }));
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  // A short public list should keep both the heading and the share action in view.
+  await page.route('**/api/people', route => route.fulfill({ json: { contributors: [] } }));
+  await page.setViewportSize({ width: 568, height: 320 });
   const cleanUrl = '/people/kenji-tanaka/favorites';
   await page.goto(cleanUrl + '?t=private#saved');
-  await page.getByRole('button', { name: 'Copy public favorites link' }).click();
+  const copy = page.getByRole('button', { name: 'Copy public favorites link' });
+  await expect(copy).toBeVisible();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+  });
+  await expect(page.getByRole('heading', { name: 'Favorite teas', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(copy).toBeInViewport({ ratio: 1 });
+  await copy.click();
   await expect(page.getByRole('textbox', { name: 'Link to copy', exact: true })).toHaveValue(new URL(cleanUrl, page.url()).href);
 });
 

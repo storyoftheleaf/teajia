@@ -384,7 +384,7 @@ export default function ContributorProfilePage() {
         {/* Canvas version 28: the person's name, small, in place of an issue number. Nothing on the page numbers them. */}
         <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" returns />
       </StickyChrome>
-      <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
+      <article className="relative z-[1] mx-auto w-full max-w-2xl lg:pb-8">
 
         {/* ── The cover ──────────────────────────────────────────────────── */}
         <header className={`${SIDE} pt-6`}>
@@ -516,7 +516,7 @@ export default function ContributorProfilePage() {
         )}
 
         {/* ── Closing ────────────────────────────────────────────────────── */}
-        <footer data-reveal className={`${SIDE} pb-16 pt-14 text-center`}>
+        <footer data-reveal className={`${SIDE} pt-14 text-center lg:pb-16`}>
           {data.closing && <Dek className="text-ui-16">{data.closing}</Dek>}
           <a href="/people" className={`tap-target inline-flex min-h-tap items-center font-sans text-ui-11 uppercase tracking-[0.22em] text-tea-text-dim hover:text-tea-text ${data.closing ? 'mt-5' : ''}`}>All people</a>
           {data.page_tier === 'family' && <ReportPageLine contributorId={data.id} />}
