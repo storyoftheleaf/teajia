@@ -5,7 +5,6 @@ import type { AgreedOrderItem } from '../lib/orderTrackingDomain';
 import type { TrackedOrder } from '../lib/orderTrackingTypes';
 import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
@@ -199,7 +198,7 @@ const OrderStatusPage: React.FC = () => {
   }) : null;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-3 pb-nav-gap space-y-3">
+    <div className="max-w-3xl mx-auto px-4 md:px-6 pt-3 pb-3 pb-nav-gap space-y-2">
       {/* Back */}
       <PageBack fallback="/shop" />
 
@@ -229,8 +228,8 @@ const OrderStatusPage: React.FC = () => {
 
       {/* Invoice block, §21 */}
       {inquiry && !notFound && !unavailable && (
-        <div className="bg-tea-surface border border-tea-border rounded-xl p-5">
-          <div className="flex items-baseline justify-between mb-3 flex-wrap gap-2">
+        <div className="bg-tea-surface border border-tea-border rounded-xl p-4 md:p-5">
+          <div className="flex items-baseline justify-between mb-2 flex-wrap gap-x-3 gap-y-1">
             <h1 className="h3 min-w-0 break-words">Order {inquiry.ref_number}</h1>
             {/* Placed, and only placed. The stage the order is at now is the
                 journey block below, which is derived rather than typed. */}
@@ -379,8 +378,7 @@ const OrderStatusPage: React.FC = () => {
             spellCheck={false}
             required
           />
-          <button type="submit" className="btn-primary tap-target whitespace-nowrap">
-            <Search size={14} />
+          <button type="submit" className="btn-primary shrink-0 whitespace-nowrap">
             Look up
           </button>
         </div>

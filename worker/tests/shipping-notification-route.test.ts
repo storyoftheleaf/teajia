@@ -29,7 +29,12 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
 describe('shipping quote save notifications',()=>{
  it.each([0,6.25])('sends no payment request for a private draft and only the accepted balance for $%s shipping',async amount=>{
   const f=await fixture('customer@example.test',false,{},false);
-  expect(f.acknowledgements.some(m=>m.body.subject.includes('we have your order'))).toBe(true);
+  const receipt = f.acknowledgements.find(m => m.body.subject.includes('we have your order')).body.html;
+  expect(receipt).toContain('Estimated subtotal');
+  expect(receipt).toContain('Nothing is due yet.');
+  expect(receipt).toContain('reserve it for 24 hours');
+  expect(receipt).toContain('/order/' + f.token);
+  expect(receipt).not.toContain('>Total</td>');
   expect(f.acknowledgements.some(m=>m.body.subject.includes('Shipping payment'))).toBe(false);
   expect((await f.quote(9)).status).toBe(200);
   expect((await f.quote(amount)).status).toBe(200);
@@ -40,7 +45,10 @@ describe('shipping quote save notifications',()=>{
   expect((await f.accept(2)).status).toBe(200);
   expect(f.messages).toHaveLength(amount===0?0:1);
   if(amount>0){
+   const deadline = f.db.sqlite.prepare('SELECT order_payment_deadline FROM invoices WHERE id=?').get(f.id)!.order_payment_deadline;
    expect(f.messages[0].body.text).toContain('USD 20.25');
+   expect(f.messages[0].body.text).toContain('Your reservation ends ' + new Date(String(deadline)).toUTCString());
+   expect(f.messages[0].body.text).not.toContain('Pay with PayPal');
    expect(f.messages[0].body.text).toContain('/order/'+f.token);
   }
  });

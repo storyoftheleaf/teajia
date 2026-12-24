@@ -17245,7 +17245,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         else await notification;
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
-          accountId, source, customerName: name, contact, phone: customerPhone,
+          accountId, source, quoteFirst, customerName: name, contact, phone: customerPhone,
           location: location || null, itemsJson: pricedItemsJson, customerItemsJson: buyerItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
@@ -25146,9 +25146,10 @@ function orderAcknowledgementEmailHtml(input: {
   totalUsd: number;
   reference: string;
   trackingUrl: string | null;
+  quoteFirst?: boolean;
 }): string {
   const rows = orderRequestRows(input.lines, input.rate, input.currency);
-  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
+  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">${input.quoteFirst ? 'Estimated subtotal' : 'Total'}</td>` +
     `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
   // No table when there is no line the shop itself priced: nothing of the caller's is repeated.
   const table = input.lines.length
@@ -25171,7 +25172,9 @@ function orderAcknowledgementEmailHtml(input: {
   <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order received</p>
   <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(emailGreetingName(input.customerName))},</p>
   <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
-    Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.
+    ${input.quoteFirst
+      ? 'Nothing is due yet. We’ll check availability and shipping. Follow your order below for the full total and payment deadline. Once we accept your order, we’ll reserve it for 24 hours.'
+      : 'Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.'}
   </p>
   ${table}
   <p style="font-size:13px;color:#7a6a56;margin:0 0 24px">Your reference is <strong style="color:#3a2e24">${emailEscape(input.reference)}</strong>. Please quote it when you write to us.</p>
@@ -25190,6 +25193,7 @@ function orderAcknowledgementEmailHtml(input: {
 async function sendOrderRequestEmails(env: Env, input: {
   accountId: string;
   source: string;
+  quoteFirst?: boolean;
   customerName: string;
   contact: string;
   phone: string | null;
@@ -25265,7 +25269,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   if (contactIsEmail) {
     const customerLines = orderRequestLines(input.customerItemsJson);
     customerDelivery = sendEmail(env, input.contact, `${storeName}: we have your order ${input.reference}`, orderAcknowledgementEmailHtml({
-      storeName,
+      storeName, quoteFirst: input.quoteFirst,
       customerName: input.customerName,
       lines: customerLines,
       rate,

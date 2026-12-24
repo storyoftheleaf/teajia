@@ -149,7 +149,12 @@ export async function processShippingQuoteNotifications(db:D1Database,env:Shippi
    const url=new URL('/order/'+encodeURIComponent(token),origin);url.searchParams.set('invoice',row.invoice_id);
    const ref=String(invoice.invoice_number||row.invoice_id).replace(/[\r\n]/g,' ').slice(0,80);
    const name=String(invoice.customer_name||'Customer').replace(/[\r\n]/g,' ').slice(0,80);
-   const text=`Hello ${name},\n\nThe shipping quote for your Teajia order ${ref} is ${money(row.quote_usd)}.\nTotal remaining balance: ${money(balance)}. Any tea payment already received is included in this balance.\n\nOpen your existing order and choose Pay with PayPal:\n${url.href}\n\nShipping is arranged after the remaining balance is paid.`;
+   const deadline=invoice.fulfillment_method==='us_shipping'&&Number(invoice.inventory_deducted)===0
+    ? Date.parse(String(invoice.order_payment_deadline||'')) : NaN;
+   const paymentStep=Number.isFinite(deadline)
+    ? `Your reservation ends ${new Date(deadline).toUTCString()}. Open your private order page to see the deadline in your time zone and pay.`
+    : 'Open your existing order and choose Pay with PayPal:';
+   const text=`Hello ${name},\n\nThe shipping quote for your Teajia order ${ref} is ${money(row.quote_usd)}.\nTotal remaining balance: ${money(balance)}. Any tea payment already received is included in this balance.\n\n${paymentStep}\n${url.href}\n\nShipping is arranged after the remaining balance is paid.`;
    const firstAt=row.first_attempt_at?Date.parse(row.first_attempt_at+'Z'):Date.now();
    if(row.attempts>=5||Date.now()-firstAt>=23*3600000){await settle(db,row.id,claim,'review_required','retry_window_expired');result.blocked++;continue;}
    // A template approval lookup can outlast the hold. Recheck at the last write before sending.
