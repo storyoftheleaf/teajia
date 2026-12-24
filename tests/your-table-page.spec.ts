@@ -255,9 +255,28 @@ test.describe('Your Table as a page, open', () => {
     await row.getByRole('button', { name: '帕沙 Pasha' }).click();
     await expect(row).toContainText('You said: 帕沙 Pasha');
     await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
-    await row.getByRole('textbox').fill('The wrapper is gone');
+    const own = row.getByRole('textbox');
+    await expect(own).toHaveValue('');
+    await own.fill('The wrapper is gone');
     await row.getByRole('button', { name: 'Save' }).click();
     await expect(row).toContainText('You said: The wrapper is gone');
+
+    // Change should let the owner correct a saved sentence without retyping it.
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.reload();
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue('The wrapper is gone');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
+    const sentence = 'The wrapper is gone. The date on the paper inside the cake is 2008.';
+    await own.fill(sentence);
+    await own.press('Enter');
+    await expect(row).toContainText(sentence);
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue(sentence);
+    expect(await own.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await own.clear();
+    await expect(own).toHaveValue('');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 

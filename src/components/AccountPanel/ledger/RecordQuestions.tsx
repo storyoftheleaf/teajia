@@ -10,30 +10,35 @@ import { answerRecordQuestion } from '../../../lib/myNeedsYouApi';
 import type { RecordQuestion } from '../../../lib/recordQuestionTypes';
 import { LedgerAsk, LedgerTile } from './ledgerParts';
 
+const revealAnswer = (form: HTMLFormElement | null) => form?.scrollIntoView({ block: 'nearest' });
+
 function AnswerForm({ asked, open, onSaved }: { asked: RecordQuestion; open: boolean; onSaved: () => void }) {
   const queryClient = useQueryClient();
-  const [own, setOwn] = React.useState('');
+  // An untouched custom answer follows the saved words. An explicit empty
+  // draft stays empty, even if the question refreshes while it is being edited.
+  const [draft, setDraft] = React.useState<string | null>(null);
   const save = useMutation({
-    mutationFn: ({ answer }: { answer: string; draft: string }) => answerRecordQuestion(asked.id, answer),
+    mutationFn: ({ answer }: { answer: string; draft: string | null }) => answerRecordQuestion(asked.id, answer),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY }),
   });
   // A late response must not close another question or erase a newer edit.
   React.useEffect(() => {
     if (!save.isSuccess) return;
     save.reset();
-    if (own !== save.variables.draft) return;
-    setOwn('');
+    if (draft !== save.variables.draft) return;
+    setDraft(null);
     if (open) onSaved();
-  }, [save, own, open, onSaved]);
+  }, [save, draft, open, onSaved]);
 
   // Keep this question's draft and any retry available across Back and switching rows.
   if (!open) return null;
   const submit = (answer: string) => {
-    if (answer && !save.isPending) save.mutate({ answer, draft: own });
+    if (answer && !save.isPending) save.mutate({ answer, draft });
   };
-  const written = own.trim();
+  const own = draft ?? (asked.answer && !asked.options.includes(asked.answer) ? asked.answer : '');
+  const written = own.trim() === asked.answer ? '' : own.trim();
   return (
-    <form className="mt-2.5 break-words border-t border-tea-border pt-3" onSubmit={event => { event.preventDefault(); submit(written); }}>
+    <form ref={revealAnswer} className="mt-2.5 break-words border-t border-tea-border pt-3" onSubmit={event => { event.preventDefault(); submit(written); }}>
       <p className="m-0 font-body text-ui-16 leading-snug text-tea-text">{asked.question}</p>
       {asked.why && <p className="m-0 mt-1 font-body text-ui-14 leading-snug text-tea-text-sec">{asked.why}</p>}
       {asked.options.length > 0 && (
@@ -45,9 +50,14 @@ function AnswerForm({ asked, open, onSaved }: { asked: RecordQuestion; open: boo
         </div>
       )}
       <div className="mt-3 flex items-center gap-2">
-        <input value={own} onChange={event => setOwn(event.target.value)} maxLength={500}
+        <textarea rows={1} value={own} onChange={event => setDraft(event.target.value)} maxLength={500}
+          onKeyDown={event => {
+            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+            event.preventDefault();
+            event.currentTarget.form?.requestSubmit();
+          }}
           aria-label={`Your own answer: ${asked.about}`} placeholder={asked.options.length > 0 ? 'Or say it your way' : 'Your answer'}
-          className="input-field h-9 min-w-0 flex-1 px-2.5 font-body text-ui-16" />
+          className="input-field min-h-9 max-h-32 min-w-0 flex-1 resize-none px-2.5 py-2 font-body text-ui-16 leading-snug [field-sizing:content]" />
         <button type="submit" disabled={!written || save.isPending} className="btn-primary shrink-0">Save</button>
       </div>
       {save.isError && <p role="alert" className="m-0 mt-2 font-sans text-ui-12 text-tea-text">That did not save. Try again.</p>}
