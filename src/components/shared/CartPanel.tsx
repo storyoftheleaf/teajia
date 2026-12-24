@@ -56,7 +56,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
   useEffect(() => { if (hasOrder) void PublicCart.preload(); }, [hasOrder]);
   const isAdmin = props.mode === 'admin';
 
-  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const isPublic = props.mode === 'public';
 
   // Visibility state, drives opacity-only fade matching AccountPanel
   const [mounted, setMounted] = useState(isOpen);
@@ -92,17 +92,26 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
     return () => document.body.classList.remove('cart-panel-open');
   }, [isOpen]);
 
-  // Focus return on close
-  const triggerRef = useRef<HTMLElement | null>(null);
+  // The public panel is portalled outside the app. Keep the page behind
+  // it out of the tab order even while checkout loads or replaces its form.
   useEffect(() => {
-    if (isOpen) {
-      triggerRef.current = document.activeElement as HTMLElement;
-    } else if (triggerRef.current) {
-      const el = triggerRef.current;
-      triggerRef.current = null;
-      requestAnimationFrame(() => requestAnimationFrame(() => el.focus()));
-    }
-  }, [isOpen]);
+    if (!isOpen || !isPublic) return;
+    const root = document.getElementById('root');
+    if (!root || root.inert) return;
+    // Making the page inert blurs the opener before the lazy panel mounts.
+    const opener = document.activeElement;
+    root.inert = true;
+    return () => {
+      root.inert = false;
+      if (opener instanceof HTMLElement && root.contains(opener)) opener.focus({ preventScroll: true });
+    };
+  }, [isOpen, isPublic]);
+
+  // The first open mounts the portal one render after isOpen changes.
+  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen && mounted, {
+    initialFocus: isPublic ? 'container' : 'first',
+    visibleOnly: true,
+  });
 
   // Swipe to dismiss (public only, drag handle on mobile)
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -148,6 +157,18 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
       {/* Panel, docks right, opacity fade, viewport-attached via portal */}
       <div
         ref={focusTrapRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={isPublic ? 'Your order' : isAdmin ? 'Order' : props.mode === 'buying' ? 'Buying' : 'In process'}
+        tabIndex={-1}
+        inert={!isOpen}
+        onKeyDown={event => {
+          if (isPublic && event.key === 'Escape' && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            event.stopPropagation();
+            onClose();
+          }
+        }}
         className="fixed top-0 right-0 h-full w-full md:w-[400px] bg-tea-bg z-modal shadow-2xl flex flex-col border-l border-tea-border pb-[env(safe-area-inset-bottom,0px)]"
         style={{
           opacity: isDragging ? dragOpacity : (isVisible ? 1 : 0),

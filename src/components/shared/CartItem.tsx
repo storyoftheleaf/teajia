@@ -195,7 +195,17 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 aria-describedby={!validWeight ? `weight-guide-${lineKey}` : undefined}
                 value={customGrams}
                 onChange={(e) => setCustomGrams(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+                onKeyDown={e => {
+                  if (e.nativeEvent.isComposing) return;
+                  if (e.key === 'Escape' && customGrams !== String(packGrams)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setCustomGrams(String(packGrams));
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                  }
+                }}
                 onBlur={() => {
                   // A cleared or unfinished edit must not replace the existing order.
                   if (!validWeight) {

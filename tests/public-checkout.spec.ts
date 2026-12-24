@@ -248,7 +248,7 @@ test.describe('guest public checkout', () => {
     await page.screenshot({ path: testInfo.outputPath('checkout-form.png'), animations: 'disabled' });
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
-    await expect(page.getByText('Your request is saved with Teajia Bali.', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
     await page.screenshot({ path: testInfo.outputPath('checkout-receipt.png'), fullPage: true });
     expect(requests).toHaveLength(1);
     expect(requests[0]).toMatchObject({ source: 'website', customer_location: 'Los Angeles, CA 90012, United States', customer_contact: 'guest@example.com', delivery_address: '12 Test Lane' });
@@ -256,7 +256,7 @@ test.describe('guest public checkout', () => {
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
     await expect(page.getByRole('link', { name: /View order status/ })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     await expect(page.getByText('Keep your private order-status link.', { exact: false })).toBeVisible();
-    await expect(page.getByText('Invoice TJB-0001')).toBeVisible();
+    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
   });
 
@@ -469,8 +469,9 @@ test.describe('guest public checkout', () => {
     // WhatsApp updates are agreed by default (WHATSAPP_UPDATES_DEFAULT); no app is opened either way.
     expect(requests[0].whatsapp_confirmation_consent).toBe(true);
     expect(requests[0].whatsapp_handoff).toBe(false);
-    await expect(page.getByText('Your request is saved with Teajia Bali.', { exact: true })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByText('Your order request and draft invoice are saved.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
+    await expect(page.getByText('We’ll confirm your tea first.', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
   });
@@ -870,7 +871,7 @@ for (const width of [320, 390]) {
       await page.getByRole('radio', { name: 'Email', exact: true }).check();
       await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
       await page.getByRole('button', { name: 'Place order request', exact: true }).click();
-      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Your request is saved with Teajia Bali.');
+      await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeVisible();
       expect(requests[0]).toMatchObject({ store_slug: 'teajia-bali' });
     });
   });

@@ -72,8 +72,8 @@ function receiptNextStep(order: SavedOrder): string {
     return 'Open your order to pay securely and follow its payment status.';
   }
   return order.pickup
-    ? 'Your order request and draft invoice are saved. We’ll confirm your tea, then arrange the pickup with you.'
-    : 'Your order request and draft invoice are saved. We’ll confirm your tea first.';
+    ? 'We’ll confirm your tea, then arrange the pickup with you.'
+    : 'We’ll confirm your tea first.';
 }
 
 const PENDING_KEY = 'teajia_pendingOrderRequest';
@@ -189,6 +189,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
@@ -287,9 +289,20 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     if (placedOrder && cart.length > 0) setPlacedOrder(null);
   }, [cart, placedOrder]);
 
+  const showingReceipt = !!placedOrder;
   useEffect(() => {
-    if (placedOrder && scrollRef.current) scrollRef.current.scrollTop = 0;
-  }, [placedOrder]);
+    if (!isOpen) return;
+    if (showingReceipt && scrollRef.current) scrollRef.current.scrollTop = 0;
+    // The panel receives focus before this lazy content is necessarily ready.
+    // Leave anyone who already started editing where they are.
+    const frame = requestAnimationFrame(() => {
+      if (showingReceipt) titleRef.current?.focus({ preventScroll: true });
+      else if (closeRef.current?.closest('[role="dialog"]') === document.activeElement) {
+        closeRef.current.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, showingReceipt]);
 
   const updateDetail = (field: keyof CheckoutDetails, value: string) => {
     setDetails(previous => ({ ...previous, [field]: value }));
@@ -494,10 +507,10 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     {/* One row: close on the left (the panel rule), the name, the currency.
         The close used to sit on a row of its own above this one. */}
     <div className="flex items-center gap-2 pl-2 pr-4 min-h-[52px] shrink-0">
-      <button type="button" onClick={onClose} aria-label="Close cart" className="min-w-tap min-h-tap flex items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors">
+      <button ref={closeRef} type="button" onClick={onClose} aria-label="Close cart" className="min-w-tap min-h-tap flex items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors">
         <Icons.Close className="w-5 h-5" />
       </button>
-      <h2 className="flex-1 min-w-0 font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
+      <h2 ref={titleRef} tabIndex={-1} className="flex-1 min-w-0 font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
       {!placedOrder && !isFixedPackOrder && <select aria-label="Currency" value={shopPrice.code} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
         {shopPrice.currencyCodes.map(code => <option key={code} value={code}>{code}</option>)}
       </select>}
@@ -509,10 +522,15 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             paragraphs and bordered rows, so the moment the order was sent it
             stopped looking like the thing the reader had just built. */}
         <div role="status" className="space-y-2">
-          <p className="font-display text-ui-26 leading-tight text-tea-text">{placedOrder.paymentDeadline
-            ? 'Your order is reserved.' : `Your request is saved with ${placedOrder.storeName}.`}</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <p className="min-w-0 break-words font-display text-ui-26 leading-tight text-tea-text">
+              {placedOrder.paymentDeadline ? 'Your order is reserved.' : placedOrder.storeName}
+            </p>
+            {placedOrder.invoiceNumber && <p className="min-w-0 break-words num text-ui-13 text-tea-text-sec">
+              {placedOrder.paymentDeadline ? 'Invoice' : 'Draft invoice'} {placedOrder.invoiceNumber}
+            </p>}
+          </div>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{receiptNextStep(placedOrder)}</p>
-          {placedOrder.invoiceNumber && <p className="num text-ui-13 text-tea-text-sec">{`Invoice ${placedOrder.invoiceNumber}`}</p>}
           {receiptCredit && <div aria-live="polite">
             {receiptCredit.request ? <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">
               {receiptCredit.request.status === 'approved' ? `The shop approved ${creditAmount} of tea credit on this order.`
