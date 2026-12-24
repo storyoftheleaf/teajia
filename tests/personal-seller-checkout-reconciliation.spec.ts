@@ -4,7 +4,7 @@ test.skip(process.env.TEAJIA_PERSONAL_PILOT_BROWSER !== '1', 'Requires the isola
 test.use({ launchOptions: { args: ['--mute-audio'] }, serviceWorkers: 'block' });
 
 for (const outcome of ['committed', 'raced', 'refused', 'different buyer'] as const) {
-  test('editing a note after an interrupted checkout when the first request ' + outcome, async ({ page, context, request, baseURL }) => {
+  test('editing a note after an interrupted checkout when the first request ' + outcome, async ({ page, context, request, baseURL, hasTouch }) => {
     test.setTimeout(60_000);
     if (!baseURL || !/^http:\/\/127\.0\.0\.1:\d+$/.test(baseURL)) {
       throw new Error('Use an isolated loopback Vite site for the personal seller pilot.');
@@ -23,7 +23,7 @@ for (const outcome of ['committed', 'raced', 'refused', 'different buyer'] as co
     const email = customer.toLowerCase().replaceAll(' ', '-') + '@example.test';
 
     await page.goto(`/shop/product/${productId}?store=${seller.slug}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('button.alcove-order-btn:visible, button.alcove-dock-add:visible').first().click();
+    await page.getByRole('button', { name: 'Add to order', exact: true }).click();
     await page.getByRole('button', { name: /Added .*50 g\. Open order/ }).click();
     await expect(page.getByRole('heading', { name: 'Your order' })).toBeVisible();
     await page.getByLabel('Town or city').fill('Tokyo');
@@ -63,7 +63,9 @@ for (const outcome of ['committed', 'raced', 'refused', 'different buyer'] as co
     ]);
     expect(dropped.status()).toBe(outcome === 'refused' ? 422 : 502);
     await expect(page.getByRole('alert')).toContainText(outcome === 'refused' ? 'Fixture order rejected' : 'Fixture order reply lost');
-    await page.getByText('Add a note (optional)', { exact: true }).tap();
+    const addNote = page.getByText('Add a note (optional)', { exact: true });
+    if (hasTouch) await addNote.tap();
+    else await addNote.click();
     await page.getByRole('textbox', { name: 'Order note' }).fill('Fixture edit after unconfirmed request');
 
     let nextOrder = originalOrder;

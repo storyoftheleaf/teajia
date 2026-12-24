@@ -116,3 +116,35 @@ test('private stock stays out of customer drafts', async ({ page }) => {
   await expect(add).toHaveCount(0);
   expect(writes).toEqual([]);
 });
+
+test('the last unpaid invoice and Start a new invoice stay above the mobile bar', async ({ page, isMobile }) => {
+  await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 844, height: 390 });
+  const { add, invoice, writes } = await visitProduct(page);
+  const drafts = Array.from({ length: 8 }, (_, i) => ({
+    id: 'draft-' + i, invoice_number: 'INV-' + (108 - i), customer_name: 'Buyer ' + (i + 1),
+    status: 'Draft', computed_total: 12, created_at: '2026-12-18 10:02:00',
+  }));
+  await page.route('**/api/invoices?**', route => route.fulfill({ json: drafts }));
+  await page.route('**/api/invoices/*/items', route => route.fulfill({ json: [
+    { id: 'line', custom_name: 'Test tea', quantity: 20, quantity_unit: 'g', price_at_sale: 0.6 },
+  ] }));
+  await add.click();
+  const sheet = page.getByRole('dialog', { name: 'Add to an invoice' });
+  const choose = async (name: RegExp) => {
+    await page.getByTestId('invoice-number').click();
+    await expect(sheet.getByTestId('open-invoice-row')).toHaveCount(drafts.length);
+    const action = sheet.getByRole('button', { name });
+    await action.scrollIntoViewIfNeeded();
+    // The bar can cover just the bottom of a button and still let a centre click through.
+    await expect.poll(() => action.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.left + box.width / 2, box.bottom - 2));
+    })).toBe(true);
+    await action.click();
+  };
+  await choose(/Buyer 8/);
+  await expect(page.getByLabel('Customer name')).toHaveValue('Buyer 8');
+  await choose(/Start a new invoice/);
+  await expect(invoice.getByLabel('Customer name')).toHaveValue('');
+  expect(writes).toEqual([]);
+});

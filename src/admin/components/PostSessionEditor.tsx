@@ -231,7 +231,7 @@ export const PostSessionEditor: React.FC<PostSessionEditorProps> = ({ eventId, c
         </Button>
       </div>
 
-      <Modal isOpen={showMore} onClose={() => setShowMore(false)} title="Optional recap details" className="pb-nav" initialFocus="container">
+      <Modal isOpen={showMore} onClose={() => setShowMore(false)} title="Optional recap details" initialFocus="container">
         <div className="space-y-3 p-4">
           <label className={`block ${secondaryText}`}>
             Playlist URL

@@ -99,7 +99,8 @@ test('opening the invite does not join until a signed-in person accepts', async 
   expect(writes).toEqual(['accept']);
 });
 
-test('the sit opens the existing private tasting editor for the tea it serves', async ({ page }) => {
+test('the sit opens the existing private tasting editor for the tea it serves', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 568, height: 320 });
   await signedIn(page, 'host');
   await mockSits(page, 'host');
   await page.goto(`${journey}/${sitId}`);

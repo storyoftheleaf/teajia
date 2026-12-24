@@ -46,8 +46,16 @@ test('Stock opens as a Sheet and remembers a deliberately selected layout', asyn
   if (!desktop) await page.keyboard.press('Escape');
   const first = page.getByTestId('stock-card-test-product-2');
   await first.getByRole('button', { name: 'Review listing', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Review listing' })).toBeVisible();
-  await page.getByRole('dialog', { name: 'Review listing' }).getByRole('button', { name: 'Close' }).click();
+  const review = page.getByRole('dialog', { name: 'Review listing' });
+  await expect(review).toBeVisible();
+  const initialSize = page.viewportSize()!;
+  if (!desktop) await page.setViewportSize({ width: 320, height: 568 });
+  const reviewSupplier = review.getByText('Mountain Source', { exact: true });
+  await expect(reviewSupplier).toBeVisible();
+  await expect.poll(() => reviewSupplier.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(review.getByRole('region', { name: 'Listing controls' }).getByRole('status')).toHaveText('Visible to customers');
+  await review.getByRole('button', { name: 'Close' }).click();
+  if (!desktop) await page.setViewportSize(initialSize);
   await page.getByRole('button', { name: 'Close product panel' }).click();
   await page.getByTestId('stock-card-test-product-4').getByRole('button', { name: 'Develop tea' }).click();
   await expect(page).toHaveURL(/\/admin\/compass\?/);
