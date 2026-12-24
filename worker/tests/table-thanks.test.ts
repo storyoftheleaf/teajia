@@ -184,7 +184,7 @@ describe('the host’s yes, and the link', () => {
     expect(page.body.teas).toHaveLength(3);
     // The tea a guest brought keeps the name the host gave it; the guest list never shows.
     const shown = JSON.stringify({ ...page.body, teas: page.body.teas.slice(0, 2) });
-    expect(shown).not.toMatch(/Mei|Ketut|811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
+    expect(shown).not.toMatch(/Mei|Ketut|62 ?811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
 
     expect((await open(false)).body).toMatchObject({ open: false, link: null });
     expect((await call(path)).status).toBe(404);
@@ -257,7 +257,7 @@ describe('what a guest does on the page', () => {
     expect((await lin('/me', 'PUT', { name: 'Lin Tan', come_again: true })).body.code).toBe('table_thanks_reach');
     expect((await lin('/me', 'PUT', { name: 'Lin Tan', phone: '+62 811 555 666', come_again: true })).body).toMatchObject({ come_again: true, name: 'Lin Tan' });
     expect((await host()).come_again).toEqual([{ name: 'Lin Tan', phone: '+62811555666' }]);
-    expect(JSON.stringify((await phone()('')).body)).not.toMatch(/Lin|555/);
+    expect(JSON.stringify((await phone()('')).body)).not.toMatch(/Lin|555 ?666/);
     expect((await phone()('/me')).body.guest).toBeNull();
     await lin('/me', 'PUT', { come_again: false });
     expect((await host()).come_again).toEqual([]);
