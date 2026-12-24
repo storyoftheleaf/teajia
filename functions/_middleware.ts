@@ -38,7 +38,7 @@ import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '
 import { HOME_HEADLINE, INSTAGRAM_URL, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, SITE_TITLE, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
 import { searchOpen } from '../src/lib/searchOpen';
-import { SEARCH_FILES, searchPageBody } from '../src/search/searchPage';
+import { escapeHtml, SEARCH_FILES, SEARCH_SITE, searchPageBody } from '../src/search/searchPage';
 import { ANSWER_CRAWLER_RE, liveSiteMap, searchPageFor, teaEntry, teaPage, type EdgePage, type SearchSource } from './searchEdge';
 import { readAssetHeaders, readPathAccessStatus } from './readAssetDelivery';
 
@@ -57,7 +57,7 @@ interface Meta {
   body?: string;
 }
 
-const SITE = 'https://www.teajia.com';
+const SITE = SEARCH_SITE;
 const DEFAULT_IMAGE = `${SITE}${SITE_PREVIEW_IMAGE_PATH}`;
 
 // Per-page meta for the hand-coded /read/* story pages. Titles/descriptions
@@ -473,8 +473,6 @@ export function sharedLinkMeta(path: string): Meta | null {
 export function isLinkGatedPath(path: string): boolean {
   return sharedLinkMeta(path) !== null || /^\/c\/[^/]+$/.test(path);
 }
-
-const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
  * Home's own words for a crawler that runs no script, which otherwise reads

@@ -33,6 +33,13 @@ describe('a tea for a crawler', () => {
     expect(page.heading).toBe('Spring Oolong 春茶');
   });
 
+  it('charges a piece what the page charges: the whole dollar', () => {
+    for (const type of ['Teaware', 'Misc']) {
+      const page = teaPage({ ...tea, type, fixed_retail_price_usd: 12.4, quantity_units: 1, stock_grams: 1 }, 'A cup.', null);
+      expect(page.html).toContain('<li>1: $13.00</li>');
+    }
+  });
+
   it('offers nothing when it is sold out or paused', () => {
     for (const row of [{ ...tea, stock_grams: 0 }, { ...tea, status: 'Sold Out' }, { ...tea, orders_paused: true }]) {
       expect(JSON.stringify(teaPage(row, 'A spring tea.', null))).not.toContain('"offers"');
@@ -56,6 +63,10 @@ describe('the pages beyond the teas', () => {
 
   it('takes the app shell for a missing file as no page', async () => {
     expect(await searchPageFor('/wisdom/region/nowhere', source)).toBeNull();
+  });
+
+  it('takes a broken address as no page', async () => {
+    expect(await searchPageFor('/tea-houses/space/%E0%A4', source)).toBeNull();
   });
 
   it('shows a tea space by its area, never an address', async () => {

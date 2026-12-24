@@ -5,7 +5,9 @@
 // shop's own records are read live, with public fields only.
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
 import { buildPublicProductHref } from '../src/lib/publicProductNavigation';
+import { publicProductToInventoryItem, normalizeProduct } from '../src/lib/adapters';
 import { productOffers } from '../src/lib/productOffers';
+import { teawareUnitPrice } from '../src/lib/teawareOrder';
 import { isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
 import { breadcrumb, escapeHtml, firstWords, paragraph, SEARCH_FILES, SEARCH_SITE, type SearchPage, type WisdomNode } from '../src/search/searchPage';
 
@@ -38,6 +40,7 @@ export interface PublicRow {
   description?: string | null;
   piece_weight_g?: number | null;
   sold_in_whole_units?: number | boolean | null;
+  exact_pack_price_usd?: number | null;
   orders_paused?: boolean;
   material?: string | null;
 }
@@ -80,20 +83,22 @@ const nameOf = (p: PublicRow) =>
 
 export function teaPage(p: PublicRow, about: string, entryHtml: string | null, image?: string): SearchPage {
   const name = nameOf(p);
-  const isWare = p.type === 'Teaware';
+  // The item the tea's own page draws from this same row, so what a piece costs
+  // and how many are left are worked out once, in the adapter.
+  const item = publicProductToInventoryItem(normalizeProduct(p));
+  const isWare = item.category === 'ware';
   const path = buildPublicProductHref({ id: p.id, slug: p.slug });
   const url = `${SEARCH_SITE}${path}`;
-  const price = p.fixed_retail_price_usd ?? p.retail_price_per_gram_usd ?? null;
-  // Teaware is counted in pieces, and a tea marked sold out has none left (src/lib/adapters.ts).
-  const stock = p.status === 'Sold Out' ? 0 : (isWare ? p.quantity_units ?? p.stock_grams : p.stock_grams) ?? 0;
+  const stock = item.stock_g || 0;
   const { offers } = productOffers({
     isWare,
-    pricePerGram: price ?? NaN,
-    unitPrice: isWare ? price : null,
+    pricePerGram: parseFloat(item.price_per_gram ?? ''),
+    unitPrice: isWare ? teawareUnitPrice(item) : null,
     stock,
-    form: p.form ?? undefined,
-    pieceWeightG: p.piece_weight_g ?? undefined,
-    soldInWholeUnits: Boolean(p.sold_in_whole_units),
+    form: item.form,
+    pieceWeightG: item.pieceWeightG,
+    soldInWholeUnits: item.soldInWholeUnits,
+    exactPackPriceUsd: item.exactPackPriceUsd,
   });
   const selling = stock > 0 && !p.orders_paused ? offers : [];
   const kind = isWare ? 'Teaware' : `${p.type || ''} Tea`.trim();
@@ -188,7 +193,10 @@ export async function searchPageFor(path: string, source: SearchSource): Promise
   }
   const space = path.match(/^\/tea-houses\/space\/([^/]+)$/)?.[1];
   if (space) {
-    const page = await spacePage(source, decodeURIComponent(space));
+    let id: string;
+    // A half-written %-escape names no space; decoding it would throw.
+    try { id = decodeURIComponent(space); } catch { return null; }
+    const page = await spacePage(source, id);
     return page && { page, hidden: none };
   }
   const page = await builtFile<SearchPage>(source, path);
