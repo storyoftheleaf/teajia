@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
+import { mayLinkSource } from './pageStatements';
 import type { PublicProduct } from '../../types';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { PublicTeaReferenceSource } from '../../wisdom/reference/types';
@@ -60,19 +61,14 @@ function isUsefulFact(fact: PublicReferenceStatement): boolean {
   return !GENERIC_REFERENCE_TEXT.some(pattern => pattern.test(fact.text.trim()));
 }
 
-// Every sourced statement links to what it rests on. A sale listing links all its sources; anywhere
-// else a shop is never linked, only studies, magazines, archives and encyclopedias.
+// Every sourced statement links to what it rests on; which sources may be linked is mayLinkSource's rule.
 const claimById = new Map(GENERATED_CLAIMS.map(claim => [claim.claimId, claim]));
-const shopSources = new Set<string>(GENERATED_TEA_REFERENCE_REGISTRY.sources
-  .filter(source => /merchant|producer|shop/i.test(source.publisherRoleLabel))
-  .map(source => source.sourceId));
+const sourceById = new Map<string, PublicTeaReferenceSource>(GENERATED_TEA_REFERENCE_REGISTRY.sources.map(source => [source.sourceId, source]));
 
 function linkedCitations(fact: PublicReferenceStatement) {
   const claim = claimById.get(fact.id);
-  if (!claim?.sourceIds.length) return [];
-  const citations = fact.citations ?? [fact.citation];
-  if (claim.listingEligible) return citations;
-  return claim.basis === 'sourced' ? citations.filter(source => !shopSources.has(source.sourceId)) : [];
+  if (!claim?.sourceIds.length || (!claim.listingEligible && claim.basis !== 'sourced')) return [];
+  return (fact.citations ?? [fact.citation]).filter(citation => mayLinkSource(claim, sourceById.get(citation.sourceId)));
 }
 
 const FactStatement: React.FC<{

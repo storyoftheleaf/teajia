@@ -220,6 +220,9 @@ const CultivarPage: React.FC = () => {
   const data = publicWisdomData();
   const sourced = data.pages.find(page => page.kind === 'cultivar' && page.id === cultivar?.id);
   const { statements, factDetail } = usePageStatements(sourced, data);
+  // What search and link previews are told matches the page: a researched plant drops the old record prose.
+  const prose = sourced ? null : story;
+  const lead = sourced ? statements[0]?.text : story?.description;
 
   const lineage = useMemo(() => (cultivar ? readLineage(cultivar) : null), [cultivar]);
   const place = useMemo(() => growingPlace(cultivar?.originRegion), [cultivar]);
@@ -244,13 +247,13 @@ const CultivarPage: React.FC = () => {
     addProperty('Recorded parentage', cultivar.parentage);
     addProperty('Altitude', place?.altitude);
     addProperty('Climate', place?.climate);
-    addProperty('Aroma', story?.sensory?.aroma);
-    addProperty('Flavour', story?.sensory?.flavor);
-    addProperty('Mouthfeel and liquor', story?.sensory?.mouthfeel_liquor);
-    addProperty('Plant', story?.plantType);
-    addProperty('Oxidation', story?.oxidation);
-    addProperty('Roasting', story?.roasting);
-    addProperty('Processing', story?.processing);
+    addProperty('Aroma', prose?.sensory?.aroma);
+    addProperty('Flavour', prose?.sensory?.flavor);
+    addProperty('Mouthfeel and liquor', prose?.sensory?.mouthfeel_liquor);
+    addProperty('Plant', prose?.plantType);
+    addProperty('Oxidation', prose?.oxidation);
+    addProperty('Roasting', prose?.roasting);
+    addProperty('Processing', prose?.processing);
 
     return {
       '@context': 'https://schema.org',
@@ -261,7 +264,7 @@ const CultivarPage: React.FC = () => {
           name: cultivar.name,
           alternateName: [cultivar.chineseName, ...cultivar.altNames].filter(Boolean),
           taxonRank: 'cultivar',
-          ...(story?.description ? { description: story.description } : {}),
+          ...(lead ? { description: lead } : {}),
           ...(cultivar.developedYear ? { dateCreated: String(cultivar.developedYear) } : {}),
           ...(lineage.parents.length ? { parentTaxon: lineage.parents.map(taxonRef) } : {}),
           ...(lineage.children.length ? { childTaxon: lineage.children.map(taxonRef) } : {}),
@@ -285,7 +288,7 @@ const CultivarPage: React.FC = () => {
         },
       ],
     };
-  }, [cultivar, lineage, place, story]);
+  }, [cultivar, lineage, place, prose, lead]);
 
   if (!cultivar) {
     return (
@@ -307,7 +310,7 @@ const CultivarPage: React.FC = () => {
         <meta
           name="description"
           content={(
-            story?.description ||
+            lead ||
             `${cultivar.name}, a tea cultivar from ${cultivar.originRegion || cultivar.originCountry || 'the record'}. Lineage, growing region and sensory footprint.`
           ).slice(0, 160)}
         />

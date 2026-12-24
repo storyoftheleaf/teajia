@@ -12,6 +12,11 @@ import type { WisdomPilotData } from './wisdomPilotData';
 
 type AnyClaim = DraftClaim | PublicClaim;
 
+/** A sale listing links all its sources; anywhere else a shop is never linked, only studies, magazines, archives and encyclopedias. */
+export function mayLinkSource(claim: Pick<AnyClaim, 'listingEligible'>, source: Pick<PublicTeaReferenceSource, 'publisherRoleLabel'> | undefined): boolean {
+  return claim.listingEligible || !/merchant|producer|shop/i.test(source?.publisherRoleLabel ?? '');
+}
+
 function asStatement(claim: AnyClaim, sources: readonly PublicTeaReferenceSource[]): PublicReferenceStatement {
   const source = sources.find(candidate => candidate.sourceId === claim.sourceIds[0]);
   return {
@@ -26,7 +31,7 @@ const ClaimDetail: React.FC<{ claim: AnyClaim; sources: readonly PublicTeaRefere
   // Trade knowledge is written in our own words and carries no citation line.
   const cited = (claim.basis === 'trade_knowledge' ? [] : claim.sourceIds)
     .map(sourceId => sources.find(source => source.sourceId === sourceId))
-    .filter((source): source is PublicTeaReferenceSource => Boolean(source));
+    .filter((source): source is PublicTeaReferenceSource => Boolean(source) && mayLinkSource(claim, source));
   return (
     <div className={`mt-2 space-y-2 ${MEASURE} min-w-0`} data-claim-id={claim.claimId}>
       {claim.attribution && (

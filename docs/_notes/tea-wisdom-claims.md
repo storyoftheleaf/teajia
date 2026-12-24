@@ -72,7 +72,7 @@ The demo panel on `/preview/wisdom-pilot` is an in-memory preview override, not 
 ```jsonc
 {
   "claim_id": "gong-ting:definition",
-  "axis": "grade",            // named_tea_history | grade | place | type | process | maker_history | sensory_observation | terminology
+  "axis": "grade",            // named_tea_history | grade | place | type | process | plant | maker_history | sensory_observation | terminology
   "listing_eligible": true,
   "applies_when": { "grade": "gong-ting" },
   "attribution": null,        // required for sensory_observation
@@ -96,7 +96,7 @@ Rules the builder enforces:
 - **Text:** English prose rules, with no Han script. Chinese goes only in `terms[].original` (which must contain Han) and in a page's `native_name`.
 - **Sensory observations:** `axis: sensory_observation` requires `listing_eligible: false`. `attribution` is optional; when present, its `source_id` must exist in sources.
 - **Basis:** `basis: "trade_knowledge"` claims need no evidence or citation. `basis: "sourced"` claims (the default) do.
-- **Never listing-eligible:** `axis: maker_history` and `axis: terminology`.
+- **Never listing-eligible:** `axis: maker_history`, `axis: terminology` and `axis: plant`.
 - **Scope:** belongs to the revision and is shown with the passage wherever it is projected.
 
 ## Adrian's decisions, 2026-11-23 (these override anything below)
