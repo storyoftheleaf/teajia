@@ -142,6 +142,9 @@ test('an immediate tea or byline activation records the position before a scroll
   await openSyntheticConversation(page, baseURL!);
   await page.goto(path + '#part-2');
   await expect(page).toHaveTitle(spec.pageTitle);
+  // Let the initial chapter jump and typesetting finish before measuring.
+  await expect(page.getByRole('heading', { name: chapter })).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready);
   for (const [label, destination] of [['A fictional tea mentioned here', tea], ['About the fixture writer', profile]]) {
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toBeAttached();
@@ -179,16 +182,19 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   await page.goto(path + '#part-2');
   await expect(page.getByRole('heading', { name: chapter })).toBeInViewport();
   const attachedTea = page.getByRole('link', { name: 'A fictional tea mentioned here' });
-  // Start at the physical midpoint. scrollIntoView centers above the phone bar.
   await attachedTea.evaluate(link => {
-    const bounds = link.getBoundingClientRect();
-    window.scrollTo({ top: scrollY + bounds.top + (bounds.height - innerHeight) / 2, behavior: 'instant' });
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
     link.focus({ preventScroll: true });
   });
   await expect(attachedTea).toBeFocused();
   await expect.poll(() => attachedTea.evaluate(link => {
+    // Centred in the part of the screen the bars leave clear, which the page
+    // states as its scroll padding.
     const bounds = link.getBoundingClientRect();
-    return Math.abs(bounds.top + bounds.height / 2 - innerHeight / 2);
+    const clear = getComputedStyle(document.documentElement);
+    const top = parseFloat(clear.scrollPaddingTop) || 0;
+    const bottom = innerHeight - (parseFloat(clear.scrollPaddingBottom) || 0);
+    return Math.abs(bounds.top + bounds.height / 2 - (top + bottom) / 2);
   })).toBeLessThanOrEqual(3);
   const departure = await page.evaluate(() => scrollY);
   await page.keyboard.press('Enter');
