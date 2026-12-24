@@ -8,7 +8,7 @@ import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
 import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
-import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
+import { collectionSendRecord, invoiceSendRecord, keptLately, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
 import { listMyBoughtTeas } from './myBoughtTeas';
@@ -32347,6 +32347,13 @@ const handleListSends: Handler = async (request, env) => {
   return json({ sends });
 };
 
+// The shop's teas people kept lately, by the tea alone; its owner's news on Your Table.
+const handleKeptLately: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json({ teas: await keptLately(env, ctx.accountId) });
+};
+
 const handleGetSend: Handler = async (request, env, params) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -35966,6 +35973,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
+  ['GET', '/api/admin/kept-lately', handleKeptLately],
   ['GET', '/api/admin/sends/:kind/:id', handleGetSend],
   ['POST', '/api/public/c/:slug/confirm', handleConfirmCollectionPicks],
 

@@ -139,3 +139,25 @@ describe('an invoice is recorded', () => {
     expect((await get('daniel')).status).not.toBe(200);
   });
 });
+
+describe('news for the shop’s owner', () => {
+  const kept = async (db: SqliteD1, userId: string) => worker.fetch(new Request('https://app.test/api/admin/kept-lately', {
+    headers: { Authorization: `Bearer ${await signedToken(SECRET, { sub: userId, email: `${userId}@test.dev`, role: 'user' })}`, 'X-Teajia-Account': 'shop' },
+  }), env(db), {} as never);
+
+  it('says which tea was kept lately, never by whom or how many, and leaves out the shop’s own and old ones', async () => {
+    const db = seed();
+    db.sqlite.exec(`INSERT INTO user_favorites (user_id, account_id, item_id, created_at) VALUES ('owner', 'shop', 'liu-bao', datetime('now')), ('tia', 'shop', 'liu-bao', datetime('now', '-9 days'))`);
+    const answer = await kept(db, 'owner');
+    expect(answer.status).toBe(200);
+    expect(await answer.json()).toEqual({ teas: [{ product_id: 'y562', name: 'Y562', kept_at: expect.any(String) }] });
+    expect((await kept(db, 'daniel')).status).not.toBe(200);
+  });
+
+  it('carries the moment the buyer said the parcel arrived', async () => {
+    const db = seed();
+    db.sqlite.exec(`UPDATE invoices SET buyer_received_at = '2026-12-24T07:00:00.000Z' WHERE id = 'inv'`);
+    const [summary] = await listSends({ DB: db } as never, 'shop', { kind: 'invoice' });
+    expect(summary.received_at).toBe('2026-12-24T07:00:00.000Z');
+  });
+});
