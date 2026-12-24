@@ -790,14 +790,18 @@ test.describe('guest public checkout', () => {
   });
 
   test('retains the receipt link after closing, reopening, and reloading an empty cart', async ({ page }) => {
+    await page.clock.install();
     const requests = await prepare(page);
     await beginOrder(page);
     await fillUsAddress(page);
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    // Reopen before the fade can unmount the old receipt.
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
     await page.getByRole('button', { name: 'Continue browsing', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
     await openCart(page);
+    await page.clock.resume();
     const recent = page.getByRole('region', { name: 'Recent requests' });
     await expect(recent.getByRole('link', { name: requests[0].ref_number })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     await expect(page.getByText('Your basket is empty.', { exact: true })).toBeVisible();

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { currentOrderVia, forgetOrderVia } from '../../lib/orderVia';
 import type { CartItem as PublicCartItem } from '../../types';
@@ -275,6 +275,12 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       contact: previous.contact.trim() ? previous.contact : accountContact,
     }));
   }, [account, accountContact]);
+
+  // Reopening before the closing fade ends reuses this component. Show
+  // completed orders in Recent requests, just as a fresh mount would.
+  useLayoutEffect(() => {
+    if (isOpen) setPlacedOrder(null);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) setRecentRequests(readRecentOrderRequests(storeSlug, undefined, activeUserId));
