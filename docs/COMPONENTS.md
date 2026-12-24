@@ -65,7 +65,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The amounts a tea or piece is sold in, with each total | `productOffers(source)` | `src/lib/productOffers.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 | A date the worker stamped ("2026-12-16 06:18:46", UTC with no zone written) | `serverStampDate(stamp)`: the UTC moment, or null; never `new Date(stamp)` or a hand-made `replace(' ', 'T') + 'Z'` | `src/lib/serverStamp.ts` |
-| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)`, `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
+| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
 
 ## A tea, as the shop shows it
 
@@ -238,7 +238,9 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 | Request another reset link from sign-in or an unusable reset link | `PasswordRecovery` | `src/components/auth/PasswordRecovery.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
 | What someone is keeping (an invoice's teas, a seat at a table, one tea), at the head of sign-in and sign-up in place of "Welcome back" | `KeepTeaserHead` with `keepTeaserFor(destination)` | `src/components/auth/KeepTeaserHead.tsx`, `src/lib/keepTeaser.ts` |
-| An invoice's teas as one row a tea (two packs added up) | `invoiceKeepTeas(lines)` | `src/components/profile/PayInvoiceGuide.tsx` |
+| A sent order's own page on its invoice link, no account needed: paid, sent, "It arrived", a card per tea (the buyer's private words to the shop, Taste, More of this) and the same order again as a message they send | `PayInvoiceTeas` with `parcel`, which draws `InvoiceParcel` | `src/components/profile/InvoiceParcel.tsx`; the words are kept by `worker/src/buyerWords.ts` |
+| The message for the same order again, or for more of one tea | `sameOrderMessage()`, `moreOfTeaMessage()` | `shared/orderAgain.ts`, used by the order page and the invoice link |
+| An invoice's teas as one row a tea (two packs added up) | `invoiceTeaTotals(lines)`; `invoiceKeepTeas(lines)` for names and amounts | `src/components/profile/PayInvoiceGuide.tsx` |
 | Asking whether Teajia or a host may email someone about tea (a box, its words, the saved answer) | `EmailConsentBox`, words in `src/lib/emailConsent.ts`, `emailConsentApi`; senders ask `mayEmailAboutTea` | `src/components/shared/EmailConsentBox.tsx`, `src/lib/emailConsentApi.ts`, `worker/src/emailConsent.ts` |
 
 Never write `/signin?returnTo=...` by hand.

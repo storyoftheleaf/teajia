@@ -13,7 +13,8 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, pastSeatPath, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
-import { markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { sentInvoicePath } from '../../../lib/sentPaths';
+import { markBuyerWordsSeen, markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
 import { dayWords as tableDayWords, tableClock } from '../../../lib/tableWords';
 import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
 import { recapPath } from '../../../lib/publicSitConnections';
@@ -427,8 +428,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       actions={[{ label: 'Fix', to: '/account/fixes', primary: true }]}
     />
   ) : null;
-  // Asked of the shops the person owns: a tea asked back, an article offered.
+  // Asked of the shops the person owns: a buyer's words, a tea asked back, an article offered.
   const shopAsks = [
+    ...(needsYou.data?.buyer_words ?? []).map(said => {
+      const seen = () => { void markBuyerWordsSeen(said.invoice_id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
+      return (
+        <LedgerAsk
+          key={`words-${said.invoice_id}`}
+          testId="ledger-ask-buyer-words"
+          tile={<LedgerTile mark={dayMark(said.since)} />}
+          title={`${said.name ?? 'A buyer'} wrote about ${said.count === 1 ? 'a tea' : `${daysWord(said.count)} teas`}`}
+          meta={said.invoice_number ?? undefined}
+          actions={[{ label: 'Read', to: sentInvoicePath(said.invoice_id), onClick: seen, primary: true }]}
+        />
+      );
+    }),
     ...(needsYou.data?.restock ?? []).map(tea => (
       <LedgerAsk
         key={`restock-${tea.product_id}`}

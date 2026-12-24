@@ -15,6 +15,8 @@
 //    host saves who came (afterSitAccess.ts), so it waits on the host;
 //  - for a shop they own: members asking for a tea back (restock_requests,
 //    familyRoutes.ts) and article offers from hosts (hostArticleOffers.ts);
+//  - what a buyer wrote about a tea on their invoice's link, until the shop's
+//    owner looks (buyerWords.ts);
 //  - someone asking to connect with them (connection_invites);
 //  - a table they hold a seat at whose host changed its day or hour, until
 //    they look at it (tableMoved.ts);
@@ -31,6 +33,7 @@ import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
 import { MOVED_UNSEEN } from './tableMoved';
 import { readMyRecordQuestions } from './recordQuestions';
+import { markBuyerWordsSeen, readMyBuyerWords } from './buyerWords';
 import { shopOwners } from './shopOwners';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
@@ -86,7 +89,7 @@ export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves, questions] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves, questions, words] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -174,6 +177,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         LIMIT 6`,
     ).bind(at, userId, userId).all<MyNeedsYou['table_moves'][number]>(),
     readMyRecordQuestions(db, userId),
+    readMyBuyerWords(db, userId),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
@@ -181,7 +185,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
   const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
   return {
     waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + whoCame.length + (tagged.results?.length ?? 0)
-      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + (moves.results?.length ?? 0) + others,
+      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + (moves.results?.length ?? 0) + words.length + others,
     seat_offers: offers.results ?? [],
     table_moves: moves.results ?? [],
     guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
@@ -192,6 +196,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
     article_offers: articles.results ?? [],
     connect_asks: connects.results ?? [],
     questions,
+    buyer_words: words,
   };
 }
 
@@ -226,5 +231,11 @@ export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
     ).bind((deps.now?.() ?? new Date()).toISOString(), params.attendeeId, user.userId, user.userId).run();
     return privateJson({ ok: true });
   };
-  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen], ['POST', '/api/me/moved/:attendeeId/seen', movedSeen]];
+  const wordsSeen: Handler<E> = async (request, env, params) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    await markBuyerWordsSeen(env.DB, user.userId, params.invoiceId, deps.now?.() ?? new Date());
+    return privateJson({ ok: true });
+  };
+  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen], ['POST', '/api/me/moved/:attendeeId/seen', movedSeen], ['POST', '/api/me/buyer-words/:invoiceId/seen', wordsSeen]];
 }

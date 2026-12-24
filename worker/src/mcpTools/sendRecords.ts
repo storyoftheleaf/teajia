@@ -19,7 +19,7 @@ const listSendsTool: ToolHandler = async (env, auth, args) => {
     : all;
   return {
     sends,
-    note: 'opened_times, first/last_opened_at and teas_opened count only the person it was sent to, from 2026-11-28. counted_before is the older counter, which included your own looks. get_send gives the teas, saves, tastings, orders and payments.',
+    note: 'opened_times, first/last_opened_at and teas_opened count only the person it was sent to, from 2026-11-28. counted_before is the older counter, which included your own looks. get_send gives the teas, saves, tastings, orders, payments, when the buyer said it arrived, and what they wrote about each tea (said: private to the shop, never to be published or quoted).',
   };
 };
 
