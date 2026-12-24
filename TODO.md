@@ -45,6 +45,9 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## New observations
 
+- [ ] Build the two pages the client proposals wait for, in the look Adrian picks: the Intaaya project page (the building credited to Pablo Luna Studio) and `/proposal/:token`, kept out of search and off the menus. Until that page exists `share_space_proposal` must not go live, since its link would open nothing. _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] The client quotes in `src/data/adviseTestimonials.ts` and the results in `src/data/adviseProjects.ts` have no source; the first quote shows on /advise. Keep only what Adrian says is real. _(band: you-required)_ _(effort: quick)_
+
 - [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_

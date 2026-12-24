@@ -4847,3 +4847,19 @@ CREATE TABLE IF NOT EXISTS word_highlights (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (account_id, user_id, piece_id)
 );
+
+-- 0202_client_proposals.sql: a proposal for one client's tea space, read by its private link.
+CREATE TABLE IF NOT EXISTS client_proposals (
+  id                 TEXT PRIMARY KEY,
+  account_id         TEXT NOT NULL,
+  created_by_user_id TEXT NOT NULL,
+  client_name        TEXT NOT NULL,
+  title              TEXT NOT NULL,
+  body_json          TEXT NOT NULL,
+  version            INTEGER NOT NULL DEFAULT 1,
+  link_token         TEXT UNIQUE,
+  shared_at          TEXT,
+  created_at         TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at         TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_client_proposals_account ON client_proposals(account_id, updated_at);

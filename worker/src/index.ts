@@ -52,6 +52,7 @@ import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
+import { readProposalByLink } from './clientProposals';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -13796,6 +13797,15 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const response = json(await upcomingListedSessions(env, ['teajia', 'listed']));
   response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** A client's proposal, read by its private link (worker/src/clientProposals.ts). A closed link is simply not there. */
+const handleReadProposal: Handler = async (_request, env, params) => {
+  const proposal = await readProposalByLink(env.DB, params.token);
+  const response = proposal ? json({ proposal }) : json({ error: 'Not found' }, 404);
+  response.headers.set('Cache-Control', 'private, no-store');
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 };
 
@@ -35899,6 +35909,7 @@ const routes: [string, string, Handler][] = [
   // Public collection pages — no auth, link-gated by slug.
   ['GET',  '/api/public/c/:slug', handleGetPublicCollection],
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
+  ['GET', '/api/public/proposals/:token', handleReadProposal],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
   ['GET', '/api/admin/sends/:kind/:id', handleGetSend],
