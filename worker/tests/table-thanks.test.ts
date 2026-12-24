@@ -184,7 +184,7 @@ describe('the host’s yes, and the link', () => {
     expect(page.body.teas).toHaveLength(3);
     // The tea a guest brought keeps the name the host gave it; the guest list never shows.
     const shown = JSON.stringify({ ...page.body, teas: page.body.teas.slice(0, 2) });
-    expect(shown).not.toMatch(/Mei|Ketut|\+62|Secret|maps\.test|vendor|supplier|short_code|cost/i);
+    expect(shown).not.toMatch(/Mei|Ketut|62 ?811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
 
     expect((await open(false)).body).toMatchObject({ open: false, link: null });
     expect((await call(path)).status).toBe(404);
@@ -328,7 +328,7 @@ describe('what a guest does on the page', () => {
     expect(await table()).toMatchObject([{ kind: 'recap', slug: 'slug-t', host: 'cy', writing: said.words }]);
     const shown = await recap();
     expect(shown.body.recap.table.map((photo: any) => photo.by?.name ?? null)).toEqual([null, 'Lin']);
-    expect(JSON.stringify([shown.body, await table()])).not.toMatch(/Secret|Tan|Mei|\+62/);
+    expect(JSON.stringify([shown.body, await table()])).not.toMatch(/Secret|Tan|Mei|62 ?811/);
     const src = shown.body.recap.table[1].src;
     expect((await call(src)).status).toBe(200);
     expect((await call(src.replace(agreed, kept))).status).toBe(404);
