@@ -349,6 +349,13 @@ Never write `/signin?returnTo=...` by hand.
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
 
+
+### Your words and Anthropic
+
+Opening Your words, reading, highlighting, and setting Practical by hand do not call an AI provider. **Sort notes with AI** sends up to 20 unsorted excerpts for the selected tea to the Anthropic Messages API, capped at 1,500 characters each. **Ask**, **Find the best lines**, and **Write this tea up** send the submitted prompt and up to 12 eligible excerpts from the selected tea, capped at 1,500 characters each. Ask omits practical and unsorted free-form notes and screens for recognizable business details. This text check can miss details described in other ways. Keep those notes marked Practical. Source links point to the exact saved piece. Drafting here does not update or publish a shop listing.
+
+Anthropic says it generally deletes API inputs and outputs within 30 days, subject to exceptions including policy enforcement, legal obligations and applicable agreements. Teajia's Anthropic organization or workspace retention setting was not verified for this change. [Anthropic API retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
+
 ## What needs you
 
 | Need | Use | Lives in |

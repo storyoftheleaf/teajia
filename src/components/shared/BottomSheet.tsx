@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 interface BottomSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus?: (event: Event) => void;
   title: string;
   /** Subtitle / context line shown under the title. */
   description?: string;
@@ -55,7 +56,7 @@ function useHideBottomBar(hide: boolean) {
 }
 
 export const BottomSheet: React.FC<BottomSheetProps> = ({
-  open, onOpenChange, title, description, large = false, className, quiet = false, full = false, slim = false, children,
+  open, onOpenChange, onCloseAutoFocus, title, description, large = false, className, quiet = false, full = false, slim = false, children,
 }) => {
   const maxHeight = full ? undefined : large ? '92vh' : '78vh';
   useHideBottomBar(open && full);
@@ -70,6 +71,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
           }}
         />
         <Drawer.Content
+          onCloseAutoFocus={onCloseAutoFocus}
           className={`fixed bottom-0 left-0 right-0 z-modal flex flex-col rounded-t-3xl border-t border-tea-border outline-none focus:outline-none${full ? ' bottom-sheet-full' : ''}${className ? ` ${className}` : ''}`}
           style={{
             maxHeight,

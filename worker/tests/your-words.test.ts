@@ -77,30 +77,88 @@ describe('your words', () => {
 
   it('sets practical requests apart, once, and a choice by hand stands', async () => {
     const { call, words, reader, env } = await shop();
-    const asked = reader({ practical: [1] });
-    expect(await (await call('POST', '/sort')).json()).toEqual({ sorted: ['good', 'ask'], practical: ['ask'] });
+    const asked = reader({ practical: [0] });
+    await words();
+    await call('PUT', '/highlights', { piece: 'note:good', marks: [{ start: 8, quote: 'taste very good' }] });
+    expect((await call('PUT', '/practical', { note_id: 'good', practical: true })).status).toBe(200);
+    expect((await call('POST', '/sort')).status).toBe(400);
+    expect(asked).toHaveLength(0);
+    expect(await (await call('POST', '/sort', { note_ids: ['ask', 'theirs', 'good'] })).json()).toEqual({ sorted: ['ask'], practical: ['ask'] });
     expect(asked[0].messages[0].content).not.toContain('Not his');
-    expect((await words())[1].pieces.map(piece => piece.practical)).toEqual([false, true]);
+    expect(asked[0].messages[0].content).not.toContain('taste very good');
+    expect((await words())[1].pieces.map(piece => piece.practical)).toEqual([true, true]);
+    await call('PUT', '/practical', { note_id: 'good', practical: false });
     expect((await readWaitingTeaNotes(env as never, 'shop', 'adrian')).flatMap(tea => tea.notes.map(note => note.note_id))).toEqual(['good']);
     expect((await call('PUT', '/practical', { note_id: 'ask', practical: false })).status).toBe(200);
     expect((await call('PUT', '/practical', { note_id: 'theirs', practical: true })).status).toBe(404);
-    await call('POST', '/sort');
+    await call('POST', '/sort', { note_ids: ['good', 'ask'] });
     expect(asked).toHaveLength(1);
     expect((await words())[1].pieces[1].practical).toBe(false);
   });
 
   it('answers only with lines that are really there', async () => {
-    const { call, reader } = await shop();
+    const { call, reader, words } = await shop();
     const asked = reader({ say: 'In one place.', lines: [{ n: 0, line: 'I dropped into a state of appreciation.' }, { n: 0, line: 'I floated away.' }, { n: 9, line: 'It does taste very good.' }] });
-    const answer = await (await call('POST', '/ask', { kind: 'ask', question: 'How does it feel?' })).json();
-    expect(answer).toEqual({ say: 'In one place.', lines: [{ tea: 'shou', name: 'Ginseng Shou', at: '2026-12-20 08:00:00', quote: 'I dropped into a state of appreciation.' }] });
+    const answer = await (await call('POST', '/ask', { kind: 'ask', question: 'How does it feel?', tea: 'shou' })).json();
+    expect(answer).toEqual({ say: 'In one place.', lines: [{ tea: 'shou', pieceId: (await words())[0].pieces[0].id, name: 'Ginseng Shou', at: '2026-12-20 08:00:00', quote: 'I dropped into a state of appreciation.' }] });
     expect(JSON.stringify(asked[0])).not.toContain('Not his');
+    expect((await call('POST', '/ask', { kind: 'ask', question: 'Unscoped' })).status).toBe(400);
+    expect((await call('POST', '/ask', { kind: 'best', tea: 'oolong' })).status).toBe(404);
+    expect(asked).toHaveLength(1);
+    await call('PUT', '/practical', { note_id: 'good', practical: false });
     await call('POST', '/ask', { kind: 'best', tea: 'oolong' });
     expect(JSON.stringify(asked[1].system)).not.toContain('dropped into');
     expect((await call('POST', '/ask', { kind: 'write', tea: 'nowhere' })).status).toBe(404);
     expect((await call('POST', '/ask', { kind: 'ask', question: ' ' })).status).toBe(400);
     reader({ say: 'Half', lines: [] }, 'max_tokens');
-    expect((await call('POST', '/ask', { kind: 'ask', question: 'Again?' })).status).toBe(502);
+    expect((await call('POST', '/ask', { kind: 'ask', question: 'Again?', tea: 'shou' })).status).toBe(502);
+  });
+
+  it('keeps identical tasting lines tied to each exact source and withholds unrelated text', async () => {
+    const { call, reader, run } = await shop();
+    const sitting = (id: string, text: string, createdAt: string) => ({
+      id, createdAt, tasting: { notes: [{ id: 'impression', text, capturedAt: createdAt }] },
+    });
+    run("UPDATE customer_tasting_journal SET tastings = ? WHERE id = 'j1'", JSON.stringify([
+      sitting('newer', 'soft  wood finish', '2026-12-23T08:00:00Z'),
+      sitting('older', 'soft  wood finish', '2026-12-22T08:00:00Z'),
+      sitting('operations', 'Supplier is Private Orchard and the cost is 99.', '2026-12-24T08:00:00Z'),
+      sitting('long', `${'x'.repeat(1500)} outside the excerpt`, '2026-12-21T08:00:00Z'),
+    ]));
+    const asked = reader({ say: 'Grounded.', lines: [
+      { n: 1, line: 'soft wood finish' }, { n: 1, line: 'soft wood finish' }, { n: 0, line: 'soft wood finish' }, { n: 2, line: 'outside the excerpt' },
+    ] });
+    const response = await (await call('POST', '/ask', { kind: 'ask', tea: 'shou', question: 'What did I taste?' })).json() as any;
+    expect(response.lines.map((line: { pieceId: string; quote: string }) => [line.pieceId, line.quote])).toEqual([
+      ['tasting:j1:sitting:older:impression', 'soft  wood finish'],
+      ['tasting:j1:sitting:newer:impression', 'soft  wood finish'],
+    ]);
+    const sent = JSON.stringify(asked[0]);
+    expect(sent).not.toMatch(/Private Orchard|It does taste very good|outside the excerpt|2026-12-22|cache_control|tasting:older/);
+    reader({ say: 'Invented draft.', lines: [{ n: 2, line: 'outside the excerpt' }] });
+    expect(await (await call('POST', '/ask', { kind: 'write', tea: 'shou' })).json()).toEqual({
+      say: 'No source line could be verified for this answer.', lines: [],
+    });
+  });
+
+  it('keeps two identified sittings within one journal row and carries over the legacy highlight', async () => {
+    const { call, reader, words, run } = await shop();
+    const text = 'soft wood finish';
+    const sitting = (id: string, date: string) => ({
+      id, createdAt: date, tasting: { notes: [{ id: `note-${id}`, text, capturedAt: date }] },
+    });
+    const older = sitting('older', '2026-12-22T08:00:00Z');
+    const newer = sitting('newer', '2026-12-23T08:00:00Z');
+    run("UPDATE customer_tasting_journal SET tastings = ? WHERE id = 'j1'", JSON.stringify([older, newer]));
+    run("INSERT INTO word_highlights (account_id, user_id, piece_id, marks) VALUES ('shop', 'adrian', 'tasting:j1:sitting-0', ?)",
+      JSON.stringify([{ start: 0, quote: 'soft wood' }]));
+    expect((await words())[0].pieces.filter(piece => piece.text === text).map(piece => [piece.id, piece.marks])).toEqual([
+      ['tasting:j1:sitting:newer:note-newer', []],
+      ['tasting:j1:sitting:older:note-older', [{ start: 0, quote: 'soft wood' }]],
+    ]);
+    reader({ say: 'From the older sitting.', lines: [{ n: 1, line: text }] });
+    const response = await (await call('POST', '/ask', { kind: 'best', tea: 'shou' })).json() as any;
+    expect(response.lines[0].pieceId).toBe('tasting:j1:sitting:older:note-older');
   });
 
   it('finds a line through curly quotes and line breaks', () => {

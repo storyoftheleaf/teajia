@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft } from 'lucide-react';
 import { BottomSheet } from '../../../components/shared/BottomSheet';
+import { Button } from '../../../components/shared/Button';
 import { CapsTabs } from '../../../components/shared/CapsTabs';
 import { HighlightText } from '../../../components/shared/HighlightText';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
@@ -13,7 +14,7 @@ import { syncNotes } from '../../../lib/notesSync';
 import { useAppStore } from '../../../lib/store';
 import { noteDay, showNotesPractical } from '../../../lib/teaNotes';
 import { marksOn, type WordMark } from '../../../lib/wordMarks';
-import { isUnused, type TeaWords, type WordPiece } from '../../../lib/yourWords';
+import { isUnused, WORDS_SORT_BATCH_SIZE, type TeaWords, type WordPiece } from '../../../lib/yourWords';
 import { yourWordsApi } from '../../../lib/yourWordsApi';
 import { useAdminBack } from '../../hooks/useAdminBack';
 import { withParam } from '../inventory/helpers';
@@ -56,7 +57,8 @@ export function YourWordsView() {
       return pieces.length > 0 && (!words || tea.name.toLowerCase().includes(words) || pieces.some(piece => piece.text.toLowerCase().includes(words)));
     });
   }, [teas, tab, search]);
-  const tea = listed.find(item => item.id === teaParam) ?? listed[0];
+  const selectedTea = listed.find(item => item.id === teaParam);
+  const tea = selectedTea ?? listed[0];
   const leave = useAdminBack('/admin/stock');
   const backToList = useAdminBack('/admin/stock/words');
 
@@ -85,35 +87,41 @@ export function YourWordsView() {
     catch { change(piece.id, { practical: piece.practical }); showToast('That did not save. Try again.', 'error'); }
   };
 
-  // New notes are sorted once, while the page is open. If the reader is away they stay among the words.
-  const sorted = useRef(false);
-  const unsorted = teas?.some(item => item.pieces.some(piece => piece.noteId && piece.practical === null));
-  useEffect(() => {
-    if (!unsorted || sorted.current) return;
-    sorted.current = true;
-    void (async () => {
-      for (let round = 0; round < 5; round += 1) {
-        const done = await yourWordsApi.sort();
-        showNotesPractical(done.practical, true);
-        if (done.sorted.length < 100) break;
-      }
+  const [sorting, setSorting] = useState(false);
+  const unsortedIds = selectedTea?.pieces.flatMap(piece => piece.noteId && piece.practical === null ? [piece.noteId] : [])
+    .slice(0, WORDS_SORT_BATCH_SIZE) ?? [];
+  const sortNotes = async () => {
+    if (sorting || !unsortedIds.length) return;
+    setSorting(true);
+    try {
+      const done = await yourWordsApi.sort(unsortedIds);
+      showNotesPractical(done.practical, true);
       await queryClient.invalidateQueries({ queryKey });
-    })().catch(() => {});
-  }, [unsorted, queryClient, queryKey]);
+    } catch {
+      showToast('Those notes did not sort. Try again.', 'error');
+    } finally {
+      setSorting(false);
+    }
+  };
 
-  const [sought, setSought] = useState<{ tea: string; quote: string } | null>(null);
+  type Source = { tea: string; pieceId: string };
+  const [sought, setSought] = useState<Source | null>(null);
+  const afterSheet = useRef<Source | null>(null);
   const reading = useRef<HTMLDivElement>(null);
-  const openLine = (teaId: string, quote: string) => {
-    setSought({ tea: teaId, quote });
+  const openLine = (teaId: string, pieceId: string, fromSheet = false) => {
+    const source = { tea: teaId, pieceId };
+    if (fromSheet) afterSheet.current = source;
+    else setSought(source);
     // Everything leaves practical notes out, so a line from one opens its own tab.
-    const from = teas?.find(item => item.id === teaId)?.pieces.find(piece => piece.text.includes(quote));
+    const from = teas?.find(item => item.id === teaId)?.pieces.find(piece => piece.id === pieceId);
     setParams(current => withParam(withParam(withParam(withParam(current, 'tea', teaId), 'show', from?.practical ? 'practical' : null), 'ask', null), 'q', null));
   };
   useEffect(() => { reading.current?.scrollTo({ top: 0 }); }, [tea?.id]);
   useEffect(() => {
     if (!sought || tea?.id !== sought.tea) return;
-    const piece = tea.pieces.find(item => item.text.includes(sought.quote));
-    if (piece) document.getElementById(`words-${piece.id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const target = document.getElementById(`words-${sought.pieceId}`);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     setSought(null);
   }, [sought, tea]);
 
@@ -149,11 +157,17 @@ export function YourWordsView() {
       {tea && <article className="your-words__body">
         <h1>{tea.productId ? <Link to={`/admin/stock?panel=${encodeURIComponent(tea.productId)}`}>{tea.name}</Link> : tea.name}</h1>
         <p className="your-words__count">{pieces.length === 1 ? '1 piece of your words' : `${pieces.length} pieces of your words`}</p>
-        {pieces.map(piece => <section key={piece.id} id={`words-${piece.id}`}>
+        {unsortedIds.length > 0 && tab.id === 'all' && <div>
+          <Button variant="quiet" size="sm" className="tap-target" type="button" disabled={sorting}
+            aria-describedby="words-sort-scope" onClick={() => void sortNotes()}>{sorting ? 'Sorting…' : 'Sort notes with AI'}</Button>
+          <p id="words-sort-scope" className="your-words__count">Sends {unsortedIds.length} unsorted note {unsortedIds.length === 1 ? 'excerpt' : 'excerpts'} from this tea to Anthropic.</p>
+        </div>}
+        {pieces.map(piece => <section key={piece.id} id={`words-${piece.id}`} tabIndex={-1}>
           <div className="your-words__meta">
             <span>{[piece.at && noteDay(piece.at), HOW[piece.how]].filter(Boolean).join(' · ')}</span>
             <span className="your-words__state">
               {piece.noteId && <button type="button" className="tap-target" onClick={() => void setPractical(piece, !piece.practical)}>{piece.practical ? 'Not practical' : 'Practical'}</button>}
+              {piece.noteId && piece.practical === null && <button type="button" className="tap-target" onClick={() => void setPractical(piece, false)}>Allow in Ask</button>}
               {!piece.practical && (piece.onPage ? <span>On the shop page</span>
                 : piece.noteId ? <NoteUse note={{ id: piece.noteId, usedAt: piece.usedAt ?? undefined }} onChanged={used => change(piece.id, { usedAt: used ? new Date().toISOString() : null })} />
                 : <span>Not used yet</span>)}
@@ -164,10 +178,16 @@ export function YourWordsView() {
       </article>}
     </div>
 
-    <div className="your-words__ask"><AskWords key={tea?.id ? 'desk' : 'none'} tea={tea} onOpen={openLine} /></div>
+    <div className="your-words__ask"><AskWords key={selectedTea?.id} tea={selectedTea} onOpen={openLine} /></div>
     <button type="button" className="your-words__askbar" onClick={() => setAsking('1')}>Ask your words</button>
-    <BottomSheet open={asking === '1'} onOpenChange={open => { if (!open) setAsking(null); }} title="Ask your words" large>
-      <AskWords tea={teaParam ? tea : undefined} onOpen={openLine} focus />
+    <BottomSheet open={asking === '1'} onOpenChange={open => { if (!open) setAsking(null); }}
+      onCloseAutoFocus={event => {
+        if (!afterSheet.current) return;
+        event.preventDefault();
+        setSought(afterSheet.current);
+        afterSheet.current = null;
+      }} title="Ask your words" large>
+      <AskWords key={selectedTea?.id} tea={selectedTea} onOpen={(teaId, pieceId) => openLine(teaId, pieceId, true)} focus />
     </BottomSheet>
   </div>;
 }

@@ -19,8 +19,10 @@ export interface WordPiece {
 }
 export interface TeaWords { id: string; productId: string | null; sampleId: string | null; name: string; image: string | null; pieces: WordPiece[] }
 
-export type WordsAsk = { kind: 'ask'; question: string } | { kind: 'best' | 'write'; tea: string };
-export interface WordsAnswer { say: string; lines: Array<{ tea: string; name: string; at: string | null; quote: string }> }
+export type WordsAsk = { kind: 'ask'; question: string; tea: string } | { kind: 'best' | 'write'; tea: string };
+export interface WordsAnswer { say: string; lines: Array<{ tea: string; pieceId: string; name: string; at: string | null; quote: string }> }
+
+export const WORDS_SORT_BATCH_SIZE = 20;
 
 /** Words about the tea that are not on its page or in its writing yet. */
 export const isUnused = (piece: WordPiece) => !piece.practical && !piece.onPage && !piece.usedAt;
