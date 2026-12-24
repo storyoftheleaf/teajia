@@ -127,13 +127,14 @@ On a listing they appear only in the last block, labelled "Style reference", wit
 | `namedTeaId` | Stable Wisdom entry ID, e.g. `y562` | Confirmed Stock lot identity in `namedTeaLots.ts` | Product name or alias match |
 | `type` | `normalizeTeaType(product.type)`, e.g. `'Shou'` | type field | name |
 | `grade` | a `leaf_grade` page id, e.g. `'gong-ting'` | explicit grade field (fixtures only today) | name, description |
+| `cultivar` | a plant record id, e.g. `'fo-shou'` | the plant matched in the tea's names (`matchCultivar`), set by the composer only | a listing |
 | `originParts` | `originRegion` split on `,`, each part run through `normalizedWords` (`catalogue.ts:75`): Naka is `['mengsong', 'menghai', 'yunnan']` | origin field | name |
 | `nameTokens` | `normalizedWords(name).split(' ')`, e.g. `['naka', 'gushu']` | name | used only to corroborate a place |
 | `form` | `normalizeTeaForm(product.form)` | form field | name |
 
 `applies_when` matching:
 - Keys are ANDed. An empty `applies_when` never matches.
-- `type`, `grade` and `form` use exact equality.
+- `type`, `grade`, `cultivar` and `form` use exact equality. `cultivar` belongs to the `plant` axis, on `cultivar` pages only, and is never listing eligible.
 - `origin_includes` uses whole-part equality: every listed value must equal one `originParts` entry.
 - `name_includes` means every value is in `nameTokens`. It is valid only together with `origin_includes`.
 - `name_any` means at least one value is in `nameTokens`, for a tea sold under two names (Lapsang Souchong, Zhengshan Xiaozhong). It is also valid only together with `origin_includes`.

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from './reference/generatedPages';
+import './reference/wisdomDataEager';
 import { childrenOf, findCultivarById, matchCultivar, parentsOf } from './cultivars';
 
 const named = (entries: Array<{ name: string } | string>) => entries.map(entry => typeof entry === 'string' ? entry : entry.name);
@@ -26,17 +28,18 @@ describe('parentsOf', () => {
     // The x inside "Jin Xuan" and "Qing Xin" used to split these apart.
     const chinHsin = findCultivarById('chin-hsin');
     expect(chinHsin?.parentage).toContain('Jin Xuan');
-    expect(named(parentsOf(chinHsin!))).toEqual(['Jin Xuan', 'Qing Xin', 'Cui Yu']);
+    expect(named(parentsOf(chinHsin!))).toEqual(['Jin Xuan', 'Qing Xin']);
   });
 
   it('keeps a parent we do not hold as plain text', () => {
     const jinXuan = findCultivarById('jin-xuan');
-    expect(named(parentsOf(jinXuan!))).toEqual(['Ying Zhi Hong Xin', 'Tainung #8']);
+    expect(named(parentsOf(jinXuan!))).toEqual(['Tai Nong 8', 'Ying Zhi Hong Xin']);
   });
 
-  it('reads a cross written inside parentheses', () => {
+  it('reads a cross of two breeding numbers, and one written inside parentheses', () => {
     const baiWen = findCultivarById('bai-wen');
-    expect(named(parentsOf(baiWen!))).toEqual(['Qing Xin Da Mao', 'TRES-1407']);
+    expect(named(parentsOf(baiWen!))).toEqual(['Tainung #355', 'Tainung #1958']);
+    expect(named(parentsOf({ id: 'x', name: 'X', altNames: [], parentage: '(Qing Xin Da Mao x TRES-1407)' }))).toEqual(['Qing Xin Da Mao', 'TRES-1407']);
   });
 
   it('has no parents when none were recorded', () => {
@@ -44,9 +47,20 @@ describe('parentsOf', () => {
   });
 
   it('does not turn descriptive parentage language into a false cultivar link', () => {
-    const banTianYao = findCultivarById('ban-tian-yao');
-    expect(banTianYao?.parentage).toContain('heirloom population');
-    expect(parentsOf(banTianYao!)).toEqual([]);
+    expect(parentsOf({ id: 'x', name: 'X', altNames: [], parentage: 'Selected from the Wuyi heirloom population' })).toEqual([]);
+  });
+});
+
+describe('researched plant pages', () => {
+  const pages = GENERATED_TEA_REFERENCE_REGISTRY.pages.filter(page => (page.kind as string) === 'cultivar');
+
+  it('each stand on a plant record of the same id, so /wisdom/cultivar/:id opens them', () => {
+    expect(pages.length).toBeGreaterThan(30);
+    expect(pages.filter(page => !findCultivarById(page.id)).map(page => page.id)).toEqual([]);
+  });
+
+  it('are found from the plant\'s own name', () => {
+    expect(pages.filter(page => matchCultivar(findCultivarById(page.id)!.name)?.id !== page.id).map(page => page.id)).toEqual([]);
   });
 });
 

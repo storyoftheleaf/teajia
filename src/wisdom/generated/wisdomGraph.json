@@ -23,6 +23,13 @@
       "kindOf": "shou"
     },
     {
+      "id": "ailao-mountain",
+      "label": "Ailao Mountain",
+      "kind": "tea_area",
+      "cn": "哀牢山",
+      "parent": "yunnan"
+    },
+    {
       "id": "alishan",
       "label": "Alishan",
       "kind": "tea_area",
@@ -61,6 +68,12 @@
       "parent": "fujian"
     },
     {
+      "id": "bai-ji-guan",
+      "label": "Bai Ji Guan",
+      "kind": "cultivar",
+      "cn": "白鸡冠"
+    },
+    {
       "id": "banzhang",
       "label": "Banzhang",
       "kind": "tea_area",
@@ -75,6 +88,12 @@
       "parent": "hsinchu"
     },
     {
+      "id": "ben-shan",
+      "label": "Ben Shan",
+      "kind": "cultivar",
+      "cn": "本山"
+    },
+    {
       "id": "bingdao",
       "label": "Bingdao",
       "kind": "tea_area",
@@ -87,6 +106,20 @@
       "kind": "tea_area",
       "cn": "布朗山",
       "parent": "menghai-county"
+    },
+    {
+      "id": "bullet-tuo",
+      "label": "Bullet tuo and dragon pearls",
+      "kind": "leaf_grade",
+      "cn": "子弹沱",
+      "open": "any"
+    },
+    {
+      "id": "camphor-aroma",
+      "label": "Camphor aroma",
+      "kind": "leaf_grade",
+      "cn": "樟香",
+      "open": "any"
     },
     {
       "id": "cangwu",
@@ -106,11 +139,29 @@
       ]
     },
     {
+      "id": "cui-yu",
+      "label": "Cui Yu (TTES 13)",
+      "kind": "cultivar",
+      "cn": "翠玉"
+    },
+    {
+      "id": "da-hong-pao",
+      "label": "Da Hong Pao",
+      "kind": "cultivar",
+      "cn": "大红袍"
+    },
+    {
       "id": "da-xue-shan",
       "label": "Da Xue Shan",
       "kind": "tea_area",
       "cn": "大雪山",
       "parent": "yunnan"
+    },
+    {
+      "id": "da-ye-zhong",
+      "label": "Yunnan large leaf (Da Ye Zhong)",
+      "kind": "cultivar",
+      "cn": "云南大叶种"
     },
     {
       "id": "dali",
@@ -146,11 +197,30 @@
       ]
     },
     {
+      "id": "fengqing",
+      "label": "Fengqing",
+      "kind": "tea_area",
+      "cn": "凤庆",
+      "parent": "lincang"
+    },
+    {
+      "id": "fo-shou",
+      "label": "Fo Shou, Buddha's Hand",
+      "kind": "cultivar",
+      "cn": "佛手"
+    },
+    {
       "id": "fuding",
       "label": "Fuding",
       "kind": "major_region",
       "cn": "福鼎",
       "parent": "fujian"
+    },
+    {
+      "id": "fuding-da-bai",
+      "label": "Fuding Da Bai",
+      "kind": "cultivar",
+      "cn": "福鼎大白茶"
     },
     {
       "id": "fujian",
@@ -176,6 +246,20 @@
       "kind": "tea_type",
       "cn": "佳葉龍茶",
       "parent": "oolong"
+    },
+    {
+      "id": "gedeng-and-mangzhi",
+      "label": "Gedeng and Mangzhi",
+      "kind": "tea_area",
+      "cn": "革登 莽枝",
+      "parent": "yunnan"
+    },
+    {
+      "id": "golden-flower",
+      "label": "Golden flowers",
+      "kind": "leaf_grade",
+      "cn": "金花",
+      "open": "any"
     },
     {
       "id": "gong-ting",
@@ -209,6 +293,13 @@
       "cn": "绿茶"
     },
     {
+      "id": "guafengzhai",
+      "label": "Guafengzhai",
+      "kind": "tea_area",
+      "cn": "刮风寨",
+      "parent": "greater-yiwu"
+    },
+    {
       "id": "guangdong",
       "label": "Guangdong",
       "kind": "major_region",
@@ -238,11 +329,77 @@
       ]
     },
     {
+      "id": "hekai",
+      "label": "Hekai",
+      "kind": "tea_area",
+      "cn": "贺开",
+      "parent": "menghai-county"
+    },
+    {
+      "id": "high-mountain",
+      "label": "High mountain (gao shan)",
+      "kind": "leaf_grade",
+      "cn": "高山",
+      "open": "any"
+    },
+    {
+      "id": "hong-yu",
+      "label": "Hong Yu (Ruby, TTES 18)",
+      "kind": "cultivar",
+      "cn": "红玉"
+    },
+    {
       "id": "hsinchu",
       "label": "Hsinchu",
       "kind": "major_region",
       "cn": "新竹",
       "parent": "taiwan"
+    },
+    {
+      "id": "hua-juan",
+      "label": "Hua juan, the Anhua rolled logs",
+      "kind": "leaf_grade",
+      "cn": "花卷茶",
+      "parent": "anhua-dark",
+      "kindOf": "anhua-dark"
+    },
+    {
+      "id": "huang-guan-yin",
+      "label": "Huang Guan Yin",
+      "kind": "cultivar",
+      "cn": "黄观音"
+    },
+    {
+      "id": "huang-jin-gui",
+      "label": "Huang Jin Gui (Huang Dan)",
+      "kind": "cultivar",
+      "cn": "黄金桂"
+    },
+    {
+      "id": "huang-pian",
+      "label": "Huang pian, yellow leaf",
+      "kind": "leaf_grade",
+      "cn": "黄片",
+      "open": "any"
+    },
+    {
+      "id": "jiangcheng",
+      "label": "Jiangcheng",
+      "kind": "tea_area",
+      "cn": "江城",
+      "parent": "yunnan"
+    },
+    {
+      "id": "jilong-kan",
+      "label": "Jilong Kan",
+      "kind": "cultivar",
+      "cn": "鸡笼刊"
+    },
+    {
+      "id": "jin-xuan",
+      "label": "Jin Xuan (TTES 12)",
+      "kind": "cultivar",
+      "cn": "金萱"
     },
     {
       "id": "jingmai",
@@ -252,11 +409,33 @@
       "parent": "yunnan"
     },
     {
+      "id": "jinuo-mountain",
+      "label": "Jinuo Mountain",
+      "kind": "tea_area",
+      "cn": "基诺山",
+      "parent": "yunnan"
+    },
+    {
+      "id": "kang-brick",
+      "label": "Kang brick",
+      "kind": "leaf_grade",
+      "cn": "康砖",
+      "parent": "sichuan-dark",
+      "kindOf": "sichuan-dark"
+    },
+    {
       "id": "kunlu-mountain",
       "label": "Kunlu Mountain",
       "kind": "tea_area",
       "cn": "困鹿山",
       "parent": "yunnan"
+    },
+    {
+      "id": "lao-man-e",
+      "label": "Lao Man'e",
+      "kind": "tea_area",
+      "cn": "老曼峨",
+      "parent": "bulang-mountain"
     },
     {
       "id": "lapsang",
@@ -303,11 +482,25 @@
       ]
     },
     {
+      "id": "liubao-town",
+      "label": "Liubao town",
+      "kind": "tea_area",
+      "cn": "六堡镇",
+      "parent": "cangwu"
+    },
+    {
       "id": "lugu",
       "label": "Lugu",
       "kind": "tea_area",
       "cn": "鹿谷",
       "parent": "nantou"
+    },
+    {
+      "id": "luxi",
+      "label": "Luxi",
+      "kind": "tea_area",
+      "cn": "芦溪乡",
+      "parent": "qimen"
     },
     {
       "id": "mahei",
@@ -331,11 +524,49 @@
       "kindOf": "liu-bao"
     },
     {
+      "id": "manzhuan",
+      "label": "Manzhuan",
+      "kind": "tea_area",
+      "cn": "蛮砖",
+      "parent": "yunnan"
+    },
+    {
+      "id": "mao-xie",
+      "label": "Mao Xie, Hairy Crab",
+      "kind": "cultivar",
+      "cn": "毛蟹"
+    },
+    {
+      "id": "mei-zhan",
+      "label": "Mei Zhan",
+      "kind": "cultivar",
+      "cn": "梅占"
+    },
+    {
       "id": "menghai-county",
       "label": "Menghai County",
       "kind": "tea_area",
       "cn": "勐海县",
       "parent": "yunnan"
+    },
+    {
+      "id": "mengku-da-ye-zhong",
+      "label": "Mengku large leaf",
+      "kind": "cultivar",
+      "cn": "勐库大叶种"
+    },
+    {
+      "id": "mengku-township-lincang",
+      "label": "Mengku",
+      "kind": "tea_area",
+      "cn": "勐库",
+      "parent": "lincang"
+    },
+    {
+      "id": "mi-lan-xiang",
+      "label": "Mi Lan Xiang",
+      "kind": "cultivar",
+      "cn": "蜜兰香"
     },
     {
       "id": "mother-tree",
@@ -350,6 +581,20 @@
       "kind": "tea_area",
       "cn": "木柵",
       "parent": "taiwan"
+    },
+    {
+      "id": "naka",
+      "label": "Naka",
+      "kind": "tea_area",
+      "cn": "那卡",
+      "parent": "menghai-county"
+    },
+    {
+      "id": "nannuo-mountain",
+      "label": "Nannuo Mountain",
+      "kind": "tea_area",
+      "cn": "南糯山",
+      "parent": "menghai-county"
     },
     {
       "id": "nanqiao-ruigong-brick",
@@ -373,10 +618,34 @@
       "country": "vietnam"
     },
     {
+      "id": "old-tea-stems",
+      "label": "Old tea stems",
+      "kind": "leaf_grade",
+      "cn": "老茶梗",
+      "open": "any"
+    },
+    {
       "id": "oolong",
       "label": "Oolong (wulong)",
       "kind": "tea_family",
       "cn": "乌龙茶"
+    },
+    {
+      "id": "oriental-beauty",
+      "label": "Oriental Beauty",
+      "kind": "tea_type",
+      "cn": "东方美人",
+      "parent": "oolong",
+      "madeIn": [
+        "hsinchu"
+      ]
+    },
+    {
+      "id": "pasha",
+      "label": "Pasha",
+      "kind": "tea_area",
+      "cn": "帕沙",
+      "parent": "menghai-county"
     },
     {
       "id": "phoenix-mountain",
@@ -384,6 +653,13 @@
       "kind": "major_region",
       "cn": "凤凰山",
       "parent": "guangdong"
+    },
+    {
+      "id": "pinglin-district-new-taipei",
+      "label": "Pinglin",
+      "kind": "tea_area",
+      "cn": "坪林",
+      "parent": "taiwan"
     },
     {
       "id": "pre-qingming",
@@ -402,6 +678,19 @@
       "cn": "普洱茶"
     },
     {
+      "id": "purple-bud",
+      "label": "Purple bud (zi ya)",
+      "kind": "leaf_grade",
+      "cn": "紫芽",
+      "open": "any"
+    },
+    {
+      "id": "qi-men-zhong",
+      "label": "Qimen Zhong",
+      "kind": "cultivar",
+      "cn": "祁门种"
+    },
+    {
       "id": "qimen",
       "label": "Qimen",
       "kind": "major_region",
@@ -409,10 +698,28 @@
       "parent": "anhui"
     },
     {
+      "id": "qing-xin",
+      "label": "Qing Xin",
+      "kind": "cultivar",
+      "cn": "青心乌龙"
+    },
+    {
+      "id": "qing-xin-da-mao",
+      "label": "Qing Xin Da Mao",
+      "kind": "cultivar",
+      "cn": "青心大冇"
+    },
+    {
       "id": "red",
       "label": "Red tea (hong cha)",
       "kind": "tea_family",
       "cn": "红茶"
+    },
+    {
+      "id": "rou-gui",
+      "label": "Rou Gui",
+      "kind": "cultivar",
+      "cn": "肉桂"
     },
     {
       "id": "san-he-liu-bao",
@@ -427,6 +734,13 @@
       "kind": "tea_type",
       "cn": "晒红",
       "parent": "red"
+    },
+    {
+      "id": "shan-lin-xi-nantou",
+      "label": "Shan Lin Xi",
+      "kind": "tea_area",
+      "cn": "杉林溪",
+      "parent": "nantou"
     },
     {
       "id": "shen-xiang",
@@ -454,6 +768,24 @@
       "parent": "puer"
     },
     {
+      "id": "shui-jin-gui",
+      "label": "Shui Jin Gui",
+      "kind": "cultivar",
+      "cn": "水金龟"
+    },
+    {
+      "id": "shui-xian",
+      "label": "Shui Xian",
+      "kind": "cultivar",
+      "cn": "水仙"
+    },
+    {
+      "id": "si-ji-chun",
+      "label": "Si Ji Chun (Four Seasons Spring)",
+      "kind": "cultivar",
+      "cn": "四季春"
+    },
+    {
       "id": "sichuan-dark",
       "label": "Sichuan border tea",
       "kind": "tea_type",
@@ -469,6 +801,19 @@
       "kind": "leaf_grade",
       "cn": "单株",
       "open": "any"
+    },
+    {
+      "id": "small-yellow-mark",
+      "label": "Small Yellow Mark",
+      "kind": "leaf_grade",
+      "cn": "小黄印",
+      "kindOf": "sheng"
+    },
+    {
+      "id": "song-zhong",
+      "label": "Song Zhong",
+      "kind": "cultivar",
+      "cn": "宋种"
     },
     {
       "id": "sticky-rice",
@@ -537,6 +882,18 @@
       "kindOf": "liu-bao"
     },
     {
+      "id": "tie-guan-yin",
+      "label": "Tie Guan Yin, the plant",
+      "kind": "cultivar",
+      "cn": "铁观音"
+    },
+    {
+      "id": "tie-luo-han",
+      "label": "Tie Luo Han",
+      "kind": "cultivar",
+      "cn": "铁罗汉"
+    },
+    {
       "id": "tieguanyin",
       "label": "Tieguanyin",
       "kind": "tea_type",
@@ -545,6 +902,20 @@
       "madeIn": [
         "anxi"
       ]
+    },
+    {
+      "id": "tongmu-village-wuyi",
+      "label": "Tongmu",
+      "kind": "tea_area",
+      "cn": "桐木",
+      "parent": "wuyi-mountains"
+    },
+    {
+      "id": "tuo-cha",
+      "label": "Tuo cha",
+      "kind": "leaf_grade",
+      "cn": "沱茶",
+      "open": "any"
     },
     {
       "id": "white",
@@ -569,11 +940,24 @@
       ]
     },
     {
+      "id": "wudong-mountain-chaozhou",
+      "label": "Wudong",
+      "kind": "tea_area",
+      "cn": "乌岽山",
+      "parent": "phoenix-mountain"
+    },
+    {
       "id": "wuliang-mountain",
       "label": "Wuliang Mountain",
       "kind": "tea_area",
       "cn": "无量山",
       "parent": "yunnan"
+    },
+    {
+      "id": "wuyi-cai-cha",
+      "label": "Wuyi Cai Cha",
+      "kind": "cultivar",
+      "cn": "武夷菜茶"
     },
     {
       "id": "wuyi-mountains",
@@ -589,6 +973,20 @@
       "kind": "major_region",
       "cn": "梧州",
       "parent": "guangxi"
+    },
+    {
+      "id": "xiao-qing-gan",
+      "label": "Xiao Qing Gan, ripe pu-erh in a green mandarin",
+      "kind": "leaf_grade",
+      "cn": "小青柑",
+      "kindOf": "shou"
+    },
+    {
+      "id": "xigui",
+      "label": "Xigui",
+      "kind": "tea_area",
+      "cn": "昔归",
+      "parent": "lincang"
     },
     {
       "id": "y562",
@@ -613,6 +1011,18 @@
       "open": "own"
     },
     {
+      "id": "ya-shi-xiang",
+      "label": "Ya Shi Xiang",
+      "kind": "cultivar",
+      "cn": "鸭屎香"
+    },
+    {
+      "id": "yabukita",
+      "label": "Yabukita",
+      "kind": "cultivar",
+      "cn": "薮北"
+    },
+    {
       "id": "yancha",
       "label": "Wuyi rock tea (yancha)",
       "kind": "tea_type",
@@ -629,6 +1039,19 @@
       "cn": "黄标",
       "parent": "shou",
       "kindOf": "shou"
+    },
+    {
+      "id": "yi-bang-village-yunnan",
+      "label": "Yibang",
+      "kind": "tea_area",
+      "cn": "倚邦",
+      "parent": "yunnan"
+    },
+    {
+      "id": "yiwu-da-ye-zhong",
+      "label": "Yiwu large leaf",
+      "kind": "cultivar",
+      "cn": "易武绿芽茶"
     },
     {
       "id": "yuchi",
@@ -659,6 +1082,25 @@
       "parent": "fujian"
     },
     {
+      "id": "zhenghe-da-bai",
+      "label": "Zhenghe Da Bai",
+      "kind": "cultivar",
+      "cn": "政和大白茶"
+    },
+    {
+      "id": "zhengyan-area-wuyi",
+      "label": "Zhengyan, the rock core",
+      "kind": "tea_area",
+      "cn": "正岩",
+      "parent": "wuyi-mountains"
+    },
+    {
+      "id": "zhi-lan-xiang",
+      "label": "Zhi Lan Xiang",
+      "kind": "cultivar",
+      "cn": "芝兰香"
+    },
+    {
       "id": "zhong-cha-pai",
       "label": "Zhong Cha Pai",
       "kind": "leaf_grade",
@@ -668,6 +1110,18 @@
       "foundOn": [
         "shou"
       ]
+    },
+    {
+      "id": "zhuangyuan-hong",
+      "label": "Zhuangyuan Hong",
+      "kind": "cultivar",
+      "cn": "状元红"
+    },
+    {
+      "id": "zi-juan",
+      "label": "Zi Juan",
+      "kind": "cultivar",
+      "cn": "紫娟"
     }
   ],
   "teas": [

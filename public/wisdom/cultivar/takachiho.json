@@ -2,29 +2,26 @@
   "id": "takachiho",
   "name": "Takachiho",
   "chineseName": "高千穂",
-  "altNames": [
-    "N/A"
-  ],
+  "altNames": [],
   "originCountry": "Japan",
   "originRegion": "Miyazaki",
-  "developedYear": 1960,
-  "parentage": "Selected from a native Zairai population.",
-  "description": "A classic cultivar specific to the regions in Kyushu that specialize in 'Kamairicha' or pan-fired green tea. It is prized for its ability to withstand the high heat of pan-firing, producing a green tea with a beautiful nutty and roasted aroma ('kama-ka') that is very different from the vegetal notes of steamed Sencha.",
-  "plantType": "Medium-sized, robust bush adapted to pan-firing (Camellia sinensis var. sinensis).",
-  "environment": "Thrives in the warm climate of southern Kyushu, particularly Miyazaki, the heart of Kamairicha production.",
-  "processing": "the leaves are fired in a hot iron pan or rotating drum",
-  "oxidation": "a technique originally from China. This high",
-  "roasting": "dry heat creates the characteristic nutty aroma.,Zero oxidation. The pan-firing immediately halts all enzymatic activity.,No roasting in the traditional sense. The pan-firing process itself serves to dry the tea and create its signature roasted flavor profile.,Extremely specialized. Takachiho is a cornerstone cultivar for the unique",
-  "versatility": "non-steamed Kamairicha style of Japanese green tea.\nBenifuki,べにふうき,'Red Riches'. Japan's most famous and important black tea cultivar. It is a powerful hybrid of Assamica varieties",
+  "developedYear": 1953,
+  "parentage": "Selected from local native seedlings in Miyazaki.",
+  "description": "A Miyazaki plant named after the town of Takachiho and registered in 1953. It was chosen from local seedlings for kamairicha, Japan's pan fired green tea. It is a parent of Unkai, a later plant bred for the same kind of tea.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
   "distribution": {
     "japan": [
-      "Miyazaki",
-      "Kumamoto"
+      "Miyazaki"
     ]
   },
   "expressions": {
     "Kamairicha (Pan-Fired Green Tea)": {
-      "Classic Kamairicha": "Its premier expression. A pan-fired green tea with a signature nutty, roasted corn aroma and a refreshing, non-astringent flavor."
+      "Kamairicha": "The pan fired green tea it was chosen for."
     }
   },
   "sensory": null,

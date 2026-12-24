@@ -25,7 +25,7 @@ The inverse rule matters as much: **no surface keeps its own copy.** The moment 
 There is one Wisdom Base, at teajia.com/wisdom. It is built from two layers that share ids. Never start a third store, a second library or a parallel set of pages for "tea knowledge" (Adrian, 2026-11-27).
 
 1. **Records (the index).** `data/tea-wisdom-source/*.csv`, built into `src/wisdom/generated/` by `scripts/build-wisdom.mjs`. One row per region, producer, mark, style, named tea and cultivar: its id, names, aliases and short facts (altitude, province). Thin on purpose.
-2. **Pages (the written knowledge).** `data/tea-reference/pages/<id>.md`, one `## Heading {#key}` per claim, each claim approved in `data/tea-reference/claims.json` (`scripts/tea-reference-markdown/claims-cli.mjs`). Built by `npm run tea-reference:pages`. Kinds: `tea_family`, `tea_type`, `tea_area`, `major_region`, `named_tea`, `leaf_grade`, `reference_topic`.
+2. **Pages (the written knowledge).** `data/tea-reference/pages/<id>.md`, one `## Heading {#key}` per claim, each claim approved in `data/tea-reference/claims.json` (`scripts/tea-reference-markdown/claims-cli.mjs`). Built by `npm run tea-reference:pages`. Kinds: `tea_family`, `tea_type`, `tea_area`, `major_region`, `named_tea`, `leaf_grade`, `cultivar` (a tea plant, on the record of the same id), `reference_topic`. Every sourced statement on a page links to the study, magazine or archive it rests on; a shop is linked only from a sale listing. A place, type or plant page reads in full whether or not the shop has a tea from it. The machine-drafted plant records are corrected in `data/tea-wisdom-source/cultivar-corrections.json`, one block per plant with why: a value there wins, null blanks a field nobody could prove.
 
 **How they join:** a page with the same id as a record is that record's write-up. `region/:id` shows the page in place of the thin record; `named/:id` shows both. So a page about Banzhang is `pages/banzhang.md` with `id: banzhang`, matching the region row `banzhang`.
 
@@ -46,6 +46,7 @@ Check each of these against the tea's record before composing its entry. Anythin
 | Type (Sheng Puer, Oolong, Red...) | a style kit with making, ageing, brewing, notice | `tea_type` / `tea_family` page | `style` |
 | Origin, each comma part (Banzhang, Yunnan) | a place page for the most specific part | region row + `tea_area` / `major_region` page | `place` |
 | Grade, mark or picking words in the name (Gong Ting / Palace Grade, Golden Bull, Jia Ji, Pre-Qingming, Tender bud) | a grade or mark page that says, from the research, where a tea it names sits (`class:` a family or type id, `any`, or `own` for a tea of its own such as Ya Bao) | mark row + `leaf_grade` page (no parent for a word used across types) | `grade` |
+| The plant its name carries (Fo Shou, Mi Lan Xiang) | a plant page | `cultivar` record + `cultivar` page | not checked: a plant with no page keeps its record |
 | Process words in the name or notes (GABA, tea heads, wet piling, bamboo tube) | a process section in the style kit, or its own page | `tea_type` page or `reference_topic` | `process` |
 | Factory or brand (Xinghai, Hengfengyuan, Menghai) | a producer write-up | producer row + page | `producer` |
 | A known named tea (Y562, San He) | its history | named-tea row + `named_tea` page | `named` |

@@ -17,6 +17,7 @@ const PAGE_KINDS = new Set([
   'major_region',
   'tea_area',
   'leaf_grade',
+  'cultivar',
   'reference_topic',
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
@@ -327,6 +328,8 @@ export async function loadSourcePages({ pagesDirectory, translationsPath }) {
     if (page.kind === 'leaf_grade' && parent && parent.kind !== 'tea_type') {
       throw new Error(`leaf_grade ${page.id} must have a tea_type parent or none`);
     }
+    // A tea plant stands on its own record (its lineage says what it descends from), so its page has no parent.
+    if (page.kind === 'cultivar' && parent) throw new Error(`cultivar ${page.id} must be a root page`);
     if (page.classOf && !['any', 'own'].includes(page.classOf)) {
       const home = pagesById.get(page.classOf);
       if (!home || !['tea_family', 'tea_type'].includes(home.kind)) throw new Error(`${page.id} class ${page.classOf} must be a tea_family or tea_type page, any or own`);

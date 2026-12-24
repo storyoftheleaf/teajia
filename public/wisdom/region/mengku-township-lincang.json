@@ -3,8 +3,9 @@
   "name": "Mengku Township, Lincang",
   "country": "China",
   "province": "Yunnan",
-  "altitude": "1200-1800m",
-  "climate": "Famous township for large leaf tea varieties",
+  "altitude": null,
+  "climate": "The yearly average is 18 degrees Celsius with 1,700 to 1,900 millimetres of rain.",
+  "description": "Mengku is a township of Shuangjiang County, Lincang, with tea villages on both sides of the Nanmeng River valley.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

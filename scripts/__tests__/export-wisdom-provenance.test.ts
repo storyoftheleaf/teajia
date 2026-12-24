@@ -79,7 +79,7 @@ describe('public wisdom provenance export', () => {
     const csv = readFileSync(join(outDir, 'tea-wisdom-regions.csv'), 'utf8');
     expect(csv.split('\n')[0]).toBe('id,name,country,province,altitude,climate,description');
     expect(csv).toContain(
-      'yi-bang-village-yunnan,"Yi Bang Village, Yunnan",China,"Northern Yiwu, Mengla County, Xishuangbanna, Yunnan",,,"A tea-producing village in northern Yiwu, within Mengla County, Xishuangbanna, Yunnan."',
+      'yi-bang-village-yunnan,"Yi Bang Village, Yunnan",China,"Northern Yiwu, Mengla County, Xishuangbanna, Yunnan",,"Forested mountains in the warm, wet south of Yunnan.","One of the old Six Great Tea Mountains, in Xiangming township of Mengla County, known for its small leaf tea."',
     );
   });
 

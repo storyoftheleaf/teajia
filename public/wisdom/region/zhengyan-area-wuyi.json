@@ -3,8 +3,9 @@
   "name": "Zhengyan Area, Wuyi",
   "country": "China",
   "province": "Fujian",
-  "altitude": "200-400m",
-  "climate": "Core Wuyi area with unique rock soil, most prized for oolongs",
+  "altitude": null,
+  "climate": "Cliffs shield the ravines from wind and hard sun, keep mist in, and give back the warmth of the day at night.",
+  "description": "The rocky core of the Wuyi scenic area in northern Fujian, where rock oolong grows on gravelly soil in ravines between cliffs.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

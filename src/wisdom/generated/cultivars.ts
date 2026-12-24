@@ -8,12 +8,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Anji Bai Cha",
     "chineseName": "安吉白茶",
     "altNames": [
-      "Anji White Leaf"
+      "Anji White Leaf",
+      "Bai Ye No. 1"
     ],
     "originCountry": "China",
     "originRegion": "Anji (Zhejiang)",
     "developedYear": 1982,
-    "parentage": "A rare, natural mutation discovered in the wild and then propagated.",
+    "parentage": "A natural pale leaf mutant, propagated by cuttings from one old bush.",
     "meaning": "Anji White Tea"
   },
   {
@@ -25,8 +26,8 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "Japan",
     "originRegion": "Kyoto (Uji)",
-    "developedYear": 1950,
-    "parentage": "Selected from the native Uji Zairai population.",
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by Hirano Jinnojo.",
     "meaning": "Morning Sun"
   },
   {
@@ -35,8 +36,8 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "あさつゆ",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kyoto",
     "developedYear": 1953,
+    "parentage": "Selected from Uji native seedlings.",
     "meaning": "Morning Dew"
   },
   {
@@ -48,8 +49,6 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1990,
-    "parentage": "Clonal selection from a Song Zhong mother tree.",
     "meaning": "Eight Immortals"
   },
   {
@@ -61,36 +60,33 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1368,
-    "parentage": "One of the four original, legendary Wuyi cultivars, named for its unique appearance.",
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
     "meaning": "White Cockscomb"
   },
   {
     "id": "bai-wen",
-    "name": "Bai Wen",
-    "chineseName": "白文",
+    "name": "Bai Lu",
+    "chineseName": "白鷺",
     "altNames": [
-      "White Hairs",
+      "TTES No. 17",
       "TRES #17"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Hsinchu, Miaoli",
-    "developedYear": 2000,
-    "parentage": "(Qing Xin Da Mao x TRES-1407)",
-    "meaning": "White Hairs"
+    "developedYear": 1983,
+    "parentage": "Tainung #355 x Tainung #1958",
+    "meaning": "Egret"
   },
   {
     "id": "ban-tian-yao",
     "name": "Ban Tian Yao",
     "chineseName": "半天腰",
     "altNames": [
-      "Mid-level",
-      "Half-way to Heaven"
+      "Half-way to Heaven",
+      "半天妖",
+      "半天夭"
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1644,
-    "parentage": "Selected from the native Wuyi heirloom population.",
     "meaning": "Half-way to the Sky"
   },
   {
@@ -98,25 +94,20 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Bei Dou",
     "chineseName": "北斗",
     "altNames": [
-      "North Star",
-      "Bei Dou Yi Hao (North Star #1)"
+      "Northern Dipper",
+      "Bei Dou Yi Hao (Bei Dou No. 1)"
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1960,
-    "parentage": "Cloned from the Bei Dou mother tree, which itself was said to be a cutting from an original Da Hong Pao bush.",
-    "meaning": "North Star"
+    "meaning": "Northern Dipper"
   },
   {
     "id": "ben-shan",
     "name": "Ben Shan",
     "chineseName": "本山",
-    "altNames": [
-      "Origin Mountain"
-    ],
+    "altNames": [],
     "originCountry": "China",
-    "originRegion": "Anxi (Fujian)",
-    "parentage": "Close genetic relative of Tie Guan Yin, selected from the same Anxi heirloom population.",
+    "originRegion": "Xiping, Anxi, Fujian",
     "meaning": "Original Mountain"
   },
   {
@@ -127,6 +118,7 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "Japan",
     "originRegion": "Kagoshima",
     "developedYear": 1993,
+    "parentage": "Benihomare x Makura Cd86",
     "meaning": "Red Riches"
   },
   {
@@ -137,54 +129,40 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "Japan",
     "originRegion": "Kagoshima",
     "developedYear": 1969,
+    "parentage": "Benikaori x Makura Cn1",
     "meaning": "Red Light"
   },
   {
     "id": "bi-luo-chun-qunti",
     "name": "Bi Luo Chun Qunti",
     "chineseName": "碧螺春群体",
-    "altNames": [
-      "Dongting Bi Luo Chun"
-    ],
+    "altNames": [],
     "originCountry": "China",
     "originRegion": "Dongting, Jiangsu",
-    "developedYear": 0,
-    "parentage": "The native, seed-propagated heirloom population of the Dongting mountains.",
+    "parentage": "The local seed grown population of the Dongting mountains.",
     "meaning": "Bi Luo Chun Population"
-  },
-  {
-    "id": "chin-hsin",
-    "name": "Chin Hsin",
-    "chineseName": "沁心",
-    "altNames": [
-      "Soothing Heart",
-      "TRES #22"
-    ],
-    "originCountry": "Taiwan",
-    "originRegion": "Nantou",
-    "developedYear": 2016,
-    "parentage": "(Jin Xuan x Qing Xin) x Cui Yu",
-    "meaning": "Soothing Heart"
   },
   {
     "id": "cui-yu",
     "name": "Cui Yu",
     "chineseName": "翠玉",
     "altNames": [
-      "Tai Cha #13",
-      "Jade Oolong"
+      "TTES 13",
+      "Tai Cha 13"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Nantou",
+    "originRegion": "Taiwan",
     "developedYear": 1981,
-    "parentage": "TRES-2022 x Tainung #80",
+    "parentage": "Ying Zhi Hong Xin x Tai Nong 80",
     "meaning": "Jade"
   },
   {
     "id": "da-hong-pao",
     "name": "Da Hong Pao",
     "chineseName": "大红袍",
-    "altNames": [],
+    "altNames": [
+      "Big Red Robe"
+    ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
     "meaning": "Big Red Robe"
@@ -192,14 +170,14 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "da-ye-zhong",
     "name": "Da Ye Zhong",
-    "chineseName": "大叶种",
+    "chineseName": "云南大叶种",
     "altNames": [
-      "Yunnan Big Leaf"
+      "Yunnan Da Ye Zhong",
+      "Yunnan Large Leaf"
     ],
     "originCountry": "China",
     "originRegion": "Yunnan",
-    "developedYear": 0,
-    "parentage": "The native, ancient tea varietal of Yunnan Province.",
+    "parentage": "A group of seed-grown populations of Camellia sinensis var. assamica, with some crossing with Camellia taliensis.",
     "meaning": "Big Leaf Variety"
   },
   {
@@ -210,9 +188,8 @@ export const CULTIVARS: Cultivar[] = [
       "Big Leaf Oolong"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Hualien, Yilan",
-    "developedYear": 1901,
-    "parentage": "Derived from Camellia sinensis var. assamica, brought from India.",
+    "originRegion": "Northern and eastern Taiwan",
+    "parentage": "Introduced from Fujian or Guangdong.",
     "meaning": "Big Leaf Oolong"
   },
   {
@@ -220,25 +197,23 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Fo Shou",
     "chineseName": "佛手",
     "altNames": [
-      "Buddha's Hand"
+      "Buddha's Hand",
+      "Buddha's Palm",
+      "Xiang Yuan Zhong"
     ],
-    "originCountry": "Taiwan",
-    "originRegion": "Muzha, Taipei",
-    "developedYear": 1644,
-    "parentage": "Brought from Yongchun, Fujian, China."
+    "originCountry": "China",
+    "originRegion": "Yongchun County, Fujian"
   },
   {
     "id": "fuding-da-bai",
     "name": "Fuding Da Bai",
-    "chineseName": "福鼎大白",
+    "chineseName": "福鼎大白茶",
     "altNames": [
-      "Fuding Big White",
-      "Hua Cha #1 (technical name)"
+      "Fuding Da Bai Cha",
+      "Fuding Big White"
     ],
     "originCountry": "China",
-    "originRegion": "Fuding (Fujian)",
-    "developedYear": 1885,
-    "parentage": "Selected from the native Fuding heirloom population for its large buds.",
+    "originRegion": "Bailiu village, Diantou, Fuding, Fujian",
     "meaning": "Fuding Big White"
   },
   {
@@ -248,8 +223,8 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Kyoto (Uji)",
-    "developedYear": 1950,
-    "meaning": "Enlightenment"
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute."
   },
   {
     "id": "gui-hua-xiang",
@@ -260,8 +235,6 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1644,
-    "parentage": "One of the ten traditional fragrance types, selected from the native Phoenix Mountain population.",
     "meaning": "Osmanthus Fragrance"
   },
   {
@@ -270,12 +243,14 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "红玉",
     "altNames": [
       "Ruby",
-      "Tai Cha #18"
+      "Red Jade",
+      "TTES 18",
+      "Tai Cha 18"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Sun Moon Lake (Nantou)",
+    "originRegion": "Yuchi, Nantou",
     "developedYear": 1999,
-    "parentage": "C. sinensis var. assamica (Burma) x C. formosensis (Taiwanese Wild Tea)",
+    "parentage": "Burmese large-leaf tea (B-729) x Taiwanese Wild Tea (B-607)",
     "meaning": "Ruby"
   },
   {
@@ -284,12 +259,13 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "红韵",
     "altNames": [
       "Red Rhyme",
+      "TTES No. 21",
       "TRES #21"
     ],
     "originCountry": "Taiwan",
     "originRegion": "Sun Moon Lake (Nantou)",
     "developedYear": 2008,
-    "parentage": "Indian 'Kyang' varietal x Keemun varietal",
+    "parentage": "Kyang x Qi Men Zhong",
     "meaning": "Red Rhyme"
   },
   {
@@ -297,12 +273,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Huang Guan Yin",
     "chineseName": "黄观音",
     "altNames": [
-      "Yellow Goddess of Mercy"
+      "Ming Ke No. 2",
+      "Yellow Guanyin"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1990,
-    "parentage": "Huang Dan (Huang Jin Gui) x Tie Guan Yin",
+    "originRegion": "Fujian",
+    "developedYear": 2002,
+    "parentage": "Tie Guan Yin x Huang Jin Gui",
     "meaning": "Yellow Goddess"
   },
   {
@@ -314,22 +291,17 @@ export const CULTIVARS: Cultivar[] = [
       "Golden Osmanthus"
     ],
     "originCountry": "China",
-    "originRegion": "Anxi (Fujian)",
-    "developedYear": 1801,
-    "parentage": "Selected from the native Anxi heirloom population.",
+    "originRegion": "Huqiu, Anxi, Fujian",
     "meaning": "Golden Osmanthus"
   },
   {
     "id": "huangshan-qunti-zhong",
     "name": "Huangshan Qunti Zhong",
     "chineseName": "黄山群体种",
-    "altNames": [
-      "Huangshan Maofeng"
-    ],
+    "altNames": [],
     "originCountry": "China",
     "originRegion": "Huangshan, Anhui",
-    "developedYear": 0,
-    "parentage": "The native, seed-propagated heirloom population of the Huangshan scenic area.",
+    "parentage": "The local seed grown population of Huangshan.",
     "meaning": "Huangshan Population"
   },
   {
@@ -337,12 +309,11 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Inzatsu 131",
     "chineseName": "印雑131",
     "altNames": [
-      "N/A"
+      "Shizu-Inzatsu 131"
     ],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
-    "developedYear": 1960,
-    "parentage": "Assamica varietal x a native Shizuoka Zairai"
+    "parentage": "A seedling of a plant introduced from Assam; father unknown."
   },
   {
     "id": "jilong-kan",
@@ -350,7 +321,8 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "鸡笼刊",
     "altNames": [],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountain (Guangdong)",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "parentage": "The strain was picked out of the Phoenix Shuixian population; its two parents are not known",
     "meaning": "Chicken Coop"
   },
   {
@@ -358,14 +330,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Jin Xuan",
     "chineseName": "金萱",
     "altNames": [
-      "Golden Lily",
-      "Milk Oolong",
-      "TRES #12"
+      "TTES 12",
+      "Tai Cha 12"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Nantou",
+    "originRegion": "Taiwan",
     "developedYear": 1981,
-    "parentage": "Ying Zhi Hong Xin x Tainung #8",
+    "parentage": "Tai Nong 8 x Ying Zhi Hong Xin",
     "meaning": "Golden Lily"
   },
   {
@@ -377,8 +348,6 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 0,
-    "parentage": "An old, native Phoenix Mountain varietal.",
     "meaning": "Saw-leaf"
   },
   {
@@ -388,7 +357,8 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
-    "developedYear": 1970
+    "developedYear": 1970,
+    "parentage": "Shizuoka Zairai S6 x Yabukita"
   },
   {
     "id": "kirari-31",
@@ -400,32 +370,27 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "Japan",
     "originRegion": "Miyazaki",
     "developedYear": 2015,
-    "parentage": "'Saemidori' x a hybrid of 'Sofu' and 'Makura-Cd86'."
+    "parentage": "Sakimidori x Saemidori"
   },
   {
     "id": "komakage",
     "name": "Komakage",
     "chineseName": "こまかげ",
-    "altNames": [
-      "N/A"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Aichi",
-    "developedYear": 1970,
-    "parentage": "Selected from a native Zairai population."
+    "originRegion": "Kyoto (Uji)",
+    "parentage": "Selected from Uji native seedlings.",
+    "meaning": "Horse Shadow"
   },
   {
     "id": "koshun",
     "name": "Koshun",
     "chineseName": "香駿",
-    "altNames": [
-      "Fragrant Shun"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
     "developedYear": 2000,
-    "parentage": "'Kurizawa' x 'Kanayamidori'",
-    "meaning": "Fragrance of Shizuoka"
+    "parentage": "Kurasawa x Kanayamidori"
   },
   {
     "id": "liu-an-gua-pian",
@@ -436,8 +401,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Lu'an, Anhui",
-    "developedYear": 1644,
-    "parentage": "Local Qishan heirloom population ('Qishan Qunti Zhong')."
+    "meaning": "Melon Seed"
   },
   {
     "id": "long-jing-43",
@@ -448,7 +412,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Hangzhou (Zhejiang)",
-    "developedYear": 1970,
+    "developedYear": 1987,
     "parentage": "Selected and cloned from the native Long Jing Qunti Zhong population.",
     "meaning": "Long Jing No. 43"
   },
@@ -462,8 +426,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Hangzhou (Zhejiang)",
-    "developedYear": 0,
-    "parentage": "The original, native heirloom population of the West Lake region.",
+    "parentage": "The local seed grown population of West Lake.",
     "meaning": "Long Jing Population"
   },
   {
@@ -474,22 +437,16 @@ export const CULTIVARS: Cultivar[] = [
       "Hairy Crab"
     ],
     "originCountry": "China",
-    "originRegion": "Anxi (Fujian)",
-    "developedYear": 1901,
-    "parentage": "Distinct Anxi cultivar, not a direct Tie Guan Yin relative.",
+    "originRegion": "Fumei, Anxi, Fujian",
     "meaning": "Hairy Crab"
   },
   {
     "id": "mei-zhan",
     "name": "Mei Zhan",
     "chineseName": "梅占",
-    "altNames": [
-      "N/A"
-    ],
+    "altNames": [],
     "originCountry": "China",
-    "originRegion": "Wuyi, Anxi",
-    "developedYear": 1801,
-    "parentage": "Originated in Anxi, Fujian."
+    "originRegion": "Anxi, Fujian"
   },
   {
     "id": "meiryoku",
@@ -498,7 +455,8 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
-    "developedYear": 1979
+    "developedYear": 1986,
+    "parentage": "Yabukita seedling; father uncertain."
   },
   {
     "id": "mengding-ganlu",
@@ -509,8 +467,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Mengding Mountain, Sichuan",
-    "developedYear": 0,
-    "parentage": "Traditionally a local heirloom population; modern production often uses clones like 'Mengshan #9'.",
+    "parentage": "Local seed grown population; today also Mengshan No. 9 and Mingshan Baihao.",
     "meaning": "Mengding Sweet Dew"
   },
   {
@@ -518,25 +475,23 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Mengku Da Ye Zhong",
     "chineseName": "勐库大叶种",
     "altNames": [
-      "Mengku Broad Leaf"
+      "Mengku Da Ye Cha",
+      "Shuangjiang Mengku Zhong"
     ],
     "originCountry": "China",
-    "originRegion": "Lincang (Mengku), Yunnan",
-    "developedYear": 0,
-    "parentage": "A distinct local heirloom population of C. sinensis var. assamica.",
+    "originRegion": "Mengku, Shuangjiang County, Lincang, Yunnan",
+    "parentage": "A seed-grown local population of Camellia sinensis var. assamica.",
     "meaning": "Mengku Big Leaf Variety"
   },
   {
     "id": "mi-lan-xiang",
     "name": "Mi Lan Xiang",
-    "chineseName": "米兰香",
+    "chineseName": "蜜兰香",
     "altNames": [
-      "Honey Orchid Dan Cong"
+      "Honey Orchid Dancong"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1644,
-    "parentage": "A specific, highly successful fragrance-type selected from the local Shui Xian population.",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
     "meaning": "Honey Orchid Fragrance"
   },
   {
@@ -546,7 +501,8 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
-    "developedYear": 1989,
+    "developedYear": 1983,
+    "parentage": "Yutakamidori x F1NN8",
     "meaning": "Late Abundant"
   },
   {
@@ -558,8 +514,8 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
-    "developedYear": 1978,
-    "parentage": "Yabukita x a native Shizuoka Zairai",
+    "developedYear": 1987,
+    "parentage": "Yabukita x Shizu Cy225",
     "meaning": "Late Light"
   },
   {
@@ -570,6 +526,7 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
     "developedYear": 1974,
+    "parentage": "Yabukita seedling; father uncertain.",
     "meaning": "Late Green"
   },
   {
@@ -580,35 +537,43 @@ export const CULTIVARS: Cultivar[] = [
       "Rare Orchid"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains, Anxi",
-    "developedYear": 1801,
-    "parentage": "Originated in Pinghe County, southern Fujian."
+    "originRegion": "Southern Fujian",
+    "meaning": "Rare Orchid"
   },
   {
     "id": "qi-men-zhong",
     "name": "Qi Men Zhong",
     "chineseName": "祁门种",
     "altNames": [
-      "Keemun"
+      "Qimen Zhuye Zhong",
+      "Zhuye Zhong"
     ],
     "originCountry": "China",
-    "originRegion": "Qimen (Anhui)",
-    "developedYear": 1875,
-    "parentage": "The native, local heirloom population of Qimen county.",
-    "meaning": "Qimen Species"
+    "originRegion": "Qimen, Anhui"
+  },
+  {
+    "id": "chin-hsin",
+    "name": "Qin Yu",
+    "chineseName": "沁玉",
+    "altNames": [
+      "TTES No. 22",
+      "TRES #22"
+    ],
+    "originCountry": "Taiwan",
+    "developedYear": 2014,
+    "parentage": "Jin Xuan x Qing Xin"
   },
   {
     "id": "qing-xin",
     "name": "Qing Xin",
-    "chineseName": "青心",
+    "chineseName": "青心乌龙",
     "altNames": [
-      "Green Heart",
-      "Chin Shin Oolong"
+      "Chin Shin Oolong",
+      "Ching Shin",
+      "Ruan Zhi"
     ],
-    "originCountry": "Taiwan",
-    "originRegion": "High Mountains (Lishan, Alishan)",
-    "developedYear": 1885,
-    "parentage": "Brought to Taiwan from Fujian, China.",
+    "originCountry": "China",
+    "originRegion": "Fujian by origin; grown across Taiwan",
     "meaning": "Green Heart"
   },
   {
@@ -616,27 +581,22 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Qing Xin Da Mao",
     "chineseName": "青心大冇",
     "altNames": [
-      "Green Heart Big Hairy",
-      "Oriental Beauty Cultivar",
-      "Bai Hao Oolong Cultivar"
+      "Qing Xin Da Pang",
+      "Chin Shin Dapan"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Hsinchu, Miaoli",
-    "developedYear": 1885,
-    "parentage": "Selected from native Chinese heirloom population.",
-    "meaning": "Green Heart Big Hairy"
+    "originRegion": "Northwest Taiwan (Taoyuan, Hsinchu, Miaoli); stock from Fujian or Guangdong"
   },
   {
     "id": "qing-xin-gan-zhi",
     "name": "Qing Xin Gan Zhi",
     "chineseName": "青心柑仔",
     "altNames": [
-      "Green Heart Orange"
+      "Green Heart Orange",
+      "Chin-Shin-Gantzy"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Taipei",
-    "developedYear": 1850,
-    "parentage": "Selected from native Chinese heirloom population.",
+    "originRegion": "New Taipei (Sanxia)",
     "meaning": "Green Heart Orange"
   },
   {
@@ -648,8 +608,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1644,
-    "parentage": "A prized selection from the native Wuyi heirloom population."
+    "parentage": "Raised from seed of the first Da Hong Pao mother bush."
   },
   {
     "id": "rou-gui",
@@ -666,8 +625,9 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "さえみどり / 冴緑",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Fukuoka",
+    "originRegion": "Kagoshima",
     "developedYear": 1990,
+    "parentage": "Yabukita x Asatsuyu",
     "meaning": "Clear Green"
   },
   {
@@ -677,33 +637,28 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Kyoto (Uji)",
-    "developedYear": 1950
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by Koyama Masajiro."
   },
   {
     "id": "shi-da-cha",
     "name": "Shi Da Cha",
     "chineseName": "柿大茶",
     "altNames": [
-      "Persimmon Big Tea",
-      "Tai Ping Hou Kui cultivar"
+      "Persimmon Big Tea"
     ],
     "originCountry": "China",
     "originRegion": "Taiping, Anhui",
-    "developedYear": 1901,
-    "parentage": "A local, large-leaf mutation of C. sinensis var. sinensis.",
+    "parentage": "The local seed grown population of Taiping.",
     "meaning": "Persimmon Big Tea"
   },
   {
     "id": "shizu-7132",
     "name": "Shizu-7132",
-    "chineseName": "静岡7132",
-    "altNames": [
-      "Sakura Kaori (Cherry Blossom Aroma)"
-    ],
+    "chineseName": "静7132",
+    "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
-    "developedYear": 1971,
-    "parentage": "Natural mutation of Yabukita."
+    "originRegion": "Shizuoka"
   },
   {
     "id": "shui-jin-gui",
@@ -714,7 +669,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "parentage": "One of the four original, legendary Wuyi cultivars, with a famous origin story.",
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
     "meaning": "Golden Water Turtle"
   },
   {
@@ -722,26 +677,23 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Shui Xian",
     "chineseName": "水仙",
     "altNames": [
+      "Water Immortal",
       "Water Sprite",
-      "Narcissus",
-      "Lao Cong Shui Xian (for old grove)"
+      "Narcissus"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1870,
-    "parentage": "Selected from native Fujian heirloom population, likely originating in Jian'ou."
+    "originRegion": "Northern Fujian (Jianyang and Jian'ou)",
+    "parentage": "Natural triploid; parents unknown"
   },
   {
     "id": "si-ji-chun",
     "name": "Si Ji Chun",
     "chineseName": "四季春",
     "altNames": [
-      "Four Seasons Oolong"
+      "Four Seasons Spring"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Nantou",
-    "developedYear": 1980,
-    "parentage": "Natural cross-pollination of Wu Yi and Qing Xin Gan Zhi.",
+    "originRegion": "Muzha, Taipei",
     "meaning": "Four Seasons Spring"
   },
   {
@@ -752,24 +704,18 @@ export const CULTIVARS: Cultivar[] = [
       "Blue Wind"
     ],
     "originCountry": "Japan",
-    "originRegion": "Saitama",
-    "developedYear": 2001,
-    "parentage": "'Fuding Da Bai' x a native Saitama Zairai",
+    "originRegion": "Shizuoka",
+    "developedYear": 2002,
+    "parentage": "Yabukita x Inzatsu 131",
     "meaning": "Blue Wind"
   },
   {
     "id": "song-zhong",
     "name": "Song Zhong",
     "chineseName": "宋种",
-    "altNames": [
-      "Song Dynasty Cultivar",
-      "Song Species"
-    ],
+    "altNames": [],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 960,
-    "parentage": "The original mother tree of all Dan Congs, said to have been growing since the Song Dynasty.",
-    "meaning": "Song Dynasty Cultivar"
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong"
   },
   {
     "id": "taiwanese-wild-tea",
@@ -780,21 +726,18 @@ export const CULTIVARS: Cultivar[] = [
       "Formosan Wild Tea"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Various",
-    "developedYear": 0,
-    "parentage": "Native, indigenous species to Taiwan."
+    "originRegion": "Central, southern and eastern Taiwan",
+    "parentage": "Native wild species, Camellia formosensis."
   },
   {
     "id": "takachiho",
     "name": "Takachiho",
     "chineseName": "高千穂",
-    "altNames": [
-      "N/A"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Miyazaki",
-    "developedYear": 1960,
-    "parentage": "Selected from a native Zairai population."
+    "developedYear": 1953,
+    "parentage": "Selected from local native seedlings in Miyazaki."
   },
   {
     "id": "tie-guan-yin",
@@ -802,14 +745,12 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "铁观音",
     "altNames": [
       "Iron Goddess of Mercy",
-      "TGY",
+      "Iron Guanyin",
       "Ti Kuan Yin",
-      "Hong Xin Wai Wei Tao (technical name)"
+      "Hong Xin Wai Wei Tao"
     ],
     "originCountry": "China",
-    "originRegion": "Anxi (Fujian)",
-    "developedYear": 18,
-    "parentage": "N/A (Selected from the native Anxi heirloom population)",
+    "originRegion": "Xiping, Anxi, Fujian",
     "meaning": "Iron Goddess of Mercy"
   },
   {
@@ -821,8 +762,7 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 1368,
-    "parentage": "One of the four original, legendary Wuyi cultivars, selected from the native Wuyi population.",
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
     "meaning": "Iron Arhat"
   },
   {
@@ -830,12 +770,12 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Tong Tian Xiang",
     "chineseName": "通天香",
     "altNames": [
-      "Heaven-Reaching Aroma"
+      "Heaven-Reaching Aroma",
+      "Jiang Hua Xiang (Ginger Flower Fragrance)"
     ],
     "originCountry": "China",
     "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 0,
-    "parentage": "An old, native Phoenix Mountain varietal from Wudong Mountain."
+    "meaning": "Heaven-Reaching Aroma"
   },
   {
     "id": "ujihikari",
@@ -844,7 +784,8 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "originRegion": "Kyoto (Uji)",
-    "developedYear": 1950,
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute.",
     "meaning": "Light of Uji"
   },
   {
@@ -855,9 +796,7 @@ export const CULTIVARS: Cultivar[] = [
       "Wuyi Oolong"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Nantou",
-    "developedYear": 1801,
-    "parentage": "Brought from Wuyi Mountains, Fujian; likely a Shui Xian type.",
+    "parentage": "Introduced from China.",
     "meaning": "Wuyi"
   },
   {
@@ -865,14 +804,11 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Wuyi Cai Cha",
     "chineseName": "武夷菜茶",
     "altNames": [
-      "Vegetable Tea",
-      "Lapsang Souchong cultivar",
-      "Tongmu Xiaozhong"
+      "Wuyi Vegetable Tea"
     ],
     "originCountry": "China",
     "originRegion": "Wuyi Mountains (Fujian)",
-    "developedYear": 0,
-    "parentage": "The native, seed-propagated heirloom population of the Wuyi Mountains.",
+    "parentage": "Seed-grown local population; no single parents",
     "meaning": "Wuyi Vegetable Tea"
   },
   {
@@ -884,8 +820,6 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1644,
-    "parentage": "One of the ten traditional fragrance types, selected from the native Phoenix Mountain population.",
     "meaning": "Almond Fragrance"
   },
   {
@@ -893,13 +827,12 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Ya Shi Xiang",
     "chineseName": "鸭屎香",
     "altNames": [
-      "Duck Shit Dan Cong",
-      "Yin Hua Xiang (Honeysuckle Fragrance - a modern marketing name)"
+      "Yin Hua Xiang",
+      "Duck Shit Dancong"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1801,
-    "parentage": "Selected from the local Phoenix Mountain heirloom population.",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "parentage": "The strain was picked out of the Phoenix Shuixian population; its two parents are not known",
     "meaning": "Duck Shit Fragrance"
   },
   {
@@ -907,12 +840,12 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Yabukita",
     "chineseName": "やぶきた",
     "altNames": [
-      "N/A"
+      "薮北"
     ],
     "originCountry": "Japan",
     "originRegion": "Shizuoka",
     "developedYear": 1908,
-    "parentage": "Selected from a native Zairai population by Sugiyama Hikosaburo.",
+    "parentage": "A naturally crossed seedling from Shizuoka; both parents unknown",
     "meaning": "North of the Bamboo Grove"
   },
   {
@@ -921,25 +854,26 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "迎香",
     "altNames": [
       "Welcome Fragrance",
+      "TTES No. 20",
       "TRES #20"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Nantou",
-    "developedYear": 2014,
-    "parentage": "Jin Xuan x Qing Xin cross-pollination.",
+    "developedYear": 2004,
+    "parentage": "TRES-2022 x Qing Xin",
     "meaning": "Welcome Fragrance"
   },
   {
     "id": "yiwu-da-ye-zhong",
     "name": "Yiwu Da Ye Zhong",
-    "chineseName": "易武大叶种",
+    "chineseName": "易武绿芽茶",
     "altNames": [
-      "Yiwu Broad Leaf"
+      "Yiwu green bud",
+      "Yiwu Da Ye Zhong",
+      "易武大叶茶",
+      "易武大叶种"
     ],
     "originCountry": "China",
-    "originRegion": "Xishuangbanna (Yiwu), Yunnan",
-    "developedYear": 0,
-    "parentage": "A distinct local heirloom population of C. sinensis var. assamica.",
+    "originRegion": "Yiwu, Mengla County, Xishuangbanna, Yunnan",
     "meaning": "Yiwu Big Leaf Variety"
   },
   {
@@ -950,6 +884,7 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "Japan",
     "originRegion": "Kagoshima",
     "developedYear": 1966,
+    "parentage": "Asatsuyu seedling; father unknown.",
     "meaning": "Abundant Green"
   },
   {
@@ -957,25 +892,23 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Zairai",
     "chineseName": "在来",
     "altNames": [
-      "Heirloom",
-      "Native Species"
+      "Native seedling tea"
     ],
     "originCountry": "Japan",
     "originRegion": "Various",
-    "developedYear": 0,
-    "parentage": "N/A (Seed-propagated native population)."
+    "parentage": "Seed grown native population.",
+    "meaning": "Native"
   },
   {
     "id": "zhenghe-da-bai",
     "name": "Zhenghe Da Bai",
-    "chineseName": "政和大白",
+    "chineseName": "政和大白茶",
     "altNames": [
-      "Hua Cha #2 (technical name)"
+      "Zhenghe Da Bai Cha",
+      "Zhenghe Big White"
     ],
     "originCountry": "China",
-    "originRegion": "Zhenghe (Fujian)",
-    "developedYear": 1890,
-    "parentage": "Selected from the native Zhenghe heirloom population.",
+    "originRegion": "Tieshan, Zhenghe, Fujian",
     "meaning": "Zhenghe Big White"
   },
   {
@@ -983,12 +916,10 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Zhi Lan Xiang",
     "chineseName": "芝兰香",
     "altNames": [
-      "Orchid Dan Cong"
+      "Orchid Dancong"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
-    "developedYear": 1644,
-    "parentage": "One of the oldest and most classic fragrance types, selected from the native Phoenix Mountain population.",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
     "meaning": "Orchid Fragrance"
   },
   {
@@ -997,7 +928,7 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "状元红",
     "altNames": [],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
+    "originRegion": "Wuyi, Fujian",
     "meaning": "Zhuangyuan red"
   },
   {
@@ -1009,8 +940,8 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Yunnan",
-    "developedYear": 1990,
-    "parentage": "A clonal selection from a natural purple-leaf mutation of C. sinensis var. assamica.",
-    "meaning": "Purple Juan"
+    "developedYear": 1985,
+    "parentage": "A natural mutant selected from Yunnan large-leaf tea",
+    "meaning": "Purple Beauty"
   }
 ];

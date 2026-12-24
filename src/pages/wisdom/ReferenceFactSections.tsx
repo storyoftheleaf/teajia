@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
 import type { PublicProduct } from '../../types';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { PublicTeaReferenceSource } from '../../wisdom/reference/types';
@@ -59,12 +60,26 @@ function isUsefulFact(fact: PublicReferenceStatement): boolean {
   return !GENERIC_REFERENCE_TEXT.some(pattern => pattern.test(fact.text.trim()));
 }
 
-const citedListingClaims = new Set(GENERATED_CLAIMS.filter(claim => claim.listingEligible && claim.sourceIds.length).map(claim => claim.claimId));
+// Every sourced statement links to what it rests on. A sale listing links all its sources; anywhere
+// else a shop is never linked, only studies, magazines, archives and encyclopedias.
+const claimById = new Map(GENERATED_CLAIMS.map(claim => [claim.claimId, claim]));
+const shopSources = new Set<string>(GENERATED_TEA_REFERENCE_REGISTRY.sources
+  .filter(source => /merchant|producer|shop/i.test(source.publisherRoleLabel))
+  .map(source => source.sourceId));
+
+function linkedCitations(fact: PublicReferenceStatement) {
+  const claim = claimById.get(fact.id);
+  if (!claim?.sourceIds.length) return [];
+  const citations = fact.citations ?? [fact.citation];
+  if (claim.listingEligible) return citations;
+  return claim.basis === 'sourced' ? citations.filter(source => !shopSources.has(source.sourceId)) : [];
+}
 
 const FactStatement: React.FC<{
   fact: PublicReferenceStatement;
   detail?: React.ReactNode;
 }> = ({ fact, detail }) => {
+  const cited = linkedCitations(fact);
   const anchor = /^[a-z0-9-]+:([a-z0-9-]+)$/.exec(fact.id)?.[1];
   const row = useRef<HTMLLIElement>(null);
   const { hash } = useLocation();
@@ -75,9 +90,9 @@ const FactStatement: React.FC<{
     <li ref={row} id={anchor} className={`${RULE_FULL} first:border-t-0 py-4 min-w-0`}>
       <p className={`${FACT} ${MEASURE} min-w-0 break-words`}>{fact.text}</p>
       {detail}
-      {!detail && citedListingClaims.has(fact.id) && (
+      {!detail && cited.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
-          {(fact.citations ?? [fact.citation]).map(source => (
+          {cited.map(source => (
             <a key={source.sourceId} href={source.url} className={`${FOOTNOTE} ${QUIET_LINK} tap-target`}>{source.label}</a>
           ))}
         </div>
@@ -143,6 +158,26 @@ export const ReferenceTeas: React.FC<{
   );
 };
 
+/** The statements alone, grouped by section, for a page that lists its own teas (CultivarPage). */
+export const ReferenceFacts: React.FC<{
+  facts: readonly PublicReferenceStatement[];
+  factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
+}> = ({ facts, factDetail }) => (
+  <>
+    {groupedFacts(facts.filter(isUsefulFact)).map(group => {
+      const sectionId = `reference-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      return (
+        <section key={group.label} aria-labelledby={sectionId} className={`${SPACE.section} ${GROUND} py-6`}>
+          <SectionHead id={sectionId} label={group.label} count={group.facts.length} />
+          <ul className={`list-none m-0 p-0 ${AXIS_INDENT}`}>
+            {group.facts.map(fact => <FactStatement key={fact.id} fact={fact} detail={factDetail?.(fact)} />)}
+          </ul>
+        </section>
+      );
+    })}
+  </>
+);
+
 export const ReferenceFactSections: React.FC<{
   facts: readonly PublicReferenceStatement[];
   sources: readonly PublicTeaReferenceSource[];
@@ -152,21 +187,9 @@ export const ReferenceFactSections: React.FC<{
   /** Optional lines under a statement, e.g. a claim's scope and its Chinese terms. */
   factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
 }> = ({ facts, products, reportIdentity, referencePage, factDetail }) => {
-  const groups = groupedFacts(facts.filter(isUsefulFact));
-
   return (
     <>
-      {groups.map(group => {
-        const sectionId = `reference-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-        return (
-          <section key={group.label} aria-labelledby={sectionId} className={`${SPACE.section} ${GROUND} py-6`}>
-            <SectionHead id={sectionId} label={group.label} count={group.facts.length} />
-            <ul className={`list-none m-0 p-0 ${AXIS_INDENT}`}>
-              {group.facts.map(fact => <FactStatement key={fact.id} fact={fact} detail={factDetail?.(fact)} />)}
-            </ul>
-          </section>
-        );
-      })}
+      <ReferenceFacts facts={facts} factDetail={factDetail} />
 
       {referencePage && (
         <div className={`${AXIS_INDENT} ${SPACE.section}`}>

@@ -9,7 +9,7 @@
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { findCultivarById } from '../../wisdom';
+import { findCultivarById, type Cultivar, type CultivarStory } from '../../wisdom';
 import {
   AXIS,
   AXIS_INDENT,
@@ -38,149 +38,26 @@ import {
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { LineageTree, isCultivar, nameOf, readLineage } from './LineageTree';
 import { EntryResearchSection } from './EntryResearchSection';
-import { ReferenceTeas } from './ReferenceFactSections';
+import { ReferenceFacts, ReferenceTeas } from './ReferenceFactSections';
+import { usePageStatements } from './pageStatements';
+import { publicWisdomData } from './wisdomPilotData';
 import { useTeasOfRecord } from './useTeasOfRecord';
 
 const titleCase = (value: string) =>
   value.replace(/\b[a-z]/g, letter => letter.toUpperCase()).replace(/\bAnd\b/g, 'and');
 
-// ─── Page ────────────────────────────────────────────────────────────────────
-
-const CultivarPage: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const cultivar = findCultivarById(id);
-  const teas = useTeasOfRecord('cultivar', cultivar?.id);
-  const { story, loading } = useCultivarStory(cultivar ? id : undefined);
-
-  const lineage = useMemo(() => (cultivar ? readLineage(cultivar) : null), [cultivar]);
-  const place = useMemo(() => growingPlace(cultivar?.originRegion), [cultivar]);
-
-  const structuredData = useMemo(() => {
-    if (!cultivar || !lineage) return null;
-    const origin = typeof window === 'undefined' ? '' : window.location.origin;
-    const pageUrl = `${origin}/wisdom/cultivar/${cultivar.id}`;
-    const taxonRef = (node: Parameters<typeof nameOf>[0]) => ({
-      '@type': 'Taxon',
-      name: nameOf(node),
-      taxonRank: 'cultivar',
-      ...(isCultivar(node) ? { url: `${origin}/wisdom/cultivar/${node.id}` } : {}),
-    });
-
-    const properties: Array<{ '@type': 'PropertyValue'; name: string; value: string }> = [];
-    const addProperty = (name: string, value?: string | null) => {
-      if (value) properties.push({ '@type': 'PropertyValue', name, value });
-    };
-    addProperty('Origin country', cultivar.originCountry);
-    addProperty('Origin region', cultivar.originRegion);
-    addProperty('Recorded parentage', cultivar.parentage);
-    addProperty('Altitude', place?.altitude);
-    addProperty('Climate', place?.climate);
-    addProperty('Aroma', story?.sensory?.aroma);
-    addProperty('Flavour', story?.sensory?.flavor);
-    addProperty('Mouthfeel and liquor', story?.sensory?.mouthfeel_liquor);
-    addProperty('Plant', story?.plantType);
-    addProperty('Oxidation', story?.oxidation);
-    addProperty('Roasting', story?.roasting);
-    addProperty('Processing', story?.processing);
-
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Taxon',
-          '@id': `${pageUrl}#taxon`,
-          name: cultivar.name,
-          alternateName: [cultivar.chineseName, ...cultivar.altNames].filter(Boolean),
-          taxonRank: 'cultivar',
-          ...(story?.description ? { description: story.description } : {}),
-          ...(cultivar.developedYear ? { dateCreated: String(cultivar.developedYear) } : {}),
-          ...(lineage.parents.length ? { parentTaxon: lineage.parents.map(taxonRef) } : {}),
-          ...(lineage.children.length ? { childTaxon: lineage.children.map(taxonRef) } : {}),
-          ...(properties.length ? { additionalProperty: properties } : {}),
-        },
-        {
-          '@type': 'WebPage',
-          '@id': pageUrl,
-          url: pageUrl,
-          name: `${cultivar.name} · Tea plant reference`,
-          inLanguage: 'en',
-          about: { '@id': `${pageUrl}#taxon` },
-          isPartOf: { '@type': 'CollectionPage', name: 'The Tea Plants', url: `${origin}/wisdom/cultivars` },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'The Tea Plants', item: `${origin}/wisdom/cultivars` },
-            { '@type': 'ListItem', position: 2, name: cultivar.name, item: pageUrl },
-          ],
-        },
-      ],
-    };
-  }, [cultivar, lineage, place, story]);
-
-  if (!cultivar) {
-    return (
-      <HoldingNotFound
-        section="cultivars"
-        heading="Not a plant we hold"
-        backTo="/wisdom/cultivars"
-        backLabel="All tea plants"
-        subject="A plant that is missing"
-      />
-    );
-  }
-
+/** The record's own prose, for a plant with no researched page yet. */
+const RecordProse: React.FC<{
+  cultivar: Cultivar;
+  place: ReturnType<typeof growingPlace>;
+  story: CultivarStory | null;
+  loading: boolean;
+}> = ({ cultivar, place, story, loading }) => {
   const distribution = story?.distribution ? Object.entries(story.distribution) : [];
   const expressions = story?.expressions ? Object.entries(story.expressions) : [];
 
   return (
-    <WisdomPublicStateGate identity={{ nodeType: 'cultivar', nodeId: cultivar.id }}>
-    <article className={PAGE}>
-      <Helmet>
-        <title>{`${cultivar.name} · The Tea Plants · Teajia`}</title>
-        <meta
-          name="description"
-          content={(
-            story?.description ||
-            `${cultivar.name}, a tea cultivar from ${cultivar.originRegion || cultivar.originCountry || 'the record'}. Lineage, growing region and sensory footprint.`
-          ).slice(0, 160)}
-        />
-        <meta property="og:title" content={`${cultivar.name} · Teajia`} />
-        <meta property="og:type" content="article" />
-        {structuredData && <script type="application/ld+json">{JSON.stringify(structuredData)}</script>}
-      </Helmet>
-
-      <WisdomSubNav active="cultivars" />
-
-      <div className="mt-7">
-        <PageHead
-          kind="Tea plant"
-          title={cultivar.name}
-          chineseName={cultivar.chineseName}
-          aka={cultivar.altNames.length > 0 ? `Also written ${cultivar.altNames.join(', ')}` : undefined}
-          rungFor={cultivar.id}
-        />
-        {/* The country and the year, and not the region. The region is a place
-            with a page of its own, an altitude and a climate, and it is said
-            once further down where all of that is attached to it. Printed here
-            as well it was the first of three Nantous on one page. */}
-        <p className={`${CELL_CLASS} text-tea-text-dim figures-tab ${AXIS_INDENT} mt-4`}>
-          {[cultivar.originCountry, cultivar.developedYear ? `recorded ${cultivar.developedYear}` : null]
-            .filter(Boolean)
-            .join(' · ')}
-        </p>
-      </div>
-
-      {/* The rail is the largest block on a plant's page, so leaving it on the
-          page tone left the top half of the entry reading as one flat field
-          however many bands sat under it. */}
-      {/* A plant with no recorded parentage and no descendants has no rail to draw. */}
-      {lineage && (lineage.kind !== 'none' || lineage.children.length > 0) && (
-        <div className={`${SPACE.section} ${GROUND} py-6`}>
-          <LineageTree cultivar={cultivar} />
-        </div>
-      )}
-
+    <>
       {/* The account. Prose, so it waits for the corpus. A plant with no
           account written has no such section: the page goes straight on to
           where it grows (Adrian, 2026-12-16: a page never announces what it
@@ -325,6 +202,166 @@ const CultivarPage: React.FC = () => {
             </>
           )}
         </section>
+      )}
+    </>
+  );
+};
+
+// ─── Page ────────────────────────────────────────────────────────────────────
+
+const CultivarPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const cultivar = findCultivarById(id);
+  const teas = useTeasOfRecord('cultivar', cultivar?.id);
+  const { story, loading } = useCultivarStory(cultivar ? id : undefined);
+
+  // A plant with a researched page (data/tea-reference/pages, kind `cultivar`) reads from its sourced
+  // statements; the older record prose below stays only for plants not yet researched.
+  const data = publicWisdomData();
+  const sourced = data.pages.find(page => page.kind === 'cultivar' && page.id === cultivar?.id);
+  const { statements, factDetail } = usePageStatements(sourced, data);
+
+  const lineage = useMemo(() => (cultivar ? readLineage(cultivar) : null), [cultivar]);
+  const place = useMemo(() => growingPlace(cultivar?.originRegion), [cultivar]);
+
+  const structuredData = useMemo(() => {
+    if (!cultivar || !lineage) return null;
+    const origin = typeof window === 'undefined' ? '' : window.location.origin;
+    const pageUrl = `${origin}/wisdom/cultivar/${cultivar.id}`;
+    const taxonRef = (node: Parameters<typeof nameOf>[0]) => ({
+      '@type': 'Taxon',
+      name: nameOf(node),
+      taxonRank: 'cultivar',
+      ...(isCultivar(node) ? { url: `${origin}/wisdom/cultivar/${node.id}` } : {}),
+    });
+
+    const properties: Array<{ '@type': 'PropertyValue'; name: string; value: string }> = [];
+    const addProperty = (name: string, value?: string | null) => {
+      if (value) properties.push({ '@type': 'PropertyValue', name, value });
+    };
+    addProperty('Origin country', cultivar.originCountry);
+    addProperty('Origin region', cultivar.originRegion);
+    addProperty('Recorded parentage', cultivar.parentage);
+    addProperty('Altitude', place?.altitude);
+    addProperty('Climate', place?.climate);
+    addProperty('Aroma', story?.sensory?.aroma);
+    addProperty('Flavour', story?.sensory?.flavor);
+    addProperty('Mouthfeel and liquor', story?.sensory?.mouthfeel_liquor);
+    addProperty('Plant', story?.plantType);
+    addProperty('Oxidation', story?.oxidation);
+    addProperty('Roasting', story?.roasting);
+    addProperty('Processing', story?.processing);
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Taxon',
+          '@id': `${pageUrl}#taxon`,
+          name: cultivar.name,
+          alternateName: [cultivar.chineseName, ...cultivar.altNames].filter(Boolean),
+          taxonRank: 'cultivar',
+          ...(story?.description ? { description: story.description } : {}),
+          ...(cultivar.developedYear ? { dateCreated: String(cultivar.developedYear) } : {}),
+          ...(lineage.parents.length ? { parentTaxon: lineage.parents.map(taxonRef) } : {}),
+          ...(lineage.children.length ? { childTaxon: lineage.children.map(taxonRef) } : {}),
+          ...(properties.length ? { additionalProperty: properties } : {}),
+        },
+        {
+          '@type': 'WebPage',
+          '@id': pageUrl,
+          url: pageUrl,
+          name: `${cultivar.name} · Tea plant reference`,
+          inLanguage: 'en',
+          about: { '@id': `${pageUrl}#taxon` },
+          isPartOf: { '@type': 'CollectionPage', name: 'The Tea Plants', url: `${origin}/wisdom/cultivars` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'The Tea Plants', item: `${origin}/wisdom/cultivars` },
+            { '@type': 'ListItem', position: 2, name: cultivar.name, item: pageUrl },
+          ],
+        },
+      ],
+    };
+  }, [cultivar, lineage, place, story]);
+
+  if (!cultivar) {
+    return (
+      <HoldingNotFound
+        section="cultivars"
+        heading="Not a plant we hold"
+        backTo="/wisdom/cultivars"
+        backLabel="All tea plants"
+        subject="A plant that is missing"
+      />
+    );
+  }
+
+  return (
+    <WisdomPublicStateGate identity={{ nodeType: 'cultivar', nodeId: cultivar.id }}>
+    <article className={PAGE}>
+      <Helmet>
+        <title>{`${cultivar.name} · The Tea Plants · Teajia`}</title>
+        <meta
+          name="description"
+          content={(
+            story?.description ||
+            `${cultivar.name}, a tea cultivar from ${cultivar.originRegion || cultivar.originCountry || 'the record'}. Lineage, growing region and sensory footprint.`
+          ).slice(0, 160)}
+        />
+        <meta property="og:title" content={`${cultivar.name} · Teajia`} />
+        <meta property="og:type" content="article" />
+        {structuredData && <script type="application/ld+json">{JSON.stringify(structuredData)}</script>}
+      </Helmet>
+
+      <WisdomSubNav active="cultivars" />
+
+      <div className="mt-7">
+        <PageHead
+          kind="Tea plant"
+          title={cultivar.name}
+          chineseName={cultivar.chineseName}
+          aka={cultivar.altNames.length > 0 ? `Also written ${cultivar.altNames.join(', ')}` : undefined}
+          rungFor={cultivar.id}
+        />
+        {/* The country and the year, and not the region. The region is a place
+            with a page of its own, an altitude and a climate, and it is said
+            once further down where all of that is attached to it. Printed here
+            as well it was the first of three Nantous on one page. */}
+        <p className={`${CELL_CLASS} text-tea-text-dim figures-tab ${AXIS_INDENT} mt-4`}>
+          {[cultivar.originCountry, cultivar.developedYear ? `recorded ${cultivar.developedYear}` : null]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      </div>
+
+      {/* The rail is the largest block on a plant's page, so leaving it on the
+          page tone left the top half of the entry reading as one flat field
+          however many bands sat under it. */}
+      {/* A plant with no recorded parentage and no descendants has no rail to draw. */}
+      {lineage && (lineage.kind !== 'none' || lineage.children.length > 0) && (
+        <div className={`${SPACE.section} ${GROUND} py-6`}>
+          <LineageTree cultivar={cultivar} />
+        </div>
+      )}
+
+      {sourced ? (
+        <>
+          {(place || cultivar.originRegion) && (
+            <div className="mt-8">
+              <Fact label="Place">
+                {place
+                  ? <Link to={`/wisdom/region/${place.id}`} className={`${QUIET_LINK} tap-target`}>{place.name}</Link>
+                  : cultivar.originRegion}
+              </Fact>
+            </div>
+          )}
+          <ReferenceFacts facts={statements} factDetail={factDetail} />
+        </>
+      ) : (
+        <RecordProse cultivar={cultivar} place={place} story={story} loading={loading} />
       )}
 
       {/* The teas made from this plant, read the way the tea's own page reads its plant. */}

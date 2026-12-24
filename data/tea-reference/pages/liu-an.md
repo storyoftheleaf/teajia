@@ -9,6 +9,13 @@ made_in:
   - qimen
 visibility: public
 source_ids:
+  - global-tea-hut-2017-03-p19
+  - global-tea-hut-2017-03-p3
+  - global-tea-hut-2017-03-p35
+  - global-tea-hut-2017-03-p41
+  - wikipedia-ionone-2026
+  - yao-2022
+  - ye-2025
 ---
 
 ## What Liu An basket tea is {#definition}
@@ -46,3 +53,27 @@ Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after
 ## What people often notice in Liu An kept for years {#notice-aged}
 
 A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut.
+
+## The grades on an An Cha basket {#an-cha-grades}
+
+An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. [cite:global-tea-hut-2017-03-p35] So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.
+
+## What wild means on An Cha {#an-cha-wild}
+
+Wild is not one of the An Cha grades, and it has no fixed meaning on a basket. An old belief says the leaf comes from old mountain trees. A Luxi maker has said plainly that it does not: it is picked in the ten or so days around Grain Rain, in late April and early May. [cite:global-tea-hut-2017-03-p35] Where wild does appear, it often speaks of how a garden was kept, bushes that were planted and then left alone for some years. It does not date the bushes, and on its own it does not show that they were never planted.
+
+## The night in the dew {#an-cha-dew}
+
+The dew step waits for clear weather around White Dew, in September. [cite:global-tea-hut-2017-03-p3] The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. [cite:global-tea-hut-2017-03-p19] Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp. [cite:global-tea-hut-2017-03-p3]
+
+## Why the drying of the rough tea matters {#an-cha-sun-why}
+
+Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket. [cite:ye-2025]
+
+## Why an old basket smells different {#an-cha-why}
+
+Aroma moves as the basket waits. A 2022 study measured An Cha from one Luxi maker at 1, 2, 7 and 12 years and found 64 volatile compounds in the aged teas. Alcohols made up a smaller share with age, and esters led the 12 year sample. Two compounds stood high at every age: linalool, which is floral and also found in lavender, and beta-ionone, [cite:yao-2022] part of the scent of violets. [cite:wikipedia-ionone-2026] The authors ranked the 7 year tea highest on their combined aroma score, so in these samples more years did not simply mean a higher mark. They were different baskets compared at one time, not one basket followed. [cite:yao-2022]
+
+## The old firms and their papers {#an-cha-history}
+
+Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. [cite:global-tea-hut-2017-03-p35] Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again. [cite:global-tea-hut-2017-03-p41]
