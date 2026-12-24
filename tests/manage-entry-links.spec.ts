@@ -62,6 +62,36 @@ test('the sessions toolbar keeps New session alongside the other actions on a na
   await actions[3].click({ trial: true });
 });
 
+test('narrow sales rows keep the order status and wholesale quantities legible', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route('**/api/admin/inquiries**', route => route.fulfill({ json: { inquiries: [{
+    id: 'one', account_id: 'acct-bali', status: 'replied', name: 'Mei Guest', source: 'cart',
+    converted_invoice_id: 'prior-sale', created_at: '2024-12-24', items: [],
+  }] } }));
+  await page.route('**/api/wholesale/orders**', route => route.fulfill({ json: { orders: [{
+    id: 'shipment', buyer_name: 'Sandbox Australia', buyer_account_id: 'another-shop',
+    item_count: 1, status: 'confirmed', total_amount: 20, currency: 'USD', created_at: '2024-12-24',
+  }] } }));
+  await page.goto('/admin/activity?tab=waiting');
+  const inquiry = page.getByRole('button', { name: /Mei Guest/ }).getByText('Turned into an order');
+  await expect(inquiry).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await inquiry.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Open order', exact: true }).first().click({ trial: true });
+  await page.getByRole('group', { name: 'Sales' }).getByRole('button', { name: 'Wholesale' }).click();
+  const order = page.getByRole('button', { name: /Sandbox Australia/ });
+  await expect(order).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const label of ['Sandbox Australia', '1 tea', 'USD 20.00 total']) {
+    expect(await order.getByText(label, { exact: true }).evaluate(node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getClientRects().length;
+    }), label).toBe(1);
+  }
+});
+
 test('a saved sale finds a past session by title on click and fresh entry', async ({ page }) => {
   await seedRecords(page);
   await page.goto('/admin/activity?tab=orders');

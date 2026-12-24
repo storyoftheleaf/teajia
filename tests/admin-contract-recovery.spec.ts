@@ -27,6 +27,13 @@ async function prepare(page: Page, { bareTeas = false } = {}) {
       };
       body = pathname === '/api/products' ? [product] : product;
     }
+    if (pathname === '/api/products/tea-1/events') body = [
+      { id: 'upcoming', title: 'Coming soon', event_date: '2099-05-11', status: 'active' },
+      { id: 'unknown', title: 'Missing date', event_date: null },
+      { id: 'second', title: 'Another gathering', event_date: '2024-11-02' },
+      { id: 'first', title: 'Autumn tea', event_date: '2024-10-01' },
+      { id: 'cancelled', title: 'Cancelled sit', event_date: '2024-04-01', status: 'cancelled' },
+    ];
     if (pathname === '/api/customers/vendor-1') body = { id: 'vendor-1', name: 'Target Vendor', tags: [], contacts: [] };
     if (pathname === '/api/customers/vendor-1/products') body = [{
       id: 'tea-1', product_name: 'Raw Worker Tea', given_name: 'Vendor Tea', type: 'Puer',
@@ -59,9 +66,13 @@ for (const viewport of ['Desktop Chrome', 'Mobile Chrome']) {
     test('product story renders a raw Worker row', async ({ page }) => {
       const reads = await prepare(page);
       await page.goto('/admin/products/tea-1/story');
-      await expect(page.getByText('Story Tea').first()).toBeVisible();
+      await expect(page.getByText('Story Tea', { exact: true })).toBeVisible();
       await expect(page.getByText('0.250', { exact: false })).toBeVisible();
       await expect(page.getByText('Tea not found')).toHaveCount(0);
+      await expect(page.getByText(/first served at Autumn tea on October 1, 2024/)).toBeVisible();
+      await expect(page.getByText('October 1, 2024', { exact: true })).toBeVisible();
+      await expect(page.getByText('Also served at 1 other gathering.')).toBeVisible();
+      await expect(page.getByText(/Invalid Date/)).toHaveCount(0);
       expect(reads.filter(path => path === '/api/products/tea-1')).toHaveLength(1);
       expect(reads).not.toContain('/api/products');
     });

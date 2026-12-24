@@ -440,7 +440,8 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
             name={inq.name}
             after={inq.source && inq.source !== 'cart' ? inq.source : undefined}
             note={convertedInvoiceId ? 'Turned into an order' : summary}
-            noteOneLine
+            noteOneLine={!convertedInvoiceId}
+            pressUnder
             figure={inq.total_usd != null && Number(inq.total_usd) > 0 ? <Figure>${Number(inq.total_usd).toFixed(2)}</Figure> : undefined}
             state={inq.status === 'new' ? <Waits>{STATUS_LABELS[inq.status]}</Waits> : <Settled dim={inq.status === 'closed'}>{STATUS_LABELS[inq.status] ?? inq.status}</Settled>}
             press={convertedInvoiceId ? <ActionWord onClick={() => openOrder(convertedInvoiceId)}>Open order</ActionWord> : undefined}

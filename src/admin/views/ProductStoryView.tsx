@@ -18,6 +18,8 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api } from '../../lib/api';
+import { sessionCancelled, sessionInstant } from '../../../shared/sessionEnd';
+import { sessionClock } from '../../../shared/sessionClock';
 import { lazyPreload } from '../../lib/lazyWithRetry';
 import { useStepParam } from '../../hooks/useStepParam';
 import { isInvoiceProduct } from '../components/inventory/domain';
@@ -51,8 +53,10 @@ function movementQuantity(entry: LedgerEntry, product: Product, signed = false) 
 interface EventRef {
   id: string;
   title: string;
-  eventDate: string;
-  slug?: string;
+  event_date?: string | null;
+  eventDate?: string;
+  status?: string;
+  timezone?: string | null;
 }
 
 interface TastingNote {
@@ -136,7 +140,7 @@ function buildNarrative(params: {
   product: Product;
   compass: CompassEntry | null;
   firstLedger: LedgerEntry | null;
-  firstEvent: EventRef | null;
+  firstEvent: { title: string; date: string } | null;
   noteCount: number;
   flavorWords: string[];
 }): string {
@@ -171,7 +175,7 @@ function buildNarrative(params: {
   // First session
   if (firstEvent) {
     parts.push(
-      `This tea was first served at ${firstEvent.title} on ${formatDate(firstEvent.eventDate)}.`
+      `This tea was first served at ${firstEvent.title} on ${firstEvent.date}.`
     );
   }
 
@@ -192,7 +196,7 @@ function buildNarrative(params: {
 // ────────────────────────────────────────────────────────
 
 const Divider: React.FC = () => (
-  <div className="border-t border-tea-border my-12" />
+  <div className="my-6 border-t border-tea-border md:my-12" />
 );
 
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -296,7 +300,18 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
     enabled: storyReady && !!id,
     staleTime: 60_000,
   });
-  const events: EventRef[] = Array.isArray(eventsRaw) ? eventsRaw : [];
+  // The menu lists planned sessions too. Only count tables that could have served this tea.
+  const events = useMemo(() => {
+    const rows: EventRef[] = Array.isArray(eventsRaw) ? eventsRaw : [];
+    const now = Date.now();
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return rows.flatMap(event => {
+      const value = event.event_date ?? event.eventDate;
+      const start = sessionInstant(value, event.timezone ?? zone);
+      if (!start || start.at > now || sessionCancelled(event) || event.status === 'draft') return [];
+      return [{ ...event, value, at: start.at }];
+    });
+  }, [eventsRaw]);
 
   // ── Compass entry (sourcing origin) ──────────────────
   const { data: compassRaw = [] } = useQuery({
@@ -338,10 +353,10 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
   }, [ledger]);
 
   const firstEvent = useMemo(() => {
-    if (events.length === 0) return null;
-    return [...events].sort(
-      (a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime()
-    )[0];
+    if (!events.length) return null;
+    const first = events.reduce((a, b) => a.at <= b.at ? a : b);
+    const clock = sessionClock(first.value, first.timezone);
+    return clock ? { title: first.title, date: clock.date } : null;
   }, [events]);
 
   const flavorWords = useMemo(() => extractFlavorWords(allTastingNotes), [allTastingNotes]);
@@ -377,7 +392,7 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
           {failed && <button onClick={() => { void refetchProduct(); }} className="tap-target text-ui-12 text-tea-text-sec mr-4">Try again</button>}
           <button
             onClick={goBack}
-            className="inline-flex items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
           >
             <ArrowLeft size={13} />
             <span>Go back</span>
@@ -389,12 +404,12 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
 
   return (
     <div className="h-full overflow-y-auto bg-tea-bg">
-      <div className="max-w-3xl mx-auto px-4 md:px-8 py-8 md:py-12">
+      <div className="mx-auto max-w-3xl px-4 pt-4 pb-nav-gap md:px-8 md:pt-12 lg:pb-12">
 
         {/* Back */}
         <button
           onClick={goBack}
-          className="inline-flex items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors mb-10"
+          className="tap-target mb-4 inline-flex items-center gap-1.5 text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text md:mb-10"
         >
           <ArrowLeft size={13} />
           <span>Back</span>
@@ -405,11 +420,9 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-12"
+          className="mb-6 md:mb-12"
         >
-          <p className="label-caps text-tea-text-dim mb-3">
-            Product{product.givenName ? ` · ${product.givenName}` : ''}
-          </p>
+          <p className="label-caps text-tea-text-dim mb-3">Product</p>
 
           {product.imageUrl && (
             <div className="w-20 h-20 rounded-full overflow-hidden border border-tea-border mb-6">
@@ -444,7 +457,7 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mb-12"
+            className="mb-6 md:mb-12"
           >
             <p className="body-prose">
               {narrative}
@@ -452,11 +465,10 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
           </motion.div>
         )}
 
-        <Divider />
-
         {/* 1. Origin */}
-        {(compass || product.originRegion || product.originCountry) && (
-          <section className="mb-12">
+        {(compass || product.terroir) && (
+          <section>
+            <Divider />
             <SectionLabel>Origin</SectionLabel>
 
             {compass && (
@@ -502,12 +514,6 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
                   </p>
                 )}
               </div>
-            )}
-
-            {!compass && (product.originRegion || product.originCountry) && (
-              <p className="text-ui-16 font-serif text-tea-text">
-                {[product.originRegion, product.originCountry].filter(Boolean).join(', ')}
-              </p>
             )}
 
             {product.terroir && (
@@ -562,7 +568,7 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
                   {firstEvent.title}
                 </p>
                 <p className="text-ui-14 text-tea-text-sec">
-                  {formatDate(firstEvent.eventDate)}
+                  {firstEvent.date}
                 </p>
                 {events.length > 1 && (
                   <p className="text-ui-12 text-tea-text-dim mt-3">
@@ -624,21 +630,21 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
         <section className="mb-12">
           <SectionLabel>Stock record</SectionLabel>
 
-          <div className="bg-tea-surface border border-tea-border rounded-xl p-6">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-6">
-              <div>
+          <div className="rounded-md border border-tea-border bg-tea-surface p-3 md:p-6">
+            <div className="mb-6 flex flex-wrap items-end gap-3 break-words md:gap-6">
+              <div className="min-w-0 flex-auto">
                 <p className="label-caps text-tea-text-dim mb-1">Recorded balance</p>
                 <p className="font-serif text-ui-26 text-tea-text num">
                   {stock == null ? '—' : stock.toLocaleString() + (pieces ? (stock === 1 ? ' piece' : ' pieces') : 'g')}
                 </p>
               </div>
-              <div>
+              <div className="min-w-0 flex-auto">
                 <p className="label-caps text-tea-text-dim mb-1">{pieces ? 'Price/piece' : 'Price/g'}</p>
                 <p className="font-serif text-ui-26 text-tea-text num">
                   {retail == null ? '—' : `$${retail.toFixed(pieces ? 2 : 3)}`}
                 </p>
               </div>
-              <div>
+              <div className="min-w-0 flex-auto">
                 <p className="label-caps text-tea-text-dim mb-1">Status</p>
                 <p className={`font-serif text-ui-16 ${stockStatus?.color ?? 'text-tea-text'}`}>
                   {stockStatus?.label}

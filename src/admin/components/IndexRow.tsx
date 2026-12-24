@@ -73,9 +73,9 @@ export const IndexRow: React.FC<IndexRowProps> = ({
     <>
       <TeaSaveTile name={name} saved={false} background={tones.markBg} savedColor={tones.savedBg} year={day} mark={word} caption={caption} />
       <span className="min-w-0 flex-1">
-        <span className="flex min-h-7 items-baseline gap-3">
-          <span className="min-w-0 flex-1 sm:truncate">
-            {lead && <span className={`${MICRO} block pr-2 text-tea-text-dim sm:inline`}>{lead}</span>}
+        <span className={`flex min-h-7 items-baseline gap-x-3 ${lead ? 'flex-wrap justify-between sm:flex-nowrap' : ''}`}>
+          {lead && <span className={`${MICRO} text-tea-text-dim`}>{lead}</span>}
+          <span className={`min-w-0 sm:truncate ${lead ? 'order-last basis-full break-words sm:order-none sm:flex-1' : 'flex-1'}`}>
             {nameLink && !onToggle ? (
               <Link to={nameLink.to} title={nameLink.title} aria-label={name}
                 className="group/name inline-flex max-w-full items-baseline gap-1 text-left font-display text-ui-18 font-medium leading-tight text-tea-text hover:text-tea-gold-lt focus:outline-none focus-visible:text-tea-gold-lt lg:text-ui-20">
@@ -89,11 +89,11 @@ export const IndexRow: React.FC<IndexRowProps> = ({
           </span>
           {top && <span className="shrink-0">{top}</span>}
         </span>
-        <span className="mt-0.5 flex min-h-5 items-start justify-between gap-x-3">
+        <span className={`mt-0.5 flex min-h-5 items-start justify-between gap-x-3 ${figureUnder ? 'flex-wrap' : ''}`}>
           {note
-            ? <span className={`${NOTE} min-w-0 flex-1 text-ui-12 ${noteOneLine ? 'truncate whitespace-nowrap' : '[text-wrap:pretty]'}`}>{note}</span>
+            ? <span className={`${NOTE} min-w-0 text-ui-12 ${figureUnder ? 'flex-auto' : 'flex-1'} ${noteOneLine ? 'truncate whitespace-nowrap' : '[text-wrap:pretty]'}`}>{note}</span>
             : <span />}
-          {under && <span className="ml-auto flex min-h-5 shrink-0 items-center whitespace-nowrap">{under}</span>}
+          {under && <span className={`ml-auto flex min-h-5 shrink-0 items-center ${figureUnder ? 'max-w-full break-words text-right' : 'whitespace-nowrap'}`}>{under}</span>}
         </span>
         {extra && <span className={`${NOTE} block text-ui-12 [text-wrap:balance]`}>{extra}</span>}
       </span>
