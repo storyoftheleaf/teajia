@@ -78,6 +78,7 @@ A page never carries a small-print paragraph: no disclaimers, no "this page does
 - **Multi-store plan** → `docs/MULTI_STORE_PLAN.md`
 - **Product strategy** → `docs/PILLAR.md`, `docs/CONSOLIDATED_DIRECTION.md`
 - **What a first visit downloads, and how to keep it instant** → `docs/claude/speed.md`
+- **Being found on Google and by AI (built, switched off until Adrian says)** → `docs/claude/search.md`
 - **Detail behind every rule below** → `docs/claude/` (one file per area, linked from each section). Open the file when the task touches that area.
 
 ## Voice transcription uses AR Create's shared word library
