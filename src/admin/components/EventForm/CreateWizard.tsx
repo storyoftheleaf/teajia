@@ -224,7 +224,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
 
               {venues.length === 0 ? (
                 <div className="flex items-center justify-between py-1">
-                  <p className="text-xs text-tea-text-dim">No venues configured yet.</p>
+                  <p className="text-xs text-tea-text-dim">No places yet.</p>
                   <button
                     type="button"
                     onClick={() => setIsVenueManagerOpen(true)}
@@ -237,7 +237,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
               ) : (
                 <>
                   {/* Venue picker */}
-                  <Field label="Venue">
+                  <Field label="Place">
                     <div className="relative">
                       <MapPin size={12} className="absolute left-0 top-1/2 -translate-y-1/2 text-tea-text-sec" />
                       <select
@@ -245,7 +245,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                         onChange={(e) => { setSelectedVenueId(e.target.value); setSelectedSpaceIds([]); }}
                         className={`${selectClass} pl-5`}
                       >
-                        <option value="">Choose a venue…</option>
+                        <option value="">Choose a place…</option>
                         {venues.map(v => (
                           <option key={v.id} value={v.id}>{v.name}</option>
                         ))}
@@ -254,7 +254,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                     </div>
                     {selectedVenueId && (
                       <p className="text-ui-11 text-tea-text-dim mt-1.5">
-                        Select the spaces within this venue where the event will be held
+                        Select the spaces within this place where the event will be held
                       </p>
                     )}
                   </Field>
@@ -328,7 +328,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
 
                   {selectedVenue && selectedVenue.spaces.length === 0 && (
                     <div className="flex items-center justify-between">
-                      <p className="text-xs text-tea-text-dim">This venue has no spaces yet.</p>
+                      <p className="text-xs text-tea-text-dim">This place has no spaces yet.</p>
                       <button
                         type="button"
                         onClick={() => setIsVenueManagerOpen(true)}
@@ -602,10 +602,10 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
           >
             <X size={16} />
           </button>
-          <h3 className="h3 text-tea-text">Manage venues</h3>
+          <h3 className="h3 text-tea-text">Places</h3>
         </div>
         <div className="flex-1 overflow-y-auto">
-          <VenueManager />
+          <VenueManager embedded />
         </div>
       </div>
     )}

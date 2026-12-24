@@ -413,7 +413,7 @@ export const EventDetail: React.FC = () => {
   const [selectedSpaceIds, setSelectedSpaceIds] = useState<string[]>([]);
   const [savingVenue, setSavingVenue] = useState(false);
   const [isVenueManagerOpen, setIsVenueManagerOpen] = useState(false);
-  const loadVenues = () => { api.venues.list().then(setVenues).catch(() => { showToast('Could not load venues', 'error'); }); };
+  const loadVenues = () => { api.venues.list().then(setVenues).catch(() => { showToast('Could not load places', 'error'); }); };
 
   const { data: tastingNotes = [] } = useTastingNotes(id!);
 
@@ -480,10 +480,10 @@ export const EventDetail: React.FC = () => {
         map_link: selectedVenueObj?.mapLink || null,
         area_hint: selectedVenueObj?.areaHint || null,
       });
-      showToast('Venue saved', 'success');
+      showToast('Place saved', 'success');
       refetchEvent();
     } catch (err: any) {
-      showToast(err.message || 'Failed to save venue', 'error');
+      showToast(err.message || 'Failed to save the place', 'error');
     } finally {
       setSavingVenue(false);
     }
@@ -526,7 +526,7 @@ export const EventDetail: React.FC = () => {
 
   const OVERFLOW_TABS: { key: TabKey; label: string; badge?: number }[] = [
     { key: 'interest', label: 'Interest', badge: interestSignups.filter(s => !s.converted_at).length || undefined },
-    { key: 'venue', label: 'Venue' },
+    { key: 'venue', label: 'Place' },
     { key: 'tea-menu', label: 'Tea menu' },
     { key: 'reminders', label: 'Reminders' },
     { key: 'notifications', label: 'Notifications' },
@@ -985,7 +985,7 @@ export const EventDetail: React.FC = () => {
             {/* Venue picker */}
             {venues.length === 0 ? (
               <div className="flex items-center justify-between py-2">
-                <p className="text-xs text-tea-text-dim">No venues configured yet.</p>
+                <p className="text-xs text-tea-text-dim">No places yet.</p>
                 <button
                   type="button"
                   onClick={() => setIsVenueManagerOpen(true)}
@@ -998,7 +998,7 @@ export const EventDetail: React.FC = () => {
             ) : (
               <>
                 <div>
-                  <label className="label-caps text-tea-text-sec block mb-1.5">Venue</label>
+                  <label className="label-caps text-tea-text-sec block mb-1.5">Place</label>
                   <div className="relative">
                     <MapPin size={12} className="absolute left-0 top-1/2 -translate-y-1/2 text-tea-text-sec" />
                     <select
@@ -1006,7 +1006,7 @@ export const EventDetail: React.FC = () => {
                       onChange={(e) => { setSelectedVenueId(e.target.value); setSelectedSpaceIds([]); }}
                       className="w-full border-b border-tea-border bg-transparent focus:border-tea-gold outline-none text-sm text-tea-text py-2 pl-5 appearance-none cursor-pointer [color-scheme:dark]"
                     >
-                      <option value="">No venue assigned…</option>
+                      <option value="">No place chosen…</option>
                       {venues.map(v => (
                         <option key={v.id} value={v.id}>{v.name}</option>
                       ))}
@@ -1072,7 +1072,7 @@ export const EventDetail: React.FC = () => {
 
                 {selectedVenueObj && selectedVenueObj.spaces.length === 0 && (
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-tea-text-dim">This venue has no spaces yet.</p>
+                    <p className="text-xs text-tea-text-dim">This place has no spaces yet.</p>
                     <button
                       type="button"
                       onClick={() => setIsVenueManagerOpen(true)}
@@ -1086,10 +1086,10 @@ export const EventDetail: React.FC = () => {
               </>
             )}
 
-            {/* Venue profile: photos + links */}
+            {/* About the place: photos + links */}
             {selectedVenueObj && (selectedVenueObj.photos.length > 0 || selectedVenueObj.website || selectedVenueObj.instagram) && (
               <div className="space-y-3 pt-2">
-                <p className="label-caps text-tea-text-sec">Venue profile</p>
+                <p className="label-caps text-tea-text-sec">About the place</p>
                 {/* Profile links */}
                 {(selectedVenueObj.website || selectedVenueObj.instagram) && (
                   <div className="flex items-center gap-4 flex-wrap">
@@ -1134,7 +1134,7 @@ export const EventDetail: React.FC = () => {
                 onClick={() => setIsVenueManagerOpen(true)}
                 className="text-xs text-tea-text-sec hover:text-tea-text transition-colors"
               >
-                Manage venues
+                Places
               </button>
               <button
                 type="button"
@@ -1143,7 +1143,7 @@ export const EventDetail: React.FC = () => {
                 className="btn-primary"
               >
                 {savingVenue ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-                Save venue
+                Save place
               </button>
             </div>
 
@@ -1151,11 +1151,11 @@ export const EventDetail: React.FC = () => {
             <Modal
               isOpen={isVenueManagerOpen}
               onClose={() => { setIsVenueManagerOpen(false); loadVenues(); }}
-              title="Manage venues"
+              title="Places"
               variant="panel"
             >
               <div className="flex-1 overflow-y-auto">
-                <VenueManager />
+                <VenueManager embedded />
               </div>
             </Modal>
           </div>

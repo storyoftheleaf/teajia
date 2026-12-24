@@ -22,6 +22,10 @@ describe('the tabs across the top of a Manage room', () => {
     expect(roomTabs(room('curate')).map(t => t.id)).toContain('samples');
   });
 
+  it('leaves out the screens Sessions opens from its own page', () => {
+    expect(roomTabs(room('events'))).toHaveLength(1);
+  });
+
   it('gives a room with no screens a single tab, which draws no row', () => {
     expect(roomTabs(room('people'))).toHaveLength(1);
   });

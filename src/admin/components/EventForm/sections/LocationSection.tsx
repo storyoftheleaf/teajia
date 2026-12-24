@@ -82,19 +82,19 @@ const LocationSection: React.FC<LocationSectionProps> = ({
           {/* ── Venue picker ── */}
           <div className="pt-1 space-y-3">
             <div className="flex items-center justify-between">
-              <label className="label-caps text-tea-text-sec">Venue</label>
+              <label className="label-caps text-tea-text-sec">Place</label>
               <button
                 type="button"
                 onClick={onOpenVenueManager}
                 className="flex items-center gap-1 text-ui-10 text-tea-gold hover:text-tea-gold-lt transition-colors uppercase tracking-[0.15em]"
               >
-                <MapPin size={10} /> Manage venues
+                <MapPin size={10} /> Places
               </button>
             </div>
 
             {venues.length === 0 ? (
               <div className="flex items-center justify-between py-1">
-                <p className="text-xs text-tea-text-dim">No venues configured yet.</p>
+                <p className="text-xs text-tea-text-dim">No places yet.</p>
                 <button
                   type="button"
                   onClick={onOpenVenueManager}
@@ -112,7 +112,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
                     onChange={(e) => onVenueChange(e.target.value)}
                     className={`${selectClass} pl-5`}
                   >
-                    <option value="">No venue assigned…</option>
+                    <option value="">No place chosen…</option>
                     {venues.map(v => (
                       <option key={v.id} value={v.id}>{v.name}</option>
                     ))}
@@ -184,7 +184,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
 
                 {editVenueObj && editVenueObj.spaces.length === 0 && (
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-tea-text-dim">This venue has no spaces yet.</p>
+                    <p className="text-xs text-tea-text-dim">This place has no spaces yet.</p>
                     <button
                       type="button"
                       onClick={onOpenVenueManager}
