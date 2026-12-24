@@ -467,6 +467,9 @@ export function sharedLinkMeta(path: string): Meta | null {
   if (/^\/sit\/[^/]+$/.test(path) || /^\/sits\/casual\/[^/]+$/.test(path)) {
     return { title: 'A tea sit · Teajia', description: 'The teas poured at this sit, shared by its host.' };
   }
+  if (/^\/thanks\/[^/]+$/.test(path)) {
+    return { title: 'Thank you for coming to tea', description: 'The evening, the teas and the photographs, from your host.' };
+  }
   return null;
 }
 

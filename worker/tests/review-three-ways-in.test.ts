@@ -739,6 +739,13 @@ describe('the thank-you for a table: PUT /api/me/tables/:id/thanks, prepare_tabl
     expect(count(`SELECT COUNT(*) AS n FROM event_attendees WHERE event_id = 't-ana' AND attended = 1`)).toBe(1);
     expect(count('SELECT COUNT(*) AS n FROM table_thanks')).toBe(0);
     expect((await call(anaKey, 'prepare_table_thanks', { ...said, table_id: 't-bo' })).error).toBe('table_not_found');
+
+    // The host's yes is its own step, previewed like any other.
+    const yes = await call(anaKey, 'open_table_thanks', { table_id: 't-ana', open: true });
+    expect(yes.confirmation_token).toEqual(expect.any(String));
+    expect(count('SELECT COUNT(*) AS n FROM table_thanks')).toBe(0);
+    expect((await call(anaKey, 'open_table_thanks', { confirm: yes.confirmation_token })).link).toMatch(/\/thanks\/[a-f0-9]{32}$/);
+    expect((await call(anaKey, 'open_table_thanks', { table_id: 't-bo', open: true })).error).toBe('table_not_found');
   });
 });
 
@@ -756,6 +763,7 @@ describe('actions with an empty cell in the table', () => {
       'PUT /api/me/tables/:id (door, seats, area)': 'change_my_table',
       'PUT /api/me/tables/:id/came': 'mark_who_came',
       'PUT /api/me/tables/:id/thanks': 'prepare_table_thanks',
+      'PUT /api/me/tables/:id/thanks/open': 'open_table_thanks',
       'POST /api/me/tables/:id/guests/:id/thanks-link': 'get_guest_thanks_link',
       'POST /api/me/tables/:id/guest-book/:id/review': 'review_guest_book',
       'PUT /api/me/tables/:id/way': 'set_table_way',

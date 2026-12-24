@@ -359,6 +359,7 @@ describe('links people send one another preview as themselves', () => {
     expect(sharedLinkMeta('/people/tiya-abc/pay')?.title).toBe('Pay by link');
     expect(sharedLinkMeta('/sit/AB12')?.title).toBe('A tea sit · Teajia');
     expect(sharedLinkMeta('/sits/casual/a-sit')?.title).toBe('A tea sit · Teajia');
+    expect(sharedLinkMeta('/thanks/0a1b')?.title).toBe('Thank you for coming to tea');
     for (const path of ['/people/tiya-abc', '/people/tiya-abc/favorites', '/sit', '/']) {
       expect(sharedLinkMeta(path), path).toBeNull();
     }

@@ -228,7 +228,33 @@ const prepareTableThanks = writeTool({
       },
     };
   },
-  result: body => ({ table_page: body.page, note: 'Nothing was sent. get_guest_thanks_link makes the link for one guest.' }),
+  result: body => ({ table_page: body.page, note: 'Nothing was sent and no link is open. When the host has read the page over and says yes, open_table_thanks opens one link for the whole table.' }),
+});
+
+// The host's yes: one link for the whole table, or taking it back.
+const openTableThanks = writeTool({
+  name: 'open_table_thanks', scope: 'sales:write', available: hosting,
+  description: 'Open the one thank-you link for everyone at your finished table, or close it again with open: false. Anyone with the link sees the title, your words, the teas and the photographs; never who came. Only on the host\'s own yes, after they have read the page over. Nothing is sent: the host sends the link.',
+  properties: { table_id: tableId, open: { type: 'boolean' } },
+  required: ['table_id', 'open'],
+  plan: async (env, auth, args) => {
+    if (typeof args.open !== 'boolean') return { error: 'validation_failed', message: 'Say open: true or open: false.' };
+    const table = await ownTable(env, auth, args.table_id);
+    if (isRefusal(table)) return table;
+    const path = `/api/me/tables/${seg(args.table_id)}/thanks`;
+    const read = await run(env, auth, { method: 'GET', path });
+    if (!read.ok) return refusalOf(read, 'table_not_found');
+    const page = read.body.page ?? {};
+    return {
+      step: { method: 'PUT', path: `${path}/open`, body: { open: args.open } },
+      preview: {
+        table_id: text(args.table_id), title: tableTitle(table), words: page.note ?? null,
+        teas: (page.teas ?? []).map((tea: Body) => tea.name), photographs: (page.photos ?? []).length,
+        effect: args.open ? 'Open the link. Anyone it is sent to can open the page. Nothing is sent.' : 'Close the link. It opens nothing until you open it again.',
+      },
+    };
+  },
+  result: body => ({ open: body.open === true, link: body.link ?? null, note: 'Nothing was sent. The host sends the link to their guests.' }),
 });
 
 const guestThanksLink = writeTool({
@@ -578,7 +604,7 @@ const listTeaTable = readTool({
 });
 
 const tools = [
-  changeMyTable, markWhoCame, prepareTableThanks, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
+  changeMyTable, markWhoCame, prepareTableThanks, openTableThanks, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
   listMyTeaSpaces, addMyTeaSpace, setMyTeaSpacePage, setTableTeaSpace,
   setHostReach, listReports, resolveReport, reviewArticleOffer, listTeaTable,
 ];

@@ -43,6 +43,7 @@ import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { tableThanksRoutes } from './tableThanks';
+import { thanksGuestErasureStatements } from './tableThanksGuests';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
@@ -1908,7 +1909,7 @@ function cors(response: Response, origin: string | null): Response {
   headers.delete('Access-Control-Allow-Origin');
   if (origin) headers.set('Access-Control-Allow-Origin', origin);
   headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Teajia-Account, Idempotency-Key');
+  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Teajia-Account, X-Teajia-Thanks-Guest, Idempotency-Key');
   const vary = headers.get('Vary');
   if (!vary?.split(',').some(value => value.trim().toLowerCase() === 'origin')) {
     headers.set('Vary', vary ? `${vary}, Origin` : 'Origin');
@@ -2462,6 +2463,7 @@ const handleDeleteAccount: Handler = async (request, env) => {
   try { await env.DB.batch([
     queueKeptPhotoCleanupForUser(env.DB, claims.sub),
     ...familyErasureStatements(env.DB, claims.sub),
+    ...thanksGuestErasureStatements(env.DB, claims.sub),
     env.DB.prepare('DELETE FROM private_session_reflections WHERE user_id = ?').bind(claims.sub),
     env.DB.prepare('UPDATE event_attendees SET user_id = NULL WHERE user_id = ?').bind(claims.sub),
     env.DB.prepare('DELETE FROM customer_tasting_journal WHERE user_id = ?').bind(personJournalOwner(claims.sub)),
@@ -2686,6 +2688,7 @@ const handleDeleteUser: Handler = async (request, env, params) => {
   await env.DB.batch([
     queueKeptPhotoCleanupForUser(env.DB, userId),
     ...familyErasureStatements(env.DB, userId),
+    ...thanksGuestErasureStatements(env.DB, userId),
     env.DB.prepare('DELETE FROM private_session_reflections WHERE user_id = ?').bind(userId),
     env.DB.prepare('UPDATE event_attendees SET user_id = NULL WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM customer_tasting_journal WHERE user_id = ?').bind(personJournalOwner(userId)),
@@ -36162,7 +36165,7 @@ const routes: [string, string, Handler][] = [
   ...tableThanksRoutes<Env>({
     requireOwnTable: requireOwnHostedTable,
     limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),
-    readPublic: sessionTeaReader, appOrigin,
+    readPublic: sessionTeaReader, appOrigin, optionalUser: optionalAuthenticatedUser,
   }),
   ...tablePourRoutes<Env>({
     stockChanged: invalidatePouredCatalogue,
@@ -37056,7 +37059,7 @@ const requestHandler = {
     if (request.method === 'OPTIONS') {
       const headers: Record<string, string> = {
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Teajia-Account, X-Filename, X-Client-Evidence-Id, Idempotency-Key',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Teajia-Account, X-Filename, X-Client-Evidence-Id, X-Teajia-Thanks-Guest, Idempotency-Key',
         'Access-Control-Max-Age': '86400',
         'Vary': 'Origin',
       };
