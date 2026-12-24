@@ -6,13 +6,18 @@
  * "Walk the web" opens the map on it. Inside the full-screen map the same plate is the
  * panel a tap opens (12:50: "Yes, that works"), and its ties pick inside the map.
  */
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ThumbImage } from '../../components/shared/ThumbImage';
 import { brushName, chainOf, mapHref, teasUnder, type NodeKind, type Web } from '../../wisdom/web';
 import { groupsFor } from './webDraw';
-import { useWebData } from './WisdomWeb';
+import { usePicturesSettled, useWebData } from './WisdomWeb';
+import { useWisdomPhotos } from './wisdomPhotos';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
+import { selectIsOwnerTier, useAppStore } from '../../lib/store';
 import './wisdomWeb.css';
+
+const WisdomPhotoButton = lazyWithRetry(() => import('./WisdomPhotoButton'));
 
 const capWord = (cap: string) => cap.charAt(0).toUpperCase() + cap.slice(1);
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -121,6 +126,9 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
   const hero = useRef<HTMLDivElement>(null);
   const node = web.N.get(at);
   const threads = useThreads(body, hero, at + web.N.size, Boolean(inMap));
+  const settled = usePicturesSettled();
+  const isOwner = useAppStore(selectIsOwnerTier);
+  const ownPhoto = Boolean(useWisdomPhotos().data?.photos?.[at]);
   if (!node) return <>{fallback}</>;
   // A country whose own page carries the same name (Taiwan) is said once.
   const chain = [...chainOf(web, at)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? at)?.short);
@@ -128,7 +136,8 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
   const made = web.E.filter(tie => tie.b === at && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
   const picture = node.photo ?? made ?? pictureOf(web, at);
   // No photo of its own yet: its tea type's leaf, faded back so nobody takes it for this one.
-  const standIn = picture ? undefined : node.leaf;
+  const standIn = picture || !settled ? undefined : node.leaf;
+  const mayAddPhoto = isOwner && !inMap && settled && (!picture || ownPhoto);
   const teas = teasUnder(web, at).length;
   const ties = groupsFor(web, at).reduce((sum, group) => sum + group.ids.length + (group.more ?? 0), 0);
   return (
@@ -156,6 +165,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
           {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
           {standIn && <div className="plate-photo is-stand-in" style={{ backgroundImage: `url("${standIn}")` }} />}
           <div className={`plate-shade${standIn ? ' is-stand-in' : ''}`} />
+          {mayAddPhoto && <Suspense fallback={null}><WisdomPhotoButton pageId={at} hasPhoto={ownPhoto} /></Suspense>}
           <div className="plate-words">
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}
             <div className="plate-kind">{kind}</div>

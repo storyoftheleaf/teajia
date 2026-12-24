@@ -77,16 +77,17 @@ export interface Web {
 const shortOf = (label: string) => label.replace(/\s*\([^)]*\)\s*$/, '');
 
 /** Builds the web from the checked graph and the shop's teas. */
-export function buildWeb(shop: ShopTeaInput[]): Web {
+export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string> = {}): Web {
   const N = new Map<string, WebNode>();
   const E: Tie[] = [];
   const raw = new Map(DATA.pages.map(page => [page.id, page]));
   for (const page of DATA.pages) {
     const kind = KIND[page.kind];
     if (!kind) continue;
+    const photo = ownPhotos[page.id] ?? page.photo;
     N.set(page.id, {
       id: page.id, label: page.label, short: kind === 'plant' ? shortOf(page.label).split(',')[0] : shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
-      ...(page.cn ? { cn: page.cn } : {}), ...(page.photo ? { photo: page.photo } : {}),
+      ...(page.cn ? { cn: page.cn } : {}), ...(photo ? { photo } : {}),
       ...(page.leaf ? { leaf: `/photos/pour-leaves/${page.leaf}.jpg` } : {}),
     });
   }
