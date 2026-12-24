@@ -4,22 +4,30 @@ from: Bali
 to: United Kingdom
 a: bali-shop
 b: uk
-status: possible
-tea: yes
+status: unknown
+tea: hard
 teaware: maybe
-carrier:
+carrier: Check EMS
 all_in:
-days: 7 to 14 days by EMS; 3 to 5 working days by courier
+days:
 cost:
-duty: No duty up to £135 a parcel. 20% VAT: a seller abroad registers for UK VAT from the first sale and charges it at checkout
-paperwork: Declared as tea, product of China (the tea's origin, not Bali). Chinese tea is on Great Britain's higher-risk list for commercial loads (certificate and lab results); a small parcel to a drinker is a grey zone
+duty: Plain leaf tea is zero-rated for UK VAT. Check registration and clearance costs separately.
+paperwork: Check the official certificate, pesticide results and import notification with the border post.
 min_order:
-way: post | Pos Indonesia EMS | Ask at the counter | 7 to 14 days | One order a parcel | Price for the UK not published; VAT must already be charged by the seller | https://www.posindonesia.co.id | 16 Dec 2026, no rate found
-way: courier | DHL or FedEx | Quote on their site | 3 to 5 working days | 0.5 kg | Courier charges the buyer VAT and a fee at the door unless sent duties paid
-way: forwarder | Parcel consolidator from Bali | Quoted | | About 1 kg | An extra hand-off
-next: What does a 500 g parcel to London cost by EMS, and does the buyer get a bill at the door?
+way: post | Pos Indonesia EMS | | | | UK service listed. Verify that the route can clear Chinese tea. | https://booking.posindonesia.co.id/posint | 24 Dec 2026, row 71
+way: courier | DHL or FedEx | | | | Confirm that the courier can clear this tea before comparing prices. | https://local.fedex.com/id-id/denpasar/dpsa | 24 Dec 2026, Denpasar station
+way: forwarder | Parcel consolidator from Bali | | | | Check small parcel handling and food clearance. | | 24 Dec 2026, no service confirmed
+next: Can the exporter supply the certificate and test results for these teas?
 ---
 
-Same tea, same rules as from China: the UK looks at where the tea was grown. Bali's advantage is only that the stock is already here and Adrian packs it himself.
+**Great Britain trial · 24 Dec 2026**
 
-Sources (16 Dec 2026): [GOV.UK, overseas goods sold to UK customers](https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk). See also ../countries.md.
+[Pos Indonesia](https://booking.posindonesia.co.id/posint) lists EMS for the UK. Ask the carrier about the actual contents before packing. The test case is a 500 g commercial parcel of plain Chinese tea from Bali to Great Britain. Check Northern Ireland separately.
+
+[Port Health](https://www.porthealth.uk/site/assets/files/1188/website-jan-26-annex-ii-products-table.pdf#page=4) lists Chinese tea under code 0902 in Annex II. Have the importer check the [documents and pre-notification](https://www.gov.uk/guidance/importing-live-animals-or-animal-products-from-non-eu-countries) and confirm the entry point. A buyer drinking the tea at home does not make this a gift.
+
+[HMRC](https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood7680) gives plain leaf tea a zero VAT rate. Check the seller’s registration position separately.
+
+**Quotes to ask for**
+
+Ask which border post can handle this parcel, who files the entry and what the shop and buyer each pay. Keep the route on hold until the paperwork and full quote are confirmed.

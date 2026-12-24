@@ -20,7 +20,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] Print one sheet of tea tags on the shop printer and scan five tags with an iPhone and an Android phone; then say whether a merged vendor's V number may be handed out again (retire it, keep a record of retired codes so old tags follow their tea, or reprint after a merge). _(band: you-required)_ _(effort: quick)_ [Tea tags system, section 6](/mnt/project-files/ux-upgrade/tea-tags/system.md)
 - [ ] Confirm the three placeholder lines for the email box: on joining "Teajia and the hosts I choose may email me about teas and tables.", in settings "Teajia may email me about new teas and tables." and "Hosts who may email me" (the order line is Adrian's). _(band: you-required)_ _(effort: quick)_ [The words](src/lib/emailConsent.ts)
 
-- [ ] Resume shipping routes from the pick-up list: ask the post office about EMS for tea, three test parcels from Bali (US, UK, EU), fill the grid's empty squares, then a checkout shipping price on Adrian's yes. _(band: you-required)_ _(effort: moderate)_ [Pick up here](todo/plans/shipping-routes.md)
+- [ ] Confirm a packed US sale from Bali with Pos Ekspor, including food paperwork, the minimum charge and any fees on arrival, before the first parcel. _(band: you-required)_ _(effort: moderate)_ [Pick up here](todo/plans/shipping-routes.md)
 - [ ] Build gatherings with several hosts: the pour invite (card stack, Adrian picked look A 2026-12-13), Your place on Your Table, selling through the pourer's own account. Timing on a gathering is built. _(band: agent-runnable)_ _(effort: large)_ [Plan](todo/plans/pour-invite-and-your-place.md)
 
 ## Requests with a trigger
