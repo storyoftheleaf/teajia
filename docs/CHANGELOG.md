@@ -1,3 +1,7 @@
+## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
+
+Adrian: "Yes, let's do this." When a buyer taps It arrived, their parcel shows in Since yesterday on the shop's Your Table. When someone keeps a tea, its owner sees which tea, never who, because the page of kept teas says "Only you can see these". Both were already saved; nothing new is stored.
+
 ## 2026-12-24: Your Table takes a day with sixty things in it
 
 Adrian, on the first three looks: "once we get a massive amount of orders, it just looks like a huge list of things to do", then chose A, one pile at a time, and asked "to be able to click any of the things to find out more". What waits is now sorted into piles (Money in, Parcels, Replies, Tables, To settle, For you). A busy day shows one pile at a time with the longest wait first; a light day shows them all. Every row opens to say what it is and what its button does, with the teas, the sum, the message and the invoice for an order. Payments and parcels can be settled several at once. News that needs no answer sits apart in Since yesterday, the stock backlog is a quiet line, and six quick starts (invoice, tea, table, sale, thought, invite) are one tap away on laptop and phone. New: Record a sale makes an invoice already paid. Guests, hosts and sellers get the same rows with only their own piles. Names are placeholders for Adrian. The counts behind the page now reach 100 of a kind instead of stopping sooner.

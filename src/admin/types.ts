@@ -408,6 +408,8 @@ export interface SendSummary {
   teas: number;
   total_usd: number | null;
   payment_status: string | null;
+  /** When the buyer said the parcel arrived. */
+  received_at?: string | null;
   opened_times: number;
   first_opened_at: string | null;
   last_opened_at: string | null;

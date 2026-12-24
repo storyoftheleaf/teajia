@@ -8,14 +8,20 @@ const from = Date.parse('2026-12-23T00:00:00Z');
 describe('since yesterday', () => {
   it('says who opened what and who bought first, newest first, each with a way in', () => {
     const lines = newsLines([send({}), send({ id: 'col', kind: 'collection', title: 'Winter teas', to: '', opened_times: 3, last_opened_at: '2026-12-24T09:00:00Z' } as Partial<SendSummary>)],
-      [{ id: 'cus', name: 'Alba', first_order_at: '2026-12-23T10:00:00Z' }], from);
+      [{ id: 'cus', name: 'Alba', first_order_at: '2026-12-23T10:00:00Z' }], [], from);
     expect(lines.map(line => line.words)).toEqual(['Someone opened “Winter teas” again', 'Mei opened TJB-00001', 'Alba ordered for the first time']);
     expect(lines[1].to).toContain('inv-1');
     expect(lines[2].to).toBe('/admin/people/cus');
   });
 
+  it('says a parcel arrived, and that a tea was kept without saying by whom', () => {
+    const lines = newsLines([send({ last_opened_at: null, received_at: '2026-12-24T07:00:00Z' })], [], [{ product_id: 'y562', name: 'Y562', kept_at: '2026-12-24 08:00:00' }], from);
+    expect(lines.map(line => line.words)).toEqual(['Someone kept Y562', 'Mei’s parcel arrived, TJB-00001']);
+    expect(lines[0].to).toContain('y562');
+  });
+
   it('leaves out what is older and what was never opened', () => {
-    expect(newsLines([send({ last_opened_at: '2026-12-22T09:00:00Z' }), send({ last_opened_at: null })], [{ id: 'old', name: 'Old', first_order_at: '2026-11-01' }, { id: 'none', name: 'None', first_order_at: null }], from)).toEqual([]);
+    expect(newsLines([send({ last_opened_at: '2026-12-22T09:00:00Z' }), send({ last_opened_at: null })], [{ id: 'old', name: 'Old', first_order_at: '2026-11-01' }, { id: 'none', name: 'None', first_order_at: null }], [{ product_id: 'p', name: 'Y562', kept_at: '2026-12-20 09:00:00' }], from)).toEqual([]);
   });
 
   it('starts at midnight yesterday on the person’s own clock', () => {
