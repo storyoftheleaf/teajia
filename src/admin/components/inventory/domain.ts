@@ -3,6 +3,7 @@ import { retailValueFor } from '../../lib/inventoryMetrics';
 import type { InventoryPurpose, Product } from '../../types';
 import { isStoredTeaType } from '../../../wisdom/vocabulary';
 import { isLowStock } from '../../../../shared/lowStock';
+import { effectivePurpose } from '../../../../shared/inventoryPurpose';
 
 export type TeaReadinessMissing =
   | 'description'
@@ -17,13 +18,7 @@ export type TeaReadiness = {
 
 export type PurposeFields = Pick<Product, 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
 
-/** Canonical purpose wins; legacy flags provide deterministic compatibility. */
-export function effectivePurpose(product: PurposeFields): InventoryPurpose {
-  if (product.inventoryPurpose) return product.inventoryPurpose;
-  if (product.isSample) return 'sample';
-  if (product.isPersonal) return 'personal';
-  return 'working';
-}
+export { effectivePurpose };
 
 /** A product can be offered in the picker only if it belongs on an invoice.
  * The sales API still determines the permitted quantity and price at save. */

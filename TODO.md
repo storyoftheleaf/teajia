@@ -25,6 +25,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## Requests with a trigger
 
+- [ ] When Adrian says to launch, turn on being found on Google and by AI: one switch, a live check, then the site maps handed to Google and Bing. _(band: you-required)_ _(effort: quick)_ [Turning it on](docs/claude/search.md#turning-it-on-when-adrian-says-so)
 - [ ] When any email other than an order email is built (Teajia letters or a host writing to guests), it sends only to people `mayEmailAboutTea` allows, for Teajia or for that host. _(band: agent-runnable)_ _(effort: quick)_ [Email answers](worker/src/emailConsent.ts)
 
 - [ ] When tea tags are picked on one device and printed on another, move Tags to print to the account (a new `curate_tag_list` table: account, tea, count; no rows rewritten) in place of the device copy in `src/components/curate/teaTagList.ts`. _(band: agent-runnable)_ _(effort: moderate)_
