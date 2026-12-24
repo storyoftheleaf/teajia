@@ -200,6 +200,8 @@ export interface InvoicePayment {
   total_usd: number;
   /** Sum of CONFIRMED payments only. A customer's report is never counted here. */
   paid_usd: number;
+  /** Approved Tea Credit already applied to the balance. */
+  credit_usd?: number;
   /**
    * Total minus paid, never below zero, and what `pay_url` now asks for. After
    * a confirmed part payment the link asks for the balance, not the total.
@@ -3379,7 +3381,7 @@ export const api = {
       source: 'whatsapp' | 'email' | 'copy' | 'website';
       /** Launch 1: the session thank-you this order began from (src/lib/orderVia.ts). */
       via?: string;
-    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
+    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number | null; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
       const token = getToken();
       if (expectedUserId !== undefined && (getTokenClaims(token)?.sub ?? null) !== expectedUserId) {
         throw new Error('The signed-in person changed before this order could be sent.');
@@ -4654,6 +4656,7 @@ export const api = {
         invoice_number: string;
         status: string;
         total_amount_usd: number;
+        quote_before_payment?: boolean;
         currency: string;
         created_at: string;
         line_items_count: number;

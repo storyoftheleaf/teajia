@@ -114,7 +114,11 @@ export function buildOrderMessage(opts: WhatsAppMessageOptions): string {
     });
     lines.push('');
     lines.push(`${opts.items.every(item => item.unit === 'g') ? 'Tea subtotal' : 'Subtotal'}: ${opts.subtotal}`);
-    lines.push('Delivery and the final total will be confirmed by message.');
+    if (opts.shipping != null) {
+      lines.push(`Shipping: ${opts.shipping}`, `Invoice total: ${opts.total}`);
+    } else {
+      lines.push('Delivery and the final total will be confirmed by message.');
+    }
     if (currencyLine) lines.push(currencyLine);
     lines.push('');
     if (opts.customerName) lines.push(`Name: ${opts.customerName}`);

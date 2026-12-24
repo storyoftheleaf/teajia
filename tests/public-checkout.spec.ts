@@ -27,7 +27,7 @@ async function json(route: Route, body: unknown, status = 200) {
   await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 }
 
-async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; pickupDeadline?: string; usShipping?: boolean; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
+async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; pickupDeadline?: string; usShipping?: number; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
   const requests: SubmittedRequest[] = [];
   await page.addInitScript(({ item, allowPopup, light, emptyCart }) => {
     // Seed once per test context; a reload must exercise the app's saved state.
@@ -48,7 +48,19 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
       const body = route.request().postDataJSON() as SubmittedRequest;
       requests.push(body);
       if (options.failFirst && requests.length === 1) return json(route, { error: 'Could not save your request. Please retry.' }, 503);
-      return json(route, { success: true, id: 'request-1', invoice_id: 'invoice-1', invoice_number: 'TJB-0001', tracking_token: body.tracking_token, ref_number: body.ref_number, source: body.source, email_sent: false, ...(options.teaOnlyReady ? {checkout_payment_deadline:'2099-01-01T08:00:00Z',shipping_quote_requested:true}:{}), pickup_payment_deadline: body.pickup ? options.pickupDeadline : undefined, shipping_checkout: options.usShipping && body.us_shipping_postcode ? { packed_grams: 150, shipping_usd: 6, payment_deadline: '2026-11-18T08:00:00Z' } : undefined, ...(options.canonicalPrice === undefined ? {} : { total_estimate_usd: options.canonicalPrice, invoice_items: [{ id: 'saved-line', product_id: CART_ITEM.id, name: CART_ITEM.name, quantity: 50, quantity_unit: 'g', unit_price_usd: options.canonicalPrice / 50, line_total_usd: options.canonicalPrice }] }) });
+      return json(route, {
+        success: true, id: 'request-1', invoice_id: 'invoice-1', invoice_number: 'TJB-0001',
+        tracking_token: body.tracking_token, ref_number: body.ref_number, source: body.source, email_sent: false,
+        shipping_quote_requested: body.us_shipping_postcode && options.usShipping == null ? true : undefined,
+        checkout_payment_deadline: options.teaOnlyReady ? '2099-01-01T08:00:00Z' : undefined,
+        pickup_payment_deadline: body.pickup ? options.pickupDeadline : undefined,
+        shipping_checkout: options.usShipping != null && body.us_shipping_postcode
+          ? { packed_grams: null, shipping_usd: options.usShipping, payment_deadline: '2099-01-01T08:00:00Z' } : undefined,
+        ...(options.canonicalPrice === undefined ? {} : {
+          total_estimate_usd: options.canonicalPrice,
+          invoice_items: [{ id: 'saved-line', product_id: CART_ITEM.id, name: CART_ITEM.name, quantity: 50, quantity_unit: 'g', unit_price_usd: options.canonicalPrice / 50, line_total_usd: options.canonicalPrice }],
+        }),
+      });
     }
     if (pathname === '/api/s/teajia-bali') return json(route, {
       id: 'bali-account', slug: 'teajia-bali', name: 'Teajia Bali', public_enabled: true,
@@ -433,14 +445,22 @@ test.describe('guest public checkout', () => {
   test('orders US shipping on the website without opening WhatsApp or an email app', async ({ page }, testInfo) => {
     const requests = await prepare(page);
     await beginOrder(page);
+    await expect(page.getByText('Subtotal · nothing due now')).toBeVisible();
+    await expect(page.getByText(/Once we confirm shipping and accept your order/)).toContainText('24 hours');
+    await expect(page.locator('#checkout-form')).not.toContainText(/tea first|charged separately/i);
     await fillUsAddress(page);
     await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
     expect(await page.evaluate(() => localStorage.getItem('teajia_cartDetails'))).not.toContain('12 Test Lane');
     await page.locator('legend').filter({ hasText: /^Receiving$/ }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('checkout-form.png'), animations: 'disabled' });
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
-    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt.getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(receipt).toContainText('Once we accept your order, we’ll reserve it for 24 hours.');
+    await expect(receipt).toContainText('Tea subtotal estimate');
+    await expect(receipt).toContainText('Nothing is due now. You’ll pay once, including shipping.');
+    await expect(receipt).not.toContainText(/Pay by|order is reserved|charged separately|Total with shipping/i);
+    await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath('checkout-receipt.png'), fullPage: true });
     expect(requests).toHaveLength(1);
     expect(requests[0]).toMatchObject({ source: 'website', customer_location: 'Los Angeles, CA 90012, United States', customer_contact: 'guest@example.com', delivery_address: '12 Test Lane' });
@@ -491,7 +511,7 @@ test.describe('guest public checkout', () => {
     expect(requests[0]).not.toHaveProperty('delivery_address');
   });
 
-  test('opens payment immediately for a reserved tea order while shipping remains unquoted',async({page})=>{
+  test('preserves payment when a retry finds an older accepted tea-only reservation',async({page})=>{
     const requests=await prepare(page,{whatsapp:false,teaOnlyReady:true});await beginOrder(page,false);await fillUsAddress(page);
     await page.getByRole('button',{name:'Place order request',exact:true}).click();
     const receipt=page.getByRole('region',{name:'Order request confirmation'});
@@ -504,14 +524,16 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('link',{name:'View order and pay'})).toHaveAttribute('href',`/order/${requests[0].tracking_token}`);
   });
 
-  test('shows the saved US shipping charge and delivered total before bank transfer', async ({ page }) => {
-    const requests = await prepare(page, { whatsapp: false, usShipping: true, canonicalPrice: 16 });
+  test('a retry after acceptance shows the saved US shipping charge and total before bank transfer', async ({ page }) => {
+    const requests = await prepare(page, { whatsapp: false, usShipping: 6, canonicalPrice: 16, failFirst: true });
     await beginOrder(page, false);
     await page.getByRole('combobox', { name: 'Currency', exact: true }).selectOption('IDR');
-    await page.getByRole('radio', { name: 'US shipping charged separately later' }).check();
+    await page.getByRole('radio', { name: 'US shipping quoted before payment' }).check();
     await fillUsAddress(page);
     await page.getByLabel('ZIP code', { exact: true }).fill('90012');
     await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
+    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     const receipt = page.getByRole('region', { name: 'Order request confirmation' });
     await expect(receipt).toContainText('US shipping');
@@ -521,7 +543,22 @@ test.describe('guest public checkout', () => {
     await expect(receipt).toContainText('Rp352k');
     await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests[0]).toMatchObject({ us_shipping_postcode: '90012', delivery_address: '12 Test Lane' });
+    expect(requests[1].tracking_token).toBe(requests[0].tracking_token);
   });
+
+  for (const shipping of [0, 6.25]) {
+    test(`a confirmed US delivery with $${shipping} shipping keeps its exact amount`, async ({ page }) => {
+      await prepare(page, { whatsapp: false, usShipping: shipping, canonicalPrice: 16 });
+      await beginOrder(page, false);
+      await page.getByRole('combobox', { name: 'Currency', exact: true }).selectOption('USD');
+      await fillUsAddress(page);
+      await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+      const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+      await expect(receipt.getByText('US shipping', { exact: true }).locator('..')).toContainText(`$${shipping}`);
+      await expect(receipt.getByText('Total with shipping', { exact: true }).locator('..')).toContainText(`$${16 + shipping}`);
+      await expect(receipt).not.toContainText(/nothing is due|free pickup|charged separately/i);
+    });
+  }
 
   test('catalogue and product page share the same quantity prices, and dismissal adds nothing', async ({ page }) => {
     await prepare(page, { emptyCart: true });
@@ -673,7 +710,7 @@ test.describe('guest public checkout', () => {
     expect(requests[0].whatsapp_handoff).toBe(false);
     await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
     await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
-    await expect(page.getByText('We’ll confirm your tea first.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Nothing is due now. You’ll pay once, including shipping.', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
   });
@@ -687,7 +724,7 @@ test.describe('guest public checkout', () => {
     await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
     const contact = page.getByLabel('Your WhatsApp number', { exact: true });
     await contact.fill('+628111234567');
-    const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
+    const consent = page.getByRole('checkbox', { name: /Send me order and payment updates/ });
     // Agreed by default (Adrian, 2026-11-25); unticked, the updates can go to an email instead.
     await expect(consent).toBeChecked();
     await consent.uncheck();
@@ -753,7 +790,7 @@ test.describe('guest public checkout', () => {
   test('shows US as the only shipping destination and refuses an incomplete postal address', async ({ page }) => {
     const requests = await prepare(page);
     await beginOrder(page);
-    await expect(page.getByRole('radio', { name: 'US shipping charged separately later', exact: true })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'US shipping quoted before payment', exact: true })).toBeChecked();
     await expect(page.getByText('United States only', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
     await expect(page.locator('input[name=delivery]')).toHaveCount(3);
@@ -861,6 +898,73 @@ test('saves an invoice without a phone number before offering the connected What
   await expect.poll(() => savedCart(page)).toEqual([]);
 });
 
+test('a US tracking link waits through a saved quote, then shows one balance and the acceptance deadline', async ({ page }, testInfo) => {
+  await prepare(page, { emptyCart: true });
+  const token = 'u'.repeat(43);
+  const deadline = '2099-02-03T08:30:00Z';
+  const detail = 'We’ll confirm shipping before accepting. Nothing is due yet.';
+  let accepted = false;
+  let quoted = false;
+  let transfer = false;
+  const providerReads: string[] = [];
+  await page.route(`**/api/orders/${token}/paypal*`, route => {
+    providerReads.push(route.request().url());
+    return json(route, { enabled: !transfer && new URL(route.request().url()).pathname.endsWith('/paypal'), outstanding_usd: 17 });
+  });
+  await page.route(`**/api/inquiries/${token}`, route => json(route, {
+    ref_number: 'TJ-US-ORDER', total_estimate_usd: 16, currency: 'USD', created_at: '2026-12-01',
+    contact: { whatsapp: '+628111234567' },
+    items_json: JSON.stringify([CART_ITEM]),
+    invoice_items: [{ id: 'line', name: CART_ITEM.name, quantity_unit: 'g', quantity: 50, line_total_usd: 16 }],
+    order: {
+      invoice_id: 'test-invoice', invoice_number: 'TJB-0001', fulfillment_method: 'us_shipping',
+      status: accepted ? 'Pending' : 'Draft', shipping_quote_status: quoted ? 'confirmed' : 'requested',
+      quote_before_payment: !accepted, shipping_cost_usd: quoted ? 6 : null, order_payment_deadline: accepted ? deadline : null,
+    },
+    // A stale balance or payment configuration must never make a draft payable.
+    payment: {
+      has_methods: !accepted || transfer, pay_url: !accepted || transfer ? '/people/test/pay?amount=17' : null,
+      total_usd: 22, credit_usd: 5, outstanding_usd: 17, paid_usd: 0, claims_pending: 0,
+    },
+    journey: accepted
+      ? { stage: 'awaiting_payment', label: 'Awaiting payment', detail: 'Your total includes shipping.' }
+      : { stage: 'received', label: 'Request received', detail },
+  }));
+  await page.goto(`/order/${token}`);
+  const totals = page.locator('dl');
+  const discussion = async () => new URL((await page.getByRole('link', { name: 'Discuss this order on WhatsApp' }).getAttribute('href'))!).searchParams.get('text');
+  for (const quoteSaved of [false, true]) {
+    if (quoteSaved) { quoted = true; await page.reload(); }
+    await expect(page.getByTestId('order-journey-detail')).toHaveText(detail);
+    await expect(page.getByText('Estimated subtotal', { exact: true })).toBeVisible();
+    await expect(page.getByText(/charged separately|Balance|Invoice total|Pay by|Reserved until/i)).toHaveCount(0);
+    await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+    await expect(page.getByTestId('order-payment-claim-open')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Pay with PayPal/ })).toHaveCount(0);
+    expect(await discussion()).not.toContain('Invoice total');
+    expect(providerReads).toHaveLength(0);
+  }
+  await page.screenshot({ path: testInfo.outputPath('us-awaiting-acceptance.png'), fullPage: true });
+  accepted = true;
+  await page.reload();
+  await expect(page.getByTestId('order-journey-label')).toHaveText('Awaiting payment');
+  for (const [label, amount] of [['Delivery', 6], ['Invoice total', 22], ['Tea credit', 5], ['Balance', 17]] as const) {
+    await expect(totals.locator('div').filter({ hasText: label }).locator('dd')).toHaveText(`$${amount}.00`);
+  }
+  await expect(page.getByRole('button', { name: 'Pay with PayPal', exact: true })).toBeVisible();
+  expect(await discussion()).toContain('Shipping: $6.00\nInvoice total: $22.00');
+  await expect(page.getByTestId('order-pay-action').locator('time')).toHaveAttribute('datetime', deadline);
+  await expect(page.getByText('Reserved until', { exact: false })).toBeVisible();
+  transfer = true;
+  await page.reload();
+  await expect(page.getByTestId('order-pay-link')).toHaveAttribute('href', '/people/test/pay?amount=17');
+  await expect(page.getByTestId('order-payment-claim-open')).toBeVisible();
+  await expect(page.getByTestId('order-pay-action').locator('time')).toHaveAttribute('datetime', deadline);
+  await expect(page.getByText('Pay by', { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('us-accepted.png'), fullPage: true });
+});
+
 test('reopens the saved invoice conversation from its private status page after reload', async ({ page }) => {
   await prepare(page);
   const token = 'q'.repeat(43);
@@ -939,7 +1043,7 @@ for (const width of [320, 390]) {
       await fillUsAddress(page);
       await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
       await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+628111234567');
-      const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
+      const consent = page.getByRole('checkbox', { name: /Send me order and payment updates/ });
       const updates = page.getByLabel('Email for order updates (optional)', { exact: true });
       await consent.uncheck();
       await updates.fill('guest-updates@example.test');

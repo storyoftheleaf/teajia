@@ -12,6 +12,7 @@ import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useRates } from '../admin/hooks/useAdminData';
 import { formatOrderAmount } from '../lib/orderMoney';
+import { invoiceSums } from '../components/profile/payInvoiceSums';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
@@ -112,7 +113,10 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
   const askChannel = (message: string) => resolveContactChannels({
     whatsappNumber: order?.contact.whatsapp, email: order?.contact.email, subject: `Question about order ${order?.invoice_number ?? ''}`, message,
   });
-  const offersPayment = offersOrderPayment(order?.status, journey, order?.payment);
+  const quoteBeforePayment = order?.quote_before_payment === true;
+  const confirmedUsShipping = order?.shop_slug === 'teajia-bali' && order.shipping_quote_status === 'confirmed' && !quoteBeforePayment;
+  const credit = confirmedUsShipping ? invoiceSums(order?.payment).credit_usd : undefined;
+  const offersPayment = !quoteBeforePayment && offersOrderPayment(order?.status, journey, order?.payment);
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
@@ -218,9 +222,16 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
           </section>
 
           <section aria-label="Order totals" className="space-y-2 text-ui-14">
-            <div className="flex justify-between gap-4 text-tea-text-sec"><span>Subtotal</span><span>{formatOrderAmount(order.subtotal_amount_usd, order.currency, rates)}</span></div>
-            {order.shipping_quote_status === 'requested' ? <p className="text-ui-13 text-tea-text-sec">Shipping is quoted and charged separately later.</p> : <div data-testid="shipping-total" className="flex justify-between gap-4 text-tea-text-sec"><span>Shipping</span><span>{formatOrderAmount(order.shipping_amount_usd, order.currency, rates)}</span></div>}
-            <div className="flex justify-between gap-4 border-t border-tea-border pt-3 text-tea-text font-semibold"><span>Total</span><span>{formatOrderAmount(order.total_amount_usd, order.currency, rates)}</span></div>
+            <div className="flex justify-between gap-4 text-tea-text-sec"><span>{quoteBeforePayment ? 'Estimated subtotal' : 'Subtotal'}</span><span>{formatOrderAmount(order.subtotal_amount_usd, order.currency, rates)}</span></div>
+            {!quoteBeforePayment && <>
+              {order.shipping_quote_status === 'requested' ? <p className="text-ui-13 text-tea-text-sec">Shipping is quoted and charged separately later.</p> : <div data-testid="shipping-total" className="flex justify-between gap-4 text-tea-text-sec"><span>Shipping</span><span>{formatOrderAmount(order.shipping_amount_usd, order.currency, rates)}</span></div>}
+              <div className="flex justify-between gap-4 border-t border-tea-border pt-3 text-tea-text font-semibold"><span>Total</span><span>{formatOrderAmount(order.total_amount_usd, order.currency, rates)}</span></div>
+              {order.payment && credit != null && credit > 0 && <>
+                <div className="flex justify-between gap-4 text-tea-text-sec"><span>Tea credit</span><span>{formatOrderAmount(credit, order.currency, rates)}</span></div>
+                {order.payment.paid_usd > 0 && <div className="flex justify-between gap-4 text-tea-text-sec"><span>Paid</span><span>{formatOrderAmount(order.payment.paid_usd, order.currency, rates)}</span></div>}
+                <div className="flex justify-between gap-4 text-tea-text font-semibold"><span>Balance</span><span>{formatOrderAmount(order.payment.outstanding_usd, order.currency, rates)}</span></div>
+              </>}
+            </>}
           </section>
 
           {/* Where it is going and the carrier's number, as the order status page says them. */}
@@ -244,7 +255,8 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
             {journey?.stage === 'sent' && arrived.isError && <p role="status" className="text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
             {offersPayment && (
               <div className="space-y-4">
-                <PayOrderAction payment={order.payment} reference={order.invoice_number} />
+                <PayOrderAction payment={order.payment} reference={order.invoice_number}
+                  reservationDeadline={confirmedUsShipping && order.status === 'Pending' ? order.payment?.payment_deadline : null} />
                 {/* Signed in, so the report addresses the invoice directly rather
                     than a tracking token. Same absence rule as the button above it. */}
                 <ReportPaymentAction

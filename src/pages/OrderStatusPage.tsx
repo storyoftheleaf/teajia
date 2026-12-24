@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PageBack } from '../components/shared/PageBack';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import type { AgreedOrderItem } from '../lib/orderTrackingDomain';
+import type { TrackedOrder } from '../lib/orderTrackingTypes';
 import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
@@ -10,6 +11,9 @@ import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
 import { resolveContactChannels } from '../lib/contact';
 import { useShopPrice } from '../components/shop/shopPrice';
+import { useRates } from '../admin/hooks/useRates';
+import { formatOrderAmount } from '../lib/orderMoney';
+import { invoiceSums } from '../components/profile/payInvoiceSums';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { PayPalCheckout } from '../components/shared/PayPalCheckout';
@@ -51,7 +55,7 @@ const OrderStatusPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const invoiceId = searchParams.get('invoice') || undefined;
 
-  const [inquiry, setInquiry] = useState<any>(null);
+  const [inquiry, setInquiry] = useState<TrackedOrder | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -79,6 +83,7 @@ const OrderStatusPage: React.FC = () => {
   // receipt for it has to be too: calling the raw dollar formatter here meant a
   // reader who checked out in Rupiah came back to a dollar total.
   const shopPrice = useShopPrice();
+  const { data: rates = [] } = useRates();
 
   useEffect(() => {
     if (!trackingToken) {
@@ -132,13 +137,17 @@ const OrderStatusPage: React.FC = () => {
   }
 
   const items = orderDisplayItems(inquiry);
+  const quoteBeforePayment = inquiry?.order?.quote_before_payment === true;
+  const confirmedUsShipping = inquiry?.order?.fulfillment_method === 'us_shipping' && inquiry.order.shipping_quote_status === 'confirmed' && !quoteBeforePayment;
+  const credit = confirmedUsShipping ? invoiceSums(inquiry?.payment).credit_usd : undefined;
+  const selectedInvoice = inquiry?.order?.invoice_id || inquiry?.invoice_id || undefined;
   const showingAgreedItems = inquiry?.order?.status !== 'Draft' && Array.isArray(inquiry?.invoice_items);
   const refundLabel = refundProgress(inquiry?.order);
   // The stage the worker derived from the order itself, replacing the four
   // fixed words this page used to read off a column Adrian sets by hand in a
   // different place from where he works the order.
   const derivedJourney = normalizeJourney(inquiry?.journey);
-  const journey = inquiry?.order?.status === 'Draft'
+  const journey = inquiry?.order?.status === 'Draft' && !quoteBeforePayment
     ? { stage: 'received' as const, label: 'Request received', detail: inquiry.order.fulfillment_method === 'bali_pickup' ? 'Your request is saved. We’ll confirm your tea, then arrange the pickup with you.' : 'Your request is saved. We’ll confirm your tea first. Shipping is quoted and charged separately later.', at: null }
     : inquiry?.order?.shipping_status === 'shipped'
       ? { stage: 'sent' as const, label: 'Shipped', detail: derivedJourney?.detail ?? null, at: inquiry.order.shipped_at ?? derivedJourney?.at ?? null }
@@ -146,36 +155,43 @@ const OrderStatusPage: React.FC = () => {
   // Two gates, and both must open. The balance rules from round two decide
   // whether there is anything to settle; the stage decides whether settling it
   // is still a thing this order can do at all.
+  const reservationDeadline = confirmedUsShipping && inquiry?.order?.status === 'Pending' && inquiry.payment && inquiry.payment.outstanding_usd > 0
+    ? inquiry.payment?.payment_deadline ?? inquiry.order.order_payment_deadline
+    : null;
   const offersPayment =
-    inquiry?.order?.status !== 'Draft' && inquiry?.order?.status !== 'Void' &&
+    !quoteBeforePayment && inquiry?.order?.status !== 'Draft' && inquiry?.order?.status !== 'Void' &&
     showsPaymentActions(journey, inquiry?.payment) &&
-    Boolean(inquiry?.payment?.pay_url || shouldOfferPaymentClaim(inquiry?.payment));
+    Boolean(inquiry?.payment?.pay_url || shouldOfferPaymentClaim(inquiry?.payment) || reservationDeadline);
   const paymentDeadlineMs = inquiry?.order?.status === 'Void' || inquiry?.payment?.hold_expired
     ? 0
-    : Date.parse(inquiry?.payment?.payment_deadline ?? '');
+    : Date.parse(inquiry?.payment?.payment_deadline ?? reservationDeadline ?? '');
   const formatStoredUsd = (amount: number) => {
-    const safe = Number.isFinite(amount) ? amount : 0;
-    if (sameCurrency(inquiry?.currency, shopPrice.code) && (shopPrice.code !== 'USD' || Number.isInteger(safe))) return shopPrice.total(safe);
+    if (!Number.isFinite(amount)) return '—';
+    if (confirmedUsShipping && amount >= 0) return formatOrderAmount(amount, inquiry?.currency, rates);
+    if (sameCurrency(inquiry?.currency, shopPrice.code) && (shopPrice.code !== 'USD' || Number.isInteger(amount))) return shopPrice.total(amount);
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       maximumFractionDigits: 2,
-    }).format(safe);
+    }).format(amount);
   };
 
+  const confirmedShipping = confirmedUsShipping && showingAgreedItems && inquiry?.payment
+    ? inquiry.order?.shipping_cost_usd : null;
   const orderContact = inquiry && trackingToken ? resolveContactChannels({
     whatsappNumber: inquiry.contact?.whatsapp,
     email: inquiry.contact?.email,
     subject: `Order ${inquiry.ref_number}`,
     message: buildOrderMessage({
       type: 'inquiry', ref: inquiry.ref_number,
-      invoiceNumber: inquiry.order?.invoice_number || inquiry.invoice_number,
+      invoiceNumber: inquiry.order?.invoice_number || inquiry.invoice_number || undefined,
       trackingUrl: `${window.location.origin}/order/${encodeURIComponent(trackingToken)}`,
-      customerLocation: inquiry.order?.shipping_destination || inquiry.shipping_destination,
+      customerLocation: inquiry.order?.shipping_destination || inquiry.shipping_destination || undefined,
       items: items.map(item => ({ name: item.name, variant: item.variant, quantity: item.packGrams ?? item.quantityGrams,
         packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs',
         price: formatStoredUsd(Number(item.totalPrice) / (item.packs ?? 1)), total: formatStoredUsd(Number(item.totalPrice)) })),
       subtotal: formatStoredUsd(items.reduce((sum, item) => sum + Number(item.totalPrice), 0)),
+      shipping: confirmedShipping != null ? formatStoredUsd(confirmedShipping) : undefined,
       total: formatStoredUsd(showingAgreedItems ? Number(inquiry.payment?.total_usd ?? items.reduce((sum, item) => sum + Number(item.totalPrice), 0)) : Number(inquiry.total_estimate_usd)),
     }),
   }) : null;
@@ -263,7 +279,7 @@ const OrderStatusPage: React.FC = () => {
             </span>
           </div>
 
-          {inquiry.invoices?.length > 1 && trackingToken && (
+          {inquiry.invoices && inquiry.invoices.length > 1 && trackingToken && (
             <section aria-label="Invoices for this order" className="mb-4">
               <p className="text-ui-12 text-tea-text-sec mb-2">This order has {inquiry.invoices.length} invoices. Select one to see its items and balance.</p>
               <div className="flex flex-wrap gap-2">
@@ -288,7 +304,7 @@ const OrderStatusPage: React.FC = () => {
             <button type="button" disabled={claiming} onClick={() => { void claimOrder(); }} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text disabled:opacity-50">{claiming ? 'Adding…' : hasToken() ? 'Add to my order history' : 'Sign in to keep this order'}</button>
             {claimError && <p role="alert" className="text-ui-13 text-tea-text mt-2">{claimError}</p>}
           </div>
-          {inquiry.order?.shipping_quote_status === 'requested' && <p role="status" className="text-ui-13 text-tea-text-sec my-3">Shipping is quoted and charged separately later.</p>}
+          {!quoteBeforePayment && inquiry.order?.shipping_quote_status === 'requested' && <p role="status" className="text-ui-13 text-tea-text-sec my-3">Shipping is quoted and charged separately later.</p>}
           {(inquiry.order?.shipping_destination || inquiry.shipping_destination) && <p className="text-ui-13 text-tea-text-sec">Delivery: {inquiry.order?.shipping_destination || inquiry.shipping_destination}</p>}
           {(inquiry.order?.tracking_number || inquiry.tracking_number) && <p className="text-ui-13 text-tea-text-sec">Tracking: {inquiry.order?.tracking_number || inquiry.tracking_number}</p>}
 
@@ -299,7 +315,7 @@ const OrderStatusPage: React.FC = () => {
                 key={item.lineKey || `${item.id}:${item.packGrams ?? item.quantityGrams}`}
                 className="flex min-h-tap items-center justify-between text-ui-14 text-tea-text border-b border-tea-border last:border-0"
               >
-                <ReceiptItemName name={item.name} line={showingAgreedItems ? inquiry.invoice_items[index] : undefined} />
+                <ReceiptItemName name={item.name} line={showingAgreedItems ? inquiry.invoice_items?.[index] : undefined} />
                 <span className="text-tea-text-sec text-ui-13 mx-4 font-mono tabular-nums">
                   {trackingItemQuantity(item)}
                 </span>
@@ -316,9 +332,9 @@ const OrderStatusPage: React.FC = () => {
             {orderDisplayItems({ items_json: inquiry.items_json }).map((item, index) => <p key={index} className="mt-2">{item.name} · {trackingItemQuantity(item)} · {formatStoredUsd(item.totalPrice)}</p>)}
           </div>}
           <div className="flex justify-between items-baseline pt-3 mt-2 border-t border-tea-border">
-            <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-text`}>{showingAgreedItems ? 'Agreed items subtotal' : 'Requested tea subtotal estimate'}</span>
+            <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-text`}>{showingAgreedItems ? 'Agreed items subtotal' : quoteBeforePayment ? 'Estimated subtotal' : 'Requested tea subtotal estimate'}</span>
             <span className="font-mono text-ui-17 text-tea-text tabular-nums">
-              {formatStoredUsd(showingAgreedItems ? items.reduce((sum, item) => sum + item.totalPrice, 0) : Number(inquiry?.total_estimate_usd || 0))}
+              {formatStoredUsd(showingAgreedItems ? items.reduce((sum, item) => sum + item.totalPrice, 0) : inquiry.total_estimate_usd)}
             </span>
           </div>
 
@@ -326,14 +342,15 @@ const OrderStatusPage: React.FC = () => {
             Requested display currency: {inquiry.currency || 'USD'}
           </p>
 
-          {inquiry.order && inquiry.payment && <dl className="mt-4 border-t border-tea-border pt-3 space-y-1 text-ui-13">
+          {!quoteBeforePayment && inquiry.order && inquiry.payment && <dl className="mt-4 border-t border-tea-border pt-3 space-y-1 text-ui-13">
             {inquiry.order.status !== 'Draft' && inquiry.order.shipping_quote_status !== 'requested' && typeof inquiry.order.shipping_cost_usd === 'number' && Number.isFinite(inquiry.order.shipping_cost_usd) && <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Delivery</dt><dd className="num text-tea-text">{formatStoredUsd(inquiry.order.shipping_cost_usd)}</dd></div>}
             <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Invoice total</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.total_usd))}</dd></div>
+            {credit != null && credit > 0 && <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Tea credit</dt><dd className="num text-tea-text">{formatStoredUsd(credit)}</dd></div>}
             <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Paid</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.paid_usd))}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Balance</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.outstanding_usd))}</dd></div>
           </dl>}
 
-          {refundLabel && <p role="status" className="mt-4 text-ui-14 text-tea-text">{refundLabel}{Number(inquiry.order?.refund_due_usd) > 0 ? ` · ${formatStoredUsd(Number(inquiry.order.refund_due_usd))} remaining` : ''}</p>}
+          {refundLabel && <p role="status" className="mt-4 text-ui-14 text-tea-text">{refundLabel}{Number(inquiry.order?.refund_due_usd) > 0 ? ` · ${formatStoredUsd(Number(inquiry.order?.refund_due_usd))} remaining` : ''}</p>}
           {(orderContact?.whatsapp || orderContact?.email) && <div className="mt-5 flex flex-wrap gap-3">
             {orderContact.whatsapp && <a className="checkout-tracking-link" href={orderContact.whatsapp.href} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>}
             {orderContact.email && <a className="checkout-tracking-link" href={orderContact.email.href}>Email about this order</a>}
@@ -343,17 +360,17 @@ const OrderStatusPage: React.FC = () => {
               about availability and pricing whatever had happened to the order,
               so it was still promising it after the tea had been posted. The
               stage below says what is actually true, and says it once. */}
-          {trackingToken && inquiry.order && <PayPalSandboxCheckout
-            key={`sandbox:${trackingToken}:${inquiry.order.invoice_id || inquiry.invoice_id}`}
+          {!quoteBeforePayment && trackingToken && inquiry.order && <PayPalSandboxCheckout
+            key={`sandbox:${trackingToken}:${selectedInvoice}`}
             trackingToken={trackingToken}
-            invoiceId={inquiry.order.invoice_id || inquiry.invoice_id}
+            invoiceId={selectedInvoice}
             paymentDeadlineMs={paymentDeadlineMs}
             onConfirmed={() => setReloadKey(k => k + 1)}
           />}
-          {trackingToken && inquiry.order && <PayPalCheckout
-            key={`live:${trackingToken}:${inquiry.order.invoice_id || inquiry.invoice_id}`}
+          {!quoteBeforePayment && trackingToken && inquiry.order && <PayPalCheckout
+            key={`live:${trackingToken}:${selectedInvoice}`}
             trackingToken={trackingToken}
-            invoiceId={inquiry.order.invoice_id || inquiry.invoice_id}
+            invoiceId={selectedInvoice}
             paymentDeadlineMs={paymentDeadlineMs}
             onConfirmed={() => setReloadKey(k => k + 1)}
           />}
@@ -362,15 +379,15 @@ const OrderStatusPage: React.FC = () => {
               <OrderJourneyStatus journey={journey}>
                 {offersPayment && (
                   <div className="space-y-4">
-                    <PayOrderAction payment={inquiry.payment} reference={inquiry.invoices?.length > 1 ? inquiry.order?.invoice_number || inquiry.invoice_number : inquiry.ref_number} trackingToken={trackingToken} />
+                    <PayOrderAction payment={inquiry.payment} reference={inquiry.invoices && inquiry.invoices.length > 1 ? inquiry.order?.invoice_number || inquiry.invoice_number : inquiry.ref_number} trackingToken={trackingToken} reservationDeadline={reservationDeadline} />
                     {/* The quieter half: what a customer does after the transfer has
                         left their bank. Reached by a tracking token, never a login, so
                         it knocks on the public claim door. */}
                     {trackingToken && (
                       <ReportPaymentAction
                         payment={inquiry.payment}
-                        key={inquiry.order?.invoice_id || inquiry.invoice_id || trackingToken}
-                        source={{ kind: 'tracking', trackingToken, invoiceId: inquiry.order?.invoice_id || inquiry.invoice_id || undefined }}
+                        key={selectedInvoice || trackingToken}
+                        source={{ kind: 'tracking', trackingToken, invoiceId: selectedInvoice }}
                         onReported={() => setReloadKey(k => k + 1)}
                       />
                     )}

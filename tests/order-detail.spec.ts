@@ -118,3 +118,44 @@ test('zero shipping is displayed explicitly and email is the inquiry fallback', 
   await expect(page.getByTestId('shipping-total')).toContainText('$0.00');
   await expect(page.getByRole('link', { name: 'Ask about this order by email' })).toHaveAttribute('href', /mailto:orders@store\.test/);
 });
+
+test('a US request in order history shows only an estimate until the shop accepts the quote', async ({ page }) => {
+  let accepted = false;
+  await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [{
+    ...history.orders[0], status: 'Draft', invoice_number: 'TJB-000123', quote_before_payment: true,
+    total_amount_usd: 13, journey: { stage: 'received', label: 'Request received' },
+  }] } }));
+  await page.route('**/api/me/orders/inv-a', route => route.fulfill({ json: {
+    ...detail, status: accepted ? 'Pending' : 'Draft', shop_slug: 'teajia-bali', payment_date: null, fulfilled_at: null,
+    shipping_quote_status: 'confirmed', quote_before_payment: !accepted,
+    journey: accepted ? { stage: 'awaiting_payment', label: 'Awaiting payment' } :
+      { stage: 'received', label: 'Request received', detail: 'Nothing is due until we accept your order.' },
+    payment: { total_usd: 16, paid_usd: 0, credit_usd: 4, outstanding_usd: 12, has_methods: true,
+      pay_url: '/people/test/pay?amount=12', payment_deadline: '2099-01-02T08:30:00Z' },
+  } }));
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/account/orders');
+  const request = page.getByRole('button', { name: 'TJB-000123, Request received, Estimate $13.00' });
+  await expect(request.getByText('Estimate', { exact: true })).toBeVisible();
+  expect(await request.evaluate(row => row.scrollWidth <= row.clientWidth && row.getBoundingClientRect().right <= innerWidth)).toBe(true);
+  await request.click();
+  if (viewport) await page.setViewportSize(viewport);
+  const totals = page.getByRole('region', { name: 'Order totals' });
+  await expect(totals).toContainText('Estimated subtotal');
+  await expect(totals).toContainText('$13.00');
+  await expect(totals).not.toContainText(/shipping|\$16|balance|credit/i);
+  await expect(page.getByTestId('order-journey-detail')).toContainText('Nothing is due');
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+  await expect(page.getByTestId('order-payment-claim-open')).toHaveCount(0);
+  accepted = true;
+  await page.reload();
+  await expect(page.getByTestId('shipping-total')).toContainText('$3.00');
+  await expect(totals).toContainText('Total$16.00');
+  await expect(totals).toContainText('Tea credit$4.00');
+  await expect(totals).toContainText('Balance$12.00');
+  await expect(page.getByTestId('order-pay-link')).toHaveAttribute('href', '/people/test/pay?amount=12');
+  await expect(page.getByTestId('order-payment-claim-open')).toBeVisible();
+  await expect(page.getByText(/Pay by/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

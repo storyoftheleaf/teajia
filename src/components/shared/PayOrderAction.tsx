@@ -24,6 +24,8 @@ export interface PayOrderActionProps {
   payment?: OrderPayment | null;
   /** Order or invoice reference, shown beside the button so it can be quoted on a transfer. */
   reference?: string | null;
+  /** A confirmed reservation still has a deadline when the shop only offers PayPal. */
+  reservationDeadline?: string | null;
   /** Layout hook for the surface placing it. */
   className?: string;
   /**
@@ -56,11 +58,12 @@ function PayUntil({ deadlineMs, children }: { deadlineMs: number; children: Reac
  * an incoming bank transfer back to an order. A customer may need to read it,
  * and may need to type it into a banking app.
  */
-export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, className, trackingToken }) => {
+export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken }) => {
   const payUrl = sameOriginPayUrl(payment?.pay_url);
-  const deadline = payment?.payment_deadline;
+  const deadline = payment?.payment_deadline ?? reservationDeadline;
   const deadlineMs = deadline ? Date.parse(deadline) : NaN;
-  if (!payUrl) return null;
+  if (payment?.hold_expired) return null;
+  if (!payUrl && (!reservationDeadline || !Number.isFinite(deadlineMs) || !payment || payment.outstanding_usd <= 0)) return null;
   const recipient = payment?.recipient_name?.trim();
   const label = recipient ? `Pay ${recipient}` : 'Pay for this order';
   // Keyed on the reference the payment page will read out of its own address,
@@ -74,7 +77,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       data-testid="order-pay-action"
       className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className || ''}`.trim()}
     >
-      <a
+      {payUrl && <a
         href={payUrl}
         onClick={event => {
           // A background tab may deliver its timer after the next tap.
@@ -88,8 +91,8 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
         className="btn-primary btn-words"
       >
         {label}
-      </a>
-      {reference && (
+      </a>}
+      {payUrl && reference && (
         <p className="text-ui-12 text-tea-text-sec min-w-0">
           Quote{' '}
           <span className="font-mono text-tea-text break-all">{reference}</span>{' '}
@@ -98,7 +101,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       )}
       {deadline && Number.isFinite(deadlineMs) && (
         <p className="text-ui-12 text-tea-text-sec">
-          Pay by <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
+          {payUrl ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
             month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
           }).format(deadlineMs)}</time>.
         </p>
