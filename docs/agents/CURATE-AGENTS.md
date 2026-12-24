@@ -58,7 +58,7 @@ ask him only for what is left. One read-back, one yes.
 |---|---|---|
 | "2008 cooked puer" | The tea: type and year | `curate_add_tea` `type: "Shou"`, `year: "2008"` (cooked = shou, raw = sheng) |
 | "from Yew Lane Tea" | Who sold it | `vendor_name`. Then `curate_get_vendor` to read what the shop already knows about them |
-| "a hundred dollars per hundred grams" | The price as quoted | `price: {amount: 100, currency: ?, per_grams: 100}`. Which dollars? Yee On is in Hong Kong, so HKD. Read it back |
+| "a hundred dollars per hundred grams" | The price as quoted | `price: {amount: 100, currency: ?, per_grams: 100}`. Which dollars? Yew Lane is in Hong Kong, so HKD. Read it back |
 | "smoky, calming, slightly dry" | Tasting | `tasting: {flavor: ["smoky"], feeling: ["calming"], finish: ["finish-dry"]}` |
 | the same words | The public description | `description`: two or three sentences in the shop's voice, built on his words and the storage |
 | "interested in buying it" | His intent | `wants: "considering"` ("I'm buying it" = `buying`, "not for me" = `passed`) |
@@ -92,7 +92,7 @@ with zero physical stock. The return includes `purchase_order_id`, `receipt_id`
 and receipt line IDs. Use `record_arrival` when the goods physically arrive;
 there is no separate delivery setup step and no second arrival proposal.
 
-**When he says what shipping cost.** "It cost HK$450 to send 3 kg from Yee On to
+**When he says what shipping cost.** "It cost HK$450 to send 3 kg from Yew Lane to
 Guangzhou" is `curate_record_freight` for that vendor and leg. "The boat to Bali
 was 2,000 yuan for 20 kg" is the same tool with `shared: true`. Keep his total
 and weight; the tool works out the cost per kilo. A new figure replaces the old

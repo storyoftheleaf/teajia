@@ -482,7 +482,7 @@ const defs: ToolDefinition[] = [
   {
     name: 'curate_record_freight',
     scope: 'stock:write',
-    description: 'Use this when Adrian says what shipping cost, e.g. "it cost HK$450 to send 3 kg from Yee On to Guangzhou" or "the boat to Bali was 2,000 yuan for 20 kg". Keeps the total, its currency and the weight, per vendor and per leg; the per-kg cost is worked out from it and used to estimate landed costs on orders. A newer figure replaces the older as current. shared: true for a leg every vendor uses. Two steps (preview, then confirm).',
+    description: 'Use this when Adrian says what shipping cost, e.g. "it cost HK$450 to send 3 kg from Yew Lane to Guangzhou" or "the boat to Bali was 2,000 yuan for 20 kg". Keeps the total, its currency and the weight, per vendor and per leg; the per-kg cost is worked out from it and used to estimate landed costs on orders. A newer figure replaces the older as current. shared: true for a leg every vendor uses. Two steps (preview, then confirm).',
     inputSchema: {
       type: 'object',
       properties: {
