@@ -60,7 +60,9 @@ export function routeFilesScript(routes) {
   const names = [...new Set(routes.flatMap(([, files]) => files))].sort();
   const at = new Map(names.map((name, index) => [name, index]));
   const table = routes.map(([address, files]) => [address, files.map(file => at.get(file))]);
-  return `(function(n,r){for(var i=0;i<r.length;i++)if(new RegExp(r[i][0]).test(location.pathname)){r[i][1].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href='/assets/'+n[f]+'.js';document.head.appendChild(l)});return}})(${JSON.stringify(names.map(name => name.slice('assets/'.length, -'.js'.length)))},${JSON.stringify(table)})`;
+  // A route preload can fail before the entry script installs its error listener.
+  // Mark just that link for watchFailedModules. The user decides when to retry.
+  return `(function(n,r){for(var i=0;i<r.length;i++)if(new RegExp(r[i][0]).test(location.pathname)){r[i][1].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href='/assets/'+n[f]+'.js';l.onerror=function(){l.dataset.preloadFailed='true'};document.head.appendChild(l)});return}})(${JSON.stringify(names.map(name => name.slice('assets/'.length, -'.js'.length)))},${JSON.stringify(table)})`;
 }
 
 export function routeFilesPlugin() {

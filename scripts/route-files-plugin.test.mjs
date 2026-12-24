@@ -32,6 +32,17 @@ test('the script asks for the first matching address only', () => {
   assert.deepEqual(run('/about'), []);
 });
 
+test('an early route download failure stays on that link until the app starts', () => {
+  const links = [];
+  const document = { createElement: () => ({ dataset: {} }), head: { appendChild: link => links.push(link) } };
+  new Function('location', 'document', routeFilesScript(routeFiles(bundle, '/app', routes)))({ pathname: '/people/ada' }, document);
+  assert.equal(links[0].dataset.preloadFailed, undefined);
+  links[1].onerror();
+  assert.equal(links[1].dataset.preloadFailed, 'true');
+  assert.equal(links[0].dataset.preloadFailed, undefined);
+  assert.equal(links.length, 2);
+});
+
 test('a page that moved, or a private story, stops the build', () => {
   assert.throws(() => routeFiles(bundle, '/app', [['^/x', ['src/Gone.tsx']]]), /not in the build/);
   assert.throws(() => routeFiles(bundle, '/app', [['^/x', ['src/Draft.tsx']]]), /not a public script/);

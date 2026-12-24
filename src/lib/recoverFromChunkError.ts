@@ -35,7 +35,14 @@ async function reportChunkRecovery(): Promise<void> {
 const failedModules = new Set<string>();
 const MAX_FAILED_MODULES = 8;
 
-export function rememberFailedModule({ target }: Event): void {
+export function watchFailedModules(): void {
+  // The HTML starts route preloads before React runs. Collect any failures
+  // already marked by route-files-plugin and capture later non-bubbling errors.
+  window.addEventListener('error', rememberFailedModule, true);
+  document.head.querySelectorAll('link[data-preload-failed]').forEach(target => rememberFailedModule({ target }));
+}
+
+export function rememberFailedModule({ target }: Pick<Event, 'target'>): void {
   if (!(target instanceof HTMLLinkElement) || !target.relList.contains('modulepreload')) return;
   const { origin } = window.location;
   if (!target.href.startsWith(origin + '/')) return;
@@ -92,16 +99,19 @@ async function clearCaches(): Promise<void> {
   }
 }
 
+const offline = () => navigator.onLine === false;
+
 // A second tap while recovery is in flight must not duplicate the requests.
 let recovering = false;
 export async function recoverAndReload(): Promise<void> {
-  if (recovering) return;
+  if (recovering || offline()) return;
   recovering = true;
   try {
     await reportChunkRecovery().catch(() => {});
     await clearStaleAppCaches({ retryFailedModules: true });
   } finally {
     recovering = false;
-    window.location.reload();
+    // Losing signal during recovery should leave the button available.
+    if (!offline()) window.location.reload();
   }
 }
