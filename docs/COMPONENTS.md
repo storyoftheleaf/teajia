@@ -61,6 +61,8 @@ evidence) skip the editor; the guard above lists each one with its reason.
 |---|---|---|
 | The site's title, line, preview picture and Instagram address | `SITE_TITLE`, `SITE_DESCRIPTION`, `SITE_PREVIEW_IMAGE_PATH`, `INSTAGRAM_URL` (index.html carries the same words; a test holds them together) | `src/lib/siteMeta.ts` |
 | A page's own preview for chat apps and search (Read, articles, products, collections, sessions, invoices, sits, /mcp, and the public doors in `DOOR_META`: Lessons, Wisdom, Tea table, Tea spaces, Offerings, People, Tables, Shop) | one more branch in the edge function, and its path in `public/_routes.json` | `functions/_middleware.ts` |
+| The words a page gives Google and AI assistants, the site maps and `robots.txt`, all behind one switch that is off | `PLAIN_PAGES`, `CONVERSATIONS`; `teaPage`, `searchPageFor`; the switch is `SEARCH_OPEN` in `src/lib/searchOpen.ts` ([how](claude/search.md)) | `src/search/searchPages.ts`, `functions/searchEdge.ts` |
+| The amounts a tea or piece is sold in, with each total | `productOffers(source)` | `src/lib/productOffers.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 | A date the worker stamped ("2026-12-16 06:18:46", UTC with no zone written) | `serverStampDate(stamp)`: the UTC moment, or null; never `new Date(stamp)` or a hand-made `replace(' ', 'T') + 'Z'` | `src/lib/serverStamp.ts` |
 | A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)`, `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |

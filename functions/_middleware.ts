@@ -35,8 +35,11 @@ import { teaCardInputs, teaCardKey } from './teaShareCard';
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
-import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
+import { HOME_HEADLINE, INSTAGRAM_URL, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, SITE_TITLE, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
+import { searchOpen } from '../src/lib/searchOpen';
+import { escapeHtml, SEARCH_FILES, SEARCH_SITE, searchPageBody } from '../src/search/searchPage';
+import { ANSWER_CRAWLER_RE, liveSiteMap, searchPageFor, teaEntry, teaPage, type EdgePage, type SearchSource } from './searchEdge';
 import { readAssetHeaders, readPathAccessStatus } from './readAssetDelivery';
 
 interface Meta {
@@ -50,9 +53,11 @@ interface Meta {
    * being requested. Only a draft sets it: see NOT_FOUND_META.
    */
   canonicalPath?: string;
+  /** The page's own words for a crawler, only while SEARCH_OPEN is on. */
+  body?: string;
 }
 
-const SITE = 'https://www.teajia.com';
+const SITE = SEARCH_SITE;
 const DEFAULT_IMAGE = `${SITE}${SITE_PREVIEW_IMAGE_PATH}`;
 
 // Per-page meta for the hand-coded /read/* story pages. Titles/descriptions
@@ -231,7 +236,7 @@ export function resolveStaticReadMeta(path: string, states?: ReadPublishOverride
   return meta;
 }
 
-interface Env { WORKER_ORIGIN?: string }
+interface Env { WORKER_ORIGIN?: string; SEARCH_OPEN?: string; ASSETS?: { fetch(url: URL): Promise<Response> } }
 
 const WORKER_PROXY_PATHS = new Set([
   '/.well-known/oauth-protected-resource',
@@ -327,6 +332,7 @@ export function absoluteMediaUrl(url?: string): string | undefined {
 // margin, or vendor data ever reaches this function).
 interface PublicProduct {
   id?: string;
+  slug?: string | null;
   type?: string;
   given_name?: string;
   product_name?: string;
@@ -363,11 +369,25 @@ export async function teaCardUrl(p: PublicProduct, id: string, workerOrigin: URL
   }
 }
 
-async function productMeta(id: string, workerOrigin: URL, path: string): Promise<Meta | null> {
+/** A tea that is gone, while the switch is on: not found, instead of the home page again under its address. */
+const NOT_FOUND_TEA: Meta = { ...NOT_FOUND_META, canonicalPath: '/shop' };
+
+/** A search page as the head and words the rewriter writes. */
+function openMeta({ page, hidden }: EdgePage): Meta {
+  return {
+    title: page.title,
+    description: page.description,
+    body: searchPageBody(page, hidden),
+    ...(page.jsonLd && { jsonLd: JSON.stringify(page.jsonLd).replace(/</g, '\\u003c') }),
+  };
+}
+
+async function productMeta(id: string, workerOrigin: URL, path: string, source?: SearchSource): Promise<Meta | null> {
   try {
     const res = await fetch(new URL(`/api/products/public/${encodeURIComponent(id)}`, workerOrigin), {
       signal: AbortSignal.timeout(2500),
     });
+    if (source && res.status === 404) return NOT_FOUND_TEA;
     if (!res.ok) return null;
     const p = (await res.json()) as PublicProduct;
     // Mirror the storefront title; a distinct public name can have pinyin beneath it.
@@ -389,6 +409,10 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
     ).slice(0, 300);
     const photo = absoluteMediaUrl(p.image_url);
     const image = (await teaCardUrl(p, id, workerOrigin)) ?? photo;
+    if (source && p.id) {
+      const page = teaPage({ ...p, id: p.id }, description, await teaEntry(source, p.id), photo);
+      return { ...openMeta({ page, hidden: () => false }), image, canonicalPath: `/shop/product/${encodeURIComponent(p.slug || p.id)}` };
+    }
     const soldOut = (p.stock_grams ?? 0) <= 0;
     // Tea is priced per gram (50 g reference serving); teaware per unit.
     const price = p.fixed_retail_price_usd != null && p.fixed_retail_price_usd > 0
@@ -450,8 +474,6 @@ export function isLinkGatedPath(path: string): boolean {
   return sharedLinkMeta(path) !== null || /^\/c\/[^/]+$/.test(path);
 }
 
-const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 /**
  * Home's own words for a crawler that runs no script, which otherwise reads
  * only "Loading Teajia…" (Adrian's homepage brief, item 10). The headline, the
@@ -464,6 +486,9 @@ export function homeShellBody(): string {
     .join('');
   return `<main><h1>${escapeHtml(HOME_HEADLINE)}</h1><p>${escapeHtml(SITE_DESCRIPTION)}</p><nav aria-label="Homepage destinations"><ul>${doors}</ul></nav></main>`;
 }
+
+/** Teajia, joined to its Instagram; the same @id as the block in index.html. */
+const HOME_ORGANIZATION = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://teajia.com/#org', url: SITE, sameAs: [INSTAGRAM_URL] });
 
 /** A collection sent to someone: its own title, note and picture. */
 /**
@@ -638,13 +663,39 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // Page and curated file reads use the current publication decision.
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
 
+  // Everything under `open` is Adrian's to turn on (src/lib/searchOpen.ts).
+  // Off, a crawler is answered exactly as before the switch existed.
+  const open = searchOpen(context.env);
+  const agent = request.headers.get('user-agent') || '';
+  const crawler = CRAWLER_RE.test(agent) || (open && ANSWER_CRAWLER_RE.test(agent));
+  const worker = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
+  const assets = context.env.ASSETS;
+  const source: SearchSource | undefined = open && worker && assets
+    ? { worker, asset: file => assets.fetch(new URL(file, url)) }
+    : undefined;
+  if (open && path.startsWith(`${SEARCH_FILES}/`)) return new Response('Not found', { status: 404 });
+  if (source && path === '/sitemap.xml') {
+    const built = await next();
+    if (!built.ok) return built;
+    return new Response(await liveSiteMap(await built.text(), source), {
+      headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+    });
+  }
+
   // Home for a crawler: its words in place of the loading line.
   if (path === '/') {
-    if (!CRAWLER_RE.test(request.headers.get('user-agent') || '')) return next();
+    if (!crawler) return next();
     const shell = await next();
     if (!(shell.headers.get('content-type') || '').includes('text/html')) return shell;
     const body = homeShellBody();
-    return new HTMLRewriter().on('#app-loading', { element(el) { el.setInnerContent(body, { html: true }); } }).transform(shell);
+    const home = new HTMLRewriter().on('#app-loading', { element(el) { el.setInnerContent(body, { html: true }); } });
+    if (open) {
+      const head = new HeadRewriter({ title: SITE_TITLE, description: SITE_DESCRIPTION }, path);
+      home.on('title', head).on('meta', head).on('link', head).on('head', {
+        element(el) { el.append(`<script type="application/ld+json">${HOME_ORGANIZATION}</script>`, { html: true }); },
+      });
+    }
+    return home.transform(shell);
   }
 
   // Tea Atlas (docs/TEA_ATLAS.md): a private library the edge cannot tell
@@ -685,8 +736,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   // Dynamic DB-backed article — only pay the API call for crawlers.
   if (!meta && editionPath) {
-    const ua = request.headers.get('user-agent') || '';
-    if (CRAWLER_RE.test(ua)) {
+    if (crawler) {
       const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
       if (!workerOrigin) return Response.json({ error: 'API upstream is not configured.' }, { status: 503 });
       const slug = path.slice('/article/'.length);
@@ -701,12 +751,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // whitelists them). Humans get the SPA; ProductPage renders the same meta
   // client-side via Helmet.
   if (!meta && path.startsWith('/shop/product/')) {
-    const ua = request.headers.get('user-agent') || '';
-    if (CRAWLER_RE.test(ua)) {
+    if (crawler) {
       const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
       if (!workerOrigin) return Response.json({ error: 'API upstream is not configured.' }, { status: 503 });
       const id = decodeURIComponent(path.slice('/shop/product/'.length));
-      meta = await productMeta(id, workerOrigin, path);
+      meta = await productMeta(id, workerOrigin, path, source);
+      if (meta === NOT_FOUND_TEA) withdrawn = true;
     }
   }
 
@@ -715,7 +765,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // A collection or a session, fetched for crawlers only, like products.
   const collectionSlug = path.match(/^\/c\/([^/]+)$/)?.[1];
   const eventSlug = path.match(/^\/event\/([^/]+)$/)?.[1];
-  if (!meta && (collectionSlug || eventSlug) && CRAWLER_RE.test(request.headers.get('user-agent') || '')) {
+  if (!meta && (collectionSlug || eventSlug) && crawler) {
     const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
     if (workerOrigin) {
       meta = collectionSlug
@@ -724,11 +774,23 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
+  // The page's own words, and a title for the pages that have none above. A
+  // door keeps its title and line; a draft or withdrawn story gets nothing.
+  if (source && crawler && !withdrawn && !path.startsWith('/shop/product/') && !isLinkGatedPath(path)) {
+    const found = await searchPageFor(path, source);
+    if (found === 'hidden') {
+      withdrawn = true;
+      meta = { ...NOT_FOUND_META, canonicalPath: '/wisdom' };
+    } else if (found) {
+      meta = { ...openMeta(found), ...meta };
+    }
+  }
+
   // Nothing to inject — serve the SPA shell unchanged.
   if (!meta && !editionPath) return next();
 
   const shell = await next();
-  const response = curated || editionPath
+  const response = curated || editionPath || withdrawn
     ? new Response(request.method === 'HEAD' ? null : shell.body, { status: withdrawn ? 404 : shell.status, headers: shell.headers })
     : shell;
   if (curated || editionPath) response.headers.set('Cache-Control', 'no-store');
@@ -743,6 +805,8 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     .on('title', rw)
     .on('meta', rw)
     .on('link', rw);
+  const { body: words } = meta;
+  if (words) rewriter = rewriter.on('#app-loading', { element(el) { el.setInnerContent(words, { html: true }); } });
   if (jsonLd) {
     rewriter = rewriter.on('head', {
       element(el) {
