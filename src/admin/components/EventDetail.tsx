@@ -268,57 +268,66 @@ function formatEventDate(dateStr: string): string {
   }
 }
 
-function FinishSessionAction({ eventId, refreshEvent }: {
+function SessionAction({ action, eventId, refreshEvent, buttonRef }: {
+  buttonRef?: React.Ref<HTMLButtonElement>;
+  action: 'close' | 'finish';
   eventId: string;
   refreshEvent: () => Promise<unknown>;
 }) {
   const { showToast } = useToast();
   const [confirming, setConfirming] = useState(false);
-  const [finishing, setFinishing] = useState(false);
-  const close = () => { if (!finishing) setConfirming(false); };
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const finish = action === 'finish';
+  const Icon = finish ? Check : Lock;
+  const close = () => { if (!saving) setConfirming(false); };
 
-  const finish = async () => {
-    setFinishing(true);
+  const confirm = async () => {
+    setSaving(true);
+    setError('');
     try {
-      await api.events.update(eventId, { lifecycle_status: 'completed' });
+      await api.events.update(eventId, finish ? { lifecycle_status: 'completed' } : { status: 'closed' });
       await refreshEvent();
       setConfirming(false);
-      showToast('Session finished', 'success');
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : 'Could not finish session', 'error');
+      // The status pill announces closed RSVPs without obscuring the next action.
+      if (finish) showToast('Session finished', 'success');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : finish ? 'Could not finish session' : 'Could not close RSVPs');
     } finally {
-      setFinishing(false);
+      setSaving(false);
     }
   };
 
   return (
-    <>
+    <div className="flex flex-wrap gap-4 pt-1">
       <Button variant="plain"
         type="button"
-        onClick={() => setConfirming(true)}
+        ref={buttonRef}
+        onClick={event => {
+          event.currentTarget.focus({ preventScroll: true });
+          setError('');
+          setConfirming(true);
+        }}
         className="tap-target flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
       >
-        <Check size={11} aria-hidden="true" />
-        Finish session
+        <Icon size={11} aria-hidden="true" />
+        {finish ? 'Finish session' : 'Close RSVP'}
       </Button>
-      <Modal isOpen={confirming} onClose={close} title="Finish session?" initialFocus="container">
-        <p className="px-6 pt-4 text-ui-13 text-tea-text-sec">Mark this session as completed.</p>
+      <Modal isOpen={confirming} onClose={close} title={finish ? 'Finish session?' : 'Close RSVPs?'}
+        initialFocus="container" hideClose={saving} disableBackdropClose={saving}>
+        <p className="px-6 pt-4 text-ui-13 text-tea-text-sec">
+          {finish ? 'Mark this session as completed.' : 'Guests will no longer be able to register. Existing requests are unaffected.'}
+        </p>
+        {error && <p role="alert" className="px-6 pt-2 text-ui-13 text-tea-text">{error}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-4">
-          <Button variant="plain" type="button" onClick={close} disabled={finishing} className="tap-target px-2 text-ui-13 text-tea-text-sec">
-            Cancel
-          </Button>
-          <Button variant="plain"
-            type="button"
-            onClick={finish}
-            disabled={finishing}
-            className="btn-primary"
-          >
-            {finishing && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
-            Finish session
+          <Button variant="quiet" type="button" onClick={close} disabled={saving}>Cancel</Button>
+          <Button type="button" size="sm" className="ml-auto" onClick={confirm} disabled={saving}>
+            {saving && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
+            {finish ? 'Finish session' : 'Confirm'}
           </Button>
         </div>
       </Modal>
-    </>
+    </div>
   );
 }
 
@@ -331,6 +340,16 @@ export const EventDetail: React.FC = () => {
   const { showToast } = useToast();
   const { data: event, isLoading, isPending, isFetching, isError, refetch: refetchEvent } = useEvent(id!);
   const { data: attendees = [], refetch: refetchAttendees } = useAttendees(id!);
+
+  const sessionStatus = useRef<HTMLSpanElement>(null);
+  const finishButton = useRef<HTMLButtonElement>(null);
+  const changedSession = useRef<string | null>(null);
+  // The action just used no longer exists once the new status arrives.
+  useEffect(() => {
+    if (!event || changedSession.current !== event.id) return;
+    changedSession.current = null;
+    (finishButton.current ?? sessionStatus.current)?.focus();
+  }, [event?.id, event?.lifecycleStatus]);
 
   const [convertingInterest, setConvertingInterest] = useState(false);
   const { data: interestData, refetch: refetchInterest } = useQuery<{ signups: any[] }>({
@@ -364,8 +383,6 @@ export const EventDetail: React.FC = () => {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const [closingRsvp, setClosingRsvp] = useState(false);
-  const [confirmClose, setConfirmClose] = useState(false);
   const [savingBriefing, setSavingBriefing] = useState(false);
   const [briefingCards, setBriefingCards] = useState<BriefingCard[] | null>(null);
   const [draftArticle, setDraftArticle] = useState<ReviewedDbArticle | null>(null);
@@ -478,6 +495,11 @@ export const EventDetail: React.FC = () => {
     }
   };
 
+  const refreshSessionStatus = () => {
+    changedSession.current = event.id;
+    return refetchEvent();
+  };
+
   const handleSaveBriefing = async () => {
     setSavingBriefing(true);
     try {
@@ -566,8 +588,8 @@ export const EventDetail: React.FC = () => {
           </div>
 
           <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-            <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[SESSION_STATUS_PILL[event.status] ?? 'draft']}`}>
-              {event.status}
+            <span role="status" tabIndex={-1} ref={sessionStatus} className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[SESSION_STATUS_PILL[event.status] ?? 'draft']}`}>
+              {event.lifecycleStatus === 'registration_closed' ? 'RSVPs closed' : event.status}
             </span>
             <div className="flex items-center gap-3 flex-wrap justify-end">
               {event.lifecycleStatus !== 'cancelled' && event.lifecycleStatus !== 'archived' && (
@@ -669,21 +691,10 @@ export const EventDetail: React.FC = () => {
 
         {/* Quick Actions */}
         {event.status === 'active' && (
-          <div className="flex flex-wrap gap-4 pt-1">
-            <button
-              onClick={() => setConfirmClose(true)}
-              disabled={closingRsvp}
-              className="tap-target flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
-            >
-              {closingRsvp ? <Loader2 size={11} className="animate-spin" /> : <Lock size={11} />}
-              Close RSVP
-            </button>
-          </div>
+          <SessionAction key={`close-${event.id}`} action="close" eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
         {event.lifecycleStatus === 'registration_closed' && (
-          <div className="flex flex-wrap gap-4 pt-1">
-            <FinishSessionAction key={event.id} eventId={event.id} refreshEvent={refetchEvent} />
-          </div>
+          <SessionAction key={`finish-${event.id}`} action="finish" buttonRef={finishButton} eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
       </div>
 
@@ -1150,68 +1161,6 @@ export const EventDetail: React.FC = () => {
           </div>
         )}
       </motion.div>
-
-      {/* Close RSVP confirmation modal */}
-      <AnimatePresence>
-        {confirmClose && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-modal flex items-center justify-center p-4"
-          >
-            <button type="button" aria-hidden onClick={() => setConfirmClose(false)} className="absolute inset-0 bg-tea-bg/70 backdrop-blur-[2px]" />
-            <motion.div
-              initial={{ scale: 0.95, y: 8 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 8 }}
-              className="relative bg-tea-surface border border-tea-border rounded-xl shadow-2xl w-full max-w-sm"
-            >
-              <button
-                onClick={() => setConfirmClose(false)}
-                aria-label="Close"
-                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
-              >
-                <X size={16} />
-              </button>
-              <div className="px-6 pt-6 pb-3">
-                <h3 className="h3 text-tea-text">Close RSVPs?</h3>
-                <p className="text-ui-13 text-tea-text-sec mt-1">Guests will no longer be able to register. Existing requests are unaffected.</p>
-              </div>
-              <div className="flex justify-between gap-2 px-6 py-4 border-t border-tea-border">
-                <button
-                  type="button"
-                  onClick={() => setConfirmClose(false)}
-                  className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setConfirmClose(false);
-                    setClosingRsvp(true);
-                    try {
-                      await api.events.update(event.id, { status: 'closed' });
-                      refetchEvent();
-                      showToast('RSVPs closed', 'success');
-                    } catch (err: any) {
-                      showToast(err.message || 'Failed to close', 'error');
-                    } finally {
-                      setClosingRsvp(false);
-                    }
-                  }}
-                  disabled={closingRsvp}
-                  className="btn-primary"
-                >
-                  {closingRsvp ? <Loader2 size={13} className="animate-spin" /> : <Lock size={13} />}
-                  Confirm
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Edit Event Modal */}
       <EventForm

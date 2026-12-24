@@ -58,7 +58,7 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
   const displayOnly = canShowWhileCountPending && isOwner && status === 'Active' && isPublic && !shownInShop;
   const action = (label: string, gate: Gate, value: boolean, primary = false) => (
     <button type="button"
-      className={`tap-target ${primary ? 'btn-primary' : 'btn-quiet'}`}
+      className={`tap-target ${primary ? 'btn-primary btn-sm btn-words' : 'btn-quiet'}`}
       disabled={pending || (value && ((!canPublish && !(gate === 'shownInShop' && displayOnly)) || !available))}
       onClick={() => void update(() => save(gate, value))}>
       {label}
@@ -67,7 +67,6 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
 
   return (
     <section aria-label="Listing controls" className="w-full space-y-1.5 p-2">
-      {pending && <p role="status" className="text-ui-13 text-tea-text-sec">Saving Shop visibility…</p>}
       {error && <p role="alert" className="text-ui-12 text-tea-text-sec">{error}</p>}
       {displayOnly && <p className="text-ui-12 text-tea-text-sec">Use Recount after weighing to open ordering.</p>}
       {!displayOnly && !visible && !pending && !error && (problem || status === 'Archived' || isPublic && !shownInShop && !isOwner || !isPublic && !canList) && (
@@ -92,8 +91,11 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
         </div>
       )}
       <div className="flex flex-wrap items-center justify-end gap-x-2">
+        <span role="status" className="mr-auto text-ui-12 text-tea-text-sec">
+          {pending ? 'Saving Shop visibility…' : stockPublicationState(product, canPublish)}
+        </span>
         {status === 'Draft' && canList && !(entryWait && activating) && (
-          <button type="button" className="btn-primary tap-target"
+          <button type="button" className="btn-primary btn-sm btn-words tap-target"
             disabled={pending || !canPublish} onClick={() => void update(markReady)}>
             {isPublic && shownInShop ? 'Activate Shop listing' : 'Mark ready'}
           </button>

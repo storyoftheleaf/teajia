@@ -155,7 +155,7 @@ export const EventsManager: React.FC = () => {
         </div>
       )}
 
-      <Modal isOpen={adding === '1'} onClose={closeNew} title="New session" variant="sheet" clearBottomNav>
+      <Modal isOpen={adding === '1'} onClose={closeNew} title="New session" variant="sheet">
         <div className="p-3">
         {/* history: refine (the choice gives its place to the form it opens) */}
         <SheetOption label="A table" hint="Guests ask for a seat and come on a day" onSelect={() => setAdding('table', { refine: true })} />
