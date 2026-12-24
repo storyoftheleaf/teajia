@@ -266,7 +266,10 @@ test('an anonymous buyer orders the exact seller pack through the standard cart'
   await cart.getByLabel('Your name').fill('Guest Buyer');
   await cart.getByLabel('Your email address').fill('testbuyer@example.test');
   await cart.getByRole('button', { name: 'Place order request' }).click();
-  await expect(cart.getByText('Your request is saved with Lin Chen’s Tea Chest.')).toBeVisible();
+  await expect(cart.getByRole('heading', { name: 'Request received' })).toBeVisible();
+  const receipt = cart.getByRole('region', { name: 'Order request confirmation' });
+  await expect(receipt.getByText('Lin Chen’s Tea Chest', { exact: true })).toBeVisible();
+  await expect(receipt).not.toContainText('Draft invoice');
   await expect(cart.getByRole('link', { name: /View order status/ })).toHaveAttribute('href', /^\/order\/[\w-]{43}$/);
 
   await page.goto(`/shop/product/${offerId}?store=${otherStore}`);

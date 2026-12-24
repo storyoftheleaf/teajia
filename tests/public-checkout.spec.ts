@@ -116,6 +116,259 @@ test('a paid guest can open the selling shop’s tea and return to the same priv
 });
 
 test.describe('guest public checkout', () => {
+  for (const failFirst of [false, true]) {
+    test(`a pending checkout keeps focus and freezes undo until ${failFirst ? 'failure' : 'success'}`, async ({ page }) => {
+      const requests = await prepare(page, { whatsapp: false, failFirst });
+      await page.goto('/shop');
+      await page.getByRole('button', { name: 'Choose amount for Moonlight White' }).click();
+      await page.getByRole('dialog', { name: 'Moonlight White' }).getByRole('button', { name: /^100g/ }).click();
+      await openCart(page);
+      const lines = page.getByRole('article', { name: 'Moonlight White' });
+      await expect(lines).toHaveCount(2);
+      await lines.first().getByRole('button', { name: /Remove Moonlight White/ }).click();
+      await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+      await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+      await page.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
+      const undo = page.getByRole('button', { name: 'Put it back' });
+      await expect(undo).toBeEnabled();
+
+      let release!: () => void;
+      const wait = new Promise<void>(resolve => { release = resolve; });
+      await page.route('**/api/inquiries', async route => { await wait; await route.fallback(); });
+      const sent = page.waitForRequest(r => r.method() === 'POST' && new URL(r.url()).pathname === '/api/inquiries');
+      const submit = page.getByRole('button', { name: 'Place order request' });
+      try {
+        await submit.press('Enter');
+        await sent;
+        await expect(undo).toBeDisabled();
+        await expect(page.getByRole('heading', { name: 'Your order', exact: true })).toBeFocused();
+        await page.keyboard.press('Tab');
+        const panel = page.getByRole('dialog', { name: 'Your order' });
+        expect(await panel.evaluate(el => el.contains(document.activeElement))).toBe(true);
+        expect(await savedCart(page)).toMatchObject([{ packGrams: 100 }]);
+      } finally {
+        release();
+      }
+
+      if (failFirst) {
+        await expect(page.getByRole('alert')).toContainText('Could not save');
+        await expect(undo).toBeEnabled();
+        await undo.press('Enter');
+        await expect(lines).toHaveCount(2);
+      } else {
+        const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+        await expect(receipt).toContainText('100g');
+        await expect(undo).toHaveCount(0);
+        expect(await savedCart(page)).toEqual([]);
+      }
+      expect(requests).toHaveLength(1);
+      expect(JSON.parse(requests[0].items_json)).toMatchObject([{ packGrams: 100 }]);
+    });
+  }
+
+  for (const { failFirst, reopen } of [
+    { failFirst: false, reopen: false }, { failFirst: true, reopen: false },
+    { failFirst: false, reopen: true }, { failFirst: true, reopen: true },
+  ]) {
+    test(`a catalogue arriving during checkout preserves the ${failFirst ? 'retry' : 'receipt'}${reopen ? ' after closing and reopening' : ''}`, async ({ page }) => {
+      if (reopen) await page.clock.install();
+      const requests = await prepare(page, {
+        whatsapp: false, failFirst, product: { retail_price_per_gram_usd: 0.25 }, canonicalPrice: 22,
+      });
+      let releaseCatalogue!: () => void;
+      let releaseOrder!: () => void;
+      const catalogue = new Promise<void>(resolve => { releaseCatalogue = resolve; });
+      const order = new Promise<void>(resolve => { releaseOrder = resolve; });
+      await page.route('**/api/products/public*', async route => { await catalogue; await route.fallback(); });
+      await page.route('**/api/inquiries', async route => { await order; await route.fallback(); });
+      const submit = page.getByRole('button', { name: 'Place order request' });
+      try {
+        // Open a saved basket before today's prices are available.
+        await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+        await openCart(page);
+        await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+        await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+        await page.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
+        await page.getByRole('combobox', { name: 'Currency' }).selectOption('USD');
+        const sent = page.waitForRequest('**/api/inquiries');
+        await submit.press('Enter');
+        await sent;
+        if (reopen) {
+          await page.getByRole('button', { name: 'Close cart' }).click();
+          await expect(page.getByRole('dialog', { name: 'Your order' })).toHaveCount(0);
+          // Return after the normal close animation and unmount have completed.
+          await page.clock.fastForward(1000);
+          await openCart(page);
+        }
+        await expect(page.getByRole('status').filter({ hasText: 'Saving request…' })).toBeVisible();
+        await expect(submit).toHaveCount(0);
+        const refreshed = page.waitForResponse('**/api/products/public*');
+        releaseCatalogue();
+        await (await refreshed).finished();
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        expect(await savedCart(page)).toMatchObject([{ totalPrice: 16 }]);
+      } finally {
+        releaseCatalogue();
+        releaseOrder();
+      }
+      if (failFirst) {
+        await expect(page.getByRole('alert')).toContainText('Could not save');
+        await expect(page.getByText('The price changed since you added this.')).toBeVisible();
+        await submit.click();
+      }
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('$22');
+      expect(await savedCart(page)).toEqual([]);
+      expect(requests).toHaveLength(failFirst ? 2 : 1);
+      expect(new Set(requests.map(request => request.tracking_token)).size).toBe(1);
+    });
+  }
+
+  test('a changed weight keeps the next or previous keyboard stop and the last pack stays reachable', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    const other = page.getByRole('button', { name: 'A different weight' });
+    const weight = page.getByLabel('Grams per pack');
+    const fewer = page.getByRole('button', { name: /One fewer pack/ });
+    const more = page.getByRole('button', { name: /One more pack/ });
+    await other.press('Enter');
+    await weight.fill('75');
+    await page.keyboard.press('Tab');
+    await expect(fewer).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(fewer).toBeDisabled();
+    await expect(more).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(weight).toBeFocused();
+    await weight.fill('80');
+    await page.keyboard.press('Shift+Tab');
+    await expect(other).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(weight).toBeFocused();
+    await weight.fill('100');
+    await page.keyboard.press('Tab');
+    await expect(more).toBeFocused();
+    expect(await savedCart(page)).toMatchObject([{ packGrams: 100, quantityGrams: 100, packs: 1 }]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
+  });
+
+  test('keyboard focus follows a repacked tea through removal and undo', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    const selected = page.getByRole('button', { name: /^50g pack/ });
+    const other = page.getByRole('button', { name: 'A different weight' });
+    await selected.press('Enter');
+    await expect(selected).toBeFocused();
+    await other.press('Enter');
+    const weight = page.getByLabel('Grams per pack');
+    await weight.fill('75');
+    await page.keyboard.press('Enter');
+    await expect(other).toBeFocused();
+    await page.getByRole('button', { name: 'Remove Moonlight White from cart' }).press('Enter');
+    const undo = page.getByRole('button', { name: 'Put it back' });
+    await expect(undo).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(other).toBeFocused();
+    await expect(weight).toHaveValue('75');
+    expect(await savedCart(page)).toMatchObject([{ packGrams: 75, packs: 2, quantityGrams: 150 }]);
+  });
+
+  test('a failed checkout leaves the keyboard on the same request for retry', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true, whatsapp: false });
+    await beginOrder(page, false);
+    await fillUsAddress(page);
+    const submit = page.getByRole('button', { name: 'Place order request', exact: true });
+    await submit.press('Enter');
+    await expect(page.getByRole('alert')).toContainText('Could not save');
+    await expect(submit).toBeFocused();
+    expect(requests).toHaveLength(1);
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tracking_token).toBe(requests[0].tracking_token);
+    expect(requests[1].ref_number).toBe(requests[0].ref_number);
+    expect(requests[1].items_json).toBe(requests[0].items_json);
+    expect(await savedCart(page)).toEqual([]);
+  });
+
+  test('keyboard checkout stays in the order on first open, reverse Tab and reopen', async ({ page, isMobile }) => {
+    const requests = await prepare(page);
+    await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 640, height: 356 });
+    await page.goto('/shop');
+    const opener = page.getByRole('button', { name: 'Open shopping cart', exact: true });
+    await opener.press('Enter');
+    const close = page.getByRole('button', { name: 'Close cart', exact: true });
+    const submit = page.getByRole('button', { name: 'Place order request' });
+    await expect(close).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await expect(close).toBeFocused();
+    const dialog = page.getByRole('dialog', { name: 'Your order' });
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await page.keyboard.press('Shift+Tab');
+    await expect(submit).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('combobox', { name: 'Currency' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(close).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(opener).toBeFocused();
+    expect(requests).toHaveLength(0);
+    expect(await savedCart(page)).toEqual([expect.objectContaining({ packGrams: 25, packs: 2 })]);
+  });
+
+  test('Escape cancels a draft pack weight before it closes the cart', async ({ page }) => {
+    const requests = await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    await page.getByRole('button', { name: 'A different weight' }).press('Enter');
+    const weight = page.getByLabel('Grams per pack');
+    await weight.fill('75');
+    await page.keyboard.press('Escape');
+    await expect(weight).toHaveValue('25');
+    await page.keyboard.press('Tab');
+    expect(await savedCart(page)).toEqual([expect.objectContaining({ packGrams: 25, packs: 2 })]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
+    expect(requests).toHaveLength(0);
+  });
+
+  test('the keyboard reaches the receipt after a request replaces the form', async ({ page, isMobile }) => {
+    await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 1280, height: 800 });
+    const requests = await prepare(page, { whatsapp: false });
+    await beginOrder(page, false);
+    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
+    await page.getByRole('button', { name: 'Place order request' }).press('Enter');
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    const statusLink = receipt.getByRole('link', { name: /View order status/ });
+    await expect(statusLink).toBeFocused();
+    await expect(statusLink).toContainText(requests[0].ref_number);
+    await page.evaluate(() => document.fonts.ready);
+    // The reference can move as a unit. Neither it nor the action should split.
+    expect(await statusLink.evaluate(link => {
+      const bounds = link.getBoundingClientRect();
+      return [...link.children].map(part => {
+        const range = document.createRange();
+        range.selectNodeContents(part);
+        const rows = [...range.getClientRects()].filter(r => r.width && r.height);
+        return rows.length > 0 && rows.every(r => r.top < rows[0].bottom && r.bottom > rows[0].top
+          && r.left >= bounds.left - 1 && r.right <= bounds.right + 1);
+      });
+    })).toEqual([true, true]);
+    await page.keyboard.press('Escape');
+    await expect(receipt).toHaveCount(0);
+    expect(requests).toHaveLength(1);
+  });
+
   test('chooses a catalogue amount before adding and submits the same pack and price', async ({ page }, testInfo) => {
     const requests = await prepare(page, { emptyCart: true });
     await page.goto('/shop', { waitUntil: 'domcontentloaded' });
@@ -187,7 +440,7 @@ test.describe('guest public checkout', () => {
     await page.screenshot({ path: testInfo.outputPath('checkout-form.png'), animations: 'disabled' });
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
-    await expect(page.getByText('Your request is saved with Teajia Bali.', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
     await page.screenshot({ path: testInfo.outputPath('checkout-receipt.png'), fullPage: true });
     expect(requests).toHaveLength(1);
     expect(requests[0]).toMatchObject({ source: 'website', customer_location: 'Los Angeles, CA 90012, United States', customer_contact: 'guest@example.com', delivery_address: '12 Test Lane' });
@@ -195,14 +448,20 @@ test.describe('guest public checkout', () => {
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
     await expect(page.getByRole('link', { name: /View order status/ })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     await expect(page.getByText('Keep your private order-status link.', { exact: false })).toBeVisible();
-    await expect(page.getByText('Invoice TJB-0001')).toBeVisible();
+    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
   });
 
   test('accepts a pickup request without making the customer invent a shipping location', async ({ page }, testInfo) => {
     const requests = await prepare(page, { whatsapp: false, light: true });
     await beginOrder(page, false);
-    await expect(page.getByRole('radio', { name: 'Email', exact: true })).toBeChecked();
+    await expect(page.getByRole('group', { name: 'How we reply' })).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: 'Email', exact: true })).toHaveCount(0);
+    await expect(page.getByText('No message app opens.', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('We’ll reply by email.', { exact: true })).toBeVisible();
+    const email = page.getByRole('textbox', { name: 'Your email address', exact: true });
+    await expect(email).toHaveAccessibleDescription('We’ll reply by email.');
+    await expect(email).toHaveValue('guest@example.com');
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
     await expect(page.getByLabel('City', { exact: true })).toHaveCount(0);
     await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveCount(0);
@@ -211,6 +470,10 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0].customer_location).toBe('Pickup requested in Bali, Indonesia');
+    expect(requests[0]).toMatchObject({
+      source: 'website', customer_contact: 'guest@example.com', whatsapp_handoff: false, whatsapp_confirmation_consent: false,
+    });
+    expect(requests[0]).not.toHaveProperty('update_email');
   });
 
   test('offers bank transfer immediately for confirmed pickup', async ({ page }) => {
@@ -408,8 +671,9 @@ test.describe('guest public checkout', () => {
     // WhatsApp updates are agreed by default (WHATSAPP_UPDATES_DEFAULT); no app is opened either way.
     expect(requests[0].whatsapp_confirmation_consent).toBe(true);
     expect(requests[0].whatsapp_handoff).toBe(false);
-    await expect(page.getByText('Your request is saved with Teajia Bali.', { exact: true })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByText('Your order request and draft invoice are saved.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
+    await expect(page.getByText('We’ll confirm your tea first.', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
   });
@@ -455,6 +719,37 @@ test.describe('guest public checkout', () => {
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
   });
 
+  test('delivery and reply choices fit their touch targets at 320 pixels', async ({ page }) => {
+    await prepare(page);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/shop');
+    await openCart(page);
+    const choices = page.locator('label:has(input[name=delivery]), label:has(input[name=reply-channel])');
+    await expect(choices).toHaveCount(5);
+    await page.evaluate(() => document.fonts.ready);
+    const clipped = await choices.evaluateAll(labels => labels.flatMap(label => {
+      const box = label.getBoundingClientRect();
+      const minimum = parseFloat(getComputedStyle(label).getPropertyValue('--tap-min'));
+      const parts = Array.from(label.querySelectorAll('span'), part => {
+        const range = document.createRange();
+        range.selectNodeContents(part);
+        return range.getClientRects().length === 1 ? range.getBoundingClientRect() : null;
+      });
+      const fits = parts.length && parts.every((part, i) =>
+        part && part.left >= box.left && part.right <= box.right &&
+        part.top >= box.top && part.bottom <= box.bottom &&
+        (i === 0 || parts[i - 1]!.right <= part.left));
+      return fits && box.height >= minimum && box.left >= 0 && box.right <= innerWidth ? [] : [label.textContent];
+    }));
+    expect(clipped).toEqual([]);
+    await page.getByRole('radio', { name: 'Somewhere else ask us first' }).check();
+    await expect(page.getByLabel('Where are you?')).toBeVisible();
+    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+    await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toBeVisible();
+    await page.getByRole('radio', { name: 'Email', exact: true }).check();
+    await expect(page.getByLabel('Your email address', { exact: true })).toBeVisible();
+  });
+
   test('shows US as the only shipping destination and refuses an incomplete postal address', async ({ page }) => {
     const requests = await prepare(page);
     await beginOrder(page);
@@ -495,14 +790,18 @@ test.describe('guest public checkout', () => {
   });
 
   test('retains the receipt link after closing, reopening, and reloading an empty cart', async ({ page }) => {
+    await page.clock.install();
     const requests = await prepare(page);
     await beginOrder(page);
     await fillUsAddress(page);
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    // Reopen before the fade can unmount the old receipt.
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
     await page.getByRole('button', { name: 'Continue browsing', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
     await openCart(page);
+    await page.clock.resume();
     const recent = page.getByRole('region', { name: 'Recent requests' });
     await expect(recent.getByRole('link', { name: requests[0].ref_number })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     await expect(page.getByText('Your basket is empty.', { exact: true })).toBeVisible();
@@ -809,7 +1108,7 @@ for (const width of [320, 390]) {
       await page.getByRole('radio', { name: 'Email', exact: true }).check();
       await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
       await page.getByRole('button', { name: 'Place order request', exact: true }).click();
-      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Your request is saved with Teajia Bali.');
+      await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeVisible();
       expect(requests[0]).toMatchObject({ store_slug: 'teajia-bali' });
     });
   });

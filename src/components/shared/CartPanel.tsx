@@ -56,10 +56,11 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
   useEffect(() => { if (hasOrder) void PublicCart.preload(); }, [hasOrder]);
   const isAdmin = props.mode === 'admin';
 
-  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const isPublic = props.mode === 'public';
 
   // Visibility state, drives opacity-only fade matching AccountPanel
   const [mounted, setMounted] = useState(isOpen);
+  const [savingOrder, setSavingOrder] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -70,10 +71,13 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
       return () => cancelAnimationFrame(id);
     } else {
       setIsVisible(false);
+      // Keep a pending request in its inert panel. Reopening it must not
+      // offer a second submit button or discard the eventual receipt.
+      if (savingOrder) return;
       const t = setTimeout(() => setMounted(false), 200);
       return () => clearTimeout(t);
     }
-  }, [isOpen]);
+  }, [isOpen, savingOrder]);
 
   /**
    * The page's own docked bar stands down while this panel is open.
@@ -92,17 +96,29 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
     return () => document.body.classList.remove('cart-panel-open');
   }, [isOpen]);
 
-  // Focus return on close
-  const triggerRef = useRef<HTMLElement | null>(null);
+  // The public panel is portalled outside the app. Keep the page behind
+  // it out of the tab order even while checkout loads or replaces its form.
   useEffect(() => {
-    if (isOpen) {
-      triggerRef.current = document.activeElement as HTMLElement;
-    } else if (triggerRef.current) {
-      const el = triggerRef.current;
-      triggerRef.current = null;
-      requestAnimationFrame(() => requestAnimationFrame(() => el.focus()));
-    }
-  }, [isOpen]);
+    if (!isOpen || !isPublic) return;
+    // The Skip to content link lives outside #root. Restore only elements
+    // this panel disabled, so an underlying overlay keeps its own state.
+    const page = Array.from(document.querySelectorAll<HTMLElement>('body > #root, body > a[href="#main-content"]'))
+      .filter(element => !element.inert);
+    const opener = document.activeElement;
+    for (const element of page) element.inert = true;
+    return () => {
+      for (const element of page) element.inert = false;
+      if (opener instanceof HTMLElement && page.some(element => element.contains(opener))) {
+        opener.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen, isPublic]);
+
+  // The first open mounts the portal one render after isOpen changes.
+  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen && mounted, {
+    initialFocus: isPublic ? 'container' : 'first',
+    visibleOnly: true,
+  });
 
   // Swipe to dismiss (public only, drag handle on mobile)
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -148,6 +164,22 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
       {/* Panel, docks right, opacity fade, viewport-attached via portal */}
       <div
         ref={focusTrapRef}
+        role="dialog"
+        aria-modal={isOpen || undefined}
+        aria-hidden={!isOpen || undefined}
+        aria-label={isPublic ? 'Your order' : isAdmin ? 'Order' : props.mode === 'buying' ? 'Buying' : 'In process'}
+        tabIndex={-1}
+        inert={!isOpen}
+        onKeyDown={event => {
+          if (!isPublic || event.defaultPrevented || event.nativeEvent.isComposing) return;
+          // Suspense initially has no controls for the focus trap to cycle.
+          if (event.key === 'Tab' && !event.currentTarget.querySelector('button:enabled')) event.preventDefault();
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            onClose();
+          }
+        }}
         className="fixed top-0 right-0 h-full w-full md:w-[400px] bg-tea-bg z-modal shadow-2xl flex flex-col border-l border-tea-border pb-[env(safe-area-inset-bottom,0px)]"
         style={{
           opacity: isDragging ? dragOpacity : (isVisible ? 1 : 0),
@@ -202,6 +234,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
                   canBePaid={props.canBePaid}
                   checkoutState={props.checkoutState}
                   onRetryStore={props.onRetryStore}
+                  onSavingChange={setSavingOrder}
                   onClose={onClose}
                 />
               </Suspense>
