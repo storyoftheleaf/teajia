@@ -94,8 +94,10 @@ function TableLines(props: HostTablePartProps) {
   const [first, setFirst] = useState<ReturnType<typeof nextMoment>>();
   if (ready && first === undefined) setFirst(nextMoment(moments));
   // An older link's part (`after`, `guests`) opens what is next too.
-  const open = part === 'none' || !ready ? null : moments.find(moment => moment.key === part && !moment.waits)?.key
-    ?? (first && moments.some(moment => moment.key === first) ? first : nextMoment(moments));
+  // A line the address names opens at once, even while the others are still being read,
+  // and one that is open stays open while saving who came reads them again.
+  const next = first && moments.some(moment => moment.key === first) ? first : nextMoment(moments);
+  const open = part === 'none' ? null : moments.find(moment => moment.key === part && !moment.waits)?.key ?? (first === undefined ? null : next);
   const notices = <SeatNoticeList notices={props.detail.notices ?? []} headingId="host-table-notices" />;
   return (
     <>

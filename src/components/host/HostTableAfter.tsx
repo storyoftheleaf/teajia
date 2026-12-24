@@ -54,9 +54,12 @@ export function HostTableAfter(props: HostTablePartProps & { only?: ReadonlyArra
  */
 function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
+  // Kept here, since the list below starts afresh from each saved answer.
+  const [justSaved, setJustSaved] = useState(false);
   return (
     <div className="space-y-5">
       {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming}
+        justSaved={justSaved} onSaved={() => setJustSaved(true)}
         finished={['completed', 'archived'].includes(detail.table.lifecycle_status)} />}
       <AddWhoCame tableId={tableId} first={coming.length === 0} />
     </div>
@@ -101,10 +104,12 @@ export function startingWhoCame(guests: ReadonlyArray<Pick<HostedTableGuest, 'id
   return new Set(guests.filter(guest => guest.attended !== 0).map(guest => guest.id));
 }
 
-function MarkWhoCame({ tableId, title, guests, finished }: {
+function MarkWhoCame({ tableId, title, guests, finished, justSaved, onSaved }: {
   tableId: string; title: string; guests: HostedTableGuest[];
   /** Who came has been saved once, which is what finishes the table. */
   finished: boolean;
+  justSaved: boolean;
+  onSaved: () => void;
 }) {
   const queryClient = useQueryClient();
   const [chosen, setChosen] = useState(() => startingWhoCame(guests));
@@ -119,11 +124,14 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
     mutationFn: () => api.tables.markWhoCame(tableId, [...chosen]),
     retry: false,
     // Saving who came finishes the table, which is what opens the recap box below: read it again too.
-    onSuccess: () => Promise.all([
-      queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
-      queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
-      queryClient.invalidateQueries({ queryKey: hostThanksKey(tableId) }),
-    ]),
+    onSuccess: () => {
+      onSaved();
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
+        queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
+        queryClient.invalidateQueries({ queryKey: hostThanksKey(tableId) }),
+      ]);
+    },
   });
   const toggle = (id: string) => setChosen(current => {
     const next = new Set(current);
@@ -137,7 +145,7 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
         {guests.map(guest => (
           <div key={guest.id} className="htp-row flex flex-wrap items-center justify-between gap-x-3">
             <label className="htp-came">
-              <input type="checkbox" className="sr-only" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
+              <input type="checkbox" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
               <SeatCup className={chosen.has(guest.id) ? 'htc-cup-taken' : 'htc-cup-free'} />
               <span className="htp-name">{guest.full_name}</span>
             </label>
@@ -146,7 +154,7 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
         ))}
       </fieldset>
       {save.isError && <p className={tableQuiet} role="alert">{save.error.message}</p>}
-      {save.isSuccess && !changed && <p className={tableQuiet} role="status">Saved.</p>}
+      {justSaved && saved && !changed && <p className={tableQuiet} role="status">Saved.</p>}
       {!(saved && !changed) && (
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Button type="submit" className="tap-target" disabled={save.isPending}>

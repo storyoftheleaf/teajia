@@ -43,7 +43,9 @@ textarea.htp-write { padding-top: var(--space-2); field-sizing: content; }
 }
 
 /* Who came: a cup for each guest, poured when they came. */
-.htp-came { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); min-width: 0; cursor: pointer; }
+.htp-came { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); min-width: 0; cursor: pointer; }
+/* The box itself lies unseen over the cup and the name, so a touch lands on it. */
+.htp-came input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .htp-came .tsb-dr { inline-size: 26px; block-size: 26px; flex: none; }
 .htp-came .htc-cup-taken path:first-child { fill: var(--htc-tint); }
 .htp-came input:focus-visible + .tsb-dr { outline: 1px solid var(--htc-gold-lt); outline-offset: 3px; }
