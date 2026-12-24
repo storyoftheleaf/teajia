@@ -166,8 +166,12 @@ test.describe('guest public checkout', () => {
     });
   }
 
-  for (const failFirst of [false, true]) {
-    test(`a catalogue arriving during checkout preserves the ${failFirst ? 'retry' : 'receipt'}`, async ({ page }) => {
+  for (const { failFirst, reopen } of [
+    { failFirst: false, reopen: false }, { failFirst: true, reopen: false },
+    { failFirst: false, reopen: true }, { failFirst: true, reopen: true },
+  ]) {
+    test(`a catalogue arriving during checkout preserves the ${failFirst ? 'retry' : 'receipt'}${reopen ? ' after closing and reopening' : ''}`, async ({ page }) => {
+      if (reopen) await page.clock.install();
       const requests = await prepare(page, {
         whatsapp: false, failFirst, product: { retail_price_per_gram_usd: 0.25 }, canonicalPrice: 22,
       });
@@ -189,6 +193,15 @@ test.describe('guest public checkout', () => {
         const sent = page.waitForRequest('**/api/inquiries');
         await submit.press('Enter');
         await sent;
+        if (reopen) {
+          await page.getByRole('button', { name: 'Close cart' }).click();
+          await expect(page.getByRole('dialog', { name: 'Your order' })).toHaveCount(0);
+          // Return after the normal close animation and unmount have completed.
+          await page.clock.fastForward(1000);
+          await openCart(page);
+        }
+        await expect(page.getByRole('status').filter({ hasText: 'Saving request…' })).toBeVisible();
+        await expect(submit).toHaveCount(0);
         const refreshed = page.waitForResponse('**/api/products/public*');
         releaseCatalogue();
         await (await refreshed).finished();
@@ -442,7 +455,13 @@ test.describe('guest public checkout', () => {
   test('accepts a pickup request without making the customer invent a shipping location', async ({ page }, testInfo) => {
     const requests = await prepare(page, { whatsapp: false, light: true });
     await beginOrder(page, false);
-    await expect(page.getByRole('radio', { name: 'Email', exact: true })).toBeChecked();
+    await expect(page.getByRole('group', { name: 'How we reply' })).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: 'Email', exact: true })).toHaveCount(0);
+    await expect(page.getByText('No message app opens.', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('We’ll reply by email.', { exact: true })).toBeVisible();
+    const email = page.getByRole('textbox', { name: 'Your email address', exact: true });
+    await expect(email).toHaveAccessibleDescription('We’ll reply by email.');
+    await expect(email).toHaveValue('guest@example.com');
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
     await expect(page.getByLabel('City', { exact: true })).toHaveCount(0);
     await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveCount(0);
@@ -451,6 +470,10 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0].customer_location).toBe('Pickup requested in Bali, Indonesia');
+    expect(requests[0]).toMatchObject({
+      source: 'website', customer_contact: 'guest@example.com', whatsapp_handoff: false, whatsapp_confirmation_consent: false,
+    });
+    expect(requests[0]).not.toHaveProperty('update_email');
   });
 
   test('offers bank transfer immediately for confirmed pickup', async ({ page }) => {
@@ -694,6 +717,37 @@ test.describe('guest public checkout', () => {
     expect(requests).toHaveLength(1);
     expect(requests[0].source).toBe('website');
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
+  });
+
+  test('delivery and reply choices fit their touch targets at 320 pixels', async ({ page }) => {
+    await prepare(page);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/shop');
+    await openCart(page);
+    const choices = page.locator('label:has(input[name=delivery]), label:has(input[name=reply-channel])');
+    await expect(choices).toHaveCount(5);
+    await page.evaluate(() => document.fonts.ready);
+    const clipped = await choices.evaluateAll(labels => labels.flatMap(label => {
+      const box = label.getBoundingClientRect();
+      const minimum = parseFloat(getComputedStyle(label).getPropertyValue('--tap-min'));
+      const parts = Array.from(label.querySelectorAll('span'), part => {
+        const range = document.createRange();
+        range.selectNodeContents(part);
+        return range.getClientRects().length === 1 ? range.getBoundingClientRect() : null;
+      });
+      const fits = parts.length && parts.every((part, i) =>
+        part && part.left >= box.left && part.right <= box.right &&
+        part.top >= box.top && part.bottom <= box.bottom &&
+        (i === 0 || parts[i - 1]!.right <= part.left));
+      return fits && box.height >= minimum && box.left >= 0 && box.right <= innerWidth ? [] : [label.textContent];
+    }));
+    expect(clipped).toEqual([]);
+    await page.getByRole('radio', { name: 'Somewhere else ask us first' }).check();
+    await expect(page.getByLabel('Where are you?')).toBeVisible();
+    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+    await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toBeVisible();
+    await page.getByRole('radio', { name: 'Email', exact: true }).check();
+    await expect(page.getByLabel('Your email address', { exact: true })).toBeVisible();
   });
 
   test('shows US as the only shipping destination and refuses an incomplete postal address', async ({ page }) => {

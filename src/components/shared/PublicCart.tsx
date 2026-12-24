@@ -41,6 +41,7 @@ export interface PublicCartProps {
   canBePaid?: boolean;
   checkoutState?: 'loading' | 'error' | 'ready';
   onRetryStore?: () => void;
+  onSavingChange?: (saving: boolean) => void;
   onClose?: () => void;
 }
 
@@ -88,10 +89,8 @@ const DELIVERY_TILES: [DeliveryChoice, string, string][] = [
    read as the same choice; the difference is only whether the customer leaves
    a number, so the number field under the one WhatsApp tile decides it: empty,
    they send the order from WhatsApp themselves; filled, the shop writes to it. */
-const REPLY_TILES: ['whatsapp' | 'website', string, string][] = [
-  ['whatsapp', 'WhatsApp', 'chat with us'],
-  ['website', 'Email', 'reply by email'],
-];
+const REPLY_TILES = [['whatsapp', 'WhatsApp'], ['website', 'Email']] as const;
+const deliveryTile = (on: boolean) => `relative flex flex-wrap items-center justify-between gap-x-2 min-h-tap px-3 py-2 cursor-pointer ${tileFill(on)}`;
 const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap-0.5 min-h-[52px] px-3 py-2.5 cursor-pointer ${
   tileFill(on)
 }`;
@@ -154,7 +153,7 @@ async function requestCheckoutCredit(invoiceId: string, userId: string): Promise
   } catch { /* Checkout can complete while its separate credit request is unconfirmed. */ }
 }
 
-export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onClose }) => {
+export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onSavingChange, onClose }) => {
   const navigate = useNavigate();
   const isBaliStore = storeSlug === 'teajia-bali';
   const activeUserId = useAppStore(state => state.activeUserId);
@@ -196,6 +195,12 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const [undoFocused, setUndoFocused] = useState(false);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
+  useEffect(() => {
+    if (!isPersisting || !onSavingChange) return;
+    onSavingChange(true);
+    return () => onSavingChange(false);
+  }, [isPersisting, onSavingChange]);
+
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
   const repricePublicCart = useAppStore(s => s.repricePublicCart);
   const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
@@ -291,12 +296,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
 
   useEffect(() => {
     if (!isOpen) return;
-    // The form and submit button are disabled during a save. Keep the
-    // keyboard in the panel without moving it off another active control.
     const current = document.activeElement;
-    if (isPersisting && current === document.body) {
-      titleRef.current?.focus({ preventScroll: true });
-    } else if (checkoutError && !isPersisting && (current === document.body || current === titleRef.current)) {
+    if (checkoutError && !isPersisting && (current === document.body || current === titleRef.current)) {
       submitRef.current?.focus({ preventScroll: true });
     }
   }, [isOpen, checkoutError, isPersisting]);
@@ -382,6 +383,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     let prior: PendingOrder | null = null;
     let pending: PendingOrder | null = null;
     saving.current = true;
+    // Move focus before disabling the form. WebKit can drop it to the
+    // document after a disabled control's effects have already run.
+    titleRef.current?.focus({ preventScroll: true });
     setIsPersisting(true);
     setCheckoutError(null);
     try {
@@ -532,10 +536,11 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     catch { setCopyStatus('Could not copy. Open your order-status page and bookmark it instead.'); }
   };
 
-  const field = (key: 'name' | 'contact' | 'location' | 'country' | 'state' | 'postcode' | 'address', label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  const field = (key: 'name' | 'contact' | 'location' | 'country' | 'state' | 'postcode' | 'address', label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
     <div className="space-y-1">
       <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor={`checkout-${key}`}>{label}</label>
-      <input id={`checkout-${key}`} name={key} value={details[key]} onChange={event => updateDetail(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `checkout-${key}-error` : undefined} className="checkout-input" {...props} />
+      <input id={`checkout-${key}`} name={key} value={details[key]} onChange={event => updateDetail(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `checkout-${key}-error` : hint ? `checkout-${key}-hint` : undefined} className="checkout-input" {...props} />
+      {hint && <p id={`checkout-${key}-hint`} className="font-body text-ui-13 text-tea-text-sec">{hint}</p>}
       {errors[key] && <p id={`checkout-${key}-error`} role="alert" className="font-body text-ui-14 text-tea-error">{errors[key]}</p>}
     </div>
   );
@@ -638,7 +643,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           <p className={`${T.body} text-tea-text`}>Your basket is empty.</p>
           <a href={storeSlug === 'teajia-bali' ? '/shop' : `/store/${encodeURIComponent(storeSlug)}`} onClick={onClose} className="checkout-text-action">Browse the teas</a>
         </div> : <form id="checkout-form" ref={formRef} onSubmit={submitOrder} noValidate>
-          <fieldset disabled={isPersisting} className="min-w-0 space-y-7">
+          <fieldset disabled={isPersisting} className="min-w-0 space-y-5">
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
             <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow
@@ -654,13 +659,13 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}
             </div>}
             <fieldset className="min-w-0 space-y-3">
-              <legend className={`${T.h3} text-tea-text mb-3`}>Receiving</legend>
-              {isBaliStore && <div className={`grid gap-1 ${askElsewhere ? 'grid-cols-3' : 'grid-cols-2'}`}>
-                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={checkoutTile(!elsewhere && details.delivery === value)}>
+              <legend className={`${T.h3} text-tea-text`}>Receiving</legend>
+              {isBaliStore && <div className="grid gap-1">
+                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={deliveryTile(!elsewhere && details.delivery === value)}>
                   <input type="radio" name="delivery" value={value} checked={!elsewhere && details.delivery === value} onChange={() => { setElsewhere(false); updateDetail('delivery', value); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
                   <span className="font-body text-ui-15 leading-tight">{main}</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">{sub}</span>
                 </label>)}
-                {askElsewhere && <label className={checkoutTile(elsewhere)}>
+                {askElsewhere && <label className={deliveryTile(elsewhere)}>
                   <input type="radio" name="delivery" value="elsewhere" checked={elsewhere} onChange={() => { setElsewhere(true); setErrors({}); setCheckoutError(null); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
                   <span className="font-body text-ui-15 leading-tight">Somewhere else</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">ask us first</span>
                 </label>}
@@ -681,16 +686,16 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               </>}
             </fieldset>
             {!elsewhere && <>
-            <fieldset className="space-y-3 min-w-0">
-              <legend className={`${T.h3} text-tea-text mb-3`}>How we reply</legend>
-              <div className={`grid gap-1 ${channels.whatsapp ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {REPLY_TILES.filter(([value]) => channels.whatsapp || value === 'website').map(([value, main, sub]) => <label key={value} className={checkoutTile(replyMode === value)}>
+            {channels.whatsapp && <fieldset className="space-y-3 min-w-0">
+              <legend className={`${T.h3} text-tea-text`}>How we reply</legend>
+              <div className="grid gap-1 grid-cols-2">
+                {REPLY_TILES.map(([value, main]) => <label key={value} className={`relative flex min-h-tap items-center justify-center px-3 py-2 cursor-pointer ${tileFill(replyMode === value)}`}>
                   <input type="radio" name="reply-channel" value={value} aria-label={main} checked={replyMode === value} onChange={() => { if (value !== replyMode) updateDetail('contact', value === 'website' ? account?.email ?? '' : account?.phone ?? ''); setReplyChoice(value); editUpdates({ whatsappConsent: WHATSAPP_UPDATES_DEFAULT }); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
-                  <span className="font-body text-ui-15 leading-tight">{main}</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">{sub}</span>
+                  <span className="font-body text-ui-15 leading-tight">{main}</span>
                 </label>)}
               </div>
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{channel === 'whatsapp-chat' ? 'Save your order here, then send it to us from WhatsApp. No number needed; leave one below if you would rather we write first.' : channel === 'whatsapp' ? 'We’ll write to you at this number on WhatsApp.' : 'We’ll reply by email. No message app opens.'}</p>
-            </fieldset>
+            </fieldset>}
             {offerCredit && <label className={checkoutTile(useCredit)}>
               <input type="checkbox" name="use-tea-credit" checked={useCredit} onChange={event => { if (activeUserId) setCreditChoice({ userId: activeUserId, storeSlug, requested: event.target.checked }); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
               <span className="font-body text-ui-15 leading-tight">Use my tea credit on this order</span>{' '}
@@ -698,7 +703,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             </label>}
             {field('name', 'Your name', { autoComplete: 'name' })}
             {replyMode === 'website'
-              ? field('contact', 'Your email address', { type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@example.com' })
+              ? field('contact', 'Your email address', {
+                  type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@example.com',
+                }, channels.whatsapp ? undefined : 'We’ll reply by email.')
               : <div className="space-y-1">
                   <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-contact">Your WhatsApp number</label>
                   <PhoneNumberInput id="checkout-contact" value={details.contact} onChange={whole => updateDetail('contact', whole)} label="Your WhatsApp number"
@@ -732,7 +739,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </div>
           {elsewhere && askElsewhere
             ? <a className="btn-primary btn-words btn-sm grow shrink-0" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-            : <Button ref={submitRef} type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
+            : isPersisting
+            ? <span role="status" className="font-body text-ui-15 text-tea-text">Saving request…</span>
+            : <Button ref={submitRef} type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" disabled={unavailable}>Place order request</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

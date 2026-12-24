@@ -60,6 +60,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
 
   // Visibility state, drives opacity-only fade matching AccountPanel
   const [mounted, setMounted] = useState(isOpen);
+  const [savingOrder, setSavingOrder] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -70,10 +71,13 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
       return () => cancelAnimationFrame(id);
     } else {
       setIsVisible(false);
+      // Keep a pending request in its inert panel. Reopening it must not
+      // offer a second submit button or discard the eventual receipt.
+      if (savingOrder) return;
       const t = setTimeout(() => setMounted(false), 200);
       return () => clearTimeout(t);
     }
-  }, [isOpen]);
+  }, [isOpen, savingOrder]);
 
   /**
    * The page's own docked bar stands down while this panel is open.
@@ -161,7 +165,8 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
       <div
         ref={focusTrapRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={isOpen || undefined}
+        aria-hidden={!isOpen || undefined}
         aria-label={isPublic ? 'Your order' : isAdmin ? 'Order' : props.mode === 'buying' ? 'Buying' : 'In process'}
         tabIndex={-1}
         inert={!isOpen}
@@ -229,6 +234,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
                   canBePaid={props.canBePaid}
                   checkoutState={props.checkoutState}
                   onRetryStore={props.onRetryStore}
+                  onSavingChange={setSavingOrder}
                   onClose={onClose}
                 />
               </Suspense>
