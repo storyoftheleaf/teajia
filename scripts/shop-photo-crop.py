@@ -35,6 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
 FILL = 0.80  # rim diameter / frame side, as this script measures Wild Bulang 1990's bowl
+MAX_FILL = 0.90  # the most the rim may fill when the square shrinks to stay centred
 SIDE = 1200
 
 
@@ -62,13 +63,20 @@ def crop(kind: str, src: str, out: str, rim=None, top_limit=None):
         left, top = (w - side) / 2, (h - side) / 2
     else:
         cx, cy, r = rim if rim else find_rim(img)
-        side = min(2 * r / FILL, w, h)
-        if top_limit is not None:
-            side = min(side, h - top_limit)
+        if top_limit is not None and not 0 <= top_limit < h:
+            raise SystemExit(f'--top must be between 0 and {h - 1}')
+        side = min(2 * r / FILL, w, h - (top_limit or 0))
+        # Near an edge, a slightly smaller square keeps the rim centred, while the rim still has room.
+        centred = 2 * min(cx, w - cx, cy - (top_limit or 0), h - cy)
+        if centred >= 2 * r / MAX_FILL:
+            side = min(side, centred)
         left = min(max(cx - side / 2, 0), w - side)
         top = min(max(cy - side / 2, top_limit or 0), h - side)
         if side < 2 * r / FILL:
             print(f'note: the photo is too tight for the full margin; rim fills {2 * r / side:.0%}')
+        if abs(left + side / 2 - cx) > 1 or abs(top + side / 2 - cy) > 1:
+            print(f'note: rim is off centre by {(cx - left) / side - 0.5:+.1%} across, '
+                  f'{(cy - top) / side - 0.5:+.1%} down (the photo edge or --top holds the square)')
     box = tuple(round(v) for v in (left, top, left + side, top + side))
     square = img.crop(box).resize((SIDE, SIDE), Image.LANCZOS)
     square.save(out, 'WEBP', quality=82)
@@ -93,6 +101,8 @@ if __name__ == '__main__':
     elif len(sys.argv) >= 4 and sys.argv[1] in ('bowl', 'cup', 'leaf'):
         args = sys.argv[4:]
         rim = top_limit = None
+        if len(args) % 2 or (args and sys.argv[1] == 'leaf'):  # a leaf crop takes no options
+            raise SystemExit(__doc__)
         while args:
             flag, value = args.pop(0), args.pop(0)
             if flag == '--rim':

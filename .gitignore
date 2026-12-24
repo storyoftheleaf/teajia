@@ -41,3 +41,5 @@ __pycache__/
 outputs/
 todo/review/screens/
 .tea-cards/
+# Centre-cross proofs written by scripts/shop-photo-crop.py
+*.proof.png

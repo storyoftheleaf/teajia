@@ -164,7 +164,10 @@ he has now, where they are kept, and how the tea travelled.
   bowl does. Crop only with `scripts/shop-photo-crop.py` (`bowl`, `cup` or `leaf`): it
   finds the rim and lays the square around it, never by eye (Adrian, 2026-12-23, on
   the Bingdao red: "cropped in too much... the circle is not exactly in the
-  center"). Look at the result beside Wild Bulang before committing.
+  center"). Open the `.proof.png` it writes: the rim must sit on the red cross. If the
+  finder picked the wrong circle, pass the rim's measured box with `--rim CX,CY,DIAMETER`.
+  For a side-angle bowl with table showing behind the cloth, pass `--top Y`. Then look
+  at the result beside Wild Bulang before committing.
   Order: the dry leaf in its bowl first (the main photo), then a close-up of the
   leaf, then the cup, then anything else. The package or label photo stays in
   Curate as evidence, not in the shop gallery. Until the connector can upload,
