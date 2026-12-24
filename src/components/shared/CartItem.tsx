@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartItem as PublicCartItemType } from '../../types';
-import { minimumOrderGrams, offeredSizes } from '../../lib/teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, offeredSizes } from '../../lib/teaPricing';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
@@ -59,6 +59,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const packGrams = item.packGrams ?? item.quantityGrams;
   const packs = item.packs ?? 1;
   const [customGrams, setCustomGrams] = useState(String(packGrams));
+  const maximumGrams = maximumCartPackGrams(isTea ? item.unitGrams : undefined);
   const lineKey = lineKeyOf(item);
   const photo = photoFailed ? undefined : mediaUrl(item.image);
   const productPath = buildPublicProductHref({ id: item.id }, item.storeSlug === DEFAULT_PUBLIC_STORE_SLUG ? null : item.storeSlug);
@@ -83,25 +84,26 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
    *
    * `offeredSizes` is the same function the product page's buy footer calls,
    * so the rungs, the whole piece and the minimum-order rule stay in step by
-   * construction. Stock is the one input the cart does not carry, and passing
-   * Infinity is honest about that.
+   * construction. The cart knows the pack limit even without a stock count.
    */
   const quotes = useMemo(
     () =>
       isTea
-        ? offeredSizes(item.pricePerGram, Number.POSITIVE_INFINITY, {
+        ? offeredSizes(item.pricePerGram, maximumGrams, {
             wholePieceGrams: item.wholePieceGrams,
             unitGrams: item.unitGrams,
           })
         : [],
-    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams],
+    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams],
   );
 
   const onPresetList = quotes.some(q => q.grams === packGrams);
   const otherIsLive = showOther || (isTea && !onPresetList);
 
   const minimumGrams = isTea ? minimumOrderGrams(item.unitGrams) : 1;
-  const setGrams = (grams: number) => onUpdateQuantity(lineKey, Math.min(9999, Math.max(minimumGrams, grams)));
+  const entered = Number(customGrams);
+  const validWeight = Number.isInteger(entered) && entered >= minimumGrams && entered <= maximumGrams;
+  const setGrams = (grams: number) => onUpdateQuantity(lineKey, Math.min(maximumGrams, Math.max(minimumGrams, grams)));
   const setPacks = (next: number) => onUpdatePacks(lineKey, Math.min(99, Math.max(1, next)));
 
   const meta = showVariant ? item.variant : item.type;
@@ -171,10 +173,9 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             onClick={() => { setCustomGrams(String(packGrams)); setShowOther(v => !v); }}
             aria-expanded={otherIsLive}
             aria-label="A different weight"
-            className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
+            className={`flex grow shrink-0 items-center justify-center min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
           >
-            <span className="font-body text-ui-13 leading-none">Other</span>
-            <span className="font-body text-ui-12 leading-none text-tea-text-sec">weight</span>
+            <span className="font-body text-ui-13 leading-none">Other weight</span>
           </button>
         </div>
       )}
@@ -189,19 +190,30 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 inputMode="numeric"
                 min={minimumGrams}
                 step={item.unitGrams ?? 1}
-                max={9999}
+                max={maximumGrams}
+                aria-invalid={!validWeight}
+                aria-describedby={!validWeight ? `weight-guide-${lineKey}` : undefined}
                 value={customGrams}
                 onChange={(e) => setCustomGrams(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
                 onBlur={() => {
-                  const value = Number.parseInt(customGrams, 10);
-                  const next = normalizeCartPackGrams(item, value);
+                  // A cleared or unfinished edit must not replace the existing order.
+                  if (!validWeight) {
+                    setCustomGrams(String(packGrams));
+                    return;
+                  }
+                  const next = normalizeCartPackGrams(item, entered);
                   setCustomGrams(String(next));
                   setGrams(next);
                 }}
                 className="num w-[72px] bg-transparent border border-tea-border text-ui-15 text-tea-text text-center py-1.5 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             </span>
+            {!validWeight && (
+              <span role="status" id={`weight-guide-${lineKey}`} className="font-body text-ui-13 text-tea-text-sec">
+                Enter {minimumGrams}–{maximumGrams} g in whole grams
+              </span>
+            )}
         </div>
       )}
 

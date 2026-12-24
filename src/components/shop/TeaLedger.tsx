@@ -9,6 +9,7 @@ import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
@@ -47,10 +48,10 @@ interface TeaLedgerProps {
   /** Puts the teacup under each price; the caller opens the tasting. */
   onTaste?: (item: InventoryItem) => void;
   /**
-   * False for a row that is not a tea the shop holds (an invoice line sold by
-   * name): it carries no Keep and no teacup, because neither could do anything.
+   * Multiple packs can have distinct row keys but share a shop product.
+   * A line sold by name alone has no product, so it has no Keep or teacup.
    */
-  actsOn?: (item: InventoryItem) => boolean;
+  productIdFor?: (item: InventoryItem) => string | null | undefined;
   /** How a row shows its tea's photo; absent, no row shows one. */
   photoLook?: TeaPhotoLook;
   /**
@@ -162,15 +163,13 @@ export function ShopTypeHead({ type, count, face, code, note: ownNote }: {
 }) {
   const note = ownNote === false ? undefined : TYPE_NOTES[type];
   const line = useRef<HTMLSpanElement>(null);
-  const head = useRef<HTMLDivElement>(null);
   const [held, setHeld] = useState(false);
   useEffect(() => {
-    if (!line.current || !head.current || typeof IntersectionObserver === 'undefined') return undefined;
-    const top = Math.ceil(parseFloat(getComputedStyle(head.current).top) || 0);
+    if (!line.current || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => setHeld(!entry.isIntersecting),
       // Open far below the screen, so the only way out is up, under the bar, even on a jump.
-      { rootMargin: `-${top + 1}px 0px 100000px 0px` },
+      { rootMargin: '0px 0px 100000px 0px' },
     );
     observer.observe(line.current);
     return () => observer.disconnect();
@@ -178,7 +177,7 @@ export function ShopTypeHead({ type, count, face, code, note: ownNote }: {
   return (
     <>
       <span ref={line} className="tea-ledger-head-line" aria-hidden="true" />
-      <div ref={head} data-held={held || undefined} className={`tea-ledger-head flex justify-between gap-4 ${face ? 'items-center' : 'items-baseline'}`}>
+      <div data-held={held || undefined} className={`tea-ledger-head flex justify-between gap-4 ${face ? 'items-center' : 'items-baseline'}`}>
         <div className={`tea-ledger-head-words flex min-w-0 gap-3 ${face ? 'items-center' : 'items-baseline'}`}>
           {face}
           <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">{type}</h2>
@@ -215,7 +214,7 @@ export function TeaLedger({
   weighOptionsFor,
   boughtFor,
   onTaste,
-  actsOn,
+  productIdFor,
   photoLook,
   shopList,
   inOrderFor,
@@ -225,21 +224,25 @@ export function TeaLedger({
   const squares = Boolean(shopList && view?.current === 'squares');
   const renderRow = (item: InventoryItem) => {
     const isFavorite = favoriteIds.has(item.id);
-    const acts = actsOn ? actsOn(item) : true;
+    const productId = productIdFor ? productIdFor(item) : item.id;
+    const acts = Boolean(productId);
+    const collectId = onToggleFavorite && productId ? productId : undefined;
     const linkOptions = weighOptionsFor?.(item);
     const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
     const stockG = item.stock_g ?? 0;
     const showType = activeType !== 'All' || specialFilter !== 'None';
     const soldOut = item.category === 'tea' && stockG <= 0;
 
-    const tastingCount = tastingCounts.get(item.id) || 0;
+    const tastingCount = productId ? tastingCounts.get(productId) ?? 0 : 0;
     /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
     const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
     const inOrder = inOrderFor?.(item) ?? null;
+    const solePackInOrder = item.exactPackPriceUsd != null && !!inOrder;
 
     const trailing = purchase ? (
       <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-        onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
+        onAddToCart={solePackInOrder ? undefined : onAddToCart}
+        onChooseAmount={solePackInOrder ? undefined : onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
         addWord={inOrder ? 'Add more' : undefined} lastOfStock={shopList} />
     ) : (
       <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
@@ -247,20 +250,21 @@ export function TeaLedger({
       </span>
     );
     if (squares) {
+      const chooseAmount = item.exactPackPriceUsd == null ? onChooseAmount : undefined;
       return (
         <TeaSquare
           key={item.id}
           item={item}
           saved={isFavorite}
           onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
-          collectId={acts && onToggleFavorite ? item.id : undefined}
+          collectId={collectId}
           onOpen={() => onOpenProduct(item)}
           inOrder={inOrder}
           bought={boughtFor?.(item)}
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
           priceWeight={priceWeight}
           formatPrice={formatPrice}
-          onAdd={onChooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          onAdd={solePackInOrder ? undefined : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
         />
       );
@@ -272,7 +276,7 @@ export function TeaLedger({
         showType={showType}
         saved={isFavorite}
         onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
-        collectId={acts && onToggleFavorite ? item.id : undefined}
+        collectId={collectId}
         onOpen={() => onOpenProduct(item)}
         tastingCount={tastingCount}
         bought={boughtFor?.(item)}
@@ -361,7 +365,7 @@ export function TeaLedger({
       })}
       {shopList && onEnd && teaCount > 0 && (
         <div className="tea-ledger-end">
-          <p className="tea-ledger-end-count">That is all {teaCount} {teaCount === 1 ? 'tea' : 'teas'}</p>
+          {teaCount > 1 && <p className="tea-ledger-end-count">That is all {teaCount} teas</p>}
           <button type="button" onClick={onEnd.go} className="tea-ledger-end-link">
             {onEnd.label} <span aria-hidden="true">&rarr;</span>
           </button>
@@ -521,10 +525,10 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             </span>
           </div>
           {inOrder && (
-            <p className="tea-ledger-in-order truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>
+            <p className="tea-ledger-in-order break-words text-balance font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>
           )}
           {bought && (
-            <p className="truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
+            <p className="tea-ledger-bought break-words text-balance font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
           )}
           {below}
         </div>
@@ -544,7 +548,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           </p>
         )}
 
-        <div className="ml-auto flex shrink-0 items-center">
+        <div className="tea-ledger-action ml-auto flex shrink-0 items-center">
           {trailing}
         </div>
       </div>
@@ -609,6 +613,7 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
   const photo = item.image || null;
   const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
   const quote = closed ? null : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
+  const fixedPack = item.exactPackPriceUsd != null;
   const stock = Math.floor(item.stock_g ?? 0);
   const amount = !quote ? '' : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
@@ -649,10 +654,12 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
       <div className="tea-square-buy">
         {quote ? (
           <>
-            <span className="tea-square-price">{formatPrice(quote.totalUsd)}</span>
+            <span className="tea-square-price">{fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
             <span className="tea-square-amount">{amount}</span>
             {onAdd && (
-              <button type="button" className="tea-square-add" aria-haspopup="dialog" aria-label={`Add ${item.name}: choose an amount`} onClick={() => onAdd(item, quote)}>
+              <button type="button" className="tea-square-add" aria-haspopup={fixedPack ? undefined : 'dialog'}
+                aria-label={fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
+                onClick={() => onAdd(item, quote)}>
                 {inOrder ? 'Add more' : 'Add'}
               </button>
             )}

@@ -2507,13 +2507,16 @@ input[type="number"]::-webkit-outer-spin-button {
    (Fine keyline, Adrian, 2026-12-23). */
 .alcove-order-btn {
   flex: 1;
-  min-width: 0;
+  /* Leave room for the whole label if staff actions need their own row. */
+  min-width: min(100%, calc(12 * var(--fs-button-caps)));
   min-height: var(--tap-min);
-  padding: 0 14px;
+  padding: 0 var(--btn-pad-x-quiet);
   display: flex;
+  flex-wrap: wrap;
+  align-content: center;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0 var(--space-2);
   font-family: var(--font-sans);
   background: var(--wash-lead);
   box-shadow: inset 0 0 0 var(--border-w) var(--key-strong);
@@ -2537,14 +2540,13 @@ input[type="number"]::-webkit-outer-spin-button {
 .alcove-order-amt {
   display: flex;
   align-items: baseline;
-  gap: 7px;
-  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-2);
   font-weight: 400;
   color: var(--tea-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 /* What the order costs. The one figure the reader is deciding about, so it
    outweighs both the verb beside it and the rate that follows it. */
@@ -2723,6 +2725,41 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+}
+
+/* Both the tea footer and the piece order can hold a list taller than the
+   card. Let those wrappers shrink. Only the rows scroll, keeping Add in reach. */
+.alcove-shell :has([id^="alcove-amounts-"]) {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-block-size: 0;
+}
+.alcove-shell > :has([id^="alcove-amounts-"]) {
+  max-block-size: calc(100% - var(--tap-min) - var(--space-4));
+}
+.alcove-shell [id^="alcove-amounts-"] {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  /* With the list open, the close button and amount share the top row. */
+  .alcove-shell > :has([id^="alcove-amounts-"]) { max-block-size: 100%; }
+  .alcove-shell [aria-controls^="alcove-amounts-"][aria-expanded="true"] {
+    margin-inline-start: var(--space-12);
+    inline-size: auto;
+  }
+  .alcove-shell .alcove-modal-backdrop:has(.alcove-amount-input) {
+    padding-block: var(--space-2) calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-2));
+  }
+  .alcove-shell .alcove-modal-panel:has(.alcove-amount-input) {
+    padding-block: var(--space-2);
+    max-block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .alcove-shell .alcove-modal-panel:has(.alcove-amount-input) > * { margin-block-end: var(--space-1); }
 }
 
 .alcove-fade-anchor {
@@ -3361,6 +3398,11 @@ input[type="number"]::-webkit-outer-spin-button {
 /* Tab can land on a control that the browser considers visible behind the bar.
    Public pages scroll the document. Manage scrolls its own page container. */
 @media (width < 1024px) {
+  /* A full page inside AnimatedRoutes can already reserve the space for
+     the bar. Count it once so short screens keep the last action in view. */
+  #main-content.pb-nav-gap-lg:has(> div:only-child > :is(.pb-nav, .pb-nav-gap, .pb-nav-gap-lg):only-child) {
+    padding-bottom: 0;
+  }
   html:has(.bottom-nav-bar), .scroll-pb-nav {
     scroll-padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-4));
   }
@@ -3664,6 +3706,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 @media (min-width: 640px) {
   .alcove-dock-add { padding: 0 22px; }
+}
+/* A single pack already in the cart is a confirmation. Keep its amount legible. */
+:is(.alcove-order-btn, .alcove-dock-add, .order-ledger__add):disabled[data-state="added"] {
+  opacity: 1;
+  cursor: default;
 }
 /* Nothing to the right of it, so it keeps itself off the edge. */
 .alcove-dock-add:last-child { margin-right: 10px; }
@@ -4638,17 +4685,20 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-save-tile-bare .tea-save-tile-action::before {
   display: none;
 }
-/* A type's heading stays under the shop bar (48px) while its teas pass, with
+/* A type's heading stays under the measured shop bar while its teas pass, with
    a solid ground only while it is held (Adrian, 2026-12-23). */
 .tea-ledger-group {
   position: relative;
   padding-top: var(--space-3);
-  scroll-margin-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
+  --tea-heading-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--shop-bar-h, var(--space-12)));
+  scroll-margin-top: var(--tea-heading-top);
 }
-.tea-ledger-head-line { position: absolute; inset: var(--space-3) 0 auto; border-top: var(--border-w) solid transparent; pointer-events: none; }
+/* The observed line moves with the sticky offset when the toolbar wraps.
+   Its bottom edge meets the viewport top as the heading touches the bar. */
+.tea-ledger-head-line { position: absolute; inset: calc(var(--space-3) - var(--tea-heading-top) - var(--border-w)) 0 auto; border-top: var(--border-w) solid transparent; pointer-events: none; }
 .tea-ledger-shop .tea-ledger-head {
   position: sticky;
-  top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
+  top: var(--tea-heading-top);
   z-index: 5;
   margin-inline: calc(-1 * var(--space-4));
   padding: var(--space-3) var(--space-4) var(--space-2);
@@ -4686,6 +4736,21 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   font-style: italic;
   letter-spacing: 0;
 }
+/* On narrow rows, let the order total use the space below the weight controls.
+   The tile and price still flank the name and place as they do before Add. */
+@container tea-row (width < 22rem) {
+  .tea-ledger-shop .tea-ledger-row-inner:has(.tea-ledger-in-order, .tea-ledger-bought) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: calc(var(--space-1) / 2);
+  }
+  .tea-ledger-shop .tea-ledger-identity:has(.tea-ledger-in-order, .tea-ledger-bought) {
+    display: contents;
+  }
+  .tea-ledger-shop .tea-ledger-row-inner > .tea-save-tile { grid-area: 1 / 1 / 3 / 2; }
+  .tea-ledger-shop .tea-ledger-row-inner > .tea-ledger-action { grid-area: 1 / 3 / 3 / 4; }
+  .tea-ledger-shop :is(.tea-ledger-in-order, .tea-ledger-bought) { grid-column: 2 / -1; }
+}
 /* A province that does not fit beside the mountain leaves the line whole,
    never as "Gua..." (Adrian, 2026-12-23). */
 .tea-ledger-shop .tea-ledger-place {
@@ -4711,7 +4776,15 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   letter-spacing: 0.02em;
 }
 .tea-ledger-shop .tea-ledger-row .tea-save-tile-action::before { display: none; }
-.tea-ledger-shop .tea-ledger-row .tea-save-tile-word { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); letter-spacing: 0; }
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-word {
+  font-size: calc(var(--fs-ui-14) * var(--display-small-scale));
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+}
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-word[data-long-word] {
+  font-size: calc(var(--fs-ui-11) * var(--display-small-scale));
+}
 .tea-save-tile-han { padding-top: var(--space-1); font-family: var(--font-brush); font-size: var(--fs-ui-17); letter-spacing: 0.04em; white-space: nowrap; color: var(--tea-gold-lt); }
 /* A tea that cannot be ordered steps back, its words kept to the price column. */
 .tea-ledger-shop .tea-ledger-closed {
@@ -4749,10 +4822,17 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-ledger-shop .tea-weigh-steps button {
   border-color: transparent;
 }
+/* Align Add and the steps at two tile widths, leaving more of a narrow
+   phone for the name. Longer amounts can widen the frame without clipping. */
+.tea-ledger-shop .tea-weigh {
+  inline-size: max-content;
+  min-inline-size: min(2 * var(--row-hold), 100vw / 3);
+}
 /* Add at the left and the price at the right edge, so prices read straight
    down the list; the steps beneath stand level (Adrian, 2026-12-23). */
 .tea-ledger-shop .tea-weigh-price {
   justify-content: space-between;
+  column-gap: var(--space-1);
   padding-inline: var(--space-2);
 }
 /* On the invoice or the order: the box stays lit until it is tapped off. */
@@ -4886,6 +4966,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   display: flex;
   align-items: center;
   justify-content: space-between;
+  column-gap: var(--space-1);
   min-width: 0;
   min-height: var(--space-8);
 }
@@ -4896,20 +4977,22 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   letter-spacing: 0.02em;
   color: var(--tea-gold-lt);
   font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 /* Keep is the shared save tile (hold for collections) set as one quiet word. */
 .tea-square-keep .tea-save-tile {
-  position: relative;
   width: auto;
   height: auto;
+  min-inline-size: var(--tap-min);
+  min-block-size: var(--tap-min);
   border: 0;
   background: none;
   overflow: visible;
 }
-.tea-square-keep .tea-save-tile::after { content: ''; position: absolute; inset: calc(var(--space-3) * -1) calc(var(--space-2) * -1); }
 .tea-square-keep .tea-save-tile-action {
   height: auto;
+  justify-content: flex-end;
   padding: 0;
   font-family: var(--font-display);
   font-style: italic;
@@ -4931,6 +5014,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   line-height: 1.12;
   color: var(--tea-text);
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .tea-square-name:hover { color: var(--tea-gold-lt); }
 .tea-square-place {
@@ -4960,9 +5044,11 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-square-status:empty { padding-top: 0; }
 /* One price, its amount beside it, and Add at the right edge, on a hairline. */
 .tea-square-buy {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  column-gap: var(--space-1);
   min-width: 0;
   margin-top: var(--space-2);
   padding-top: var(--space-1);
@@ -4979,22 +5065,20 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 }
 .tea-square-amount {
   min-width: 0;
-  /* Room below the line, or the hidden overflow cuts the foot off "50g". */
-  line-height: 1.5;
-  margin-block: -0.25em;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--fs-ui-13);
   color: var(--tea-text-sec);
   font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
 }
 .tea-square-add {
   display: inline-flex;
-  align-items: baseline;
-  padding-block: var(--space-4) var(--space-3);
+  align-items: center;
+  justify-content: flex-end;
+  min-inline-size: var(--tap-min);
+  min-block-size: var(--tap-min);
   margin-left: auto;
   font-family: var(--font-sans);
   font-size: var(--fs-ui-10);
@@ -5006,7 +5090,16 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   transition: color 160ms ease;
 }
 .tea-square-add:hover { color: var(--tea-text); }
-.tea-square-closed { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+/* Narrow cards give the quote its own line above the weight and action. */
+@container (width < 14rem) {
+  .tea-square-price { grid-column: 1 / -1; }
+  .tea-square-amount { grid-column: 1 / 3; }
+}
+@container (width < 10rem) {
+  .tea-square-add { text-transform: none; letter-spacing: normal; }
+  .tea-square-amount { font-size: var(--fs-ui-11); }
+}
+.tea-square-closed { grid-column: 1 / -1; display: inline-flex; align-items: center; min-height: var(--tap-min); }
 @media (min-width: 1024px) {
   .tea-square-name { font-size: var(--fs-ui-20); }
   .tea-square-place { font-size: var(--fs-ui-14); }
@@ -7550,27 +7643,27 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
      the total) under one quiet heading row (Adrian, 2026-12-17: the Hairline
      ledge mockup "looks much better"). */
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] {
-    --ledge-cols: 3.25rem minmax(0, 1fr) 3.5rem 3rem;
+    --ledge-cols: minmax(3.25rem, max-content) minmax(0, 1fr) 3.5rem 3rem;
     padding: 0 var(--ledge-pad);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
   /* The heading row is the list's plaque: a darker band, the name a size up (Adrian, 2026-12-17). */
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head {
-    display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem 3rem; align-items: center; column-gap: var(--space-3);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(3.5rem, max-content) 3rem; align-items: center; column-gap: var(--space-2);
     margin-inline: calc(-1 * var(--ledge-pad)); padding: var(--space-3) var(--ledge-pad);
     background: rgb(var(--tea-bg-rgb) / 0.45);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head + button { border-block-start: 0; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__title {
-    padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 0; overflow-wrap: anywhere; white-space: normal;
     font-size: var(--fs-ui-17); font-weight: var(--fw-medium); color: var(--tea-text);
   }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__col {
     font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--tea-text-dim); text-align: end; white-space: nowrap;
   }
-  /* A heading wider than its column grows leftward, so PER GRAM never runs into the currency. */
+  /* Align the rate to its numbers and reserve room for the entire heading. */
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__col { justify-self: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head > :last-child { justify-self: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button {

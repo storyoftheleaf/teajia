@@ -247,14 +247,14 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
 
   // An order asks for payment until the person has said the money is on its
   // way; after that it waits on the shop, not on them.
-  const owesNow = (order: { journey?: unknown; payment?: { claims_pending?: number } | null }) =>
-    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '') && !((order.payment?.claims_pending ?? 0) > 0);
-  const toPay = openOrders.filter(owesNow).length;
+  const payOrders = (orders.data?.orders ?? []).filter(order =>
+    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')
+    && !order.payment?.hold_expired && !((order.payment?.claims_pending ?? 0) > 0)
+  );
   const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
-  const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
+  const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay: payOrders.length, nextSeat: nextSeats[0] ?? null });
 
   // ── Needs you: every ask, with its buttons, before anything else ────────
-  const payOrders = (orders.data?.orders ?? []).filter(owesNow);
   const seatOffers = (needsYou.data?.seat_offers ?? []).map(offer => {
     const pass = `/event/${encodeURIComponent(offer.slug)}`;
     return (
@@ -269,16 +269,18 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const payAsks = payOrders.slice(0, 3).map(order => {
+  const payAsks = payOrders.map(order => {
     const path = `/account/orders/${encodeURIComponent(order.id)}`;
+    const partial = normalizeJourney(order.journey)?.stage === 'part_paid';
+    const total = formatOrderAmount(order.total_amount_usd, order.currency, rates ?? []);
     return (
       <LedgerAsk
         key={order.id}
         testId="ledger-ask-pay"
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
-        title={`Order ${order.invoice_number} to pay`}
-        meta={order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
-        amount={formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])}
+        title={partial ? `${order.invoice_number} · Part paid` : `Order ${order.invoice_number}`}
+        meta={!partial && order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
+        amount={partial ? `Total ${total}` : total}
         to={path}
         actions={[{ label: 'Pay', to: path, primary: true }]}
       />
@@ -507,7 +509,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`order-${order.id}`}
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
         title={`Order ${order.invoice_number}`}
-        meta={[order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
+        meta={order.payment?.hold_expired ? 'Stock hold expired' : [order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
         to={`/account/orders/${encodeURIComponent(order.id)}`}
       />
     )),
@@ -653,20 +655,20 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   return (
     <div className="mx-auto w-full max-w-[76rem] px-4 pb-12 lg:px-10" data-testid="your-table-ledger">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-tea-border pb-4 pt-8 lg:pt-12">
-        <button
-          type="button"
-          onClick={onAvatarClick}
-          className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tea-accent-sub focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold"
-          aria-label="Edit your photo"
-        >
-          {avatarDataUrl
-            ? <img src={avatarDataUrl} alt="" className="h-full w-full object-cover" />
-            : <span className="font-display text-ui-20 text-tea-gold">{displayName.charAt(0).toUpperCase()}</span>}
-        </button>
-        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="m-0 font-display text-ui-36 font-normal leading-none tracking-[0.01em] text-tea-text lg:text-ui-40">{displayName}</p>
-          {lead && <p className="m-0 font-display text-ui-22 italic leading-tight text-tea-gold-lt" data-testid="ledger-lead">{lead}</p>}
+        <div className="flex min-w-0 items-center gap-4">
+          <button
+            type="button"
+            onClick={onAvatarClick}
+            className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tea-accent-sub focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold"
+            aria-label="Edit your photo"
+          >
+            {avatarDataUrl
+              ? <img src={avatarDataUrl} alt="" className="h-full w-full object-cover" />
+              : <span className="font-display text-ui-20 text-tea-gold">{displayName.charAt(0).toUpperCase()}</span>}
+          </button>
+          <p className="m-0 truncate font-display text-ui-36 font-normal leading-none tracking-[0.01em] text-tea-text lg:text-ui-40" title={displayName}>{displayName}</p>
         </div>
+        {lead && <p className="m-0 min-w-0 text-balance font-display text-ui-22 italic leading-tight text-tea-gold-lt" data-testid="ledger-lead">{lead}</p>}
       </header>
 
       <nav className="border-b border-tea-border" aria-label="Add to your table" data-block="add">

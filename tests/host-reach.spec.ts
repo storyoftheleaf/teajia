@@ -84,6 +84,34 @@ async function openManage(page: Page) {
   return writes;
 }
 
+test('account confirmation keeps its icon beside the full name on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openManage(page);
+  await expect(page.getByRole('button', { name: /^Make admin$/i })).toBeVisible();
+  const name = 'Mountain Garden Tea Merchants and Independent Growers Cooperative';
+  const account = { id: 'sample', slug: 'sample', name, status: 'active', trust_tier: 'basic', member_count: 1, features: {} };
+  await page.route('**/api/platform/accounts', route => route.fulfill({ json: { accounts: [account] }, headers: cors }));
+  await page.goto('/admin/platform?tab=accounts');
+  await page.getByRole('button', { name: /Mountain Garden Tea/ }).click();
+  const action = page.getByRole('button', { name: /^Suspend /i });
+  await expect(action).toHaveText('Suspend account');
+  await page.evaluate(async () => { await document.fonts.ready; });
+  for (const label of ['Suspend account', `Suspend ${name}?`]) {
+    if (label !== 'Suspend account') await action.click(); // Arm once only.
+    await expect(action).toHaveText(label);
+    const layout = await action.evaluate(button => {
+      const icon = button.querySelector('svg')!.getBoundingClientRect();
+      const text = button.lastElementChild!.getBoundingClientRect();
+      const box = button.getBoundingClientRect();
+      return {
+        beside: icon.right < text.left && Math.abs(icon.top + icon.height / 2 - text.top - text.height / 2) < 2,
+        fits: box.right <= button.parentElement!.getBoundingClientRect().right + 1 && text.bottom <= box.bottom,
+      };
+    });
+    expect(layout).toEqual({ beside: true, fits: true });
+  }
+});
+
 test('Adrian sets a host’s reach to one of three plain choices, kept on the person', async ({ page }) => {
   test.slow();
   const writes = await openManage(page);

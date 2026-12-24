@@ -127,11 +127,12 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
   }, [tastingJournal]);
 
   const filterOptions = useMemo<[EventFilter, string][]>(() => {
+    if (!hasEventTastings && eventFilter === 'all') return [];
     const opts: [EventFilter, string][] = [['all', 'All']];
     if (hasEventTastings) opts.push(['event-only', 'Events']);
     opts.push(['no-events', 'Solo']);
     return opts;
-  }, [hasEventTastings]);
+  }, [hasEventTastings, eventFilter]);
 
   const fuseInstance = useMemo(() => new Fuse(tastingJournal, {
     keys: [
@@ -273,64 +274,68 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
         />
       )}
     </AnimatePresence>
-    <div className="mx-auto flex w-full max-w-3xl flex-col">
-      <div className="page-column">
-        <PageTop
-          back
-          title="Tasting journal"
-          className="!mb-4"
-          aside={kept > 0 && <span className="text-ui-12 text-tea-text-sec tabular-nums">{kept} {kept === 1 ? 'tea' : 'teas'}</span>}
-        />
-      </div>
+    <div className="page-column flex flex-col">
+      <PageTop
+        back
+        title="Tasting journal"
+        className="!mb-4"
+        aside={kept > 0 && <span className="text-ui-12 text-tea-text-sec tabular-nums">{kept} {kept === 1 ? 'tea' : 'teas'}</span>}
+      />
 
       {tastingJournal.length > 0 && (
-        <div className="px-4 pt-3 space-y-2 md:px-6">
-          {/* Search bar */}
-          <div className="relative">
-            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-tea-border pb-2">
+          <div className="relative min-w-0 flex-1 basis-52">
+            <Search size={13} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-sec pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
+              aria-label="Search teas and notes"
               placeholder="Search teas, notes…"
-              className="w-full bg-tea-surface/60 text-tea-text text-ui-13 rounded-xl pl-8 pr-8 py-2 outline-none placeholder:text-tea-text-dim focus:ring-1 focus:ring-tea-gold/40"
+              className="input-field min-h-tap pl-8 pr-11 text-ui-16"
             />
             {searchQuery && (
-              <button type="button" onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim hover:text-tea-text-sec transition-colors">
-                <X size={13} />
+              <button type="button" onClick={() => setSearchQuery('')} className="btn-icon absolute right-0 top-1/2 -translate-y-1/2" aria-label="Clear journal search">
+                <X aria-hidden="true" />
               </button>
             )}
           </div>
 
-          {/* Sort pills */}
-          <div className="flex items-center gap-1">
+          <div role="group" aria-label="Sort tastings" className="flex flex-wrap items-center gap-1">
             {(['recent', 'rating', 'type'] as const).map(mode => (
-              <button key={mode} onClick={() => setSortMode(mode)} className={sortMode === mode ? 'pill-active' : 'pill'}>
+              <button key={mode} type="button" onClick={() => setSortMode(mode)} aria-pressed={sortMode === mode} className="btn-chip">
                 {mode === 'recent' ? 'Recent' : mode === 'rating' ? 'Rating' : 'Type'}
               </button>
             ))}
           </div>
 
-          {/* Event filter + type filter */}
-          <div className="flex items-center gap-1.5 flex-wrap pb-2 border-b border-tea-border">
-            <Filter size={11} className="text-tea-text-dim shrink-0" />
-            <div className="flex gap-1 flex-wrap">
-              {filterOptions.map(([value, label]) => (
-                <button key={value} onClick={() => setEventFilter(value)} className={eventFilter === value ? 'pill-active' : 'pill'}>
-                  {label}
-                </button>
-              ))}
-              {uniqueTypes.map(t => (
-                <button key={t} onClick={() => setTypeFilter(typeFilter === t ? null : t)} className={typeFilter === t ? 'pill-active' : 'pill'}>
-                  {t}
-                </button>
-              ))}
+          {(filterOptions.length > 0 || uniqueTypes.length > 0) && (
+            <div role="group" aria-label="Filter tastings" className="flex min-w-0 items-start gap-2">
+              <span className="flex min-h-tap shrink-0 items-center"><Filter size={12} aria-hidden="true" className="text-tea-text-sec" /></span>
+              <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                {filterOptions.length > 0 && (
+                  <div role="group" aria-label="By occasion" className="flex flex-wrap gap-1">
+                    {filterOptions.map(([value, label]) => (
+                      <button key={value} type="button" onClick={() => setEventFilter(value)} aria-pressed={eventFilter === value} className="btn-chip">{label}</button>
+                    ))}
+                  </div>
+                )}
+                {uniqueTypes.length > 0 && (
+                  <div role="group" aria-label="By tea type" className="flex min-w-0 flex-wrap gap-1">
+                    {uniqueTypes.map(t => (
+                      <button key={t} type="button" onClick={() => setTypeFilter(typeFilter === t ? null : t)} aria-pressed={typeFilter === t} className="btn-chip max-w-full">
+                        <span className="truncate">{t}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 
-      <div className="flex-1 overflow-auto px-4 md:px-6 py-3 space-y-2">
+      <div className="flex-1 overflow-auto py-3 space-y-2">
         {/* Stats row */}
         {stats && (
           <div className="text-ui-11 text-tea-text-dim tabular-nums mb-1 px-0.5 font-feature-settings-tnum">
@@ -349,8 +354,8 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
         ) : filteredEntries.length === 0 ? (
           <div className="text-center py-12">
             <Filter size={24} className="mx-auto text-tea-text-dim/30 mb-3" />
-            <div className="text-sm text-tea-text-dim">No matching tastings</div>
-            <div className="text-xs text-tea-text-dim/60 mt-1">Try a different filter or search</div>
+            <div className="text-sm text-tea-text">No matching tastings</div>
+            <div className="text-ui-13 text-tea-text-sec mt-1">Try a different filter or search</div>
           </div>
         ) : (
           groupedEntries.map((group, gi) => (
@@ -448,13 +453,13 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
 
                           <div className="flex-1 min-w-0">
                             {/* Name row */}
-                            <div className="flex items-center gap-2 mb-0.5">
+                            <div className="flex min-w-0 items-center gap-2 mb-0.5">
                               {onOrderTea && entry.productId && !entry.productId.startsWith('member-tea:') ? (
                                 <Button variant="plain" type="button"
                                   onClick={() => onOrderTea(entry.productId)}
-                                  className="pointer-events-auto tap-target group/tealink justify-start gap-1 text-sm font-serif text-tea-text hover:underline focus-visible:underline text-left"
+                                  className="pointer-events-auto tap-target group/tealink max-w-full justify-start gap-1 text-sm font-serif text-tea-text hover:underline focus-visible:underline text-left"
                                 >
-                                  <span className="truncate">{entry.productName}</span>
+                                  <span className="line-clamp-2 break-words">{entry.productName}</span>
                                   <span
                                     aria-hidden="true"
                                     className="text-ui-10 text-tea-gold-lt shrink-0 transition-all duration-200 ease-out lg:opacity-0 lg:-translate-x-1 lg:group-hover/tealink:opacity-100 lg:group-hover/tealink:translate-x-0 lg:group-focus-visible/tealink:opacity-100 lg:group-focus-visible/tealink:translate-x-0"
@@ -464,10 +469,8 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                                   </span>
                                 </Button>
                               ) : (
-                                <span className="text-sm font-serif text-tea-text truncate">{entry.productName}</span>
+                                <span className="text-sm font-serif text-tea-text line-clamp-2 break-words">{entry.productName}</span>
                               )}
-                              {entry.productType && <span className="text-ui-9 text-tea-text-sec shrink-0">{entry.productType}</span>}
-                              {noteData.mood && <span className="text-ui-9 text-tea-text-sec italic shrink-0">{noteData.mood}</span>}
                             </div>
 
                             {/* Impression */}
@@ -478,8 +481,10 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                             )}
 
                             {/* Date + rating + huiGan + tastings count row */}
-                            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                              <span className="text-ui-10 text-tea-text-sec">{formatRelativeDate(entry.note.updatedAt || entry.createdAt)}</span>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ui-12 text-tea-text-sec">
+                              <span>{formatRelativeDate(entry.note.updatedAt || entry.createdAt)}</span>
+                              {entry.productType && <span className="break-words">{entry.productType}</span>}
+                              {noteData.mood && <span className="break-words italic">{noteData.mood}</span>}
                               {tastingsCount > 1 && (
                                 <span className="text-ui-9 text-tea-text-sec">{tastingsCount} tastings</span>
                               )}

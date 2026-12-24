@@ -819,6 +819,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         name={order.customer_name || 'No name'}
         after={order.invoice_number}
         afterIsFigure
+        wrapReference
         noteOneLine
         note={<>
           {line.map((word, index) => <React.Fragment key={word}>{index > 0 && <Dot />}{word}</React.Fragment>)}

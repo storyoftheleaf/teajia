@@ -6,6 +6,33 @@ test.describe('Curate responsive preservation', () => {
   test.beforeEach(async ({ page }) => { await installCompassHarness(page); });
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('fair capture gives each kind one unbroken name inside its tap target', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/admin/compass/fair');
+    const words = page.getByTestId('fair-kinds').locator('label span:last-child');
+    await expect(words).toHaveCount(12);
+    for (const [width, height] of [[320, 640], [390, 844], [667, 320], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => document.fonts.ready);
+      const first = page.getByText('Card first, then each bag', { exact: true });
+      expect(await first.evaluate(node => {
+        const line = document.createRange();
+        line.selectNodeContents(node);
+        return line.getClientRects().length;
+      })).toBe(1);
+      expect(await words.evaluateAll(labels => labels.flatMap(label => {
+        const word = label.getBoundingClientRect();
+        const tile = label.parentElement!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        return range.getClientRects().length === 1 && word.left > tile.left && word.right < tile.right
+          && tile.width >= 44 && tile.height >= 44 ? [] : [label.textContent];
+      }))).toEqual([]);
+      await expect(page.getByTestId('fair-bag')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId('fair-next-bag').locator('..').getByText('Not sure')).toBeInViewport({ ratio: 1 });
+    }
+  });
+
   test('fair capture lets a keyboard user choose and retain the next bag kind', async ({ page }) => {
     let respond!: () => void;
     const held = new Promise<void>(resolve => { respond = resolve; });

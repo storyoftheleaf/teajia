@@ -72,6 +72,16 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
     },
   });
 
+  const changeContact = (clear: boolean) => {
+    if (confirmMutation.isPending) return;
+    if (clear) setContact('');
+    setCompletionError('');
+    setCodeDigits(['', '', '', '', '', '']);
+    confirmMutation.reset();
+    requestMutation.reset();
+    setStep('contact');
+  };
+
   const handleCodeInput = (idx: number, val: string) => {
     const digit = val.replace(/\D/g, '').slice(-1);
     const next = [...codeDigits];
@@ -91,6 +101,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
   };
 
   const handleCodePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    if (confirmMutation.isPending) return;
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
     e.preventDefault();
@@ -127,7 +138,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
 
       <div
         ref={sheetRef}
-        className="absolute bottom-0 left-0 right-0 md:relative md:bottom-auto md:left-auto md:right-auto md:w-full md:max-w-md bg-tea-surface border-t border-tea-border md:border md:border-tea-border rounded-t-xl md:rounded-xl shadow-2xl overflow-hidden flex flex-col"
+        className="absolute bottom-0 left-0 right-0 md:relative md:bottom-auto md:left-auto md:right-auto md:w-full md:max-w-md bg-tea-surface border-t border-tea-border md:border md:border-tea-border rounded-t-xl md:rounded-xl shadow-2xl max-h-dvh overflow-hidden flex flex-col"
         style={{ transform: `translateY(${dragY}px)` }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -143,7 +154,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
         </div>
 
         {/* Header, close X top-LEFT (§15) */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-tea-border">
+        <div className="flex shrink-0 items-center gap-3 px-5 py-4 border-b border-tea-border">
           <button
             onClick={onClose}
             className="tap-target shrink-0 p-1.5 -ml-1.5 text-tea-text-sec hover:text-tea-text transition-colors"
@@ -154,26 +165,17 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
           <h2 className="h3 flex-1 truncate">Verify identity</h2>
         </div>
 
-        <div className="px-5 py-5 space-y-5">
+        <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 scroll-pb-nav sm:px-5 sm:py-5">
           {/* Stepper eyebrow */}
           <p className="label-caps text-tea-text-dim">
             Step {currentStepNumber} of {TOTAL_STEPS}
           </p>
 
-          <p className="body-light">
-            Enter your email {purposeLabel}. We'll send a short code.
-          </p>
-
           {step === 'contact' && (
             <div key="step-contact" className="space-y-4 verify-step-enter">
-              {/* Delivery method */}
-              <div className="flex gap-6 border-b border-tea-border">
-                <div className="relative -mb-px pb-2 pt-1 text-tea-text" aria-label="Delivery method: Email">
-                  <span className="text-ui-12 font-semibold">Email</span>
-                  <span className="absolute left-0 right-0 -bottom-px h-px bg-tea-gold" />
-                </div>
-              </div>
-
+              <p className="body-light">
+                Enter your email {purposeLabel}. We'll send a short code.
+              </p>
               <div>
                 <label className="label-caps block mb-2" htmlFor="verify-contact">
                   Email address
@@ -202,7 +204,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3 py-2 text-xs font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="btn-quiet"
                 >
                   Cancel
                 </button>
@@ -210,7 +212,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                   type="button"
                   disabled={!isContactValid || requestMutation.isPending}
                   onClick={() => requestMutation.mutate()}
-                  className="btn-primary btn-primary-lg min-w-[140px]"
+                  className="btn-primary btn-lg"
                 >
                   {requestMutation.isPending ? (
                     <span className="w-4 h-4 border-2 border-tea-bg/40 border-t-tea-bg rounded-full animate-spin" />
@@ -225,22 +227,23 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
           {step === 'code' && (
             <div key="step-code" className="space-y-4 verify-step-enter">
               <p className="body-light">
-                Code sent to <span className="text-tea-text">{contact}</span>.
+                Code sent to <span className="break-words text-tea-text">{contact}</span>.
                 <button
                   type="button"
-                  onClick={() => { setCompletionError(''); setStep('contact'); }}
-                  className="ml-2 text-tea-gold hover:text-tea-text transition-colors font-semibold"
+                  disabled={confirmMutation.isPending}
+                  onClick={() => changeContact(false)}
+                  className="btn-quiet ml-1"
                 >
                   Change
                 </button>
               </p>
 
               {/* 6-digit code inputs */}
-              <fieldset className="border-0 p-0 m-0">
+              <fieldset className="m-0 min-w-0 border-0 p-0">
                 <legend className="label-caps block mb-3">
                   Verification code
                 </legend>
-                <div className="flex gap-2 justify-center">
+                <div className="flex justify-center gap-1 min-[360px]:gap-2">
                   {codeDigits.map((digit, idx) => (
                     <input
                       key={idx}
@@ -252,8 +255,9 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                       onChange={(e) => handleCodeInput(idx, e.target.value)}
                       onKeyDown={(e) => handleCodeKeyDown(idx, e)}
                       onPaste={handleCodePaste}
+                      readOnly={confirmMutation.isPending}
                       aria-invalid={confirmMutation.isError || undefined}
-                      className="w-11 h-14 text-center bg-tea-bg border border-tea-border rounded-md text-tea-text text-ui-20 focus:outline-none focus:border-tea-gold transition-colors"
+                      className="h-14 w-11 min-w-0 text-center bg-tea-bg border border-tea-border rounded-md text-tea-text text-ui-20 focus:outline-none focus:border-tea-gold transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
                       autoFocus={idx === 0}
                       aria-label={`Code digit ${idx + 1}`}
@@ -273,14 +277,8 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                   <p className="text-ui-12 text-tea-text-sec">{completionError}</p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setCompletionError('');
-                      setContact('');
-                      setCodeDigits(['', '', '', '', '', '']);
-                      confirmMutation.reset();
-                      requestMutation.reset();
-                      setStep('contact');
-                    }}
+                    disabled={confirmMutation.isPending}
+                    onClick={() => changeContact(true)}
                     className="mt-3 min-h-tap px-3 text-ui-13 font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
                   >
                     Try another email
@@ -293,7 +291,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3 py-2 text-xs font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="btn-quiet"
                 >
                   Cancel
                 </button>
@@ -301,7 +299,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                   type="button"
                   disabled={!isCodeComplete || confirmMutation.isPending}
                   onClick={() => confirmMutation.mutate(undefined)}
-                  className="btn-primary btn-primary-lg min-w-[140px]"
+                  className="btn-primary btn-lg"
                 >
                   {confirmMutation.isPending ? (
                     <span className="w-4 h-4 border-2 border-tea-bg/40 border-t-tea-bg rounded-full animate-spin" />

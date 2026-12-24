@@ -33,6 +33,24 @@ async function stubApp(page: Page) {
 
 test.use({ viewport: { width: 390, height: 844 } });
 
+test('narrow tables keep the session name and place legible next to its date', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await stubApp(page);
+  const title = 'Spring Tea Session at the Garden House';
+  const place = 'The garden in the west courtyard';
+  await page.route(calendarAPI, route => route.fulfill({ json: [{ ...event, title, area_hint: place }] }));
+  await page.goto('/events');
+  const session = page.getByRole('button', { name: new RegExp(title) });
+  await expect(session).toContainText('Full');
+  for (const text of [title, place]) {
+    const line = session.getByText(text, { exact: true });
+    await expect(line).toBeVisible();
+    expect(await line.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+  }
+  await session.click();
+  await expect(page).toHaveURL(`/event/${event.slug}`);
+});
+
 test('the calendar shows loading, failure and recovered sessions as distinct states', async ({ page }, testInfo) => {
   await stubApp(page);
   let reads = 0;

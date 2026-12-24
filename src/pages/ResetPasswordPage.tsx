@@ -1,150 +1,100 @@
-import React, { useState } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { api } from '../lib/api';
-import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
+import { api, ApiError } from '../lib/api';
+import { passwordProblem, PASSWORD_HINT } from '../../shared/passwordStrength';
 import { authPagePath } from '../lib/authNavigation';
-import { Icons } from '../components/Icons';
+import { PasswordRecovery } from '../components/auth/PasswordRecovery';
+import { Button } from '../components/shared/Button';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
+import { useHeldTitle } from '../hooks/useHeldTitle';
 
-const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
-const labelClass = "block label-caps text-tea-text-sec mb-1.5";
+const inputClass = 'input-field min-h-tap px-3 py-2 text-ui-16';
+const labelClass = `${TYPOGRAPHY_CLASSES.label} mb-1 block text-tea-text-sec`;
+type Problem = { message: string; field?: 'password' | 'confirmation' };
 
-const ResetPasswordPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
+export default function ResetPasswordPage() {
+  useHeldTitle('Reset password · Teajia');
+  const [search] = useSearchParams();
+  const token = search.get('token') ?? '';
+  // A fresh link must not inherit the old one's refusal, password or confirmation.
+  return <ResetForm key={token} token={token} returnTo={search.get('returnTo')} />;
+}
+
+function ResetForm({ token, returnTo }: { token: string; returnTo: string | null }) {
   const navigate = useNavigate();
-  const token = searchParams.get('token') || '';
+  const [status, setStatus] = useState<'ready' | 'saving' | 'expired' | 'done'>('ready');
+  const [error, setError] = useState<Problem | null>(null);
+  const inFlight = useRef(false);
+  const loading = status === 'saving';
 
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-
-    if (!token) {
-      setError('Invalid reset link. Please request a new one from your administrator.');
-      return;
-    }
-    const weak = passwordProblem(newPassword);
-    if (weak) {
-      setError(weak);
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError('Passwords do not match.');
-      return;
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlight.current || !token) return;
+    const fields = new FormData(event.currentTarget);
+    const password = String(fields.get('password') ?? '');
+    const weak = passwordProblem(password);
+    if (weak) return setError({ message: weak, field: 'password' });
+    if (password !== fields.get('confirmation')) {
+      return setError({ message: 'Passwords do not match.', field: 'confirmation' });
     }
 
-    setLoading(true);
+    setError(null);
+    setStatus('saving');
+    inFlight.current = true;
     try {
-      await api.auth.resetPassword(token, newPassword);
-      setSuccess(true);
-    } catch (err: any) {
-      setError(err.message || 'Failed to reset password. The link may be expired.');
+      await api.auth.resetPassword(token, password);
+      setStatus('done');
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 400 && err.message === 'Invalid or expired reset token') {
+        setStatus('expired');
+        return;
+      }
+      setStatus('ready');
+      setError({
+        message: err instanceof Error ? err.message : 'Could not reset your password. Try again.',
+        field: err instanceof ApiError && err.data?.code === 'weak_password' ? 'password' : undefined,
+      });
     } finally {
-      setLoading(false);
+      inFlight.current = false;
     }
-  };
-
-  if (!token) {
-    return (
-      <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap">
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-tea-error/10 flex items-center justify-center mx-auto mb-5">
-            <Icons.AlertCircle className="w-6 h-6 text-tea-error" />
-          </div>
-          <h1 className="h2">Invalid reset link</h1>
-          <p className="subtitle mt-2">
-            This password reset link is missing or invalid. Please contact your administrator for a new link.
-          </p>
-        </div>
-        <button
-          onClick={() => navigate('/')}
-          className="btn-primary btn-primary-lg w-full"
-        >
-          Go home
-        </button>
-      </div>
-    );
   }
 
-  if (success) {
-    return (
-      <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap">
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-tea-gold/10 flex items-center justify-center mx-auto mb-5">
-            <Icons.Check className="w-7 h-7 text-tea-gold" />
-          </div>
-          <h1 className="h2">Password reset</h1>
-          <p className="subtitle mt-2">
-            Your password has been updated. You can now sign in with your new password.
-          </p>
-        </div>
-        <button
-          onClick={() => navigate(authPagePath('signin', searchParams.get('returnTo')))}
-          className="btn-primary btn-primary-lg w-full"
-        >
-          Go to Sign In
-        </button>
-      </div>
-    );
-  }
-
+  const recovery = !token || status === 'expired';
   return (
-    <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap">
-      <div className="text-center mb-8">
-        <h1 className="h2">Reset password</h1>
-        <p className="subtitle mt-2">Choose a new password for your account.</p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className={labelClass}>New password</label>
-          <input
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            className={inputClass}
-            placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`}
-            required
-            autoFocus
-          />
-          <p className="text-ui-12 text-tea-text-dim mt-1">{PASSWORD_HINT}</p>
-        </div>
-        <div>
-          <label className={labelClass}>Confirm new password</label>
-          <input
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className={inputClass}
-            required
-          />
-        </div>
-
-        {error && (
-          <div className="flex items-start gap-2 p-3 rounded-md bg-tea-error/5 border border-tea-error/20">
-            <Icons.AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-tea-error" />
-            <span className="text-ui-12 text-tea-error">{error}</span>
+    <div className="auth-page mx-auto w-full max-w-sm px-5 pt-6 pb-nav-gap sm:pt-10">
+      <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>{status === 'done' ? 'Password reset' : 'Reset password'}</h1>
+      {recovery ? (
+        <PasswordRecovery onHome={() => navigate('/')}>
+          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 text-balance text-tea-text-sec`} role={status === 'expired' ? 'alert' : undefined}>
+            {status === 'expired' ? 'This link no longer works. Request a new one by email.' : 'Request a new link by email.'}
+          </p>
+        </PasswordRecovery>
+      ) : status === 'done' ? (
+        <>
+          <p role="status" className={`${TYPOGRAPHY_CLASSES.bodyLight} mb-5 mt-1 text-tea-text-sec`}>You can now sign in with your new password.</p>
+          <Button type="button" fullWidth onClick={() => navigate(authPagePath('signin', returnTo))}>Go to Sign In</Button>
+        </>
+      ) : (
+        <form onSubmit={submit} className="mt-5 space-y-4" aria-busy={loading} onInput={() => setError(null)}>
+          <div>
+            <label htmlFor="reset-password" className={labelClass}>New password</label>
+            <input id="reset-password" type="password" name="password" autoComplete="new-password"
+              className={inputClass} required autoFocus readOnly={loading}
+              aria-invalid={error?.field === 'password'}
+              aria-describedby={error?.field === 'password' ? 'reset-error' : 'reset-hint'} />
+            <p id="reset-hint" className="mt-1 text-ui-13 text-tea-text-sec">{PASSWORD_HINT}</p>
           </div>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="btn-primary btn-primary-lg w-full"
-        >
-          {loading ? (
-            <div className="w-4 h-4 border-2 border-tea-bg/30 border-t-tea-bg rounded-full animate-spin" />
-          ) : (
-            'Reset Password'
-          )}
-        </button>
-      </form>
+          <div>
+            <label htmlFor="reset-confirm" className={labelClass}>Confirm new password</label>
+            <input id="reset-confirm" type="password" name="confirmation" autoComplete="new-password"
+              className={inputClass} required readOnly={loading}
+              aria-invalid={error?.field === 'confirmation'}
+              aria-describedby={error?.field === 'confirmation' ? 'reset-error' : undefined} />
+          </div>
+          {error && <p id="reset-error" role="alert" className="text-ui-13 text-tea-error">{error.message}</p>}
+          <Button type="submit" disabled={loading} fullWidth>{loading ? 'Resetting…' : 'Reset password'}</Button>
+        </form>
+      )}
     </div>
   );
-};
-
-export default ResetPasswordPage;
+}

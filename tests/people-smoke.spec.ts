@@ -116,6 +116,36 @@ test('contributors directory page renders the list', async ({ page }) => {
   await page.screenshot({ path: 'test-results/people-index.png', fullPage: true });
 });
 
+test('the profile footer and final directory card stay reachable at the end in landscape', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const person = { ...profileFixture, pull_quotes: [] };
+  await page.route('**/api/people/publishing-fixture', route => route.fulfill({ json: person }));
+  await page.route('**/api/people', route => route.fulfill({ json: { contributors: [person] } }));
+  const scrollToEnd = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+  });
+
+  await page.goto('/people/publishing-fixture');
+  const footer = page.getByTestId('creator-profile').locator('footer');
+  const allPeople = footer.getByRole('link', { name: 'All people', exact: true });
+  await expect(allPeople).toHaveAttribute('href', '/people');
+  await scrollToEnd();
+  // Check every rendered action before a click can scroll it clear of the sticky header.
+  await expect.poll(() => footer.evaluate(el => Array.from(el.querySelectorAll('a, button')).every(action => {
+    const { left, width, top, bottom } = action.getBoundingClientRect();
+    return [top + 2, bottom - 2].every(y => action.contains(document.elementFromPoint(left + width / 2, y)));
+  }))).toBe(true);
+
+  await allPeople.click();
+  const card = page.getByTestId('people-card');
+  await expect(card).toHaveAttribute('href', '/people/publishing-fixture');
+  await scrollToEnd();
+  await expect(card).toBeInViewport({ ratio: 0.5 });
+  await expect(page.getByTestId('people-directory').locator('footer')).toBeInViewport({ ratio: 1 });
+});
+
 // A Read story features whoever it links on /people, with no tagging by hand
 // (scripts/read-story-people.mjs), and Contact sits beside Pay at the top so
 // nobody scrolls to reach them (Adrian, 2026-09-29). It opens at his OLD address,

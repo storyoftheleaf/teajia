@@ -74,18 +74,15 @@ export const CartToast: React.FC<CartToastProps> = ({
 
   const isAdded = tone === 'added';
 
-  /* The reading half: what happened, then what it happened to. The size sits
-     on the name's own line as a middle dot, the way the shop writes a tea's
-     details everywhere else, rather than as a second line the band would have
-     to grow for. */
+  // Keep the amount with the action so even a long tea name leaves it visible.
   const reading = (
     <span className="min-w-0">
       <span className={`block ${MICRO_LABEL} text-tea-text-dim`}>
         {isAdded ? 'Added' : 'Unavailable'}
+        {detail && <span className="whitespace-nowrap normal-case tracking-normal text-ui-12 text-tea-text-sec"> · {detail}</span>}
       </span>
       <span className="mt-[3px] block truncate font-display text-ui-15 text-tea-text">
         {itemName}
-        {detail && <span className="text-tea-text-sec"> · {detail}</span>}
       </span>
     </span>
   );
@@ -113,7 +110,7 @@ export const CartToast: React.FC<CartToastProps> = ({
               <button
                 type="button"
                 onClick={onViewCart}
-                className="flex min-w-0 flex-1 items-center justify-between gap-4 py-2.5 pl-4 pr-3 text-left transition-colors hover:bg-tea-gold/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
+                className="flex min-w-0 flex-1 items-center justify-between gap-2 py-2.5 pl-4 pr-3 text-left transition-colors hover:bg-tea-gold/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
                 aria-label={`Added ${itemName}${detail ? `, ${detail}` : ''}. Open order with ${cartCount} ${cartCount === 1 ? 'item' : 'items'}.`}
               >
                 {reading}

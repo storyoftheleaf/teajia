@@ -135,7 +135,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
             <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
-            <CapsTabs ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
+            <CapsTabs compact ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
             {countUnavailable && (
               <Button
                 variant="plain"
@@ -398,7 +398,7 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
   const group: InquirySlot['group'] = ({ open, shown, toggle }) => (
     <>
       <GroupHead id="waiting-inquiries" label="Inquiries" count={accountReady && isError ? '(?)' : inquiries.length > 0 ? inquiries.length : undefined}>
-        <CapsTabs ariaLabel="Inquiries by status" active={filter} onChange={setFilter} tabs={INQUIRY_FILTERS} />
+        <CapsTabs compact ariaLabel="Inquiries by status" active={filter} onChange={setFilter} tabs={INQUIRY_FILTERS} />
       </GroupHead>
 
       {accountReady && isLoading && (
@@ -440,7 +440,8 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
             name={inq.name}
             after={inq.source && inq.source !== 'cart' ? inq.source : undefined}
             note={convertedInvoiceId ? 'Turned into an order' : summary}
-            noteOneLine
+            noteOneLine={!convertedInvoiceId}
+            pressUnder
             figure={inq.total_usd != null && Number(inq.total_usd) > 0 ? <Figure>${Number(inq.total_usd).toFixed(2)}</Figure> : undefined}
             state={inq.status === 'new' ? <Waits>{STATUS_LABELS[inq.status]}</Waits> : <Settled dim={inq.status === 'closed'}>{STATUS_LABELS[inq.status] ?? inq.status}</Settled>}
             press={convertedInvoiceId ? <ActionWord onClick={() => openOrder(convertedInvoiceId)}>Open order</ActionWord> : undefined}

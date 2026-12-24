@@ -25,20 +25,19 @@ const MEMBERSHIPS = [
   { account_id: 'acct-second', account_name: 'Second Table', role: 'member', slug: 'second-table', bundles: [] },
 ];
 
-const token = fakeJWT({
-  sub: 'reader', email: 'reader@example.test', name: 'Mei Reader', role: 'member',
-  exp: Math.floor(Date.now() / 1000) + 86_400,
-  active_account_id: 'acct-home',
-  memberships: MEMBERSHIPS,
-});
-
 type State = {
   shares: Record<string, 'private' | 'page' | 'offered'>;
   shareWrites: Array<{ productId: string; share_state: string }>;
   shareReads: number;
 };
 
-async function prepare(page: Page, size: { width: number; height: number }, { signedIn = true } = {}) {
+async function prepare(page: Page, size: { width: number; height: number }, { signedIn = true, name = 'Mei Reader', memberships = MEMBERSHIPS } = {}) {
+  const token = fakeJWT({
+    sub: 'reader', email: 'reader@example.test', name, role: 'member',
+    exp: Math.floor(Date.now() / 1000) + 86_400,
+    active_account_id: 'acct-home',
+    memberships,
+  });
   await page.setViewportSize({ width: size.width, height: size.height });
   const state: State = { shares: { 'tea-shared': 'page' }, shareWrites: [], shareReads: 0 };
   if (signedIn) {
@@ -58,14 +57,14 @@ async function prepare(page: Page, size: { width: number; height: number }, { si
         } }));
         sessionStorage.setItem('your-table-seeded', '1');
       }
-    }, { value: token, memberships: MEMBERSHIPS });
+    }, { value: token, memberships });
   }
   await page.route('**/api/**', async route => {
     const request = route.request();
     const { pathname } = new URL(request.url());
     const method = request.method();
     if (pathname === '/api/auth/refresh') return route.fulfill({ json: { token } });
-    if (pathname === '/api/auth/me') return route.fulfill({ json: { id: 'reader', email: 'reader@example.test', name: 'Mei Reader', role: 'member' } });
+    if (pathname === '/api/auth/me') return route.fulfill({ json: { id: 'reader', email: 'reader@example.test', name, role: 'member' } });
     if (pathname === '/api/family/tasting-shares') {
       state.shareReads += 1;
       if (!pageOpen) return route.fulfill({ status: 404, json: { error: 'Not found' } });
@@ -191,6 +190,61 @@ test.describe('Your Table as a page, open', () => {
       await noSideScroll(page);
     });
   }
+
+  test('Your Table keeps the member and orders identifiable on a small phone and on desktop', async ({ page }) => {
+    const name = 'Mei Reader with a very long family name';
+    await prepare(page, { width: 320, height: 640 }, { name });
+    await page.route('**/api/me/hosting', route => route.fulfill({ json: { doors: ['request'] } }));
+    const numbers = ['TJ-00011', 'L5-GUEST-2', 'L5-GUEST-3', 'L5-GUEST-4'];
+    const orders = ['TJ-00012', 'HOLD-ENDED', ...numbers, 'REPORTED'].map((invoice_number, i) => ({
+      id: String(i), invoice_number, created_at: '2026-12-18', line_items_count: 1, currency: 'USD', total_amount_usd: 50,
+      payment: invoice_number === 'HOLD-ENDED' ? { hold_expired: true } : invoice_number === 'REPORTED' ? { claims_pending: 1 }
+        : invoice_number === 'TJ-00011' ? { outstanding_usd: 30 } : null,
+      journey: invoice_number === 'TJ-00011' ? { stage: 'part_paid', label: 'Part paid' }
+        : i ? { stage: 'awaiting_payment', label: 'Awaiting payment' } : { stage: 'paid', label: 'Paid in full' },
+    }));
+    await page.route('**/api/me/orders', route => route.fulfill({ json: { orders } }));
+    await page.goto('/account');
+    const ledger = page.getByTestId('your-table-ledger');
+    await expect(ledger.getByTestId('ledger-lead')).toHaveText('four orders are waiting for your payment.');
+    const asks = ledger.getByTestId('ledger-ask-pay');
+    await expect(asks).toHaveCount(numbers.length);
+    await expect(ledger.getByText('Stock hold expired', { exact: true })).toBeVisible();
+    await expect(asks.first()).toContainText('Part paid');
+    await expect(asks.first()).toContainText('Total $50.00');
+    const doors = ledger.getByRole('navigation', { name: 'Add to your table' }).locator('a, button');
+    await expect(doors).toHaveCount(4);
+
+    for (const size of [{ width: 320, height: 640 }, ...SIZES]) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.evaluate(() => document.fonts.ready);
+      const avatar = (await ledger.getByRole('button', { name: 'Edit your photo' }).boundingBox())!;
+      const label = (await ledger.getByText(name).boundingBox())!;
+      expect(avatar.x + avatar.width).toBeLessThan(label.x);
+      expect(Math.abs(avatar.y + avatar.height / 2 - label.y - label.height / 2)).toBeLessThan(1);
+      const tops = await doors.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+      expect(tops[0]).toBe(tops[1]);
+      expect(tops[2]).toBe(tops[3]);
+      if (size.width >= 390) expect(tops[0]).toBe(tops[3]);
+      const total = asks.first().getByText('Total $50.00', { exact: true });
+      await expect(total).toBeVisible();
+      expect(await total.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      for (const [i, number] of numbers.entries()) {
+        const title = asks.nth(i).getByText(number, { exact: false });
+        await expect(title).toBeVisible();
+        expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+      await noSideScroll(page);
+    }
+  });
+
+  test('the switcher does not report a failed search before a member has more tables', async ({ page }) => {
+    await prepare(page, SIZES[0], { memberships: [] });
+    await page.goto('/account/tea-houses');
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await expect(page.getByText(/No locations match|All Locations \(0\)/)).toHaveCount(0);
+    await expect(page.getByPlaceholder(/search locations/i)).toHaveCount(0);
+  });
 
   test('signed out, /account is the reader view as a page', async ({ page }) => {
     await prepare(page, SIZES[0], { signedIn: false });

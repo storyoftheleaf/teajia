@@ -1,5 +1,5 @@
 import type { InventoryItem } from '../types';
-import { minimumOrderGrams, quoteGrams, sellUnitOf, snapToUnit, TEA_PRICING, wholePieceOf } from './teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf, snapToUnit, TEA_PRICING, wholePieceOf } from './teaPricing';
 
 export const ORDERS_PAUSED_MESSAGE = 'Ordering is paused while we count this tea.';
 
@@ -7,7 +7,6 @@ export const ORDERS_PAUSED_MESSAGE = 'Ordering is paused while we count this tea
 export function teaPurchaseQuote(item: InventoryItem, preferredGrams = 50) {
   if (item.ordersPaused) return null;
   const pricePerGram = Number.parseFloat(item.price_per_gram ?? '');
-  const stock = Math.floor(item.stock_g ?? 0);
   const sellUnit = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits);
   if (item.exactPackPriceUsd != null) {
     if (!sellUnit || item.stock_g < sellUnit.grams) return null;
@@ -20,6 +19,7 @@ export function teaPurchaseQuote(item: InventoryItem, preferredGrams = 50) {
       wholePieceGrams: sellUnit.grams,
     };
   }
+  const stock = Math.min(Math.floor(item.stock_g ?? 0), maximumCartPackGrams(sellUnit?.grams));
   const minimum = minimumOrderGrams(sellUnit?.grams);
   if (!Number.isFinite(pricePerGram) || pricePerGram < 0 || stock < minimum) return null;
   const requested = Number.isFinite(preferredGrams) ? Math.round(preferredGrams) : minimum;

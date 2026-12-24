@@ -142,6 +142,9 @@ test('an immediate tea or byline activation records the position before a scroll
   await openSyntheticConversation(page, baseURL!);
   await page.goto(path + '#part-2');
   await expect(page).toHaveTitle(spec.pageTitle);
+  // Let the initial chapter jump and typesetting finish before measuring.
+  await expect(page.getByRole('heading', { name: chapter })).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready);
   for (const [label, destination] of [['A fictional tea mentioned here', tea], ['About the fixture writer', profile]]) {
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toBeAttached();
@@ -204,5 +207,11 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   const maximum = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   expect(maximum).toBeLessThan(departure);
   await expect(attachedTea).toBeFocused({ timeout: 7000 });
-  await expect(attachedTea).toBeInViewport();
+  await expect(attachedTea).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => attachedTea.evaluate(link => {
+    const box = link.getBoundingClientRect();
+    const bar = document.querySelector('[data-testid="bottom-tab-bar"]')?.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    return link.contains(hit) && (!bar?.height || box.bottom <= bar.top);
+  })).toBe(true);
 });

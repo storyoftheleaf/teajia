@@ -42,13 +42,16 @@ async function sessions(db: SqliteD1, signedIn: boolean) {
   const response = await worker.fetch(new Request('https://app.test/api/products/tea/events', { headers }),
     { DB: db, JWT_SECRET: SECRET } as never, {} as never);
   expect(response.status).toBe(200);
-  return ((await response.json()) as Array<{ id: string }>).map(row => row.id);
+  return (await response.json()) as Array<{ id: string; timezone?: string; lifecycle_status?: string }>;
 }
 
 describe('the sessions a tea was poured at', () => {
   it('shows an anonymous visitor only sessions they could open', async () => {
     const db = seed();
-    expect(await sessions(db, false)).toEqual(['open']);
+    const rows = await sessions(db, false);
+    expect(rows.map(row => row.id)).toEqual(['open']);
+    expect(rows[0]).not.toHaveProperty('timezone');
+    expect(rows[0]).not.toHaveProperty('lifecycle_status');
   });
 
   it('hides everything from an anonymous visitor when the store is not public', async () => {
@@ -59,7 +62,10 @@ describe('the sessions a tea was poured at', () => {
 
   it('keeps the full list for a signed-in member of the account', async () => {
     const db = seed();
-    expect(await sessions(db, true)).toEqual(['open', 'draft', 'private', 'unlisted', 'archived']);
+    db.sqlite.exec(`UPDATE events SET timezone = 'Asia/Makassar', lifecycle_status = 'cancelled' WHERE id = 'private'`);
+    const rows = await sessions(db, true);
+    expect(rows.map(row => row.id)).toEqual(['open', 'draft', 'private', 'unlisted', 'archived']);
+    expect(rows.find(row => row.id === 'private')).toMatchObject({ timezone: 'Asia/Makassar', lifecycle_status: 'cancelled' });
   });
 
   it('says which finished sit has a published recap, so the tea opens the recap', async () => {

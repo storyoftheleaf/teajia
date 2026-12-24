@@ -84,7 +84,7 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, hasSell, on
       ground={isBuyer ? 'Sheng' : 'Oolong'}
       lead={isBuyer ? (order.supplier_name ? 'Buying from' : 'Wholesale') : 'Supplying to'}
       name={partnerName}
-      note={<>{order.item_count === 1 ? '1 tea' : `${order.item_count} teas`}{dateLabel && <><Dot />{dateLabel}</>}</>}
+      note={<><span>{order.item_count === 1 ? '1 tea' : `${order.item_count} teas`}</span>{dateLabel && <span className="hidden sm:inline"><Dot />{dateLabel}</span>}</>}
       figureUnder
       figure={totalLine ? <Figure>{totalLine}</Figure> : undefined}
       state={order.status

@@ -35,11 +35,13 @@ export const myCollectionsQuery = (owner: string | null) => ({
 });
 
 /** The signed-in person's collections. A guest has none, and nothing is asked of the server for them. */
-export const useMyCollections = (): SavedCollectionRow[] => {
+export const useCollectionShelf = () => {
   const owner = useCollectionOwner();
-  const { data } = useQuery({ ...myCollectionsQuery(owner), staleTime: 1000 * 60 * 5, retry: 1 });
-  return owner ? data ?? [] : [];
+  const { data, isError, isFetching, refetch } = useQuery({ ...myCollectionsQuery(owner), staleTime: 1000 * 60 * 5, retry: 1 });
+  return { rows: owner ? data ?? [] : [], isError, isFetching, refetch };
 };
+
+export const useMyCollections = (): SavedCollectionRow[] => useCollectionShelf().rows;
 
 /** The product ids one collection holds, read through its public link. Null until known. */
 export const useCollectionProductIds = (slug: string | null): string[] | null => {

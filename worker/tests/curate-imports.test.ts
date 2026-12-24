@@ -2340,9 +2340,12 @@ describe('Curate import provenance API', () => {
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({ title: 'Provider race', pasted_text: 'Evidence' }) });
     const { batch } = await created.json() as any;
     let releaseProvider!: (response: Response) => void;
-    vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise<Response>(resolve => { releaseProvider = resolve; }));
+    const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise<Response>(resolve => { releaseProvider = resolve; }));
     const analyzing = request(db, `/api/curate/imports/${batch.id}/analyze`, { method: 'POST' });
-    await vi.waitFor(() => expect(db.batches.get(batch.id)?.analysis_state).toBe('analyzing'));
+    // The batch enters "analyzing" before the request reaches the provider.
+    // Finalize only after the response is actually pending.
+    await vi.waitFor(() => expect(provider).toHaveBeenCalled());
+    expect(db.batches.get(batch.id)?.analysis_state).toBe('analyzing');
     expect((await reserveImportFinalization(db, batch.id)).meta.changes).toBe(1);
     expect((await completeImportFinalization(db, batch.id)).meta.changes).toBe(1);
     releaseProvider(new Response('provider unavailable', { status: 503 }));

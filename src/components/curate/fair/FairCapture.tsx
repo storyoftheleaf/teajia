@@ -263,12 +263,12 @@ const AccountFair: React.FC<{ accountId: string }> = ({ accountId }) => {
                       <p className="font-serif font-light leading-none text-tea-text fair-bag-code [font-variant-numeric:lining-nums]" style={codeStyle} data-testid="fair-next-bag">{code}</p>
                       <p className="font-serif text-ui-16 text-tea-text">{fairKindWord(day.kind)}</p>
                     </div>
-                    {!live && <p className="max-w-24 text-right text-ui-13 text-tea-text-sec">Card and Bag open the camera.</p>}
+                    {!live && <p className="max-w-24 text-right text-ui-13 text-tea-text-sec min-[568px]:max-sm:landscape:hidden">Card and Bag open the camera.</p>}
                   </div>
                   {flash && <div className="absolute inset-0 bg-tea-text/40" aria-hidden />}
                 </div>
               </div>
-              <div className="shrink-0 min-[568px]:max-lg:landscape:w-80 min-[568px]:max-lg:landscape:overflow-y-auto">
+              <div className="shrink-0 min-[568px]:max-lg:landscape:w-96 min-[568px]:max-lg:landscape:overflow-y-auto">
                 {priceOpen && lastBag != null && (
                   <PriceLine bag={lastBag} onDone={text => { setPriceOpen(false); if (text) void keep('price', null, { bag: lastBag, text }); }} />
                 )}
@@ -321,11 +321,11 @@ const MakerStrip: React.FC<{ shots: FairShot[]; onPeek: (s: FairShot) => void }>
   const cards = shots.filter(s => s.kind === 'card').length;
   const bags = new Set(shots.filter(s => s.kind === 'bag').map(s => s.bag)).size;
   return (
-    <div className="flex items-center gap-2 px-4 pb-2">
+    <div className="flex items-center gap-2 pb-2 pl-4 pr-2 sm:pr-4">
       <div className="flex max-h-24 min-h-tap flex-1 flex-wrap gap-1.5 overflow-y-auto">
         {photos.length ? photos.map(s => <Thumb key={s.id} shot={s} onPeek={onPeek} />) : <p className="self-center text-ui-12 text-tea-text-dim">Card first, then each bag</p>}
       </div>
-      <p className="shrink-0 text-ui-11 text-tea-text-sec">{cards ? 'Card' : 'No card'} · {bags} {bags === 1 ? 'bag' : 'bags'}</p>
+      {photos.length > 0 && <p className="shrink-0 text-ui-11 text-tea-text-sec">{cards ? 'Card' : 'No card'} · {bags} {bags === 1 ? 'bag' : 'bags'}</p>}
     </div>
   );
 };
@@ -362,15 +362,15 @@ const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => 
   );
 };
 
-/** The kinds as twelve fixed chips, two rows of six; the chosen one is filled and stays chosen. */
+/** Four across on narrow phones keeps the kind and its letter together. */
 const KindChips: React.FC<{ chosen: string; onChoose: (letter: string) => void }> = ({ chosen, onChoose }) => (
-  <div className="grid grid-cols-6 gap-1 px-3 pt-1 landscape:max-lg:pt-0" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
+  <div className="grid grid-cols-4 gap-1 px-2 pt-1 min-[384px]:grid-cols-[repeat(6,minmax(max-content,1fr))] landscape:max-lg:pt-0" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
     {FAIR_KINDS.map(k => (
       <label key={k.letter}
         className={`flex h-[var(--fair-chip-h)] cursor-pointer flex-col items-center justify-center border border-tea-border text-tea-text focus-within:border-tea-gold ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
         <input type="radio" className="sr-only" name="fair-kind" value={k.letter} checked={chosen === k.letter} onChange={() => onChoose(k.letter)} />
         <span className="font-serif text-ui-18 leading-none">{k.letter}</span>
-        <span className="text-ui-10 leading-tight">{k.word}</span>
+        <span className="px-1 text-ui-10 leading-tight">{k.word}</span>
       </label>
     ))}
   </div>

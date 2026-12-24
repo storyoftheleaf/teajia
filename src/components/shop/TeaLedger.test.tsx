@@ -217,6 +217,13 @@ describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
     expect(html).toContain('Teaware for pouring them');
   });
 
+  it('keeps the next step without repeating a single tea count', () => {
+    const html = shopLedger([]);
+    expect(html).toContain('1 tea<');
+    expect(html).not.toContain('That is all');
+    expect(html).toContain('Teaware for pouring them');
+  });
+
   it('leaves the tile to the year: no kind word under a heading that already names it', () => {
     const html = shopLedger([item()]);
     expect(html).not.toContain('tea-save-tile-word');

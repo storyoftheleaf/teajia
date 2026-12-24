@@ -225,30 +225,43 @@ export const AlcoveCarouselShell: React.FC<AlcoveCarouselShellProps> = ({
     }
   }, [item, dialogRef]);
 
+  // A menu or sheet can be a React child rendered elsewhere in the document.
+  // Its keys, clicks and swipes belong to the surface on top.
+  const handlesKey = useCallback((event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.isComposing) return false;
+    const target = event.target;
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.querySelector('[aria-haspopup="menu"][aria-expanded="true"], [aria-controls^="alcove-amounts-"][aria-expanded="true"]')) return false;
+    if (!(target instanceof Element) || target === document.body) return true;
+    if (target.closest('[role="dialog"]') !== dialog) return false;
+    return event.key === 'Escape' || !target.closest('input, textarea, select, [contenteditable="true"]');
+  }, [dialogRef]);
+
   // Keyboard navigation (Escape + arrow keys)
   useEffect(() => {
     if (!item) return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!handlesKey(e)) return;
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') goPrev();
       if (e.key === 'ArrowRight') goNext();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [item, onClose, goPrev, goNext]);
+  }, [item, onClose, goPrev, goNext, handlesKey]);
 
   if (!item) return null;
 
   // Close when clicking anywhere outside the active card
   const handleBackdropClick = (e: React.MouseEvent) => {
-    if (justNavigatedRef.current) return;
+    if (justNavigatedRef.current || !e.currentTarget.contains(e.target as Node)) return;
     if (cardRef.current && cardRef.current.contains(e.target as Node)) return;
     onClose();
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const target = e.target as HTMLElement;
-    if (target.closest('button') || target.closest('input')) return;
+    if (!e.currentTarget.contains(target) || target.closest('button, input')) return;
     setTouchStart(e.touches[0].clientX);
     setTouchStartTime(Date.now());
     setSwipeOffset(0);
@@ -294,6 +307,7 @@ export const AlcoveCarouselShell: React.FC<AlcoveCarouselShellProps> = ({
   // stops a keypress inside the trapped dialog bubbling out to anything behind
   // it as well. Tab is `useFocusTrap`'s business.
   const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!handlesKey(e.nativeEvent)) return;
     if (e.key === 'Escape') { e.stopPropagation(); onClose(); return; }
     if (e.key === 'ArrowLeft') { e.stopPropagation(); goPrev(); return; }
     if (e.key === 'ArrowRight') { e.stopPropagation(); goNext(); }

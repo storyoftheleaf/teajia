@@ -82,7 +82,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
-  const { keep: keepInvoice, notKept } = useInvoiceKeep({
+  const { keep: keepInvoice, returning, notKept, retryKeep } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
   });
@@ -93,14 +93,16 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // amount to send and the reference agree with the sheet.
   const owedUsd = access?.invoice?.outstanding_usd;
   useEffect(() => {
-    if (owedUsd === undefined || owedUsd <= 0) return;
+    // Let the sign-in return remove its one-use Keep parameters first.
+    // Replacing from the same URL twice would restore them on refresh.
+    if (returning || owedUsd === undefined || owedUsd <= 0) return;
     if ((search.get('currency') ?? 'USD').toUpperCase() !== 'USD') return;
     const sent = Number(search.get('amount'));
     if (!search.get('amount') || Math.abs(sent - owedUsd) < 0.005) return;
     const next = new URLSearchParams(search);
     next.set('amount', owedUsd.toFixed(2));
     setSearch(next, { replace: true }); // history: refine
-  }, [owedUsd, search, setSearch]);
+  }, [returning, owedUsd, search, setSearch]);
 
   // The amount and the customer's currency travel with the request, because the
   // conversion is the worker's to make: it holds the live rate table and the
@@ -286,7 +288,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   );
   const chooser = (
     <PaymentChooser contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={context} local={normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={summary}
-      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend /> : undefined} />
+      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend invoiceNumber={access.invoice.invoice_number} /> : undefined} />
   );
   // The same quiet offer the collection link makes: an account is never
   // needed to read or pay, and joining brings them back to this page.
@@ -328,7 +330,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
-              <p className="label-caps text-tea-gold" data-testid="pay-sheet-invoice">
+              <p className="label-caps min-w-0 text-balance break-words text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
             )}
@@ -346,7 +348,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+            <h1 className="min-w-0 text-balance break-words font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
               {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
             </h1>
             {!access.viewer.signed_in && (
@@ -378,7 +380,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ) : undefined}
             discount={access.invoice?.discount ?? null}
             sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
-          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
+          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} retryKeep={retryKeep} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>

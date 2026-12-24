@@ -98,6 +98,7 @@ const PlatformRoleBadge: React.FC<{ role: PlatformRole }> = ({ role }) => {
 const ConfirmButton: React.FC<{
   onConfirm: () => void;
   busy?: boolean;
+  idleIcon?: React.ReactNode;
   idleLabel: React.ReactNode;
   confirmLabel: React.ReactNode;
   idleVariant?: 'primary' | 'secondary' | 'danger';
@@ -105,7 +106,7 @@ const ConfirmButton: React.FC<{
   timeoutMs?: number;
   title?: string;
   disabled?: boolean;
-}> = ({ onConfirm, busy, idleLabel, confirmLabel, idleVariant = 'secondary', confirmVariant = 'danger', timeoutMs = 3500, title, disabled }) => {
+}> = ({ onConfirm, busy, idleIcon, idleLabel, confirmLabel, idleVariant = 'secondary', confirmVariant = 'danger', timeoutMs = 3500, title, disabled }) => {
   const [armed, setArmed] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -125,8 +126,9 @@ const ConfirmButton: React.FC<{
 
   return (
     <Button type="button" onClick={handleClick} disabled={disabled} loading={busy} title={title}
-      variant={armed ? confirmVariant : idleVariant} size="sm">
-      {!busy && armed ? <AlertTriangle size={10} /> : null}
+      variant={armed ? confirmVariant : idleVariant} size="sm"
+      icon={armed ? <AlertTriangle size={10} /> : idleIcon}
+      className={armed ? 'btn-words max-w-full h-auto whitespace-normal [overflow-wrap:anywhere] py-1 leading-tight' : undefined}>
       {armed ? confirmLabel : idleLabel}
     </Button>
   );
@@ -387,7 +389,8 @@ const UsersPanel: React.FC<{ isPlatformOwner: boolean }> = ({ isPlatformOwner })
                   <ConfirmButton
                     onConfirm={() => handleToggleAdmin(user)}
                     busy={busy === user.id}
-                    idleLabel={<><Check size={10} />Admin</>}
+                    idleIcon={<Check size={10} />}
+                    idleLabel="Admin"
                     confirmLabel={<>Revoke?</>}
                     title="Revoke platform admin role"
                   />
@@ -395,7 +398,8 @@ const UsersPanel: React.FC<{ isPlatformOwner: boolean }> = ({ isPlatformOwner })
                   <ConfirmButton
                     onConfirm={() => handleToggleAdmin(user)}
                     busy={busy === user.id}
-                    idleLabel={<><Shield size={10} />Make admin</>}
+                    idleIcon={<Shield size={10} />}
+                    idleLabel="Make admin"
                     confirmLabel={<>Grant platform-wide access?</>}
                     confirmVariant="primary"
                     title="Grants platform-wide admin access, not account-level"
@@ -676,7 +680,8 @@ const AccountsPanel: React.FC = () => {
                       <ConfirmButton
                         onConfirm={() => handleToggleSuspend(account)}
                         busy={busyStatus === account.id}
-                        idleLabel={<><Check size={10} />Reactivate account</>}
+                        idleIcon={<Check size={10} />}
+                        idleLabel="Reactivate account"
                         confirmLabel={<>Reactivate {account.name}?</>}
                         confirmVariant="primary"
                       />
@@ -684,7 +689,8 @@ const AccountsPanel: React.FC = () => {
                       <ConfirmButton
                         onConfirm={() => handleToggleSuspend(account)}
                         busy={busyStatus === account.id}
-                        idleLabel={<><AlertTriangle size={10} />Suspend account</>}
+                        idleIcon={<AlertTriangle size={10} />}
+                        idleLabel="Suspend account"
                         confirmLabel={<>Suspend {account.name}?</>}
                         idleVariant="danger"
                       />

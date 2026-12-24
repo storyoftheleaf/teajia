@@ -684,7 +684,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     ];
     return (
       <div className={`min-h-screen bg-tea-bg ${reducedMotion ? '' : 'animate-[fadeIn_0.5s_ease-out]'}`}>
-        <div className="mx-auto max-w-xl px-4 pb-nav-gap pt-14 md:pt-10">
+        <div className="mx-auto max-w-xl px-4 pt-14 md:pt-10 lg:pb-4">
           <button
             onClick={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
             className="tap-target absolute left-4 top-3 z-dropdown flex h-9 w-9 items-center justify-center rounded-full text-tea-text-sec transition-colors hover:text-tea-text"
@@ -885,7 +885,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       </div>
 
       {/* Content, editorial reader chrome */}
-      <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
+      <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 lg:pb-4">
         {slug && <HostTableBar slug={slug} ended={isCompleted} />}
         {/* Title block */}
         <div className="text-center mb-10">

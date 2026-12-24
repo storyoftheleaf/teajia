@@ -67,7 +67,7 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
   return (
     <button
       onClick={() => navigate(to ?? `/event/${event.slug}`)}
-      className="group w-full flex items-center gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 transition-colors"
+      className="group w-full flex items-center gap-3 sm:gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 transition-colors"
     >
       {/* Date column */}
       <div className="shrink-0 w-14 flex flex-col items-center justify-center">
@@ -82,36 +82,35 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
         {zone && <span className="text-ui-10 text-tea-text-dim whitespace-nowrap">{zone}</span>}
       </div>
 
-      {/* Body column */}
-      <div className="flex-1 min-w-0">
-        <span
-          className="block text-ui-17 text-tea-text leading-snug truncate"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {event.title}
-        </span>
-        {detail && (
-          <p className="text-ui-13 text-tea-text-sec truncate mt-0.5">
-            {detail}
-          </p>
-        )}
-      </div>
-
-      {/* Status pill */}
-      <div className="shrink-0">
-        {isPast ? (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
-            Past
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 max-w-full sm:flex-1">
+          <span
+            className="block text-ui-17 text-tea-text leading-snug text-pretty break-words"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {event.title}
           </span>
-        ) : isFull ? (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
-            Full
-          </span>
-        ) : (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-gold/10 text-tea-readgold">
-            Upcoming
-          </span>
-        )}
+          {detail && (
+            <p className="text-ui-13 text-tea-text-sec text-pretty break-words mt-0.5">
+              {detail}
+            </p>
+          )}
+        </div>
+        <div className="shrink-0">
+          {isPast ? (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
+              Past
+            </span>
+          ) : isFull ? (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
+              Full
+            </span>
+          ) : (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-gold/10 text-tea-readgold">
+              Upcoming
+            </span>
+          )}
+        </div>
       </div>
 
       <ChevronRight className="shrink-0 w-4 h-4 text-tea-text-dim group-hover:text-tea-text-sec transition-colors" />

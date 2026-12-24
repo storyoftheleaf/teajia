@@ -100,7 +100,7 @@ export const SectionHead: React.FC<{
   return (
     <div className={SPACE.head}>
       <Heading id={id} className="flex items-baseline gap-2.5">
-        <span className={`${LABEL} whitespace-nowrap`}>{label}</span>
+        <span className={`${LABEL} min-w-0 break-words text-balance`}>{label}</span>
         {count != null && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
       </Heading>
       <span aria-hidden className={`${RULE_SHORT} mt-2`} />
@@ -139,8 +139,9 @@ export const PageHead: React.FC<{
   /** Its place in the Wisdom web. Given, the head is the plate (WisdomPlate.tsx). */
   at?: string;
 }> = ({ kind, title, chineseName, note, aka, at }) => {
-  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
-  if (!at) return plain;
+  if (!at) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
+  // The note and alternative names follow the plate in either state.
+  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} />;
   return (
     <>
       <WisdomPlate at={at} kind={kind === 'Holding' ? 'Reference section' : kind} title={title} chineseName={chineseName} fallback={plain} />

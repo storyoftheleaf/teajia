@@ -111,7 +111,7 @@ export default function McpPage() {
         <meta name="description" content={DESCRIPTION} />
       </Helmet>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-6 pb-nav-gap md:px-6 lg:gap-20 lg:py-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-6 md:px-6 lg:gap-20 lg:py-8">
         {/* What it is */}
         <div className="max-w-3xl">
           <PageTop className="!mb-0 !pt-0" label="The Teajia connector" title="Run your tea shop from a conversation." />

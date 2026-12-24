@@ -64,6 +64,18 @@ type SavedOrder = {
   credit?: { userId: string; invoiceId?: string; request?: TeaCreditUse };
 };
 
+function receiptNextStep(order: SavedOrder): string {
+  if (order.paymentDeadline) {
+    if (order.shippingQuoteRequested && !order.shippingTotal && !order.pickup) {
+      return 'Shipping is quoted and charged separately later.';
+    }
+    return 'Open your order to pay securely and follow its payment status.';
+  }
+  return order.pickup
+    ? 'Your order request and draft invoice are saved. We’ll confirm your tea, then arrange the pickup with you.'
+    : 'Your order request and draft invoice are saved. We’ll confirm your tea first.';
+}
+
 const PENDING_KEY = 'teajia_pendingOrderRequest';
 
 /* Shipping and pickup remain separate visible choices.
@@ -499,7 +511,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <div role="status" className="space-y-2">
           <p className="font-display text-ui-26 leading-tight text-tea-text">{placedOrder.paymentDeadline
             ? 'Your order is reserved.' : `Your request is saved with ${placedOrder.storeName}.`}</p>
-          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.paymentDeadline ? 'Open your order to pay securely and follow its payment status.' : placedOrder.pickup ? 'Your order request and draft invoice are saved. We’ll confirm your tea, then arrange the pickup with you.' : 'Your order request and draft invoice are saved. We’ll confirm your tea first; shipping is quoted and charged separately later.'}</p>
+          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{receiptNextStep(placedOrder)}</p>
           {placedOrder.invoiceNumber && <p className="num text-ui-13 text-tea-text-sec">{`Invoice ${placedOrder.invoiceNumber}`}</p>}
           {receiptCredit && <div aria-live="polite">
             {receiptCredit.request ? <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">
