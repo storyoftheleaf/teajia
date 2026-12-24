@@ -92,7 +92,6 @@ function ListingContents({ product, entryId, applyWording, publication }: {
   const weights = quote && retail != null
     ? [...new Set([quote.grams, ...offeredSizes(retail, item.stock_g, quote).map(q => q.grams)])].sort((a, b) => a - b)
     : [];
-  const status = stockPublicationState(product, publication.canPublish);
   const entry = useListingEntry(product.id, product.type);
   const queryClient = useQueryClient();
   const listAnyway = async (gate: 'isPublic' | 'shownInShop' | 'status') => {
@@ -103,7 +102,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
   return <div className="mx-auto max-w-4xl px-3 pb-3">
     <TeaCard teaType={product.type} testId="stock-listing-review"
       title={<TeaCardTitle as="h2">{product.givenName || product.productName}</TeaCardTitle>}
-      meta={<TeaCardMeta primary={product.vendor || 'Supplier not recorded'} type={product.type} trailing={status} />}
+      meta={<TeaCardMeta primary={product.vendor || 'Supplier not recorded'} type={product.type} />}
       metricsLabel="Buyer price"
       metrics={<>
         <TeaCardMetric label="Available">{isWare ? `${fmtNum(units, 0)} units` : available == null ? 'Count needed' : `${fmtNum(available, 0)} g`}</TeaCardMetric>

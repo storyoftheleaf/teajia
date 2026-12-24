@@ -1,6 +1,21 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, openCompass } from './helpers/compassHarness';
 
+test('the final quote currency stays reachable on a short phone', async ({ page }) => {
+  await installCompassHarness(page, { rates: [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'AUD', rate_to_usd: 1.5 }] });
+  await openCompass(page);
+  const price = page.getByRole('spinbutton', { name: 'Price', exact: true }).filter({ visible: true }).first();
+  const currency = page.getByRole('button', { name: 'Currency', exact: true }).filter({ visible: true }).first();
+  await price.fill('1250');
+  await currency.click();
+  await page.setViewportSize({ width: 568, height: 320 });
+  const dialog = page.getByRole('dialog', { name: 'Quote currency' });
+  await dialog.getByRole('button', { name: 'A$ · AUD', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(currency).toHaveText('A$');
+  await expect(price).toHaveValue('1250');
+});
+
 test('Source controls fit, currency keeps the quote, and any quoted weight can be entered', async ({ page }, info) => {
   await installCompassHarness(page, { rates: [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'Yuan', rate_to_usd: 7.1 }, { currency: 'NT', rate_to_usd: 32 }] });
   const widths = info.project.name === 'Mobile Chrome' ? [320, 370, 390] : [1280];

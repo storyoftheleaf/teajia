@@ -174,7 +174,9 @@ test('switching to a different owner closes the previous private editor and canc
   await expect(page.getByRole('button', { name: new RegExp(newTitle) })).toBeVisible();
   await page.getByRole('button', { name: new RegExp(newTitle) }).click();
   await expect(titleInput).toHaveValue(newTitle);
-  await expect(page.getByLabel('Author', { exact: true }).filter({ visible: true }).locator('option').filter({ hasText: contributor })).toHaveCount(1);
+  const author = page.getByLabel('Author', { exact: true }).filter({ visible: true });
+  if (!await author.isVisible()) await page.getByText('Article metadata', { exact: true }).filter({ visible: true }).click();
+  await expect(author.locator('option').filter({ hasText: contributor })).toHaveCount(1);
 });
 
 
