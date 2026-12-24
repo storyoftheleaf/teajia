@@ -120,6 +120,15 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   const picker = useRef<HTMLInputElement>(null);
   const { editPhotos, photoEditor } = usePhotoEditor({ freeShape: true, title: 'Photograph for a new step', confirmLabel: 'Use photograph' });
   const [adding, setAdding] = useState(false);
+  const [uploads, setUploads] = useState(0);
+  async function trackUpload(request: Promise<{ url: string }>) {
+    setUploads(count => count + 1);
+    try {
+      return (await request).url;
+    } finally {
+      setUploads(count => count - 1);
+    }
+  }
   const [keptPlaceId, setKeptPlaceId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(() => draftFrom(answer.way.venue_guide, answer.way.address, answer.way.map_link));
   // A response confirms the submitted way. The host can keep editing while it travels.
@@ -180,10 +189,13 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   const save = useMutation({
     mutationFn: async ({ way }: { way: Draft; copiedFrom?: string }) => wayAnswer(await api.tables.saveWay(tableId, inputFrom(way))),
     onMutate: () => editRevision.current,
-    onSuccess: (saved, { copiedFrom }, revision) => {
+    onSuccess: (saved, { way, copiedFrom }, revision) => {
       queryClient.setQueryData(wayQueryKey(tableId), saved);
       if (editRevision.current !== revision) return;
-      setDraft(draftFrom(saved.way.venue_guide, saved.way.address, saved.way.map_link));
+      // An editor or upload can still be open on a step. Keep its key, including
+      // when the server omits a blank step whose photograph has not arrived yet.
+      const normalized = draftFrom(saved.way.venue_guide, saved.way.address, saved.way.map_link);
+      if (normalized.steps.length === way.steps.length) setDraft({ ...normalized, keys: way.keys });
       setDirty(false);
       setNotice(copiedFrom ? `Using the way to ${copiedFrom} for this table.` : 'Saved.');
     },
@@ -231,7 +243,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   }
 
   const failure = (save.error ?? keep.error ?? makeTable.error) as Error | null;
-  const busy = save.isPending || keep.isPending || adding;
+  const busy = save.isPending || keep.isPending || adding || uploads > 0;
   const mapsHref = draft.map_link.trim() || (draft.address.trim()
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(draft.address.trim())}` : '');
 
@@ -253,7 +265,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       <div className="space-y-3">
         <h3 className={TYPOGRAPHY_CLASSES.h3}>The tea space</h3>
         <WayStepPhoto step={0} of="the tea space" imageUrl={draft.space_image_url || undefined}
-          upload={async file => (await api.tables.uploadWayPhoto(tableId, file)).url}
+          upload={file => trackUpload(api.tables.uploadWayPhoto(tableId, file))}
           onChange={url => change(() => ({ space_image_url: url }))} />
         <h3 className={TYPOGRAPHY_CLASSES.h3}>Steps</h3>
         {draft.steps.length === 0 && (
@@ -271,10 +283,10 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
                   value={step.description} placeholder="The blue gate after the warung"
                   onChange={event => changeStep(key, { description: event.target.value })} />
                 <WayStepPhoto step={n} imageUrl={step.image_url}
-                  upload={async file => (await api.tables.uploadWayPhoto(tableId, file)).url}
+                  upload={file => trackUpload(api.tables.uploadWayPhoto(tableId, file))}
                   onChange={url => changeStep(key, { image_url: url || undefined })} />
                 <WayStepFilm step={n} filmUrl={step.video_url}
-                  upload={async file => (await api.tables.uploadWayFilm(tableId, file)).url}
+                  upload={file => trackUpload(api.tables.uploadWayFilm(tableId, file))}
                   onChange={url => changeStep(key, { video_url: url || undefined })} />
                 <div className="flex flex-wrap items-center gap-2">
                   <Button type="button" variant="icon" className="tap-target" aria-label={`Move step ${n} up`}
@@ -343,8 +355,9 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-3">
-        {notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
-        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending} onClick={() => save.mutate({ way: draft })}>
+        {!busy && notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
+        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending}
+          aria-label="Save the way in" aria-busy={save.isPending} onClick={() => save.mutate({ way: draft })}>
           Save the way in
         </Button>
       </div>
@@ -358,7 +371,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
           <input id={`${ids}-place`} type="text" className="btn-field block min-w-0 flex-1" maxLength={120}
             placeholder="Home" value={placeName} onChange={event => setPlaceName(event.target.value)} />
           <Button type="button" variant="secondary" className="tap-target" loading={keep.isPending}
-            disabled={busy || !placeName.trim() || !draft.steps.some(step => step.description.trim() || step.image_url)}
+            disabled={busy || !placeName.trim() || !draft.steps.some(step => step.description.trim() || step.image_url || step.video_url)}
             onClick={() => keep.mutate(placeName.trim())}>
             Keep this for next time
           </Button>

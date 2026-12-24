@@ -53,12 +53,12 @@ function hostState() {
     places: [] as Array<{ id: string; name: string; address: string | null; map_link: string | null; venue_guide: any }>,
     saved: [] as any[],
     kept: [] as string[],
-    replies: { save: Promise.resolve(), keep: Promise.resolve() },
+    replies: { save: Promise.resolve(), keep: Promise.resolve(), photo: Promise.resolve() },
     uploads: 0,
   };
 }
 
-function holdReply(state: ReturnType<typeof hostState>, action: 'save' | 'keep') {
+function holdReply(state: ReturnType<typeof hostState>, action: keyof typeof state.replies) {
   let release!: () => void;
   state.replies[action] = new Promise<void>(resolve => { release = resolve; });
   return release;
@@ -82,6 +82,7 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
     }
     if (pathname === '/api/me/tables/t-ana/way/photos' && method === 'POST') {
       state.uploads += 1;
+      await state.replies.photo;
       expect(request.headers()['content-type']).toContain('multipart/form-data');
       return route.fulfill({ status: 201, json: { url: photo(`up-${state.uploads}`), key: `accounts/ana-personal/venue-guide/up-${state.uploads}.png` } });
     }
@@ -100,15 +101,19 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
   await expect(page.getByRole('heading', { name: 'The way in', level: 2 })).toBeVisible();
 }
 
-async function addStep(page: Page, n: number, line: string) {
-  await page.getByRole('button', { name: 'Add a step' }).click();
-  await page.getByLabel(`Step ${n}`, { exact: true }).fill(line);
+async function frameStepPhoto(page: Page, n: number) {
   // The photograph is picked, then opens in the shared photo editor; only the framed photograph is uploaded.
   await page.getByTestId(`way-step-photo-picker-${n}`).setInputFiles({ name: `step-${n}.png`, mimeType: 'image/png', buffer: picture });
   const editor = page.getByRole('dialog', { name: `Photograph for step ${n}` });
   await expect(editor).toBeVisible();
   await editor.getByRole('button', { name: 'Use photograph' }).click();
   await expect(editor).toHaveCount(0);
+}
+
+async function addStep(page: Page, n: number, line: string) {
+  await page.getByRole('button', { name: 'Add a step' }).click();
+  await page.getByLabel(`Step ${n}`, { exact: true }).fill(line);
+  await frameStepPhoto(page, n);
   await expect(page.locator(`[data-way-step="${n}"] img`)).toHaveAttribute('src', new RegExp(`up-${n}\\.png$`));
 }
 
@@ -233,6 +238,61 @@ for (const action of ['Use the way to Ubud house', 'Save the way in', 'Keep this
     await expect(save).toBeDisabled();
   });
 }
+
+for (const copying of [false, true]) {
+  test(`a step photograph still lands when ${copying ? 'using a saved place' : 'saving a blank step'} finishes first`, async ({ page }) => {
+    const state = hostState();
+    if (copying) state.places = [ubudPlace];
+    const releaseSave = holdReply(state, 'save');
+    const releasePhoto = holdReply(state, 'photo');
+    const save = page.getByRole('button', { name: 'Save the way in' });
+    await openWay(page, state);
+    try {
+      if (copying) {
+        await page.getByRole('button', { name: 'Use the way to Ubud house' }).click();
+      } else {
+        await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+        await page.getByRole('button', { name: 'Add a step' }).click();
+        await save.click();
+      }
+      await expect.poll(() => state.saved.length).toBe(1);
+      await frameStepPhoto(page, 1);
+      await expect.poll(() => state.uploads).toBe(1);
+      await expect(save).toHaveAttribute('aria-busy', 'true');
+      releaseSave();
+      await expect(save).toHaveAttribute('aria-busy', 'false');
+      await expect(save).toBeDisabled();
+      await expect(page.locator('[data-host-part="way"] [role="status"]')).toHaveCount(0);
+    } finally {
+      releaseSave();
+      releasePhoto();
+    }
+    await expect(page.locator('[data-way-step="1"] img')).toHaveAttribute('src', /up-1\.png$/);
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+    expect(state.saved).toHaveLength(2);
+    expect(state.saved[1].venue_guide.steps[0]).toEqual({
+      description: copying ? 'Blue gate.' : '', image_url: photo('up-1'),
+    });
+    await page.reload();
+    await expect(page.locator('[data-way-step="1"] img')).toHaveAttribute('src', /up-1\.png$/);
+    await expect(save).toBeDisabled();
+  });
+}
+
+test('a step with only a film can be kept as a place', async ({ page }) => {
+  const state = hostState();
+  state.way.venue_guide = {
+    steps: [{ description: '', video_url: 'https://media.teajia.co/accounts/ana-personal/venue-guide/entry.mp4' }],
+  };
+  await openWay(page, state);
+  await page.getByLabel('Place name').fill('Front gate');
+  await page.getByRole('button', { name: 'Keep this for next time' }).click();
+  await expect(page.getByText('Kept as Front gate for next time.')).toBeVisible();
+  expect(state.kept).toEqual(['Front gate']);
+  expect(state.saved).toEqual([]);
+});
 
 // ── The guest ──
 
