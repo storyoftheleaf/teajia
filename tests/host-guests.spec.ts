@@ -2,14 +2,12 @@
  * Launch 2, slice H4: the host's page for one table, at phone size, with
  * mocked routes (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
  *
- * The page exists only while Launch 2 is open, so this spec needs a site
- * started with VITE_FEW_HOSTS_OPEN=true (Playwright's own dev server inherits
- * it from the environment) and is skipped otherwise.
+ * Hosting is open by default. Skip only when the test site explicitly closes it.
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-test.skip(process.env.VITE_FEW_HOSTS_OPEN !== 'true', 'Needs a site started with VITE_FEW_HOSTS_OPEN=true');
+test.skip(process.env.VITE_FEW_HOSTS_OPEN === 'false', 'The test site has hosting turned off.');
 test.use({ viewport: { width: 390, height: 844 } });
 
 const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -139,5 +137,52 @@ test('back and forward move between the parts, and seats never go below those ta
   await page.getByRole('form', { name: 'Door and seats' }).getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('1 of 6 seats taken')).toBeVisible();
   expect(calls).toEqual(['change {"seats":6}']);
+  await noSideScroll(page);
+});
+
+const earlier = { id: 'earlier', title: 'The first cup', slug: 'the-first-cup' };
+const recent = { id: 'recent', title: 'Porcelain and tea', slug: 'porcelain-and-tea' };
+
+test('a reading outside the latest choices stays selected until the host changes it', async ({ page }) => {
+  await openTable(page, tableState(), []);
+  const writes: (string | null)[] = [];
+  let selected: typeof earlier | null = earlier;
+  await page.route('**/api/me/tables/t-ana/reading', route => {
+    if (route.request().method() === 'PUT') {
+      const id = route.request().postDataJSON().article_id;
+      writes.push(id);
+      selected = id === recent.id ? recent : null;
+    }
+    return route.fulfill({ json: { reading: selected, pieces: [recent] } });
+  });
+  await page.getByRole('button', { name: 'Teas', exact: true }).click();
+  const selector = page.getByLabel('To read before coming');
+  await expect(selector).toHaveValue(earlier.id);
+  await expect(selector.locator('option:checked')).toHaveText(earlier.title);
+  expect(writes).toEqual([]);
+  await selector.selectOption(recent.id);
+  await expect(selector).toHaveValue(recent.id);
+  await expect(selector.getByRole('option', { name: recent.title })).toHaveCount(1);
+  await selector.selectOption('');
+  await expect(selector).toHaveValue('');
+  expect(writes).toEqual([recent.id, null]);
+  await noSideScroll(page);
+});
+
+test('an incomplete reading list can be retried without losing the teas or changing the invitation', async ({ page }) => {
+  await openTable(page, tableState(), []);
+  const requests: string[] = [];
+  await page.route('**/api/me/tables/t-ana/reading', route => {
+    requests.push(route.request().method());
+    return route.fulfill({ json: requests.length === 1 ? {} : { reading: null, pieces: [recent] } });
+  });
+  await page.getByRole('button', { name: 'Teas', exact: true }).click();
+  const retry = page.getByRole('alert').filter({ hasText: 'reading choices' }).getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeVisible();
+  await expect(page.getByText('1. Spring green from a friend', { exact: true })).toBeVisible();
+  await retry.press('Enter');
+  await expect(page.getByLabel('To read before coming')).toBeVisible();
+  await expect(retry).toHaveCount(0);
+  expect(requests).toEqual(['GET', 'GET']);
   await noSideScroll(page);
 });

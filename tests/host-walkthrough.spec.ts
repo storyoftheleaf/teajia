@@ -12,15 +12,14 @@
  * own files come from what the first open loaded, as a phone's browser keeps
  * them. The steps and photographs must come from what the page itself kept.
  *
- * The host's page exists only while Launch 2 is open, so this spec needs a
- * site started with VITE_FEW_HOSTS_OPEN=true and is skipped otherwise.
+ * Hosting is open by default. Skip only when the test site explicitly closes it.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { BrowserContext, Page, Route } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-test.skip(process.env.VITE_FEW_HOSTS_OPEN !== 'true', 'Needs a site started with VITE_FEW_HOSTS_OPEN=true');
+test.skip(process.env.VITE_FEW_HOSTS_OPEN === 'false', 'The test site has hosting turned off.');
 test.use({ viewport: { width: 390, height: 844 } });
 
 const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -54,8 +53,15 @@ function hostState() {
     places: [] as Array<{ id: string; name: string; address: string | null; map_link: string | null; venue_guide: any }>,
     saved: [] as any[],
     kept: [] as string[],
+    replies: { save: Promise.resolve(), keep: Promise.resolve() },
     uploads: 0,
   };
+}
+
+function holdReply(state: ReturnType<typeof hostState>, action: 'save' | 'keep') {
+  let release!: () => void;
+  state.replies[action] = new Promise<void>(resolve => { release = resolve; });
+  return release;
 }
 
 async function openWay(page: Page, state: ReturnType<typeof hostState>) {
@@ -71,6 +77,7 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
       const body = request.postDataJSON();
       state.saved.push(body);
       state.way = { ...body, place_id: state.way.place_id };
+      await state.replies.save;
       return route.fulfill({ json: { way: state.way, places: state.places } });
     }
     if (pathname === '/api/me/tables/t-ana/way/photos' && method === 'POST') {
@@ -84,6 +91,7 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
       const place = { id: 'p-new', name, address: state.way.address, map_link: state.way.map_link, venue_guide: state.way.venue_guide };
       state.places = [place];
       state.way.place_id = 'p-new';
+      await state.replies.keep;
       return route.fulfill({ json: { place } });
     }
     return route.fulfill({ json: {} });
@@ -141,20 +149,31 @@ test('a host adds three steps with photographs through the editor, reorders them
   });
 
   await page.getByLabel('Place name').fill('Ubud house');
-  await page.getByRole('button', { name: 'Keep this for next time' }).click();
+  const release = holdReply(state, 'keep');
+  try {
+    await page.getByRole('button', { name: 'Keep this for next time' }).click();
+    await expect.poll(() => state.kept).toEqual(['Ubud house']);
+    await page.getByLabel('Place name').fill('Annex');
+  } finally {
+    release();
+  }
   await expect(page.getByText('Kept as Ubud house for next time.')).toBeVisible();
-  expect(state.kept).toEqual(['Ubud house']);
+  await expect(page.getByLabel('Place name')).toHaveValue('Annex');
+  await expect(page.getByRole('button', { name: 'Save the way in' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Use the way to Ubud house' })).toBeVisible();
 });
 
-test('a saved place’s way is copied in and saved for this table', async ({ page }) => {
+const ubudWay = {
+  address: 'Jalan Raya Ubud 12', map_link: 'https://maps.example.test/?q=ubud',
+  venue_guide: { steps: [{ description: 'Blue gate.', image_url: photo('kept-1') }, { description: 'Garden path.', image_url: photo('kept-2') }], parking_notes: 'By the wall.' },
+};
+const ubudPlace = { id: 'p-ubud', name: 'Ubud house', ...ubudWay };
+
+test('one tap saves a kept way for this table and only a new edit enables Save again', async ({ page }) => {
   const state = hostState();
   state.places = [
     { id: 'p-empty', name: 'Studio', address: 'Somewhere', map_link: null, venue_guide: null },
-    {
-      id: 'p-ubud', name: 'Ubud house', address: 'Jalan Raya Ubud 12', map_link: 'https://maps.example.test/?q=ubud',
-      venue_guide: { steps: [{ description: 'Blue gate.', image_url: photo('kept-1') }, { description: 'Garden path.', image_url: photo('kept-2') }], parking_notes: 'By the wall.' },
-    },
+    ubudPlace,
   ];
   await openWay(page, state);
   // Only a place with a way to copy is offered.
@@ -165,11 +184,55 @@ test('a saved place’s way is copied in and saved for this table', async ({ pag
   await expect(page.getByLabel('Where to park')).toHaveValue('By the wall.');
   await expect(page.getByLabel('Address')).toHaveValue('Jalan Raya Ubud 12');
   await expect(page.getByLabel('Place name')).toHaveValue('Ubud house');
-  await page.getByRole('button', { name: 'Save the way in' }).click();
+  await expect(page.getByText('Using the way to Ubud house for this table.')).toBeVisible();
+  const save = page.getByRole('button', { name: 'Save the way in' });
+  await expect(save).toBeDisabled();
+  expect(state.saved).toEqual([ubudWay]);
+
+  await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+  await expect(save).toBeEnabled();
+  await save.click();
   await expect(page.getByText('Saved.')).toBeVisible();
-  expect(state.saved.at(-1).venue_guide.steps).toEqual(state.places[1].venue_guide.steps);
+  await expect(save).toBeDisabled();
+  expect(state.saved).toEqual([ubudWay, { ...ubudWay, address: 'Jalan Raya Ubud 14' }]);
   await noSideScroll(page);
 });
+
+for (const action of ['Use the way to Ubud house', 'Save the way in', 'Keep this for next time']) {
+  test(`edits while “${action}” is pending stay unsaved and can be saved afterwards`, async ({ page }) => {
+    const state = hostState();
+    const keeping = action === 'Keep this for next time';
+    if (action === 'Use the way to Ubud house') state.places = [ubudPlace];
+    else state.way = { ...ubudWay, place_id: null };
+    const release = holdReply(state, keeping ? 'keep' : 'save');
+    await openWay(page, state);
+    const save = page.getByRole('button', { name: 'Save the way in' });
+    const step = page.getByLabel('Step 1', { exact: true });
+    if (!state.places.length) await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+    if (keeping) await page.getByLabel('Place name').fill('Ubud house');
+    try {
+      await page.getByRole('button', { name: action }).click();
+      await expect.poll(() => keeping ? state.kept.length : state.saved.length).toBe(1);
+      expect(state.saved[0].venue_guide.steps).toEqual(ubudWay.venue_guide.steps);
+      await step.fill('Use the side gate.');
+      if (keeping) await page.getByLabel('Place name').clear();
+    } finally {
+      release();
+    }
+    await expect(save).toBeEnabled();
+    await expect(step).toHaveValue('Use the side gate.');
+    await expect(page.locator('[data-host-part="way"] [role="status"]')).toHaveCount(0);
+    if (keeping) {
+      expect(state.kept).toEqual(['Ubud house']);
+      await expect(page.getByLabel('Place name')).toHaveValue('');
+    }
+    await save.click();
+    await expect(page.getByText('Saved.')).toBeVisible();
+    expect(state.saved).toHaveLength(2);
+    expect(state.saved[1].venue_guide.steps[0]).toEqual({ description: 'Use the side gate.', image_url: photo('kept-1') });
+    await expect(save).toBeDisabled();
+  });
+}
 
 // ── The guest ──
 

@@ -7,7 +7,7 @@
 // usePhotoEditor with freeShape) and is uploaded under venue-guide/, so it is
 // served private. Who sees the way is decided by the worker, not here: a guest
 // the host said yes to, until the session ends (sessionWalkthrough.ts).
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ImagePlus, Navigation, Trash2 } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -122,15 +122,17 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   const [adding, setAdding] = useState(false);
   const [keptPlaceId, setKeptPlaceId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(() => draftFrom(answer.way.venue_guide, answer.way.address, answer.way.map_link));
+  // A response confirms the submitted way. The host can keep editing while it travels.
+  const editRevision = useRef(0);
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const currentPlace = answer.places.find(place => place.id === answer.way.place_id);
-  const [placeName, setPlaceName] = useState(currentPlace?.name ?? '');
+  const [editedPlaceName, setPlaceName] = useState<string | null>(null);
+  const placeName = editedPlaceName ?? currentPlace?.name ?? '';
   const reusable = answer.places.filter(hasSteps);
 
-  useEffect(() => { if (currentPlace && !placeName) setPlaceName(currentPlace.name); }, [currentPlace?.name]); // eslint-disable-line react-hooks/exhaustive-deps
-
   function change(next: Partial<Draft> | ((previous: Draft) => Partial<Draft>)) {
+    editRevision.current += 1;
     setDraft(previous => ({ ...previous, ...(typeof next === 'function' ? next(previous) : next) }));
     setDirty(true);
     setNotice(null);
@@ -176,12 +178,17 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   }
 
   const save = useMutation({
-    mutationFn: async (from?: Draft) => wayAnswer(await api.tables.saveWay(tableId, inputFrom(from ?? draft))),
-    onSuccess: saved => {
+    mutationFn: async ({ way }: { way: Draft; copiedFrom?: string }) => wayAnswer(await api.tables.saveWay(tableId, inputFrom(way))),
+    onMutate: () => editRevision.current,
+    onSuccess: (saved, { copiedFrom }, revision) => {
       queryClient.setQueryData(wayQueryKey(tableId), saved);
+      if (editRevision.current !== revision) return;
       setDraft(draftFrom(saved.way.venue_guide, saved.way.address, saved.way.map_link));
       setDirty(false);
-      setNotice('Saved.');
+      setNotice(copiedFrom ? `Using the way to ${copiedFrom} for this table.` : 'Saved.');
+    },
+    onError: (_, { copiedFrom }, revision) => {
+      if (copiedFrom && editRevision.current === revision) setNotice(`Copied in the way to ${copiedFrom}. Save to use it for this table.`);
     },
   });
   const keep = useMutation({
@@ -190,11 +197,13 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       await api.tables.keepWay(tableId, name);
       return wayAnswer(await api.tables.way(tableId));
     },
-    onSuccess: saved => {
+    onMutate: () => editRevision.current,
+    onSuccess: (saved, name, revision) => {
       queryClient.setQueryData(wayQueryKey(tableId), saved);
-      setDirty(false);
       setKeptPlaceId(saved.way.place_id ?? null);
-      setNotice(`Kept as ${placeName.trim()} for next time.`);
+      if (editRevision.current !== revision) return;
+      setDirty(false);
+      setNotice(`Kept as ${name} for next time.`);
     },
   });
 
@@ -216,13 +225,9 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   // "Use the way to X" is the host's yes to copying it, so it saves on that tap (review W2-4).
   function copyWayFrom(place: HostedWayPlace) {
     const next = draftFrom(place.venue_guide, place.address, place.map_link);
-    setDraft(next);
+    change(next);
     setPlaceName(place.name);
-    setDirty(true);
-    save.mutate(next, {
-      onSuccess: () => setNotice(`Using the way to ${place.name} for this table.`),
-      onError: () => setNotice(`Copied in the way to ${place.name}. Save to use it for this table.`),
-    });
+    save.mutate({ way: next, copiedFrom: place.name });
   }
 
   const failure = (save.error ?? keep.error ?? makeTable.error) as Error | null;
@@ -339,7 +344,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
 
       <div className="flex flex-wrap items-center justify-end gap-3">
         {notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
-        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending} onClick={() => save.mutate(undefined)}>
+        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending} onClick={() => save.mutate({ way: draft })}>
           Save the way in
         </Button>
       </div>
