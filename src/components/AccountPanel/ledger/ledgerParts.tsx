@@ -6,7 +6,7 @@ import React from 'react';
 import { serverStampDate } from '../../../lib/serverStamp';
 import { Link } from 'react-router-dom';
 import type { IconProps } from '@phosphor-icons/react';
-import { ArrowRight, Check, ChevronRight, CreditCard, Eye, MessageCircle, Play, Plus, Wrench } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
@@ -19,13 +19,15 @@ const LABEL_DOOR = 'tap-target inline-flex min-h-tap items-center gap-1.5 hover:
  * When the block's contents have a full page, the label is the door to it:
  * `to` for an address, `onOpen` for a door that has to do something first.
  */
-export function LedgerBlock({ id, label, line, to, onOpen, children, heading: Heading = 'h3' }: {
+export function LedgerBlock({ id, label, line, to, onOpen, end, children, heading: Heading = 'h3' }: {
   heading?: 'h2' | 'h3';
   id: string;
   label: string;
   line?: string | null;
   to?: string;
   onOpen?: () => void;
+  /** One quiet word on the right, such as Add. */
+  end?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const arrow = <ArrowRight size={12} aria-hidden="true" className="text-tea-text-sec" />;
@@ -40,6 +42,7 @@ export function LedgerBlock({ id, label, line, to, onOpen, children, heading: He
               : label}
         </Heading>
         {line && <p className="m-0 font-body text-ui-13 italic text-tea-text-sec">{line}</p>}
+        {end && <span className="ml-auto">{end}</span>}
       </div>
       {children}
     </section>
@@ -112,7 +115,7 @@ export function LedgerGo({ to, children, gold = false }: { to: string; children:
 }
 
 /** One quiet line of doors, wrapping, never scrolling sideways; space between, so a wrapped line never starts on a dot. */
-export function LedgerDoors({ doors, label }: { doors: ReadonlyArray<{ label: string; to?: string; onClick?: () => void }>; label?: string }) {
+export function LedgerDoors({ doors, label }: { doors: ReadonlyArray<{ label: string; to?: string; onClick?: (event: React.MouseEvent) => void }>; label?: string }) {
   // Keep four Add actions in two pairs when the phone is too narrow for one line.
   const layout = label && doors.length === 4 ? 'grid grid-cols-[auto_1fr_1fr] min-[375px]:flex' : 'flex';
   return (
@@ -130,9 +133,9 @@ export function LedgerDoors({ doors, label }: { doors: ReadonlyArray<{ label: st
 }
 
 /** Teas as a line of small photographs that wraps; each opens its own page. */
-export function LedgerTeas({ teas, wide = false }: { teas: ReadonlyArray<{ id: string; name: string; meta?: string | null; photo?: string | null; to: string }>; wide?: boolean }) {
+export function LedgerTeas({ teas, wide = false }: { teas: ReadonlyArray<{ id: string; name: string; meta?: string | null; photo?: string | null; to: string; go?: { label: string; to: string } }>; wide?: boolean }) {
   return (
-    <ul className={`m-0 grid list-none gap-x-3 gap-y-4 p-0 pt-3 ${wide ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-6' : 'grid-cols-3 sm:grid-cols-4'}`}>
+    <ul className={`m-0 grid list-none gap-x-3 gap-y-4 p-0 pt-3 ${wide ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-8' : 'grid-cols-3 sm:grid-cols-4'}`}>
       {teas.map(tea => (
         <li key={tea.id} className="min-w-0">
           <Link to={tea.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
@@ -142,6 +145,7 @@ export function LedgerTeas({ teas, wide = false }: { teas: ReadonlyArray<{ id: s
             <span className="mt-2 block font-display text-ui-16 font-medium leading-tight text-tea-text group-hover:text-tea-gold">{tea.name}</span>
             {tea.meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{tea.meta}</span>}
           </Link>
+          {tea.go && <Link to={tea.go.to} aria-label={`${tea.go.label}: ${tea.name}`} className="btn-quiet -ml-2">{tea.go.label}</Link>}
         </li>
       ))}
     </ul>
@@ -196,71 +200,94 @@ export interface LedgerActionDef {
   label: string;
   to?: string;
   onClick?: () => void;
+  /** Leaves the site, such as a WhatsApp chat. */
+  href?: string;
   /** The yes: solid, and always on the right. */
   primary?: boolean;
   disabled?: boolean;
 }
 
-/** The one tap's mark, by what it does; a plain yes is a tick. */
-const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>> = {
-  Pay: CreditCard, 'Add cost': Plus, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
-};
+/** Past the first row of a long pile the yes is drawn plain, so one bright button leads. */
+export const QuietAsks = React.createContext(false);
 
-/** One narrow button with its mark and word: the yes solid, the no plain. */
-function LedgerAskButton({ action, about }: { action: LedgerActionDef; about: string }) {
-  const Mark = action.primary ? (ACTION_MARK[action.label] ?? Check) : null;
-  const className = `${action.primary ? 'btn-primary' : 'btn-secondary'} shrink-0 gap-1 px-2.5`;
-  const inner = <>{Mark && <Mark size={14} strokeWidth={2} aria-hidden />}{action.label}</>;
+/** One ask's button: the yes in the brighter frame, the no plain. */
+function LedgerAskButton({ action, about, quiet }: { action: LedgerActionDef; about: string; quiet: boolean }) {
+  const className = `${action.primary && !quiet ? 'btn-primary' : 'btn-secondary'} btn-sm shrink-0`;
+  if (action.href) return <a href={action.href} target="_blank" rel="noopener noreferrer" aria-label={`${action.label}: ${about}`} className={className}>{action.label}</a>;
   return action.to
-    ? <Link to={action.to} onClick={action.onClick} aria-label={`${action.label}: ${about}`} className={className}>{inner}</Link>
-    : <button type="button" onClick={action.onClick} disabled={action.disabled} aria-label={`${action.label}: ${about}`} className={className}>{inner}</button>;
+    ? <Link to={action.to} onClick={action.onClick} aria-label={`${action.label}: ${about}`} className={className}>{action.label}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} aria-label={`${action.label}: ${about}`} className={className}>{action.label}</button>;
 }
 
 /**
- * Something that waits on the person, in its own bubble and never more than
- * two lines (Adrian, 2026-12-15: contained like the bubbles, "nothing should
- * take up five lines", and buttons that look like buttons, kept narrow). What
- * it is on the first line, where on the second, its buttons on the right: a
- * yes-or-no ask shows both, side by side, the yes on the right.
+ * Something that waits on the person, as one hairline row (Adrian chose "One
+ * pile at a time", 2026-12-24): who or what in the display face, what they
+ * want in one italic line, how long, how much, then its buttons, the yes on
+ * the right. Pressing the words opens the row (`onOpen`) to say more; `tick`
+ * takes the buttons' place while several are being chosen.
  */
-export function LedgerAsk({ tile, title, wrapTitle, meta, note, to, amount, actions, testId, below }: {
-  tile: React.ReactNode;
+export function LedgerAsk({ tile, title, wrapTitle, meta, note, days, amount, actions, testId, below, onOpen, open = false, dim = false, tick, inset = false, end }: {
+  tile?: React.ReactNode;
   title: string;
   /** An open question needs the tea’s full name, including a year or lot at the end. */
   wrapTitle?: boolean;
   meta?: string | null;
   note?: string | null;
-  to?: string;
+  /** How long it has waited, on a wide screen. */
+  days?: string | null;
   amount?: string | null;
   actions: ReadonlyArray<LedgerActionDef>;
   testId?: string;
-  /** What opens under the row when it is answered in place, such as a cost to type. */
+  /** What opens under the row: its answer form, a question, its details on a phone. */
   below?: React.ReactNode;
+  onOpen?: () => void;
+  open?: boolean;
+  /** Done, and staying in place until the pile is left. */
+  dim?: boolean;
+  /** Choosing several: a square to tick, or `null` for a row that cannot be chosen. */
+  tick?: { on: boolean; toggle: () => void } | null;
+  /** Under its table's own line. */
+  inset?: boolean;
+  /** A button that is its own part, such as Mark paid, in the buttons' place. */
+  end?: React.ReactNode;
 }) {
+  const quiet = React.useContext(QuietAsks);
   const yes = actions.find(action => action.primary) ?? actions[0];
   const ordered = yes ? [...actions.filter(action => action !== yes), yes] : [];
-  const second = [meta, note, amount].filter(Boolean).join(' · ');
+  const second = [meta, note].filter(Boolean).join(' · ');
   // Never put cents or an order number behind an ellipsis.
   const wrap = 'break-words text-balance';
-  const fit = amount ? wrap : 'truncate';
+  const fit = wrapTitle || amount ? wrap : 'truncate';
   const words = (
     <>
-      <span className={`block ${wrapTitle ? wrap : fit} font-display text-ui-16 font-medium leading-snug text-tea-text`}>{title}</span>
-      {second && <span className={`block ${fit} font-sans text-ui-12 text-tea-text-sec`}>{second}</span>}
+      <span className={`block ${fit} font-display text-ui-20 font-medium leading-tight text-tea-text`}>{title}</span>
+      {second && <span className={`block ${amount ? wrap : 'truncate'} font-body text-ui-14 italic leading-snug text-tea-text-sec`}>{second}</span>}
     </>
   );
+  const press = tick ? tick.toggle : tick === null ? undefined : onOpen;
   return (
-    <li className="mt-2 rounded-xl border border-tea-border bg-tea-surface px-2 py-2.5 sm:px-3" data-testid={testId}>
-      <div className="flex items-center gap-2 sm:gap-3">
-      {tile}
-      {to
-        ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
-        : <div className="min-w-0 flex-1">{words}</div>}
-      {ordered.length > 0 && (
-        <div className="flex shrink-0 items-center gap-1.5">
-          {ordered.map(action => <LedgerAskButton key={action.label} action={action} about={title} />)}
-        </div>
-      )}
+    <li className={`border-t border-tea-border first:border-t-0 ${open ? '-mx-4 bg-tea-accent-sub px-4 lg:-mx-3 lg:px-3' : ''}`} data-testid={testId}>
+      <div className={`flex min-h-16 items-center gap-3 py-2 ${inset ? 'pl-6 lg:pl-14' : ''} ${dim ? 'opacity-60' : ''}`}>
+        {tick !== undefined && (
+          <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center text-tea-gold-lt ${tick ? `border ${tick.on ? 'border-tea-gold bg-tea-gold/20' : 'border-tea-border'}` : ''}`}>
+            {tick?.on && <Check size={14} strokeWidth={1.5} />}
+          </span>
+        )}
+        {tile}
+        {press
+          ? (
+            <button type="button" onClick={press} role={tick ? 'checkbox' : undefined} aria-checked={tick ? tick.on : undefined} aria-expanded={tick ? undefined : open}
+              className="min-h-tap min-w-0 flex-1 text-left hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</button>
+          )
+          : <div className="min-w-0 flex-1">{words}</div>}
+        {days && <span className="hidden shrink-0 whitespace-nowrap font-sans text-ui-13 text-tea-text-dim min-[1400px]:block">{days}</span>}
+        {amount && <span className="num shrink-0 text-right font-display text-ui-20 leading-none text-tea-gold-lt lg:min-w-20">{amount}</span>}
+        {tick === undefined && (end || ordered.length > 0) && (
+          <span className="flex shrink-0 items-center justify-end gap-1.5 lg:min-w-28">
+            {end}
+            {ordered.map(action => <LedgerAskButton key={action.label} action={action} about={title} quiet={quiet && ordered.length === 1} />)}
+          </span>
+        )}
       </div>
       {below}
     </li>

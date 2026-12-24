@@ -6293,10 +6293,12 @@ export interface AttentionItem {
   message?: string | null;
 }
 
-/** Per kind. A list longer than this is not a list, it is a backlog. */
-const ATTENTION_KIND_LIMIT = 25;
-/** After the four are merged. The oldest survive, which is the point. */
-const ATTENTION_TOTAL_LIMIT = 50;
+/** Per kind. Your Table sorts these into piles and works through one at a time, so a heavy day must arrive whole. */
+const ATTENTION_KIND_LIMIT = 100;
+/** After the kinds are merged. The oldest survive, which is the point. */
+const ATTENTION_TOTAL_LIMIT = 300;
+/** D1 takes 100 bound values a statement; the account is one of them. */
+const ATTENTION_TEA_CHUNK = 90;
 
 /**
  * SQLite writes `datetime('now')` as "2026-08-31 09:12:00" with no zone, while
@@ -6357,13 +6359,14 @@ function inquiryTeaNames(itemsJson: unknown): string[] {
 async function attachInvoiceTeas(env: Env, accountId: string, items: AttentionItem[]): Promise<void> {
   const ids = Array.from(new Set(items.map(item => item.invoice_id).filter((id): id is string => !!id)));
   if (ids.length === 0) return;
-  const rows = await env.DB.prepare(
+  const chunks = Array.from({ length: Math.ceil(ids.length / ATTENTION_TEA_CHUNK) }, (_, i) => ids.slice(i * ATTENTION_TEA_CHUNK, (i + 1) * ATTENTION_TEA_CHUNK));
+  const reads = await Promise.all(chunks.map(chunk => env.DB.prepare(
     `SELECT l.invoice_id, COALESCE(NULLIF(p.given_name, ''), p.product_name, l.custom_name) AS name
        FROM invoice_line_items l LEFT JOIN products p ON p.id = l.product_id
-      WHERE l.account_id = ? AND l.invoice_id IN (${ids.map(() => '?').join(', ')})`
-  ).bind(accountId, ...ids).all();
+      WHERE l.account_id = ? AND l.invoice_id IN (${chunk.map(() => '?').join(', ')})`
+  ).bind(accountId, ...chunk).all()));
   const byInvoice = new Map<string, string[]>();
-  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+  for (const row of reads.flatMap(read => read.results ?? []) as Array<Record<string, any>>) {
     const name = String(row.name ?? '').trim();
     if (!name) continue;
     const names = byInvoice.get(String(row.invoice_id)) ?? [];
@@ -6816,7 +6819,7 @@ const handleGetInvoiceItems: Handler = async (request, env, params) => {
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
 
   const result = await env.DB.prepare(
-    `SELECT ili.*, p.given_name, p.product_name, COALESCE(ili.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit
+    `SELECT ili.*, p.given_name, p.product_name, p.image_url, COALESCE(ili.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit
      FROM invoice_line_items ili
      LEFT JOIN products p ON ili.product_id = p.id
      WHERE ili.invoice_id = ? AND ili.account_id = ?`

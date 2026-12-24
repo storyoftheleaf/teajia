@@ -38,7 +38,7 @@ function AnswerForm({ asked, open, onSaved }: { asked: RecordQuestion; open: boo
   const own = draft ?? (asked.answer && !asked.options.includes(asked.answer) ? asked.answer : '');
   const written = own.trim() === asked.answer ? '' : own.trim();
   return (
-    <form ref={revealAnswer} className="mt-2.5 break-words border-t border-tea-border pt-3" onSubmit={event => { event.preventDefault(); submit(written); }}>
+    <form ref={revealAnswer} className="break-words pb-4 pt-1" onSubmit={event => { event.preventDefault(); submit(written); }}>
       <p className="m-0 font-body text-ui-16 leading-snug text-tea-text">{asked.question}</p>
       {asked.why && <p className="m-0 mt-1 font-body text-ui-14 leading-snug text-tea-text-sec">{asked.why}</p>}
       {asked.options.length > 0 && (
@@ -78,6 +78,8 @@ export function RecordQuestionAsk({ asked }: { asked: RecordQuestion }) {
       title={asked.about}
       wrapTitle={open}
       meta={asked.answer ? `You said: ${asked.answer}` : open ? null : asked.question}
+      onOpen={() => setOpenId(open ? null : asked.id)}
+      open={open}
       actions={[{ label, onClick: () => setOpenId(open ? null : asked.id), primary: label === 'Answer' }]}
       below={<AnswerForm asked={asked} open={open} onSaved={() => setOpenId(null)} />}
     />

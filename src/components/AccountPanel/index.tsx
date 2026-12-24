@@ -479,6 +479,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // `null` until the read succeeds, so the panel never claims a calm it has
   // not measured. An empty array is a real answer; a failed read is not.
   const attentionItems = attentionLoaded ? attention.items : null;
+  const curateWaiting = attentionLoaded ? attention.teas ?? [] : [];
 
   // Pay is private: requests to see this person's payment details, answered
   // here. Null for a reader with no public profile (the worker says 409 and
@@ -601,12 +602,16 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   // Header state
   const isSubView = panelView !== 'main';
+  // The page itself opens on the person's name and sets its own width; its
+  // views keep the bar with Back.
+  const isYourTable = asPage && !isSubView && auth.isAuthenticated;
   // One width rule for the whole panel. The panel fills the screen, so any
   // view left uncapped stretches its buttons edge to edge on desktop. Three
   // widths: the signed-in launchpad's tile grid, the three lists (sessions,
   // the tasting journal and the cellar, whose rows carry more than a form field), and
   // everything else.
   const panelColumn =
+    isYourTable ? '' :
     panelView === 'main' && auth.isAuthenticated ? 'max-w-[920px]' :
     panelView === 'events' || panelView === 'journal' || panelView === 'cellar' ? 'max-w-xl' :
     'max-w-sm';
@@ -754,7 +759,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
         />
 
         {/* Header: Close + Back cluster top-left; title absolutely centered; theme toggle demoted right */}
-        <div className="relative flex items-center px-4 py-2.5 border-b border-tea-border bg-tea-surface">
+        {isYourTable ? <h1 className="sr-only">{headerTitle}</h1> : <div className="relative flex items-center px-4 py-2.5 border-b border-tea-border bg-tea-surface">
           {/* Left cluster: Close, then Back (when in a sub-view) */}
           <div className="flex items-center gap-1 shrink-0 relative z-10">
             {asPage ? (
@@ -809,7 +814,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
               ? <Sun className="w-4 h-4" />
               : <Moon className="w-4 h-4" />}
           </button>
-        </div>
+        </div>}
 
         {/* Content */}
         <div ref={scrollRef} className={asPage
@@ -1020,6 +1025,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 still handles the signed-out case below. */}
             {panelView === 'main' && auth.isAuthenticated && asPage && (
               <LedgerView
+                // Another shop is another day's work: nothing done, ticked or cleared carries over.
+                key={activeAccountId ?? 'no-account'}
                 user={auth.user}
                 avatarDataUrl={avatarDataUrl}
                 onAvatarClick={handleAvatarClick}
@@ -1032,6 +1039,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 membershipsCount={memberships.length}
                 invoicesTable={invoiceCounts?.table ?? null}
                 attentionItems={attentionItems}
+                curate={curateWaiting}
+                themeDoor={{ label: theme === 'dark' ? 'Light mode' : 'Dark mode', onClick: toggleTheme }}
                 readiness={teaMasterReadiness}
                 payAccess={payAccessQuery.data ?? null}
                 payAccessBusy={payAccessMutation.isPending}

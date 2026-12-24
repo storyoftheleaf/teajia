@@ -6,7 +6,8 @@
 
 - `index.tsx`: authentication, panel navigation, focus/scroll behavior, account context, and view dispatch.
 - `ReaderView.tsx`: signed-out entry and public exploration.
-- `ledger/LedgerView.tsx`: Your Table as a page, the Ledger look Adrian chose (2026-12-02). One page that grows by what the person does: The site (platform owner), Your shop (a seller: `InvoicesSection`, the shop's waiting list through Today's own `TodayList`, the Manage rooms), Hosting (setting up, their tables with seats asked for, pay requests, tea credit), then Your table (next seat, orders, sits from `GET /api/me/seats`, teas kept, journal). Group names are placeholders until Adrian names them.
+- `ledger/LedgerView.tsx`: Your Table as a page. The name with quick starts, then what waits one pile at a time (`ledger/PileDesk.tsx`, rows from `ledger/useYourPiles.tsx`, look A, Adrian 2026-12-24), with Since yesterday, the shelf and Coming up beside it, then Yours. It grows by what the person does: a guest sees only For you, a host Tables, a seller the shop's piles. Pile names are placeholders until Adrian names them.
+- `ledger/OpenedRow.tsx`: any row opened, saying what it is and what its buttons do. `ledger/useOrderMoves.ts`: what an order's button writes.
 - `ledger/ledgerParts.tsx`: the Ledger's row, block label, door line and tea photographs.
 - `LaunchpadView.tsx`: the overlay's tiles (only while the page switch is off), and `buildWaitingLine`, which the Ledger's line under the name reuses.
 - `AccountSwitcherChip.tsx`: which table the person is sitting at, and the switch between tables.
