@@ -21,7 +21,9 @@ export function restoreWindowScroll(target: number, options: { timeoutMs?: numbe
   window.addEventListener('pointerdown', stop, { passive: true });
   const attempt = () => {
     if (stopped) return;
-    window.scrollTo(0, target);
+    // Root CSS smooths ordinary links. Animating every retry would keep
+    // moving the page after Back, even as the reader focuses another link.
+    window.scrollTo({ left: 0, top: target, behavior: 'instant' });
     if (Math.abs(window.scrollY - target) <= 2 || Date.now() > deadline) { stop(); return; }
     frame = requestAnimationFrame(attempt);
   };

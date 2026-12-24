@@ -8,6 +8,23 @@ const line = 'A table of your own, in a space you choose.';
 const hostPath = '/account/host';
 const member = { sub: 'bo', email: 'bo@example.test', name: 'Bo', role: 'user', memberships: [], active_account_id: null };
 
+function homeHostLinks(page: Page) {
+  // Deepen has the short invitation. The later plate explains it in a sentence.
+  return {
+    deepen: page.getByRole('navigation', { name: 'Homepage destinations' }).getByRole('link', { name: 'Host a table', exact: true }),
+    plate: page.getByRole('link', { name }).filter({ hasText: line }),
+  };
+}
+
+function memberToken() {
+  const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  return [
+    encode({ alg: 'HS256', typ: 'JWT' }),
+    encode({ ...member, exp: Math.floor(Date.now() / 1000) + 30 * 24 * 3600 }),
+    'signature',
+  ].join('.');
+}
+
 async function mockSite(
   page: Page,
   { few = true, anyone = true, signedIn = true, stopped = false } = {},
@@ -22,13 +39,7 @@ async function mockSite(
     body: `export const ANYONE_HOSTS_OPEN = ${anyone}; export const anyoneHostsOpen = () => ANYONE_HOSTS_OPEN;`,
   }));
   if (signedIn) {
-    const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
-    const token = [
-      encode({ alg: 'HS256', typ: 'JWT' }),
-      encode({ ...member, exp: Math.floor(Date.now() / 1000) + 30 * 24 * 3600 }),
-      'signature',
-    ].join('.');
-    await page.addInitScript(token => localStorage.setItem('teajia_token', token), token);
+    await page.addInitScript(token => localStorage.setItem('teajia_token', token), memberToken());
   }
 
   const hostingRequests: string[] = [];
@@ -38,7 +49,7 @@ async function mockSite(
     if (path === '/api/me/hosting') {
       hostingRequests.push(path);
       return route.fulfill({
-        json: { approved: false, account_id: null, doors: stopped ? null : ['request'], ...(stopped ? { stopped } : {}) },
+        json: { approved: false, account_id: null, doors: stopped || !anyone ? null : ['request'], ...(stopped ? { stopped } : {}) },
       });
     }
     return route.fulfill({ json: [] });
@@ -62,12 +73,14 @@ async function noSidewaysScroll(page: Page, panel?: Locator) {
   if (panel) expect(await panel.evaluate(overflow)).toBeLessThanOrEqual(0);
 }
 
-test('an eligible host can open the existing host page from Home and Your Table', async ({ page }) => {
+test('a new member can start hosting from Home and Your Table without prior host approval', async ({ page }) => {
   await mockSite(page);
   await page.goto('/');
 
-  const plate = page.getByRole('link', { name });
+  const { plate, deepen } = homeHostLinks(page);
+  await expect(deepen).toHaveAttribute('href', hostPath);
   await expect(plate).toHaveCount(1);
+  await expect(page.getByRole('link', { name })).toHaveCount(2);
   await expect(plate.getByText(line, { exact: true })).toBeVisible();
   await expect(plate).toHaveAttribute('href', hostPath);
   await noSidewaysScroll(page);
@@ -76,10 +89,13 @@ test('an eligible host can open the existing host page from Home and Your Table'
   await expect(page.getByRole('heading', { name: 'Host a table', exact: true })).toBeVisible();
 
   await page.goBack();
-  await expect(plate).toBeVisible();
+  await expect(plate).toBeInViewport();
+  await deepen.focus();
+  await expect(deepen).toBeInViewport();
+  await deepen.click();
+  await expect(page.getByTestId('make-table')).toBeVisible();
+  await page.goBack();
   const panel = await openLaunchpad(page);
-  // Your Table is the Ledger since PR 809: the host door is a row link
-  // ("Pour for people you know" under Host a table for someone not yet hosting).
   const tile = panel.locator(`a[href="${hostPath}"]`).filter({ hasText: line }).first();
   await expect(tile.getByText(line, { exact: true })).toBeVisible();
   await noSidewaysScroll(page, panel);
@@ -89,15 +105,23 @@ test('an eligible host can open the existing host page from Home and Your Table'
   await expect(page.getByRole('heading', { name: 'Your Table', exact: true })).toHaveCount(0);
 });
 
-test('a stopped host sees neither door', async ({ page }) => {
+test('an individually paused host cannot start a table from the Home plate or Your Table', async ({ page }) => {
   await mockSite(page, { stopped: true });
   const hosting = page.waitForResponse(response => new URL(response.url()).pathname === '/api/me/hosting');
   await page.goto('/');
   expect(await (await hosting).json()).toMatchObject({ stopped: true, doors: null });
+  const { deepen, plate } = homeHostLinks(page);
+  await expect(plate).toHaveCount(0);
+  await expect(deepen).toHaveAttribute('href', hostPath);
   const panel = await openLaunchpad(page);
   await expect(page.getByRole('link', { name })).toHaveCount(0);
   await expect(panel.getByRole('link', { name })).toHaveCount(0);
   await noSidewaysScroll(page, panel);
+  await page.goBack();
+  await deepen.focus();
+  await deepen.click();
+  await expect(page.getByText(/New tables are paused on your account/)).toBeVisible();
+  await expect(page.getByTestId('make-table')).toHaveCount(0);
 });
 
 for (const [flag, flags] of [['Launch 2', { few: false }], ['Launch 3', { anyone: false }]] as const) {
@@ -107,25 +131,89 @@ for (const [flag, flags] of [['Launch 2', { few: false }], ['Launch 3', { anyone
     await expect(page.getByRole('heading', { level: 1, name: /Tea deepens/ })).toBeVisible();
     // Three plates: the piece, the tea, and tea house design with its two links.
     await expect(page.getByRole('region', { name: 'On the table' }).getByRole('link')).toHaveCount(4);
-    await expect(page.getByRole('link', { name })).toHaveCount(0);
+    // The public information link stays available, while the personal action stays off.
+    const { deepen, plate } = homeHostLinks(page);
+    await expect(deepen).toHaveAttribute('href', hostPath);
+    await expect(plate).toHaveCount(0);
+    await expect(page.getByRole('link', { name })).toHaveCount(1);
     const panel = await openLaunchpad(page);
     await expect(panel.getByRole('link', { name })).toHaveCount(0);
     await expect(page.getByText(line, { exact: true })).toHaveCount(0);
     expect(hostingRequests).toEqual([]);
     await noSidewaysScroll(page, panel);
+    await page.goBack();
+    await deepen.focus();
+    await deepen.click();
+    await expect(page.getByText('New tables are temporarily unavailable.')).toBeVisible();
+    await expect(page.getByText('Page not found', { exact: true })).toHaveCount(0);
+    await expect(page.getByTestId('make-table')).toHaveCount(0);
+    if ('few' in flags && !flags.few) expect(hostingRequests).toEqual([]);
+    await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+    await expect(page).toHaveURL('/');
   });
 }
+
+test('Home still explains hosting when the service is unavailable during a release', async ({ page }) => {
+  await mockSite(page);
+  await page.route('**/api/me/hosting', route => route.fulfill({ status: 404, json: { error: 'Not found' } }));
+  await page.goto('/');
+  const { deepen } = homeHostLinks(page);
+  await deepen.focus();
+  await deepen.click();
+  await expect(page.getByText('New tables are temporarily unavailable.')).toBeVisible();
+  await expect(page.getByTestId('make-table')).toHaveCount(0);
+  await expect(page.getByText('Page not found', { exact: true })).toHaveCount(0);
+});
 
 test('signed-out Home visitors first see what hosting is, then sign in with the host page as their return', async ({ page }) => {
   const hostingRequests = await mockSite(page, { signedIn: false });
   await page.goto('/');
-  const plate = page.getByRole('link', { name });
+  const { plate, deepen } = homeHostLinks(page);
+  await expect(deepen).toHaveAttribute('href', hostPath);
   await expect(plate.getByText(line, { exact: true })).toBeVisible();
   await noSidewaysScroll(page);
   await plate.click();
   await expect(page.getByTestId('hosting-welcome')).toBeVisible();
+  await expect(page.getByText(/Anyone with a Teajia account can host/)).toBeVisible();
   await noSidewaysScroll(page);
   await page.getByRole('link', { name: 'Sign in or create an account' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === hostPath);
   expect(hostingRequests).toEqual([]);
+});
+
+test('a visitor can join from Deepen and return directly to a first table with guest requests', async ({ page }) => {
+  const hostingRequests = await mockSite(page, { signedIn: false });
+  const circles: string[] = [];
+  await page.route('**/api/me/circles', route => {
+    circles.push(route.request().method());
+    return route.fulfill({ status: 404, json: { error: 'Not found' } });
+  });
+  await page.route('**/api/auth/signup', route => route.fulfill({
+    status: 202, json: { verification_required: true, signup_token: 'fixture-signup' },
+  }));
+  await page.route('**/api/auth/signup/verify', route => route.fulfill({ json: { token: memberToken() } }));
+  await page.goto('/');
+  const { deepen } = homeHostLinks(page);
+  await deepen.focus();
+  await deepen.click();
+  await expect(page.getByTestId('hosting-welcome')).toBeVisible();
+  await page.getByRole('link', { name: 'Sign in or create an account' }).click();
+  await page.getByRole('button', { name: /Create an account/i }).click();
+  await expect(page).toHaveURL(url => url.pathname === '/signup' && url.searchParams.get('returnTo') === hostPath);
+  await page.locator('#signup-name').fill(member.name);
+  await page.locator('#signup-email').fill(member.email);
+  await page.locator('#signup-password').fill('Deepen-fixture-57');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByLabel('Verification code').fill('123456');
+  expect(hostingRequests).toEqual([]);
+  await page.getByRole('button', { name: 'Verify email' }).click();
+  await expect(page).toHaveURL(/\/account\/host$/);
+  await expect(page.getByTestId('make-table')).toBeVisible();
+  const choices = page.getByRole('group', { name: 'How guests get a seat' });
+  await expect(choices.getByRole('radio')).toHaveCount(1);
+  await expect(choices.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
+  await expect(choices.getByText(/You can host now and confirm each guest/)).toBeVisible();
+  await expect(page.getByTestId('host-foot')).toBeVisible();
+  expect(circles).toEqual([]);
+  await noSidewaysScroll(page);
 });

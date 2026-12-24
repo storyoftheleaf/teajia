@@ -8,6 +8,7 @@ import { useStepParam } from '../hooks/useStepParam';
 import { api, hasToken, type HostedTableDoor, type SpaceAskState } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { fewHostsOpen } from '../lib/fewHosts';
+import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { yourTablePlaceOpen } from '../lib/yourTablePlace';
 import { YourTablePlaceSection } from '../components/host/YourTablePlace';
 import { HostCirclesSection } from '../components/host/HostCircles';
@@ -24,7 +25,6 @@ import {
 import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
 import { dayWords, tableClock } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
-import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { PageBack } from '../components/shared/PageBack';
 import { PART_QUERY, partView } from '../lib/closedPart';
@@ -34,13 +34,22 @@ import { SpaceAsksSection } from '../components/host/SpaceAsks';
 import { EarlierTable } from '../components/host/EarlierTable';
 
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
-/** The one action under the signed-out welcome. Placeholder, Adrian to name. */
+const HOST_UNAVAILABLE = 'New tables are temporarily unavailable.';
 const HOST_WELCOME_ACTION = 'Sign in or create an account';
 
-// Closed on the site, the address is what it was before Launch 2: the site's
-// not-found page, never a blank one (A10-8, W1-16).
+// Home and the footer always lead here. A closed service can explain that
+// without ever looking up or exposing a private table.
+function HostingUnavailable() {
+  return (
+    <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6">
+      <PageBack fallback="/" />
+      <h1 className={TYPOGRAPHY_CLASSES.h1}>{HOST_UNAVAILABLE}</h1>
+    </div>
+  );
+}
+
 export default function HostTablePage() {
-  return fewHostsOpen() ? <HostingAccess /> : <SiteNotFound />;
+  return fewHostsOpen() ? <HostingAccess /> : <HostingUnavailable />;
 }
 
 function HostingAccess() {
@@ -58,8 +67,8 @@ function HostingAccess() {
   const view = partView(hosting);
 
   if (!signedIn) return <HostingWelcome returnTo={pathname + search} />;
-  // Open on the site and not yet on the worker: the address is not a page yet (A10-3).
-  if (view.state === 'closed') return <SiteNotFound />;
+  // The site can be available before its worker during a release.
+  if (view.state === 'closed') return <HostingUnavailable />;
 
   let content: ReactNode;
   if (!isSessionReady || view.state === 'loading' || view.state === 'off') {
@@ -78,7 +87,7 @@ function HostingAccess() {
   } else if (!view.data.doors?.length) {
     content = (
       <>
-        <p className={textClass}>Hosting opens by invitation for now.</p>
+        <p className={textClass} role="status">{HOST_UNAVAILABLE}</p>
         {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
     );
@@ -88,7 +97,7 @@ function HostingAccess() {
         {yourTablePlaceOpen() && <SpaceAsksSection />}
         <MakeTable key={user?.email} doors={view.data.doors} />
         <EarlierTable />
-        <HostFoot record />
+        <HostFoot record hasPersonalAccount={!!view.data.account_id} />
         {/* No assistant on the page to make a table (Adrian, 2026-12-15: "less is more"); a host who already made a key still sees it, to disconnect it. */}
         {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
@@ -116,14 +125,17 @@ function HostingAccess() {
  * quiet doors to keep a copy of the record and to make a circle. A new host
  * with nothing yet sees only the doors.
  */
-function HostFoot({ record }: { record: boolean }) {
+function HostFoot({ record, hasPersonalAccount }: { record: boolean; hasPersonalAccount: boolean }) {
   const { user } = useAuth();
   const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
   const history = partView(tables, data => Array.isArray(data?.tables));
   const [, setCircleStep] = useStepParam('circle');
-  const circles = useQuery({ queryKey: ['host-circles', user?.email], queryFn: () => api.circles.list(), enabled: circlesOpen(), ...PART_QUERY });
-  const circlesView = partView(circles);
   const list = history.state === 'ready' ? history.data.tables : [];
+  // A first table creates the personal account. Before then the circles API
+  // has nothing to look up and deliberately returns 404.
+  const showCircles = circlesOpen() && (hasPersonalAccount || list.length > 0);
+  const circles = useQuery({ queryKey: ['host-circles', user?.email], queryFn: () => api.circles.list(), enabled: showCircles, ...PART_QUERY });
+  const circlesView = partView(circles);
   return (
     <div className="htc-foot" data-testid="host-foot">
       {history.state === 'failed' && (
@@ -144,10 +156,10 @@ function HostFoot({ record }: { record: boolean }) {
         </section>
       )}
       {yourTablePlaceOpen() && <YourTablePlaceSection />}
-      {circlesOpen() && <HostCirclesSection />}
+      {showCircles && <HostCirclesSection />}
       <div className="htc-foot-doors" data-testid="host-record">
         {record && <HostRecordDownload key={user?.email} door />}
-        {circlesOpen() && circlesView.state === 'ready' && !circlesView.data.circles?.length && (
+        {showCircles && circlesView.state === 'ready' && !circlesView.data.circles?.length && (
           <button type="button" className="htc-foot-door" onClick={() => setCircleStep('new')}>Make a circle or series</button>
         )}
       </div>
@@ -165,7 +177,7 @@ function HostingWelcome({ returnTo }: { returnTo: string }) {
     <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
       <header className="space-y-2">
         <h1 className={TYPOGRAPHY_CLASSES.h1}>Host a table</h1>
-        <p className={textClass}>Pour for people you know, at home, in a studio or in a tea space.</p>
+        <p className={textClass}>{anyoneHostsOpen() && 'Anyone with a Teajia account can host. '}Pour for people you know, at home, in a studio or in a tea space.</p>
       </header>
       <ol className="space-y-3 list-decimal pl-5">
         <li className={textClass}>Choose a day, a place and how many seats.</li>

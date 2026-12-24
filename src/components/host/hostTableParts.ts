@@ -38,8 +38,8 @@ export const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
   open: 'People on Teajia can find the table and ask. You say yes to each.',
 };
 
-/** Under the by-link way, until Teajia approves the host. */
-export const DOOR_LATER = 'Opens once Teajia approves you as a host.';
+/** Only automatic seating needs additional permission. */
+export const DOOR_LATER = 'You can host now and confirm each guest. Automatic seating needs separate approval.';
 
 export function doorWords(door: HostedTableDetail['table']['door']): string {
   return door === 'link' || door === 'open' ? DOOR_WORDS[door] : DOOR_WORDS.request;

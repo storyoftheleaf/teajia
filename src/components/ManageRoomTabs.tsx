@@ -8,7 +8,7 @@ import { useManageNav, isManagePathActive, roomTabs } from './manageNav';
 // (LeftSidebar, 2026-11-25). The first tab is the room itself, under the same
 // word as its drawer button, so one word still leads to one place.
 //
-// Phones keep their own site panel, so this is desktop only.
+// Publish also shows these tabs on phones so staff can reach Guest notes.
 export const ManageRoomTabs: React.FC = () => {
   const { items } = useManageNav();
   const { pathname, search } = useLocation();
@@ -27,13 +27,13 @@ export const ManageRoomTabs: React.FC = () => {
     <nav
       aria-label={`${room.label} screens`}
       data-testid="manage-room-tabs"
-      className="hidden lg:flex flex-wrap items-end gap-x-6 gap-y-1 px-8 pt-4 border-b border-tea-border shrink-0"
+      className={`${room.id === 'publish' ? 'flex' : 'hidden'} lg:flex flex-wrap items-end gap-x-3 px-4 lg:gap-x-6 lg:gap-y-1 lg:px-8 lg:pt-4 border-b border-tea-border shrink-0`}
     >
       {tabs.map(tab => (
         <Link
           key={tab.id}
           to={tab.path}
-          className="btn-tab"
+          className={room.id === 'publish' ? 'btn-tab tap-target' : 'btn-tab'}
           aria-current={tab.id === activeId ? 'page' : undefined}
         >
           {tab.label}

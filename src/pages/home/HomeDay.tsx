@@ -56,7 +56,8 @@ export const HomeDay: React.FC = () => {
   const bringHour = (index: number) => (event: React.FocusEvent<HTMLElement>) => {
     const root = section.current;
     if (!root || Number(event.currentTarget.style.opacity) > 0.9) return;
-    window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY + index * STEP * window.innerHeight });
+    // Reveal the focused link before the browser tries to centre it on the previous screen.
+    window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY + index * STEP * window.innerHeight, behavior: 'instant' });
   };
 
   return (

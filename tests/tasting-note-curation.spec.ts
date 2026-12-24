@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, tapFloor, test, type Page } from './fixtures';
 
 test.use({ serviceWorkers: 'block' });
 
@@ -176,6 +176,38 @@ async function setup(page: Page, { failStar = false }: { failStar?: boolean } = 
   });
   return { journal: () => journal, placements, offer: () => offer, clearDescriptors: () => { showDescriptors = false; } };
 }
+
+test('Publish leads to Guest notes on a narrow phone and marks the current screen', async ({ page, isMobile }) => {
+  await setup(page);
+  await page.route('**/api/admin/articles*', route => route.fulfill({ json: { articles: [] } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin/magazine');
+  const tabs = page.getByRole('navigation', { name: 'Publish screens' });
+  const magazine = tabs.getByRole('link', { name: 'Publish', exact: true });
+  const notes = tabs.getByRole('link', { name: 'Guest notes', exact: true });
+  await expect(magazine).toHaveAttribute('aria-current', 'page');
+  const links = tabs.getByRole('link');
+  await expect(links).toHaveText(['Publish', 'Collections', 'Guest notes', 'Wisdom', 'Hosts']);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 640 });
+    const minimum = tapFloor();
+    const positions = await links.evaluateAll(items => items.map(item => {
+      const { left, right, width, height, top } = item.getBoundingClientRect();
+      return { left, right, width, height, top };
+    }));
+    expect(positions.every(box => box.left >= 0 && box.right <= width && box.width >= minimum && box.height >= minimum), JSON.stringify(positions)).toBe(true);
+    expect(new Set(positions.map(box => box.top)).size).toBeLessThanOrEqual(width === 390 ? 1 : 2);
+  }
+  if (isMobile) await notes.tap();
+  else await notes.press('Enter');
+  await expect(page).toHaveURL(/\/admin\/tasting-notes$/);
+  await expect(page.getByRole('heading', { name: 'Guest notes' })).toBeVisible();
+  await expect(notes).toHaveAttribute('aria-current', 'page');
+  await expect(tabs.locator('[aria-current="page"]')).toHaveCount(1);
+  await page.goBack();
+  await expect(magazine).toHaveAttribute('aria-current', 'page');
+});
 
 test('a guest excerpt requires approval and an independent public placement', async ({ page }, testInfo) => {
   test.setTimeout(60_000);

@@ -541,12 +541,12 @@ for (const size of SIZES) {
       } catch (error) { await shoot(host, `8-${tag}-fail`); throw error; } finally { await host.context.close(); await asGuest.context.close(); }
     });
 
-    test('9. a signed-in person who is not approved is told hosting opens by invitation', async ({ browser }) => {
+    test('9. a member without a hosting option sees that new tables are unavailable', async ({ browser }) => {
       const person = await newPerson(browser, size);
       try {
         await signIn(person.page, 'mei', 'mei');
         await person.page.goto('/account/host');
-        await expect(person.page.getByText('Hosting opens by invitation for now.')).toBeVisible();
+        await expect(person.page.getByText('New tables are temporarily unavailable.')).toBeVisible();
         await expect(person.page.getByRole('heading', { name: 'Host a table' })).toHaveCount(0);
         await expect(person.page.getByRole('button', { name: 'Make the table' })).toHaveCount(0);
         await assertClean(person);
@@ -562,7 +562,7 @@ for (const size of SIZES) {
     const w = size.width;
     const tag = `${size.width}`;
 
-    test('10. with the launch closed the host page and the session link answer as if they did not exist, and the Sessions room works', async ({ browser }) => {
+    test('10. with hosting closed the host page explains, private sessions stay hidden and the Sessions room works', async ({ browser }) => {
       test.setTimeout(150_000);
       const { link, table } = readShared(w);
       const hostedLink = link!;
@@ -597,11 +597,11 @@ for (const size of SIZES) {
           expect(await answer.text(), `${path} with the launch closed`).toBe(await none.text());
         }
 
-        // The pages: the host page shows nothing of hosting, and the session link
-        // reads as any session that is not there.
+        // Only the public explanation remains. No private session is exposed.
         await person.page.goto(`${OFF_URL}/account/host`);
         await person.page.waitForLoadState('networkidle');
         const hostBody = await person.page.locator('main').last().innerText();
+        expect(hostBody).toContain('New tables are temporarily unavailable.');
         expect(hostBody, 'the host page with the launch closed').not.toMatch(/host a table|hosting opens|make the table|your record/i);
         await assertNoOverflow(person.page);
 
