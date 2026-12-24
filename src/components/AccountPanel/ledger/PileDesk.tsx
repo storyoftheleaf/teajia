@@ -149,7 +149,7 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
     // The parcels' own line already says when it was paid; a phone has no column for the days.
     const daysApart = waited != null && from.id !== 'parcels' && !settled;
     const isOpen = openKey === row.key;
-    const question = item && asking === row.key ? askFor(item) : null;
+    const question = item && !settled && asking === row.key ? askFor(item) : null;
     const failure = item ? (isOpen ? undefined : moves.failed.get(itemKey(item))) : row.failed;
     const said = daysApart && !wide && from.id !== 'tables' && from.id !== 'you' ? [line, waitWords(waited)].filter(Boolean).join(', ') : line;
     return (

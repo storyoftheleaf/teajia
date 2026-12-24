@@ -391,6 +391,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setCreationUnconfirmed(false);
     pendingPayloadRef.current = null;
     pendingPdfRef.current = null;
+    saveAsPaidRef.current = false;
     setShareError(null);
     // Apply prefill if provided, otherwise reset to defaults
     if (prefill) {

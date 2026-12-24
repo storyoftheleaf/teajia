@@ -1025,6 +1025,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 still handles the signed-out case below. */}
             {panelView === 'main' && auth.isAuthenticated && asPage && (
               <LedgerView
+                // Another shop is another day's work: nothing done, ticked or cleared carries over.
+                key={activeAccountId ?? 'no-account'}
                 user={auth.user}
                 avatarDataUrl={avatarDataUrl}
                 onAvatarClick={handleAvatarClick}

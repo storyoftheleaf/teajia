@@ -21,6 +21,7 @@ import type { CustomerTasting } from '../../../types';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
 import type { PayAccessTable } from '../../profile/types';
 import { favouritesPath } from '../../../lib/favouritesOpen';
+import { SENT_PATH } from '../../../lib/sentPaths';
 import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../../hooks/useMayHost';
 import { formatCredit } from '../../../lib/hostCreditApi';
 import { TEA_CREDIT_PATH } from '../../../hooks/useMyTeaCredit';
@@ -391,6 +392,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
           ...(ownPageSlug ? [{ label: 'Your page', to: `/people/${encodeURIComponent(ownPageSlug)}` }] : []),
           ...(myOrders.length > 0 ? [{ label: 'Orders', to: '/account/orders' }] : []),
+          ...(invoicesTable ? [{ label: 'Invoices', to: SENT_PATH }] : []),
           { label: 'Settings', to: '/account/settings' },
           ...(themeDoor ? [themeDoor] : []),
           { label: 'Sign out', onClick: onSignOut },

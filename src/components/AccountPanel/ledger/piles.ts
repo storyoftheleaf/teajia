@@ -4,6 +4,8 @@
 // Every name here is a PLACEHOLDER until Adrian names them.
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import { serverStampDate } from '../../../lib/serverStamp';
+import { formatUsd } from '../../shared/paymentClaimDomain';
+import { firstName as givenName } from '../../people/profileFormat';
 import { needsPrice, needsStock } from '../../../admin/components/today/todayWords';
 import { daysWord } from '../primitives';
 
@@ -39,13 +41,10 @@ export function waitWords(days: number): string {
 const agoWords = (days: number) => (days === 0 ? 'today' : days === 1 ? 'yesterday' : `${daysWord(days)} days ago`);
 
 /** "$920", "$2,094.50": whole sums without their cents. */
-export function sumWords(usd: number): string {
-  const cents = Math.round(usd * 100) % 100 === 0 ? 0 : 2;
-  return `$${usd.toLocaleString('en-US', { minimumFractionDigits: cents, maximumFractionDigits: cents })}`;
-}
+export const sumWords = (usd: number): string => formatUsd(usd).replace(/\.00$/, '');
 export const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 /** The worker says "a customer" for an order with no name on it. */
-export const firstName = (name: string) => (name === 'a customer' ? 'The customer' : name.trim().split(/\s+/)[0] || name);
+export const firstName = (name: string) => (name === 'a customer' ? 'The customer' : givenName(name));
 
 const teasCount = (n: number) => `${daysWord(n)} ${n === 1 ? 'tea' : 'teas'}`;
 
