@@ -158,7 +158,7 @@ export function PayInvoiceAfter({ kept, collection, notKept = null, retryKeep }:
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:px-6" data-testid="pay-after">
       {notKept && (
         <div className="flex basis-full flex-wrap items-center justify-between gap-2">
-          <p role="status" className="min-w-0 text-pretty break-words font-body text-ui-13 text-tea-text-sec" data-testid="pay-not-kept">{notKept}</p>
+          <p role="status" className="min-w-0 text-balance break-words font-body text-ui-13 text-tea-text-sec" data-testid="pay-not-kept">{notKept}</p>
           {retryKeep && <Button type="button" variant="secondary" className="tap-target" onClick={retryKeep}>Retry saving invoice</Button>}
         </div>
       )}

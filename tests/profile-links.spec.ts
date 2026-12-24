@@ -97,3 +97,25 @@ test('a forwarded invoice leaves the saved tea in place without identifying the 
   await expect(page.getByTestId('pay-your-teas')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Retry saving invoice' })).toHaveCount(0);
 });
+
+test('a busy invoice can be retried without repeating a refusal or identifying the buyer', async ({ page }) => {
+  await invoice(page, false);
+  const attempts: string[] = [];
+  await page.route(access + '/keep', route => {
+    attempts.push(route.request().postDataJSON().token);
+    if (attempts.length === 1) {
+      return route.fulfill({ status: 409, json: { error: 'This invoice is being updated. Try again in a moment.' } });
+    }
+    return route.fulfill({ status: 403, json: { code: 'not_your_invoice', error: 'This invoice is for another email.' } });
+  });
+  await page.goto(share + '&keep=1&keepTea=spring');
+  const retry = page.getByRole('button', { name: 'Retry saving invoice' });
+  await expect(retry).toBeVisible();
+  expect(attempts).toHaveLength(1);
+  await retry.click();
+  await expect(page.getByTestId('pay-not-kept')).toHaveText('This invoice wasn’t added to your account.');
+  await expect(page.getByText(/another email/)).toHaveCount(0);
+  await expect(retry).toHaveCount(0);
+  await expect(page.getByTestId('pay-your-teas')).toHaveCount(0);
+  expect(attempts).toEqual([KENJI_SHARE_TOKEN, KENJI_SHARE_TOKEN]);
+});

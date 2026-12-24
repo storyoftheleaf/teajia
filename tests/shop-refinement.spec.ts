@@ -81,6 +81,41 @@ async function mockPublicShop(page: Page, products = PRODUCTS, rates = [
   });
 }
 
+test('all shop shelves are distinct and reachable with a four-letter currency on a phone', async ({ page }) => {
+  const last_updated = new Date().toISOString();
+  await mockPublicShop(page, PRODUCTS, [{ currency: 'USD', rate_to_usd: 1, last_updated }, { currency: 'Yuan', rate_to_usd: 7, last_updated }]);
+  await page.addInitScript(() => localStorage.setItem('teajia-storage', JSON.stringify({
+    version: 6, state: { currency: 'Yuan', hasCurrencyPreference: true },
+  })));
+  await page.goto('/shop');
+  const shelves = page.getByRole('tablist', { name: 'Shop shelves' });
+  await expect(page.getByRole('button', { name: /Prices in Yuan/ })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width, height: 680 });
+    const placement = await shelves.evaluate(list => {
+      const bounds = list.getBoundingClientRect();
+      const words = [...list.querySelectorAll('button')].map(item => item.getBoundingClientRect());
+      return {
+        visible: words.every(word => word.left >= bounds.left && word.right <= bounds.right + 1),
+        distinct: words.every((word, i) => i === 0 || word.left - words[i - 1].right >= 8),
+      };
+    });
+    expect(placement, String(width)).toEqual({ visible: true, distinct: true });
+    const bar = page.getByTestId('shop-bar');
+    const heading = page.locator('.tea-ledger-shop .tea-ledger-head').first();
+    await expect.poll(async () => {
+      const gap = await heading.evaluate(node => parseFloat(getComputedStyle(node).top));
+      const bottom = await bar.evaluate(node => node.getBoundingClientRect().bottom);
+      return Math.abs(gap - bottom);
+    }).toBeLessThanOrEqual(1);
+    // The three live shelves fit together. The test preview also exposes Sets.
+    if (await shelves.getByRole('tab').count() === 3 || width >= 360) {
+      expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(50);
+    }
+  }
+});
+
 test('keeps only Edit in the owner’s slim top row and the tea actions in the ribbon', async ({ page, isMobile }) => {
   await mockPublicShop(page);
   await injectAuth(page);

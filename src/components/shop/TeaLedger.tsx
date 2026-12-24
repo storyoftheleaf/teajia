@@ -521,10 +521,10 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             </span>
           </div>
           {inOrder && (
-            <p className="tea-ledger-in-order truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>
+            <p className="tea-ledger-in-order break-words text-balance font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>
           )}
           {bought && (
-            <p className="truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
+            <p className="tea-ledger-bought break-words text-balance font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
           )}
           {below}
         </div>
@@ -544,7 +544,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           </p>
         )}
 
-        <div className="ml-auto flex shrink-0 items-center">
+        <div className="tea-ledger-action ml-auto flex shrink-0 items-center">
           {trailing}
         </div>
       </div>

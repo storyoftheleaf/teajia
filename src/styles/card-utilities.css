@@ -4638,17 +4638,17 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-save-tile-bare .tea-save-tile-action::before {
   display: none;
 }
-/* A type's heading stays under the shop bar (48px) while its teas pass, with
+/* A type's heading stays under the measured shop bar while its teas pass, with
    a solid ground only while it is held (Adrian, 2026-12-23). */
 .tea-ledger-group {
   position: relative;
   padding-top: var(--space-3);
-  scroll-margin-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
+  scroll-margin-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--shop-bar-h, var(--space-12)));
 }
 .tea-ledger-head-line { position: absolute; inset: var(--space-3) 0 auto; border-top: var(--border-w) solid transparent; pointer-events: none; }
 .tea-ledger-shop .tea-ledger-head {
   position: sticky;
-  top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
+  top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--shop-bar-h, var(--space-12)));
   z-index: 5;
   margin-inline: calc(-1 * var(--space-4));
   padding: var(--space-3) var(--space-4) var(--space-2);
@@ -4685,6 +4685,21 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   font-size: var(--fs-ui-15);
   font-style: italic;
   letter-spacing: 0;
+}
+/* On narrow rows, let the order total use the space below the weight controls.
+   The tile and price still flank the name and place as they do before Add. */
+@container tea-row (width < 22rem) {
+  .tea-ledger-shop .tea-ledger-row-inner:has(.tea-ledger-in-order, .tea-ledger-bought) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: calc(var(--space-1) / 2);
+  }
+  .tea-ledger-shop .tea-ledger-identity:has(.tea-ledger-in-order, .tea-ledger-bought) {
+    display: contents;
+  }
+  .tea-ledger-shop .tea-ledger-row-inner > .tea-save-tile { grid-area: 1 / 1 / 3 / 2; }
+  .tea-ledger-shop .tea-ledger-row-inner > .tea-ledger-action { grid-area: 1 / 3 / 3 / 4; }
+  .tea-ledger-shop :is(.tea-ledger-in-order, .tea-ledger-bought) { grid-column: 2 / -1; }
 }
 /* A province that does not fit beside the mountain leaves the line whole,
    never as "Gua..." (Adrian, 2026-12-23). */
@@ -4749,10 +4764,17 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-ledger-shop .tea-weigh-steps button {
   border-color: transparent;
 }
+/* Align Add and the steps at two tile widths, leaving more of a narrow
+   phone for the name. Longer amounts can widen the frame without clipping. */
+.tea-ledger-shop .tea-weigh {
+  inline-size: max-content;
+  min-inline-size: min(2 * var(--row-hold), 100vw / 3);
+}
 /* Add at the left and the price at the right edge, so prices read straight
    down the list; the steps beneath stand level (Adrian, 2026-12-23). */
 .tea-ledger-shop .tea-weigh-price {
   justify-content: space-between;
+  column-gap: var(--space-1);
   padding-inline: var(--space-2);
 }
 /* On the invoice or the order: the box stays lit until it is tapped off. */

@@ -328,7 +328,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
-              <p className="label-caps min-w-0 text-pretty break-words text-tea-gold" data-testid="pay-sheet-invoice">
+              <p className="label-caps min-w-0 text-balance break-words text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
             )}
