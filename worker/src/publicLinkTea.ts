@@ -13,13 +13,13 @@ import { tastingJsonWithoutScores } from './publicScores';
  */
 export const SHOWN_TEA_NAME_SQL = `COALESCE(NULLIF(TRIM(p.given_name), ''), p.product_name)`;
 
-/** The product's photos in shop order: the main one, then the others. At most four. */
+/** The product's photos in shop order: the main one, then the others. At most four. A photo kept with the site ("/photos/shop-teas/...") counts as one. */
 export function linkTeaPhotos(imageUrl: unknown, additionalImages: unknown): string[] {
   const out: string[] = [];
   const push = (value: unknown) => {
     if (typeof value !== 'string') return;
     const url = value.trim();
-    if (/^https?:\/\//i.test(url) && !out.includes(url)) out.push(url);
+    if (/^(https?:\/\/|\/photos\/)/i.test(url) && !out.includes(url)) out.push(url);
   };
   push(imageUrl);
   let extra: unknown = additionalImages;
