@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
-import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
+import { sha256Hex } from '../src/inquiryDomain';
+import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 const databases: SqliteD1[] = [];
 afterEach(() => databases.splice(0).forEach(db => db.close()));
 function seed() {
@@ -40,4 +41,117 @@ describe('flagship US-only delivery',()=>{
     expect(response.status).toBe(201);
     expect(db.sqlite.prepare('SELECT fulfillment_method,shipping_quote_status,delivery_address FROM invoices').get()).toEqual({fulfillment_method:'bali_pickup',shipping_quote_status:null,delivery_address:null});
   });
+});
+
+async function shopRequest(db: SqliteD1, path: string, body?: object, method = body ? 'PUT' : 'GET') {
+  const auth = await signedToken('test', { sub: 'owner', email: 'owner@example.test', active_account_id: 'shop', role: 'owner' });
+  return worker.fetch(new Request('https://app.test/api/' + path, {
+    method, headers: { Authorization: 'Bearer ' + auth, 'X-Teajia-Account': 'shop', 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+  }), { DB: db, JWT_SECRET: 'test' } as never, {} as never);
+}
+
+describe('a US quote precedes acceptance and the stock hold', () => {
+  it.each([0, 6.25])('keeps a saved $%s quote private until acceptance and returns the complete total on retry', async amount => {
+    const db = seed();
+    const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };
+    const invoice = 'invoices/' + receipt.invoice_id;
+    const edit = (fields: object) => shopRequest(db, invoice, fields);
+    const track = async () => (await shopRequest(db, 'inquiries/' + receipt.tracking_token)).json() as Promise<any>;
+    const held = () => db.sqlite.prepare('SELECT held_grams, expires_at FROM stock_holds WHERE invoice_id=?').all(receipt.invoice_id);
+    expect(await (await shopRequest(db, 'invoices')).json()).toContainEqual(expect.objectContaining({
+      id: receipt.invoice_id, quote_before_payment: true, shipping_quote_status: 'requested',
+    }));
+    expect((await edit({ status: 'Pending' })).status).toBe(409);
+    expect((await edit({ status: 'Pending', shipping_quote_status: 'confirmed' })).status).toBe(409);
+    for (const bad of [null, '', ' ', -1, 0.001, '0']) {
+      expect((await edit({ shipping_cost_usd: bad, status: 'Pending' })).status).toBe(400);
+    }
+    expect((await shopRequest(db, invoice + '/items', { shipping_cost_usd: 0 })).status).toBe(409);
+    expect(held()).toHaveLength(0);
+    expect((await edit({ shipping_cost_usd: amount, expected_shipping_quote_revision: 0 })).status).toBe(200);
+    expect(db.sqlite.prepare('SELECT status,shipping_quote_status,order_payment_deadline FROM invoices').get())
+      .toEqual({ status: 'Draft', shipping_quote_status: 'confirmed', order_payment_deadline: null });
+    expect(held()).toHaveLength(0);
+    expect(await track()).toMatchObject({
+      order: { status: 'Draft', quote_before_payment: true, shipping_quote_status: 'requested', shipping_cost_usd: null },
+      payment: null, journey: { label: 'Request received', detail: expect.stringContaining('before you pay') },
+    });
+    expect(await (await create(db)).json()).toMatchObject({ shipping_quote_requested: true, idempotent: true });
+    expect((await shopRequest(db, invoice + '/payments', { amount_usd: 14, method_label: 'Test transfer' }, 'POST')).status).toBe(409);
+    expect(await (await edit({ status: 'Pending' })).json()).toMatchObject({ code: 'shipping_quote_changed' });
+    expect(await (await edit({ status: 'Pending', expected_shipping_quote_revision: 0 })).json()).toMatchObject({ code: 'shipping_quote_changed' });
+    expect(held()).toHaveLength(0);
+    const start = Date.now();
+    const accept = () => edit({ status: 'Pending', expected_shipping_quote_revision: 1 });
+    expect((await accept()).status).toBe(200);
+    const reserved = held();
+    expect(reserved).toEqual([{ held_grams: 50, expires_at: expect.any(String) }]);
+    const deadline = String(reserved[0].expires_at);
+    expect(Date.parse(deadline) - start).toBeGreaterThanOrEqual(86400000);
+    expect(Date.parse(deadline) - Date.now()).toBeLessThanOrEqual(86400000);
+    expect(await track()).toMatchObject({
+      order: { status: 'Pending', shipping_quote_status: 'confirmed', shipping_cost_usd: amount, order_payment_deadline: deadline },
+      payment: { total_usd: 14 + amount, outstanding_usd: 14 + amount },
+    });
+    const replay = await (await create(db)).json();
+    expect(replay).toMatchObject({ invoice_id: receipt.invoice_id, shipping_checkout: { shipping_usd: amount, payment_deadline: deadline, packed_grams: null } });
+    expect(replay).not.toHaveProperty('pickup_payment_deadline');
+    expect((await accept()).status).toBe(200);
+    expect(held()).toEqual(reserved);
+  });
+});
+
+it('applies the same quote rule to the shop’s voice tools and buyer history', async () => {
+  const db = seed();
+  seedIdentity(db, { userId: 'buyer', accountId: 'buyer-home' });
+  const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };
+  const id = receipt.invoice_id;
+  const token = await signedToken('test', { sub: 'buyer', email: 'buyer@example.test', active_account_id: 'buyer-home', role: 'owner' });
+  const buyer = async (path: string, method = 'GET') => {
+    const response = await worker.fetch(new Request('https://app.test/api/' + path, {
+      method, headers: { Authorization: 'Bearer ' + token, 'X-Teajia-Account': 'buyer-home' },
+    }), { DB: db, JWT_SECRET: 'test' } as never, {} as never);
+    expect(response.status).toBe(200);
+    return response.json() as Promise<any>;
+  };
+  await buyer('inquiries/' + receipt.tracking_token + '/claim', 'POST');
+  expect((await shopRequest(db, 'invoices/' + id, { shipping_cost_usd: 6.25 })).status).toBe(200);
+  const draftView = {
+    quote_before_payment: true, payment: null, total_amount_usd: 14,
+    journey: { stage: 'received', detail: expect.stringContaining('before you pay') },
+  };
+  expect((await buyer('me/orders')).orders[0]).toMatchObject(draftView);
+  expect(await buyer('me/orders/' + id)).toMatchObject({ ...draftView, shipping_quote_status: 'requested' });
+
+  const actor = 'tjmcp_quote_fixture';
+  db.sqlite.prepare(`INSERT INTO mcp_tokens
+    (id,account_id,user_id,user_email,label,token_hash,token_prefix,scopes,creator_tier,expires_at)
+    VALUES ('test','shop','owner','owner@test.dev','test',?,'test','["sales:read","sales:write"]','account_owner',?)`)
+    .run(await sha256Hex(actor), Math.floor(Date.now() / 1000) + 3600);
+  // The MCP audit writes use D1's promise interface.
+  const wrap = (statement: any): any => ({
+    bind: (...values: unknown[]) => wrap(statement.bind(...values)),
+    first: async () => statement.first(), all: async () => statement.all(), run: async () => statement.run(), raw: statement,
+  });
+  const rpc = async (name: string, extra: object = {}) => {
+    const response = await worker.fetch(new Request('https://worker.test/mcp', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + actor, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call',
+        params: { name, arguments: { invoice_id: id, ...extra } } }),
+    }), { DB: { prepare: (sql: string) => wrap(db.prepare(sql)), batch: async (stmts: any[]) => db.batch(stmts.map(s => s.raw)) } } as any, {} as any);
+    const body = await response.json() as any;
+    expect(body.error).toBeUndefined();
+    return body.result.structuredContent ?? JSON.parse(body.result.content[0].text);
+  };
+  expect(await rpc('mark_invoice_paid')).toMatchObject({ error: 'invoice_not_ready' });
+  expect(await rpc('record_payment', { amount_usd: 14 })).toMatchObject({ error: 'invoice_not_ready' });
+  expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_payments').get()).toEqual({ n: 0 });
+  expect((await shopRequest(db, 'invoices/' + id, { status: 'Pending', expected_shipping_quote_revision: 1 })).status).toBe(200);
+  expect((await buyer('me/orders')).orders[0]).toMatchObject({ total_amount_usd: 20.25 });
+  expect(await buyer('me/orders/' + id)).toMatchObject({ total_amount_usd: 20.25, shipping_amount_usd: 6.25 });
+  expect(await rpc('record_payment', { amount_usd: 20.25 })).toHaveProperty('confirmation_token');
+  const mark = await rpc('mark_invoice_paid');
+  expect(mark).toHaveProperty('confirmation_token');
+  expect(await rpc('mark_invoice_paid', { confirm: mark.confirmation_token })).toMatchObject({ committed: true });
 });

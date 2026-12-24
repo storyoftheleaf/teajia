@@ -46,6 +46,7 @@
 // nothing new and reads no source: it only records the order's own Void and
 // first Fill, in one batch.
 
+import { US_QUOTE_DRAFT_SQL } from './usCheckoutShipping';
 import { TEA_TYPES } from '../../src/wisdom/vocabulary';
 import {
   HOST_CREDIT_DEFAULT_ORDER_CEILING_USD,
@@ -761,7 +762,7 @@ async function ownOrdersForCredit(
        JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?
        LEFT JOIN accounts a ON a.id = i.account_id
       WHERE i.account_id IN (${shops.map(() => '?').join(', ')})
-        AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL
+        AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})
       ORDER BY i.created_at DESC, i.id DESC LIMIT 50`,
   ).bind(userId, ...shops).all<Record<string, any>>();
   const available = new Map(balances.map(balance => [balance.account_id, balance.available]));
@@ -817,7 +818,7 @@ export async function useHostCreditOnOrder(
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.account_id FROM invoices i
        JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?
-      WHERE i.id = ? AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL`,
+      WHERE i.id = ? AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})`,
   ).bind(input.hostUserId, input.invoiceId).first<{ id: string; account_id: string }>();
   if (!invoice) return { error: 'not_found' };
   await reconcileHostCredit(env.DB, { hostUserId: input.hostUserId });
@@ -959,7 +960,7 @@ export async function holdHostCreditSpend(
      SELECT ?4, ?1, ?2, ?5, ?6, ?3, 'held', ?7
       WHERE EXISTS (SELECT 1 FROM invoices i
               JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?2
-             WHERE i.id = ?5 AND i.account_id = ?1 AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL
+             WHERE i.id = ?5 AND i.account_id = ?1 AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})
                AND ?6 + ${HELD_ON_ORDER_SQL} <= ${OWED_SQL} + 0.004)
         AND ?6 + COALESCE((SELECT SUM(o.amount) FROM host_credit_spend_requests o
               WHERE o.invoice_id = ?5 AND o.account_id = ?1 AND o.status IN ('held','approved')), 0)

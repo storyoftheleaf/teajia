@@ -95,10 +95,14 @@ PR 665 live on www.teajia.com, read with a WhatsApp user agent: the home shell c
 - [ ] Paste teajia.com, a collection link and a session link into WhatsApp after the cache clears and confirm each card. _(band: you-required)_
 - [ ] On or after 2026-01-09, read Search Console's queries and click rate for the homepage title and description set on 2026-11-28, and change one phrase at a time. [Homepage search text](HOMEPAGE_SEARCH_TEXT.md)
 
+## US checkout update · 24 December 2026
+
+For a new flagship [US request](US_SHIPPING.md), confirm availability and shipping before accepting. The 24-hour hold starts on acceptance. The buyer then sees one total. Local tests cover drafts, revised quotes, free shipping, payment and credit eligibility, old tea-first orders, and the original deadline on retries. These tests use synthetic orders. The earlier PayPal evidence below predates this change.
+
 ## US checkout and PayPal acceptance: 2026-11-19
 
 Adrian authorized US-only shipping and live PayPal activation after an actual USD14 Sandbox capture was automatically confirmed against a disposable order. The separate live app authenticated successfully, its receiving merchant ID was read from the existing PayPal Business account, and the three payment webhooks were registered. The owner completed PayPal’s contact-information confirmation personally. Credentials are held in Infisical and must be installed securely on the Worker before activation. No real customer payment was created or charged during acceptance.
 
-Local tests cover US address collection, immediate tea payment for confirmed stock, review holds, separate shipping balances, duplicate receipts, signed webhook confirmation without a browser return, and refusal to dispatch before shipping is confirmed and paid. Customer screenshots marked TEST-PREVIEW use mocked production payment responses. Sandbox acceptance is real provider evidence; mocked live checkout is not evidence of a real-money capture. Production publication is tracked by the immutable release runner, not this checklist.
+At that release, local tests covered US address collection, immediate tea payment for confirmed stock, review holds, separate shipping balances, duplicate receipts, signed webhook confirmation without a browser return, and refusal to dispatch before shipping is confirmed and paid. Customer screenshots marked TEST-PREVIEW use mocked production payment responses. Sandbox acceptance is real provider evidence; mocked live checkout is not evidence of a real-money capture. Production publication is tracked by the immutable release runner, not this checklist.
 
-The outbound per-kilo rate remains an owner input. Until then, shipping is manually quoted in Orders and charged later through the existing customer link. Current notification eligibility and recovery are documented in [Shipping payment notifications](SHIPPING_PAYMENT_NOTIFICATIONS.md). Refunds must be performed in PayPal and recorded in Teajia.
+The outbound rate remains unconfirmed. Continue quoting shipping manually in Orders. Current notification eligibility and recovery are documented in [Shipping payment notifications](SHIPPING_PAYMENT_NOTIFICATIONS.md). Refunds must be performed in PayPal and recorded in Teajia.

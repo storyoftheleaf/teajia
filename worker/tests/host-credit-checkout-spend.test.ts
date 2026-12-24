@@ -118,3 +118,25 @@ it('lists an order over the shop\'s ceiling as waiting on a second look', async 
   db.sqlite.exec("UPDATE accounts SET host_credit_order_ceiling_usd = NULL WHERE id = 'shop'");
   expect((await readShopHostCredit(env().DB, 'shop')).second_look).toEqual([]);
 });
+
+it('offers Tea Credit only after the flagship confirms US shipping and accepts', async () => {
+  expect((await settleHostCredit(env(), 'sale')).earned).toBe(1);
+  db.sqlite.exec("UPDATE accounts SET slug='teajia-bali' WHERE id='shop'");
+  const order = await checkout({
+    store_slug: 'teajia-bali', customer_location: 'Austin, TX 78701, United States',
+    delivery_address: '123 Test St', delivery_city: 'Austin', delivery_state: 'TX', delivery_country: 'US', us_shipping_postcode: '78701',
+    items: [{ id: 'tea', name: 'Red tea', category: 'tea', storeSlug: 'teajia-bali', quantityGrams: 50, packGrams: 25, packs: 2, pricePerGram: 0.28, totalPrice: 14 }],
+  });
+  const saved = await order.json() as { invoice_id: string };
+  expect(order.status, JSON.stringify(saved)).toBe(201);
+  const use = () => call('/api/me/tea-credit/orders/' + saved.invoice_id + '/use', { method: 'POST' });
+  const orders = async () => (await (await call('/api/me/tea-credit')).json() as any).orders;
+  expect(await orders()).toEqual([]);
+  expect((await use()).status).toBe(404);
+  db.sqlite.prepare("UPDATE invoices SET shipping_cost_usd=5, shipping_quote_status='confirmed' WHERE id=?").run(saved.invoice_id);
+  expect((await use()).status).toBe(404);
+  expect(requests()).toEqual([]);
+  db.sqlite.prepare("UPDATE invoices SET status='Pending', order_payment_deadline=datetime('now','+24 hours') WHERE id=?").run(saved.invoice_id);
+  expect(await orders()).toContainEqual(expect.objectContaining({ invoice_id: saved.invoice_id, may_use: 10 }));
+  expect((await use()).status).toBe(201);
+});

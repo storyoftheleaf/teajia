@@ -1,6 +1,6 @@
 # Shipping payment notifications
 
-Saving a new confirmed positive shipping quote queues the customer’s existing private order page with its invoice selection. The message shows the shipping charge and the current total remaining balance; tea already paid is included in the ledger calculation. The customer pays through the existing PayPal flow. No carrier fee is invented and no payment is marked received by sending a message.
+Saving a positive quote queues the existing private order page for the eligible buyer. A draft stays private. On acceptance the sender checks the current charge, remaining balance and invoice selection. A new US order includes tea and shipping in the balance. A previous tea payment reduces the balance. Sending a notice never records a payment.
 
 ## Channel and consent
 
@@ -10,7 +10,9 @@ New website orders store their contact choice and encrypted tracking capability 
 
 ## Operator behavior
 
-Orders → open order → Shipping → enter Shipping quote (USD) → Save shipping. The quote and notification intent commit together. Changing the price, or first confirming a requested quote, increments a server revision. Saving an unchanged quote does not resend. A free quote sends no payment request. Drafts wait until acceptance, and sent/void/paid/pickup or superseded requests are suppressed before dispatch. The send worker rechecks the current balance and quote under the invoice lease. A later shipping payment never deducts stock a second time.
+In Orders, open Shipping, enter the agreed amount in USD and select **Save shipping**. For a [US request](US_SHIPPING.md), review the total and select **Accept order** to start the 24-hour hold. Saving alone leaves a draft unreserved. A stale revision cannot accept another operator’s change.
+
+The quote and notification intent commit together. Changing a quote or confirming it for the first time advances its revision. Saving the same quote again does not resend it. Free shipping sends no payment request. The sender waits for acceptance and skips closed, paid, pickup and superseded requests. It rechecks the balance and quote under the invoice lease. A later payment on an older order never deducts stock a second time.
 
 The status beside Shipping distinguishes queued, sending, sent to the provider, retry scheduled, missing contact, setup required and uncertain outcomes requiring review. Provider acceptance is not a delivery/read receipt. A background tick recovers queued work; the quote-save request starts it immediately with waitUntil. Do not manually resend an uncertain WhatsApp attempt before inspecting the provider record.
 

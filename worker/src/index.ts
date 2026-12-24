@@ -111,7 +111,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { quoteUsCheckoutShipping } from './usCheckoutShipping';
+import { US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
 import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articleLive';
@@ -4821,6 +4821,7 @@ export interface InvoicePaymentInfo {
   total_usd: number;
   /** Sum of CONFIRMED payments only. A customer's report is never counted here. */
   paid_usd: number;
+  credit_usd?: number;
   /** Total minus paid, never below zero. This is what the pay link asks for. */
   outstanding_usd: number;
   /** Rows still sitting at status 'claimed', waiting on the operator. */
@@ -5495,8 +5496,16 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   return { stage, label: copy.label, detail, at: journeyAt(stage, input) };
 }
 
+function awaitingUsQuote(at: string | null): OrderJourney {
+  return {
+    stage: 'received', label: 'Request received', at: toIsoTime(at),
+    detail: 'We’ll confirm availability and shipping before you pay. Your 24-hour reservation starts when the shop accepts.',
+  };
+}
+
 /** One order as the journey needs it. The money arrives from the payment map. */
 export interface JourneyInvoiceRow {
+  quote_before_payment?: boolean;
   account_id?: string | null;
   shipping_quote_status?: string | null;
   id: string;
@@ -5548,6 +5557,10 @@ async function resolveOrderJourneys(
   const kept = await invoicesKeptFromPayLink(env, invoices);
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
+    if (invoice.quote_before_payment) {
+      journeys.set(invoice.id, awaitingUsQuote(request?.requestedAt ?? invoice.created_at));
+      continue;
+    }
     journeys.set(invoice.id, deriveOrderJourney({
       requestedAt: request?.requestedAt ?? null,
       manualStatus: request?.manualStatus ?? null,
@@ -5978,6 +5991,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   if ('error' in ctx) return ctx.error;
   const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
@@ -6055,6 +6069,7 @@ async function settleInvoiceAsPaid(
 ): Promise<Response> {
   const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
@@ -6180,6 +6195,7 @@ async function transitionInvoicePayment(
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
 
+  if (next === 'confirmed' && invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   await reconcileLedgerWithColumn(env, invoice);
 
   const now = new Date().toISOString();
@@ -6612,7 +6628,8 @@ const handleGetInvoices: Handler = async (request, env) => {
     ? 'WHERE i.account_id = ?'
     : 'WHERE i.account_id = ? AND i.deleted_at IS NULL';
   const result = await env.DB.prepare(
-    `SELECT i.*, q.ref_number AS website_order_reference, COALESCE(t.line_total, 0) as computed_total,
+    `SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
+       q.ref_number AS website_order_reference, COALESCE(t.line_total, 0) as computed_total,
        ev.title as source_event_title, ev.slug as source_event_slug,
        ono.state AS notification_status, ono.message_purpose AS notification_purpose
      FROM invoices i
@@ -6642,7 +6659,7 @@ const handleGetInvoices: Handler = async (request, env) => {
   })));
   const refundRows=await env.DB.prepare('SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE account_id=? GROUP BY invoice_id').bind(accountId).all();
   const refundMap=new Map((refundRows.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
-  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)-refunded_usd)):0};}));
+  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)-refunded_usd)):0};}));
 };
 
 // Canonical invoice-number formatter. ONE source of truth shared across
@@ -6958,15 +6975,21 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
     return invalidInvoiceResponse(error);
   }
   const expectedQuoteRevision = body.expected_shipping_quote_revision;
-  if ('shipping_cost_usd' in body && expectedQuoteRevision !== undefined &&
+  if (expectedQuoteRevision !== undefined &&
       (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
     return restError(400, 'Invalid shipping quote revision', 'invalid_shipping_quote_revision');
   }
   delete body.account_id;
   delete body.shipping_quote_status;
-  const invoice = await env.DB.prepare('SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,fulfillment_method,shipping_quote_status,order_payment_deadline FROM invoices WHERE id=? AND account_id=?')
+  const invoice = await env.DB.prepare(`SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,
+    fulfillment_method,shipping_quote_status,order_payment_deadline, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    FROM invoices i WHERE i.id=? AND i.account_id=?`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  const acceptingQuote = Boolean(invoice.quote_before_payment) && body.status === 'Pending';
+  if (invoice.quote_before_payment && 'status' in body && !acceptingQuote && body.status !== 'Draft') {
+    return restError(409, 'Use the accept or cancel action for this request.', 'order_action_required');
+  }
   const INVOICE_ALLOWED_COLS = new Set(['customer_name','customer_id','customer_phone','customer_email','status','notes','display_currency','amount_usd','shipping_cost_usd','shipping_destination','tracking_number','message_text','payment_status','paid_at','payment_date','due_date','payment_method','currency_rate','source_event_id']);
   const cols = Object.keys(body).filter(k => INVOICE_ALLOWED_COLS.has(k));
   if (cols.length === 0) return json({ success: true });
@@ -6993,7 +7016,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       await assertInvoiceCustomerBelongsToAccount(env, accountId, body.customer_id);
     }
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
-      body.shipping_cost_usd = validateShippingCostUsd(body.shipping_cost_usd);
+      const amount = body.shipping_cost_usd;
+      if (invoice.quote_before_payment && (typeof amount !== 'number' ||
+          !Number.isSafeInteger(Math.round(amount * 100)) || Math.round(amount * 100) / 100 !== amount)) {
+        return restError(400, 'Enter shipping in dollars and cents. Use 0 for free delivery.', 'invalid_shipping_quote');
+      }
+      body.shipping_cost_usd = validateShippingCostUsd(amount);
       if (invoice.shipping_quote_status === 'requested' || invoice.fulfillment_method === 'us_shipping') {
         body.shipping_quote_status = 'confirmed';
         cols.push('shipping_quote_status');
@@ -7020,9 +7048,16 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   const quoteChanged = Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd') &&
     (Number(body.shipping_cost_usd) !== Number(lease.invoice.shipping_cost_usd) || lease.invoice.shipping_quote_status === 'requested');
   const currentQuoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0);
-  if (quoteChanged && expectedQuoteRevision !== undefined && currentQuoteRevision !== expectedQuoteRevision) {
+  // Check the revision again under the lease even for a status-only acceptance.
+  const acceptingSavedQuote = acceptingQuote && lease.invoice.shipping_quote_status === 'confirmed';
+  if ((acceptingSavedQuote || ((quoteChanged || acceptingQuote) && expectedQuoteRevision !== undefined)) &&
+      currentQuoteRevision !== expectedQuoteRevision) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'The shipping quote has changed. Review the current quote before saving a new amount.', 'shipping_quote_changed');
+  }
+  if (acceptingQuote && lease.invoice.shipping_quote_status !== 'confirmed' && body.shipping_quote_status !== 'confirmed') {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'Save the shipping quote before accepting this order.', 'shipping_quote_required');
   }
   const quoteRevision = currentQuoteRevision + (quoteChanged ? 1 : 0);
   if (lease.invoice.status !== invoice.status || Number(lease.invoice.inventory_deducted) !== Number(invoice.inventory_deducted)) {
@@ -8197,9 +8232,13 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   const updateKeys = Object.keys(body).filter(key => ALLOWED_ITEM_UPDATE_FIELDS.has(key));
   if (updateKeys.length === 0) return restError(400, 'No invoice changes provided', 'validation_failed');
 
-  const invoice = await env.DB.prepare('SELECT * FROM invoices WHERE id = ? AND account_id = ?')
+  const invoice = await env.DB.prepare(`SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    FROM invoices i WHERE i.id = ? AND i.account_id = ?`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
+  if (invoice.quote_before_payment && updateKeys.includes('shipping_cost_usd')) {
+    return restError(409, 'Save the quote in Shipping before accepting this order.', 'shipping_quote_required');
+  }
   if (!['Draft', 'Pending'].includes(String(invoice.status)) || invoice.inventory_deducted) {
     return json({ error: 'Only unpaid Draft or Pending invoices can be edited' }, 400);
   }
@@ -16657,8 +16696,10 @@ const PICKUP_DESTINATION = 'In-person pickup in Bali, Indonesia';
 async function savedInvoiceContents(env: Env, accountId: string, invoiceId: string) {
   const [invoice_items, fulfillment, checkout] = await Promise.all([
     currentInvoiceItems(env, accountId, invoiceId),
-    env.DB.prepare('SELECT fulfillment_method,shipping_quote_status,checkout_shipping_grams,shipping_cost_usd FROM invoices WHERE id=? AND account_id=?')
-      .bind(invoiceId, accountId).first<{ fulfillment_method: string | null; shipping_quote_status: string | null; checkout_shipping_grams: number | null; shipping_cost_usd: number }>(),
+    env.DB.prepare(`SELECT fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
+        ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+      FROM invoices i WHERE i.id=? AND i.account_id=?`)
+      .bind(invoiceId, accountId).first<{ quote_before_payment: number; fulfillment_method: string | null; shipping_quote_status: string | null; checkout_shipping_grams: number | null; shipping_cost_usd: number }>(),
     env.DB.prepare(`SELECT i.shipping_cost_usd, i.checkout_shipping_grams,
         MIN(h.expires_at) AS deadline
       FROM invoices i JOIN stock_holds h ON h.invoice_id=i.id AND h.account_id=i.account_id
@@ -16671,21 +16712,23 @@ async function savedInvoiceContents(env: Env, accountId: string, invoiceId: stri
       shipping_cost_usd: number;
     }>(),
   ]);
+  const waiting = Boolean(fulfillment?.quote_before_payment);
+  const manualQuote = fulfillment?.fulfillment_method === 'us_shipping' && fulfillment.shipping_quote_status === 'confirmed';
   return {
     invoice_items,
-    ...(fulfillment?.shipping_quote_status === 'requested' ? { shipping_quote_requested: true } : {}),
-    ...(fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
+    ...(waiting || fulfillment?.shipping_quote_status === 'requested' ? { shipping_quote_requested: true } : {}),
+    ...(!waiting && fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
       shipping_quote: { packed_grams: fulfillment.checkout_shipping_grams, shipping_usd: fulfillment.shipping_cost_usd },
     } : {}),
     total_estimate_usd: roundUsd(invoice_items.reduce((sum, line) => sum + Number(line.line_total_usd), 0)),
     ...(checkout?.deadline ? { checkout_payment_deadline: checkout.deadline } : {}),
-    ...(checkout?.checkout_shipping_grams != null ? {
+    ...(checkout && (checkout.checkout_shipping_grams != null || manualQuote) ? {
       shipping_checkout: {
         packed_grams: checkout.checkout_shipping_grams,
         shipping_usd: checkout.shipping_cost_usd,
         payment_deadline: checkout.deadline,
       },
-    } : checkout?.deadline ? { pickup_payment_deadline: checkout.deadline } : {}),
+    } : checkout?.deadline && fulfillment?.fulfillment_method === 'bali_pickup' ? { pickup_payment_deadline: checkout.deadline } : {}),
   };
 }
 
@@ -17088,10 +17131,13 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const shipping = null as { usd: number; packedGrams: number } | null;
       const pickup = pickupRequested && accountId === env.SHOP_PICKUP_ACCOUNT_ID && !deliveryAddress;
       const livePayPal = !personalSeller && accountId === env.PAYPAL_LIVE_ACCOUNT_ID && paypalLiveEnabled(request,env);
+      // A US order from the flagship stays a request until shipping is known.
+      // Being able to take PayPal is not the shop's acceptance of this parcel.
+      const quoteFirst = normalized.value.storeSlug === 'teajia-bali' && !personalSeller && usShippingRequested;
       const payableTea = livePayPal && (usShippingRequested || pickupRequested);
       let checkout: { ownerId: string; lines: Awaited<ReturnType<typeof authorizeInvoiceLines>> } | null = null;
       // Unpriced, unknown-stock and mixed-owner baskets go through review.
-      if ((pickup || shipping || payableTea) && !whatsappHandoff &&
+      if (!quoteFirst && (pickup || shipping || payableTea) && !whatsappHandoff &&
           lines.length > 0 && lines.every(line => line.product_id && line.price_at_sale > 0)) {
         const owner = await env.DB.prepare(`SELECT a.owner_user_id FROM accounts a
           JOIN account_members m ON m.account_id=a.id AND m.user_id=a.owner_user_id
@@ -17438,10 +17484,10 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
     const invoice = await env.DB.prepare(
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
-              fulfillment_method,shipping_quote_status,
+              fulfillment_method,shipping_quote_status,order_payment_deadline,${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
               cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
-         FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
+         FROM invoices i WHERE i.id = ? AND i.account_id=? AND i.deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
     if (invoice) {
       const paidReceipt = invoice.payment_status === 'paid' && invoice.status !== 'Void' && invoice.status !== 'Draft';
@@ -17474,10 +17520,13 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       order = {
         invoice_id: invoice.id, invoice_number: invoice.invoice_number,
         status: invoice.status, payment_status: invoice.payment_status,
-        fulfillment_method: invoice.fulfillment_method, shipping_quote_status: invoice.shipping_quote_status,
+        fulfillment_method: invoice.fulfillment_method,
+        shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
+        ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
+        ...(invoice.order_payment_deadline && invoice.status === 'Pending' ? { order_payment_deadline: invoice.order_payment_deadline } : {}),
         shipping_status: invoice.fulfilled_at ? 'shipped' : invoice.inventory_deducted ? 'ready_to_pack' : 'not_ready',
         shipping_destination: invoice.shipping_destination,
-        shipping_cost_usd: invoice.shipping_cost_usd,
+        shipping_cost_usd: invoice.quote_before_payment ? null : invoice.shipping_cost_usd,
         tracking_number: invoice.tracking_number,
         shipped_at: invoice.fulfilled_at, cancelled_at: invoice.cancelled_at,
         refund_required: Boolean(invoice.refund_required),...refundTotals, stock_exception: invoice.stock_exception,
@@ -17490,7 +17539,10 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
     manualStatus: (row.status as string | null) ?? null,
     invoice: journeyInvoice,
   });
-  if (row.source === 'website' && order?.status === 'Draft') {
+  if (order?.quote_before_payment) {
+    payment = null;
+    journey = awaitingUsQuote(row.created_at);
+  } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',
       detail: 'We have your request. We will confirm the tea first. Shipping is quoted and charged separately later.',
@@ -27315,7 +27367,8 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
             COALESCE(t.line_total, 0) as line_total,
             COALESCE(t.line_count, 0) as line_count,
             i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
-            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
+            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
+            ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
      FROM invoices i
      LEFT JOIN (
        SELECT invoice_id, account_id,
@@ -27356,6 +27409,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     payment_date: row.payment_date as string | null,
     fulfilled_at: row.fulfilled_at as string | null,
     buyer_received_at: row.buyer_received_at as string | null,
+    quote_before_payment: Boolean(row.quote_before_payment),
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
@@ -27365,11 +27419,12 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     id: r.id as string,account_id:r.account_id,
     invoice_number: r.invoice_number as string,
     status: (r.status as string) || 'Draft',
-    total_amount_usd: Number(r.line_total || 0) + Number(r.shipping_cost_usd || 0),
+    total_amount_usd: roundUsd(Number(r.line_total || 0) + (r.quote_before_payment ? 0 : Number(r.shipping_cost_usd || 0))),
+    ...(r.quote_before_payment ? { quote_before_payment: true } : {}),
     currency: (r.display_currency as string) || 'USD',
     created_at: r.created_at as string,
     line_items_count: Number(r.line_count || 0),
-    payment: payments.get(r.id as string) ?? null,
+    payment: r.quote_before_payment ? null : payments.get(r.id as string) ?? null,
     journey: journeys.get(r.id as string) ?? null,
     refunded_usd:refundMap.get(r.id)||0,refund_due_usd:r.status==='Void'?Math.max(0,roundUsd(Number(payments.get(r.id)?.paid_usd||0)-(refundMap.get(r.id)||0))):0,refund_required:Boolean(r.refund_required),cancelled_at:r.cancelled_at,shipping_destination:r.shipping_destination,tracking_number:r.tracking_number,
   }));
@@ -27392,7 +27447,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const invoice = await env.DB.prepare(
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
             i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
-            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
+            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
+            ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
        AND ${ownership.predicate}
@@ -27429,7 +27485,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     leaf_photo: orderLineLeafPhoto(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
-  const shipping = Number(invoice.shipping_cost_usd || 0);
+  const shipping = invoice.quote_before_payment ? 0 : Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
       'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
@@ -27456,6 +27512,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     payment_date: (invoice.payment_date as string | null) ?? null,
     fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
     buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
+    quote_before_payment: Boolean(invoice.quote_before_payment),
     shipping_quote_status: invoice.shipping_quote_status,
   }], new Map([[invoice.id as string, payment]]));
 
@@ -27472,7 +27529,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   return noStoreJson({
     id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
-    payment,
+    payment: invoice.quote_before_payment ? null : payment,
     journey: journeys.get(invoice.id as string) ?? null,
     status: invoice.status,
     cancelled_at:invoice.cancelled_at,shipping_destination:invoice.shipping_destination,tracking_number:invoice.tracking_number,
@@ -27484,8 +27541,9 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     items,
     subtotal_amount_usd: subtotal,
     shipping_amount_usd: shipping,
-    shipping_quote_status: invoice.shipping_quote_status,
-    total_amount_usd: subtotal + shipping,
+    ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
+    shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
+    total_amount_usd: roundUsd(subtotal + shipping),
     contact: {
       whatsapp: account?.whatsapp_number || null,
       email: account?.contact_email || null,

@@ -1,3 +1,4 @@
+import { restoreLegacyShipping } from './helpers/legacyShipping';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import worker from '../src/index';
 import {SqliteD1,seedIdentity,signedToken} from './helpers/sqliteD1';
@@ -11,7 +12,10 @@ async function fixture(shippingLater=false){
  const request=(path:string,body?:object,admin=false,method=body?'POST':'GET')=>worker.fetch(new Request('https://api.teajia.com'+path,{method,headers:{'Content-Type':'application/json',...(admin?{Authorization:'Bearer '+auth,'X-Teajia-Account':'shop'}:{})},body:body&&JSON.stringify(body)}),env as any,{} as any);
  const token='sandboxprivateordertoken'+crypto.randomUUID().replaceAll('-','');
  const created=await request('/api/inquiries',{source:'website',store_slug:'teajia-bali',tracking_token:token,ref_number:'TEST-'+crypto.randomUUID().slice(0,8),customer_name:'Sandbox buyer',customer_contact:'test@example.test',customer_location:'Austin, TX 78701, United States',delivery_address:'123 Test St',delivery_city:'Austin',delivery_state:'TX',delivery_country:'US',us_shipping_postcode:'78701',delivery_method:'international',currency:'USD',total_estimate_usd:14,items:[{id:'tea',name:'Sandbox tea',category:'tea',storeSlug:'teajia-bali',quantityGrams:50,packGrams:25,packs:2,pricePerGram:.28,totalPrice:14}]});expect(created.status).toBe(201);const createdBody=await created.json() as any;const id=createdBody.invoice_id;const creation=await(await request('/api/inquiries/'+token)).json() as any;const initial=db.sqlite.prepare('SELECT status,order_payment_deadline FROM invoices WHERE id=?').get(id)!;db.sqlite.prepare("UPDATE invoices SET delivery_address=? WHERE id=?").run('123 Test St\nAustin, TX 78701\nUnited States',id);
- expect((await request('/api/invoices/'+id,shippingLater?{status:'Pending'}:{shipping_cost_usd:4,status:'Pending'},true,'PUT')).status).toBe(200);
+ expect((await request('/api/orders/'+token+'/paypal',{invoice_id:id})).status).toBe(409);
+ expect(db.sqlite.prepare('SELECT count(*) AS n FROM stock_holds WHERE invoice_id=?').get(id)!.n).toBe(0);
+ expect((await request('/api/invoices/'+id,{shipping_cost_usd:shippingLater?0:4,status:'Pending'},true,'PUT')).status).toBe(200);
+ if(shippingLater)restoreLegacyShipping(db,id);
  let attempt='';let captured=false;let receiptStatus='COMPLETED';let capturedAmount=shippingLater?'14.00':'18.00';let captureCalls=0;let orderCount=0;let providerAmount=capturedAmount;let currentOrder='TESTORDER123456789';
  const order=()=>({id:currentOrder,status:captured?'COMPLETED':'APPROVED',purchase_units:[{custom_id:attempt,payee:{merchant_id:'TESTMERCHANT'},amount:{currency_code:'USD',value:providerAmount},...(captured?{payments:{captures:[{id:orderCount>1?'TESTCAPTURE2234567':'TESTCAPTURE1234567',status:receiptStatus,amount:{currency_code:'USD',value:capturedAmount}}]}}:{})}]});
  const provider=vi.fn(async(url:any,options?:RequestInit)=>{const path=new URL(String(url));expect(path.origin).toBe('https://api-m.paypal.com');if(path.pathname.endsWith('/token'))return Response.json({access_token:'test-access'});if(path.pathname==='/v2/checkout/orders'){const payload=JSON.parse(String(options?.body));attempt=payload.purchase_units[0].custom_id;if(shippingLater&&orderCount===0)expect(payload.purchase_units[0].description).toContain('Shipping is quoted and charged separately later.');expect(payload.purchase_units[0].amount.value).toBe(shippingLater?(orderCount===0?'14.00':'4.00'):'18.00');providerAmount=payload.purchase_units[0].amount.value;capturedAmount=providerAmount;captured=false;orderCount++;currentOrder=orderCount>1?'TESTORDER223456789':'TESTORDER123456789';return Response.json({id:currentOrder,links:[{rel:'payer-action',href:'https://www.paypal.com/checkoutnow?token='+currentOrder}]});}if(path.pathname.endsWith('/capture')){captureCalls++;captured=true;}return Response.json(order());});vi.stubGlobal('fetch',provider);
@@ -20,7 +24,15 @@ async function fixture(shippingLater=false){
  return{db,env,request,id,token,path,create,capture,provider,initial,creation,createdBody,captureCalls:()=>captureCalls,setReceipt:(status:string,amount='18.00')=>{receiptStatus=status;capturedAmount=amount;}};
 }
 describe('production PayPal to the real invoice ledger',()=>{
- it('accepts a known-stock US tea order immediately without bank details and starts its 24-hour hold',async()=>{const f=await fixture(true);expect(f.initial.status).toBe('Pending');expect(f.createdBody.checkout_payment_deadline).toBe(f.initial.order_payment_deadline);expect(f.createdBody.shipping_quote_requested).toBe(true);expect(Date.parse(String(f.initial.order_payment_deadline))).toBeGreaterThan(Date.now()+23*60*60*1000);expect(f.db.sqlite.prepare('SELECT COUNT(*) AS n FROM payment_methods').get()!.n).toBe(0);});
+ it('waits for acceptance even with live PayPal, known stock and no bank details',async()=>{
+  const f=await fixture();
+  expect(f.initial).toEqual({status:'Draft',order_payment_deadline:null});
+  expect(f.createdBody).not.toHaveProperty('checkout_payment_deadline');
+  expect(f.createdBody.shipping_quote_requested).toBe(true);
+  expect(f.creation).toMatchObject({payment:null,order:{quote_before_payment:true}});
+  expect(f.db.sqlite.prepare('SELECT COUNT(*) AS n FROM payment_methods').get()!.n).toBe(0);
+  expect(await(await f.request(f.path)).json()).toMatchObject({enabled:true,outstanding_usd:18});
+ });
  it('pays tea first and later shipping through separate PayPal captures without a second stock deduction',async()=>{
   const f=await fixture(true);expect(await(await f.request(f.path)).json()).toMatchObject({enabled:true,outstanding_usd:14});await f.create();
   expect(await(await f.capture()).json()).toMatchObject({state:'completed',paid_usd:14,outstanding_usd:0});

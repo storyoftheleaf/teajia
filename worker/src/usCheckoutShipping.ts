@@ -22,3 +22,18 @@ export function quoteUsCheckoutShipping(
   const cents = Math.round(costInThousandthsOfACent / 1000);
   return cents > 0 ? { usd: cents / 100, packedGrams } : null;
 }
+
+/**
+ * Callers alias invoices as i. A saved quote is private until the shop accepts.
+ * A previous acceptance leaves a deadline even on reopening, so an older
+ * tea-first order keeps its terms. Personal sellers and pickup are separate.
+ */
+export const US_QUOTE_DRAFT_SQL = `CASE WHEN i.status='Draft'
+  AND i.fulfillment_method='us_shipping' AND i.order_payment_deadline IS NULL
+  AND EXISTS (
+    SELECT 1 FROM inquiries request JOIN accounts shop ON shop.id=request.account_id
+    WHERE request.id=i.source_inquiry_id AND request.account_id=i.account_id
+      AND request.source='website' AND shop.slug='teajia-bali' AND shop.personal_inventory_user_id IS NULL
+  ) THEN 1 ELSE 0 END`;
+
+export const US_QUOTE_NOT_READY = 'Confirm shipping and accept the order before taking payment.';

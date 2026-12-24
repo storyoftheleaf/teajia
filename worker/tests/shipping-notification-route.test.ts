@@ -1,3 +1,4 @@
+import { restoreLegacyShipping } from './helpers/legacyShipping';
 import { refreshShippingWhatsAppApproval } from '../src/shippingWhatsAppApproval';
 import { processPendingShippingQuoteNotifications } from '../src/shippingQuoteNotifications';
 import {afterEach,describe,expect,it,vi} from 'vitest';
@@ -5,7 +6,7 @@ import worker from '../src/index';
 import {SqliteD1,seedIdentity,signedToken} from './helpers/sqliteD1';
 const databases:SqliteD1[]=[];
 afterEach(()=>{vi.unstubAllGlobals();for(const db of databases.splice(0))db.close();});
-async function fixture(contact='customer@example.test',consent=false,extra:Record<string,unknown>={}){
+async function fixture(contact='customer@example.test',consent=false,extra:Record<string,unknown>={},legacy=true){
  const db=new SqliteD1('migrations');databases.push(db);seedIdentity(db,{userId:'owner',accountId:'shop',accountSlug:'teajia-bali',bundles:['sell']});seedIdentity(db,{userId:'foreign-owner',accountId:'foreign',bundles:['sell']});
  db.exec(`UPDATE accounts SET owner_user_id='owner',default_shipping_rate_per_kg=0,default_shipping_rate_currency='USD',whatsapp_number='+6281339712339',order_whatsapp_notifications_enabled=1 WHERE id='shop';INSERT INTO exchange_rates(currency,rate_to_usd) VALUES('USD',1);INSERT INTO products(id,account_id,type,product_name,form,cost_amount,cost_currency,quantity_purchased,stock_grams,is_public,shown_in_shop,status,stock_known_at) VALUES('tea','shop','Red','Test tea','Loose',20,'USD',300,1000,1,1,'Active',datetime('now'));`);
  const env:any={DB:db,JWT_SECRET:'notification-test',KEY_ENCRYPTION_SECRET:'test-only-sealing-key',APP_URL:'https://www.teajia.com',SHIPPING_PAYMENT_NOTIFICATIONS_ENABLED:'true',SHIPPING_PAYMENT_NOTIFICATIONS_ACCOUNT_ID:'shop',RESEND_API_KEY:'test-resend-key',SENDER_EMAIL:'orders@example.test',PAYPAL_LIVE_WEBHOOK_ID:'test-webhook',PAYPAL_LIVE_ENABLED:'true',PAYPAL_LIVE_ACCOUNT_ID:'shop',PAYPAL_LIVE_CLIENT_ID:'test-client',PAYPAL_LIVE_CLIENT_SECRET:'test-secret',PAYPAL_LIVE_MERCHANT_ID:'TESTMERCHANT',INQUIRY_LIMITER:{limit:async()=>({success:true})}};
@@ -15,9 +16,33 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
  const token='shippingnotice'+crypto.randomUUID().replaceAll('-','');
  const response=await request('/api/inquiries',{source:'website',store_slug:'teajia-bali',tracking_token:token,ref_number:'TEST-'+crypto.randomUUID().slice(0,8),customer_name:'Customer',customer_contact:contact,whatsapp_confirmation_consent:consent,...extra,customer_location:'Austin, TX 78701, United States',delivery_address:'123 Test St',delivery_city:'Austin',delivery_state:'TX',delivery_country:'US',us_shipping_postcode:'78701',delivery_method:'international',currency:'USD',total_estimate_usd:14,items:[{id:'tea',name:'Test tea',category:'tea',storeSlug:'teajia-bali',quantityGrams:50,packGrams:25,packs:2,pricePerGram:.28,totalPrice:14}]});expect(response.status).toBe(201);const created=await response.json()as any;
  const quote=(usd:number)=>request('/api/invoices/'+created.invoice_id,{shipping_cost_usd:usd},true,'PUT');
- return{db,env,request,token,id:created.invoice_id,quote,messages};
+ // Separate the existing request acknowledgements from subsequent payment requests.
+ const acknowledgements=messages.splice(0);
+ const accept=(revision:number)=>request('/api/invoices/'+created.invoice_id,{status:'Pending',expected_shipping_quote_revision:revision},true,'PUT');
+ if(legacy){
+  expect((await request('/api/invoices/'+created.invoice_id,{shipping_cost_usd:0,status:'Pending'},true,'PUT')).status).toBe(200);
+  restoreLegacyShipping(db,created.invoice_id);
+ }
+ return{db,env,request,token,id:created.invoice_id,quote,messages,acknowledgements,accept};
 }
 describe('shipping quote save notifications',()=>{
+ it.each([0,6.25])('sends no payment request for a private draft and only the accepted balance for $%s shipping',async amount=>{
+  const f=await fixture('customer@example.test',false,{},false);
+  expect(f.acknowledgements.some(m=>m.body.subject.includes('we have your order'))).toBe(true);
+  expect(f.acknowledgements.some(m=>m.body.subject.includes('Shipping payment'))).toBe(false);
+  expect((await f.quote(9)).status).toBe(200);
+  expect((await f.quote(amount)).status).toBe(200);
+  expect(f.messages).toHaveLength(0);
+  expect((await f.accept(1)).status).toBe(409);
+  expect(f.messages).toHaveLength(0);
+  expect((await f.accept(2)).status).toBe(200);
+  expect((await f.accept(2)).status).toBe(200);
+  expect(f.messages).toHaveLength(amount===0?0:1);
+  if(amount>0){
+   expect(f.messages[0].body.text).toContain('USD 20.25');
+   expect(f.messages[0].body.text).toContain('/order/'+f.token);
+  }
+ });
  it('saves a protected customer target and sends the same private order link after quote save',async()=>{
   const f=await fixture();const target=f.db.sqlite.prepare('SELECT channel,tracking_token_sealed FROM order_shipping_notification_targets').get()!;expect(target.channel).toBe('email');expect(target.tracking_token_sealed).not.toContain(f.token);
   expect((await f.quote(8)).status).toBe(200);expect(f.messages).toHaveLength(1);expect(f.messages[0].body.to).toBe('customer@example.test');expect(f.messages[0].body.text).toContain('/order/'+f.token);expect(f.messages[0].body.text).toContain(encodeURIComponent(f.id));
