@@ -98,7 +98,12 @@ export function optionLine(option: ReachOption): string {
   const parts: string[] = [];
   for (const lane of option.lanes) {
     const way = leadWay(lane);
-    const bits = [way?.name ?? lane.carrier, way?.cost ?? lane.cost, way?.days ?? lane.days].filter(Boolean);
+    const name = way?.name ?? lane.carrier;
+    if (lane.status === 'unknown' && name && !way?.cost && !lane.cost) {
+      parts.push(`Check ${name}`);
+      continue;
+    }
+    const bits = [name, way?.cost ?? lane.cost, way?.days ?? lane.days].filter(Boolean);
     parts.push(bits.length ? bits.join(' · ') : 'not charted yet');
   }
   const min = option.lanes.map(lane => lane.minOrder).find(Boolean);
