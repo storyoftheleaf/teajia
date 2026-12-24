@@ -1,10 +1,10 @@
 // Launch 2, "a few hosts" (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md).
 //
-// One switch for everything Launch 2 adds: a host Adrian approved making their
-// own table, its link, and the host's pages for it. Closed until Adrian ships
-// Launch 2. Two gates stand together: this switch, and the person's host
-// approval (worker/src/hostApproval.ts). Every new write route answers 404
-// unless both hold.
+// Service availability for creating a table and using its private pages.
+// With anyoneHostsOpen, a signed-in member can host and confirm guests.
+// Automatic seating is a separate option (worker/src/hostApproval.ts).
+// If the service is off, the public entry explains the interruption and
+// private table URLs still show the site's not-found page.
 //
 // An explicit setting wins over the constant, either way: the site reads
 // VITE_FEW_HOSTS_OPEN ('true' or 'false'), the worker reads the

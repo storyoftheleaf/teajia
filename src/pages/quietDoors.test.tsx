@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import HostTablePage from './HostTablePage';
 import HostedTablePage from './HostedTablePage';
@@ -11,14 +11,28 @@ vi.mock('../lib/fewHosts', async importOriginal => {
   return { ...actual, fewHostsOpen: () => false };
 });
 
-// A10-8, W1-16: closed on the site, the hosting pages are the site's own
-// not-found page, as before Launch 2, never a blank one.
+// The public landing page explains an interruption. A private table must
+// still be indistinguishable from a missing one, even with an id in the URL.
 describe('closed doors stay quiet, never blank', () => {
-  it('/account/host and a hosted table show the not-found page while FEW_HOSTS is closed', () => {
-    for (const Page of [HostTablePage, HostedTablePage]) {
-      const html = renderToStaticMarkup(<MemoryRouter><Page /></MemoryRouter>);
-      expect(html).toContain('Page not found');
-    }
+  it('explains an interruption at the public hosting link and offers a way back', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/account/host']}><HostTablePage /></MemoryRouter>,
+    );
+    expect(html).toContain('New tables are temporarily unavailable.');
+    expect(html).toContain('>Back<');
+    expect(html).not.toContain('Page not found');
+    expect(html).not.toMatch(/<form|<input|Sign in or create an account/);
+  });
+
+  it('keeps a private table hidden while FEW_HOSTS is closed', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/account/host/private-table']}>
+        <Routes><Route path="/account/host/:id" element={<HostedTablePage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(html).toContain('Page not found');
+    expect(html).not.toContain('New tables are temporarily unavailable.');
+    expect(html).not.toContain('private-table');
   });
 });
 
