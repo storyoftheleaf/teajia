@@ -113,9 +113,11 @@ export function LedgerGo({ to, children, gold = false }: { to: string; children:
 
 /** One quiet line of doors, wrapping, never scrolling sideways; space between, so a wrapped line never starts on a dot. */
 export function LedgerDoors({ doors, label }: { doors: ReadonlyArray<{ label: string; to?: string; onClick?: () => void }>; label?: string }) {
+  // Keep four Add actions in two pairs when the phone is too narrow for one line.
+  const layout = label && doors.length === 4 ? 'grid grid-cols-[auto_1fr_1fr] min-[375px]:flex' : 'flex';
   return (
-    <p className="m-0 flex flex-wrap items-center gap-x-5 py-1 font-sans text-ui-13 text-tea-text-sec">
-      {label && <span className={LEDGER_LABEL}>{label}</span>}
+    <p className={`m-0 ${layout} flex-wrap items-center gap-x-3 py-1 font-sans text-ui-13 text-tea-text-sec sm:gap-x-5`}>
+      {label && <span className={`${LEDGER_LABEL} row-span-2`}>{label}</span>}
       {doors.map(door => (
         <span key={door.label} className="flex items-center">
           {door.to
@@ -243,8 +245,8 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
     </>
   );
   return (
-    <li className="mt-2 rounded-xl border border-tea-border bg-tea-surface px-3 py-2.5" data-testid={testId}>
-      <div className="flex items-center gap-3">
+    <li className="mt-2 rounded-xl border border-tea-border bg-tea-surface px-2 py-2.5 sm:px-3" data-testid={testId}>
+      <div className="flex items-center gap-2 sm:gap-3">
       {tile}
       {to
         ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>

@@ -235,7 +235,7 @@ export function MemberSitInvitePage() {
   const signedIn = hasToken();
   return (
     <SitFrame>
-      <h1 className="h1 mt-4">You’re invited to a tea sit</h1>
+      <h1 className="h1 mt-4 text-balance">You’re invited to a tea sit</h1>
       {!token ? (
         <p className="text-ui-14 text-tea-text-sec mt-2">Open the invitation link you received.</p>
       ) : !signedIn ? (

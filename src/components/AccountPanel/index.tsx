@@ -229,7 +229,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     retry: false,
   });
   const accountContextName = localAccountContextName || accountContext?.name || null;
-  const inactiveMemberships = memberships.filter(m => m.account_id !== activeAccountId);
+  const canSwitchLocation = memberships.some(m => m.account_id !== activeAccountId);
   const membershipRole = activeMembership?.role;
   const isStaff = membershipRole === 'staff' || membershipRole === 'owner' || auth.isAdmin;
   // The Manage rooms this person may open, from the same list the desktop
@@ -620,16 +620,17 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     panelView === 'cellar' ? 'Tea Chest' :
     'Your Table';
 
-  // Filtered memberships for location switcher
+  // A direct visit can have only the current table, with nothing to search.
+  const locationQuery = canSwitchLocation ? locationSearch.trim() : '';
   const filteredMemberships = useMemo(() => {
-    if (!locationSearch.trim()) return memberships;
-    const q = locationSearch.toLowerCase();
+    if (!locationQuery) return memberships.filter(m => m.account_id !== activeAccountId);
+    const q = locationQuery.toLowerCase();
     return memberships.filter(m =>
       m.account_name.toLowerCase().includes(q) ||
       m.slug.toLowerCase().includes(q) ||
       getLocationFromSlug(m.slug).toLowerCase().includes(q)
     );
-  }, [memberships, locationSearch]);
+  }, [memberships, activeAccountId, locationQuery]);
 
   // ── Location card ───────────────────────────────────────────────────────────
   // Its Shop / Sessions / Ops links were cut (2026-09-29): the manage tile is
@@ -725,7 +726,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <div
         ref={focusTrapRef}
         className={asPage
-          ? 'page-bleed bg-tea-bg flex flex-col min-h-full'
+          ? 'page-bleed flex flex-col min-h-full'
           : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
@@ -804,7 +805,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
         {/* Content */}
         <div ref={scrollRef} className={asPage
-          ? 'flex-1 relative pb-nav-gap surface-warm'
+          ? 'flex-1 relative pb-nav-gap'
           : 'flex-1 min-h-0 overflow-y-auto overscroll-contain relative pb-nav-gap surface-warm'}>
           {/* Account-switcher chip, only when user has multiple memberships
               and we're on the main panel view (any role: Operator/Member/Reader/Staff). */}
@@ -967,7 +968,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
             ══════════════════════════════════════════════════════════════ */}
             {panelView === 'location-switcher' && (
               <div className="px-6 pt-6 pb-6 animate-[fadeIn_0.3s_ease-out] space-y-4">
-                <div className="relative">
+                {canSwitchLocation && <div className="relative">
                   <Icons.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tea-text-sec pointer-events-none" />
                   <input
                     type="text"
@@ -977,30 +978,27 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                     autoFocus
                     className="w-full bg-tea-surface border border-tea-border rounded-md pl-9 pr-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors"
                   />
-                </div>
+                </div>}
 
-                {!locationSearch && (
+                {!locationQuery && (
                   <>
                     <div>
                       <ZoneLabel>Current</ZoneLabel>
                       <ActiveLocationCard />
                     </div>
-                    <Separator />
-                    <div>
+                    {canSwitchLocation && <>
+                      <Separator />
                       <ZoneLabel>All Locations ({memberships.length})</ZoneLabel>
-                    </div>
+                    </>}
                   </>
                 )}
 
                 <div className="space-y-2">
-                  {filteredMemberships
-                    .filter(m => locationSearch ? true : m.account_id !== activeAccountId)
-                    .map(m => (
-                      <InactiveLocationCard key={m.account_id} membership={m} />
-                    ))
-                  }
-                  {filteredMemberships.length === 0 && (
-                    <p className="text-ui-14 text-tea-text-sec text-center py-8">No locations match "{locationSearch}"</p>
+                  {filteredMemberships.map(m => (
+                    <InactiveLocationCard key={m.account_id} membership={m} />
+                  ))}
+                  {locationQuery && filteredMemberships.length === 0 && (
+                    <p className="break-words text-ui-14 text-tea-text-sec text-center py-8">No locations match "{locationQuery}"</p>
                   )}
                 </div>
               </div>
