@@ -3358,8 +3358,15 @@ input[type="number"]::-webkit-outer-spin-button {
 .pb-nav-gap-lg { padding-bottom: calc(2rem + 80px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .pb-nav-gap-lg { padding-bottom: 2rem; } }
 
-/* Keep programmatically focused or scrolled controls above the fixed mobile
-   navigation, not merely the end of the scrollable content. */
+/* Tab can land on a control that the browser considers visible behind the bar.
+   Public pages scroll the document. Manage scrolls its own page container. */
+@media (width < 1024px) {
+  html:has(.bottom-nav-bar), .scroll-pb-nav {
+    scroll-padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-4));
+  }
+}
+
+/* Extra clearance for forms that have a gap above the navigation. */
 .scroll-pb-nav-gap-lg { scroll-padding-bottom: calc(2rem + 80px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .scroll-pb-nav-gap-lg { scroll-padding-bottom: 2rem; } }
 

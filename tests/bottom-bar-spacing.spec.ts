@@ -1,10 +1,21 @@
 import { test, expect } from './fixtures';
+import { tabAboveBar } from './shared/tab-clearance';
 
 // Phones draw letters at fractions of a pixel. Chromium on the CI runner rounds
 // every letter to whole pixels instead, which at 11.4px makes "offerings" 5px wider
 // than a phone draws it (54 against 48.7) and the smallest gap 2.8px instead of 5.3px.
 // Measure the bar the way a phone draws it.
 test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
+
+for (const [path, label, width] of [['/signin', 'Sign in', 640], ['/signup', 'Create account', 320]] as const) {
+  test(`Tab keeps ${label} above the bottom bar on short screens`, async ({ page }) => {
+    await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(path);
+    await tabAboveBar(page, page.getByRole('button', { name: 'Show password' }),
+      page.getByRole('button', { name: label, exact: true }));
+  });
+}
 
 test('the full width of every phone label belongs to its own button', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
