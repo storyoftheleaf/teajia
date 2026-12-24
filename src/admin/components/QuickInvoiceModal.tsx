@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 're
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { X, FileDown, Loader2, RotateCcw, Phone, Mail, MessageCircle, AtSign, Send, Lock, Hash, MessagesSquare, ChevronDown, ChevronLeft } from 'lucide-react';
 import Fuse from 'fuse.js';
+import { markInvoicePaid } from '../../lib/markPaidApi';
 import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
 import type { EligibleSalesProduct } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
@@ -215,6 +216,8 @@ interface QuickInvoiceModalProps {
   products: Product[];
   showToast: (msg: string, type?: string) => void;
   prefill?: QuickInvoiceModalPrefill;
+  /** A sale already made and paid for: saving it also marks it paid. A buyer with an email gets the receipt Mark paid always sends. */
+  sale?: boolean;
 }
 
 const CURRENCIES: Currency[] = ['USD', 'NT', 'Yuan', 'IDR', 'JPY', 'MYR', 'HKD', 'AUD'];
@@ -271,7 +274,7 @@ function buildInvoiceCreatePayload(input: {
 }
 
 export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
-  isOpen, onClose, onSuccess, products, showToast, prefill,
+  isOpen, onClose, onSuccess, products, showToast, prefill, sale = false,
 }) => {
   const { data: rates = [] } = useRates();
   const activeAccountId = useAppStore(state => state.activeAccountId);
@@ -298,6 +301,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const pendingPayloadRef = useRef<ReturnType<typeof buildInvoiceCreatePayload> | null>(null);
   const pendingPdfRef = useRef<{ items: QuickLineItem[]; currency: Currency; shipping: number; notes: string } | null>(null);
   const savedInvoiceRef = useRef<SavedInvoice | null>(null);
+  // Kept for a retry, so a sale recovered after a lost answer is still marked paid.
+  const saveAsPaidRef = useRef(false);
   const [shareError, setShareError] = useState<string | null>(null);
   const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
   const { copy, copiedUrl, manualUrl, reset: resetCopy } = useLinkCopy();
@@ -386,6 +391,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setCreationUnconfirmed(false);
     pendingPayloadRef.current = null;
     pendingPdfRef.current = null;
+    saveAsPaidRef.current = false;
     setShareError(null);
     // Apply prefill if provided, otherwise reset to defaults
     if (prefill) {
@@ -823,7 +829,17 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       }
       return;
     }
-    showToast(`Invoice ${created.invoice_number} created.`, 'success');
+    if (saveAsPaidRef.current) {
+      saveAsPaidRef.current = false;
+      try {
+        await markInvoicePaid(created.id ?? '', crypto.randomUUID());
+        onSuccess();
+        if (inDraftView()) showToast(`Sale ${created.invoice_number} saved and paid.`, 'success');
+      } catch {
+        if (inDraftView()) showToast(`${created.invoice_number} is saved, but not marked paid yet. Mark it paid in Sales.`, 'error');
+      }
+      if (!inDraftView()) return;
+    } else showToast(`Invoice ${created.invoice_number} created.`, 'success');
     if (!withPdf) {
       setSaving(false);
       close();
@@ -1017,7 +1033,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
       onClick={e => { if (e.target === e.currentTarget) close(); }}
     >
-      <div ref={draftDialog} onKeyDown={onDialogKey} role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : 'New invoice'} data-page={reviewing ? 'review' : 'teas'}
+      <div ref={draftDialog} onKeyDown={onDialogKey} role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : sale ? 'Record a sale' : 'New invoice'} data-page={reviewing ? 'review' : 'teas'}
         className="surface-warm bg-tea-bg w-full max-w-xl lg:max-w-[1440px] shadow-2xl relative flex flex-col h-[100dvh] sm:h-[88vh] sm:rounded-xl sm:overflow-hidden lg:grid lg:h-[92vh] lg:w-[96vw] lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
 
         {/* Head: who it is for, and the number, which opens another invoice */}
@@ -1025,7 +1041,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           <div className="flex items-center gap-1.5">
             <Button variant="icon" aria-label="Close" className="-ml-2.5 shrink-0" onClick={close}><X size={18} /></Button>
             <div ref={customerRef} className="relative min-w-0 flex-1">
-              <p className={`${CAPS} text-tea-gold`}>{opened ? 'Adding to an unpaid invoice' : `New invoice · ${today}`}</p>
+              <p className={`${CAPS} text-tea-gold`}>{opened ? 'Adding to an unpaid invoice' : `${sale ? 'A sale' : 'New invoice'} · ${today}`}</p>
               <input
                 type="text"
                 value={customerQuery}
@@ -1260,23 +1276,30 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                 {formatCurrency(total, currency, rates)}
               </span>
             </span>
-            <Button className="min-w-0 flex-1 btn-words" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || (opened ? freshCount === 0 && lineItems.length === 0 : lineItems.length === 0)} loading={saving}
-              onClick={() => {
-                // Open the tab inside the tap, so a pop-up blocker allows it.
-                const tab = window.open('', '_blank');
-                void handleSave(false, true, tab);
-              }}
-              data-testid="invoice-save-and-send" icon={<MessageCircle size={14} />}>
-              {firstNameFor ? `Send to ${firstNameFor}` : 'Send on WhatsApp'}
-            </Button>
+            {sale && !opened ? (
+              <Button className="min-w-0 flex-1 btn-words" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || lineItems.length === 0} loading={saving}
+                onClick={() => { saveAsPaidRef.current = true; void handleSave(false); }} data-testid="invoice-save-as-paid">
+                Save as paid
+              </Button>
+            ) : (
+              <Button className="min-w-0 flex-1 btn-words" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || (opened ? freshCount === 0 && lineItems.length === 0 : lineItems.length === 0)} loading={saving}
+                onClick={() => {
+                  // Open the tab inside the tap, so a pop-up blocker allows it.
+                  const tab = window.open('', '_blank');
+                  void handleSave(false, true, tab);
+                }}
+                data-testid="invoice-save-and-send" icon={<MessageCircle size={14} />}>
+                {firstNameFor ? `Send to ${firstNameFor}` : 'Send on WhatsApp'}
+              </Button>
+            )}
           </div>
           {!creationUnconfirmed && (
             <div className="flex flex-wrap items-center gap-x-4">
-              <Button variant="quiet" size="sm" onClick={() => opened ? void saveToOpened(false, null) : void handleSave(false)} disabled={saving || recoveringCreate}>
+              <Button variant="quiet" size="sm" onClick={() => { saveAsPaidRef.current = false; if (opened) void saveToOpened(false, null); else void handleSave(false); }} disabled={saving || recoveringCreate}>
                 {opened ? `Save to ${opened.invoice_number}` : 'Save draft'}
               </Button>
               {!opened && (
-                <Button variant="quiet" size="sm" onClick={() => handleSave(true)} disabled={saving || recoveringCreate} icon={<FileDown size={14} />}>
+                <Button variant="quiet" size="sm" onClick={() => { saveAsPaidRef.current = false; void handleSave(true); }} disabled={saving || recoveringCreate} icon={<FileDown size={14} />}>
                   PDF
                 </Button>
               )}

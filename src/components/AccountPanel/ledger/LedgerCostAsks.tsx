@@ -32,7 +32,7 @@ function CostForm({ tea, onDone }: { tea: NeedsCost['teas'][number]; onDone: () 
   });
   const ready = paid !== null && forGrams !== null && forGrams > 0 && !save.isPending;
   return (
-    <form className="mt-2 flex flex-wrap items-end gap-2 border-t border-tea-border pt-2"
+    <form className="flex flex-wrap items-end gap-2 pb-4 pt-1"
       onSubmit={event => { event.preventDefault(); if (ready) save.mutate(); }}>
       <div className="min-w-0 flex-1"><TeaChestMoneyFields label="Paid" value={money} onChange={setMoney} fieldClass={FIELD} required /></div>
       <span className="font-sans text-ui-12 text-tea-text-sec">for</span>
@@ -53,15 +53,19 @@ function CostAsk({ tea }: { tea: NeedsCost['teas'][number] }) {
       tile={<LedgerTile mark={[tea.short_code ? teaNumberOnly(tea.short_code) : '·']} />}
       title={tea.name}
       meta={[tea.short_code, `${tea.grams} g`].filter(Boolean).join(' · ')}
+      onOpen={() => setOpen(value => !value)}
+      open={open}
       actions={[{ label: open ? 'Close' : 'Add cost', onClick: () => setOpen(value => !value), primary: !open }]}
       below={open ? <CostForm tea={tea} onDone={() => setOpen(false)} /> : null}
     />
   );
 }
 
+export const useNeedsCost = () => useQuery({ queryKey: NEEDS_COST_KEY, queryFn: fetchNeedsCost, retry: false, staleTime: 60_000 });
+
 /** The teas waiting on their cost, for the shop's owner. Nothing shows when none wait. */
 export function LedgerCostAsks() {
-  const needs = useQuery({ queryKey: NEEDS_COST_KEY, queryFn: fetchNeedsCost, retry: false, staleTime: 60_000 });
+  const needs = useNeedsCost();
   const [showAll, setShowAll] = React.useState(false);
   const teas = needs.data?.teas ?? [];
   if (teas.length === 0) return null;
