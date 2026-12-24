@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { primaryNav } from './helpers/navigation';
 
@@ -259,6 +259,69 @@ test.describe('Your Table as a page, open', () => {
     await row.getByRole('button', { name: 'Save' }).click();
     await expect(row).toContainText('You said: The wrapper is gone');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('a late answer keeps the other draft open and a failed answer can be retried after Back', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const first = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    const second = { ...first, id: 'q2', about: 'Quiet Oolong', question: 'Is the wrapper still there?', options: [] };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [first, second] } }));
+    const saves: Route[] = [];
+    await page.route('**/api/me/questions/q1/answer', route => { saves.push(route); });
+    await page.goto('/account');
+    const rows = page.getByTestId('ledger-ask-question');
+    const one = rows.filter({ hasText: first.about });
+    const two = rows.filter({ hasText: second.about });
+    await one.getByRole('button', { name: /^Answer:/ }).click();
+    await one.getByRole('textbox').fill('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(1);
+    await two.getByRole('button', { name: /^Answer:/ }).click();
+    await two.getByRole('textbox').fill('Still on the cake');
+    await saves[0].fulfill({ status: 503, json: { error: 'Unavailable' } });
+
+    await page.goBack();
+    await expect(one.getByRole('alert')).toBeVisible();
+    await expect(one.getByRole('textbox')).toHaveValue('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(2);
+    await page.goForward();
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    first.answer = saves[1].request().postDataJSON().answer;
+    await saves[1].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The wrapper is gone');
+    await expect(page).toHaveURL(/question=q2$/);
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    await page.goBack();
+    await one.getByRole('textbox').fill('The label is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(3);
+    await one.getByRole('textbox').fill('Only the label is gone');
+    first.answer = saves[2].request().postDataJSON().answer;
+    await saves[2].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The label is gone');
+    await expect(one.getByRole('textbox')).toHaveValue('Only the label is gone');
+    await expect(one.getByRole('button', { name: 'Save' })).toBeEnabled();
+  });
+
+  test('long wrapper codes and full-length options stay inside a narrow question', async ({ page }) => {
+    await prepare(page, { width: 320, height: 780 });
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say ' + 'XiniuTangGushu'.repeat(3) + '?',
+      why: 'Compare the label with ' + 'XiniuTangGushu'.repeat(4), options: ['帕沙易武'.repeat(6)], answer: null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: /^Answer:/ }).click();
+    await expect(row.getByRole('button', { name: asked.options[0] })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await row.locator('form, form p, form button').evaluateAll(elements =>
+      elements.every(element => element.scrollWidth <= element.clientWidth))).toBe(true);
+    await noSideScroll(page);
   });
 
   test('the table switcher keeps every typed character and restores locations on clear', async ({ page }) => {

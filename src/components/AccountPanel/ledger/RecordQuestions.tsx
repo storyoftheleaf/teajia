@@ -10,23 +10,37 @@ import { answerRecordQuestion } from '../../../lib/myNeedsYouApi';
 import type { RecordQuestion } from '../../../lib/recordQuestionTypes';
 import { LedgerAsk, LedgerTile } from './ledgerParts';
 
-function AnswerForm({ asked, onSaved }: { asked: RecordQuestion; onSaved: () => void }) {
+function AnswerForm({ asked, open, onSaved }: { asked: RecordQuestion; open: boolean; onSaved: () => void }) {
   const queryClient = useQueryClient();
   const [own, setOwn] = React.useState('');
   const save = useMutation({
-    mutationFn: (answer: string) => answerRecordQuestion(asked.id, answer),
-    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY }); onSaved(); },
+    mutationFn: ({ answer }: { answer: string; draft: string }) => answerRecordQuestion(asked.id, answer),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY }),
   });
+  // A late response must not close another question or erase a newer edit.
+  React.useEffect(() => {
+    if (!save.isSuccess) return;
+    save.reset();
+    if (own !== save.variables.draft) return;
+    setOwn('');
+    if (open) onSaved();
+  }, [save, own, open, onSaved]);
+
+  // Keep this question's draft and any retry available across Back and switching rows.
+  if (!open) return null;
+  const submit = (answer: string) => {
+    if (answer && !save.isPending) save.mutate({ answer, draft: own });
+  };
   const written = own.trim();
   return (
-    <form className="mt-2.5 border-t border-tea-border pt-3" onSubmit={event => { event.preventDefault(); if (written) save.mutate(written); }}>
+    <form className="mt-2.5 break-words border-t border-tea-border pt-3" onSubmit={event => { event.preventDefault(); submit(written); }}>
       <p className="m-0 font-body text-ui-16 leading-snug text-tea-text">{asked.question}</p>
       {asked.why && <p className="m-0 mt-1 font-body text-ui-14 leading-snug text-tea-text-sec">{asked.why}</p>}
       {asked.options.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {asked.options.map(option => (
-            <button key={option} type="button" disabled={save.isPending} onClick={() => save.mutate(option)}
-              aria-pressed={option === asked.answer} className="btn-secondary btn-words">{option}</button>
+            <button key={option} type="button" disabled={save.isPending} onClick={() => submit(option)}
+              aria-pressed={option === asked.answer} className="btn-secondary btn-words h-auto max-w-full whitespace-normal text-balance leading-tight [overflow-wrap:anywhere]">{option}</button>
           ))}
         </div>
       )}
@@ -54,7 +68,7 @@ export function RecordQuestionAsk({ asked }: { asked: RecordQuestion }) {
       title={asked.about}
       meta={asked.answer ? `You said: ${asked.answer}` : open ? null : asked.question}
       actions={[{ label, onClick: () => setOpenId(open ? null : asked.id), primary: label === 'Answer' }]}
-      below={open ? <AnswerForm asked={asked} onSaved={() => setOpenId(null)} /> : null}
+      below={<AnswerForm asked={asked} open={open} onSaved={() => setOpenId(null)} />}
     />
   );
 }
