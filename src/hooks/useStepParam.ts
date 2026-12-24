@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState, useTransition } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 /**
@@ -15,8 +15,8 @@ import { useSearchParams } from 'react-router-dom';
  *
  *   const [tab, setTab] = useStepParam('tab', 'customers');
  *   setTab('sources');                    // a step: back returns to customers
- *   const [q, setQ] = useStepParam('q');
- *   setQ(text, { refine: true });         // a refinement: no new history entry
+ *   const [q, setQ] = useInputParam('q');
+ *   setQ(text);                           // a refinement: no new history entry
  *
  * `drop` removes other keys in the same move. Two setters called one after the
  * other do not add up (the second starts from the old address).
@@ -45,4 +45,25 @@ export function useStepParam(key: string, fallback = '') {
     [key, fallback, raw, params, setParams],
   );
   return [value, set] as const;
+}
+
+/**
+ * A controlled filter must echo each input immediately. BrowserRouter writes
+ * the address now but renders it in a transition. Keep the draft only while
+ * that update is pending, so Back, reload and external resets win afterwards.
+ */
+export function useInputParam(key: string, drop: string[] = []) {
+  const [params, setParams] = useSearchParams();
+  const [draft, setDraft] = useState('');
+  const [pending, startTransition] = useTransition();
+  function set(value: string) {
+    // A second filter can change before the first one has rendered.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    drop.forEach(other => next.delete(other));
+    setDraft(value);
+    startTransition(() => setParams(next, { replace: true })); // history: refine
+  }
+  return [pending ? draft : params.get(key) ?? '', set] as const;
 }

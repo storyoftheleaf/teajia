@@ -17,7 +17,7 @@ import { StockPickDialog } from './StockPickDialog';
 import { anyProduct } from './stockPickTeas';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import type { PickTea } from '../../components/shared/teaPick';
-import { useStepParam } from '../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../hooks/useStepParam';
 import { sendsApi } from '../../lib/sendsApi';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { Button } from '../../components/shared/Button';
@@ -167,8 +167,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
   const activeAccountId = useAppStore(state => state.activeAccountId);
   const [tokenRevision, setTokenRevision] = useState(0);
   const tokenScoped = isTokenScopedToAccount(activeAccountId);
-  const [search, setSearchParam] = useStepParam('search');
-  const setSearch = (words: string) => setSearchParam(words || null, { refine: true }); // history: refine
+  const [search, setSearch] = useInputParam('search');
   const [viewingInvoice, setViewingInvoice] = useState<DbOrder | null>(null);
   const [showParam, setShowParam] = useStepParam('show', 'all');
   const show: Show = SHOWS.includes(showParam as Show) ? showParam as Show : 'all';

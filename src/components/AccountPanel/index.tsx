@@ -36,7 +36,7 @@ import { buildTeaMasterReadiness, type ShopReadinessInput, type TeaMasterReadine
 import { usePersonReadiness } from '../readiness/usePersonReadiness';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { Button } from '../shared/Button';
-import { useStepParam } from '../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
@@ -204,10 +204,10 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // Location switch state
   const [switchingTo, setSwitchingTo] = useState<string | null>(null);
   const [overlayLocationSearch, setOverlayLocationSearch] = useState('');
-  const [pageLocationSearch, setPageLocationSearch] = useStepParam('q');
+  const [pageLocationSearch, setPageLocationSearch] = useInputParam('q');
   const locationSearch = asPage ? pageLocationSearch : overlayLocationSearch;
   const setLocationSearch = (text: string) => {
-    if (asPage) setPageLocationSearch(text, { refine: true }); // history: refine
+    if (asPage) setPageLocationSearch(text);
     else setOverlayLocationSearch(text);
   };
 

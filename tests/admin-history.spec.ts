@@ -7,7 +7,7 @@
  * their own once there is somewhere in the site to go back to.
  */
 import { test, expect } from './fixtures';
-import { injectAuth, mockInventoryApi } from './helpers/inventoryMocks';
+import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 test.beforeEach(async ({ page }) => {
   await injectAuth(page);
@@ -60,4 +60,54 @@ test('Collections: All, in the one row of filters, leads back out of Inbound', a
   await all.click();
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(inbound).toHaveAttribute('aria-pressed', 'false');
+});
+
+test.describe('Manage search history', () => {
+  test.use({ serviceWorkers: 'block' });
+  test.beforeEach(async ({ page, baseURL }) => {
+    const origin = new URL(baseURL!).origin;
+    await page.route(url => url.origin !== origin, route => route.abort());
+    await page.context().route('**/api/**', route => route.fulfill({ json: [] }));
+    const teas = ['Moonlight White', 'Silver Needle'].map((name, i) => ({
+      ...MOCK_PRODUCTS[i], name, product_name: name, given_name: name, type: 'White',
+      is_personal: 0, recheck_stock: 0, stock_grams: 100, stock_verified_at: '2026-12-01',
+    }));
+    await page.route('**/api/products', route => route.fulfill({ json: teas }));
+    await page.route('**/api/admin/pour/teas', route => route.fulfill({ json: { teas } }));
+    await page.route('**/api/admin/pour/sits?*', route => route.fulfill({ json: { sits: [] } }));
+    await page.route('**/api/admin/pour/places', route => route.fulfill({ json: { places: [] } }));
+    const notes = teas.map(({ id, name }, i) => ({
+      id, name, productId: id,
+      pieces: [{ id: 'note-' + id, how: 'typed', practical: false, marks: [],
+        text: i === 0 ? 'Orange blossom and honey' : 'A trace of pine' }],
+    }));
+    await page.route('**/api/your-words', route => route.fulfill({ json: { teas: notes } }));
+  });
+
+  for (const [path, label, query] of [
+    ['/admin/pour?kind=White', 'Find a tea', 'Moonlight White'],
+    ['/admin/stock/walk?part=photos', 'Find the tea in your hand', 'Moonlight White'],
+    ['/admin/stock/words?show=unused', 'Search your words', 'orange blossom'],
+  ]) {
+    test(label + ' keeps every keystroke and clears only the search', async ({ page }) => {
+      await page.goto(path);
+      const search = page.getByRole('searchbox', { name: label, exact: true });
+      const match = page.getByRole('button', { name: /^Moonlight White/ });
+      const other = page.getByRole('button', { name: /^Silver Needle/ });
+      await expect(other).toBeVisible();
+      const history = await page.evaluate(() => window.history.length);
+      await search.pressSequentially(query);
+      await expect(search).toHaveValue(query);
+      await expect(page).toHaveURL(url => url.searchParams.get('q') === query);
+      await expect(match).toBeVisible();
+      await expect(other).toHaveCount(0);
+      await page.reload();
+      await expect(search).toHaveValue(query);
+      await search.clear();
+      await expect(search).toHaveValue('');
+      await expect(page).toHaveURL(path);
+      await expect(other).toBeVisible();
+      expect(await page.evaluate(() => window.history.length)).toBe(history);
+    });
+  }
 });

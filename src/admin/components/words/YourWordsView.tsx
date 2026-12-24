@@ -8,7 +8,7 @@ import { CapsTabs } from '../../../components/shared/CapsTabs';
 import { HighlightText } from '../../../components/shared/HighlightText';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { NoteUse } from '../../../components/tea/TeaNotes';
-import { useStepParam } from '../../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../../hooks/useStepParam';
 import { syncNotes } from '../../../lib/notesSync';
 import { useAppStore } from '../../../lib/store';
 import { noteDay, showNotesPractical } from '../../../lib/teaNotes';
@@ -47,7 +47,7 @@ export function YourWordsView() {
   const [showParam, setShow] = useStepParam('show', 'all');
   const [teaParam, setTea] = useStepParam('tea');
   const [asking, setAsking] = useStepParam('ask');
-  const [search, setSearch] = useStepParam('q');
+  const [search, setSearch] = useInputParam('q');
   const tab = TABS.find(item => item.id === showParam) ?? TABS[0];
   const listed = useMemo(() => {
     const words = search.trim().toLowerCase();
@@ -127,7 +127,7 @@ export function YourWordsView() {
     <section className="your-words__teas" aria-label="Teas with your words">
       <div className="your-words__find">
         <button type="button" className="your-words__back tap-target" aria-label="Back" onClick={leave}><ChevronLeft size={20} aria-hidden="true" /></button>
-        <input type="search" className="input-field" aria-label="Search your words" placeholder="Search your words" value={search} onChange={event => setSearch(event.target.value, { refine: true })} />{/* history: refine */}
+        <input type="search" className="input-field" aria-label="Search your words" placeholder="Search your words" value={search} onChange={event => setSearch(event.target.value)} />
       </div>
       <div className="your-words__tabs your-words__tabs--list">{tabs}</div>
       <ul>{listed.map(item => <li key={item.id}>

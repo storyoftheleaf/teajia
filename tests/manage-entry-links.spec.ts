@@ -97,6 +97,30 @@ test('narrow sales rows keep the order status and wholesale quantities legible',
   }
 });
 
+test('Sales keeps every typed character when searching orders and clears a missing match', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/admin/activity?tab=orders');
+  const sale = page.getByTestId('sales-row').filter({ hasText: 'SALE-101' });
+  await expect(sale).toBeVisible();
+  await page.getByRole('button', { name: 'Search orders', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Search orders' });
+  const history = await page.evaluate(() => window.history.length);
+  await search.pressSequentially('Tea guest');
+  await expect(search).toHaveValue('Tea guest');
+  await expect(page).toHaveURL(url => url.searchParams.get('search') === 'Tea guest' && url.searchParams.get('tab') === 'orders');
+  await expect(sale).toBeVisible();
+
+  await search.pressSequentially(' missing');
+  await expect(search).toHaveValue('Tea guest missing');
+  await expect(sale).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show every order' }).click();
+  await expect(search).toHaveValue('');
+  await expect(page).toHaveURL(url => !url.searchParams.has('search') && url.searchParams.get('tab') === 'orders');
+  await expect(sale).toBeVisible();
+  expect(await page.evaluate(() => window.history.length)).toBe(history);
+});
+
 test('a saved sale finds a past session by title on click and fresh entry', async ({ page }) => {
   await seedRecords(page);
   await page.goto('/admin/activity?tab=orders');

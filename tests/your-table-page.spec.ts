@@ -238,6 +238,29 @@ test.describe('Your Table as a page, open', () => {
     }
   });
 
+  test('the table switcher keeps every typed character and restores locations on clear', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    await page.goto('/account/tea-houses');
+    const search = page.getByPlaceholder(/search locations/i);
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    await expect(second).toBeVisible();
+    const history = await page.evaluate(() => window.history.length);
+    await search.pressSequentially('Second Table');
+    await expect(search).toHaveValue('Second Table');
+    await expect(page).toHaveURL(url => url.searchParams.get('q') === 'Second Table');
+    await expect(second).toBeVisible();
+
+    await search.pressSequentially(' missing');
+    await expect(page.getByText('No locations match "Second Table missing"')).toBeVisible();
+    await expect(second).toHaveCount(0);
+    await search.clear();
+    await expect(page).toHaveURL(url => !url.searchParams.has('q'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await expect(second).toBeVisible();
+    expect(await page.evaluate(() => window.history.length)).toBe(history);
+    await noSideScroll(page);
+  });
+
   test('the switcher does not report a failed search before a member has more tables', async ({ page }) => {
     await prepare(page, SIZES[0], { memberships: [] });
     await page.goto('/account/tea-houses');
