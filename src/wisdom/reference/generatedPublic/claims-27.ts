@@ -3,6 +3,112 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhenghe:zhenghe-and-fuding",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-and-fuding",
+    "label": "Zhenghe and Fuding",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "福鼎",
+        "pinyin": "Fúdǐng",
+        "gloss": "Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
+    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:zhenghe-gongfu",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-gongfu",
+    "label": "Zhenghe Gongfu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和工夫",
+        "pinyin": "Zhènghé Gōngfū",
+        "gloss": "Zhenghe gongfu black tea"
+      },
+      {
+        "original": "闽红",
+        "pinyin": "Mǐnhóng",
+        "gloss": "Fujian black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
+    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:definition",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "definition",
+    "label": "What Zhengyan means",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
+      {
+        "original": "半岩",
+        "pinyin": "bàn yán",
+        "gloss": "half rock"
+      },
+      {
+        "original": "洲茶",
+        "pinyin": "zhōu chá",
+        "gloss": "river flat tea"
+      },
+      {
+        "original": "外山",
+        "pinyin": "wài shān",
+        "gloss": "outer mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the word",
+    "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "ye-rock-zones-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhengyan-area-wuyi:pits-and-gullies",
     "pageId": "zhengyan-area-wuyi",
     "sectionKey": "pits-and-gullies",

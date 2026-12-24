@@ -1,17 +1,20 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T04:14:36.216Z",
+  "composedAt": "2026-12-24T05:30:03.748Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "531c1d45-6246-4388-8574-7ce3558da644",
-    "name": "Wild Ancha",
-    "chineseName": "荒野安化茶",
+    "name": "Wild An Cha",
+    "chineseName": "荒野安茶",
     "type": "Dark",
     "form": "Loose",
     "year": 2023,
-    "origin": "Anhua, Hunan, China",
-    "stockGrams": null,
+    "origin": "Qimen County, Anhui, China",
+    "nameNotes": [
+      "Wild here is 荒野 (huang ye), open, untended land. On tea it names gardens that were planted and then left alone for years, not trees that came up by themselves in the forest."
+    ],
+    "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": []
   },
@@ -19,55 +22,56 @@
     "productId": "531c1d45-6246-4388-8574-7ce3558da644",
     "paragraphs": [
       {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "Wild can mean two things on a tea. One is a [forest tree that nobody planted](wild:definition). The other is 荒野, huang ye, a garden that people planted and then left alone for years. This tea is the second kind, and its Chinese name, 荒野安茶, tells you so."
+      },
+      {
         "layer": "place",
-        "text": "This loose tea comes from [Anhua](anhua:where-it-is), a county of hills and steep valleys on the middle Zi river in north-central Hunan, at the northern foot of the Xuefeng mountains, where rice is hard to grow and tea does well. The same warm, wet air that grows the leaf is the air it is piled and aged in, which is why the trade ties [the character of Anhua tea](anhua:why-people-value-it) to the place as much as to the method."
+        "label": "The place",
+        "text": "Until the late nineteenth century Anhui was known for green tea. Then red tea making was brought into Qimen County, and [Keemun](anhui:keemun) began there. An Cha is the county’s dark tea, and [the bush behind it](liu-an:definition) is the one Keemun comes from."
       },
       {
         "layer": "type",
-        "text": "Like all [dark tea](dark:definition), it is left to change in warmth and moisture after the leaf is made, as microbes and the leaf's own chemistry slowly darken it. In Anhua every tea begins as one raw tea, [heimaocha](anhua-dark:making), from large local leaf that is fixed, rolled, piled, rolled again and dried, then steamed soft before it is shaped."
-      },
-      {
-        "layer": "age",
-        "text": "Made in 2023, it is three years old. Anhua tea is [kept for years](anhua-dark:ageing) and said to improve, though no agreed count of years marks it as aged. It wants a clean, dry, aired place, away from mould and other smells."
+        "label": "The years",
+        "text": "An Cha takes its time. The leaf is picked in spring and waits out the summer, the firing and packing start in early autumn, and then the finished tea is [left to rest](liu-an:making), commonly for three years. This one was made in 2023, so it has now had its three years."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "Anhua dark tea",
-      "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on."
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "anhua:where-it-is",
+      "claimId": "wild:definition",
       "rev": 1
     },
     {
-      "claimId": "anhua:why-people-value-it",
+      "claimId": "anhui:keemun",
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
+      "claimId": "liu-an:definition",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:making",
+      "claimId": "liu-an:making",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:common-impressions",
+      "claimId": "liu-an:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:01.719Z"
+  "approvedAt": "2026-12-24T10:02:57.453Z"
 }

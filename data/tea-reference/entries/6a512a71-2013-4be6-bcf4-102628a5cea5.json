@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T07:26:28.450Z",
+  "composedAt": "2026-12-24T04:20:37.007Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": "1980s",
     "origin": "Yunnan, China",
     "stockGrams": 150,
-    "pricePerGramUsd": 2.73,
+    "pricePerGramUsd": null,
     "tags": []
   },
   "entry": {
@@ -20,11 +20,13 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A loose [raw pu’er](sheng:identity) from Yunnan, made in the 1980s. Raw pu’er is never given the fast fermentation that makes shou. Instead it [changes slowly in storage](sheng:aging), so the years this leaf has kept, and the places it was kept, are part of what it has become."
+        "label": "The making",
+        "text": "You are looking at loose raw pu’er from the 1980s. Tea like this begins with [leaf from Yunnan’s large leaf trees](sheng:making), which is withered, fried in a wok, rolled and laid out in the sun to dry. The wok stops most of the enzymes in the leaf, but a few come through, and because no hot air is used afterwards they stay active. That small remainder is what lets a raw pu’er keep changing for years. Leaf at this point is called [maocha](sheng:processing), or rough tea, and it can be left loose or steamed and pressed."
       },
       {
         "layer": "age",
-        "text": "The trade does not agree on [when raw pu’er counts as aged](sheng:ageing). Some say ten years, and many wait for twenty or more. Made in the 1980s, this leaf is past both marks. It comes from the decade when [collectors of aged raw pu’er](sheng:history-modern), led at first by Taiwan, began looking for teas like it."
+        "label": "The years",
+        "text": "This tea comes from the years when old pu’er was finding its following. [Collectors](sheng:history-modern), with Taiwan out in front at first, were looking for aged raw tea, and over the eighties and nineties their interest grew into a boom. This leaf was brand new while they were searching. Now it is about forty years old and has become the sort of tea they were after. The trade has never agreed on when a raw pu’er [becomes aged](sheng:ageing). Some say ten years and many wait for twenty or more, and this tea is about forty."
       }
     ],
     "notice": {
@@ -34,25 +36,27 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:identity",
+      "claimId": "sheng:making",
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:ageing",
+      "claimId": "sheng:processing",
       "rev": 1
     },
     {
       "claimId": "sheng:history-modern",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
       "rev": 1
     },
     {
@@ -62,5 +66,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T07:48:33.248Z"
+  "approvedAt": "2026-12-24T10:03:01.830Z"
 }

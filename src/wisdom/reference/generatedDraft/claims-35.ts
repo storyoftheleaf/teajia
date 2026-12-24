@@ -180,7 +180,7 @@ export const PART: readonly DraftClaim[] = [
         ]
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white-needle-golden-lotus:definition",
@@ -226,7 +226,7 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": []
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white-needle-golden-lotus:lotus",
@@ -266,7 +266,7 @@ export const PART: readonly DraftClaim[] = [
         ]
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white-needle-golden-lotus:notice",
@@ -296,7 +296,7 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": []
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white-needle-golden-lotus:raw-question",
@@ -330,7 +330,7 @@ export const PART: readonly DraftClaim[] = [
         ]
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white-needle-golden-lotus:two-names",
@@ -366,7 +366,7 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": []
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
     "claimId": "white:ageing",

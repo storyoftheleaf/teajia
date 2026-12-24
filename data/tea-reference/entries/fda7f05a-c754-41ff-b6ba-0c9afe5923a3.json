@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:46:53.235Z",
+  "composedAt": "2026-12-24T04:20:37.001Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,24 @@
     "productId": "fda7f05a-c754-41ff-b6ba-0c9afe5923a3",
     "paragraphs": [
       {
+        "layer": "type",
+        "label": "The strain",
+        "text": "An Cha and Liu An are [one and the same](liu-an:definition), a dark tea that is packed in small bamboo baskets, and this one was made in 2020. If you know Liu An Gua Pian, set it aside for a moment. That is a green tea from around [the city of Lu’an](anhui:lu-an-names), and all it shares with this tea is part of the name."
+      },
+      {
         "layer": "place",
-        "text": "An cha (安茶), or An tea, is one of the names sellers use for [Liu An basket tea](liu-an:definition). Despite the Liu An name, it is made in Qimen County in southern Anhui, not in the city of Lu'an, and the name is said to come from its following the old Liu An way of making and trading. Qimen is also the home of [Keemun](anhui:keemun), and this tea is made from the same local small-leaf Qimen bush. The hills there hold [mist and cloud](anhui:land-and-climate) for much of the year over acidic, well-drained soil, while the cold winters let the bushes rest so the spring leaf comes on strong."
+        "label": "The place",
+        "text": "Qimen County is the home of [Keemun](anhui:keemun), which only began in the late nineteenth century, when red tea making was brought into a province known for its greens. An Cha is made from the same local small leaf bush. So one kind of bush gives this county both a red tea and a dark tea."
       },
       {
         "layer": "type",
-        "text": "It is a [dark tea](dark:definition), which means the leaf is left after making to change slowly in warmth and moisture. The spring leaf is first made much like a green tea, rests through the summer, and is fired over charcoal in early autumn. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to [take the dew](liu-an:making), gathered before sunrise, steamed soft and packed into small baskets lined with bamboo leaf for a last charcoal firing."
+        "label": "The making",
+        "text": "Charcoal comes into it twice. The leaf is fired once in early autumn, after it has been sorted, and again at the very end, when it is already packed and the baskets are tied together in bundles. Between those two firings it is laid out on mats for [one night](liu-an:making) so the dew can settle on it, and somebody has to bring it in before the sun comes up."
       },
       {
         "layer": "age",
-        "text": "This basket is from 2020, and makers commonly rest basket tea about three years before it is sold. Basket tea is said to [improve with years](liu-an:ageing) in its basket, which is why it is kept dry, clean and away from smells and direct sun, in wrapping that breathes rather than sealed airtight."
+        "label": "The years",
+        "text": "This basket is six years old, twice as long as An Cha commonly rests before it is sold. An Cha is packed against a lining of [bamboo leaf](liu-an:basket), and it picks up something of the bamboo from it. As the tea gets older [the charcoal settles](liu-an:ageing) and the cup deepens toward red."
       }
     ],
     "notice": {
@@ -37,6 +45,8 @@
       "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,19 +57,19 @@
       "rev": 1
     },
     {
+      "claimId": "anhui:lu-an-names",
+      "rev": 1
+    },
+    {
       "claimId": "anhui:keemun",
       "rev": 1
     },
     {
-      "claimId": "anhui:land-and-climate",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
       "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
       "rev": 1
     },
     {
@@ -73,5 +83,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:43.932Z"
+  "approvedAt": "2026-12-24T10:03:28.447Z"
 }

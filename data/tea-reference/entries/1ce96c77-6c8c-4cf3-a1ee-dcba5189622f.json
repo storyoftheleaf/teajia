@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:41:28.528Z",
+  "composedAt": "2026-12-24T04:20:37.034Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Cake",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Yue Chen Yue Xiang (越陈越香) means the older, the more fragrant."
+    ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": [
@@ -24,12 +27,14 @@
     "productId": "1ce96c77-6c8c-4cf3-a1ee-dcba5189622f",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "A cake of [Yunnan white](yunnan-white:definition) from Yunnan, made from the province's large-leaf tea plants rather than the smaller bush cultivars of Fujian. Like all [white tea](white:definition), it is made in the fewest steps. The leaf is never heated to stop its change and never rolled, so it keeps its natural shape."
+        "layer": "lot",
+        "label": "The strain",
+        "text": "Yue Chen Yue Xiang, 越陈越香, means the older, the more fragrant. This one is a white tea cake. The leaf inside is [Yunnan white](yunnan-white:definition), so it comes from the province’s large-leaf tea plants and not from the small and medium leaf bushes that Fujian uses for its white tea."
       },
       {
         "layer": "type",
-        "text": "The Yunnan way differs from the Fujian one. The leaf is [withered indoors or in shade](yunnan-white:making) instead of under the midday sun, then dried by air, without the final low bake that Fujian white usually gets. It was then pressed into a cake, one of the shapes Yunnan borrows from pu'er. White tea from Yunnan has only found its place in the market in recent years, though [local practice may be older](yunnan-white:history)."
+        "label": "The making",
+        "text": "If the white teas you know are from Fujian, the difference to look for is at the end of the making. Those usually finish with a low bake, while a Yunnan white is [dried by air](yunnan-white:making) and left at that. Before then the leaf withers in shade or indoors, out of the midday sun. This one was pressed into a cake, a shape that Yunnan’s white teas share with pu’er."
       }
     ],
     "notice": {
@@ -40,6 +45,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -50,15 +57,7 @@
       "rev": 1
     },
     {
-      "claimId": "white:definition",
-      "rev": 1
-    },
-    {
       "claimId": "yunnan-white:making",
-      "rev": 1
-    },
-    {
-      "claimId": "yunnan-white:history",
       "rev": 1
     },
     {
@@ -68,5 +67,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.328Z"
+  "approvedAt": "2026-12-24T10:02:51.722Z"
 }

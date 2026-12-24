@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:59:35.862Z",
+  "composedAt": "2026-12-24T06:13:05.741Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,23 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "Gongjian, usually sold in English as tribute tip, is a [grade word for basket teas](gongjian:definition) that tells you how tender the leaf was when it was picked. The same word also appears on the basket teas of Anhua in Hunan, but it does not mark the same rank there. On this tea, it should be read as An Cha's own grade."
+        "label": "The grade",
+        "text": "On An Cha the most tender leaf is called Tegong, special tribute, and Gongjian comes right after it. The word means [tribute tip](gongjian:definition). Below it is Maojian, downy tip, and the two numbered grades, first and second, [follow that one](liu-an:an-cha-grades). You will come across Gongjian on the basket teas of Anhua in Hunan as well, where it is the middle one of three."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "Anhui is [green tea country](anhui:known-for) first of all, the home of Huangshan Maofeng and Taiping Houkui. Qimen, in the south, does things differently. The [small leaf bush](liu-an:definition) that grows there is made into Keemun, which is a red tea, and into An Cha, which is a dark one."
       },
       {
         "layer": "type",
-        "text": "An Cha, or An tea, is one of the names sellers use for [Liu An basket tea](liu-an:definition). It is a [dark tea](dark:definition), which means the leaf is left to change slowly after it has been made. It is grown and made in [Qimen County](anhui:keemun) in southern Anhui, from the same local Qimen bush that gives Keemun its red tea. The name is said to come from the old Liu An way of making and trading, and the tea is not [Lu'an Guapian](anhui:lu-an-names), the green tea of Lu'an. The leaf is picked in spring and first made much like a green tea. In autumn it is sorted and fired over charcoal. Then it is spread outdoors on bamboo mats for one night to [take the dew](liu-an:making), steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired once more."
+        "label": "The making",
+        "text": "The grading happens [in early autumn](liu-an:making). By then the spring leaf has already been dried and has rested right through the summer, and it is sorted and blended before it goes over the charcoal. It then spends a night on bamboo mats outdoors, taking the dew. Steam softens it for packing, and the basket it goes into is lined with [bamboo leaf](liu-an:basket)."
       },
       {
         "layer": "age",
-        "text": "This basket dates from 2024. Basket tea is traditionally rested for a few years before it is sold, commonly three, and drinkers [keep it in its basket](liu-an:ageing) for many years beyond that so it can keep changing. If you keep it, store it dry and clean, away from smells and direct sun, in wrapping that breathes rather than anything airtight."
+        "label": "The years",
+        "text": "This Gongjian was made in 2024 and is two years old, which is young for An Cha. A young basket still has an edge of charcoal from the firing, and [time in the basket](liu-an:ageing) is what settles it."
       }
     ],
     "notice": {
@@ -37,6 +45,8 @@
       "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,19 +57,15 @@
       "rev": 1
     },
     {
+      "claimId": "liu-an:an-cha-grades",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:known-for",
+      "rev": 1
+    },
+    {
       "claimId": "liu-an:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "anhui:keemun",
-      "rev": 1
-    },
-    {
-      "claimId": "anhui:lu-an-names",
       "rev": 1
     },
     {
@@ -81,5 +87,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:43.691Z"
+  "approvedAt": "2026-12-24T10:03:23.775Z"
 }
