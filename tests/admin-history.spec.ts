@@ -7,7 +7,7 @@
  * their own once there is somewhere in the site to go back to.
  */
 import { test, expect } from './fixtures';
-import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
+import { FAKE_TOKEN, injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 test.beforeEach(async ({ page }) => {
   await injectAuth(page);
@@ -49,6 +49,28 @@ test('a Stock record opened from the list closes with browser back and reopens w
   await expect(page).not.toHaveURL(/panel=/);
   await page.goForward();
   await expect(page).toHaveURL(/panel=test-product-1/);
+});
+
+test('one refused background read cannot keep replacing Stock when the session is valid', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the desktop list opens the record from the name');
+  let refreshes = 0;
+  let refusals = 0;
+  await page.context().route('**/api/**', route => route.fulfill({ json: [] }));
+  await page.route('**/api/wisdom-entry-requests', route => {
+    refusals++;
+    return route.fulfill({ status: 401, json: { error: 'Unavailable for this account' } });
+  });
+  await page.route('**/api/auth/refresh', route => {
+    // Cap a regression so a broken client cannot flood the test runner.
+    if (++refreshes > 3) return route.fulfill({ status: 503 });
+    return route.fulfill({ json: { token: FAKE_TOKEN + '-new-' + refreshes } });
+  });
+  await page.goto('/admin/stock');
+  await expect.poll(() => refusals).toBeGreaterThanOrEqual(2);
+  await page.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
+  await page.getByText(/Test Tea 01/).first().click();
+  await expect(page).toHaveURL(/panel=test-product-1/);
+  expect(refreshes).toBe(1);
 });
 
 test('Collections: All, in the one row of filters, leads back out of Inbound', async ({ page }) => {
