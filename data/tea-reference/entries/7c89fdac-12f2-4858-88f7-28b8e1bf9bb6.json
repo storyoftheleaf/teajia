@@ -1,18 +1,21 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:44:39.850Z",
+  "composedAt": "2026-12-24T06:13:05.745Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "7c89fdac-12f2-4858-88f7-28b8e1bf9bb6",
     "name": "White Needle Golden Lotus",
     "chineseName": "白针金莲",
-    "type": "Sheng Puer",
+    "type": "Shou Puer",
     "form": "Cake",
     "year": 1980,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "White Needle Golden Lotus is the Chinese name of the cake, 白针金莲 (Bai Zhen Jin Lian), word for word."
+    ],
     "stockGrams": 200,
-    "pricePerGramUsd": 1.1,
+    "pricePerGramUsd": null,
     "tags": [
       "aged sweetness",
       "light camphor",
@@ -25,48 +28,57 @@
     "productId": "7c89fdac-12f2-4858-88f7-28b8e1bf9bb6",
     "paragraphs": [
       {
-        "layer": "age",
-        "text": "A cake of [raw pu’er](sheng:identity) made from Yunnan leaf in 1980. At forty-six years it sits well past both the ten years some count as [aged](sheng:ageing) and the twenty or more that many wait for."
+        "layer": "type",
+        "label": "The strain",
+        "text": "White Needle Golden Lotus is 白针金莲, Bai Zhen Jin Lian, a name for [ripe pu’er](white-needle-golden-lotus:definition) of small leaf and many buds that is tied to the Menghai Tea Factory. The needles are the buds, thin and tight. The lotus stands for a scent that drinkers look for, and no lotus goes into the tea. The comparison is an old one: [a book from 1775](white-needle-golden-lotus:lotus) already set the bud tea of the Puerh area beside the lotus flower, though that was fresh, green leaf. This cake was made in Yunnan in 1980."
       },
       {
         "layer": "type",
-        "text": "Unlike shou, it was never hurried through a fast fermentation. Its change has come slowly in [storage](sheng:aging), year by year, so the places it was kept are part of its history. Its year also puts it at the start of the decade when collectors, led at first by Taiwan, began [looking for aged raw pu’er](sheng:history-modern)."
+        "label": "The making",
+        "text": "Ripe pu’er is the work of living things. The leaf is wetted and [heaped into a pile](shou:wet-piling), and the microbes in it give off the heat that changes the tea. The pile is covered to hold the heat in, and about once a week it is turned to let in air. Yunnan’s state factories had only been making tea this way since 1973, seven years before this cake."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Ripe pu’er doesn’t need years before you can drink it, and this one has had forty-six of them. The trade begins to speak of [age](shou:age-aged) in a ripe pu’er after about ten years, and this cake has had more than four times that."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "aged Sheng Pu’er",
-      "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:identity",
+      "claimId": "white-needle-golden-lotus:definition",
       "rev": 1
     },
     {
-      "claimId": "sheng:ageing",
+      "claimId": "white-needle-golden-lotus:lotus",
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:age-aged",
       "rev": 1
     },
     {
-      "claimId": "sheng:history-modern",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:notice-aged",
+      "claimId": "shou:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:53.506Z"
+  "approvedAt": "2026-12-24T10:03:04.461Z"
 }

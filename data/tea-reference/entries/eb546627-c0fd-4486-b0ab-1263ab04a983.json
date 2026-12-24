@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:57.272Z",
+  "composedAt": "2026-12-24T04:20:37.064Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,12 @@
     "form": "Cake",
     "year": null,
     "origin": "Lincang, Yunnan, China",
+    "leftOutNameWords": [
+      "Shui Island",
+      "Mengqing"
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 0.2,
+    "pricePerGramUsd": null,
     "tags": [
       "sweet earth",
       "brown sugar",
@@ -25,11 +29,13 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "A cake of [ripe pu’er](shou:definition) made from leaf grown in Lincang, in Yunnan. Like all ripe pu’er, it was made to be ready to drink soon after it was made. Raw pu’er skips the pile and usually waits years."
+        "label": "The place",
+        "text": "This cake is [ripe pu’er](shou:definition), made with leaf from Lincang, in Yunnan. Ripe pu’er is ready to drink soon after it is made, with no need to put it away for years first."
       },
       {
         "layer": "type",
-        "text": "Before pressing, the sun-dried leaf went through [wet piling](shou:wet-piling). It was wetted and heaped so that heat, moisture and microbes could work on it. The microbes make the heat themselves, so the pile is covered to hold it in. It is turned about once a week to spread the heat and let in air, and kept below about 65°C, because above that the leaf starts to char. After one to two months the leaf is dried."
+        "label": "The making",
+        "text": "We have the drinkers of Hong Kong and Guangzhou to thank for this kind of tea. Pu’er used to reach them after a caravan journey that could last a year, and merchants then held on to it for years more. [Faster transport](shou:piling-history) in the 1950s brought them fresher tea, and they missed the old one. The pile was the answer. Leaf is dampened, [heaped and covered](shou:wet-piling) so it warms from within, and kept below about 65°C so it doesn’t char. After one to two months it is dried, and this one was then pressed into a cake."
       }
     ],
     "notice": {
@@ -40,6 +46,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -48,6 +56,10 @@
     {
       "claimId": "shou:definition",
       "rev": 1
+    },
+    {
+      "claimId": "shou:piling-history",
+      "rev": 2
     },
     {
       "claimId": "shou:wet-piling",
@@ -60,5 +72,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:48.060Z"
+  "approvedAt": "2026-12-24T10:03:22.825Z"
 }

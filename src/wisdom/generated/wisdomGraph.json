@@ -112,7 +112,10 @@
       "label": "Bullet tuo and dragon pearls",
       "kind": "leaf_grade",
       "cn": "子弹沱",
-      "open": "any"
+      "open": "any",
+      "foundOn": [
+        "sheng"
+      ]
     },
     {
       "id": "camphor-aroma",
@@ -622,7 +625,10 @@
       "label": "Old tea stems",
       "kind": "leaf_grade",
       "cn": "老茶梗",
-      "open": "any"
+      "open": "any",
+      "foundOn": [
+        "dark"
+      ]
     },
     {
       "id": "oolong",
@@ -682,7 +688,10 @@
       "label": "Purple bud (zi ya)",
       "kind": "leaf_grade",
       "cn": "紫芽",
-      "open": "any"
+      "open": "any",
+      "foundOn": [
+        "yunnan-white"
+      ]
     },
     {
       "id": "qi-men-zhong",
@@ -924,6 +933,13 @@
       "cn": "白茶"
     },
     {
+      "id": "white-needle-golden-lotus",
+      "label": "White Needle Golden Lotus",
+      "kind": "leaf_grade",
+      "cn": "白针金莲",
+      "kindOf": "shou"
+    },
+    {
       "id": "wild",
       "label": "Wild",
       "kind": "leaf_grade",
@@ -1135,14 +1151,18 @@
     {
       "id": "00ae378f-9474-4b71-8091-e7f41b75b4c0",
       "pages": [
+        "fo-shou",
         "oolong",
+        "taiwan",
         "taiwan-oolong"
       ]
     },
     {
       "id": "00b13369-8aa6-40e9-9d9a-0f26a28bc7ff",
       "pages": [
-        "anhua-dark"
+        "anhui",
+        "gongjian",
+        "liu-an"
       ]
     },
     {
@@ -1192,7 +1212,6 @@
       "id": "0aaf39e0-874e-45ce-a530-d9ee8bde3b7f",
       "pages": [
         "anhui",
-        "dark",
         "liu-an",
         "wild"
       ]
@@ -1276,7 +1295,6 @@
     {
       "id": "1ce96c77-6c8c-4cf3-a1ee-dcba5189622f",
       "pages": [
-        "white",
         "yunnan-white"
       ]
     },
@@ -1419,9 +1437,9 @@
     {
       "id": "35d3071e-570a-4a7c-a452-6b4568a62481",
       "pages": [
-        "anhua",
-        "anhua-dark",
-        "dark"
+        "anhui",
+        "liu-an",
+        "wild"
       ]
     },
     {
@@ -1446,7 +1464,9 @@
     {
       "id": "3a49cede-89ad-45fd-8c7b-afe80c883e98",
       "pages": [
+        "purple-bud",
         "white",
+        "wild",
         "yunnan-white"
       ]
     },
@@ -1469,7 +1489,6 @@
       "id": "3fcd9f5f-7b1d-415a-9932-91fcc0f23b7b",
       "pages": [
         "anhui",
-        "dark",
         "liu-an",
         "wild"
       ]
@@ -1539,9 +1558,8 @@
     {
       "id": "497f48ae-7ba0-4dc0-a051-36823ba40a9d",
       "pages": [
-        "anhua",
-        "anhua-dark",
-        "dark"
+        "liu-an",
+        "wild"
       ]
     },
     {
@@ -1612,9 +1630,9 @@
     {
       "id": "531c1d45-6246-4388-8574-7ce3558da644",
       "pages": [
-        "anhua",
-        "anhua-dark",
-        "dark"
+        "anhui",
+        "liu-an",
+        "wild"
       ]
     },
     {
@@ -1640,7 +1658,8 @@
     {
       "id": "55606539-3eef-4b33-a52b-df3c87e38523",
       "pages": [
-        "green"
+        "pre-qingming",
+        "shou"
       ]
     },
     {
@@ -1666,7 +1685,8 @@
     {
       "id": "5d24a7a0-f93f-4d94-8709-1b6cc804b498",
       "pages": [
-        "shou"
+        "shou",
+        "xiao-qing-gan"
       ]
     },
     {
@@ -1790,8 +1810,6 @@
     {
       "id": "70a6a5ef-257f-4a5c-82a8-565ff9a749ea",
       "pages": [
-        "anhui",
-        "dark",
         "liu-an"
       ]
     },
@@ -1839,7 +1857,7 @@
     {
       "id": "76396f61-48ec-4bd6-bcf1-dd22c73633f4",
       "pages": [
-        "anhua-dark"
+        "liu-an"
       ]
     },
     {
@@ -1881,7 +1899,8 @@
     {
       "id": "7c89fdac-12f2-4858-88f7-28b8e1bf9bb6",
       "pages": [
-        "sheng"
+        "shou",
+        "white-needle-golden-lotus"
       ]
     },
     {
@@ -1957,6 +1976,7 @@
       "id": "8cfed807-4557-4409-bd82-7d373c549421",
       "pages": [
         "greater-yiwu",
+        "gushu",
         "shou"
       ]
     },
@@ -1984,14 +2004,14 @@
     {
       "id": "92d1bdc0-531f-4b3b-b0f4-89cc9b2eb71f",
       "pages": [
-        "white",
+        "wild",
         "yunnan-white"
       ]
     },
     {
       "id": "92edd2a0-12ae-4116-b722-1da128d99923",
       "pages": [
-        "white",
+        "gushu",
         "yunnan-white"
       ]
     },
@@ -2183,7 +2203,6 @@
     {
       "id": "b6654adc-2754-4388-8e6b-f9c9660f2f96",
       "pages": [
-        "white",
         "yunnan-white"
       ]
     },
@@ -2268,7 +2287,6 @@
       "id": "c2eb57e0-b65a-43e8-be29-e7bfac3859bd",
       "pages": [
         "anhui",
-        "dark",
         "liu-an",
         "wild"
       ]
@@ -2386,9 +2404,9 @@
     {
       "id": "da83f352-9402-437e-867e-412b6f0b5df8",
       "pages": [
-        "anhua",
-        "anhua-dark",
-        "dark"
+        "anhui",
+        "liu-an",
+        "wild"
       ]
     },
     {
@@ -2427,8 +2445,8 @@
     {
       "id": "de14c4e4-2170-4a2f-9476-d4a1c29dcabc",
       "pages": [
-        "anhua-dark",
-        "dark"
+        "anhui",
+        "liu-an"
       ]
     },
     {
@@ -2449,6 +2467,7 @@
     {
       "id": "dff84849-ba07-4ccb-94b9-b94df9a4b2f1",
       "pages": [
+        "bullet-tuo",
         "menghai-county",
         "sheng"
       ]
@@ -2456,7 +2475,8 @@
     {
       "id": "e01c590b-b8b4-4d44-93b2-3ecde1161e13",
       "pages": [
-        "dark"
+        "dark",
+        "old-tea-stems"
       ]
     },
     {
@@ -2604,7 +2624,6 @@
       "id": "ed8818d4-e4d3-49a5-b27d-1d09d13c9601",
       "pages": [
         "anhui",
-        "dark",
         "gongjian",
         "liu-an"
       ]
@@ -2648,7 +2667,7 @@
       "id": "f8664316-b7de-4848-84cd-d3555884d842",
       "pages": [
         "alishan",
-        "oolong",
+        "taiwan",
         "taiwan-oolong"
       ]
     },
@@ -2665,7 +2684,8 @@
     {
       "id": "f8eb9207-8abe-4fd7-aaea-58c1b0ee50f8",
       "pages": [
-        "sheng"
+        "sheng",
+        "small-yellow-mark"
       ]
     },
     {
@@ -2673,7 +2693,6 @@
       "pages": [
         "gaba",
         "nantou",
-        "oolong",
         "taiwan-oolong"
       ]
     },
@@ -2738,7 +2757,6 @@
       "id": "fda7f05a-c754-41ff-b6ba-0c9afe5923a3",
       "pages": [
         "anhui",
-        "dark",
         "liu-an"
       ]
     },

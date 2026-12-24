@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:59:33.168Z",
+  "composedAt": "2026-12-24T06:13:05.725Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Tuo",
     "year": 1996,
     "origin": "Menghai, Yunnan, China",
+    "nameNotes": [
+      "Bullet tuo (子弹沱) is a name for the shape: a small tuo pressed like a bullet."
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -20,11 +23,18 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "A [tuo](sheng:pressing) of [raw pu’er](sheng:identity) made in 1996 from leaf grown in [Menghai County](menghai-county:county-and-factory), Yunnan. Tea was first pressed into compact shapes like this small bowl so it could travel the old trade routes, and the shape still decides how it ages: a small tuo changes faster than a large, tight cake."
+        "label": "The place",
+        "text": "The leaf in this little bullet comes from Menghai, a county in Yunnan. Menghai is also the name of [a tea factory in the same county](menghai-county:county-and-factory), and the two are easy to mix up. Here the name tells you where the leaf grew. The factory carried the word Menghai a long way, but what buyers go looking for is [the old gardens](menghai-county:why-people-value-it), which stand in and beside living forest where the air is warm and wet. The county has many tea mountains, and [different peoples](menghai-county:peoples) look after them. Bulang Mountain is home to the Bulang, Hani families tend most of Nannuo, and Lahu villagers planted most of the old gardens in Mengsong."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "A [tuo](sheng:pressing) is tea pressed into a small bowl shape, and a bullet tuo, 子弹沱 in Chinese, is a small one pressed like a bullet. The old tuo weighed 100 or 150 grams, and they were joined several in a row and [wrapped in straw](bullet-tuo:history) for the horse caravans. Little ones like this are a later idea. Inside is raw pu’er, which is [dried in the sun](sheng:making) and never with hot air, so some of the leaf’s own enzymes survive and keep working for years."
       },
       {
         "layer": "age",
-        "text": "It was made in the years when [collectors](sheng:history-modern), led at first by Taiwan, came looking for aged raw pu’er. At thirty years it is past both lines the trade draws for [aged](sheng:ageing) raw tea, ten years for some and twenty or more for many. Raw pu’er gets no quick fermentation, so it [changes slowly in storage](sheng:aging). How warm and humid its [stores](sheng:storage) were over those three decades is part of its history, as much as the years themselves."
+        "label": "The years",
+        "text": "This tuo was made in 1996, so it has had thirty years to change. People in the trade argue about [when a raw pu’er counts as aged](sheng:ageing). Some are happy with ten years and many hold out for twenty or more, and this one is past both marks. It also dates from the years when [collectors](sheng:history-modern), led at first by Taiwan, were hunting for old raw pu’er and demand was climbing."
       }
     ],
     "notice": {
@@ -33,25 +43,35 @@
       "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:pressing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:identity",
-      "rev": 1
-    },
-    {
       "claimId": "menghai-county:county-and-factory",
       "rev": 1
     },
     {
-      "claimId": "sheng:history-modern",
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
+    },
+    {
+      "claimId": "menghai-county:peoples",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:pressing",
+      "rev": 1
+    },
+    {
+      "claimId": "bullet-tuo:history",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:making",
       "rev": 1
     },
     {
@@ -59,11 +79,7 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:storage",
+      "claimId": "sheng:history-modern",
       "rev": 1
     },
     {
@@ -73,5 +89,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:15.430Z"
+  "approvedAt": "2026-12-24T10:03:18.230Z"
 }

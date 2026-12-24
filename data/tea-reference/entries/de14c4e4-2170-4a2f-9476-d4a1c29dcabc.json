@@ -1,16 +1,19 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T03:33:37.092Z",
+  "composedAt": "2026-12-24T06:13:05.771Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "de14c4e4-2170-4a2f-9476-d4a1c29dcabc",
-    "name": "Anhua Yi Ji",
+    "name": "An Cha Yi Ji",
     "chineseName": "一级",
     "type": "Dark",
     "form": "Loose",
     "year": 2015,
-    "origin": "Anhua, Hunan, China",
+    "origin": "Qimen County, Anhui, China",
+    "nameNotes": [
+      "Yi Ji (一级) means first grade."
+    ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": [
@@ -25,55 +28,59 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This is [first grade](anhua-dark:grades) (一级) leaf from Anhua, picked in 2015 and kept loose. In Anhua the raw leaf is sorted into numbered grades, and each grade goes into the finished tea that suits it."
+        "label": "The grade",
+        "text": "The name Yi Ji, 一级, means first grade, and it is the first of the two numbered grades of An Cha. Tegong, Gongjian and Maojian [come before it](liu-an:an-cha-grades) and take the more tender leaf. A grade is about the leaf that went in and has nothing to do with the age of the tea."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "Anhui is known [above all for green tea](anhui:known-for), and An Cha is one of its smaller teas, a dark one. It is made in Qimen County, in the south of the province, and southern Chinese drinkers bought it as [Liu An](liu-an:definition)."
       },
       {
         "layer": "type",
-        "text": "Anhua County is a mountain county on the Zi river in north-central Hunan. Its [dark tea](anhua-dark:definition) is a protected origin product, so the name is tied to tea made in that place. Like every tea from the county, this one began as [heimaocha](anhua-dark:making), a raw tea of large Anhua leaf that is fixed, rolled, piled, rolled again and dried. The leaf then goes on changing slowly in warmth and moisture, which is why the trade calls [dark tea](dark:definition) post-fermented."
-      },
-      {
-        "layer": "age",
-        "text": "Eleven years have passed since this leaf was made. No set number of years makes an Anhua tea [aged](anhua-dark:ageing). It is best kept clean, dry and aired, away from mould and other smells."
+        "label": "The years",
+        "text": "This one was made in 2015 and is eleven years old. People have long put this tea away. [Old baskets](liu-an:old-stock) were kept in the tea houses, medicine shops and homes of Hong Kong and Macau, and the oldest of them are now collector’s pieces. [With the years](liu-an:ageing) the cup turns redder."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "aged Anhua dark tea",
-      "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note."
+      "styleName": "aged Liu An",
+      "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "anhua-dark:grades",
+      "claimId": "liu-an:an-cha-grades",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:definition",
+      "claimId": "anhui:known-for",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:making",
+      "claimId": "liu-an:definition",
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
+      "claimId": "liu-an:old-stock",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:ageing",
+      "claimId": "liu-an:ageing",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:notice-aged",
+      "claimId": "liu-an:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T03:39:26.430Z"
+  "approvedAt": "2026-12-24T10:03:17.344Z"
 }

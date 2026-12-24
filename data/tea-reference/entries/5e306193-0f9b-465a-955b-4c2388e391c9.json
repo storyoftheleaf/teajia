@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T05:02:27.983Z",
+  "composedAt": "2026-12-24T04:20:37.042Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "The Chinese name, 千年野生古树, calls these thousand-year-old wild trees."
+    ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": []
@@ -20,11 +23,13 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This red tea comes from Yunnan, and its name says the leaf was picked from old, wild trees. [Gushu](gushu:definition) means old tree, and it tells you the leaf grew on full tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows for easy picking. The line is usually drawn at a hundred years, though some drinkers hold it to three hundred. Old trees give little leaf, so there is far less of this tea than plantation tea, and [that scarcity](gushu:why-valued) is part of why people seek it out. [Wild](wild:definition) says the trees grew up on their own, never planted in rows or tended."
+        "label": "The tree",
+        "text": "Old tea trees in Yunnan gave the leaf for this red tea, and the Chinese name describes them as wild and a thousand years old. In its full sense, [wild](wild:definition) means a tree that came up by itself in the forest and was never planted or tended, and very little tea from such trees ever reaches the market. [Old tea trees](gushu:age-and-plantation) grow as full trees, a long way from the low, clipped plantation bushes that are set in rows for easy picking."
       },
       {
         "layer": "type",
-        "text": "[Shai Hong](shai-hong:definition) means sun-dried red. It is a [red tea](red:definition), the kind English calls black tea, made from Yunnan's large-leaf trees. The leaf is withered, rolled and oxidised like any red tea, often a little more lightly. The difference comes at the end. Instead of being baked dry at high heat the way Dian Hong is, the leaf is spread out and [dried in the sun](shai-hong:making), and that gentle last step is what sets it apart from oven-dried Yunnan red."
+        "label": "The making",
+        "text": "Shai means to dry in the sun, and that is how a [Shai Hong](shai-hong:definition) is finished: red tea from Yunnan’s large-leaf trees, given its last drying outdoors where other reds go into a hot drier. Up to that point the leaf is withered, rolled and oxidised like any red tea, though makers often [stop the oxidation a little sooner](shai-hong:making). Dian Hong is the one to compare it with, since that Yunnan red is baked dry at high heat while this kind is spread out and dried in the sun."
       }
     ],
     "notice": {
@@ -35,13 +40,14 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "gushu:definition",
+      "claimId": "wild:definition",
       "rev": 1
     },
     {
@@ -49,27 +55,19 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:why-valued",
-      "rev": 1
-    },
-    {
-      "claimId": "wild:definition",
-      "rev": 1
-    },
-    {
       "claimId": "shai-hong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "red:definition",
       "rev": 1
     },
     {
       "claimId": "shai-hong:making",
       "rev": 1
+    },
+    {
+      "claimId": "red:common-impressions",
+      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-15T10:25:01.592Z"
+  "approvedAt": "2026-12-24T10:03:00.098Z"
 }

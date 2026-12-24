@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:10.038Z",
+  "composedAt": "2026-12-24T04:20:37.072Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Yunnan, China",
     "stockGrams": 0,
-    "pricePerGramUsd": 0.49,
+    "pricePerGramUsd": null,
     "tags": [
       "light honey",
       "hay",
@@ -25,11 +25,13 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A loose [Yunnan white](yunnan-white:definition), made from the province's large leaf tea plants rather than the small and medium leaf bush cultivars of Fujian, where most [white tea](white:definition) is still made."
+        "label": "The strain",
+        "text": "Bai cha simply means white tea, so the word that matters in this name is Yunnan. Most white tea is made in Fujian, from bushes with small or medium leaves. [Yunnan’s version](yunnan-white:definition) starts with a large-leaf plant, and you notice it first in the buds, which tend to be big and covered in silver hair. Fuding white is sold by grade, but Yunnan white mostly isn’t."
       },
       {
         "layer": "type",
-        "text": "It follows the white tea way: the leaf is [withered and then dried](yunnan-white:making), never heated to stop its change and never rolled. In Yunnan the wither is done indoors or in shade, out of the midday sun, and the leaf dries by air, without the final low bake that Fujian white tea usually gets. As a style it is [recent in the market](yunnan-white:history). Its trade has grown only in recent years, though local practice may be older."
+        "label": "The making",
+        "text": "This tea is loose, never pressed into a cake. The leaf was [withered and dried](white:definition) with no rolling in between, which is how white tea keeps the pale down it is named for. The length of the wither shows in the cup: [a longer one](yunnan-white:making) turns it darker and redder."
       }
     ],
     "notice": {
@@ -40,6 +42,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -58,15 +62,11 @@
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:history",
-      "rev": 1
-    },
-    {
       "claimId": "yunnan-white:common-impressions",
       "rev": 2
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:51.732Z"
+  "approvedAt": "2026-12-24T10:03:29.521Z"
 }

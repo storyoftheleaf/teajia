@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:56:45.521Z",
+  "composedAt": "2026-12-24T04:20:37.078Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,11 +20,13 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This oolong comes from [Alishan](alishan:where-it-is), the mountain tea area of Chiayi County in the southwest of central Taiwan. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, and they spread across [three townships](alishan:sub-areas): lower and middle ground in Meishan to the north, Zhuqi with Shizhuo and Fenqihu at the centre, and the higher gardens of Alishan Township along the mountain road. Cloud and fog cover the slopes for much of the day, the sun comes through filtered and the nights are cool, so the leaf grows slowly. The [name on a label](alishan:on-a-label) marks the mountain area as a whole, not one township, garden or height."
+        "label": "The place",
+        "text": "Alishan is a [mountain range in Chiayi County](alishan:where-it-is), in the southwest of central Taiwan, and its tea is often the first high mountain oolong people try. Cloud and fog [cover the gardens](alishan:why-people-value-it) for much of the day, the sun comes through filtered, and the nights are cool, so the leaf grows slowly. The name reaches further than one peak: tea grows across [three townships](alishan:sub-areas), from the lower and middle gardens of Meishan in the north, through Zhuqi in the centre, to the higher ground along the mountain road in Alishan Township."
       },
       {
         "layer": "type",
-        "text": "It belongs to [high mountain tea](taiwan-oolong:high-mountain), gao shan cha, a name for where a tea grew rather than a cultivar or a recipe: gardens at about 1,000 metres and higher. This one is rolled, the usual form of the style, which is most often lightly oxidised and left unroasted or only lightly roasted. It is a [partly oxidised](oolong:definition) tea, and the plants and the craft of making it reached [Taiwan](taiwan-oolong:definition) with settlers from Fujian."
+        "label": "The making",
+        "text": "[High mountain tea](taiwan-oolong:high-mountain), or gao shan cha, tells you about height and nothing about the plant or the recipe. It means the garden sits at about 1,000 metres or above. There is a usual way to make it, though, and Alishan is the tea most buyers picture when they hear the words: light oxidation, leaf rolled into balls, and little roast or none. High mountain oolong won its following in the [late twentieth century](taiwan:history), once more care went into tea for drinking at home."
       }
     ],
     "notice": {
@@ -34,6 +36,8 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -44,11 +48,11 @@
       "rev": 1
     },
     {
-      "claimId": "alishan:sub-areas",
+      "claimId": "alishan:why-people-value-it",
       "rev": 1
     },
     {
-      "claimId": "alishan:on-a-label",
+      "claimId": "alishan:sub-areas",
       "rev": 1
     },
     {
@@ -56,11 +60,7 @@
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:definition",
+      "claimId": "taiwan:history",
       "rev": 1
     },
     {
@@ -70,5 +70,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:05.729Z"
+  "approvedAt": "2026-12-24T10:03:24.705Z"
 }

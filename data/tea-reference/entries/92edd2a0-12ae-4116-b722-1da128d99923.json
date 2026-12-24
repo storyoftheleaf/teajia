@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:40:17.410Z",
+  "composedAt": "2026-12-24T04:20:37.066Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -24,12 +24,19 @@
     "productId": "92edd2a0-12ae-4116-b722-1da128d99923",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "A cake of [Yunnan white tea](yunnan-white:definition) from Lincang. It is made from Yunnan's large leaf tea plants rather than the small bush cultivars of Fujian, where most [white tea](white:definition) is still made. White tea is the tea of fewest steps: the leaf is never heated to halt its change and never rolled, so it keeps its natural shape."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "[Gushu](gushu:definition) means old tree, and the leaf in this white tea cake came from old trees. You will find the same word on raw pu’er, ripe pu’er and red tea, because it names the trees and not a style. People usually draw the line at 100 years, though some hold out for 300. A [plantation](gushu:age-and-plantation) looks quite different: clipped bushes in terraced rows, planted to give a lot of leaf and to be easy to pick. Old trees [give far less](gushu:why-valued), so there is much less of their tea to go round."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "This cake comes from Lincang, and so did the leaf in a 2022 study that set old tea gardens beside modern plantations. It compared leaf from [five sites there](gushu:age-and-plantation-why), some from gardens over 100 years old and some from modern plantations. The old gardens had richer soil, and their leaf held more free amino acids and more caffeine."
       },
       {
         "layer": "type",
-        "text": "In Yunnan the leaf is [withered indoors or in shade](yunnan-white:making), out of the midday sun, then dried by air without the final low bake that Fujian white usually gets. Pressing it into a cake borrows one of the shapes of pu’er. Yunnan white is [new to the trade](yunnan-white:history), popular only in recent years, though local practice may be older."
+        "label": "The making",
+        "text": "Bai cha is white tea, the kind with the fewest steps between tree and cup. The leaf is [withered out of the hot sun and dried](yunnan-white:making), then pressed into a cake as pu’er would be."
       }
     ],
     "notice": {
@@ -40,25 +47,30 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "yunnan-white:definition",
+      "claimId": "gushu:definition",
       "rev": 1
     },
     {
-      "claimId": "white:definition",
+      "claimId": "gushu:age-and-plantation",
       "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 2
     },
     {
       "claimId": "yunnan-white:making",
-      "rev": 1
-    },
-    {
-      "claimId": "yunnan-white:history",
       "rev": 1
     },
     {
@@ -68,5 +80,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:51.887Z"
+  "approvedAt": "2026-12-24T10:03:07.530Z"
 }

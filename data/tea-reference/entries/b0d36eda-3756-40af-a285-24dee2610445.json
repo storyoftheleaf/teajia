@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:41:25.082Z",
+  "composedAt": "2026-12-24T04:20:37.054Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Cake",
     "year": 1980,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Wan Zhi (万枝) means ten thousand branches. It is the name of the cake."
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 1.41,
+    "pricePerGramUsd": null,
     "tags": [
       "deep earth",
       "aged dates",
@@ -26,11 +29,18 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "Wan Zhi, \"ten thousand branches\", is a cake of [ripe pu’er](shou:definition) from Yunnan, made in 1980. Its leaf went through [wet piling](shou:wet-piling) before it was pressed: it was dampened and heaped so that heat, moisture and microbes could work on it. That places it in the style’s first decade, only seven years after a team from Yunnan’s factories [went to Guangzhou to learn the pile](shou:piling-1973) in 1973."
+        "label": "The strain",
+        "text": "Ten thousand branches is what Wan Zhi means, and it is the name of this cake. It is a [ripe pu’er](shou:definition) from Yunnan, made in 1980."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Ripe pu’er was still a new idea in Yunnan that year. Only seven years earlier, people from the Kunming, Menghai and Xiaguan factories had travelled to [Guangzhou to learn the pile](shou:piling-1973). The warm water used there failed in Kunming’s cooler, drier air, and it took a switch to cold water in 1974 to get it right. Menghai’s method settled in 1975, so this cake was made just five years after the style found the form it still has."
       },
       {
         "layer": "age",
-        "text": "At forty-six years it is long past the point where the trade counts a ripe pu’er as [aged](shou:age-aged). The leaf has gone on changing all that time with the air and moisture around it, so how it was kept matters as much as the years."
+        "label": "The years",
+        "text": "The pile was developed to spare people a long wait, giving them in weeks what raw pu’er needed years to reach. This cake had the pile and then the years as well, forty-six of them. A ripe pu’er counts as [aged](shou:age-aged) from about ten, and all through that time the air and moisture around the leaf keep slowly changing it."
       }
     ],
     "notice": {
@@ -40,6 +50,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -48,10 +60,6 @@
     {
       "claimId": "shou:definition",
       "rev": 1
-    },
-    {
-      "claimId": "shou:wet-piling",
-      "rev": 2
     },
     {
       "claimId": "shou:piling-1973",
@@ -68,5 +76,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:47.799Z"
+  "approvedAt": "2026-12-24T10:03:09.419Z"
 }

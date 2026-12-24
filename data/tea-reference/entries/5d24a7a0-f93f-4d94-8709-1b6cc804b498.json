@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:41:12.877Z",
+  "composedAt": "2026-12-24T06:13:05.758Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Other",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Xiao Qing Gan (小青柑) means small green mandarin. The ripe pu’er is packed inside small green mandarins from Xinhui, in Jiangmen, Guangdong. Each one is picked young, before it ripens, then hollowed out, filled with the tea and dried together with it."
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 0.21,
+    "pricePerGramUsd": null,
     "tags": [
       "citrus peel",
       "smooth earth",
@@ -24,12 +27,14 @@
     "productId": "5d24a7a0-f93f-4d94-8709-1b6cc804b498",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Xiao Qing Gan is [ripe pu’er](shou:definition) from Yunnan, packed into small green mandarins from Xinhui district in Jiangmen, Guangdong. Each mandarin is picked young, before it ripens. It is then hollowed out, filled with the tea and dried together with it."
+        "layer": "place",
+        "label": "The place",
+        "text": "Two places meet in this tea. The leaf is from Yunnan, and the small green mandarin around it is from Xinhui, in Jiangmen, Guangdong. Xiao Qing Gan, 小青柑, means exactly that, small green mandarin. Guangdong and pu’er go back a long way, too: drinkers there and in Hong Kong knew the dark cup of raw pu’er aged for years, and [ripe pu’er](shou:definition) was developed to give them that cup without the years of waiting."
       },
       {
         "layer": "type",
-        "text": "The leaf inside was made the ripe way. It was wetted and heaped in a [damp pile](shou:wet-piling), where microbes give off heat. The pile was covered to hold that heat in and turned about once a week to spread it and let air in, then dried after one to two months. The pile was developed to bring about, in weeks, the change that drinkers in Hong Kong and Guangdong knew from raw pu’er aged for years. That is why ripe pu’er is ready to drink soon after it is made."
+        "label": "The making",
+        "text": "The mandarins are picked young, while they are still green. A hole [about 2 centimetres wide](xiao-qing-gan:making) is cut in the top, and the flesh is drawn out so that the skin stays whole. After that the ripe pu’er goes in, and the mandarin and the tea are dried together as one piece. By then the leaf has already been through the pile. It was wetted, heaped and left to [ferment in its own heat](shou:wet-piling) for one to two months, and turned about once a week so the heap could breathe."
       }
     ],
     "notice": {
@@ -40,6 +45,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,6 +54,10 @@
   "claimUses": [
     {
       "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "xiao-qing-gan:making",
       "rev": 1
     },
     {
@@ -60,5 +71,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:48.365Z"
+  "approvedAt": "2026-12-24T10:02:59.286Z"
 }

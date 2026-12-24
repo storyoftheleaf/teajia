@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:40:50.316Z",
+  "composedAt": "2026-12-24T04:20:37.047Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,12 @@
     "form": "Ball",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "The Chinese name, 千年野生, calls these thousand-year-old wild trees.",
+      "Pearls are 龙珠, dragon pearls: each one was rolled by hand while the leaf was still pliable. Rolling bruises the leaf a little, which white tea normally avoids, so the pearls carry a slight oxidation on top of the white tea."
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 0.31,
+    "pricePerGramUsd": null,
     "tags": [
       "sweet floral",
       "dried fruit",
@@ -24,12 +28,14 @@
     "productId": "92d1bdc0-531f-4b3b-b0f4-89cc9b2eb71f",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "These pearls are [Yunnan white](yunnan-white:definition), made from the large-leaf tea plants of Yunnan. The leaf was withered and dried [the white tea way](yunnan-white:making), then rolled into dragon pearls by hand. Each pearl was shaped on its own while the leaf was still pliable, which makes this slow work."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "Millennia refers to the trees. The Chinese name calls them 千年野生, wild trees a thousand years old, and the leaf in these pearls was picked from them in Yunnan. A [wild tea tree](wild:definition) is one that grew up in the forest by itself, with nobody to plant it or look after it, and very little tea from such trees ever reaches the market."
       },
       {
         "layer": "type",
-        "text": "The rolling is what sets this tea apart. [White tea](white:definition) is not normally rolled or bruised, so the leaf keeps its natural shape and oxidises only a little, by its own enzymes. Shaping each pearl bruises the leaf slightly, and that gives this tea a faint layer of oxidation on top of the white tea base."
+        "label": "The making",
+        "text": "Each pearl was rolled by hand while the leaf was still soft enough to bend. In Chinese they are 龙珠, dragon pearls. Rolling is an unusual thing to do to a white tea, because the usual way is to [wither the leaf, dry it](yunnan-white:making) and otherwise leave it alone. The hand bruises the leaf a little, and a bruised leaf starts to oxidise, so these pearls have gone slightly further than a white tea that was never rolled."
       }
     ],
     "notice": {
@@ -40,21 +46,18 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "yunnan-white:definition",
+      "claimId": "wild:definition",
       "rev": 1
     },
     {
       "claimId": "yunnan-white:making",
-      "rev": 1
-    },
-    {
-      "claimId": "white:definition",
       "rev": 1
     },
     {
@@ -64,5 +67,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:50.992Z"
+  "approvedAt": "2026-12-24T10:03:06.522Z"
 }

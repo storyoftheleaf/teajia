@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T04:17:53.990Z",
+  "composedAt": "2026-12-24T04:20:37.062Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Ball",
     "year": null,
     "origin": "Menghai, Yunnan, China",
+    "nameNotes": [
+      "The Chinese name, 班章宫廷手扎龙珠, reads: Banzhang, a group of tea villages on Bulang Mountain in Menghai County; Gong Ting (palace), the finest grade of loose ripe pu’er, sorted for small leaf and many buds; and hand-tied dragon pearls, the leaf shaped by hand into balls."
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -19,12 +22,19 @@
     "productId": "ea0fc824-5e0f-4057-8d1a-0ea448aa0d99",
     "paragraphs": [
       {
+        "layer": "lot",
+        "label": "The grade",
+        "text": "Gong Ting, 宫廷, means palace, and it is the top grade of loose ripe pu’er. To get it, the tea is sorted for small leaf and plenty of buds. That small, bud-rich leaf is what went into these pearls."
+      },
+      {
         "layer": "place",
-        "text": "This leaf grew in Menghai County, in Yunnan. The county's [tea mountains](menghai-county:peoples) are not one community: Bulang, Hani and Lahu villagers planted and still tend their own gardens, and who planted and who picks shapes each mountain's tea."
+        "label": "The place",
+        "text": "Banzhang, 班章, is a group of tea villages on Bulang Mountain, in Menghai County. The mountain is home to [the Bulang people](menghai-county:peoples), who are widely credited as some of the first to grow and make tea in this part of Yunnan. People look to Menghai [for its trees](menghai-county:why-people-value-it) above all. The old gardens stand in and beside living forest, in a warm, wet climate, and many of the trees are centuries old."
       },
       {
         "layer": "type",
-        "text": "It was made into [ripe pu’er](shou:definition), fermented in a warm, damp pile so that it is ready to drink soon after making instead of after years of ageing. In [wet piling](shou:wet-piling) the wetted leaf is heaped and covered to hold in the heat its own microbes make. It is turned about once a week to spread that heat and let air in, and kept below about 65°C, since hotter than that the leaf starts to char. After the pile the tea was shaped into balls."
+        "label": "The making",
+        "text": "The rest of the Chinese name, 手扎龙珠, means hand-tied dragon pearls, because the leaf was shaped into balls by hand. It is [ripe pu’er](shou:definition), so the leaf spent its time in a warm, damp pile first. There is no single way to do that. [Each maker decides](shou:piling-today) how far to take the fermentation."
       }
     ],
     "notice": {
@@ -34,6 +44,8 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -44,12 +56,16 @@
       "rev": 1
     },
     {
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
+    },
+    {
       "claimId": "shou:definition",
       "rev": 1
     },
     {
-      "claimId": "shou:wet-piling",
-      "rev": 2
+      "claimId": "shou:piling-today",
+      "rev": 1
     },
     {
       "claimId": "shou:common-impressions",
@@ -58,5 +74,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:54.080Z"
+  "approvedAt": "2026-12-24T10:03:21.818Z"
 }

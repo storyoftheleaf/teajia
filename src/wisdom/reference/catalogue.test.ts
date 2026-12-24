@@ -302,6 +302,7 @@ describe('sellable Tea Reference catalogue', () => {
       'tongmu-village-wuyi',
       'tuo-cha',
       'white',
+      'white-needle-golden-lotus',
       'wild',
       'wudong-mountain-chaozhou',
       'wuliang-mountain',
