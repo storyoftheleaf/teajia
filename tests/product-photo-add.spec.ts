@@ -46,11 +46,20 @@ test('a full photo row keeps a readable action with visible keyboard focus', asy
   });
   await expect.poll(contrast).toBeGreaterThanOrEqual(4.5);
   await expect(add).toHaveText('+ Add your photo', { useInnerText: true });
+  await page.evaluate(() => document.fonts.ready);
   await page.getByRole('button', { name: 'Show photo 5 of 5' }).focus();
   // Option-Tab includes buttons in WebKit's keyboard navigation.
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(add).toBeFocused();
   await expect(add).not.toHaveCSS('box-shadow', 'none');
+  // Measure before hover. Playwright would otherwise scroll the focused
+  // button out from behind the order bar and hide a real keyboard failure.
+  await expect.poll(() => add.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    const fade = document.querySelector('.edge-fade')!.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= fade.top + 1
+      && button.contains(document.elementFromPoint(box.left + 3, box.bottom - 3));
+  })).toBe(true);
   await add.hover();
   expect(await contrast()).toBeGreaterThanOrEqual(4.5);
   await page.keyboard.press('Enter');

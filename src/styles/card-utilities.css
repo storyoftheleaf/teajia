@@ -3406,6 +3406,13 @@ input[type="number"]::-webkit-outer-spin-button {
   html:has(.bottom-nav-bar), .scroll-pb-nav {
     scroll-padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-4));
   }
+  /* Focused controls need to clear both the order bar and its fade. */
+  html:has(.commerce-dock[data-page-order]) {
+    scroll-padding-bottom: calc(var(--nav-storey-top) + var(--edge-fade-reach));
+  }
+  html:has(.commerce-dock[data-tea-product-order]) {
+    scroll-padding-bottom: calc(var(--nav-storey-top) + var(--edge-fade-reach-long));
+  }
   /* Keep the label above an account field in view. The clearance must stay
      constant as focus leaves the input or WebKit can hide the Google link. */
   html:has(.bottom-nav-bar):has(main .auth-page) {
