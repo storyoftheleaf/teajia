@@ -189,7 +189,12 @@ test('Publish leads to Guest notes on a narrow phone and marks the current scree
   const links = tabs.getByRole('link');
   await expect(links).toHaveText(['Publish', 'Collections', 'Guest notes', 'Wisdom', 'Hosts']);
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [390, 320]) {
+  // A wide fallback can put Hosts on a row of its own on a Linux phone.
+  for (const [width, fallback] of [[390, false], [390, true], [320, true], [320, false]] as const) {
+    await tabs.evaluate((nav, wide) => {
+      if (wide) nav.style.setProperty('--font-sans', 'monospace');
+      else nav.style.removeProperty('--font-sans');
+    }, fallback);
     await page.setViewportSize({ width, height: 640 });
     const minimum = tapFloor();
     const positions = await links.evaluateAll(items => items.map(item => {
@@ -197,7 +202,9 @@ test('Publish leads to Guest notes on a narrow phone and marks the current scree
       return { left, right, width, height, top };
     }));
     expect(positions.every(box => box.left >= 0 && box.right <= width && box.width >= minimum && box.height >= minimum), JSON.stringify(positions)).toBe(true);
-    expect(new Set(positions.map(box => box.top)).size).toBeLessThanOrEqual(width === 390 ? 1 : 2);
+    const rows = [...new Set(positions.map(box => box.top))];
+    expect(rows.length, JSON.stringify({ width, fallback, positions })).toBeLessThanOrEqual(width === 390 ? 1 : 2);
+    for (const top of rows) expect(positions.filter(box => box.top === top).length).toBeGreaterThan(1);
   }
   if (isMobile) await notes.tap();
   else await notes.press('Enter');

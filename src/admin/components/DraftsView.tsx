@@ -2,6 +2,8 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { Loader2, ArrowRight, Compass, FileStack } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '../../components/shared/Button';
+import { EmptyState } from '../../components/shared/EmptyState';
 import { LoadFailed } from '../../components/shared/LoadFailed';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { API_URL, authedFetch } from '../../lib/api';
@@ -200,16 +202,15 @@ const QueueStatus: React.FC<{ onRetry?: () => void; onCompass: () => void }> = (
     {onRetry ? (
       <LoadFailed sentence="Could not load drafts." onRetry={onRetry} className="justify-center" />
     ) : (
-      <>
-        <p className="text-ui-14 text-tea-text-sec">No drafts in the queue</p>
-        <button
-          type="button"
-          onClick={onCompass}
-          className="pill text-ui-12 px-3 py-1.5 inline-flex items-center gap-1.5"
-        >
-          <Compass size={12} /> Open Curate
-        </button>
-      </>
+      <EmptyState
+        className="!py-0"
+        title="No drafts in the queue"
+        action={
+          <Button type="button" variant="secondary" size="sm" className="tap-target" onClick={onCompass} icon={<Compass />}>
+            Open Curate
+          </Button>
+        }
+      />
     )}
   </div>
 );

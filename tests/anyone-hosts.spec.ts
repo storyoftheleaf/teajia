@@ -951,16 +951,25 @@ for (const size of SIZES) {
     test('10. with Launch 3 closed, hosting is by invitation again, exactly as after Launch 2', async ({ browser }) => {
       test.setTimeout(240_000);
       const { stranger, open, plain } = readShared(w);
-      const person = await newPerson(browser, size, [/\/api\/me\/(tables|hosting)/]);
+      const person = await newPerson(browser, size, [/\/api\/me\/(tables|hosting)/, /\/api\/me\/assistant-tokens$/]);
       const approved = await newPerson(browser, size);
       // The probes below ask for what is closed, so the refusals they get are expected.
       const guest = await newPerson(browser, size, [/\/api\/session-reports/, /\/api\/events\/[^/]+\/public/]);
       try {
         await signIn(person.page, stranger!.email, PASSWORD, OFF_URL);
         await check(person, 'a new member is told new tables are unavailable', `10-${tag}`, async () => {
-          await person.page.goto(`${OFF_URL}/account/host`);
+          // A former host can still disconnect an existing assistant. This member
+          // has no keys, so only the private not-found reply is expected here.
+          const [keys] = await Promise.all([
+            person.page.waitForResponse(reply => new URL(reply.url()).pathname === '/api/me/assistant-tokens'),
+            person.page.goto(`${OFF_URL}/account/host`),
+          ]);
+          expect(keys.request().method()).toBe('GET');
+          expect(keys.status()).toBe(404);
+          expect(await keys.json()).toEqual({ code: 'not_found', error: 'Not found' });
           await expect(person.page.getByText('New tables are temporarily unavailable.')).toBeVisible();
           await expect(person.page.getByRole('button', { name: 'Make the table' })).toHaveCount(0);
+          await expect(person.page.getByTestId('host-assistant')).toHaveCount(0);
           await assertNoOverflow(person.page, 'new tables unavailable');
         });
         await check(person, 'Home keeps its public hosting link without the personal action', `10-${tag}`, async () => {
