@@ -10,7 +10,8 @@ import type { AttentionItem } from '../../../lib/attentionTypes';
 import type { MyNeedsYou } from '../../../lib/myNeedsYouTypes';
 import type { WaitingSummaryRow } from '../../../../shared/needsYou/kinds';
 import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
-import { markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { markBuyerWordsSeen, markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { sentInvoicePath } from '../../../lib/sentPaths';
 import { recapPath } from '../../../lib/publicSitConnections';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { HOST_TABLE_PATH } from '../../../hooks/useMayHost';
@@ -170,6 +171,12 @@ export function useYourPiles(input: YourPilesInput): { piles: Pile[]; tidy: () =
         { label: 'No', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
         { label: 'Yes', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
       ],
+    })),
+    // What a buyer wrote about teas on their invoice's page, until the owner looks.
+    ...(needs?.buyer_words ?? []).map(said => ({
+      key: `words-${said.invoice_id}`, testId: 'ledger-ask-buyer-words', title: said.name ?? 'A buyer', line: `Wrote about ${said.count === 1 ? 'a tea' : `${daysWord(said.count)} teas`}`, since: said.since,
+      actions: [{ label: 'Read', to: sentInvoicePath(said.invoice_id), onClick: () => seen(markBuyerWordsSeen(said.invoice_id)), primary: true }],
+      more: `${said.name ? firstName(said.name) : 'The buyer'} left a few words about ${said.count === 1 ? 'a tea' : 'the teas'} on ${said.invoice_number ? `the page of ${said.invoice_number}` : 'their invoice’s page'}. Read opens the invoice, with what they wrote.`,
     })),
     ...(needs?.restock ?? []).map(tea => ({
       key: `restock-${tea.product_id}`, testId: 'ledger-ask-restock', title: tea.name, line: tea.count === 1 ? 'One person asks for it back' : `${count(tea.count)} ask for it back`, since: tea.since,

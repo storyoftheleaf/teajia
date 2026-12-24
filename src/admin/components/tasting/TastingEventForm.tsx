@@ -10,6 +10,9 @@ export function TastingEventForm() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [eventId, setEventId] = useState(searchParams.get('eventId') || '');
+  // Named, not a step back: choosing teas leaves entries of this same form behind it.
+  const from = searchParams.get('eventId');
+  const leave = () => navigate(from ? `/admin/events/${from}` : '/admin/events');
   const { data: events = [], isLoading: eventsLoading, isError: eventsFailed, refetch: reloadEvents } = useEvents();
   const selectedEventAvailable = !eventId || events.some(event => event.id === eventId);
   const [title, setTitle] = useState('');
@@ -31,7 +34,7 @@ export function TastingEventForm() {
       });
       const sessionId = res?.session?.id;
       if (!sessionId) throw new Error('Could not create session');
-      navigate(`/admin/tasting-events/${sessionId}`);
+      navigate(`/admin/tasting-events/${sessionId}`, { replace: true }) /* history: refine (the finished form gives its place to the tasting) */;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setSubmitting(false);
@@ -43,13 +46,13 @@ export function TastingEventForm() {
       <header className="px-4 py-2 border-b border-tea-border flex items-center gap-2">
         <button
           type="button"
-          onClick={() => navigate('/admin/tasting-events')}
+          onClick={leave}
           className="grid h-11 w-11 place-items-center text-tea-text-sec hover:text-tea-text"
-          aria-label="Back to events"
+          aria-label="Back"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
         </button>
-        <h1 className={TYPOGRAPHY_CLASSES.h2}>Events</h1>
+        <h1 className={TYPOGRAPHY_CLASSES.h2}>New tasting</h1>
       </header>
 
       <form onSubmit={create} className="flex-1 min-h-0 flex flex-col overflow-y-auto scroll-pb-nav-gap-lg">
@@ -121,7 +124,7 @@ export function TastingEventForm() {
         <footer className="px-6 py-4 border-t border-tea-border flex items-center justify-between pb-nav-gap">
           <button
             type="button"
-            onClick={() => navigate('/admin/tasting-events')}
+            onClick={leave}
             className="text-tea-text-sec hover:text-tea-text text-ui-13 tap-target"
           >
             Cancel

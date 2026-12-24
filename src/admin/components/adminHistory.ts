@@ -17,6 +17,7 @@ const OWN_BACK: RegExp[] = [
   /^\/admin\/products\/[^/]+/,
   /^\/admin\/events\/[^/]+/,
   /^\/admin\/tasting-events\/[^/]+/,
+  /^\/admin\/venues(\/|$)/,
   /^\/admin\/collections\/[^/]+/,
   /^\/admin\/platform\/(audit-log|all-stock)/,
 ];

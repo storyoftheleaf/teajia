@@ -1,4 +1,5 @@
 import { pendingFavorites } from '../../lib/favoriteEdits';
+import { orderTeaKey } from '../../../shared/orderAgain';
 import { Button } from '../shared/Button';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, isTransientApiError } from '../../lib/api';
@@ -32,18 +33,23 @@ export function invoiceJoinPath(teaser: Omit<KeepTeaser, 'path'>, mode: 'signup'
   return authPagePath(mode, holdInvoiceJoinReturn(window.location.pathname, back));
 }
 
-// The teas as sign-up, sign-in and the tasting's join card show them: one row a tea, two packs of one tea added up.
-export function invoiceKeepTeas(lines: readonly PayLinkTeaLine[]) {
-  const rows = new Map<string, { name: string; quantity: number; unit: 'g' | 'piece' }>();
+/** An invoice's lines as one row a tea and unit, two packs added up; `line` is the first of them. */
+export function invoiceTeaTotals(lines: readonly PayLinkTeaLine[]) {
+  const rows = new Map<string, { line: PayLinkTeaLine; quantity: number }>();
   for (const line of lines) {
-    const key = `${line.product_id ?? line.name}|${line.unit}`;
+    const key = `${orderTeaKey(line)}|${line.unit}`;
     const row = rows.get(key);
     if (row) row.quantity += line.quantity;
-    else rows.set(key, { name: line.name, quantity: line.quantity, unit: line.unit });
+    else rows.set(key, { line, quantity: line.quantity });
   }
-  return [...rows.values()].map(row => ({
-    name: row.name,
-    amount: row.unit === 'g' ? `${row.quantity}g` : `${row.quantity} ${row.quantity === 1 ? 'piece' : 'pieces'}`,
+  return [...rows.values()];
+}
+
+// The teas as sign-up, sign-in and the tasting's join card show them: one row a tea, two packs of one tea added up.
+export function invoiceKeepTeas(lines: readonly PayLinkTeaLine[]) {
+  return invoiceTeaTotals(lines).map(({ line, quantity }) => ({
+    name: line.name,
+    amount: line.unit === 'g' ? `${quantity}g` : `${quantity} ${quantity === 1 ? 'piece' : 'pieces'}`,
   }));
 }
 
