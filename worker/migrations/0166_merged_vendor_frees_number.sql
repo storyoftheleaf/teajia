@@ -6,7 +6,7 @@
 -- the vendor the lowest free number again.
 --
 -- This migration deletes rows: the V codes of vendors already merged or
--- deleted. On 29 Nov 2026 that was V24 (Lao Tong Zhi, merged into V36) and
+-- deleted. On 29 Nov 2026 that was V24 (merged into V36) and
 -- V35 (a second card, merged into V17); their teas already moved with them.
 
 DELETE FROM curate_vendor_short_codes

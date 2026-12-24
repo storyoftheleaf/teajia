@@ -13,8 +13,8 @@ describe('the teas in the picker', () => {
   });
 
   it('by seller: a face first, then by number, and a tea with no seller last', () => {
-    const groups = pickGroups([tea({ name: 'a' }), tea({ name: 'b', source: huang }), tea({ name: 'c', source: edmund }), tea({ name: 'd', source: { ...huang, key: 'V40', code: 'V40', title: 'Rong', photo: '/r.jpg' } })], 'seller');
-    expect(groups.map(group => group.title)).toEqual(['Rong', 'Edmund', 'Hazel Wen', 'No seller']);
+    const groups = pickGroups([tea({ name: 'a' }), tea({ name: 'b', source: huang }), tea({ name: 'c', source: edmund }), tea({ name: 'd', source: { ...huang, key: 'V40', code: 'V40', title: 'Reed', photo: '/r.jpg' } })], 'seller');
+    expect(groups.map(group => group.title)).toEqual(['Reed', 'Edmund', 'Hazel Wen', 'No seller']);
   });
 
   it('are found by every word typed, accents and codes included', () => {

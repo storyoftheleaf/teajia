@@ -117,7 +117,7 @@ function parseOrigin(origin) {
 
 // The new files to create
 const NEW_FILES = [
-  // Kunming Shop samples
+  // One shop's samples
   "sheng/aged-lao-banzhang-1980s.md",
   "shou/banzhang-lao-cha-tou-2000.md",
   "shou/bulang-banpen-tea-heads-2018.md",

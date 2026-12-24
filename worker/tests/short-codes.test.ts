@@ -101,7 +101,7 @@ describe('short codes', () => {
     // A V code typed on a vendor page is held too, and letter codes do not count.
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('g','g',?,'[]')`, ACCOUNT);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('g',?,' v6 ')`, ACCOUNT);
-    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('d',?,'LKY')`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('d',?,'HTH')`, ACCOUNT);
     run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('t','adrian',?,'Tea','h')`, ACCOUNT);
     expect(code('h')).toBe('V7');
     // Another account counts on its own.

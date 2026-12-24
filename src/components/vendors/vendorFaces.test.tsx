@@ -33,13 +33,13 @@ describe('vendor faces', () => {
   });
 
   it('finds a vendor by V code and shows the Chinese name under the face', () => {
-    const pin = toFaceVendor({ id: '34', name: 'Pin Zhi Jia', chinese_name: '品之家', country: 'China', vendor_short_code: 'V34' });
-    const song = toFaceVendor({ id: '33', name: 'Song Shang Pin', chinese_name: '宋上品', company: 'Song Shang Pin', vendorCode: 'V33' });
+    const pin = toFaceVendor({ id: '34', name: 'Pan Xin Ge', chinese_name: '盘心阁', country: 'China', vendor_short_code: 'V34' });
+    const song = toFaceVendor({ id: '33', name: 'Shan Ming Pin', chinese_name: '山茗品', company: 'Shan Ming Pin', vendorCode: 'V33' });
     expect(pin.code).toBe('V34');
     expect(filterFaceVendors([pin, song], 'v34').map(v => v.id)).toEqual(['34']);
     expect(filterFaceVendors([pin, song], 'V3')).toHaveLength(0);
-    expect(faceVendorLine(pin)).toBe('品之家 · China');
-    expect(faceVendorLine(song)).toBe('宋上品');
+    expect(faceVendorLine(pin)).toBe('盘心阁 · China');
+    expect(faceVendorLine(song)).toBe('山茗品');
   });
 
   it('puts the vendors with a photo first, each group in name order', () => {
@@ -93,7 +93,7 @@ describe('vendor faces', () => {
   });
 
   it('reads a photo file name as words', () => {
-    expect(fileNameWords('hazel-wen-weeee36.jpeg')).toEqual(['hazel', 'wen', 'weeee36']);
+    expect(fileNameWords('hazel-wen-pine880.jpeg')).toEqual(['hazel', 'wen', 'pine880']);
     expect(fileNameWords('林 老师.JPG')).toEqual(['林', '老师']);
   });
 
@@ -103,7 +103,7 @@ describe('vendor faces', () => {
       toFaceVendor({ id: 'hl', name: 'Huang Li' }),
       toFaceVendor({ id: 'lin', name: 'Teacher Lin', chinese_name: '林老师' }),
     ];
-    expect(suggestVendorForFile('hazel-wen-weeee36.jpg', vendors)?.id).toBe('hw');
+    expect(suggestVendorForFile('hazel-wen-pine880.jpg', vendors)?.id).toBe('hw');
     expect(suggestVendorForFile('林老师.jpg', vendors)?.id).toBe('lin');
     expect(suggestVendorForFile('huang.jpg', vendors)).toBeUndefined();
     expect(suggestVendorForFile('IMG_2041.jpg', vendors)).toBeUndefined();

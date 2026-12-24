@@ -16,8 +16,8 @@ describe('teas on the way from Curate (Adrian, 2026-11-27: eighteen cards looked
     expect(isCurateArrivalRow({ ...arrival('b', 'Jianyetang'), purchase: { id: 'po' } as never })).toBe(false);
   });
   it('groups by supplier, one line a tea, each opening the tea in Curate', () => {
-    const rows = [arrival('a', 'Lao Tongzhi Puer'), arrival('b', 'Jianyetang', { acquisition_state: 'ordered', quantity: 250 }), arrival('c', 'Jianyetang')];
-    expect(groupArrivals(rows).map(([supplier, teas]) => [supplier, teas.length])).toEqual([['Jianyetang', 2], ['Lao Tongzhi Puer', 1]]);
+    const rows = [arrival('a', 'Luo Shan Puer'), arrival('b', 'Jianyetang', { acquisition_state: 'ordered', quantity: 250 }), arrival('c', 'Jianyetang')];
+    expect(groupArrivals(rows).map(([supplier, teas]) => [supplier, teas.length])).toEqual([['Jianyetang', 2], ['Luo Shan Puer', 1]]);
     const html = renderToStaticMarkup(<MemoryRouter><ArrivalsOnTheWay rows={rows}/></MemoryRouter>);
     expect(html).toContain('On the way, not yet in stock');
     expect(html).toContain('href="/admin/compass?entry=entry-b"');

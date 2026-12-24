@@ -7,7 +7,7 @@ const auth={accountId:'a',userId:'owner',tokenId:'token',creatorTier:'account_ow
 const input={entity_type:'tea' as const,entity_id:'tea',role:'label' as const,filename:'label.png',mime_type:'image/png',data_base64:btoa(String.fromCharCode(137,80,78,71,13,10,26,10,1,2,3)),agent:'GrokBot'};
 function setup(shape:'schema'|'migrations'='schema') {
  const db=new SqliteD1(shape);seedIdentity(db,{accountId:'a',userId:'owner'});
- db.exec("INSERT INTO tea_compass_entries(id,account_id,user_id,name) VALUES('tea','a','owner','LKY-PE3')");
+ db.exec("INSERT INTO tea_compass_entries(id,account_id,user_id,name) VALUES('tea','a','owner','HTH-PE3')");
  const objects=new Map<string,Uint8Array>();
  const bucket={put:vi.fn(async(key:string,bytes:Uint8Array)=>{objects.set(key,bytes);}),get:vi.fn(async(key:string)=>objects.has(key)?{body:objects.get(key)}:null)};
  return {db,env:{DB:db as any,ATLAS_BUCKET:bucket as any},bucket};

@@ -45,7 +45,7 @@ describe('where a vendor page links', () => {
     expect(contactHref('whatsapp', '+62 812-3456-789')).toBe('https://wa.me/628123456789');
     expect(contactHref('email', 'a@b.co')).toBe('mailto:a@b.co');
     expect(contactHref('website', 'teajia.com')).toBe('https://teajia.com');
-    expect(contactHref('wechat', 'Weeee36')).toBeNull();
+    expect(contactHref('wechat', 'pine880')).toBeNull();
   });
   it('links a type or place only to a Wisdom page that exists', () => {
     expect(wisdomTypeLink('Shou Puer')?.href).toBe('/wisdom/type/shou');

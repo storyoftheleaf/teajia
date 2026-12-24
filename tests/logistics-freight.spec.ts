@@ -83,7 +83,7 @@ test('"shop default" on a tea opens Shipping rates with the shop default form re
   await page.route('**/api/purchase-orders/tracking', route => route.fulfill({ json: { rows: [
     proposal('a', 'Jianyetang', '30-Year Aged Fenghuang Shui Xian', 1400, 'in_transit'),
     proposal('b', 'Jianyetang', '12-Year Aged Baxian Young Twig', 500, 'in_transit'),
-    proposal('c', 'Lao Tongzhi Puer', 'Wuliang Mountain Ripe', 1071, 'ordered'),
+    proposal('c', 'Luo Shan Puer', 'Wuliang Mountain Ripe', 1071, 'ordered'),
   ] } }));
   await page.route('**/api/logistics', route => route.fulfill({ json: { orders: [], shipments: [], addresses: [], services } }));
   await page.route('**/api/accounts/acct-bali', route => route.fulfill({ json: { id: 'acct-bali', default_shipping_rate_per_kg: 85, default_shipping_rate_currency: 'Yuan' } }));

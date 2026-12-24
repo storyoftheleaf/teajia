@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { main, reviewCurateInventory } from './curate-inventory-review.mjs';
-const xwt = '9fde5545-58f8-4c1f-9182-9e4d0b804d85';
+const myt = '9fde5545-58f8-4c1f-9182-9e4d0b804d85';
 const row = (id, extra = {}) => ({ id, account_id: 'a', ...extra });
 const fixture = () => ({
-  tea_compass_entries: [row(xwt, { user_id: 'u1', sample_state: 'requested', vendor_name: 'Vendor' }), row('other-owner', { user_id: 'u2', sample_state: 'received' }), row('foreign', { account_id: 'b', user_id: 'u1', sample_state: 'requested' })],
+  tea_compass_entries: [row(myt, { user_id: 'u1', sample_state: 'requested', vendor_name: 'Vendor' }), row('other-owner', { user_id: 'u2', sample_state: 'received' }), row('foreign', { account_id: 'b', user_id: 'u1', sample_state: 'requested' })],
   tea_sample_sets: [row('empty', { name: '' }), row('set', { name: 'Batch', archived: false }), row('old', { archived: true })],
   tea_samples: [row('one', { set_id: 'set', product_id: 'p1', name: 'Tea', source_name: 'Vendor' }), row('two', { set_id: 'old', product_id: 'p1', name: 'Tea' }), row('three', { set_id: 'set', name: 'Unlinked' }), row('four', { set_id: 'set', name: 'Unlinked' })],
   customers: [row('v1', { name: 'Vendor', tags: '["vendor"]' }), row('customer', { name: 'Vendor', tags: '[]' })],
@@ -23,25 +23,25 @@ test('report is scoped, read-only and does not confuse contacts with vendors', (
   assert.equal(report.repeated_sample_identities.find((group) => group.identity === 'product:p1').ambiguous, false);
   assert.equal(report.repeated_sample_identities.find((group) => group.identity === 'name:unlinked').ambiguous, true);
   assert.deepEqual(report.exact_single_vendor_name_candidates[0].candidate_vendor_ids, ['v1']);
-  assert.equal(report.xwt_received_assertions_pending_review[0].proposed_state, 'received');
-  assert.match(report.xwt_received_assertions_pending_review[0].assertion, /unverified/);
+  assert.equal(report.myt_received_assertions_pending_review[0].proposed_state, 'received');
+  assert.match(report.myt_received_assertions_pending_review[0].assertion, /unverified/);
 });
 
-test('user scope excludes unknown owners and never proposes foreign XWT overrides', () => {
+test('user scope excludes unknown owners and never proposes foreign MYT overrides', () => {
   const report = reviewCurateInventory(fixture(), { account: 'a', user: 'u2' });
   assert.equal(report.selected_counts.entries, 1);
   assert.equal(report.selected_counts.samples, 0);
   assert.equal(report.empty_unnamed_sets.length, 0);
-  assert.equal(report.xwt_received_assertions_pending_review.length, 0);
-  assert.ok(report.xwt_ids_absent_from_selected_scope.includes(xwt));
+  assert.equal(report.myt_received_assertions_pending_review.length, 0);
+  assert.ok(report.myt_ids_absent_from_selected_scope.includes(myt));
 });
 
 test('archived samples do not satisfy an active link; active samples do', () => {
   const data = fixture();
-  data.tea_samples.push(row('old-link', { set_id: 'old', compass_entry_id: xwt }));
-  assert.ok(reviewCurateInventory(data, { account: 'a' }).sampled_curate_missing_active_samples.some((entry) => entry.entry_id === xwt));
-  data.tea_samples.push(row('current-link', { set_id: 'set', compass_entry_id: xwt }));
-  assert.ok(!reviewCurateInventory(data, { account: 'a' }).sampled_curate_missing_active_samples.some((entry) => entry.entry_id === xwt));
+  data.tea_samples.push(row('old-link', { set_id: 'old', compass_entry_id: myt }));
+  assert.ok(reviewCurateInventory(data, { account: 'a' }).sampled_curate_missing_active_samples.some((entry) => entry.entry_id === myt));
+  data.tea_samples.push(row('current-link', { set_id: 'set', compass_entry_id: myt }));
+  assert.ok(!reviewCurateInventory(data, { account: 'a' }).sampled_curate_missing_active_samples.some((entry) => entry.entry_id === myt));
 });
 
 test('ambiguous and unmatched names stay review candidates', () => {

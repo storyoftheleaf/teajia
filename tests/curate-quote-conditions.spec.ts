@@ -5,7 +5,7 @@ test('quote conditions remain structured through unknown and known thresholds', 
   await installCompassHarness(page);
   await page.route('**/api/customers/vendor-1', route => route.fulfill({json:{id:'vendor-1',name:'Private Vendor',tags:['vendor'],contacts:[]}}));
   for (const path of ['customers/vendor-1/products','customers/vendor-1/supplied-products','purchase-orders','inventory/receipts*']) await page.route(`**/api/${path}`, route => route.fulfill({json:[]}));
-  let quote:any={id:'quote-1',vendor_id:'vendor-1',reference:'LKY quote',discount_percent:25,discount_condition_type:'unknown',lines:[]};
+  let quote:any={id:'quote-1',vendor_id:'vendor-1',reference:'HTH quote',discount_percent:25,discount_condition_type:'unknown',lines:[]};
   const writes:any[]=[];
   await page.route('**/api/curate/quotes*', route => route.fulfill({json:[quote]}));
   await page.route('**/api/curate/quotes/quote-1', async route => {
@@ -17,7 +17,7 @@ test('quote conditions remain structured through unknown and known thresholds', 
   await page.goto('/admin/vendors/vendor-1');
   const panel=page.getByTestId('curate-quotes-panel');
   await panel.getByText('Quotes',{exact:true}).click();
-  await panel.getByRole('button',{name:'LKY quote',exact:true}).click();
+  await panel.getByRole('button',{name:'HTH quote',exact:true}).click();
   await expect(panel.getByLabel('Quote discount (%)')).toHaveValue('25');
   await expect(panel.getByLabel('Discount condition',{exact:true})).toHaveValue('unknown');
   await panel.getByLabel('Discount condition',{exact:true}).scrollIntoViewIfNeeded();

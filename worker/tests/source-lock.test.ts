@@ -149,6 +149,11 @@ describe('the source lock', () => {
       '0c198f7e45f73ae62d2d', 'e18eebcf22e54e17fdd7', '57ef3a8360b59267fc89', 'e952889acb8e50ebb085',
       '3dd2c4701b29580d7282', '340cc4a1017beee67a58', 'bca63c5f001826566250', '71a7566bef1480fb162b',
       'e0d1539d99b8d55d4210',
+      'f3a7c984d1ef54369e68', '76df082d4ab9e7c18f40', '63bc8b08a3eace7ee544', '32a67a5a456660e600b2',
+      'ad7b8e9c0bbe050cb86f', '68b23261832399687f33', '82afb404d44c98088873', 'c935acac1f744076f415',
+      'a750de66ce7edf69460e', '49f4fefbe136eb6bdd13', '7c9f2a91dfa556548b34', '448b6a8ff72c751f3e31',
+      'c4966860bcb7534c3c80', 'b0f8abb576a9d9e05439', 'd04854e19cae2b9a1048',
+      'b99aadf3bcfabbd30d94',
     ]);
     const hash = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 20);
     const seen = new Map<string, boolean>();
