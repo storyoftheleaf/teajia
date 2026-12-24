@@ -439,7 +439,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   // 1. Identity: centered serif header, hanzi as real text
   const identityHeader = (
-    <div className="relative lg:h-full">
+    <div className="relative">
       {isAdmin && onEditProductTasting && (
         <button
           type="button"

@@ -47,7 +47,7 @@ const CAPS = 'text-ui-10 uppercase tracking-[0.18em]';
 export const SaveCollectionPicker: React.FC<{ productId?: string; name?: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name = '', children }) => {
   const owner = useCollectionOwner();
   if (!productId || !owner) return <>{children(NO_HOLD)}</>;
-  return <Picker key={owner} productId={productId} name={name}>{children}</Picker>;
+  return <Picker key={JSON.stringify([owner, productId])} productId={productId} name={name}>{children}</Picker>;
 };
 
 const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name, children }) => {
@@ -64,13 +64,13 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
 
   const button = useRef<HTMLButtonElement | null>(null);
   const wide = useIsWide();
-  const row = () => button.current?.closest('[data-tea-ledger-row]') ?? null;
+  const row = () => button.current?.closest('[data-tea-ledger-row], [data-save-card]') ?? null;
   // The "Saved" line opens inside the tea's own row; a Save button outside a row gets the short message instead.
   const [slot, setSlot] = useState<Element | null>(null);
   useLayoutEffect(() => { setSlot(noted ? row()?.querySelector('[data-save-slot]') ?? null : null); }, [noted]);
   // On a phone the collections rise as a sheet: bring the tea up into the space above it first, so it stays in view.
   useLayoutEffect(() => {
-    if (!open || wide) return;
+    if (!open || wide || row()?.hasAttribute('data-save-card')) return;
     const top = row()?.getBoundingClientRect().top;
     if (top !== undefined && top > window.innerHeight * 0.25) window.scrollBy({ top: top - 72 });
   }, [open, wide]);
@@ -145,7 +145,7 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
           </>
         )}
       </AnchoredMenu>
-      <BottomSheet quiet open={!wide && open} onOpenChange={setOpen} title={name || 'Collections'} className="save-sheet">
+      <BottomSheet quiet abovePanel open={!wide && open} onOpenChange={setOpen} title={name || 'Collections'} className="save-sheet !bg-tea-bg">
         <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
       </BottomSheet>
     </>
@@ -166,7 +166,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   const signedIn = owner !== null;
   // Drawn once first asked for: nothing of the list is on the page (or in a server render) before.
   const [asked, setAsked] = useState(false);
-  const list = <PickerRows key={owner} productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
+  const list = <PickerRows key={JSON.stringify([owner, productId])} productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
   const toggle = () => { setAsked(true); setOpen(value => !value); };
   if (wide) return (
     <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={open} onOpenChange={setOpen} trigger={menu => (
@@ -188,7 +188,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
         {children}
       </button>
       {asked && (
-        <BottomSheet quiet open={open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet">
+        <BottomSheet quiet abovePanel open={open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet !bg-tea-bg">
           <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
         </BottomSheet>
       )}

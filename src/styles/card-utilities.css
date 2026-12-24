@@ -2507,13 +2507,16 @@ input[type="number"]::-webkit-outer-spin-button {
    (Fine keyline, Adrian, 2026-12-23). */
 .alcove-order-btn {
   flex: 1;
-  min-width: 0;
+  /* Leave room for the whole label if staff actions need their own row. */
+  min-width: min(100%, calc(12 * var(--fs-button-caps)));
   min-height: var(--tap-min);
-  padding: 0 14px;
+  padding: 0 var(--btn-pad-x-quiet);
   display: flex;
+  flex-wrap: wrap;
+  align-content: center;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0 var(--space-2);
   font-family: var(--font-sans);
   background: var(--wash-lead);
   box-shadow: inset 0 0 0 var(--border-w) var(--key-strong);
@@ -2537,14 +2540,13 @@ input[type="number"]::-webkit-outer-spin-button {
 .alcove-order-amt {
   display: flex;
   align-items: baseline;
-  gap: 7px;
-  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-2);
   font-weight: 400;
   color: var(--tea-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 /* What the order costs. The one figure the reader is deciding about, so it
    outweighs both the verb beside it and the rate that follows it. */

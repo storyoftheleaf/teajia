@@ -303,7 +303,13 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       if (!rootRef.current?.contains(event.target as Node)) setAmountsOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setAmountsOpen(false);
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      // Dismiss the amount list first. The card behind it owns the next Escape.
+      event.preventDefault();
+      if (rootRef.current?.contains(document.activeElement)) {
+        rootRef.current.querySelector<HTMLButtonElement>('button[aria-controls][aria-expanded="true"]')?.focus({ preventScroll: true });
+      }
+      setAmountsOpen(false);
     };
     document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown);
@@ -371,7 +377,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       {isLedger && <p className="order-ledger__name">{item.name}</p>}
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {!orderBar && stockStatus.level !== 'ok' && (
+      {!orderBar && !(variant === 'pinned' && isSoldOut) && stockStatus.level !== 'ok' && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -538,7 +544,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               belong there"). The page's top row carries the order once it holds a tea. */}
         </div>
       ) : (
-      <div className={isRail ? 'flex flex-col gap-2' : 'flex gap-2'}>
+      <div className={isRail ? 'flex flex-col gap-2' : 'flex flex-wrap gap-2'}>
         {isRail ? (
           /* Words, stacked. A heart is guessable and a conical flask is not:
              a first-time reader takes it for chemistry or for nothing. The
@@ -575,7 +581,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </button>
           </div>
         ) : (
-        <div className="flex min-h-tap shrink-0 items-center justify-center border border-tea-border px-1.5">
+        <div className="flex min-h-tap shrink-0 items-center justify-center border border-tea-border px-1">
           <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-icon-btn">
             <Heart
               size={13}
@@ -650,7 +656,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 <span className="alcove-order-total">
                   {formatPrice ? total : `$${total}`}
                 </span>
-                {fixedPack ? <span className="alcove-order-rate">{grams} g pack</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
+                {fixedPack ? <span className="text-ui-12 text-tea-text-sec">{grams} g pack</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
                   <span className="alcove-order-rate">{completeRateLabel}</span>
                 )}
               </span>

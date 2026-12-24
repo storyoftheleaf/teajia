@@ -1,15 +1,35 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { SealIcon } from './Icons';
+import { TeawareGlyph, teawareVesselFor } from './shop/TeawareGlyph';
+import { smallShopPhoto } from '../lib/smallShopPhoto';
 import { useInventory } from '../context/InventoryContext';
 import { AlcoveModal } from './shop/AlcoveModal';
 import type { InventoryItem } from '../types';
 import { useShopPrice } from './shop/shopPrice';
+import { collectionQuote } from './shop/collectionQuote';
 
-export const SharedCollection: React.FC = () => {
+function CollectionPhoto({ item }: { item: InventoryItem }) {
+  const [failed, setFailed] = useState<string>();
+  const photo = item.image && smallShopPhoto(item.image);
+  const vessel = item.category === 'ware' ? teawareVesselFor(item) : null;
+  return (
+    <div className="tea-square-photo w-full" aria-hidden="true">
+      <div className="tea-square-open px-2">
+        {photo && failed !== photo
+          ? <img src={photo} alt="" className="absolute inset-0" loading="lazy" decoding="async" onError={() => setFailed(photo)} />
+          : vessel ? <TeawareGlyph vessel={vessel} className="h-12 w-14 text-tea-text-sec" />
+          : <span className="tea-square-word break-words text-center">{item.chineseName || item.type}</span>}
+      </div>
+    </div>
+  );
+}
+
+export const SharedCollection: React.FC<{
+  onAddToCart: (item: InventoryItem, quantity: number, total: number) => void;
+}> = ({ onAddToCart }) => {
   const [searchParams] = useSearchParams();
-  const { inventory } = useInventory();
-  const [viewItem, setViewItem] = useState<InventoryItem | null>(null);
+  const { inventory, isLoading, isError, refetch } = useInventory();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   // A shared collection is a shop page someone else built. It quoted dollars
   // while the shop it links into quoted the reader's own currency.
   const shopPrice = useShopPrice();
@@ -18,7 +38,7 @@ export const SharedCollection: React.FC = () => {
     const encoded = searchParams.get('c');
     if (!encoded) return [];
     try {
-      return atob(encoded).split(',').filter(Boolean);
+      return [...new Set(atob(encoded.replace(/ /g, '+')).split(',').filter(Boolean))];
     } catch {
       return [];
     }
@@ -31,11 +51,10 @@ export const SharedCollection: React.FC = () => {
   }, [collectionIds, inventory]);
 
   // ── Empty / invalid state ───────────────────────────────────────────────────
-  if (collectionIds.length === 0) {
+  if (collectionIds.length === 0 || (!isLoading && !isError && collectionItems.length === 0)) {
     return (
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-3 pb-nav-gap">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <SealIcon className="w-7 h-7 text-tea-text-dim" />
           <h1 className="font-display text-ui-17 text-tea-text mt-4">Collection not found</h1>
           <p className="text-ui-12 text-tea-text-sec mt-1 leading-relaxed">
             This collection link appears to be invalid or expired.
@@ -54,21 +73,29 @@ export const SharedCollection: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
       <AlcoveModal
-        item={viewItem}
+        item={collectionItems.find(item => item.id === selectedId) ?? null}
         items={collectionItems}
-        onClose={() => setViewItem(null)}
-        onItemChange={setViewItem}
+        onClose={() => setSelectedId(null)}
+        onItemChange={item => setSelectedId(item.id)}
+        onAddToCart={(item, quantity, total) => {
+          onAddToCart(item, quantity, total);
+          setSelectedId(null);
+        }}
       />
 
-      {/* Editorial cover */}
-      <div className="text-center pt-8 pb-10">
-        <SealIcon className="w-8 h-8 text-tea-gold mx-auto mb-4 opacity-70" />
-        <p className="label-caps text-tea-text-dim">Curated by Teajia</p>
-        <h1 className="h1 mt-2">Shared collection</h1>
-        <p className="subtitle mt-2">
+      <div className="py-6 text-center">
+        <h1 className="h1">Shared collection</h1>
+        {collectionItems.length > 0 && <p className="subtitle mt-2">
           {collectionItems.length} {collectionItems.length === 1 ? 'selection' : 'selections'} chosen for you
-        </p>
+        </p>}
       </div>
+
+      {!collectionItems.length && (isError ? (
+        <div className="flex flex-col items-center gap-2">
+          <p role="alert" className="text-ui-14 text-tea-text-sec">The collection couldn’t load.</p>
+          <button type="button" className="btn-quiet" onClick={() => refetch()}>Try again</button>
+        </div>
+      ) : <p role="status" className="text-center text-ui-14 text-tea-text-sec">Loading collection…</p>)}
 
       {/* Tea card grid, §20 */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -76,32 +103,19 @@ export const SharedCollection: React.FC = () => {
           <button
             key={item.id}
             type="button"
-            onClick={() => setViewItem(item)}
-            className="group text-left bg-tea-surface border border-tea-border overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+            onClick={() => setSelectedId(item.id)}
+            className="group flex min-w-0 flex-col text-left bg-tea-surface border border-tea-border overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
           >
-            <div className="relative aspect-square overflow-hidden bg-tea-elevated">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-tea-elevated" />
-              )}
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-tea-gold/70" />
-            </div>
-            <div className="px-3 py-3">
+            <CollectionPhoto item={item} />
+            <div className="flex w-full flex-1 flex-col px-3 py-3">
               <h4 className="font-display text-ui-15 text-tea-text group-hover:text-tea-readgold transition-colors line-clamp-2">
                 {item.name}
               </h4>
-              <p className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-dim mt-1 truncate">
-                {[item.origin, item.type].filter(Boolean).join(' · ') || '—'}
-                {item.year ? ` · ${item.year}` : ''}
+              <p className="mt-auto truncate pt-1 text-ui-11 text-tea-text-sec">
+                {[item.origin, item.year, (item.image || item.chineseName || item.category === 'ware') && item.type].filter(Boolean).join(' · ')}
               </p>
               <p className="font-mono text-ui-13 text-tea-text-sec mt-1.5 tabular-nums">
-                {shopPrice.perGram(parseFloat(item.price_per_gram || '0'))}
+                {collectionQuote(item, shopPrice)}
               </p>
             </div>
           </button>

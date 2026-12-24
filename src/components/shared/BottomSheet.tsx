@@ -29,6 +29,8 @@ interface BottomSheetProps {
   className?: string;
   /** Leaves the page behind as it is: no blur, no dimming, no scaling. For a sheet about something still in view. */
   quiet?: boolean;
+  /** A picker launched inside a full-screen panel must cover it, including the backdrop. */
+  abovePanel?: boolean;
   /** Opens to the top of the screen and hides the phone's bottom bar while open: for a
    *  record you work in (Tea details), so nothing sits over it (Adrian, 2026-12-15). */
   full?: boolean;
@@ -55,22 +57,23 @@ function useHideBottomBar(hide: boolean) {
 }
 
 export const BottomSheet: React.FC<BottomSheetProps> = ({
-  open, onOpenChange, title, description, large = false, className, quiet = false, full = false, slim = false, children,
+  open, onOpenChange, title, description, large = false, className, quiet = false, abovePanel = false, full = false, slim = false, children,
 }) => {
   const maxHeight = full ? undefined : large ? '92vh' : '78vh';
   useHideBottomBar(open && full);
+  const layer = abovePanel ? 'z-nav' : 'z-modal';
 
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground={!quiet}>
       <Drawer.Portal>
         <Drawer.Overlay
-          className={`fixed inset-0 z-modal ${quiet ? '' : 'bg-black/55 backdrop-blur-sm'}`}
+          className={`fixed inset-0 ${layer} ${quiet ? '' : 'bg-black/55 backdrop-blur-sm'}`}
           onClick={event => {
             if (event.target === event.currentTarget) onOpenChange(false);
           }}
         />
         <Drawer.Content
-          className={`fixed bottom-0 left-0 right-0 z-modal flex flex-col rounded-t-3xl border-t border-tea-border outline-none focus:outline-none${full ? ' bottom-sheet-full' : ''}${className ? ` ${className}` : ''}`}
+          className={`fixed bottom-0 left-0 right-0 ${layer} flex flex-col rounded-t-3xl border-t border-tea-border outline-none focus:outline-none${full ? ' bottom-sheet-full' : ''}${className ? ` ${className}` : ''}`}
           style={{
             maxHeight,
             background: 'rgb(var(--tea-bg-rgb) / 0.92)',

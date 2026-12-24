@@ -64,7 +64,7 @@ export function AlcoveAboutSection({
   }
 
   return (
-    <section aria-label={label} className={onPage ? 'mt-10 lg:mt-12' : undefined}>
+    <section aria-label={label} className={onPage ? 'mt-10 lg:mt-12' : 'mt-4'}>
       <div className="px-5">
         {/* Teaser first: the user-entered one-liner, shown only when present. */}
         {teaser && (

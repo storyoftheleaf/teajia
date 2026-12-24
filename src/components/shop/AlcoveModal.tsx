@@ -1,7 +1,15 @@
 import React from 'react';
 import { AlcoveCard } from './AlcoveCard';
+import { TeawareProductContent } from './TeawareProductContent';
 import { AlcoveCarouselShell, AlcoveCloseButton } from './alcove/AlcoveCarouselShell';
 import type { InventoryItem } from '../../types';
+
+function CollectionCard(props: React.ComponentProps<typeof AlcoveCard>) {
+  if (props.item.category === 'ware' && props.linkFooter === undefined) {
+    return <TeawareProductContent item={props.item} onAddToCart={props.onAddToCart} layout="card" />;
+  }
+  return <AlcoveCard {...props} />;
+}
 
 interface AlcoveModalProps {
   item: InventoryItem | null;
@@ -44,7 +52,7 @@ export const AlcoveModal: React.FC<AlcoveModalProps> = ({
     onItemChange={onItemChange}
     ariaLabelledBy={item ? `alcove-title-${item.id}` : undefined}
     slotStyle={{ width: '100%', height: '100%' }}
-    renderPeek={(peeked) => <AlcoveCard item={peeked} onClose={() => {}} linkFooter={linkFooter ? null : undefined} />}
+    renderPeek={(peeked) => <CollectionCard key={peeked.id} item={peeked} onClose={() => {}} linkFooter={linkFooter ? null : undefined} />}
     renderCard={(focused) => (
       <>
         {/* On desktop, constrain size. On mobile (<lg), leave just enough
@@ -74,7 +82,8 @@ export const AlcoveModal: React.FC<AlcoveModalProps> = ({
           }
         `}</style>
         <div data-alcove-card-wrapper className="relative w-full md:rounded-[3px] overflow-hidden">
-          <AlcoveCard
+          <CollectionCard
+            key={focused.id}
             item={focused}
             onAddToCart={onAddToCart}
             onClose={onClose}

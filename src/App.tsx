@@ -1184,7 +1184,7 @@ const AppContent = () => {
                 <Route path="/collection" element={
                   <ErrorBoundary>
                     <Suspense fallback={<PageOutline />}>
-                      <SharedCollection />
+                      <SharedCollection onAddToCart={handleAddToCart} />
                     </Suspense>
                   </ErrorBoundary>
                 } />

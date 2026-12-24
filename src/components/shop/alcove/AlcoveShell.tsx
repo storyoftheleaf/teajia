@@ -58,6 +58,7 @@ export const AlcoveShell: React.FC<AlcoveShellProps> = ({
   return (
     <div
       className="alcove-shell"
+      data-save-card
       style={{
         ...(alcoveBg ? { ['--alcove-bg' as string]: alcoveBg } : {}),
         ...(warmthRGB ? { ['--alcove-warmth-rgb' as string]: warmthRGB } : {}),
@@ -80,6 +81,8 @@ export const AlcoveShell: React.FC<AlcoveShellProps> = ({
         {children}
       </div>
 
+      {/* Keep the next action inside the card, clear of the amount and Add button. */}
+      <div data-save-slot className="relative shrink-0 px-4 empty:hidden" />
       {commerceFooter}
 
       {/* Fade indicator at the bottom of the scrollable area, above pinned commerce. */}
