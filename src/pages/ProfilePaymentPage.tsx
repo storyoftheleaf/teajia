@@ -82,7 +82,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
-  const { keep: keepInvoice, notKept } = useInvoiceKeep({
+  const { keep: keepInvoice, notKept, retryKeep } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
   });
@@ -328,7 +328,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
-              <p className="label-caps text-tea-gold" data-testid="pay-sheet-invoice">
+              <p className="label-caps min-w-0 text-pretty break-words text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
             )}
@@ -346,7 +346,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+            <h1 className="min-w-0 text-balance break-words font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
               {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
             </h1>
             {!access.viewer.signed_in && (
@@ -378,7 +378,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ) : undefined}
             discount={access.invoice?.discount ?? null}
             sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
-          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
+          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} retryKeep={retryKeep} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>

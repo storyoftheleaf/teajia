@@ -1,6 +1,9 @@
 import { pendingFavorites } from '../../lib/favoriteEdits';
 import { Button } from '../shared/Button';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ApiError, isTransientApiError } from '../../lib/api';
+import { useLinkCopy } from '../../hooks/useLinkCopy';
+import { ManualCopyLink } from '../shared/ManualCopyLink';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Check, Copy } from 'lucide-react';
@@ -59,14 +62,22 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   kept: boolean;
   lines: readonly PayLinkTeaLine[];
   yoursToSend?: boolean;
-}): { keep: () => void; notKept: string | null } {
+}) {
   const [search, setSearch] = useSearchParams();
-  const [notKept, setNotKept] = useState<string | null>(null);
+  const userId = useAppStore(state => state.activeUserId);
+  const accountId = useAppStore(state => state.activeAccountId);
+  const scope = useMemo(() => ({ slug, token, userId, accountId }), [slug, token, userId, accountId]);
+  const [notice, setNotice] = useState<{
+    scope: typeof scope;
+    text: string;
+    failed?: boolean;
+    retry?: readonly string[];
+  } | null>(null);
   const queryClient = useQueryClient();
-  const busy = useRef(false);
-  const keep = (requestedTea?: string | null) => {
-    if (!token || !signedIn || yoursToSend || busy.current) return;
-    const { activeUserId: userId, activeAccountId: accountId, favoriteTeas: beforeKeep } = useAppStore.getState();
+  const busy = useRef<typeof scope | null>(null);
+  const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => {
+    if (!token || !signedIn || yoursToSend || busy.current === scope) return;
+    const beforeKeep = [...new Set([...preserve, ...useAppStore.getState().favoriteTeas])];
     const saveTea = () => {
       const current = useAppStore.getState();
       if (userId && current.activeUserId === userId && current.activeAccountId === accountId && requestedTea
@@ -75,33 +86,44 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
       }
     };
     if (kept) { saveTea(); return; }
-    busy.current = true;
+    busy.current = scope;
+    setNotice(null);
     void keepPayInvoice(slug, token)
       .then(result => {
         const current = useAppStore.getState();
-        if (!userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
+        if (busy.current !== scope || !userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
         // Keeping the invoice grants receipt access. Queue its teas through the same
         // table-scoped save as the shop, respecting removals while the reply was in flight.
         const handled = new Set([...beforeKeep, ...current.favoriteTeas, ...pendingFavorites({ userId, accountId }).map(edit => edit.id)]);
         for (const tea of result.teas) {
           if (!handled.has(tea.product_id)) current.setFavoriteTea(tea.product_id, true);
         }
-        setNotKept(result.not_kept.length ? notKeptLine(result.not_kept) : null);
+        if (result.not_kept.length) setNotice({ scope, text: notKeptLine(result.not_kept) });
         // A new account with no name took the first name on the invoice: greet them by it now.
         const person = useAppStore.getState().authUser;
         if (result.name && person && !person.name) useAppStore.getState().setAuthUser({ ...person, name: result.name });
         void queryClient.invalidateQueries({ queryKey: ['me', 'bought-teas'] });
         void queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] });
       })
-      // Nothing to show: the save itself held, and the next save tries again.
-      .catch(() => undefined)
-      .finally(() => { busy.current = false; });
+      .catch(error => {
+        if (busy.current !== scope) return;
+        // A forwarded link must never disclose who owns the invoice. Only a
+        // temporary interruption can be retried, separately from the tea save.
+        const retry = isTransientApiError(error) || (error instanceof ApiError && error.status === 409 && error.data?.retryable !== false
+          && error.message === 'This invoice is being updated. Try again in a moment.');
+        setNotice({
+          scope, failed: true,
+          text: retry ? 'We couldn’t confirm the invoice was saved.' : 'This invoice wasn’t added to your account.',
+          retry: retry ? beforeKeep : undefined,
+        });
+      })
+      .finally(() => { if (busy.current === scope) busy.current = null; });
   };
   // Back from joining with the marker: finish the keep, once.
-  const finished = useRef(false);
+  const finished = useRef<typeof scope | null>(null);
   useEffect(() => {
-    if (finished.current || !signedIn || search.get(KEEP_PARAM) !== '1') return;
-    finished.current = true;
+    if (finished.current === scope || !signedIn || search.get(KEEP_PARAM) !== '1') return;
+    finished.current = scope;
     const next = new URLSearchParams(search);
     const requestedTea = next.get(KEEP_TEA_PARAM);
     next.delete(KEEP_PARAM);
@@ -109,8 +131,9 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     setSearch(next, { replace: true });
     keep(requestedTea);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signedIn, search]);
-  return { keep, notKept };
+  }, [signedIn, search, scope]);
+  const shown = notice?.scope === scope && signedIn && !yoursToSend && !(kept && notice.failed) ? notice : null;
+  return { keep, notKept: shown?.text ?? null, retryKeep: shown?.retry ? () => keep(null, shown.retry) : undefined };
 }
 
 /** The one plain line for a line that has no tea behind it to keep. */
@@ -122,7 +145,8 @@ export function notKeptLine(names: readonly string[]): string {
  * The one line under the invoice's total: where her teas live once kept and
  * the collection they came from.
  */
-export function PayInvoiceAfter({ kept, collection, notKept = null }: {
+export function PayInvoiceAfter({ kept, collection, notKept = null, retryKeep }: {
+  retryKeep?: () => void;
   kept: boolean;
   /** A line that could not be kept, in one plain sentence. */
   notKept?: string | null;
@@ -132,12 +156,17 @@ export function PayInvoiceAfter({ kept, collection, notKept = null }: {
   const quiet = 'tap-target inline-flex items-center gap-1 font-sans text-ui-12 text-tea-text-sec hover:text-tea-text';
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:px-6" data-testid="pay-after">
-      {notKept && <p className="basis-full font-body text-ui-13 text-tea-text-sec" data-testid="pay-not-kept">{notKept}</p>}
-      {kept ? (
+      {notKept && (
+        <div className="flex basis-full flex-wrap items-center justify-between gap-2">
+          <p role="status" className="min-w-0 text-pretty break-words font-body text-ui-13 text-tea-text-sec" data-testid="pay-not-kept">{notKept}</p>
+          {retryKeep && <Button type="button" variant="secondary" className="tap-target" onClick={retryKeep}>Retry saving invoice</Button>}
+        </div>
+      )}
+      {kept && (
         <Link to="/shop?bought=1" className={quiet} data-testid="pay-your-teas">Your teas <ArrowRight size={12} /></Link>
-      ) : <span />}
+      )}
       {collection && (
-        <Link to={collection.path} className={quiet} data-testid="pay-collection-link">See {collection.title} <ArrowRight size={12} /></Link>
+        <Link to={collection.path} className={`${quiet} ml-auto`} data-testid="pay-collection-link">See {collection.title} <ArrowRight size={12} /></Link>
       )}
     </div>
   );
@@ -155,19 +184,16 @@ export function invoiceLinkToSend(location: Pick<Location, 'href' | 'origin' | '
  * the reference it asks for (Adrian, 2026-11-27).
  */
 export function PayInvoiceSend() {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(invoiceLinkToSend(window.location));
-      setCopied(true);
-    } catch { /* the address bar still has it */ }
-  };
+  const url = invoiceLinkToSend(window.location);
+  const { copy, copiedUrl, manualUrl } = useLinkCopy();
+  const copied = copiedUrl === url;
   return (
     <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-tea-border pt-2" data-testid="pay-yours-to-send">
       <span className="font-body text-ui-14 text-tea-text">This is your invoice to send.</span>
-      <Button variant="plain" type="button" onClick={copy} className="btn-secondary tap-target shrink-0">
+      <Button variant="secondary" type="button" onClick={() => void copy(url)} className="tap-target shrink-0">
         {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Link copied' : 'Copy the link'}
       </Button>
+      {manualUrl === url && <ManualCopyLink url={url} privateLink />}
     </div>
   );
 }
