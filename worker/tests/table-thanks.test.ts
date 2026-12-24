@@ -196,14 +196,14 @@ describe('the host’s yes, and the link', () => {
 
   it('shows a tea a pourer brought without their price or number', async () => {
     db.sqlite.prepare(`INSERT INTO gathering_pourers (id, event_id, event_account_id, token, invited_by_user_id, invited_name, status, whatsapp)
-      VALUES ('p', 't', 'cy-home', 'token-p', 'cy', 'Dewi', 'yes', '+62899000111')`).run();
+      VALUES ('p', 't', 'cy-home', 'token-p', 'cy', 'Dewi Lestari', 'yes', '+62899000111')`).run();
     db.sqlite.prepare(`INSERT INTO gathering_pourer_teas (id, pourer_id, event_id, name, offered, price_amount, price_currency, price_grams)
       VALUES ('pt', 'p', 't', 'Dewi’s white', 1, 90, 'USD', 50)`).run();
     await save(said);
     const link = (await open(true)).body.link;
     const { body } = await read(await call(`/api/thanks/${code(link)}`));
     expect(body.teas.at(-1)).toMatchObject({ name: 'Dewi’s white', by: 'Dewi' });
-    expect(JSON.stringify(body)).not.toMatch(/62899|"ask"|"price"/);
+    expect(JSON.stringify(body)).not.toMatch(/Lestari|62899|"ask"|"price"/);
   });
 
   it('shows the host’s photographs only while the link is open, and a removed one is gone', async () => {

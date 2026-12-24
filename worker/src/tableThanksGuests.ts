@@ -4,6 +4,7 @@
 // row whose id their own device holds and nobody else is told. The host reads
 // who would come again and says which photographs show. The site sends nothing.
 import { readGuestPhone } from './hostTableGuests';
+import { firstName } from './sitTablePhotos';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
 
 type TableRef = { id: string; account_id: string };
@@ -19,7 +20,6 @@ export const TABLE_GUEST_PHOTOS_MAX = 60;
 export type ThanksGuest = { id: string; user_id: string | null; name: string | null; phone: string | null; come_again: number; kept_at: string | null };
 const COLUMNS = 'id, user_id, name, phone, come_again, kept_at';
 export const newSecret = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
-const firstName = (name: string | null | undefined) => name?.trim().split(/\s+/)[0] || null;
 
 /**
  * The guest asking: by account when signed in, else by the id on their device.
@@ -70,36 +70,39 @@ export function readThanksGuestChange(body: unknown): ThanksGuestChange | Refusa
 
 /** Save what the guest said. A guest who signs in takes the row their device made with them. */
 export async function saveThanksGuest(
-  db: D1Database, table: TableRef, who: { userId: string | null; name?: string | null; guestId: string | null }, change: ThanksGuestChange,
+  db: D1Database, table: TableRef, who: { userId: string | null; name?: string | null; guestId: string | null }, change: ThanksGuestChange, again = true,
 ): Promise<ThanksGuest | Refusal> {
   if (change.keep && !who.userId) return refuse(401, 'table_thanks_sign_in', 'Sign in to keep this table.');
   const known = await findThanksGuest(db, table, who);
-  const name = change.name ?? known?.name ?? (who.name?.trim() || null);
-  const phone = change.phone ?? known?.phone ?? null;
+  const accountName = who.name?.trim() || null;
   // The host writes to them himself, so a yes needs a name and a number to write to.
-  if (change.come_again && (!name || !phone)) return refuse(400, 'table_thanks_reach', 'Leave your name and WhatsApp number, so your host can write to you.');
-  if (change.name !== undefined || change.phone !== undefined || change.come_again !== undefined || change.keep || known) {
-    const id = known?.id ?? newSecret();
-    const comeAgain = change.come_again === undefined ? null : change.come_again ? 1 : 0;
-    const saved = known
-      ? await db.prepare(
-        `UPDATE table_thanks_guests SET user_id = COALESCE(user_id, ?), name = ?, phone = ?, come_again = COALESCE(?, come_again),
-                kept_at = COALESCE(kept_at, CASE WHEN ? THEN datetime('now') END), updated_at = datetime('now')
-          WHERE id = ? AND event_id = ?`,
-      ).bind(who.userId, name, phone, comeAgain, change.keep ? 1 : 0, id, table.id).run()
-      : await db.prepare(
-        `INSERT OR IGNORE INTO table_thanks_guests (id, event_id, account_id, user_id, name, phone, come_again, kept_at)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 0), CASE WHEN ?8 THEN datetime('now') END
-          WHERE (SELECT COUNT(*) FROM table_thanks_guests WHERE event_id = ?2) < ${THANKS_GUESTS_MAX}`,
-      ).bind(id, table.id, table.account_id, who.userId, name, phone, comeAgain, change.keep ? 1 : 0).run();
-    // Nothing inserted: a second tap that raced the first finds the row it made; otherwise the table is full.
-    if (!saved.meta?.changes && !(who.userId && await findThanksGuest(db, table, who))) {
-      return refuse(409, 'table_thanks_full', 'This page cannot take any more names. Write to your host.');
-    }
+  if (change.come_again && (!(change.name ?? known?.name ?? accountName) || !(change.phone ?? known?.phone))) {
+    return refuse(400, 'table_thanks_reach', 'Leave your name and WhatsApp number, so your host can write to you.');
+  }
+  if (!known && change.name === undefined && change.phone === undefined && change.come_again === undefined && !change.keep) {
+    return refuse(400, 'table_thanks_guest', 'Nothing to save.');
+  }
+  const id = known?.id ?? newSecret();
+  const comeAgain = change.come_again === undefined ? null : change.come_again ? 1 : 0;
+  // Only what this request says is written over what is there, so two taps at once both stay.
+  const saved = known
+    ? await db.prepare(
+      `UPDATE OR IGNORE table_thanks_guests SET user_id = COALESCE(user_id, ?1), name = COALESCE(?2, name, ?3), phone = COALESCE(?4, phone),
+              come_again = COALESCE(?5, come_again), kept_at = COALESCE(kept_at, CASE WHEN ?6 THEN datetime('now') END), updated_at = datetime('now')
+        WHERE id = ?7 AND event_id = ?8 AND (user_id IS NULL OR user_id = ?1)`,
+    ).bind(who.userId, change.name ?? null, accountName, change.phone ?? null, comeAgain, change.keep ? 1 : 0, id, table.id).run()
+    : await db.prepare(
+      `INSERT OR IGNORE INTO table_thanks_guests (id, event_id, account_id, user_id, name, phone, come_again, kept_at)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 0), CASE WHEN ?8 THEN datetime('now') END
+        WHERE (SELECT COUNT(*) FROM table_thanks_guests WHERE event_id = ?2) < ${THANKS_GUESTS_MAX}`,
+    ).bind(id, table.id, table.account_id, who.userId, change.name ?? accountName, change.phone ?? null, comeAgain, change.keep ? 1 : 0).run();
+  if (saved.meta?.changes) {
     const guest = await findThanksGuest(db, table, { userId: who.userId, guestId: id });
     if (guest) return guest;
   }
-  return refuse(400, 'table_thanks_guest', 'Nothing to save.');
+  // Nothing written: another request from this guest got there first, so save onto the row it made. Otherwise the table is full.
+  if (again) return saveThanksGuest(db, table, who, change, false);
+  return refuse(409, 'table_thanks_full', 'This page cannot take any more names. Write to your host.');
 }
 
 // ── The host's side ─────────────────────────────────────────────────────────
@@ -119,7 +122,7 @@ export async function offeredPhotos(db: D1Database, table: TableRef, photoPath: 
     `SELECT p.id, p.shown_at, p.may_post, g.name FROM table_photos p JOIN table_thanks_guests g ON g.id = p.guest_id
       WHERE p.event_id = ? AND p.account_id = ? ORDER BY p.position, p.created_at, p.id`,
   ).bind(table.id, table.account_id).all<{ id: string; shown_at: string | null; may_post: number; name: string | null }>();
-  return results.map(row => ({ id: row.id, src: photoPath(row.id), by: firstName(row.name), shown: Boolean(row.shown_at), may_post: row.may_post === 1 }));
+  return results.map(row => ({ id: row.id, src: photoPath(row.id), by: firstName(row.name) || null, shown: Boolean(row.shown_at), may_post: row.may_post === 1 }));
 }
 
 // ── Their account ───────────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 // "Did you like this one?" The evening's teas, one open at a time: buy it
 // while the taste is still there, or taste it if it is already at home
 // (Adrian, 2026-12-24).
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { PublicSessionTea } from '../../../shared/sessionTea';
 import type { InventoryItem } from '../../types';
@@ -13,6 +13,7 @@ import { boughtAmount, useMyBoughtTeas } from '../../lib/myBoughtTeas';
 import { rememberOrderVia } from '../../lib/orderVia';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { useAppStore } from '../../lib/store';
+import { holdTea, takeHeldTeas } from '../../lib/tableThanks';
 import { Button } from '../shared/Button';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
 import { quickAmounts, TeaAmountTiles } from '../shop/TeaAmountTiles';
@@ -49,6 +50,10 @@ export function ThanksTeaPath({ teas, thanksRef, onAddToCart, onTouched, preview
   const bought = useMyBoughtTeas(!preview);
   const { openId, open, close } = useOpenLinkTea();
   const signedIn = useAppStore(state => Boolean(state.activeUserId));
+  const keepTea = useAppStore(state => state.setFavoriteTea);
+  useEffect(() => {
+    if (signedIn && !preview) takeHeldTeas().forEach(id => keepTea(id, true));
+  }, [signedIn, preview, keepTea]);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   // A tasting is kept in an account, so signed out the account comes first and brings them back to this tasting.
@@ -118,7 +123,12 @@ function OpenTea({ item, atHome, preview, onHave, onTaste, onAdd }: {
   const [grams, setGrams] = useState<number | null>(null);
   const [more, setMore] = useState(false);
   const kept = useAppStore(state => state.favoriteTeas.includes(item.id));
-  const toggleKept = useAppStore(state => state.toggleFavoriteTea);
+  const setKept = useAppStore(state => state.setFavoriteTea);
+  const signedIn = useAppStore(state => Boolean(state.activeUserId));
+  const keep = () => {
+    setKept(item.id, !kept);
+    if (!signedIn) holdTea(item.id, !kept);
+  };
   const quick = quickAmounts(item);
   const buying = quick.length > 0 && (!atHome || more);
   const take = () => {
@@ -138,7 +148,7 @@ function OpenTea({ item, atHome, preview, onHave, onTaste, onAdd }: {
       )}
       {!atHome && quick.length === 0 && <p className={T.body}>None left just now.</p>}
       <div className="grid grid-cols-2 gap-2">
-        <Button type="button" variant="quiet" className="tap-target" aria-pressed={kept} onClick={() => { if (!preview) toggleKept(item.id); }}>{kept ? 'Kept' : 'Keep for later'}</Button>
+        <Button type="button" variant="quiet" className="tap-target" aria-pressed={kept} onClick={preview ? undefined : keep}>{kept ? 'Kept' : 'Keep for later'}</Button>
         {!atHome ? <Button type="button" variant="quiet" className="tap-target" onClick={preview ? undefined : onHave}>I have it</Button>
           : quick.length > 0 && !more && <Button type="button" variant="quiet" className="tap-target" onClick={() => setMore(true)}>I’d like more</Button>}
       </div>

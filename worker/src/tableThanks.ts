@@ -23,6 +23,7 @@ import { privatePhotoResponse, readPrivatePhotoUpload, servePrivatePhotoObject, 
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
 import { sitDoors } from './sitDoors';
+import { firstName } from './sitTablePhotos';
 import {
   findThanksGuest, GUEST_PHOTOS_MAX, newSecret, offeredPhotos, readThanksGuestChange, saveThanksGuest, TABLE_GUEST_PHOTOS_MAX,
   thanksGuestView, whoWouldComeAgain,
@@ -304,8 +305,6 @@ const photosOf = async (db: D1Database, event: { id: string; account_id: string 
     WHERE p.event_id = ? AND p.account_id = ? AND ${SHOWN} ORDER BY p.guest_id IS NOT NULL, p.position, p.created_at, p.id`,
 ).bind(event.id, event.account_id).all<Photo & { by_name: string | null; guest_id: string | null }>()).results;
 
-const first = (name: string | null | undefined) => name?.trim().split(/\s+/)[0] || null;
-
 /**
  * What guests see: the table, the host's words, teas, photographs and where it
  * leads. Never who else came. A pourer's price and WhatsApp number are for the
@@ -332,9 +331,10 @@ async function thanksBody(db: D1Database, readPublic: PublicProductReader, event
   return {
     title: row?.title ?? '', date: row?.event_date ?? '', timezone: row?.timezone ?? null, note: row?.note ?? null,
     // Signed as the host signs: a first name.
-    from: first(doors.host?.name ?? row?.host_name),
-    teas: [...teas, ...brought.map(({ ask: _ask, price: _price, ...tea }) => tea)],
-    photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id), ...(photo.guest_id && first(photo.by_name) ? { by: first(photo.by_name) } : {}) })),
+    from: firstName(doors.host?.name ?? row?.host_name) || null,
+    // Anyone holding the link reads this, so whoever brought a tea is a first name too.
+    teas: [...teas, ...brought.map(({ ask: _ask, price: _price, by, ...tea }) => ({ ...tea, ...(firstName(by) ? { by: firstName(by) } : {}) }))],
+    photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id), ...(photo.guest_id && firstName(photo.by_name) ? { by: firstName(photo.by_name) } : {}) })),
     reading: reading ? { slug: reading.slug, title: reading.title } : null, playlist_url: row?.playlist_url ?? null,
     thanks_ref: ref, ...doors,
   };

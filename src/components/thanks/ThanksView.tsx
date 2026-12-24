@@ -5,6 +5,7 @@
 // same view over before saying yes (`preview`), where nothing is saved.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { sessionInstant } from '../../../shared/sessionEnd';
 import type { InventoryItem } from '../../types';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { API_URL } from '../../lib/api';
@@ -22,10 +23,11 @@ import { ThanksPhotos } from './ThanksPhotos';
 import { ThanksTeaPath, type AddToCart } from './ThanksTeaPath';
 
 export function thanksDay(date: string, timezone: string | null): string {
-  const at = new Date(date);
-  if (Number.isNaN(at.getTime())) return '';
+  // A time stored without an offset is the table's own wall clock (shared/sessionEnd.ts), never the viewer's.
+  const at = sessionInstant(date, timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone)?.at;
+  if (at === undefined) return '';
   const words = (timeZone?: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone }).format(at).replace(',', '');
-  try { return words(date.length === 10 ? 'UTC' : timezone ?? undefined); } catch { return words(); }
+  try { return words(timezone ?? undefined); } catch { return words(); }
 }
 
 export interface ThanksActions {

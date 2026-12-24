@@ -74,6 +74,26 @@ export const thanksGuestApi = {
   removePhoto: (code: string, id: string) => asGuest(code, `/photos/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };
 
+// A tea kept here before there is an account waits on the device, and goes into
+// the account the first time they are back signed in (the account's own list
+// otherwise takes the place of what the device held).
+const HELD_TEAS = 'teajia-thanks-teas';
+export function heldTeas(): string[] {
+  try {
+    const held: unknown = JSON.parse(localStorage.getItem(HELD_TEAS) ?? '[]');
+    return Array.isArray(held) ? held.filter((id): id is string => typeof id === 'string') : [];
+  } catch { return []; }
+}
+export function holdTea(id: string, kept: boolean): void {
+  const rest = heldTeas().filter(other => other !== id);
+  try { localStorage.setItem(HELD_TEAS, JSON.stringify(kept ? [...rest, id] : rest)); } catch { /* storage off: this visit only */ }
+}
+export function takeHeldTeas(): string[] {
+  const held = heldTeas();
+  try { localStorage.removeItem(HELD_TEAS); } catch { /* nothing was held */ }
+  return held;
+}
+
 const own = (tableId: string) => `${API_URL}/api/me/tables/${encodeURIComponent(tableId)}/thanks`;
 export const hostThanksKey = (tableId: string) => ['host-table-thanks', tableId] as const;
 export const hostThanksApi = {
