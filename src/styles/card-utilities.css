@@ -3364,8 +3364,9 @@ input[type="number"]::-webkit-outer-spin-button {
   html:has(.bottom-nav-bar), .scroll-pb-nav {
     scroll-padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-4));
   }
-  /* Keep the label above a focused form field in view when tabbing back. */
-  html:has(.bottom-nav-bar):has(main form input:focus-visible) {
+  /* Keep the label above an account field in view. The clearance must stay
+     constant as focus leaves the input or WebKit can hide the Google link. */
+  html:has(.bottom-nav-bar):has(main .auth-page) {
     scroll-padding-top: calc(var(--status-strip-h) + var(--space-8));
   }
 }

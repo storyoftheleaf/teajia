@@ -27,13 +27,23 @@ for (const [path, first, next] of [
     await page.goto(path);
     const field = page.locator('#' + first);
     const label = page.locator(`label[for="${first}"]`);
-    await page.locator('#' + next).focus();
+    await expect(field).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    // The previous input is still on screen but its label has just scrolled out.
-    await field.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top, behavior: 'instant' }));
-    await page.keyboard.press('Shift+Tab');
-    await expect(field).toBeFocused();
-    await expect(label).toBeInViewport({ ratio: 0.99 });
+    for (const [width, height] of [[568, 320], [320, 400]]) {
+      await page.setViewportSize({ width, height });
+      await page.locator('#' + next).focus();
+      // The previous input is still on screen but its label has just scrolled out.
+      await field.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top, behavior: 'instant' }));
+      await page.keyboard.press('Shift+Tab');
+      await expect(field).toBeFocused();
+      await expect(label).toBeInViewport({ ratio: 0.99 });
+      if (path === '/signin') {
+        await page.keyboard.press('Shift+Tab');
+        const google = page.getByTestId('google-door');
+        await expect(google).toBeFocused();
+        await expect(google).toBeInViewport({ ratio: 0.99 });
+      }
+    }
   });
 }
 

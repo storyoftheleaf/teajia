@@ -123,7 +123,7 @@ export default function SignUpPage() {
 
   if (pendingSignup && !isEditingSignup) {
     return (
-      <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap-lg">
+      <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap-lg auth-page">
         <div className="text-center mb-8">
           <p className="label-caps text-tea-gold mb-2">One last step</p>
           <h1 className="h2">Check your email</h1>
@@ -183,7 +183,7 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className={`max-w-md mx-auto px-4 ${keeping ? 'pt-4 sm:pt-10' : 'pt-6 sm:pt-12'} pb-nav-gap-lg`}>
+    <div className={`max-w-md mx-auto px-4 ${keeping ? 'pt-4 sm:pt-10' : 'pt-6 sm:pt-12'} pb-nav-gap-lg auth-page`}>
       {keeping ? (
         <KeepTeaserHead keeping={keeping} />
       ) : (

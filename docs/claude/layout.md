@@ -6,6 +6,7 @@
   | Class | When to use |
   |---|---|
   | `pb-nav` | Scrollable page content — flush clearance |
+  | `auth-page` | Keep the top clearance stable for account field labels and the Google link while tabbing back on a phone. |
   | `scroll-pb-nav` | Keep keyboard focus above the bottom bar in an independent scroll container. Pair with `pb-nav`. The document already gets this clearance. |
   | `pb-nav-gap` | Scrollable page content — 1rem gap above nav |
   | `pb-nav-gap-lg` | Scrollable page content — 2rem gap above nav |
