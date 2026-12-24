@@ -89,16 +89,12 @@ const json = (body: unknown) => ({ status: 200, contentType: 'application/json',
  *
  * The payment page is the only route here that pulls in the QR code library, so
  * the first visit in a fresh run can arrive while Vite is still optimising it.
- * The import fails once and the error boundary catches it. That is a dev-server
- * artifact and not a thing a customer can meet: production chunks are built and
- * content-hashed ahead of time, and the separate stale-chunk behaviour has its
- * own spec. One reload, once, and only for that specific message, so a genuine
- * crash still fails the test rather than being retried away.
+ * Retry a page download failure once in this fixture. A rendering error
+ * still fails immediately. The separate stale-build spec checks recovery.
  */
 async function goto(page: Page, route: string) {
   await page.goto(route, { waitUntil: 'domcontentloaded' });
-  const body = await page.locator('body').innerText().catch(() => '');
-  if (body.includes('Failed to fetch dynamically imported module')) {
+  if (await page.getByTestId('page-load-error').isVisible()) {
     await page.reload({ waitUntil: 'domcontentloaded' });
   }
   // A route reached for the first time in a run is compiled on demand, which

@@ -51,6 +51,49 @@ it('refreshes only failed local build modules, once, on explicit recovery', asyn
   expect(reload).toHaveBeenCalledOnce();
 });
 
+it('also collects route preloads that failed before the app started', async () => {
+  const { watchFailedModules, recoverAndReload } = await import('./recoverFromChunkError');
+  const fetch = vi.fn(async (_path: string) => new Response(null));
+  vi.stubGlobal('fetch', fetch);
+  const addEventListener = vi.fn();
+  vi.stubGlobal('window', { location: { reload, origin }, addEventListener });
+  const early = new Link(origin + file);
+  vi.stubGlobal('document', { head: {
+    querySelectorAll: (query: string) => query === 'link[data-preload-failed]' ? [early, new Link(origin + file + '?private')] : [],
+  } });
+  watchFailedModules();
+  expect(addEventListener).toHaveBeenCalledWith('error', expect.any(Function), true);
+  const listener = addEventListener.mock.calls[0][1];
+  listener({ target: new Link(origin + '/assets/Shop-DwAoxKp8.js') });
+  expect(fetch).not.toHaveBeenCalled();
+  await recoverAndReload();
+  expect(fetch.mock.calls.map(([path]) => path)).toEqual([file, '/assets/Shop-DwAoxKp8.js']);
+  expect(reload).toHaveBeenCalledOnce();
+});
+
+it('keeps the current screen if offline at the tap or when the refresh finishes', async () => {
+  const { rememberFailedModule, recoverAndReload } = await import('./recoverFromChunkError');
+  const connection = { onLine: false };
+  vi.stubGlobal('navigator', connection);
+  const fetch = vi.fn(async () => {
+    connection.onLine = false;
+    return new Response(null);
+  });
+  vi.stubGlobal('fetch', fetch);
+  rememberFailedModule({ target: new Link(origin + file) } as unknown as Event);
+  await recoverAndReload();
+  expect(fetch).not.toHaveBeenCalled();
+  expect(reload).not.toHaveBeenCalled();
+  connection.onLine = true;
+  await recoverAndReload();
+  expect(fetch).toHaveBeenCalledOnce();
+  expect(reload).not.toHaveBeenCalled();
+  connection.onLine = true;
+  fetch.mockResolvedValueOnce(new Response(null));
+  await recoverAndReload();
+  expect(reload).toHaveBeenCalledOnce();
+});
+
 it('keeps the most recent failed modules when a connection drops during many preloads', async () => {
   const { rememberFailedModule, recoverAndReload } = await import('./recoverFromChunkError');
   const fetch = vi.fn(async (_path: string) => new Response(null, { status: 404 }));
