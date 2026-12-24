@@ -16,7 +16,7 @@ import { isoCurrencyCode } from '../../lib/currency';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { Button } from './Button';
 import { Icons } from '../Icons';
-import { CartItemRow } from './CartItem';
+import { CartItemRow, type CartRowFocus } from './CartItem';
 import { api, ApiError, getTokenClaims } from '../../lib/api';
 import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
@@ -201,10 +201,12 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
   const [repricedIds, setRepricedIds] = useState<string[]>([]);
   useEffect(() => {
-    if (!catalogue) return;
+    // A refresh must not replace the submitted basket while we await the
+    // receipt. On failure, apply the new prices before the buyer retries.
+    if (!catalogue || saving.current || isPersisting) return;
     const moved = repricePublicCart(catalogue);
     if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
-  }, [catalogue, repricePublicCart]);
+  }, [catalogue, repricePublicCart, isPersisting]);
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
@@ -282,14 +284,19 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   }, [details, detailKey]);
 
   useEffect(() => {
-    if (!undoItem || undoFocused) return;
+    if (!undoItem || undoFocused || isPersisting) return;
     const timeout = setTimeout(() => setUndoItem(null), 10000);
     return () => clearTimeout(timeout);
-  }, [undoItem, undoFocused]);
+  }, [undoItem, undoFocused, isPersisting]);
 
   useEffect(() => {
-    // A disabled submit button loses focus while the request is pending.
-    if (isOpen && checkoutError && !isPersisting && document.activeElement === document.body) {
+    if (!isOpen) return;
+    // The form and submit button are disabled during a save. Keep the
+    // keyboard in the panel without moving it off another active control.
+    const current = document.activeElement;
+    if (isPersisting && current === document.body) {
+      titleRef.current?.focus({ preventScroll: true });
+    } else if (checkoutError && !isPersisting && (current === document.body || current === titleRef.current)) {
       submitRef.current?.focus({ preventScroll: true });
     }
   }, [isOpen, checkoutError, isPersisting]);
@@ -322,13 +329,18 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
 
   // A change of pack size can remount a row or merge it with another pack.
   // Follow the resulting line, unless the reader already moved elsewhere.
-  const focusPack = (item: PublicCartItem, grams: number) => {
+  const focusPack = (item: PublicCartItem, grams: number, focus: CartRowFocus = 'selected') => {
     const key = cartLineKey(item.id, grams);
     requestAnimationFrame(() => {
       if (document.activeElement !== document.body) return;
       const row = formRef.current?.querySelector(`[data-cart-line="${CSS.escape(key)}"]`);
-      const selected = row?.querySelector<HTMLElement>('button[aria-pressed="true"], button[aria-expanded="true"]');
-      (selected ?? row?.querySelector<HTMLElement>('h3 a'))?.focus();
+      const selector = {
+        selected: 'button[aria-pressed="true"], button[aria-expanded="true"]',
+        other: 'button[aria-expanded]',
+        firstStep: '.checkout-stepper button:enabled',
+        lastStep: '.checkout-stepper button:enabled:last-of-type',
+      }[focus];
+      (row?.querySelector<HTMLElement>(selector) ?? row?.querySelector<HTMLElement>('h3 a'))?.focus();
     });
   };
 
@@ -611,7 +623,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       </section> : <>
         {undoItem && <div className="flex flex-wrap items-baseline justify-between gap-x-3 mb-2" role="status">
           <span className="min-w-0 break-words font-body text-ui-13 text-tea-text-sec">{undoItem.name} is out of your order.</span>
-          <button ref={undoRef} type="button"
+          <button ref={undoRef} type="button" disabled={isPersisting}
             onFocus={() => setUndoFocused(true)}
             onBlur={() => setUndoFocused(false)}
             onClick={event => {
@@ -632,9 +644,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow
               key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)}
               onRemove={removeItem} onUpdatePacks={onUpdatePacks} onNavigate={onClose}
-              onUpdateQuantity={(key, grams, byKeyboard) => {
+              onUpdateQuantity={(key, grams, focus) => {
                 onUpdateQuantity(key, grams);
-                if (byKeyboard) focusPack(item, grams);
+                if (focus) focusPack(item, grams, focus);
               }}
             />)}</div>
             {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>

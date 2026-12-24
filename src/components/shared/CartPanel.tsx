@@ -96,14 +96,17 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
   // it out of the tab order even while checkout loads or replaces its form.
   useEffect(() => {
     if (!isOpen || !isPublic) return;
-    const root = document.getElementById('root');
-    if (!root || root.inert) return;
-    // Making the page inert blurs the opener before the lazy panel mounts.
+    // The Skip to content link lives outside #root. Restore only elements
+    // this panel disabled, so an underlying overlay keeps its own state.
+    const page = Array.from(document.querySelectorAll<HTMLElement>('body > #root, body > a[href="#main-content"]'))
+      .filter(element => !element.inert);
     const opener = document.activeElement;
-    root.inert = true;
+    for (const element of page) element.inert = true;
     return () => {
-      root.inert = false;
-      if (opener instanceof HTMLElement && root.contains(opener)) opener.focus({ preventScroll: true });
+      for (const element of page) element.inert = false;
+      if (opener instanceof HTMLElement && page.some(element => element.contains(opener))) {
+        opener.focus({ preventScroll: true });
+      }
     };
   }, [isOpen, isPublic]);
 
@@ -163,7 +166,10 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
         tabIndex={-1}
         inert={!isOpen}
         onKeyDown={event => {
-          if (isPublic && event.key === 'Escape' && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+          if (!isPublic || event.defaultPrevented || event.nativeEvent.isComposing) return;
+          // Suspense initially has no controls for the focus trap to cycle.
+          if (event.key === 'Tab' && !event.currentTarget.querySelector('button:enabled')) event.preventDefault();
+          if (event.key === 'Escape') {
             event.preventDefault();
             event.stopPropagation();
             onClose();

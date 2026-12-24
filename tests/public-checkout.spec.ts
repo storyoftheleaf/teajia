@@ -116,6 +116,130 @@ test('a paid guest can open the selling shop’s tea and return to the same priv
 });
 
 test.describe('guest public checkout', () => {
+  for (const failFirst of [false, true]) {
+    test(`a pending checkout keeps focus and freezes undo until ${failFirst ? 'failure' : 'success'}`, async ({ page }) => {
+      const requests = await prepare(page, { whatsapp: false, failFirst });
+      await page.goto('/shop');
+      await page.getByRole('button', { name: 'Choose amount for Moonlight White' }).click();
+      await page.getByRole('dialog', { name: 'Moonlight White' }).getByRole('button', { name: /^100g/ }).click();
+      await openCart(page);
+      const lines = page.getByRole('article', { name: 'Moonlight White' });
+      await expect(lines).toHaveCount(2);
+      await lines.first().getByRole('button', { name: /Remove Moonlight White/ }).click();
+      await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+      await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+      await page.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
+      const undo = page.getByRole('button', { name: 'Put it back' });
+      await expect(undo).toBeEnabled();
+
+      let release!: () => void;
+      const wait = new Promise<void>(resolve => { release = resolve; });
+      await page.route('**/api/inquiries', async route => { await wait; await route.fallback(); });
+      const sent = page.waitForRequest(r => r.method() === 'POST' && new URL(r.url()).pathname === '/api/inquiries');
+      const submit = page.getByRole('button', { name: 'Place order request' });
+      try {
+        await submit.press('Enter');
+        await sent;
+        await expect(undo).toBeDisabled();
+        await expect(page.getByRole('heading', { name: 'Your order', exact: true })).toBeFocused();
+        await page.keyboard.press('Tab');
+        const panel = page.getByRole('dialog', { name: 'Your order' });
+        expect(await panel.evaluate(el => el.contains(document.activeElement))).toBe(true);
+        expect(await savedCart(page)).toMatchObject([{ packGrams: 100 }]);
+      } finally {
+        release();
+      }
+
+      if (failFirst) {
+        await expect(page.getByRole('alert')).toContainText('Could not save');
+        await expect(undo).toBeEnabled();
+        await undo.press('Enter');
+        await expect(lines).toHaveCount(2);
+      } else {
+        const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+        await expect(receipt).toContainText('100g');
+        await expect(undo).toHaveCount(0);
+        expect(await savedCart(page)).toEqual([]);
+      }
+      expect(requests).toHaveLength(1);
+      expect(JSON.parse(requests[0].items_json)).toMatchObject([{ packGrams: 100 }]);
+    });
+  }
+
+  for (const failFirst of [false, true]) {
+    test(`a catalogue arriving during checkout preserves the ${failFirst ? 'retry' : 'receipt'}`, async ({ page }) => {
+      const requests = await prepare(page, {
+        whatsapp: false, failFirst, product: { retail_price_per_gram_usd: 0.25 }, canonicalPrice: 22,
+      });
+      let releaseCatalogue!: () => void;
+      let releaseOrder!: () => void;
+      const catalogue = new Promise<void>(resolve => { releaseCatalogue = resolve; });
+      const order = new Promise<void>(resolve => { releaseOrder = resolve; });
+      await page.route('**/api/products/public*', async route => { await catalogue; await route.fallback(); });
+      await page.route('**/api/inquiries', async route => { await order; await route.fallback(); });
+      const submit = page.getByRole('button', { name: 'Place order request' });
+      try {
+        // Open a saved basket before today's prices are available.
+        await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+        await openCart(page);
+        await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+        await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+        await page.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
+        await page.getByRole('combobox', { name: 'Currency' }).selectOption('USD');
+        const sent = page.waitForRequest('**/api/inquiries');
+        await submit.press('Enter');
+        await sent;
+        const refreshed = page.waitForResponse('**/api/products/public*');
+        releaseCatalogue();
+        await (await refreshed).finished();
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        expect(await savedCart(page)).toMatchObject([{ totalPrice: 16 }]);
+      } finally {
+        releaseCatalogue();
+        releaseOrder();
+      }
+      if (failFirst) {
+        await expect(page.getByRole('alert')).toContainText('Could not save');
+        await expect(page.getByText('The price changed since you added this.')).toBeVisible();
+        await submit.click();
+      }
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('$22');
+      expect(await savedCart(page)).toEqual([]);
+      expect(requests).toHaveLength(failFirst ? 2 : 1);
+      expect(new Set(requests.map(request => request.tracking_token)).size).toBe(1);
+    });
+  }
+
+  test('a changed weight keeps the next or previous keyboard stop and the last pack stays reachable', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    const other = page.getByRole('button', { name: 'A different weight' });
+    const weight = page.getByLabel('Grams per pack');
+    const fewer = page.getByRole('button', { name: /One fewer pack/ });
+    const more = page.getByRole('button', { name: /One more pack/ });
+    await other.press('Enter');
+    await weight.fill('75');
+    await page.keyboard.press('Tab');
+    await expect(fewer).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(fewer).toBeDisabled();
+    await expect(more).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(weight).toBeFocused();
+    await weight.fill('80');
+    await page.keyboard.press('Shift+Tab');
+    await expect(other).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(weight).toBeFocused();
+    await weight.fill('100');
+    await page.keyboard.press('Tab');
+    await expect(more).toBeFocused();
+    expect(await savedCart(page)).toMatchObject([{ packGrams: 100, quantityGrams: 100, packs: 1 }]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
+  });
+
   test('keyboard focus follows a repacked tea through removal and undo', async ({ page }) => {
     await prepare(page);
     await page.goto('/shop');
