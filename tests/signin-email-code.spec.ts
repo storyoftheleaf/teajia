@@ -175,6 +175,28 @@ test('permanent delivery failure hides retry and confirmation failure keeps the 
   await expect(page.getByLabel('Verification code')).toHaveValue('123456');
 });
 
+test('the journey email and all six code boxes fit a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.route('**/api/verify/request', route => route.fulfill({ status: 202, json: { accepted: true } }));
+  await page.goto('/journey');
+  const dialog = page.getByRole('dialog', { name: 'Verify identity' });
+  await dialog.getByLabel('Email address').fill('person-with-a-long-address@example.invalid');
+  await dialog.getByRole('button', { name: 'Send code' }).click();
+  const digits = dialog.getByRole('textbox', { name: /Code digit/ });
+  await expect(digits).toHaveCount(6);
+  await expect(dialog.getByText(/Enter your email/)).toHaveCount(0);
+  await expect.poll(() => digits.evaluateAll(boxes => boxes.every(box => {
+    const r = box.getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth && r.width >= 44;
+  }))).toBe(true);
+  await page.setViewportSize({ width: 568, height: 320 });
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 });
+  await dialog.getByRole('button', { name: 'Change' }).click();
+  await expect(dialog.getByLabel('Email address')).toBeEditable();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
 test('event verification defaults to email and sends the event purpose', async ({ page }) => {
   let requestBody: Record<string, unknown> | undefined;
   let confirmBody: Record<string, unknown> | undefined;
@@ -207,7 +229,7 @@ test('event verification defaults to email and sends the event purpose', async (
   });
 
   await page.goto('/journey');
-  await expect(page.getByLabel('Delivery method: Email')).toBeVisible();
+  await expect(page.getByRole('dialog').getByLabel('Email address')).toBeEditable();
   await page.getByLabel('Email address').fill('guest@example.com');
   const sendCode = page.getByRole('button', { name: 'Send code' });
   await sendCode.scrollIntoViewIfNeeded();
