@@ -137,8 +137,8 @@ function OfferForm({ type, availableGrams, waiting, draft, priceUsd, error, onPr
       <p className="text-ui-13 text-tea-text-sec">Buyers order this pack through your shop and pay you directly.</p>
       {errorLine}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button type="button" variant="secondary" disabled={waiting} onClick={onBack}>Back to details</Button>
-        <Button type="button" disabled={waiting} onClick={() => onPublish(draft, priceUsd)}>{waiting ? 'Publishing…' : 'Publish offer'}</Button>
+        <Button type="button" variant="quiet" disabled={waiting} onClick={onBack}>Back to details</Button>
+        <Button type="button" size="sm" className="ml-auto" disabled={waiting} onClick={() => onPublish(draft, priceUsd)}>{waiting ? 'Publishing…' : 'Publish offer'}</Button>
       </div>
     </div>
   );
@@ -164,8 +164,8 @@ function OfferForm({ type, availableGrams, waiting, draft, priceUsd, error, onPr
       <label className={label}>Broad origin (optional)<input className={field} maxLength={100} value={origin} onChange={event => setOrigin(event.target.value)} /></label>
       {errorLine}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button type="button" variant="secondary" onClick={onCancel} disabled={waiting}>Cancel</Button>
-        <Button type="submit" disabled={!valid || waiting}>{waiting ? 'Checking price…' : 'Preview offer'}</Button>
+        <Button type="button" variant="quiet" onClick={onCancel} disabled={waiting}>Cancel</Button>
+        <Button type="submit" size="sm" className="ml-auto" disabled={!valid || waiting}>{waiting ? 'Checking price…' : 'Preview offer'}</Button>
       </div>
     </form>
   );

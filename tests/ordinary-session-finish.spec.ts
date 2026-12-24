@@ -48,23 +48,32 @@ async function install(page: Page, gather: boolean) {
 }
 
 test('host finishes a closed session and can retry a lost completion response', async ({ page }, testInfo) => {
+  if (testInfo.project.use.isMobile) await page.setViewportSize({ width: 568, height: 320 });
   const writes = await install(page, true);
   await page.goto('/admin/events/ordinary-fixture');
   await expect(page.getByRole('heading', { name: 'Cliff Tea Evening' })).toBeVisible();
   const finish = page.getByRole('button', { name: 'Finish session', exact: true });
   await expect(finish).toHaveCount(0);
   await page.getByRole('button', { name: 'Close RSVP', exact: true }).click();
-  await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+  const closeDialog = page.getByRole('dialog', { name: 'Close RSVPs?' });
+  await closeDialog.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'RSVPs closed' })).toBeVisible();
   await expect(finish).toBeVisible();
   await finish.click();
   const dialog = page.getByRole('dialog', { name: 'Finish session?' });
   await expect(dialog).toBeVisible();
+  await expect(page.getByText('RSVPs closed', { exact: true })).toHaveCount(1);
+  const confirm = dialog.getByRole('button', { name: 'Finish session', exact: true });
+  await confirm.scrollIntoViewIfNeeded();
+  await expect.poll(() => confirm.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(box.left + box.width / 2, box.bottom - 2));
+  })).toBe(true);
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toHaveCount(0);
   expect(writes).toEqual([{ status: 'closed' }]);
   await finish.click();
   await page.screenshot({ path: testInfo.outputPath('finish-session.png'), animations: 'disabled', scale: 'css' });
-  const confirm = dialog.getByRole('button', { name: 'Finish session', exact: true });
   await confirm.click();
   await expect(page.getByText('Session finished', { exact: true })).toBeVisible();
   await expect(finish).toHaveCount(0);
@@ -76,6 +85,31 @@ test('host finishes a closed session and can retry a lost completion response', 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Cliff Tea Evening' })).toBeVisible();
   await expect(finish).toHaveCount(0);
+});
+
+test('a rejected RSVP closure leaves the host in the dialog with a retry', async ({ page }) => {
+  const writes = await install(page, true);
+  let refuse = true;
+  await page.route('**' + eventPath, route => {
+    if (route.request().method() !== 'PUT' || !refuse) return route.fallback();
+    refuse = false;
+    return route.fulfill({ status: 422, json: { error: 'Could not close RSVPs' } });
+  });
+  await page.goto('/admin/events/ordinary-fixture');
+  const open = page.getByRole('button', { name: 'Close RSVP', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Close RSVPs?' });
+  await open.click();
+  await page.keyboard.press('Escape');
+  await expect(open).toBeFocused();
+  await open.click();
+  const confirm = dialog.getByRole('button', { name: 'Confirm', exact: true });
+  await confirm.click();
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  expect(writes).toEqual([]);
+  await confirm.click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Finish session', exact: true })).toBeVisible();
+  expect(writes).toEqual([{ status: 'closed' }]);
 });
 
 test('viewer does not see the host action', async ({ page }) => {

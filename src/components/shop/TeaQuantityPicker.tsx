@@ -66,6 +66,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
         ariaLabel={wide ? undefined : item.name}
         hideClose={!wide}
         variant="sheet"
+        clearBottomNav={false}
         initialFocus="container"
         className={`commerce-price-surface paper-surface dark${wide ? '' : ' tea-amount-sheet'}`}
       >
