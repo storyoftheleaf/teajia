@@ -199,6 +199,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const [isRetryingCredit, setIsRetryingCredit] = useState(false);
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const focusInvalidOnSubmit = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -345,6 +346,14 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     return () => cancelAnimationFrame(frame);
   }, [isOpen, showingReceipt]);
 
+  // Move once as the validation result is rendered. A later animation frame
+  // could focus a different input after the buyer already started correcting it.
+  useLayoutEffect(() => {
+    if (!focusInvalidOnSubmit.current) return;
+    focusInvalidOnSubmit.current = false;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
+
   const updateDetail = (field: keyof CheckoutDetails, value: string) => {
     setDetails(previous => ({ ...previous, [field]: value }));
     setErrors(previous => ({ ...previous, [field]: '' }));
@@ -386,11 +395,10 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     if (requestWhatsApp && internationalWhatsAppNumber(details.contact)?.slice(1) === whatsappNumber?.replace(/\D/g, '')) nextErrors.contact = 'Enter your own WhatsApp number, rather than the store’s number.';
     const emailError = channel === 'whatsapp' ? updateEmailError(whatsappConsent, updateEmail) : null;
     if (emailError) nextErrors.updateEmail = emailError;
+    const hasErrors = Object.keys(nextErrors).length > 0;
+    focusInvalidOnSubmit.current = hasErrors;
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
-      return;
-    }
+    if (hasErrors) return;
     const validation = validateStoreCart(cart);
     if (!validation.ok || validation.storeSlug !== storeSlug) { setCheckoutError('Please review your basket. Each request must contain items from one shop.'); return; }
 

@@ -787,6 +787,27 @@ test.describe('guest public checkout', () => {
     await expect(page.getByLabel('Your email address', { exact: true })).toBeVisible();
   });
 
+  test('address validation never takes focus back from the next correction', async ({ page }) => {
+    await prepare(page);
+    await beginOrder(page);
+    // Start the next correction as soon as the missing fields appear.
+    const focus = await page.getByLabel('State (two-letter code)', { exact: true }).evaluate(state => {
+      const form = (state as HTMLInputElement).form!;
+      return new Promise<string[]>(resolve => {
+        const observer = new MutationObserver(() => {
+          if (state.getAttribute('aria-invalid') !== 'true') return;
+          observer.disconnect();
+          const first = document.activeElement?.id;
+          state.focus();
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve([first || '', document.activeElement?.id || ''])));
+        });
+        observer.observe(form, { subtree: true, attributes: true, attributeFilter: ['aria-invalid'] });
+        form.requestSubmit();
+      });
+    });
+    expect(focus).toEqual(['checkout-address', 'checkout-state']);
+  });
+
   test('shows US as the only shipping destination and refuses an incomplete postal address', async ({ page }) => {
     const requests = await prepare(page);
     await beginOrder(page);
@@ -805,7 +826,9 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     expect(requests).toHaveLength(0);
     await expect(page.getByText('Enter a valid US ZIP code.', { exact: true })).toBeVisible();
+    await expect(page.getByLabel('Street address and apartment', { exact: true })).toBeFocused();
     await fillUsAddress(page);
+    await expect(state).toHaveValue('CA');
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0]).toMatchObject({ customer_location: 'Los Angeles, CA 90012, United States', delivery_country: 'US', delivery_city: 'Los Angeles', delivery_state: 'CA', us_shipping_postcode: '90012' });

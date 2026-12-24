@@ -229,18 +229,20 @@ const OrderStatusPage: React.FC = () => {
       {/* Invoice block, §21 */}
       {inquiry && !notFound && !unavailable && (
         <div className="bg-tea-surface border border-tea-border rounded-xl p-4 md:p-5">
-          <div className="flex items-baseline justify-between mb-2 flex-wrap gap-x-3 gap-y-1">
-            <h1 className="h3 min-w-0 break-words">Order {inquiry.ref_number}</h1>
+          <div className="flex items-baseline justify-between mb-1 flex-wrap gap-x-3 gap-y-1">
+            <h1 className="h3 min-w-0 break-words">Order <span className="inline-block max-w-full">{inquiry.ref_number}</span></h1>
             {/* Placed, and only placed. The stage the order is at now is the
                 journey block below, which is derived rather than typed. */}
-            <span className="label-caps text-tea-text-dim">
-              Placed{' '}
-              {new Date(inquiry?.created_at || Date.now()).toLocaleDateString(undefined, {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-            </span>
+            <div className="flex flex-wrap items-baseline gap-x-3 text-ui-12 text-tea-text-sec">
+              <span>Placed{' '}
+                {new Date(inquiry?.created_at || Date.now()).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}</span>
+              {(inquiry.order?.invoice_number || inquiry.invoice_number) &&
+                <span className="min-w-0 break-words">Invoice {inquiry.order?.invoice_number || inquiry.invoice_number}</span>}
+            </div>
           </div>
 
           {inquiry.invoices && inquiry.invoices.length > 1 && trackingToken && (
@@ -263,7 +265,6 @@ const OrderStatusPage: React.FC = () => {
             </section>
           )}
 
-          {(inquiry.order?.invoice_number || inquiry.invoice_number) && <p className="text-ui-13 text-tea-text-sec">Invoice {inquiry.order?.invoice_number || inquiry.invoice_number}</p>}
           {!quoteBeforePayment && inquiry.order?.shipping_quote_status === 'requested' && !journey?.detail?.includes('Shipping is quoted and charged separately later.') && <p role="status" className="text-ui-13 text-tea-text-sec my-3">Shipping is quoted and charged separately later.</p>}
           {(inquiry.order?.shipping_destination || inquiry.shipping_destination) && <p className="text-ui-13 text-tea-text-sec break-words">Delivery: {inquiry.order?.shipping_destination || inquiry.shipping_destination}</p>}
           {(inquiry.order?.tracking_number || inquiry.tracking_number) && <p className="text-ui-13 text-tea-text-sec break-words">Tracking: {inquiry.order?.tracking_number || inquiry.tracking_number}</p>}
@@ -298,14 +299,12 @@ const OrderStatusPage: React.FC = () => {
             Requested display currency: {inquiry.currency}
           </p>}
 
-          {!quoteBeforePayment && inquiry.order && inquiry.payment && <dl className="mt-2 space-y-1 text-ui-13">
-            {inquiry.order.status !== 'Draft' && inquiry.order.shipping_quote_status !== 'requested' && typeof inquiry.order.shipping_cost_usd === 'number' && Number.isFinite(inquiry.order.shipping_cost_usd) && <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Delivery</dt><dd className="num text-tea-text">{formatStoredUsd(inquiry.order.shipping_cost_usd)}</dd></div>}
-            <div className="flex justify-between gap-4 text-ui-15"><dt className="text-tea-text">Invoice total</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.total_usd))}</dd></div>
-            {credit != null && credit > 0 && <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Tea credit</dt><dd className="num text-tea-text">{formatStoredUsd(credit)}</dd></div>}
-            {(inquiry.payment.paid_usd !== 0 || inquiry.payment.outstanding_usd !== inquiry.payment.total_usd) && <>
-              <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Paid</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.paid_usd))}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-tea-text-sec">Balance</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.outstanding_usd))}</dd></div>
-            </>}
+          {!quoteBeforePayment && inquiry.order && inquiry.payment && <dl className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-ui-13">
+            {inquiry.order.status !== 'Draft' && inquiry.order.shipping_quote_status !== 'requested' && typeof inquiry.order.shipping_cost_usd === 'number' && Number.isFinite(inquiry.order.shipping_cost_usd) && <div className="flex w-full justify-between gap-4"><dt className="text-tea-text-sec">Delivery</dt><dd className="num text-tea-text">{formatStoredUsd(inquiry.order.shipping_cost_usd)}</dd></div>}
+            <div className="flex w-full justify-between gap-4 text-ui-15"><dt className="text-tea-text">Invoice total</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.total_usd))}</dd></div>
+            {credit != null && credit > 0 && <div className="flex w-full justify-between gap-4"><dt className="text-tea-text-sec">Tea credit</dt><dd className="num text-tea-text">{formatStoredUsd(credit)}</dd></div>}
+            <div className="flex items-baseline flex-wrap gap-x-2"><dt className="text-tea-text-sec">Paid</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.paid_usd))}</dd></div>
+            <div className="flex items-baseline flex-wrap gap-x-2"><dt className="text-tea-text-sec">Balance</dt><dd className="num text-tea-text">{formatStoredUsd(Number(inquiry.payment.outstanding_usd))}</dd></div>
           </dl>}
 
           {refundLabel && <p role="status" className="mt-4 text-ui-14 text-tea-text">{refundLabel}{Number(inquiry.order?.refund_due_usd) > 0 ? ` · ${formatStoredUsd(Number(inquiry.order?.refund_due_usd))} remaining` : ''}</p>}

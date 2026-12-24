@@ -93,7 +93,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
         {label}
       </a>}
       {deadline && Number.isFinite(deadlineMs) && (
-        <p className="text-ui-12 text-tea-text-sec">
+        <p className="text-ui-12 text-balance text-tea-text-sec">
           {payUrl ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
             month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
           }).format(deadlineMs)}</time>.
@@ -102,7 +102,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       {payUrl && reference && (
         <p className="text-ui-12 text-tea-text-sec min-w-0">
           Transfer reference{' '}
-          <span className="font-mono text-tea-text break-all">{reference}</span>
+          <span className="inline-block max-w-full font-mono text-tea-text break-words">{reference}</span>
         </p>
       )}
     </div>
