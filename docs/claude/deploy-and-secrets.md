@@ -90,7 +90,8 @@ Every night at 03:40 in Bali the **Database backup** workflow (`scripts/database
 - **Undo a bad hour:** Cloudflare can rewind the live database about 30 days (`npx wrangler d1 time-travel info teajia-db --timestamp=...`). A rewind overwrites live and loses everything written since, so it waits for Adrian's word.
 - **Why not one plain export:** `wrangler d1 export` refuses a database that holds a search table (`notes_fts`), so the script exports table by table and adds the indexes, views, triggers and search table after the rows.
 - **Proved 2026-12-24:** the whole live database was copied and restored into a separate file on Adrian's Mac in about 12 seconds: all 236 tables, stock, invoice totals and payments matched live.
-- **Not covered:** photos have no second copy, and the nightly copies sit in the same Cloudflare account as the shop.
+- **Photos and files:** both buckets were copied to Adrian's Mac on 2026-12-24 (13,952 files, every fingerprint matched). `r2copy.mjs`, kept beside that copy, adds new files when it is run again (`list`, `copy`, `check`, from `worker/`).
+- **Not covered:** photos added since that copy, and the nightly database copies sit in the same Cloudflare account as the shop.
 
 ## Secrets — Infisical is the source of truth (set up 2026-05-24)
 Worker secrets live in Infisical (project: Teajia, env: dev). The repo no longer carries a tracked `.env.local` or `worker/.dev.vars`; both are generated on demand or ignored.
