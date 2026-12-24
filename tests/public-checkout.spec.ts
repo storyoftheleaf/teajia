@@ -116,6 +116,67 @@ test('a paid guest can open the selling shop’s tea and return to the same priv
 });
 
 test.describe('guest public checkout', () => {
+  test('keyboard checkout stays in the order on first open, reverse Tab and reopen', async ({ page, isMobile }) => {
+    const requests = await prepare(page);
+    await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 640, height: 356 });
+    await page.goto('/shop');
+    const opener = page.getByRole('button', { name: 'Open shopping cart', exact: true });
+    await opener.press('Enter');
+    const close = page.getByRole('button', { name: 'Close cart', exact: true });
+    const submit = page.getByRole('button', { name: 'Place order request' });
+    await expect(close).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await expect(close).toBeFocused();
+    const dialog = page.getByRole('dialog', { name: 'Your order' });
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await page.keyboard.press('Shift+Tab');
+    await expect(submit).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('combobox', { name: 'Currency' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(close).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(opener).toBeFocused();
+    expect(requests).toHaveLength(0);
+    expect(await savedCart(page)).toEqual([expect.objectContaining({ packGrams: 25, packs: 2 })]);
+  });
+
+  test('Escape cancels a draft pack weight before it closes the cart', async ({ page }) => {
+    const requests = await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    await page.getByRole('button', { name: 'A different weight' }).press('Enter');
+    const weight = page.getByLabel('Grams per pack');
+    await weight.fill('75');
+    await page.keyboard.press('Escape');
+    await expect(weight).toHaveValue('25');
+    await page.keyboard.press('Tab');
+    expect(await savedCart(page)).toEqual([expect.objectContaining({ packGrams: 25, packs: 2 })]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Close cart' })).toHaveCount(0);
+    expect(requests).toHaveLength(0);
+  });
+
+  test('the keyboard reaches the receipt after a request replaces the form', async ({ page }) => {
+    const requests = await prepare(page, { whatsapp: false });
+    await beginOrder(page, false);
+    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
+    await page.getByRole('button', { name: 'Place order request' }).press('Enter');
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(receipt.getByRole('link', { name: /View order status/ })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(receipt).toHaveCount(0);
+    expect(requests).toHaveLength(1);
+  });
+
   test('chooses a catalogue amount before adding and submits the same pack and price', async ({ page }, testInfo) => {
     const requests = await prepare(page, { emptyCart: true });
     await page.goto('/shop', { waitUntil: 'domcontentloaded' });
