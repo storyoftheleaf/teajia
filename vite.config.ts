@@ -8,6 +8,7 @@ import { teaReferencePreviewPlugin } from './scripts/tea-reference-website-previ
 import { pdfjsAssetsPlugin } from './scripts/pdfjs-assets-plugin.mjs';
 import { readDeliveryPlugin } from './scripts/read-delivery-plugin.mjs';
 import { routeFilesPlugin } from './scripts/route-files-plugin.mjs';
+import { searchOpenPlugin } from './scripts/search-open-plugin.mjs';
 
 const TEA_REFERENCE_PREVIEW_ONLY_MODULES = [
   '/src/pages/wisdom/PreviewWisdomHomePage.tsx',
@@ -100,6 +101,7 @@ export default defineConfig(({ command, mode }) => {
       react(),
       pdfjsAssetsPlugin(),
       routeFilesPlugin(),
+      searchOpenPlugin(),
       teaReferencePreviewPlugin({
         command,
         mode,
