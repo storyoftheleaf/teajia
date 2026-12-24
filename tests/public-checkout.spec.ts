@@ -116,6 +116,46 @@ test('a paid guest can open the selling shop’s tea and return to the same priv
 });
 
 test.describe('guest public checkout', () => {
+  test('keyboard focus follows a repacked tea through removal and undo', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    const selected = page.getByRole('button', { name: /^50g pack/ });
+    const other = page.getByRole('button', { name: 'A different weight' });
+    await selected.press('Enter');
+    await expect(selected).toBeFocused();
+    await other.press('Enter');
+    const weight = page.getByLabel('Grams per pack');
+    await weight.fill('75');
+    await page.keyboard.press('Enter');
+    await expect(other).toBeFocused();
+    await page.getByRole('button', { name: 'Remove Moonlight White from cart' }).press('Enter');
+    const undo = page.getByRole('button', { name: 'Put it back' });
+    await expect(undo).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(other).toBeFocused();
+    await expect(weight).toHaveValue('75');
+    expect(await savedCart(page)).toMatchObject([{ packGrams: 75, packs: 2, quantityGrams: 150 }]);
+  });
+
+  test('a failed checkout leaves the keyboard on the same request for retry', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true, whatsapp: false });
+    await beginOrder(page, false);
+    await fillUsAddress(page);
+    const submit = page.getByRole('button', { name: 'Place order request', exact: true });
+    await submit.press('Enter');
+    await expect(page.getByRole('alert')).toContainText('Could not save');
+    await expect(submit).toBeFocused();
+    expect(requests).toHaveLength(1);
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tracking_token).toBe(requests[0].tracking_token);
+    expect(requests[1].ref_number).toBe(requests[0].ref_number);
+    expect(requests[1].items_json).toBe(requests[0].items_json);
+    expect(await savedCart(page)).toEqual([]);
+  });
+
   test('keyboard checkout stays in the order on first open, reverse Tab and reopen', async ({ page, isMobile }) => {
     const requests = await prepare(page);
     await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 640, height: 356 });
@@ -162,7 +202,8 @@ test.describe('guest public checkout', () => {
     expect(requests).toHaveLength(0);
   });
 
-  test('the keyboard reaches the receipt after a request replaces the form', async ({ page }) => {
+  test('the keyboard reaches the receipt after a request replaces the form', async ({ page, isMobile }) => {
+    await page.setViewportSize(isMobile ? { width: 320, height: 568 } : { width: 1280, height: 800 });
     const requests = await prepare(page, { whatsapp: false });
     await beginOrder(page, false);
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
@@ -171,7 +212,21 @@ test.describe('guest public checkout', () => {
     await expect(receipt).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(receipt.getByRole('link', { name: /View order status/ })).toBeFocused();
+    const statusLink = receipt.getByRole('link', { name: /View order status/ });
+    await expect(statusLink).toBeFocused();
+    await expect(statusLink).toContainText(requests[0].ref_number);
+    await page.evaluate(() => document.fonts.ready);
+    // The reference can move as a unit. Neither it nor the action should split.
+    expect(await statusLink.evaluate(link => {
+      const bounds = link.getBoundingClientRect();
+      return [...link.children].map(part => {
+        const range = document.createRange();
+        range.selectNodeContents(part);
+        const rows = [...range.getClientRects()].filter(r => r.width && r.height);
+        return rows.length > 0 && rows.every(r => r.top < rows[0].bottom && r.bottom > rows[0].top
+          && r.left >= bounds.left - 1 && r.right <= bounds.right + 1);
+      });
+    })).toEqual([true, true]);
     await page.keyboard.press('Escape');
     await expect(receipt).toHaveCount(0);
     expect(requests).toHaveLength(1);

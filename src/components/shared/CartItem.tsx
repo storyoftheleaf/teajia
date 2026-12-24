@@ -11,9 +11,9 @@ import { tileFill } from './tileFill';
 
 interface CartItemProps {
   item: PublicCartItemType;
-  onRemove: (lineKey: string) => void;
+  onRemove: (lineKey: string, byKeyboard: boolean) => void;
   /** Sets the PACK size. How many packs is its own control. */
-  onUpdateQuantity: (lineKey: string, grams: number) => void;
+  onUpdateQuantity: (lineKey: string, grams: number, byKeyboard: boolean) => void;
   onUpdatePacks: (lineKey: string, packs: number) => void;
   /** Closes the cart panel when the row navigates to the product page. */
   onNavigate?: () => void;
@@ -103,13 +103,22 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const minimumGrams = isTea ? minimumOrderGrams(item.unitGrams) : 1;
   const entered = Number(customGrams);
   const validWeight = Number.isInteger(entered) && entered >= minimumGrams && entered <= maximumGrams;
-  const setGrams = (grams: number) => onUpdateQuantity(lineKey, Math.min(maximumGrams, Math.max(minimumGrams, grams)));
+  const setGrams = (grams: number, byKeyboard: boolean) =>
+    onUpdateQuantity(lineKey, Math.min(maximumGrams, Math.max(minimumGrams, grams)), byKeyboard);
   const setPacks = (next: number) => onUpdatePacks(lineKey, Math.min(99, Math.max(1, next)));
+
+  // Confirm and blur must show the same normalized pack. Clearing the
+  // field or leaving a fractional value keeps the saved amount.
+  const commitWeight = (byKeyboard: boolean) => {
+    const next = validWeight ? normalizeCartPackGrams(item, entered) : packGrams;
+    setCustomGrams(String(next));
+    if (next !== packGrams) setGrams(next, byKeyboard);
+  };
 
   const meta = showVariant ? item.variant : item.type;
 
   return (
-    <article className="flex flex-col gap-3" aria-label={item.name}>
+    <article className="flex flex-col gap-3" aria-label={item.name} data-cart-line={lineKey}>
       {/* The photo sits small beside the name, so the whole order reads at a glance (Adrian, 2026-12-23). */}
       <div className="flex items-center gap-3.5">
         {photo && (
@@ -158,7 +167,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
               <button
                 type="button"
                 key={q.grams}
-                onClick={() => { setShowOther(false); setGrams(q.grams); }}
+                onClick={event => { setShowOther(false); setGrams(q.grams, event.detail === 0); }}
                 aria-pressed={on}
                 aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
                 className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(on)}`}
@@ -203,19 +212,10 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                     setCustomGrams(String(packGrams));
                   } else if (e.key === 'Enter') {
                     e.preventDefault();
-                    e.currentTarget.blur();
+                    commitWeight(true);
                   }
                 }}
-                onBlur={() => {
-                  // A cleared or unfinished edit must not replace the existing order.
-                  if (!validWeight) {
-                    setCustomGrams(String(packGrams));
-                    return;
-                  }
-                  const next = normalizeCartPackGrams(item, entered);
-                  setCustomGrams(String(next));
-                  setGrams(next);
-                }}
+                onBlur={() => commitWeight(false)}
                 className="num w-[72px] bg-transparent border border-tea-border text-ui-15 text-tea-text text-center py-1.5 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             </span>
@@ -231,7 +231,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
         {!fixedPack && <div className="checkout-stepper">
           <button
             type="button"
-            onClick={() => (isTea ? setPacks(packs - 1) : setGrams(item.quantityGrams - 1))}
+            onClick={event => (isTea ? setPacks(packs - 1) : setGrams(item.quantityGrams - 1, event.detail === 0))}
             disabled={isTea && packs <= 1}
             className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text disabled:text-tea-text-dim transition-colors"
             aria-label={isTea ? `One fewer pack of ${item.name}` : 'Decrease quantity'}
@@ -243,7 +243,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           </span>
           <button
             type="button"
-            onClick={() => (isTea ? setPacks(packs + 1) : setGrams(item.quantityGrams + 1))}
+            onClick={event => (isTea ? setPacks(packs + 1) : setGrams(item.quantityGrams + 1, event.detail === 0))}
             className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text transition-colors"
             aria-label={isTea ? `One more pack of ${item.name}` : 'Increase quantity'}
           >
@@ -255,7 +255,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
         </span>
         <button
           type="button"
-          onClick={() => onRemove(lineKey)}
+          onClick={event => onRemove(lineKey, event.detail === 0)}
           className="checkout-text-action text-ui-13"
           aria-label={`Remove ${item.name} from cart`}
         >

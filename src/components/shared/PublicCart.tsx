@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { currentOrderVia, forgetOrderVia } from '../../lib/orderVia';
 import type { CartItem as PublicCartItem } from '../../types';
 import type { Currency } from '../../admin/types';
-import { lineKeyOf, useAppStore } from '../../lib/store';
+import { cartLineKey, lineKeyOf, useAppStore } from '../../lib/store';
 import { QRCodeSVG } from 'qrcode.react';
 import { buildOrderMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
 import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
@@ -191,6 +191,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const undoRef = useRef<HTMLButtonElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
+  const [undoFocused, setUndoFocused] = useState(false);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
@@ -279,10 +282,17 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   }, [details, detailKey]);
 
   useEffect(() => {
-    if (!undoItem) return;
+    if (!undoItem || undoFocused) return;
     const timeout = setTimeout(() => setUndoItem(null), 10000);
     return () => clearTimeout(timeout);
-  }, [undoItem]);
+  }, [undoItem, undoFocused]);
+
+  useEffect(() => {
+    // A disabled submit button loses focus while the request is pending.
+    if (isOpen && checkoutError && !isPersisting && document.activeElement === document.body) {
+      submitRef.current?.focus({ preventScroll: true });
+    }
+  }, [isOpen, checkoutError, isPersisting]);
 
   useEffect(() => {
     // A newly added basket is independent of the receipt currently on screen.
@@ -310,9 +320,24 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     setCheckoutError(null);
   };
 
-  const removeItem = (lineKey: string) => {
+  // A change of pack size can remount a row or merge it with another pack.
+  // Follow the resulting line, unless the reader already moved elsewhere.
+  const focusPack = (item: PublicCartItem, grams: number) => {
+    const key = cartLineKey(item.id, grams);
+    requestAnimationFrame(() => {
+      if (document.activeElement !== document.body) return;
+      const row = formRef.current?.querySelector(`[data-cart-line="${CSS.escape(key)}"]`);
+      const selected = row?.querySelector<HTMLElement>('button[aria-pressed="true"], button[aria-expanded="true"]');
+      (selected ?? row?.querySelector<HTMLElement>('h3 a'))?.focus();
+    });
+  };
+
+  const removeItem = (lineKey: string, byKeyboard: boolean) => {
     setUndoItem(cart.find(item => lineKeyOf(item) === lineKey) || null);
     onRemoveItem(lineKey);
+    if (byKeyboard) requestAnimationFrame(() => {
+      if (document.activeElement === document.body) undoRef.current?.focus();
+    });
   };
 
   const submitOrder = async (event: React.FormEvent) => {
@@ -510,7 +535,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Close cart" className="min-w-tap min-h-tap flex items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors">
         <Icons.Close className="w-5 h-5" />
       </button>
-      <h2 ref={titleRef} tabIndex={-1} className="flex-1 min-w-0 font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
+      <h2 ref={titleRef} tabIndex={-1} className="min-w-0 mr-auto font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
       {!placedOrder && !isFixedPackOrder && <select aria-label="Currency" value={shopPrice.code} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
         {shopPrice.currencyCodes.map(code => <option key={code} value={code}>{code}</option>)}
       </select>}
@@ -573,14 +598,30 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </details>
         </section>}
         <section className="space-y-2" aria-label="Your order page">
-          <h3 className={`${T.h3} text-tea-text`}>Your order page</h3>
-          <a className="checkout-text-action text-ui-15 text-tea-text" href={recentOrderRequestPath(placedOrder.request)} onClick={onClose}>View order status <span className="num text-ui-13 text-tea-text-sec ml-2 break-all">{placedOrder.request.reference}</span></a>
+          <h3>
+            <a className="checkout-text-action max-w-full flex-wrap gap-x-3 text-ui-15 text-tea-text" href={recentOrderRequestPath(placedOrder.request)} onClick={onClose}>
+              <span>View order status</span>
+              <span className="min-w-0 break-words num text-ui-13 text-tea-text-sec">{placedOrder.request.reference}</span>
+            </a>
+          </h3>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Keep your private order-status link. It shows the latest status even if a separate message does not arrive. {placedOrder.remembered ? 'It is also under Recent requests in this cart, on this browser.' : 'This browser could not save it, so bookmark the page.'}</p>
           <button type="button" onClick={copyReceipt} className="checkout-text-action text-ui-13">Copy order details and link</button>
           {copyStatus && <p role="status" className="font-body text-ui-13 text-tea-text-sec">{copyStatus}</p>}
         </section>
       </section> : <>
-        {undoItem && <div className="flex items-baseline justify-between gap-3 mb-2" role="status"><span className="font-body text-ui-13 text-tea-text-sec">{undoItem.name} is out of your order.</span><button type="button" onClick={() => { onAddItem(undoItem); setUndoItem(null); }} className="checkout-text-action text-ui-13 text-tea-gold-lt">Put it back</button></div>}
+        {undoItem && <div className="flex flex-wrap items-baseline justify-between gap-x-3 mb-2" role="status">
+          <span className="min-w-0 break-words font-body text-ui-13 text-tea-text-sec">{undoItem.name} is out of your order.</span>
+          <button ref={undoRef} type="button"
+            onFocus={() => setUndoFocused(true)}
+            onBlur={() => setUndoFocused(false)}
+            onClick={event => {
+              onAddItem(undoItem);
+              setUndoItem(null);
+              setUndoFocused(false);
+              if (event.detail === 0) focusPack(undoItem, undoItem.packGrams ?? undoItem.quantityGrams);
+            }}
+            className="checkout-text-action text-ui-13 text-tea-gold-lt">Put it back</button>
+        </div>}
         {cart.length === 0 ? <div className="py-10 space-y-4">
           <p className={`${T.body} text-tea-text`}>Your basket is empty.</p>
           <a href={storeSlug === 'teajia-bali' ? '/shop' : `/store/${encodeURIComponent(storeSlug)}`} onClick={onClose} className="checkout-text-action">Browse the teas</a>
@@ -588,7 +629,14 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           <fieldset disabled={isPersisting} className="min-w-0 space-y-7">
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
-            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
+            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow
+              key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)}
+              onRemove={removeItem} onUpdatePacks={onUpdatePacks} onNavigate={onClose}
+              onUpdateQuantity={(key, grams, byKeyboard) => {
+                onUpdateQuantity(key, grams);
+                if (byKeyboard) focusPack(item, grams);
+              }}
+            />)}</div>
             {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
               <p>{paymentUnavailable ? 'This seller cannot accept payment right now.' : checkoutState === 'loading' ? 'Checking the shop’s ordering details…' : 'We could not check the shop. Your basket is safe.'}</p>
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}
@@ -672,7 +720,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </div>
           {elsewhere && askElsewhere
             ? <a className="btn-primary btn-words btn-sm grow shrink-0" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-            : <Button type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
+            : <Button ref={submitRef} type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>
