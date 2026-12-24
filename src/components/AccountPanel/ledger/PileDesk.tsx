@@ -298,7 +298,7 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
     const under = from.id === 'settle' || from.id === 'tables' || from.id === 'you' ? short : days > 0 ? (wide ? `oldest ${waitWords(days)}` : `${short} · oldest ${waitWords(days)}`) : short;
     return (
       <button key={from.id} type="button" onClick={() => choosePile(from.id)} aria-current={on || undefined} data-testid={`ledger-pile-${from.id}`}
-        className={`grid w-full grid-cols-[24px_1fr_auto_14px] items-center gap-x-3 lg:gap-x-2 min-[1400px]:gap-x-3 border-t border-tea-border text-left first:border-t-0 hover:bg-tea-accent-sub focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold lg:grid-cols-[24px_1fr_auto] ${wide ? `min-h-16 px-2 py-2.5 min-[1400px]:px-3 ${on ? 'bg-tea-accent-sub outline outline-1 -outline-offset-1 outline-tea-border' : ''}` : 'min-h-[72px] py-3'}`}>
+        className={`grid w-full grid-cols-[24px_1fr_auto_14px] items-center gap-x-3 lg:gap-x-2 min-[1400px]:gap-x-3 border-t border-tea-border text-left first:border-t-0 hover:bg-tea-accent-sub focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold lg:grid-cols-[24px_1fr_auto] ${wide ? `min-h-16 px-2 py-2.5 min-[1400px]:px-3 ${on ? 'bg-tea-accent-sub outline outline-1 -outline-offset-1 outline-tea-border' : ''}` : 'min-h-16 py-3.5'}`}>
         <Icon size={22} className="text-tea-gold-lt" />
         <span className="min-w-0">
           <span className="block font-display text-ui-22 font-medium leading-tight text-tea-text">{PILE_TITLES[from.id]}</span>
