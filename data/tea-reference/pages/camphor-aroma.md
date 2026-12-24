@@ -6,6 +6,7 @@ label: Camphor aroma
 native_name: 樟香
 parent: none
 class: any
+leaf: aged-sheng
 visibility: public
 source_ids:
   - global-tea-hut-2014-12-p3

@@ -5,6 +5,7 @@ kind: major_region
 label: Yunnan Pu’er Regions
 native_name: 云南
 parent: none
+leaf: maocha
 visibility: public
 source_ids:
   - teadb-yunnan-overview

@@ -5,6 +5,7 @@ kind: major_region
 label: Guangxi
 native_name: 广西
 parent: none
+leaf: liubao
 visibility: public
 source_ids:
   - hengzhou-zhwiki

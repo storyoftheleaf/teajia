@@ -6,6 +6,7 @@ label: Old tea stems
 native_name: 老茶梗
 parent: none
 class: any
+leaf: old-tea-stems
 visibility: public
 source_ids:
   - fan-white-storage-2024

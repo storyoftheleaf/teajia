@@ -5,6 +5,7 @@ kind: tea_area
 label: Pasha
 native_name: 帕沙
 parent: menghai-county
+leaf: sheng-menghai
 visibility: public
 source_ids:
   - global-tea-hut-2021-07-p17

@@ -6,6 +6,7 @@ label: Tuo cha
 native_name: 沱茶
 parent: none
 class: any
+leaf: tuo-cha
 visibility: public
 source_ids:
   - global-tea-hut-2014-09-p15

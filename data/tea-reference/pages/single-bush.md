@@ -6,6 +6,7 @@ label: Single bush
 native_name: 单株
 parent: none
 class: any
+leaf: dancong
 visibility: public
 source_ids:
 ---

@@ -5,6 +5,7 @@ kind: tea_area
 label: Tongmu
 native_name: 桐木
 parent: wuyi-mountains
+leaf: lapsang
 visibility: public
 source_ids:
   - global-tea-hut-2017-06-p33

@@ -5,6 +5,8 @@ kind: cultivar
 label: Bai Ji Guan
 native_name: 白鸡冠
 parent: none
+grows_in: wuyi-mountains
+leaf: bai-ji-guan
 visibility: public
 source_ids:
   - chen-2018-wuyi-metabolites

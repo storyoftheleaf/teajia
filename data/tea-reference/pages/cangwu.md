@@ -5,6 +5,7 @@ kind: major_region
 label: Cangwu
 native_name: 苍梧
 parent: guangxi
+leaf: liubao
 visibility: public
 ---
 

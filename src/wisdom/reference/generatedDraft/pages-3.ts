@@ -12,6 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "金花",
     "classOf": "any",
+    "leaf": "fu-brick",
     "sourceIds": [
       "chen-2017",
       "ge-2016",
@@ -157,6 +158,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "贡尖",
     "classOf": "any",
+    "leaf": "tian-jian",
     "sourceIds": [],
     "sections": [
       {
@@ -184,6 +186,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "易武",
     "parentId": "yunnan",
+    "leaf": "sheng-yiwu",
     "sourceIds": [
       "six-tea-mountains-enwiki",
       "six-tea-mountains-names-enwiki",
@@ -292,6 +295,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "刮风寨",
     "parentId": "greater-yiwu",
+    "leaf": "sheng-yiwu",
     "sourceIds": [
       "chestnut-tea-intercrop-2021",
       "global-tea-hut-2018-06-p25",
@@ -356,6 +360,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Guangdong",
     "visibility": "public",
     "nativeName": "广东",
+    "leaf": "dancong",
     "sourceIds": [],
     "sections": [
       {
@@ -402,6 +407,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Guangxi",
     "visibility": "public",
     "nativeName": "广西",
+    "leaf": "liubao",
     "sourceIds": [
       "hengzhou-zhwiki"
     ],
@@ -453,6 +459,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "古树",
     "classOf": "any",
+    "leaf": "maocha",
     "sourceIds": [
       "ancient-tea-plantations-2022"
     ],
@@ -499,6 +506,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "贺开",
     "parentId": "menghai-county",
+    "leaf": "sheng-menghai",
     "sourceIds": [
       "global-tea-hut-2021-07-p39",
       "global-tea-hut-2021-07-p41",
@@ -585,6 +593,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "高山",
     "classOf": "any",
+    "leaf": "taiwan-high-mountain",
     "sourceIds": [
       "chen-altitude-2014",
       "global-tea-hut-2016-09-p17",
@@ -647,6 +656,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Hong Yu (Ruby, TTES 18)",
     "visibility": "public",
     "nativeName": "红玉",
+    "growsIn": "yuchi",
+    "leaf": "hong-yu",
     "sourceIds": [
       "chen-tea-colour-2025",
       "global-tea-hut-2016-03-p3",
@@ -712,6 +723,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "新竹",
     "parentId": "taiwan",
+    "leaf": "oriental-beauty",
     "sourceIds": [],
     "sections": [
       {
@@ -816,6 +828,12 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Huang Guan Yin",
     "visibility": "public",
     "nativeName": "黄观音",
+    "growsIn": "fujian",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "wuyi-rock",
     "sourceIds": [
       "wang-2021-huangdan-genome",
       "yue-2023-wuyi-aroma",
@@ -870,6 +888,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Huang Jin Gui (Huang Dan)",
     "visibility": "public",
     "nativeName": "黄金桂",
+    "growsIn": "anxi",
+    "leaf": "huang-jin-gui",
     "sourceIds": [
       "global-tea-hut-2018-08-p4",
       "hu-oolong-spectra-2022",
@@ -925,49 +945,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2018-08-p4"
         ]
-      }
-    ]
-  },
-  {
-    "id": "huang-pian",
-    "slug": "huang-pian",
-    "kind": "leaf_grade",
-    "label": "Huang pian, yellow leaf",
-    "visibility": "public",
-    "nativeName": "黄片",
-    "classOf": "any",
-    "sourceIds": [
-      "global-tea-hut-2015-05-p21",
-      "global-tea-hut-2019-04-p4",
-      "li-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What huang pian is",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where it comes from",
-        "sourceIds": [
-          "global-tea-hut-2015-05-p21",
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "leaf-age-why",
-        "label": "What changes as a leaf grows old",
-        "sourceIds": [
-          "li-2016"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

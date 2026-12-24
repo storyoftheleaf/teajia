@@ -8,6 +8,7 @@ import { usePublicProducts } from '../../hooks/usePublicProducts';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { NON_TEA_TYPES } from '../../types';
+import { plantsOfTea } from './useTeasOfRecord';
 import { buildWeb, type TieKind, type Web } from '../../wisdom/web';
 import { drawSample } from './webDraw';
 import './wisdomWeb.css';
@@ -26,6 +27,7 @@ export function useWebData(): Web {
       notes: product.tastingNotes ?? [],
       chineseName: product.chineseName,
       image: mediaUrl(product.imageUrl),
+      plants: plantsOfTea(product),
     }))), [products]);
 }
 

@@ -5,6 +5,7 @@ kind: tea_area
 label: Da Xue Shan
 native_name: 大雪山
 parent: yunnan
+leaf: sheng-lincang
 visibility: public
 ---
 

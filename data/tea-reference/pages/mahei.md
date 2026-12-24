@@ -5,6 +5,7 @@ kind: tea_area
 label: Mahei
 native_name: 麻黑
 parent: greater-yiwu
+leaf: sheng-yiwu
 visibility: public
 source_ids:
   - ma-zhefeng-mahei-road

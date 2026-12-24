@@ -5,6 +5,8 @@ kind: cultivar
 label: Wuyi Cai Cha
 native_name: 武夷菜茶
 parent: none
+grows_in: wuyi-mountains
+leaf: wuyi-rock
 visibility: public
 source_ids:
   - global-tea-hut-2019-09-p29

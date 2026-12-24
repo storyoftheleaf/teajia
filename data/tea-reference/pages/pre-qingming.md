@@ -6,6 +6,7 @@ label: Pre-Qingming
 native_name: 明前
 parent: none
 class: any
+leaf: gongting
 visibility: public
 ---
 

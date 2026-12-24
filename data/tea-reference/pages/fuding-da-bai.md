@@ -5,6 +5,8 @@ kind: cultivar
 label: Fuding Da Bai
 native_name: 福鼎大白茶
 parent: none
+grows_in: fuding
+leaf: silver-needle
 visibility: public
 source_ids:
   - fddb-genome-2026

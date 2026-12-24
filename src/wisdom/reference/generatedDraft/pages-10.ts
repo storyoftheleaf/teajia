@@ -5,6 +5,127 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhengyan-area-wuyi",
+    "slug": "zhengyan-area-wuyi",
+    "kind": "tea_area",
+    "label": "Zhengyan, the rock core",
+    "visibility": "public",
+    "nativeName": "正岩",
+    "parentId": "wuyi-mountains",
+    "leaf": "wuyi-rock",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37",
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhengyan means",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "pits-and-gullies",
+        "label": "Three pits and two streams",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "the-ground",
+        "label": "Cliffs, gravel and shade",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "soil-why",
+        "label": "What the soil studies find",
+        "sourceIds": [
+          "jia-rhizosphere-2025",
+          "lin-elements-2026",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "same-hand-why",
+        "label": "The same maker, four places",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "the-line",
+        "label": "Where the line runs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhi-lan-xiang",
+    "slug": "zhi-lan-xiang",
+    "kind": "cultivar",
+    "label": "Zhi Lan Xiang",
+    "visibility": "public",
+    "nativeName": "芝兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "dancong",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p23",
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent, not one bush",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The strains behind it",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "What the DNA does and does not show",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "orchid-why",
+        "label": "What makes the orchid",
+        "sourceIds": [
+          "dancong-aroma-2020",
+          "he-shaking-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "zhong-cha-pai",
     "slug": "zhong-cha-pai",
     "kind": "leaf_grade",
@@ -44,6 +165,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Zhuangyuan Hong",
     "visibility": "public",
     "nativeName": "状元红",
+    "growsIn": "wuyi-mountains",
+    "leaf": "wuyi-rock",
     "sourceIds": [
       "global-tea-hut-2019-09-p45",
       "global-tea-hut-2021-12-p20",
@@ -96,6 +219,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Zi Juan",
     "visibility": "public",
     "nativeName": "紫娟",
+    "growsIn": "yunnan",
+    "leaf": "purple-leaf",
     "sourceIds": [
       "csan1-zijuan-scirep-2016",
       "global-tea-hut-2017-08-p15",

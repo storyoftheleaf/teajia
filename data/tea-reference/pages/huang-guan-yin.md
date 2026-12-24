@@ -5,6 +5,11 @@ kind: cultivar
 label: Huang Guan Yin
 native_name: 黄观音
 parent: none
+grows_in: fujian
+bred_from:
+  - tie-guan-yin
+  - huang-jin-gui
+leaf: wuyi-rock
 visibility: public
 source_ids:
   - wang-2021-huangdan-genome

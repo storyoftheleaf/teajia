@@ -163,7 +163,7 @@ export const ReferenceFacts: React.FC<{
     {groupedFacts(facts.filter(isUsefulFact)).map(group => {
       const sectionId = `reference-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
       return (
-        <section key={group.label} aria-labelledby={sectionId} className={`${SPACE.section} ${GROUND} py-6`}>
+        <section key={group.label} aria-labelledby={sectionId} className={`ref-sec ${SPACE.section} ${GROUND} py-6`}>
           <SectionHead id={sectionId} label={group.label} count={group.facts.length} />
           <ul className={`list-none m-0 p-0 ${AXIS_INDENT}`}>
             {group.facts.map(fact => <FactStatement key={fact.id} fact={fact} detail={factDetail?.(fact)} />)}

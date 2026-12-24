@@ -5,6 +5,7 @@ kind: tea_area
 label: Ailao Mountain
 native_name: 哀牢山
 parent: yunnan
+leaf: maocha
 visibility: public
 source_ids:
   - enwiki-ailao-mountains-2026

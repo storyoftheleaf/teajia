@@ -5,6 +5,8 @@ kind: cultivar
 label: Mei Zhan
 native_name: 梅占
 parent: none
+grows_in: anxi
+leaf: wuyi-rock
 visibility: public
 source_ids:
   - global-tea-hut-2018-08-p23

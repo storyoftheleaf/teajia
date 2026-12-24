@@ -5,6 +5,8 @@ kind: cultivar
 label: Mi Lan Xiang
 native_name: 蜜兰香
 parent: none
+grows_in: phoenix-mountain
+leaf: dancong
 visibility: public
 source_ids:
   - global-tea-hut-2018-07-p4

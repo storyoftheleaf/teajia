@@ -5,6 +5,7 @@ kind: major_region
 label: Nantou
 native_name: 南投
 parent: taiwan
+leaf: taiwan-high-mountain
 visibility: public
 ---
 

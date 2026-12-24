@@ -5,6 +5,8 @@ kind: cultivar
 label: Yiwu large leaf
 native_name: 易武绿芽茶
 parent: none
+grows_in: greater-yiwu
+leaf: sheng-yiwu
 visibility: public
 source_ids:
   - assamica-ancient-trees-plant-diversity-2024

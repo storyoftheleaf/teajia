@@ -5,6 +5,125 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xigui",
+    "slug": "xigui",
+    "kind": "tea_area",
+    "label": "Xigui",
+    "visibility": "public",
+    "nativeName": "昔归",
+    "parentId": "lincang",
+    "leaf": "sheng-lincang",
+    "sourceIds": [
+      "lincang-genomes-2022",
+      "puerh-aroma-regions-2025"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Xigui is",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Low by the river",
+        "sourceIds": []
+      },
+      {
+        "key": "vine-pruning",
+        "label": "Vine pruning",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on the river",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "Orchid aroma",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why a floral note might show",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "origins-why",
+        "label": "What the genomes suggest",
+        "sourceIds": [
+          "lincang-genomes-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xishuangbanna-tea-mountains",
+    "slug": "xishuangbanna-tea-mountains",
+    "kind": "reference_topic",
+    "label": "Xishuangbanna Tea Mountains",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-xishuangbanna-twelve-mountains-2025",
+      "jingmai-ancient-teagardens-jee-2023",
+      "jingmai-bulang-dai-jee-2023"
+    ],
+    "sections": [
+      {
+        "key": "regional-grouping",
+        "label": "A regional grouping",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "mountain-names",
+        "label": "Mountain names",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture",
+        "label": "Living tea culture",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture-why",
+        "label": "What old tea gardens shelter",
+        "sourceIds": [
+          "jingmai-ancient-teagardens-jee-2023",
+          "jingmai-bulang-dai-jee-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "y562",
     "slug": "y562",
     "kind": "named_tea",
@@ -58,6 +177,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Ya'an",
     "visibility": "public",
     "nativeName": "雅安",
+    "leaf": "tibetan-brick",
     "sourceIds": [],
     "sections": [
       {
@@ -95,6 +215,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "芽苞",
     "classOf": "own",
+    "leaf": "ya-bao",
     "sourceIds": [
       "camellia-purine-alkaloids-foods-2022"
     ],
@@ -145,6 +266,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Ya Shi Xiang",
     "visibility": "public",
     "nativeName": "鸭屎香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "dancong",
     "sourceIds": [
       "he-shaking-2026",
       "liu-2022-oolong-chloroplast",
@@ -221,6 +344,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yabukita",
     "visibility": "public",
     "nativeName": "薮北",
+    "leaf": "yabukita",
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "global-tea-hut-2020-07-p13",
@@ -418,6 +542,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "倚邦",
     "parentId": "yunnan",
+    "leaf": "yibang-small-leaf",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-06-p19",
@@ -510,6 +635,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yiwu large leaf",
     "visibility": "public",
     "nativeName": "易武绿芽茶",
+    "growsIn": "greater-yiwu",
+    "leaf": "sheng-yiwu",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-06-p19",
@@ -564,6 +691,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "魚池",
     "parentId": "nantou",
+    "leaf": "hong-yu",
     "sourceIds": [],
     "sections": [
       {
@@ -600,6 +728,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yunnan Pu’er Regions",
     "visibility": "public",
     "nativeName": "云南",
+    "leaf": "maocha",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "teadb-yunnan-overview"
@@ -750,6 +879,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "政和",
     "parentId": "fujian",
+    "leaf": "white-peony",
     "sourceIds": [],
     "sections": [
       {
@@ -786,6 +916,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Zhenghe Da Bai",
     "visibility": "public",
     "nativeName": "政和大白茶",
+    "growsIn": "zhenghe",
+    "leaf": "white-peony",
     "sourceIds": [
       "fddh-genome-2026",
       "fujian-white-cultivars-2026",
@@ -846,124 +978,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "fujian-white-cultivars-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "zhengyan-area-wuyi",
-    "slug": "zhengyan-area-wuyi",
-    "kind": "tea_area",
-    "label": "Zhengyan, the rock core",
-    "visibility": "public",
-    "nativeName": "正岩",
-    "parentId": "wuyi-mountains",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37",
-      "jia-rhizosphere-2025",
-      "lin-elements-2026",
-      "ye-rock-zones-2024",
-      "zhang-wuyi-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhengyan means",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p37",
-          "ye-rock-zones-2024"
-        ]
-      },
-      {
-        "key": "pits-and-gullies",
-        "label": "Three pits and two streams",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "the-ground",
-        "label": "Cliffs, gravel and shade",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "soil-why",
-        "label": "What the soil studies find",
-        "sourceIds": [
-          "jia-rhizosphere-2025",
-          "lin-elements-2026",
-          "ye-rock-zones-2024"
-        ]
-      },
-      {
-        "key": "same-hand-why",
-        "label": "The same maker, four places",
-        "sourceIds": [
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "the-line",
-        "label": "Where the line runs",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhi-lan-xiang",
-    "slug": "zhi-lan-xiang",
-    "kind": "cultivar",
-    "label": "Zhi Lan Xiang",
-    "visibility": "public",
-    "nativeName": "芝兰香",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2022-06-p23",
-      "he-shaking-2026",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A scent, not one bush",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "strains",
-        "label": "The strains behind it",
-        "sourceIds": [
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "relatives-why",
-        "label": "What the DNA does and does not show",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "orchid-why",
-        "label": "What makes the orchid",
-        "sourceIds": [
-          "dancong-aroma-2020",
-          "he-shaking-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

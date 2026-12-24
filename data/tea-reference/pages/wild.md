@@ -6,6 +6,7 @@ label: Wild
 native_name: 野生
 parent: none
 class: any
+leaf: maocha
 visibility: public
 source_ids:
 ---

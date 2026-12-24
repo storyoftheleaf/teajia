@@ -5,6 +5,7 @@ kind: tea_area
 label: Pinglin
 native_name: 坪林
 parent: taiwan
+leaf: baozhong
 visibility: public
 source_ids:
   - gth-north-2016

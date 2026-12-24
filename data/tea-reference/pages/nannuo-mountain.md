@@ -5,6 +5,7 @@ kind: tea_area
 label: Nannuo Mountain
 native_name: 南糯山
 parent: menghai-county
+leaf: sheng-menghai
 visibility: public
 source_ids:
   - global-tea-hut-2018-03-p15

@@ -5,6 +5,8 @@ kind: cultivar
 label: Tie Luo Han
 native_name: 铁罗汉
 parent: none
+grows_in: wuyi-mountains
+leaf: wuyi-rock
 visibility: public
 source_ids:
   - chen-2018-wuyi-metabolites

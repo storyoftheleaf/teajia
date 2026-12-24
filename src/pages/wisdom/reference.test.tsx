@@ -1666,7 +1666,7 @@ describe('three type sizes, and nothing else', () => {
   it('sets one headword per page and nothing else at that scale', () => {
     for (const path of [...INDEX_PAGES, ...DETAIL_PAGES]) {
       const html = render(path);
-      const headwords = html.match(/type-page-title/g) ?? [];
+      const headwords = html.match(/type-page-title|<h1 class="plate-title"/g) ?? [];
       expect(headwords.length).toBe(1);
     }
   });

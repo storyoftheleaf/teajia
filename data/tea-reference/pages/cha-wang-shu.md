@@ -6,6 +6,7 @@ label: Tea King Tree
 native_name: 茶王树
 parent: none
 class: any
+leaf: maocha
 visibility: public
 source_ids:
 ---

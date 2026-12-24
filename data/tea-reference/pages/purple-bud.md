@@ -6,6 +6,7 @@ label: Purple bud (zi ya)
 native_name: 紫芽
 parent: none
 class: any
+leaf: purple-leaf
 visibility: public
 source_ids:
   - csan1-zijuan-scirep-2016

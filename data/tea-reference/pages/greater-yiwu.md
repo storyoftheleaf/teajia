@@ -5,6 +5,7 @@ kind: tea_area
 label: Greater Yiwu
 native_name: 易武
 parent: yunnan
+leaf: sheng-yiwu
 visibility: public
 source_ids:
   - teadb-greater-yiwu

@@ -178,6 +178,11 @@ export interface DraftReferencePage {
   /** Place pages a type or named tea calls its home (front matter `made_in`). */
   madeIn?: string[];
   photo?: string;
+  /** A plant's home (a place page) and the plants it was bred from. */
+  growsIn?: string;
+  bredFrom?: string[];
+  /** The stand-in picture of its tea: public/photos/wisdom-leaves/<leaf>.jpg. */
+  leaf?: string;
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];
 }

@@ -5,6 +5,7 @@ kind: tea_area
 label: Beipu
 native_name: 北埔
 parent: hsinchu
+leaf: oriental-beauty
 visibility: public
 ---
 

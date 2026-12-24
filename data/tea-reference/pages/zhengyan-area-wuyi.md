@@ -5,6 +5,7 @@ kind: tea_area
 label: Zhengyan, the rock core
 native_name: 正岩
 parent: wuyi-mountains
+leaf: wuyi-rock
 visibility: public
 source_ids:
   - global-tea-hut-2019-09-p19

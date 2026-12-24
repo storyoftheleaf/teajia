@@ -6,6 +6,7 @@ label: High mountain (gao shan)
 native_name: 高山
 parent: none
 class: any
+leaf: taiwan-high-mountain
 visibility: public
 source_ids:
   - chen-altitude-2014

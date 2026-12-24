@@ -6,6 +6,7 @@ label: Ginseng aroma
 native_name: 参香
 parent: none
 class: any
+leaf: shou-cake
 visibility: public
 source_ids:
   - raw-puer-storage-volatiles-2025

@@ -5,6 +5,7 @@ kind: major_region
 label: Fujian
 native_name: 福建
 parent: none
+leaf: wuyi-rock
 visibility: public
 ---
 

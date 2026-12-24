@@ -5,6 +5,7 @@ kind: tea_area
 label: Shan Lin Xi
 native_name: 杉林溪
 parent: nantou
+leaf: taiwan-high-mountain
 visibility: public
 source_ids:
   - global-tea-hut-2016-09-p29

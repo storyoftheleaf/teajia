@@ -6,6 +6,7 @@ label: Bullet tuo and dragon pearls
 native_name: 子弹沱
 parent: none
 class: any
+leaf: bullet-tuo
 visibility: public
 source_ids:
   - global-tea-hut-2014-09-p15

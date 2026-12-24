@@ -19,7 +19,7 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 
 /** What a thing in the web is, in a word, for the map's plate. */
 export const KIND_WORD: Record<NodeKind, string> = {
-  place: 'Place', family: 'Family', type: 'Type', grade: 'Grade, mark or aroma', named: 'Named tea', tea: 'Tea in the shop', note: 'Note from the cup',
+  place: 'Place', family: 'Family', type: 'Type', grade: 'Grade, mark or aroma', named: 'Named tea', plant: 'Tea plant', tea: 'Tea in the shop', note: 'Note from the cup',
 };
 
 /** Inside the map a tie is picked there, and the plate can walk the map to itself. */
@@ -45,7 +45,7 @@ const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }>
     <>
       <span className={`plate-thumb${picture ? '' : ' is-brush'}`} aria-hidden>
         {picture && <ThumbImage src={picture} size={54} />}
-        {picture ? (node.kind === 'place' && brush ? <b>{brush.slice(0, 2)}</b> : null) : (brush.slice(0, 2) || node.short.slice(0, 1))}
+        {picture ? ((node.kind === 'place' || node.kind === 'plant') && brush ? <b>{brush.slice(0, 2)}</b> : null) : (brush.slice(0, 2) || node.short.slice(0, 1))}
       </span>
       <span className="min-w-0">
         <span className="plate-card-name">{node.short}</span>
@@ -122,6 +122,8 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
   const brush = brushName({ ...node, cn: chineseName ?? node.cn });
   const made = web.E.filter(tie => tie.b === at && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
   const picture = node.photo ?? made ?? pictureOf(web, at);
+  // No photo of its own yet: its tea's stand-in picture, faded back so nobody takes it for this one.
+  const standIn = picture ? undefined : node.leaf;
   const teas = teasUnder(web, at).length;
   const ties = groupsFor(web, at).reduce((sum, group) => sum + group.ids.length + (group.more ?? 0), 0);
   return (
@@ -147,12 +149,15 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
       <div ref={body} className="plate-body">
         <div ref={hero} className="plate-hero">
           {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
-          <div className="plate-shade" />
+          {standIn && <div className="plate-photo is-stand-in" style={{ backgroundImage: `url("${standIn}")` }} />}
+          <div className={`plate-shade${standIn ? ' is-stand-in' : ''}`} />
           <div className="plate-words">
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}
             <div className="plate-kind">{kind}</div>
             {inMap ? <h2 className="plate-title">{title}</h2> : <h1 className="plate-title">{title}</h1>}
-            <div className="plate-count">{plural(ties, 'tie')} · {plural(teas, 'tea')} in the shop</div>
+            {(ties > 0 || teas > 0) && (
+              <div className="plate-count">{[ties > 0 && plural(ties, 'tie'), teas > 0 && `${plural(teas, 'tea')} in the shop`].filter(Boolean).join(' · ')}</div>
+            )}
             {inMap ? (
               <div className="flex flex-wrap gap-2">
                 {inMap.onWalk && <button type="button" className="plate-walk is-gold" onClick={inMap.onWalk}>Walk here</button>}
