@@ -12,6 +12,41 @@ const store = {
   whatsapp_number: '+12025550143', contact_email: 'store@example.test',
 };
 
+test('the product only offers amounts the shop can quote', async ({ page }) => {
+  test.slow();
+  const tea = { ...item, status: 'Active', stock_grams: 100 };
+  const listings = [
+    { ...tea, price_per_gram_usd: null, retail_price_per_gram_usd: null },
+    { ...tea, stock_grams: 4 },
+    { ...tea, form: 'Box', piece_weight_g: 100, sold_in_whole_units: true, stock_grams: 99 },
+    tea,
+  ];
+  let current = listings[0];
+  await page.route('**/api/**', request => {
+    const path = new URL(request.request().url()).pathname;
+    return request.fulfill({ json: path.endsWith('/products/winter-frost') ? current : path === '/api/s/cloud-garden' ? store : [] });
+  });
+  for (const listing of listings) {
+    current = listing;
+    await page.setViewportSize({ width: 320, height: 650 });
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    for (const width of [320, 1024]) {
+      await page.setViewportSize({ width, height: 768 });
+      const order = page.locator(width === 320 ? '.alcove-dock-strip' : '.order-ledger');
+      await expect(order).toBeVisible({ timeout: 15_000 });
+      if (listing === tea) {
+        await expect(order.getByRole('button', { name: 'Add to order' })).toBeEnabled();
+        await expect(order).toContainText('$22');
+      } else {
+        await expect(order.getByText('Unavailable', { exact: true })).toHaveCount(1);
+        await expect(order).not.toContainText(/Sold out|\$/i);
+        await expect(order.getByRole('button', { name: /change amount|add to order/i })).toHaveCount(0);
+        await expect(order.getByRole('button', { name: width === 320 ? 'Collect' : 'Keep' })).toBeEnabled();
+      }
+    }
+  }
+});
+
 test('the restock request fits the dock and drafts the selected tea', async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 390, height: 844 });
