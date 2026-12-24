@@ -13,6 +13,8 @@ export function KeepTeaserHead({ keeping, className = 'mb-4' }: { keeping: KeepT
       <h1 className="h2 break-words">
         {keeping.what && 'seatAt' in keeping.what
           ? <>Keep your seat at <span className="italic text-tea-readgold">{keeping.what.seatAt}</span></>
+          : keeping.what && 'evening' in keeping.what
+          ? <>Keep <span className="italic text-tea-readgold">{keeping.what.evening}</span></>
           : keeping.what
             ? 'Keep this tea'
             : <>Keep your <span className="italic text-tea-readgold">{keeping.whole ?? teaCountWords(keeping.teas.length)}</span></>}

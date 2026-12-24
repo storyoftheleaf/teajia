@@ -176,7 +176,7 @@ export const HOST_TOOL_GROUP: ToolGroup = {
     'host_table', 'list_my_tables', 'get_table_guests', 'answer_guest', 'add_table_tea', 'set_guest_note',
     'get_guest_notes', 'release_guest_seat', 'same_table_again', 'set_session_tasting',
     'make_circle', 'put_table_in_circle', 'list_my_circles', 'list_my_favourites',
-    'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
+    'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'open_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
     'set_your_table', 'ask_guest_back', 'offer_article',
     'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
   ],

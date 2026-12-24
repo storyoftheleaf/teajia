@@ -18,10 +18,10 @@ export interface KeepTeaser {
   whole?: 'order';
   /**
    * What is kept, when it is not a count of teas: a seat at a table ("Keep
-   * your seat at <table>") or one tea ("Keep this tea", the tea named beneath).
+   * your seat at <table>"), an evening they were at ("Keep <evening>") or one tea ("Keep this tea", the tea named beneath).
    * A first-time guest is making an account, not coming back.
    */
-  what?: { seatAt: string } | { tea: string };
+  what?: { seatAt: string } | { evening: string } | { tea: string };
 }
 
 const KEY = 'teajia.keepTeaser';

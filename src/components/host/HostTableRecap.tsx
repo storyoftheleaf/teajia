@@ -13,6 +13,7 @@ import { api } from '../../lib/api';
 import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
 import { recapPath } from '../../lib/publicSitConnections';
+import { hostThanksKey } from '../../lib/tableThanks';
 import { hostSmallText, hostText } from './hostTableParts';
 
 /** The recap's query, so saving who came (which finishes the table) can read it again. */
@@ -31,6 +32,7 @@ export function HostTableRecap({ tableId }: { tableId: string }) {
     retry: false,
     onSuccess: (data, sent) => {
       queryClient.setQueryData(hostedTableRecapKey(sent.tableId), data);
+      void queryClient.invalidateQueries({ queryKey: hostThanksKey(sent.tableId) });
       // A slow reply must not replace words the host has added since pressing Save.
       setDraft(current => current?.tableId === sent.tableId && current.words === sent.words ? null : current);
     },

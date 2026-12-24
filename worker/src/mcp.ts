@@ -493,7 +493,7 @@ export const HOST_SELF_TOOLS: ReadonlySet<string> = new Set([
   // a host's recap on the Tea Table (each checks the page's rule, A11-6).
   'list_my_favourites', 'set_my_favourite', 'set_my_recap_on_tea_table',
   // pageActions.ts (A11-10): the rest of the host's page, each through its own route.
-  'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
+  'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'open_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
   'set_your_table', 'ask_guest_back', 'offer_article',
   // pageActions.ts, tea spaces step 5: the host's own tea spaces.
   'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',

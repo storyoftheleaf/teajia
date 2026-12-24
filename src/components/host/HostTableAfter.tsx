@@ -12,6 +12,8 @@ import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import { HostTableRecap, hostedTableRecapKey } from './HostTableRecap';
+import { HostTableThanks, useHostThanks } from './HostTableThanks';
+import { hostThanksKey } from '../../lib/tableThanks';
 import { sessionMoment } from '../../../shared/sessionEnd';
 import { hostSmallText, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
@@ -24,12 +26,14 @@ export function HostTableAfter(props: HostTablePartProps) {
     event_date: detail.table.event_date, event_end_date: detail.table.event_end_date,
     timezone: detail.table.timezone, lifecycle_status: detail.table.lifecycle_status,
   }) === 'after';
+  const finished = ['completed', 'archived'].includes(detail.table.lifecycle_status);
   return (
     <section aria-labelledby="host-part-after" data-host-part="after" className="space-y-5">
       <h2 id="host-part-after" className={TYPOGRAPHY_CLASSES.h2}>After</h2>
       {ended ? <WhoCame {...props} /> : <p className={hostText}>When the table has ended, mark who came here.</p>}
       {ended && <HostTableRecap tableId={props.tableId} />}
-      {anyoneHostsOpen() && ['completed', 'archived'].includes(detail.table.lifecycle_status) &&
+      {ended && finished && <HostTableThanks tableId={props.tableId} />}
+      {anyoneHostsOpen() && finished &&
         <GuestBookReview eventId={props.tableId} reviewer="host" />}
       {begun && <GuestBookPrivate {...props} />}
     </section>
@@ -100,6 +104,8 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
 }) {
   const queryClient = useQueryClient();
   const [chosen, setChosen] = useState(() => startingWhoCame(guests));
+  // While the one link for the whole table is open, that is the thank-you each guest gets.
+  const tableLink = useHostThanks(tableId, finished).data?.link ?? '';
   // A guest the host added arrives already marked as having come. That is not
   // the table saved: until Save has finished the table there is a Save to
   // press, and no thank-you link to make (the worker gives none before then).
@@ -112,6 +118,7 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
     onSuccess: () => Promise.all([
       queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
       queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
+      queryClient.invalidateQueries({ queryKey: hostThanksKey(tableId) }),
     ]),
   });
   const toggle = (id: string) => setChosen(current => {
@@ -129,7 +136,7 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
               <input type="checkbox" className="accent-tea-gold" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
               {guest.full_name}
             </label>
-            {finished && guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} title={title} guest={guest} />}
+            {finished && guest.attended === 1 && chosen.has(guest.id) && <ThanksRow key={tableLink} tableId={tableId} title={title} guest={guest} tableLink={tableLink} />}
           </div>
         ))}
       </fieldset>
@@ -144,10 +151,10 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
   );
 }
 
-function ThanksRow({ tableId, title, guest }: { tableId: string; title: string; guest: HostedTableGuest }) {
+function ThanksRow({ tableId, title, guest, tableLink }: { tableId: string; title: string; guest: HostedTableGuest; tableLink: string }) {
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
-  const [link, setLink] = useState('');
+  const [link, setLink] = useState(tableLink);
   async function issue(): Promise<string | null> {
     if (link) return link;
     setBusy(true);
@@ -169,7 +176,7 @@ function ThanksRow({ tableId, title, guest }: { tableId: string; title: string; 
     if (!href) return;
     try {
       await navigator.clipboard.writeText(href);
-      setFeedback(`Copied. Send it only to ${guest.full_name}.`);
+      setFeedback(tableLink ? 'Copied.' : `Copied. Send it only to ${guest.full_name}.`);
     } catch {
       setFeedback('Could not copy the link. Try again.');
     }
