@@ -16,10 +16,10 @@
 .your-words__dot { flex: none; width: var(--space-2); aspect-ratio: 1; border-radius: var(--radius-round); background: var(--tea-gold-lt); }
 .your-words__none { padding: var(--space-6) var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-16); font-weight: 400; line-height: var(--lh-body); color: var(--tea-text-sec); }
 .your-words__none button { display: block; color: var(--tea-gold-lt); }
-.your-words__tabs { display: flex; align-items: center; gap: var(--space-2); }
+.your-words__tabs { container: word-filters / inline-size; display: flex; align-items: center; gap: var(--space-2); }
 .your-words__tabs--list { padding: var(--space-1) var(--space-2) 0; }
 .your-words__body { max-width: 44rem; padding: var(--space-4) var(--space-4) var(--space-12); }
-.your-words__body h1 { font-family: var(--font-display); font-size: var(--fs-page-title); font-weight: var(--fw-medium); line-height: var(--lh-page-title); color: var(--tea-text); }
+.your-words__body h1 { overflow-wrap: anywhere; font-family: var(--font-display); font-size: var(--fs-page-title); font-weight: var(--fw-medium); line-height: var(--lh-page-title); color: var(--tea-text); }
 .your-words__body h1 a:hover { color: var(--tea-gold-lt); }
 .your-words__count { margin: var(--space-1) 0 var(--space-6); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
 .your-words__body section + section { margin-top: var(--space-8); }
@@ -27,7 +27,7 @@
 .your-words__state { display: inline-flex; align-items: baseline; gap: var(--space-4); }
 .your-words__state > span { color: var(--tea-gold-lt); }
 .your-words__state > button:hover { color: var(--tea-text); }
-.your-words__text { font-family: var(--font-body); font-size: var(--fs-ui-18); font-weight: 400; line-height: var(--lh-relaxed); color: var(--tea-text); }
+.your-words__text { overflow-wrap: anywhere; font-family: var(--font-body); font-size: var(--fs-ui-18); font-weight: 400; line-height: var(--lh-relaxed); color: var(--tea-text); }
 .your-words__ask { display: none; }
 .your-words__askbar { position: fixed; z-index: 20; right: var(--space-4); bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap)); left: var(--space-4); min-height: var(--tap-min); padding-inline: var(--space-4); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-xl); background: var(--tea-elevated); font-size: var(--fs-ui-16); text-align: left; color: var(--tea-text-sec); }
 
@@ -49,12 +49,46 @@
 .words-ask__box button { display: inline-flex; flex: none; color: var(--tea-gold-lt); }
 .words-ask__box button:disabled { color: var(--tea-text-sec); }
 
+/* Feedback stays above the fixed Ask button until the full writing panel appears. */
+@media (width < 1180px) {
+  .your-words__read { margin-bottom: calc(var(--nav-storey-top) + var(--space-2)); }
+  body:has(.your-words__askbar) .admin-toast-stack {
+    bottom: calc(var(--nav-storey-top) + var(--space-2));
+  }
+}
+
 /* One column on a phone: the teas, then the tea that was opened. */
 @media (max-width: 767px) {
-  .your-words__teas, .your-words__read { padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + 5rem); }
+  .your-words__teas { margin-bottom: calc(var(--nav-storey-top) + var(--space-2)); }
   .your-words[data-open] .your-words__teas, .your-words:not([data-open]) .your-words__read { display: none; }
   .your-words__read .your-words__tabs { padding-inline: var(--space-2) var(--space-4); }
   .your-words__text { font-size: var(--fs-ui-17); }
+}
+/* Opening the tea list or the writing panel can narrow the filters on a wide screen. */
+@container word-filters (width < 480px) {
+  .your-words__tabs > [role="group"]:has(> button:nth-child(4)) { column-gap: var(--space-2); }
+}
+@container word-filters (width < 420px) {
+  .your-words__tabs > [role="group"]:has(> button:nth-child(4)) > button { letter-spacing: normal; }
+}
+/* Keep the three usual filters together. With Practical, give both rows two choices. */
+@media (max-width: 479px) {
+  .your-words__read .your-words__tabs { padding-inline: 0 var(--space-1); gap: 0; }
+  .your-words__tabs > [role="group"] { column-gap: var(--space-2); }
+}
+@media (width < 400px) {
+  .your-words__tabs > [role="group"]:has(> button:nth-child(4)) {
+    flex: 1;
+    row-gap: var(--space-1);
+  }
+  /* At larger text sizes a whole label may need a row of its own. */
+  .your-words__tabs > [role="group"]:has(> button:nth-child(4)) > button {
+    flex: 1 1 calc((100% - var(--space-2)) / 2);
+    min-inline-size: max-content;
+  }
+}
+@media (width < 360px) {
+  .your-words__tabs > [role="group"] > button { letter-spacing: normal; }
 }
 @media (min-width: 768px) {
   .your-words { grid-template-columns: 280px minmax(0, 1fr); }
@@ -69,4 +103,11 @@
   .your-words { grid-template-columns: 290px minmax(0, 1fr) 340px; }
   .your-words__ask { display: block; border-left: var(--border-w) solid var(--tea-border); }
   .your-words__askbar { display: none; }
+}
+/* On a short screen, show where the excerpts go before the button can be pressed. */
+@media (orientation: landscape) and (width < 1180px) {
+  .your-words__body { padding-top: var(--space-2); }
+  .your-words__count { margin-bottom: var(--space-2); }
+  .your-words__sort { display: flex; flex-flow: row-reverse wrap-reverse; align-items: center; gap: var(--space-3); }
+  .your-words__sort p { flex: 1; margin-top: 0; }
 }

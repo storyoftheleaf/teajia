@@ -569,8 +569,19 @@ let latestAccountSwitch = 0;
 type RejectedAccess = { token: string; accountId: string; bundles: Bundle[] | null };
 let rejectedAccess: RejectedAccess | null = null;
 
-export function observeExternalAuthChange() {
+// Replacing a token clears private queries and starts their reads again. If a
+// route still refuses the renewed session, do not let that read renew it in a
+// loop. Store no credentials, query strings, or responses.
+const renewedReads = new Map<string, { reason: string | undefined; until: number }>();
+const READ_RENEWAL_WINDOW_MS = 30_000;
+
+function advanceAuthSession() {
   authSessionRevision++;
+  renewedReads.clear();
+}
+
+export function observeExternalAuthChange() {
+  advanceAuthSession();
 }
 
 function announceTokenChange() {
@@ -579,7 +590,7 @@ function announceTokenChange() {
 
 export function setToken(token: string, refreshing = false) {
   rejectedAccess = null;
-  if (!refreshing) authSessionRevision++;
+  if (!refreshing) advanceAuthSession();
   // Persist to localStorage so sessions survive browser restarts and deploys.
   // iOS Safari private mode / strict ITP can throw on localStorage.setItem, so
   // fall back to sessionStorage so the session at least survives the tab.
@@ -597,7 +608,7 @@ export function setToken(token: string, refreshing = false) {
 
 export function clearToken() {
   rejectedAccess = null;
-  authSessionRevision++;
+  advanceAuthSession();
   try { localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
   try { sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
   decodedClaims = undefined;
@@ -1257,7 +1268,7 @@ export async function handleResponse(res: Response, initialToken?: string | null
  *   2. On 401 (+ token present + not a 'no_token' bug): trigger
  *      ensureTokenRefreshed().
  *      - 'refreshed' → retry once with the new token. If the retry also
- *        401s, give up and surface SESSION_EXPIRED.
+ *        401s, surface the refusal and keep the session.
  *      - 'rejected'  → token is dead; clear it, fire SESSION_EXPIRED, throw.
  *      - 'network_error' → transient; keep token, throw the original error.
  *   3. On retry success → return result transparently.
@@ -1284,6 +1295,9 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
   const headers = authHeadersFor(init.body, init.headers);
   const opts: ApiRequestInit = { ...init, headers };
   const res = await fetchWithTimeout(url, opts);
+  const { method, route } = responseContext(res);
+  const readKey = method === 'GET' || method === 'HEAD' ? `${method} ${route}` : null;
+  if (readKey && res.ok && requestToken === getToken()) renewedReads.delete(readKey);
 
   if (res.status === 401 && hasToken()) {
     // Read the body once here, the Response body stream can only be consumed
@@ -1293,7 +1307,10 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
       // A malformed 401 may still need refresh. A cancelled read must stop here.
       if (!(error instanceof ApiError)) throw error;
     }
-    const reason = bodyData?.code as string | undefined;
+    const reason = typeof bodyData?.code === 'string' ? bodyData.code : undefined;
+    const message = typeof bodyData?.error === 'string' && bodyData.error.length < 200
+      ? bodyData.error
+      : `Request failed (${res.status})`;
 
     // 'no_token' means the server got no Authorization header, a client-side
     // bug, not an expired session. Refreshing would be pointless and could
@@ -1301,6 +1318,12 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
     if (reason !== 'auth_no_token') {
       if (getToken() !== requestToken || (init.expectedAuth && !matchesExpectedAuth(init.expectedAuth))) {
         throw new Error('The signed-in person changed before this request could be retried.');
+      }
+      if (readKey) {
+        const now = Date.now();
+        for (const [key, entry] of renewedReads) if (entry.until <= now) renewedReads.delete(key);
+        const last = renewedReads.get(readKey);
+        if (last && last.reason === reason) throw new ApiError(message, res.status, bodyData);
       }
       const refreshResult = await ensureTokenRefreshed();
       if (refreshResult === 'refreshed') {
@@ -1315,7 +1338,11 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
             headers['x-teajia-account'] !== retryHeaders['x-teajia-account']) {
           throw new DOMException('The active session changed before this request could be retried.', 'AbortError');
         }
+        // Set this before awaiting the retry. The token change can already
+        // have triggered another read of this route in a mounted screen.
+        if (readKey) renewedReads.set(readKey, { reason, until: Date.now() + READ_RENEWAL_WINDOW_MS });
         const retryRes = await fetchWithTimeout(url, { ...init, headers: retryHeaders });
+        if (readKey && retryRes.ok && retryToken === getToken()) renewedReads.delete(readKey);
         if (retryRes.status === 401) {
           if (getToken() !== retryToken) throw new DOMException('The active session changed.', 'AbortError');
           const refusal = await retryRes.json().catch(() => null);
@@ -1333,9 +1360,6 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
 
     // Reconstruct a typed error from the already-consumed body so
     // handleResponse does not try to re-read the drained response stream.
-    const message = typeof bodyData?.error === 'string' && bodyData.error.length < 200
-      ? bodyData.error
-      : `Request failed (${res.status})`;
     throw new ApiError(message, res.status, bodyData);
   }
 

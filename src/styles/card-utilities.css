@@ -6546,8 +6546,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.7; color: var(--tea-text-sec);
 }
 @media (max-width: 63.99rem) {
-  /* The phone plate: centred names, and the characters a faint whisper under them, centred on one line
-     whatever the name's length (--han-n, its count, set on the line) (Adrian, 2026-12-17). */
+  /* Keep the characters centred on one line. Use the same plate ink on every screen. */
   .tea-plate { container-type: inline-size; align-items: center; text-align: center; padding: calc(var(--space-8) + var(--space-3)) var(--space-6) var(--space-8); }
   .tea-plate__title { font-size: var(--fs-ui-30); text-wrap: balance; }
   .tea-plate__pinyin { margin-top: var(--space-2); max-inline-size: 26em; text-wrap: balance; }
@@ -6555,7 +6554,6 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
     margin: var(--space-4) 0 0; white-space: nowrap;
     font-size: min(var(--fs-ui-22), calc((100cqi - var(--space-12)) / (var(--han-n, 6) * 1.5)));
     line-height: 1.2; letter-spacing: 0.5em; text-indent: 0.5em; text-align: center;
-    color: rgb(var(--tea-text-rgb) / 0.14); font-weight: 400;
   }
 }
 /* Taste, Keep, Share: a fine gold mark before each word (Adrian, 2026-12-17). */
@@ -6677,12 +6675,19 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   /* The characters stand upright in the frame's right margin, behind a hairline. */
   .tea-plate:has(.tea-plate__han) { padding-inline-end: calc(var(--space-12) * 2 + var(--space-6)); }
   .tea-plate__han {
-    /* One character to a line, a column one character wide: the same upright
-       column as vertical writing, without leaning on each font's vertical metrics. */
-    position: absolute; inset-block-start: 50%; inset-inline-end: calc(var(--tea-product-frame-inset) + var(--space-6));
-    box-sizing: content-box; inline-size: 1em; margin: 0; padding-inline-start: var(--space-4);
-    transform: translateY(-50%);
-    font-size: var(--fs-ui-22); line-height: 1.6; letter-spacing: 0; text-align: center; word-break: break-all;
+    /* Reserve the frame and the year before fitting the upright column. */
+    position: absolute; inset-block: calc(var(--tea-product-frame-inset) + var(--space-4));
+    inset-inline-end: calc(var(--tea-product-frame-inset) + var(--space-6));
+    container-type: size;
+    display: flex; align-items: center; justify-content: flex-end; margin: 0;
+    inline-size: calc(var(--fs-ui-22) + var(--space-4) + var(--border-w));
+  }
+  .tea-plate__han > span {
+    /* Reduce spacing first. Only the longest names need smaller characters. */
+    --han-step: calc(100cqh / var(--han-n, 6));
+    flex: none; box-sizing: content-box; inline-size: 1em; padding-inline-start: var(--space-4);
+    font-size: min(var(--fs-ui-22), calc(var(--han-step) / var(--lh-snug)));
+    line-height: min(1.6em, var(--han-step)); letter-spacing: 0; text-align: center; word-break: break-all;
     border-inline-start: var(--border-w) solid var(--tea-keyline);
   }
   .tea-product-facts { margin-inline: var(--space-6); }
