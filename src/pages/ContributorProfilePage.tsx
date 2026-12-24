@@ -41,6 +41,8 @@ import {
   websiteLabel,
 } from '../components/people/profileFormat';
 import { useContributor } from '../hooks/useContributor';
+import { isNotHereYet } from '../lib/closedPart';
+import { Button } from '../components/shared/Button';
 import { usePublicShelf } from '../hooks/usePublicShelf';
 import { publicShelfPath, shelfAmount, shelfPrice, shelfWhatsAppHref } from '../lib/publicShelf';
 import { formatPersonalTeaMoney } from '../lib/personalTeaMoney';
@@ -220,7 +222,7 @@ function Section({ id, children, testId }: { id?: string; children: ReactNode; t
 
 export default function ContributorProfilePage() {
   const { slug } = useParams<{ slug: string }>();
-  const { data, isLoading, isError, refetch } = useContributor(slug);
+  const { data, isLoading, isError, error, refetch } = useContributor(slug);
   // The people list may already be in hand: its name paints at once while the page loads.
   const listed = useQueryClient().getQueryData<ContributorListItem[]>(['contributors', 'public'])?.find(person => person.id === slug);
   const storeSlug = data?.personal_store_slug;
@@ -257,10 +259,12 @@ export default function ContributorProfilePage() {
   const progress = useReadingProgress();
 
   useEffect(() => {
-    if (data?.display_name) {
+    if (isError) {
+      document.title = 'People · Teajia';
+    } else if (data?.display_name) {
       document.title = `${data.display_name} · Teajia`;
     }
-  }, [data?.display_name]);
+  }, [data?.display_name, isError]);
 
   if (isLoading) {
     return (
@@ -276,14 +280,17 @@ export default function ContributorProfilePage() {
   }
 
   if (isError || !data) {
+    const missing = isNotHereYet(error);
     return (
       <PeopleRoot>
         <PeopleNav eyebrow="People" progress={0} backTo="/people" />
         <div className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center justify-center px-6 text-center">
           <div>
-            <p role="alert" className="subtitle">This page did not open.</p>
+            <div role="alert" aria-live={missing ? 'polite' : 'assertive'}>
+              <h1 className={TYPOGRAPHY_CLASSES.h2}>{missing ? 'Profile unavailable' : 'This page did not open.'}</h1>
+            </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <button type="button" onClick={() => refetch()} className="tap-target text-ui-13 text-tea-gold hover:text-tea-gold-lt">Try again</button>
+              <Button type="button" variant="secondary" size="sm" className="tap-target" onClick={() => void refetch()}>Try again</Button>
               <Link to="/people" className="tap-target inline-flex items-center text-ui-13 text-tea-text-sec hover:text-tea-text">All the people</Link>
             </div>
           </div>

@@ -37,7 +37,7 @@ async function mock(page: Page, answer: Session) {
       sent.push(body);
       const confirmed = answer.door === 'link';
       return route.fulfill({ status: 201, json: {
-        magic_token: 'token-mei', status: confirmed ? 'confirmed' : 'requested', redirect_url: '/m/token-mei',
+        magic_token: 'token-mei', status: confirmed ? 'confirmed' : answer.seats_remaining === 0 ? 'waitlist' : 'requested', redirect_url: '/m/token-mei',
         ...(confirmed ? { link: 'https://teajia.test/m/token-mei' } : {}),
       } });
     }
@@ -50,6 +50,34 @@ async function noSideScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 }
+
+for (const tasting of [false, true]) {
+  test('only a table the host marks as a tasting carries that label, tasting ' + tasting, async ({ page }) => {
+    await mock(page, session({ private_host: true, is_tasting: tasting, event_format: 'private_tasting', host: { name: 'Ana', path: null } }));
+    await page.goto('/event/ana-table');
+    await expect(page.getByTestId('table-guest-card')).toBeVisible();
+    await expect(page.getByTestId('session-host')).toContainText('Ana');
+    await expect(page.getByText('Tasting', { exact: true })).toHaveCount(tasting ? 1 : 0);
+    if (tasting) await expect(page.getByText('Tasting', { exact: true })).toBeVisible();
+    await expect(page.getByText(/private tasting/i)).toHaveCount(0);
+    await noSideScroll(page);
+  });
+}
+
+test('joining a full table explains the wait and moves focus to the guest’s own pass', async ({ page }) => {
+  await mock(page, session({ private_host: true, seats_remaining: 0, confirmed_count: 6 }));
+  await page.goto('/event/ana-table');
+  const ask = page.getByTestId('pass-ask');
+  await ask.getByLabel('Your name').fill('Mei');
+  await ask.getByLabel('WhatsApp number').fill('811222444');
+  await ask.getByRole('button', { name: 'Join the waitlist', exact: true }).click();
+  const pass = page.getByTestId('your-pass');
+  await expect(pass.getByRole('heading', { name: 'On the waiting list' })).toBeFocused();
+  await expect(pass).toContainText('If a seat opens, the host will answer you.');
+  await expect(pass.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', '/m/token-mei');
+  await expect(pass).not.toContainText('Your seat is held');
+  await noSideScroll(page);
+});
 
 test('names a host with a page as a link, and one person pouring without a page in plain words', async ({ page }) => {
   await mock(page, session({

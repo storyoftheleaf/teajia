@@ -336,6 +336,15 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     return () => clearTimeout(t);
   }, [isLoading]);
   const [myAttendee, setMyAttendee] = useState<any>(null);
+  // Only move focus when the form the guest was using has been replaced.
+  // A saved pass arriving on page load should not take focus.
+  const focusNewPass = React.useRef(false);
+  const focusPassStatus = React.useCallback((heading: HTMLHeadingElement | null) => {
+    if (heading && focusNewPass.current) {
+      focusNewPass.current = false;
+      heading.focus();
+    }
+  }, []);
   // A guest with a seat at a person's table may write to its host; a seat found by the account carries no number, so its own page is read once.
   const seatToken: string | null = myAttendee && !('host_whatsapp' in myAttendee) && myAttendee.status === 'confirmed'
     ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
@@ -597,7 +606,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const seatBlock = (
       <>
             {myAttendee ? (
-              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
+              <YourPass statusRef={focusPassStatus} byRequest={privateHost && door === 'request' && anyoneHostsOpen()}
+                status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
                 token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
                 ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
                 {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
@@ -613,6 +623,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                       waitlist: showWaitlist,
                       hostName: hostFirst,
                       onAsked: answer => {
+                        focusNewPass.current = true;
                         setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
                         setSeatLookups(n => n + 1);
                       },
@@ -698,6 +709,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </TableGuestCard>
               {timing && <GatheringTimingShown {...timing} />}
               <p className="mt-3 text-center text-ui-13 text-tea-text-sec">
+                {eventFormat && (
+                  <>
+                    <span className="label-caps text-tea-text-sec">{EVENT_FORMAT_LABELS[eventFormat]}</span>
+                    {hostName && ' · '}
+                  </>
+                )}
                 {hostName && <span data-testid="session-host">Hosted by {sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>}
                 {pouring.length > 0 && (
                   <span data-testid="session-pouring">

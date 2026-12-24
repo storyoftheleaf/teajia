@@ -18,7 +18,7 @@ export const Dot: React.FC = () => <span className="px-1.5 text-tea-text-dim" ar
  * gold capitals.
  */
 export const Waits: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className={`${MICRO} not-italic text-tea-gold-lt`}>{children}</span>
+  <span className={`${MICRO} not-italic text-tea-gold dark:text-tea-gold-lt`}>{children}</span>
 );
 
 export const usd = (n: number) => `$${n.toFixed(2)}`;

@@ -552,6 +552,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       showTeaReading={isOwnerTier}
                       products={products}
                       isLoading={loading}
+                      isError={productsError}
                       onDraftCreated={refetchProducts}
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}

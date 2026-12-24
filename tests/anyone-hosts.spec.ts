@@ -440,8 +440,11 @@ for (const size of SIZES) {
           updateShared(w, { b: { name: nameB, token: asked.token } });
           expect.soft(asked.response.status(), `the request answered: ${asked.text}`).toBe(201);
           expect.soft(asked.status, 'a full table puts the guest on its waiting list').toBe('waitlist');
-          await expect(asked.sheet.getByRole('heading', { name: 'You\'re on the waiting list.' })).toBeVisible();
-          await asked.sheet.getByRole('button', { name: 'Done' }).click();
+          const pass = asked.guest.page.getByTestId('your-pass');
+          await expect(pass.getByRole('heading', { name: 'On the waiting list' })).toBeFocused();
+          await expect(pass).toContainText('If a seat opens, the host will answer you.');
+          await expect(pass.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', '/m/' + asked.token);
+          await expectNoWay(asked.guest.page);
         });
         await check(guestB, 'the second guest is told they are waiting', `3-${tag}`, async () => {
           await guestB!.page.goto(`/m/${asked.token}`);
