@@ -5,73 +5,161 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "yunnan-white:ageing",
-    "pageId": "yunnan-white",
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
+      },
+      {
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How stem material arises",
+        "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 35 percent and yellow tea picking opened",
+        "evidenceIds": [
+          "EVIDENCE-1E59E9C373EC9728701E866D",
+          "EVIDENCE-8D2D65220DC1B9C3186D8184"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+        "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four studies opened; storage finding folded in from the cut section",
+        "evidenceIds": [
+          "EVIDENCE-474EFA9F5C56667275BE346E",
+          "EVIDENCE-FFC6E1AD29109566FB96C9D9",
+          "EVIDENCE-51230231E2C28BFA7D1C829D",
+          "EVIDENCE-BC678B95E5C66CE4808B7D2C",
+          "EVIDENCE-FB4F8F80AC0F3E89E661ADE1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
     "sectionKey": "ageing",
-    "label": "Keeping Yunnan white",
+    "label": "Keeping and ageing oolong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:brewing",
-    "pageId": "yunnan-white",
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
     "sectionKey": "brewing",
-    "label": "Brewing Yunnan white",
+    "label": "Brewing oolong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -80,882 +168,797 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:common-impressions",
-    "pageId": "yunnan-white",
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:definition",
+    "pageId": "oolong",
+    "sectionKey": "definition",
+    "label": "What oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "乌龙茶",
+        "pinyin": "wūlóng chá",
+        "gloss": "oolong tea"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
-        "approvedAt": "2026-11-30",
-        "reason": "Ya Bao taken out: it is its own tea with its own page, not a Yunnan white (Adrian, 2026-11-30)",
-        "evidenceIds": []
+        "original": "青茶",
+        "pinyin": "qīng chá",
+        "gloss": "blue-green tea"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:definition",
-    "pageId": "yunnan-white",
-    "sectionKey": "definition",
-    "label": "What Yunnan white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:history",
-    "pageId": "yunnan-white",
-    "sectionKey": "history",
-    "label": "How Yunnan white began",
+    "claimId": "oolong:families",
+    "pageId": "oolong",
+    "sectionKey": "families",
+    "label": "The four families",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:making",
-    "pageId": "yunnan-white",
-    "sectionKey": "making",
-    "label": "How Yunnan white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:moonlight-white",
-    "pageId": "yunnan-white",
-    "sectionKey": "moonlight-white",
-    "label": "Moonlight White",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "moonlight"
-      ]
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "月光白",
-        "pinyin": "yuè guāng bái",
-        "gloss": "Moonlight White"
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
       }
     ],
     "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:yabao",
-    "pageId": "yunnan-white",
-    "sectionKey": "yabao",
-    "label": "",
+    "claimId": "oolong:families-why",
+    "pageId": "oolong",
+    "sectionKey": "families-why",
+    "label": "Same making, different leaf",
     "axis": "type",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "yabao"
-      ]
+      "type": "Oolong"
     },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-11-30",
-      "reason": "Ya Bao is its own tea, not a Yunnan white (Adrian, 2026-11-30); it has its own page, ya-bao"
-    }
-  },
-  {
-    "claimId": "yunnan:geographic-frame",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame",
-    "label": "The geographic frame",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
     "terms": [],
     "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
+    "scope": "Same making, different leaf",
+    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
     "sourceIds": [
-      "teadb-yunnan-overview"
+      "oolong-yunnan-fujian-2016"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-FD526336F67070D4C3DD64DF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan:geographic-frame-why",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame-why",
-    "label": "Tea trees, read by their genes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea trees, read by their genes",
-    "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea trees, read by their genes",
-        "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
+        "scope": "Same making, different leaf",
+        "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
         "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Plant Diversity 2024-03).",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (SpringerPlus 2016-05-10).",
         "evidenceIds": [
-          "EVIDENCE-BF6825EEF9857817ABCC9727"
+          "EVIDENCE-B1FC216970CF4FDE25A6204A"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan:reading-labels",
-    "pageId": "yunnan",
-    "sectionKey": "reading-labels",
-    "label": "Read labels with care",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-3EE3ABDD50251B7812F1C99A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan:regional-map",
-    "pageId": "yunnan",
-    "sectionKey": "regional-map",
-    "label": "A map of regions",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-F9F875FFED47BD47BC79EC6C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhen-pin:definition",
-    "pageId": "zhen-pin",
-    "sectionKey": "definition",
-    "label": "What Zhen Pin means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [
-      {
-        "original": "珍品",
-        "pinyin": "zhēnpǐn",
-        "gloss": "precious item; used as a grade name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:how-graded",
-    "pageId": "zhen-pin",
-    "sectionKey": "how-graded",
-    "label": "How Tieguanyin is graded",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [
-      {
-        "original": "特级",
-        "pinyin": "tèjí",
-        "gloss": "special grade"
-      },
-      {
-        "original": "一级",
-        "pinyin": "yījí",
-        "gloss": "first grade"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:names-vary",
-    "pageId": "zhen-pin",
-    "sectionKey": "names-vary",
-    "label": "Grade names vary by seller",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Most Tieguanyin on sale carries grade words that the seller chose: special grade, first grade, premium, superior, or a name such as Zhen Pin. Two brands can print the same word on teas of different quality, and one brand's top tea can be named differently from another's. A grade word on a pack is a guide to what that seller considers its better lots, not a measure shared across the trade.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Most Tieguanyin on sale carries grade words that the seller chose: special grade, first grade, premium, superior, or a name such as Zhen Pin. Two brands can print the same word on teas of different quality, and one brand's top tea can be named differently from another's. A grade word on a pack is a guide to what that seller considers its better lots, not a measure shared across the trade.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:where-it-sits",
-    "pageId": "zhen-pin",
-    "sectionKey": "where-it-sits",
-    "label": "Where Zhen Pin sits",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [
-      {
-        "original": "珍品",
-        "pinyin": "zhēnpǐn",
-        "gloss": "precious item; used as a grade name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhenghe:history",
-    "pageId": "zhenghe",
+    "claimId": "oolong:history",
+    "pageId": "oolong",
     "sectionKey": "history",
-    "label": "How Zhenghe's tea story is told",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-    "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-        "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:known-for",
-    "pageId": "zhenghe",
-    "sectionKey": "known-for",
-    "label": "What Zhenghe is known for",
-    "axis": "place",
+    "label": "How oolong began",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
+      "type": "Oolong"
     },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "政和大白茶",
-        "pinyin": "Zhènghé Dàbáichá",
-        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-        "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:where-it-is",
-    "pageId": "zhenghe",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhenghe is",
-    "axis": "place",
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
       }
     ],
     "rev": 1,
-    "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-    "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-        "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:zhenghe-and-fuding",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-and-fuding",
-    "label": "Zhenghe and Fuding",
-    "axis": "place",
+    "claimId": "oolong:making-why",
+    "pageId": "oolong",
+    "sectionKey": "making-why",
+    "label": "What shaking does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What shaking does",
+    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+    "sourceIds": [
+      "oolong-shaking-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What shaking does",
+        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
+        "evidenceIds": [
+          "EVIDENCE-741C62F27E911582672232EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:notice-aged",
+    "pageId": "oolong",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged oolong",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
+      "type": "Oolong"
     },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "福鼎",
-        "pinyin": "Fúdǐng",
-        "gloss": "Fuding"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-        "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:zhenghe-gongfu",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-gongfu",
-    "label": "Zhenghe Gongfu",
-    "axis": "place",
+    "claimId": "oolong:oxidation-and-roast",
+    "pageId": "oolong",
+    "sectionKey": "oxidation-and-roast",
+    "label": "Oxidation and roast",
+    "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "政和工夫",
-        "pinyin": "Zhènghé Gōngfū",
-        "gloss": "Zhenghe gongfu black tea"
-      },
-      {
-        "original": "闽红",
-        "pinyin": "Mǐnhóng",
-        "gloss": "Fujian black tea"
+        "original": "焙火",
+        "pinyin": "bèi huǒ",
+        "gloss": "roasting"
       }
     ],
     "rev": 1,
-    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-        "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhong-cha-pai:definition",
-    "pageId": "zhong-cha-pai",
+    "claimId": "oriental-beauty:beauty-history",
+    "pageId": "oriental-beauty",
+    "sectionKey": "beauty-history",
+    "label": "The queen in the name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨风茶",
+        "pinyin": "pengfeng cha",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The naming legends, told as legend.",
+    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+    "sourceIds": [
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The naming legends, told as legend.",
+        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
+        "evidenceIds": [
+          "EVIDENCE-5E6D6822C681B965BC51D407"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:definition",
+    "pageId": "oriental-beauty",
     "sectionKey": "definition",
-    "label": "What Zhong Cha Pai means on a cake",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "label": "What Oriental Beauty is",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "zhong-cha-pai"
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
     },
     "terms": [
       {
-        "original": "中茶牌",
-        "pinyin": "zhōngchápái",
-        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
-    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
-        "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:era",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "era",
-    "label": "Ask when it was made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶",
-        "pinyin": "zhōngchá",
-        "gloss": "China Tea; short name of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-        "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:reading-the-label",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "reading-the-label",
-    "label": "Look past the wrapper",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèifēi",
-        "gloss": "inner ticket pressed into a cake"
+        "original": "东方美人",
+        "pinyin": "Dongfang Meiren",
+        "gloss": "Oriental Beauty"
       },
       {
-        "original": "内票",
-        "pinyin": "nèipiào",
-        "gloss": "insert paper inside the wrapper"
+        "original": "白毫乌龙",
+        "pinyin": "bai hao wulong",
+        "gloss": "white-down oolong"
       }
     ],
     "rev": 1,
-    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-    "sourceIds": [],
+    "scope": "Identity of the style and where it is made.",
+    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+    "sourceIds": [
+      "cho-2007",
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-        "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "Identity of the style and where it is made.",
+        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
+        "evidenceIds": [
+          "EVIDENCE-E081A04317AE0384199AE881",
+          "EVIDENCE-A70DE53030151BB4DD9E36BD",
+          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
+          "EVIDENCE-872AD2C2174B02AE243DA41A"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhong-cha-pai:ripe-cakes",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "ripe-cakes",
-    "label": "Ripe tea under the mark",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "claimId": "oriental-beauty:leafhopper-name",
+    "pageId": "oriental-beauty",
+    "sectionKey": "leafhopper-name",
+    "label": "One insect under three names",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea; the trade name for shou pu'er"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-    "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhudong:in-oriental-beauty",
-    "pageId": "zhudong",
-    "sectionKey": "in-oriental-beauty",
-    "label": "Zhudong and Oriental Beauty",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "zhudong"
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
       ]
     },
     "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "rev": 1,
+    "scope": "Scientific naming of the tea green leafhopper.",
+    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+    "sourceIds": [
+      "cho-2007",
+      "qin-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Scientific naming of the tea green leafhopper.",
+        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
+        "evidenceIds": [
+          "EVIDENCE-8A76E9BEC699A31CD7502961",
+          "EVIDENCE-BA9ED238938B4EA2788B5E12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
-    "claimId": "zhudong:where-it-is",
-    "pageId": "zhudong",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhudong is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "oriental-beauty:leafhopper-why",
+    "pageId": "oriental-beauty",
+    "sectionKey": "leafhopper-why",
+    "label": "Why a bite makes it smell of honey",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "zhudong"
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
       ]
     },
     "terms": [
       {
-        "original": "竹東",
-        "pinyin": "Zhúdōng",
-        "gloss": "Bamboo East; a township in Hsinchu County"
+        "original": "小绿叶蝉",
+        "pinyin": "xiao lu yechan",
+        "gloss": "small green leafhopper"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
+    "rev": 1,
+    "scope": "What three studies measured after leafhopper feeding and during making.",
+    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
+    "sourceIds": [
+      "cho-2007",
+      "mei-2017",
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What three studies measured after leafhopper feeding and during making.",
+        "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three studies opened; threshold of 0.5 to 0.7 per leaf checked",
+        "evidenceIds": [
+          "EVIDENCE-6CB0E9C874C53481C92E00BD",
+          "EVIDENCE-0AD617202DD35D0FD79008A9",
+          "EVIDENCE-18589B94C6A7C230B3C605BF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:making",
+    "pageId": "oriental-beauty",
+    "sectionKey": "making",
+    "label": "How it is made",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "静置回润",
+        "pinyin": "jingzhi huirun",
+        "gloss": "resting the fired leaf to soften it"
+      }
+    ],
+    "rev": 1,
+    "scope": "Processing steps and the range of oxidation.",
+    "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p1",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Processing steps and the range of oxidation.",
+        "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Oxidation figures and the resting step read in opened sources",
+        "evidenceIds": [
+          "EVIDENCE-5706301F3C64787788875672",
+          "EVIDENCE-F278B6DAB9DC3B96CA6023C8",
+          "EVIDENCE-9B882AE7E3EEFBE028748CBA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:notice",
+    "pageId": "oriental-beauty",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
+    "sourceIds": [
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aroma, colour and five coloured leaf quoted from two entries",
+        "evidenceIds": [
+          "EVIDENCE-722C06045B5F5BF1949BD161",
+          "EVIDENCE-E291D92FB3BAD2532397EBEC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:against-neighbours",
+    "pageId": "pasha",
+    "sectionKey": "against-neighbours",
+    "label": "The quieter neighbour",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
+    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Standing and reputation of Pasha among neighbouring mountains.",
+        "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Hekai comparison checked; reputation agrees across the note.",
+        "evidenceIds": [
+          "EVIDENCE-531670ED898BA0707ACD8B61"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:gardens-and-people",
+    "pageId": "pasha",
+    "sectionKey": "gardens-and-people",
+    "label": "Hani gardens around the villages",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "僾尼",
+        "pinyin": "Aini",
+        "gloss": "a branch of the Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "People, gardens and tree age at Pasha.",
+    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "People, gardens and tree age at Pasha.",
+        "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across the note; tree age kept as an estimate.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:height-why",
+    "pageId": "pasha",
+    "sectionKey": "height-why",
+    "label": "Why the high sample smelled more of flowers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample per village, 2022 harvest.",
+    "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample per village, 2022 harvest.",
+        "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the open paper; added its own finding that height is not the main driver.",
+        "evidenceIds": [
+          "EVIDENCE-29CF90135B7436F395C51AD2",
+          "EVIDENCE-9B3576F276D4BCD17AE658E0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:land",
+    "pageId": "pasha",
+    "sectionKey": "land",
+    "label": "A high, misty mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and climate of the Pasha gardens.",
+    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude and climate of the Pasha gardens.",
+        "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes checked in Table 1 of the study.",
+        "evidenceIds": [
+          "EVIDENCE-319E4C2A19E80B5B6E51599C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:where-it-is",
+    "pageId": "pasha",
+    "sectionKey": "where-it-is",
+    "label": "Where Pasha is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕沙老寨",
+        "pinyin": "Pasha Laozhai",
+        "gloss": "Old Pasha village"
+      },
+      {
+        "original": "帕沙中寨",
+        "pinyin": "Pasha Zhongzhai",
+        "gloss": "Middle Pasha village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and hamlets of Pasha.",
+    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and hamlets of Pasha.",
+        "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Neighbours and old road checked; hamlets agree across the note.",
+        "evidenceIds": [
+          "EVIDENCE-A85EFEF602C5890E086AB510",
+          "EVIDENCE-4F87709344B30ECD409800D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
   }
 ];

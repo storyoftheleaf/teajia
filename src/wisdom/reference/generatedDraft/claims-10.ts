@@ -5,521 +5,487 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "hsinchu:summer-leafhopper",
-    "pageId": "hsinchu",
-    "sectionKey": "summer-leafhopper",
-    "label": "The summer leafhopper",
-    "axis": "place",
+    "claimId": "fujian-white:grades",
+    "pageId": "fujian-white",
+    "sectionKey": "grades",
+    "label": "Grades",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "White",
       "origin_includes": [
-        "hsinchu"
+        "fujian"
       ]
     },
     "terms": [
       {
-        "original": "小綠葉蟬",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the leafhopper shapes Oriental Beauty as made in Hsinchu; does not describe other oolong.",
-    "text": "Oriental Beauty depends on a small green leafhopper that feeds on the young shoots in summer. Its bite makes the plant produce the compounds that give the tea its honey and ripe fruit character, so growers avoid spraying pesticide on these gardens. The buds are picked by hand, usually the bud and the next two leaves, and the leaf is oxidised heavily, close to a black tea, before it is dried. This is why Oriental Beauty is a summer tea in Hsinchu, and why it is more costly to grow than an oolong that does not need the insect.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the leafhopper shapes Oriental Beauty as made in Hsinchu; does not describe other oolong.",
-        "text": "Oriental Beauty depends on a small green leafhopper that feeds on the young shoots in summer. Its bite makes the plant produce the compounds that give the tea its honey and ripe fruit character, so growers avoid spraying pesticide on these gardens. The buds are picked by hand, usually the bud and the next two leaves, and the leaf is oxidised heavily, close to a black tea, before it is dried. This is why Oriental Beauty is a summer tea in Hsinchu, and why it is more costly to grow than an oolong that does not need the insect.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hsinchu:tea-townships",
-    "pageId": "hsinchu",
-    "sectionKey": "tea-townships",
-    "label": "The tea townships",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hsinchu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "峨眉",
-        "pinyin": "Éméi",
-        "gloss": "Emei Township"
+        "original": "白毫银针",
+        "pinyin": "báiháo yínzhēn",
+        "gloss": "Silver Needle"
       },
       {
-        "original": "北埔",
-        "pinyin": "Běipǔ",
-        "gloss": "Beipu Township"
+        "original": "白牡丹",
+        "pinyin": "bái mǔdān",
+        "gloss": "White Peony"
       },
       {
-        "original": "橫山",
-        "pinyin": "Héngshān",
-        "gloss": "Hengshan Township"
+        "original": "贡眉",
+        "pinyin": "gòngméi",
+        "gloss": "Gong Mei"
       },
       {
-        "original": "竹東",
-        "pinyin": "Zhúdōng",
-        "gloss": "Zhudong Township"
+        "original": "寿眉",
+        "pinyin": "shòuméi",
+        "gloss": "Shou Mei"
+      },
+      {
+        "original": "新工艺白茶",
+        "pinyin": "xīn gōngyì báichá",
+        "gloss": "new-craft white tea"
       }
     ],
     "rev": 1,
-    "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
-    "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
+    "scope": "Fujian white style kit",
+    "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
-        "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Fujian white style kit",
+        "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "hsinchu:where-it-is",
-    "pageId": "hsinchu",
-    "sectionKey": "where-it-is",
-    "label": "Where Hsinchu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hsinchu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "新竹",
-        "pinyin": "Xīnzhú",
-        "gloss": "Hsinchu; new bamboo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
-    "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
-        "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hsinchu:why-people-value-it",
-    "pageId": "hsinchu",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Hsinchu tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hsinchu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "東方美人",
-        "pinyin": "Dōngfāng měirén",
-        "gloss": "Oriental Beauty; Eastern Beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
-    "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
-        "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:common-impressions",
-    "pageId": "jingmai",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "jingmai",
-        "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:forest-tea",
-    "pageId": "jingmai",
-    "sectionKey": "forest-tea",
-    "label": "Forest tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "jingmai",
-        "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:history",
-    "pageId": "jingmai",
+    "claimId": "fujian-white:history",
+    "pageId": "fujian-white",
     "sectionKey": "history",
-    "label": "Who grew it and since when",
-    "axis": "maker_history",
+    "label": "How Fujian white began",
+    "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
+      "type": "White",
       "origin_includes": [
-        "jingmai"
+        "fujian"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "jingmai",
-    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
+    "scope": "Fujian white style kit",
+    "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "jingmai",
-        "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "scope": "Fujian white style kit",
+        "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "jingmai:where",
-    "pageId": "jingmai",
-    "sectionKey": "where",
-    "label": "Where Jingmai is",
+    "claimId": "fujian-white:making",
+    "pageId": "fujian-white",
+    "sectionKey": "making",
+    "label": "How Fujian white is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian white style kit",
+        "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian-white:notice-aged",
+    "pageId": "fujian-white",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Fujian white",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian white style kit",
+        "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:areas",
+    "pageId": "fujian",
+    "sectionKey": "areas",
+    "label": "The four areas, and how they differ",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "jingmai"
+        "fujian"
       ]
     },
     "terms": [
       {
-        "original": "景迈山",
-        "pinyin": "jǐngmài shān",
-        "gloss": "Jingmai Mountain"
+        "original": "武夷山",
+        "pinyin": "Wǔyíshān",
+        "gloss": "Wuyi Mountains"
       },
       {
-        "original": "芒景",
-        "pinyin": "mángjǐng",
-        "gloss": "Mangjing, the neighbouring village"
+        "original": "安溪",
+        "pinyin": "Ānxī",
+        "gloss": "Anxi"
+      },
+      {
+        "original": "福鼎",
+        "pinyin": "Fúdǐng",
+        "gloss": "Fuding"
+      },
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
       }
     ],
     "rev": 1,
-    "scope": "jingmai",
-    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+    "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
+    "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "jingmai",
-        "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
+        "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "kunlu-mountain:common-impressions",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:trees",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "trees",
-    "label": "The trees",
+    "claimId": "fujian:history",
+    "pageId": "fujian",
+    "sectionKey": "history",
+    "label": "Where black tea and oolong began",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:tribute-history",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:where",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "where",
-    "label": "Where Kunlu Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
+        "fujian"
       ]
     },
     "terms": [
       {
-        "original": "困鹿山",
-        "pinyin": "kùnlù shān",
-        "gloss": "Kunlu Mountain"
+        "original": "正山小种",
+        "pinyin": "zhèngshān xiǎozhǒng",
+        "gloss": "Lapsang Souchong"
+      },
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
       }
     ],
     "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
+    "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
+    "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
+        "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
+    "claimId": "fujian:known-for",
+    "pageId": "fujian",
+    "sectionKey": "known-for",
+    "label": "What Fujian is known for",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乌龙茶",
+        "pinyin": "wūlóngchá",
+        "gloss": "oolong tea"
+      },
+      {
+        "original": "白茶",
+        "pinyin": "báichá",
+        "gloss": "white tea"
+      },
+      {
+        "original": "红茶",
+        "pinyin": "hóngchá",
+        "gloss": "red tea, the Chinese name for black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The teas Fujian is best known for, as a list of separate teas and not a description of any one",
+    "text": "Fujian is known for oolong, white tea and black tea, and it also makes green tea and scented tea. The best-known names are Wuyi rock oolong such as Da Hong Pao, Tieguanyin from Anxi, Fuding and Zhenghe white tea, Lapsang Souchong from Wuyi, and jasmine tea from Fuzhou. Smaller oolong traditions sit beside them, such as the pressed square cakes of Zhangping and Yongchun Fo Shou. These are different teas from different hands, so one of them is never a description of the whole province.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The teas Fujian is best known for, as a list of separate teas and not a description of any one",
+        "text": "Fujian is known for oolong, white tea and black tea, and it also makes green tea and scented tea. The best-known names are Wuyi rock oolong such as Da Hong Pao, Tieguanyin from Anxi, Fuding and Zhenghe white tea, Lapsang Souchong from Wuyi, and jasmine tea from Fuzhou. Smaller oolong traditions sit beside them, such as the pressed square cakes of Zhangping and Yongchun Fo Shou. These are different teas from different hands, so one of them is never a description of the whole province.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:on-a-label",
+    "pageId": "fujian",
+    "sectionKey": "on-a-label",
+    "label": "Fujian on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
+    "scope": "Reading Fujian on a label as a province name, not a style or an area",
+    "text": "Fujian on a label is a province, not a style. It can sit on oolong, white, black, green or scented tea, and the teas differ in leaf, roast, oxidation and price. It also does not say which of the main areas the tea came from. For that, look for Wuyi, Anxi, Fuding or Zhenghe, and for the tea's own name. A white tea that names Fujian only may come from either of the two white tea counties, or from another county that makes it.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "Reading Fujian on a label as a province name, not a style or an area",
+        "text": "Fujian on a label is a province, not a style. It can sit on oolong, white, black, green or scented tea, and the teas differ in leaf, roast, oxidation and price. It also does not say which of the main areas the tea came from. For that, look for Wuyi, Anxi, Fuding or Zhenghe, and for the tea's own name. A white tea that names Fujian only may come from either of the two white tea counties, or from another county that makes it.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:brewing",
-    "pageId": "lapsang",
+    "claimId": "fujian:where-it-is",
+    "pageId": "fujian",
+    "sectionKey": "where-it-is",
+    "label": "Where Fujian is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福建",
+        "pinyin": "Fújiàn",
+        "gloss": "Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fujian as a province, its capital and the four tea areas that have their own pages",
+    "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian as a province, its capital and the four tea areas that have their own pages",
+        "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:why-diverse",
+    "pageId": "fujian",
+    "sectionKey": "why-diverse",
+    "label": "Why so many teas come from one province",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
+    "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
+        "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:word-tea",
+    "pageId": "fujian",
+    "sectionKey": "word-tea",
+    "label": "The word tea",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶",
+        "pinyin": "chá",
+        "gloss": "tea; the Mandarin word"
+      },
+      {
+        "original": "茶",
+        "pinyin": "tê",
+        "gloss": "tea; the southern Fujian pronunciation"
+      }
+    ],
+    "rev": 1,
+    "scope": "The southern Fujian origin of the English word tea",
+    "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The southern Fujian origin of the English word tea",
+        "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:brewing",
+    "pageId": "gaba",
     "sectionKey": "brewing",
-    "label": "Brewing Lapsang",
+    "label": "Brewing GABA oolong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
     "terms": [],
     "rev": 2,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
+    "scope": "GABA oolong process kit",
+    "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
+        "scope": "GABA oolong process kit",
+        "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -528,436 +494,463 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:common-impressions",
-    "pageId": "lapsang",
+    "claimId": "gaba:common-impressions",
+    "pageId": "gaba",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
+    "scope": "GABA oolong process kit",
+    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:definition",
-    "pageId": "lapsang",
+    "claimId": "gaba:definition",
+    "pageId": "gaba",
     "sectionKey": "definition",
-    "label": "What Lapsang Souchong is",
+    "label": "What GABA oolong is",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
     "terms": [
       {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "true mountain small kind"
+        "original": "佳葉龍茶",
+        "pinyin": "jiāyèlóng chá",
+        "gloss": "Jiayelong tea"
       },
       {
-        "original": "桐木",
-        "pinyin": "tóngmù",
-        "gloss": "Tongmu"
-      },
-      {
-        "original": "外山",
-        "pinyin": "wàishān",
-        "gloss": "outer mountain"
+        "original": "γ-氨基丁酸",
+        "pinyin": "γ ānjī dīngsuān",
+        "gloss": "gamma-aminobutyric acid"
       }
     ],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
+    "scope": "GABA oolong process kit",
+    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:history",
-    "pageId": "lapsang",
+    "claimId": "gaba:history",
+    "pageId": "gaba",
     "sectionKey": "history",
-    "label": "How Lapsang began",
+    "label": "How GABA tea began",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
-    "terms": [
-      {
-        "original": "金骏眉",
-        "pinyin": "jīn jùn méi",
-        "gloss": "Jin Jun Mei"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+    "scope": "GABA oolong process kit",
+    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:making",
-    "pageId": "lapsang",
+    "claimId": "gaba:making",
+    "pageId": "gaba",
     "sectionKey": "making",
-    "label": "How Lapsang is made",
+    "label": "How GABA oolong is made",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
     "terms": [
       {
-        "original": "过红锅",
-        "pinyin": "guò hóngguō",
-        "gloss": "through the hot pan"
+        "original": "厭氧",
+        "pinyin": "yànyǎng",
+        "gloss": "without oxygen"
       }
     ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
+    "rev": 2,
+    "scope": "GABA oolong process kit",
+    "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "The fresh leaf is held for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long hold.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25; one word changed after approval (held to kept, hold to spell) because held is barred from public text",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:notice-aged",
-    "pageId": "lapsang",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Lapsang kept for years",
+    "claimId": "gaba:threshold",
+    "pageId": "gaba",
+    "sectionKey": "threshold",
+    "label": "The 150 milligram line",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The smoke softer and further back, with dried fruit coming forward.",
+    "scope": "GABA oolong process kit",
+    "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "The smoke softer and further back, with dried fruit coming forward.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "GABA oolong process kit",
+        "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:smoke",
-    "pageId": "lapsang",
-    "sectionKey": "smoke",
-    "label": "Smoked and unsmoked",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "松烟",
-        "pinyin": "sōngyān",
-        "gloss": "pine smoke"
-      },
-      {
-        "original": "青楼",
-        "pinyin": "qīnglóu",
-        "gloss": "drying house"
-      },
-      {
-        "original": "桂圆",
-        "pinyin": "guìyuán",
-        "gloss": "longan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:smoke-history",
-    "pageId": "lapsang",
-    "sectionKey": "smoke-history",
-    "label": "Smoke by accident",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Smoke by accident",
-    "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p33"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Smoke by accident",
-        "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-F812DDAC3174A78AF144321F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:smoke-why",
-    "pageId": "lapsang",
-    "sectionKey": "smoke-why",
-    "label": "What the pine smoke leaves behind",
-    "axis": "type",
+    "claimId": "gedeng-and-mangzhi:history-history",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "history-history",
+    "label": "The market at Niuguntang",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+        "gedeng and mangzhi"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "牛滚塘",
+        "pinyin": "Niúgǔntáng",
+        "gloss": "buffalo wallow pond, an old market village"
+      }
+    ],
     "rev": 1,
-    "scope": "What the pine smoke leaves behind",
-    "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
+    "scope": "Trade history of Mangzhi and its neighbours",
+    "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
     "sourceIds": [
-      "souchong-smoking-stages-2024"
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2021-06-p31"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the pine smoke leaves behind",
-        "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-12-29).",
+        "scope": "Trade history of Mangzhi and its neighbours",
+        "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Market town quote checked; unsupported garden dates and a doubtful place name removed",
         "evidenceIds": [
-          "EVIDENCE-6B15F345472A3A63DF551D44"
+          "EVIDENCE-C8C979F918C2D1F92E869B3A",
+          "EVIDENCE-D76036486C1F3D4B31DF16D0"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "li-shan:history",
-    "pageId": "li-shan",
-    "sectionKey": "history",
-    "label": "From orchards to tea",
+    "claimId": "gedeng-and-mangzhi:mountain-taste-why",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "mountain-taste-why",
+    "label": "Can you taste a mountain",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "li shan"
+        "gedeng and mangzhi"
       ]
     },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "How tea arrived in Li Shan after fruit orchards; no start date or planter established",
-    "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
-    "sourceIds": [],
+    "scope": "A study of Pu'er City mountains, not these two",
+    "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
+    "sourceIds": [
+      "puer-mountain-aroma-2024"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "How tea arrived in Li Shan after fruit orchards; no start date or planter established",
-        "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "A study of Pu'er City mountains, not these two",
+        "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Full study opened; numbers checked",
+        "evidenceIds": [
+          "EVIDENCE-E05F78F6300C8A6A10533524",
+          "EVIDENCE-21191875C8ABE5EE2F3C1C4B"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "li-shan:on-a-label",
-    "pageId": "li-shan",
-    "sectionKey": "on-a-label",
-    "label": "Li Shan on a label",
+    "claimId": "gedeng-and-mangzhi:tea-king-tree",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "tea-king-tree",
+    "label": "The king trees of Gedeng",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "li shan"
+        "gedeng and mangzhi"
       ]
     },
     "terms": [
       {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
       },
       {
-        "original": "福壽山",
-        "pinyin": "Fúshòushān",
-        "gloss": "Fushoushan farm"
+        "original": "阮福",
+        "pinyin": "Ruǎn Fú",
+        "gloss": "Ruan Fu, Qing writer on Pu'er tea"
       }
     ],
     "rev": 1,
-    "scope": "What the name Li Shan on a tea label does and does not establish",
-    "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
-    "sourceIds": [],
+    "scope": "The Qing record of the Gedeng tea trees",
+    "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the name Li Shan on a tea label does and does not establish",
-        "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "The Qing record of the Gedeng tea trees",
+        "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote checked; plural trees as in the source",
+        "evidenceIds": [
+          "EVIDENCE-E8DF160BEC4E7BB3854434A7"
+        ]
       }
     ],
     "pageVisibility": "public"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:the-tea",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "the-tea",
+    "label": "The trees and the tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Trees and reputation of both mountains",
+    "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Trees and reputation of both mountains",
+        "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf quote checked; Qing description of Gedeng added from an opened source",
+        "evidenceIds": [
+          "EVIDENCE-C582B6290267D2312B178C76",
+          "EVIDENCE-B3A5CC06696F13DAC18109CC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:where-it-is",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "where-it-is",
+    "label": "Two neighbours",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "革登",
+        "pinyin": "Gédēng",
+        "gloss": "Gedeng"
+      },
+      {
+        "original": "莽枝",
+        "pinyin": "Mǎngzhī",
+        "gloss": "Mangzhi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Both mountains, location and names",
+    "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p9"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Both mountains, location and names",
+        "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two opened articles agree; legend told as legend",
+        "evidenceIds": [
+          "EVIDENCE-101B8660F7E64E4AA42696C7",
+          "EVIDENCE-401B5D3E58159FD025637BEB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-bull:maker",
+    "pageId": "golden-bull",
+    "sectionKey": "maker",
+    "label": "Who Hengfengyuan is",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-bull"
+    },
+    "terms": [
+      {
+        "original": "恒丰源",
+        "pinyin": "héng fēng yuán",
+        "gloss": "Hengfengyuan, Changtai's ripe tea brand"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "golden-bull:what-it-is",
+    "pageId": "golden-bull",
+    "sectionKey": "what-it-is",
+    "label": "A product name, not a grade",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-bull"
+    },
+    "terms": [
+      {
+        "original": "金牛",
+        "pinyin": "jīn niú",
+        "gloss": "golden ox or bull; used here as a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
   }
 ];

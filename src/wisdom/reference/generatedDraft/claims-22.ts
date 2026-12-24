@@ -5,243 +5,636 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "xishuangbanna-tea-mountains:mountain-names",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "mountain-names",
-    "label": "Mountain names",
-    "axis": "place",
+    "claimId": "mengku-da-ye-zhong:spread-why",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "spread-why",
+    "label": "A trail in the genome",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
-    "appliesWhen": {},
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
     "terms": [],
     "rev": 1,
-    "scope": "Xishuangbanna Tea Mountains",
-    "text": "One contemporary grouping names Youle, Gedeng, Yibang, Mangzhi, Manzhuan, Yiwu, Xiao Mengsong, Nannuo, Hekai, Mengsong, Bulang, and Bada. Some names denote mountains, others broader tea areas, and their scale should remain visible whenever they are connected to an individual tea.",
+    "scope": "Population genomics of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
     "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
+      "lincang-resequencing-frontiers-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Xishuangbanna Tea Mountains",
-        "text": "One contemporary grouping names Youle, Gedeng, Yibang, Mangzhi, Manzhuan, Yiwu, Xiao Mengsong, Nannuo, Hekai, Mengsong, Bulang, and Bada. Some names denote mountains, others broader tea areas, and their scale should remain visible whenever they are connected to an individual tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Population genomics of Lincang tea.",
+        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; spread from Shuangjiang confirmed in the discussion.",
         "evidenceIds": [
-          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
+          "EVIDENCE-FEDCD8A2FEC118CD0D3BFAD1",
+          "EVIDENCE-FD5C58E53C0975AAA5E53D01"
         ]
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
-    "claimId": "xishuangbanna-tea-mountains:regional-grouping",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "regional-grouping",
-    "label": "A regional grouping",
+    "claimId": "mengku-township-lincang:land",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "land",
+    "label": "Warmth, rain and soil",
     "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Xishuangbanna Tea Mountains",
-    "text": "Xishuangbanna is a warm, humid southern prefecture whose tea history is often introduced through a group of old tea mountains. The familiar list joins places across the prefecture for orientation; it should not be mistaken for a single administrative level or one continuous origin.",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xishuangbanna Tea Mountains",
-        "text": "Xishuangbanna is a warm, humid southern prefecture whose tea history is often introduced through a group of old tea mountains. The familiar list joins places across the prefecture for orientation; it should not be mistaken for a single administrative level or one continuous origin.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "y562:designers",
-    "pageId": "y562",
-    "sectionKey": "designers",
-    "label": "A tiger and a hand-painted carton",
-    "axis": "named_tea_history",
-    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "named_tea": "y562"
+      "origin_includes": [
+        "mengku"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Designer Yin Huize recalled taking hand-painted cartons to the spring Canton Fair with his colleague Tang Zheng. Buyers placed orders from the samples. Tang drew on an openwork jade tiger pendant for the Jixing mark. Yin framed the lettering on the black box with patterns inspired by Chinese lacquerware. The design later appeared on a miniature 15 g carton that airlines gave to passengers.",
+    "scope": "Township climate and soil.",
+    "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
     "sourceIds": [
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
+      "ancient-tea-plantations-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Designer Yin Huize recalled taking hand-painted cartons to the spring Canton Fair with his colleague Tang Zheng. Buyers placed orders from the samples. Tang drew on an openwork jade tiger pendant for the Jixing mark. Yin framed the lettering on the black box with patterns inspired by Chinese lacquerware. The design later appeared on a miniature 15 g carton that airlines gave to passengers.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
+        "scope": "Township climate and soil.",
+        "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper.",
         "evidenceIds": [
-          "EVIDENCE-6C6F4F073EDB7261F39C85AB",
-          "EVIDENCE-F630243D3CB7302997F8EC8E",
-          "EVIDENCE-2410F22AE4B69A942FA64699"
+          "EVIDENCE-52F8896814850402B051D5E3"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "y562:export-trade",
-    "pageId": "y562",
-    "sectionKey": "export-trade",
-    "label": "The box was part of the tea’s story",
-    "axis": "named_tea_history",
+    "claimId": "mengku-township-lincang:large-leaf",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "large-leaf",
+    "label": "The Mengku large leaf",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "named_tea": "y562"
+      "origin_includes": [
+        "mengku"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "勐库大叶种",
+        "pinyin": "Měngkù dàyè zhǒng",
+        "gloss": "Mengku large-leaf variety"
+      }
+    ],
     "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
+    "scope": "The variety, as distinct from the township.",
+    "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
     "sourceIds": [
-      "puer-magazine-export-cartons"
+      "mengku-daye-zhwiki"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
+        "scope": "The variety, as distinct from the township.",
+        "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry.",
         "evidenceIds": [
-          "EVIDENCE-F15BA92DF3957EB2BB4959D9",
-          "EVIDENCE-55FC506828F74D8F0C72ADAB"
+          "EVIDENCE-2F5EBF0113A44FFA89B7FD47",
+          "EVIDENCE-7CE319DD6BD648FD31BA6336"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "y562:little-black-box",
-    "pageId": "y562",
-    "sectionKey": "little-black-box",
-    "label": "Yunnan’s little black box",
-    "axis": "named_tea_history",
+    "claimId": "mengku-township-lincang:old-gardens-why",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "old-gardens-why",
+    "label": "Why old gardens differ underground",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "named_tea": "y562"
+      "origin_includes": [
+        "mengku"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
+    "scope": "One study of five Mengku sites, fresh leaf only.",
+    "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
     "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-jixing-design"
+      "ancient-tea-plantations-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
+        "scope": "One study of five Mengku sites, fresh leaf only.",
+        "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked against the full paper; both excerpts replaced with exact words.",
         "evidenceIds": [
-          "EVIDENCE-99F92222EEA66297BE2ECBA5",
-          "EVIDENCE-E21387EE2A807C8BD28E7236",
-          "EVIDENCE-6C6F4F073EDB7261F39C85AB"
+          "EVIDENCE-EC5CAD280B4A08821FABBB88",
+          "EVIDENCE-615EAEFD4051431223E4DFF2",
+          "EVIDENCE-968B7A4C9417D72F6C1BFBA4",
+          "EVIDENCE-219862457A4E0C44714DB8E4"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "y562:original-blend",
-    "pageId": "y562",
-    "sectionKey": "original-blend",
-    "label": "The tea behind the code",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Pu’er magazine describes the original Y562 blend as grades five and six of ripe tea supplied by Menghai Tea Factory. Its yellow-box companion, Y671, used grades six and seven supplied by Kunming Tea Factory. These grades describe how the leaf was sorted for the original blends.",
-    "sourceIds": [
-      "puer-magazine-jixing-design"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Pu’er magazine describes the original Y562 blend as grades five and six of ripe tea supplied by Menghai Tea Factory. Its yellow-box companion, Y671, used grades six and seven supplied by Kunming Tea Factory. These grades describe how the leaf was sorted for the original blends.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
-        "evidenceIds": [
-          "EVIDENCE-A4817C0FA41A69E66E2BF23B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:climate",
-    "pageId": "ya-an",
-    "sectionKey": "climate",
-    "label": "Why tea grows well in Ya'an",
+    "claimId": "mengku-township-lincang:two-halves",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "two-halves",
+    "label": "East half and west half",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yaan"
+        "mengku"
       ]
     },
     "terms": [
       {
-        "original": "雨城",
-        "pinyin": "Yǔchéng",
-        "gloss": "Rain City, a nickname for Ya'an"
+        "original": "东半山",
+        "pinyin": "dōng bànshān",
+        "gloss": "East Half Mountain"
+      },
+      {
+        "original": "西半山",
+        "pinyin": "xī bànshān",
+        "gloss": "West Half Mountain"
+      },
+      {
+        "original": "南勐河",
+        "pinyin": "Nánměng Hé",
+        "gloss": "Nanmeng River"
       }
     ],
     "rev": 1,
-    "scope": "Why the climate suits tea around Ya'an",
-    "text": "Ya'an is nicknamed the Rain City. Rain falls on most days of the year, the air stays damp and mist hangs on the hills, and the winters are mild because the mountains to the north shield it from cold air. Tea likes that: steady moisture, cloud cover and no hard frost. The hills around Mengding Shan are also heavily forested, and the soils are acidic yellow and red earths, which suit the tea bush.",
+    "scope": "The two sides of the Mengku valley.",
+    "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why the climate suits tea around Ya'an",
-        "text": "Ya'an is nicknamed the Rain City. Rain falls on most days of the year, the air stays damp and mist hangs on the hills, and the winters are mild because the mountains to the north shield it from cold air. Tea likes that: steady moisture, cloud cover and no hard frost. The hills around Mengding Shan are also heavily forested, and the soils are acidic yellow and red earths, which suit the tea bush.",
+        "scope": "The two sides of the Mengku valley.",
+        "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places agree; Bingdao worded as the old village because its hamlets lie on both sides.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:where",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "where",
+    "label": "Where Mengku is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐库",
+        "pinyin": "Měngkù",
+        "gloss": "Mengku, a township of Shuangjiang County"
+      },
+      {
+        "original": "双江",
+        "pinyin": "Shuāngjiāng",
+        "gloss": "Shuangjiang, the county"
+      }
+    ],
+    "rev": 1,
+    "scope": "The township and what sits inside it.",
+    "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The township and what sits inside it.",
+        "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location checked in the soil study; sub places match live pages.",
+        "evidenceIds": [
+          "EVIDENCE-4DC3597D0B0B8B98801BBF2E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:definition",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "definition",
+    "label": "Honey orchid, and which plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "蜜兰香",
+        "pinyin": "mi lan xiang",
+        "gloss": "honey orchid aroma"
+      },
+      {
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "the Lingtou single bush"
+      },
+      {
+        "original": "白叶单丛",
+        "pinyin": "Baiye dancong",
+        "gloss": "white leaf single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the scent name relates to the Lingtou plant",
+    "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
+    "sourceIds": [
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the scent name relates to the Lingtou plant",
+        "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study names Lingtou, Baiye, national variety and honey flavour; three trade places tie it to Mi Lan",
+        "evidenceIds": [
+          "EVIDENCE-A6D620E2DBEDFC4D89F00149",
+          "EVIDENCE-BA06EFCC23216EEC27952DD0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:honey-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "honey-why",
+    "label": "Where the honey comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
+    "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
+    "sourceIds": [
+      "he-shaking-2026",
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
+        "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2022 paper opened; 2026 abstract opened on DOAJ and quote matched; strongest compounds corrected",
+        "evidenceIds": [
+          "EVIDENCE-5C2763952048E7B436C035D2",
+          "EVIDENCE-8801ED81745A27F82A884F6B",
+          "EVIDENCE-2315DFCE7E1EFD6BBF14AA0D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:name",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "name",
+    "label": "Honey orchid or rice orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "蜜兰",
+        "pinyin": "mi lan",
+        "gloss": "honey orchid"
+      },
+      {
+        "original": "米兰",
+        "pinyin": "mi lan",
+        "gloss": "Aglaia odorata, a sweet-scented shrub"
+      },
+      {
+        "original": "黄柏梓",
+        "pinyin": "Huang Bai Zi",
+        "gloss": "scholar of Phoenix Mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two written forms of the name",
+    "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two written forms of the name",
+        "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both spellings read in full in the two cited articles",
+        "evidenceIds": [
+          "EVIDENCE-0A4C1B1C392B86586A403603",
+          "EVIDENCE-61E40C37238C661C375AEB5A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:notice",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the scent type, not of one lot",
+    "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the scent type, not of one lot",
+        "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of five places agree and the live Dancong page says the same",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:plant",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "plant",
+    "label": "A vigorous bush with a weak spot",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "Shuixian",
+        "gloss": "narcissus, the parent population of Dancong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lingtou as a garden plant",
+    "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
+    "sourceIds": [
+      "li-anthracnose-2026",
+      "ma-rootstock-2026",
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lingtou as a garden plant",
+        "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Each fact read in its own study; anthracnose abstract opened on DOAJ",
+        "evidenceIds": [
+          "EVIDENCE-38899AD3C8FA19FFC79D812E",
+          "EVIDENCE-92C0030DD8FDE60632D8F4F9",
+          "EVIDENCE-F1B9E57471CFBF702422B487"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:pruning-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "pruning-why",
+    "label": "What leaving it unpruned does",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One controlled comparison on Lingtou",
+    "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
+    "sourceIds": [
+      "pruning-dancong-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One controlled comparison on Lingtou",
+        "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; claim that most gardens are clipped was wrong and is corrected",
+        "evidenceIds": [
+          "EVIDENCE-59FBE55606377D3064F73B45",
+          "EVIDENCE-B6477DB5B82352EAA3A06664",
+          "EVIDENCE-F0D6724F811353A076BCE7A6",
+          "EVIDENCE-5C383F0E5E1D48921BB9F6E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mother-tree:definition",
+    "pageId": "mother-tree",
+    "sectionKey": "definition",
+    "label": "What mother tree means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [
+      {
+        "original": "母树",
+        "pinyin": "mǔshù",
+        "gloss": "mother tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "What mother tree means",
+    "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What mother tree means",
+        "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mother-tree:where",
+    "pageId": "mother-tree",
+    "sectionKey": "where",
+    "label": "Where the word is used",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Where the word is used",
+    "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the word is used",
+        "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mother-tree:why-valued",
+    "pageId": "mother-tree",
+    "sectionKey": "why-valued",
+    "label": "Why it is prized",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why it is prized",
+    "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why it is prized",
+        "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha:history",
+    "pageId": "muzha",
+    "sectionKey": "history",
+    "label": "How Tieguanyin came to Muzha",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "張迺妙",
+        "pinyin": "Zhāng Nǎimiào",
+        "gloss": "Zhang Naimiao, the tea master named for bringing Tieguanyin to Muzha"
+      },
+      {
+        "original": "安溪",
+        "pinyin": "Ānxī",
+        "gloss": "Anxi, Fujian, the home of Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
+    "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
+        "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
@@ -250,690 +643,331 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "ya-an:known-for",
-    "pageId": "ya-an",
+    "claimId": "muzha:known-for",
+    "pageId": "muzha",
     "sectionKey": "known-for",
-    "label": "The two teas Ya'an is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雅安藏茶",
-        "pinyin": "Yǎ'ān Zàngchá",
-        "gloss": "Ya'an Tibetan tea, the modern name for Sichuan border tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two kinds of tea Ya'an is known for",
-    "text": "Ya'an is known for two quite different kinds of tea. One is the green tea of Mengding Shan, made from young spring leaf and sold as a fine tea. The other is dark tea for Tibet, made from mature leaf and pressed into bricks. The city's tea trade today carries both names, Mengding Shan tea and Ya'an Tibetan tea. They share a place but not a market, a leaf grade or a way of drinking.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two kinds of tea Ya'an is known for",
-        "text": "Ya'an is known for two quite different kinds of tea. One is the green tea of Mengding Shan, made from young spring leaf and sold as a fine tea. The other is dark tea for Tibet, made from mature leaf and pressed into bricks. The city's tea trade today carries both names, Mengding Shan tea and Ya'an Tibetan tea. They share a place but not a market, a leaf grade or a way of drinking.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:mengding-shan",
-    "pageId": "ya-an",
-    "sectionKey": "mengding-shan",
-    "label": "Mengding Shan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒙顶山",
-        "pinyin": "Méngdǐng Shān",
-        "gloss": "Mengding Mountain"
-      },
-      {
-        "original": "蒙顶甘露",
-        "pinyin": "Méngdǐng Gānlù",
-        "gloss": "Mengding sweet dew, a green tea"
-      },
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Méngdǐng Huángyá",
-        "gloss": "Mengding yellow bud, a yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mengding Shan and its teas",
-    "text": "Mengding Shan is the mountain behind most of the fine tea of Ya'an. It rises to about 1,450 metres, and the tea gardens climb its slopes. Its best known teas are green: Mengding Ganlu, a small curled leaf, and Mengding Mao Feng and Shihua. It also makes a famous yellow tea, Mengding Huangya. The mountain's name is protected as a geographical indication, so Mengding Shan on a label should mean tea from this area. Tea tradition ties it to Wu Lizhen, said to have planted the first tea bushes here more than two thousand years ago. That is a story the trade tells with pride, and it is not proven history.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mengding Shan and its teas",
-        "text": "Mengding Shan is the mountain behind most of the fine tea of Ya'an. It rises to about 1,450 metres, and the tea gardens climb its slopes. Its best known teas are green: Mengding Ganlu, a small curled leaf, and Mengding Mao Feng and Shihua. It also makes a famous yellow tea, Mengding Huangya. The mountain's name is protected as a geographical indication, so Mengding Shan on a label should mean tea from this area. Tea tradition ties it to Wu Lizhen, said to have planted the first tea bushes here more than two thousand years ago. That is a story the trade tells with pride, and it is not proven history.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:tibet-trade",
-    "pageId": "ya-an",
-    "sectionKey": "tibet-trade",
-    "label": "Ya'an and the road to Tibet",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶马古道",
-        "pinyin": "Chá Mǎ Gǔdào",
-        "gloss": "Tea Horse Road"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ya'an's role in the Tibet tea trade",
-    "text": "For about a thousand years Ya'an was where tea for Tibet began its journey. Porters carried the bricks on foot from Ya'an to Kangding, and from there the tea went on to Lhasa and other Tibetan towns. In return Tibet sent horses. This is the reason Ya'an is a dark tea place as well as a green tea place. The making of that tea, the bricks and how they are drunk are on the page for Sichuan border tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ya'an's role in the Tibet tea trade",
-        "text": "For about a thousand years Ya'an was where tea for Tibet began its journey. Porters carried the bricks on foot from Ya'an to Kangding, and from there the tea went on to Lhasa and other Tibetan towns. In return Tibet sent horses. This is the reason Ya'an is a dark tea place as well as a green tea place. The making of that tea, the bricks and how they are drunk are on the page for Sichuan border tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:where-it-is",
-    "pageId": "ya-an",
-    "sectionKey": "where-it-is",
-    "label": "Where Ya'an is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雅安",
-        "pinyin": "Yǎ'ān",
-        "gloss": "Ya'an, a city in western Sichuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ya'an location and its place on the road to Tibet",
-    "text": "Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ya'an location and its place on the road to Tibet",
-        "text": "Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:caffeine",
-    "pageId": "ya-bao",
-    "sectionKey": "caffeine",
-    "label": "Caffeine",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 1,
-    "scope": "Caffeine in ya bao depends on the plant: none reported in C. crassicolumna, present in C. taliensis",
-    "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
-    "sourceIds": [],
-    "reviewState": "pending",
-    "pendingText": "How much caffeine a ya bao has depends on its plant. Ya bao is often sold as having very little, and buds of Camellia crassicolumna are sometimes said to have none, though its leaf has been measured with plenty. Camellia taliensis does contain caffeine. Knowing which plant the buds came from is the best guide you will get.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Caffeine in ya bao depends on the plant: none reported in C. crassicolumna, present in C. taliensis",
-        "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:caffeine-why",
-    "pageId": "ya-bao",
-    "sectionKey": "caffeine-why",
-    "label": "Caffeine in the bud and in the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Does the plant have caffeine?",
-    "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods measured leaf from 38 C. crassicolumna accessions from Wenshan, Yunnan, and found caffeine at 1.93% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
-    "sourceIds": [
-      "camellia-purine-alkaloids-foods-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Does the plant have caffeine?",
-        "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods ran HPLC, a method that separates and measures a leaf's compounds, on 38 C. crassicolumna accessions from Wenshan, Yunnan. Caffeine and theobromine made up over 95% of its purine alkaloids, at 1.93% and 1.83% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2022-02-22).",
-        "evidenceIds": [
-          "EVIDENCE-8450CC542F3495A70819B571"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Does the plant have caffeine?",
-        "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods measured leaf from 38 C. crassicolumna accessions from Wenshan, Yunnan, and found caffeine at 1.93% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-8450CC542F3495A70819B571"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:common-impressions",
-    "pageId": "ya-bao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
+    "label": "The tea Muzha is known for",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 1,
-    "scope": "What people often notice in Ya Bao itself (never white tea's notes): pale liquor, sweet, pine and resin, fruit, gentle, many infusions",
-    "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What people often notice in Ya Bao itself (never white tea's notes): pale liquor, sweet, pine and resin, fruit, gentle, many infusions",
-        "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:definition",
-    "pageId": "ya-bao",
-    "sectionKey": "definition",
-    "label": "What Ya Bao is",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 2,
-    "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
-    "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
-        "text": "Ya bao means a bud, sometimes translated bud pod or bud sheath: the plump, unopened bud of a Yunnan tea tree, picked before any leaf has come out. The tea sold under the name is made of buds alone. It is a picking word for the part of the plant, not a place or a style.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: the bud pod and bud sheath translations come from its Chinese names list, the buds-only tea and the Yunnan trees are both commonly agreed (5 of 6 sources each), and calling it a picking word keeps the grade apart from the tea's type, as rule 4 requires; it also adds nothing about the disputed plant, method or classification, and the plain wording meets his page rules and the house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
-        "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:how-made-and-sold",
-    "pageId": "ya-bao",
-    "sectionKey": "how-made-and-sold",
-    "label": "Where it comes from and how it is made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 2,
-    "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
-    "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
-        "text": "Ya bao comes from wild or very old trees in Yunnan, which is why there is little of it, and it is picked once a year, in winter or early spring. It is usually made in the white tea style. It is sold as loose buds and pressed into cakes, and it is filed under white tea by some and under pu’er by others.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: wild or old Yunnan trees and the small supply, one picking a year in winter or early spring, the white tea style, sold loose or pressed, and the dispute over whether it is white tea or pu'er. It keeps grade and type apart, follows the page rules and the house voice, and has no em-dashes, hype or tasting notes.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
-        "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:what-it-tells",
-    "pageId": "ya-bao",
-    "sectionKey": "what-it-tells",
-    "label": "What the name does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 2,
-    "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
-    "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
-        "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: buds only (5 of 6 sources) and from wild or old Yunnan trees (5 of 6), and the limits it lists (which plant, tree age, village, drying method) are the points the note records as disputed or not settled; it keeps grade apart from place and maker and follows the page rules and house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
-        "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-bao:which-plant",
-    "pageId": "ya-bao",
-    "sectionKey": "which-plant",
-    "label": "Which plant it comes from",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "ya-bao"
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud pod"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which plant ya bao buds come from: not the ordinary tea plant's bud; sellers name C. crassicolumna, C. taliensis or a wild large-leaf variety",
-    "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which plant ya bao buds come from: not the ordinary tea plant's bud; sellers name C. crassicolumna, C. taliensis or a wild large-leaf variety",
-        "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:ageing",
-    "pageId": "yancha",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Wuyi rock tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
+        "muzha"
       ]
     },
     "terms": [
       {
-        "original": "返青",
-        "pinyin": "fǎn qīng",
-        "gloss": "going green again"
+        "original": "木柵鐵觀音",
+        "pinyin": "Mùzhà Tiěguānyīn",
+        "gloss": "Muzha Tieguanyin, the roasted oolong of Muzha"
       }
     ],
     "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Well-made medium to full roast Wuyi tea is the kind kept for years; light roast is for early drinking and is the most likely to go green again, a raw, sour or muddy taste that comes from damp or under-dried tea and is the main fault of stored rock tea. The heavier the roast, the longer the tea is said to stay good. With age the sharp roast softens, the liquor grows thicker and smoother and the high aroma fades. A tea that has gone green can be roasted again at low heat to drive out the moisture, a skilled job that costs some quality each time. Keep it sealed, dry, cool and away from strong smells, and look at it now and then.",
+    "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
+    "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Well-made medium to full roast Wuyi tea is the kind kept for years; light roast is for early drinking and is the most likely to go green again, a raw, sour or muddy taste that comes from damp or under-dried tea and is the main fault of stored rock tea. The heavier the roast, the longer the tea is said to stay good. With age the sharp roast softens, the liquor grows thicker and smoother and the high aroma fades. A tea that has gone green can be roasted again at low heat to drive out the moisture, a skilled job that costs some quality each time. Keep it sealed, dry, cool and away from strong smells, and look at it now and then.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
+        "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
+        "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:brewing",
-    "pageId": "yancha",
-    "sectionKey": "brewing",
-    "label": "Brewing Wuyi rock tea",
-    "axis": "type",
+    "claimId": "muzha:on-a-label",
+    "pageId": "muzha",
+    "sectionKey": "on-a-label",
+    "label": "Muzha on a label",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
+        "muzha"
       ]
     },
-    "terms": [],
-    "rev": 2,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat.",
+    "terms": [
+      {
+        "original": "正欉鐵觀音",
+        "pinyin": "zhèngcóng Tiěguānyīn",
+        "gloss": "Tieguanyin from the true original cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
+    "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
+        "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:common-impressions",
-    "pageId": "yancha",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
+    "claimId": "muzha:visiting",
+    "pageId": "muzha",
+    "sectionKey": "visiting",
+    "label": "Visiting the tea hills",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
+        "muzha"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy.",
+    "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
+    "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
+        "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
+        "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:da-hong-pao",
-    "pageId": "yancha",
-    "sectionKey": "da-hong-pao",
-    "label": "Da Hong Pao",
-    "axis": "type",
+    "claimId": "muzha:where-it-is",
+    "pageId": "muzha",
+    "sectionKey": "where-it-is",
+    "label": "Where Muzha is",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "da",
-        "hong",
-        "pao"
+        "muzha"
       ]
     },
     "terms": [
       {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Big Red Robe"
+        "original": "木柵",
+        "pinyin": "Mùzhà",
+        "gloss": "Muzha, a hill district of southeast Taipei"
       },
       {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "Qidan"
+        "original": "貓空",
+        "pinyin": "Māokōng",
+        "gloss": "Maokong, the tea hillside in Muzha"
       }
     ],
     "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Da Hong Pao, Big Red Robe, began with six old bushes on a cliff at Jiulongke in Wuyi, the mother trees, and picking from them stopped in 2006. Three kinds of tea are sold under the name: tea from the mother trees, which is extremely scarce, so any such claim deserves doubt; purebred tea from Qidan, the cultivar grown from cuttings of the mother trees; and commercial Da Hong Pao, which is most of what is sold and is usually a blend of several Wuyi cultivars. The name is also used loosely for other Wuyi teas.",
+    "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
+    "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Da Hong Pao, Big Red Robe, began with six old bushes on a cliff at Jiulongke in Wuyi, the mother trees, and picking from them stopped in 2006. Three kinds of tea are sold under the name: tea from the mother trees, which is extremely scarce, so any such claim deserves doubt; purebred tea from Qidan, the cultivar grown from cuttings of the mother trees; and commercial Da Hong Pao, which is most of what is sold and is usually a blend of several Wuyi cultivars. The name is also used loosely for other Wuyi teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
+        "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
+        "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:definition",
-    "pageId": "yancha",
-    "sectionKey": "definition",
-    "label": "What Wuyi rock tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "claimId": "naka:against-neighbours",
+    "pageId": "naka",
+    "sectionKey": "against-neighbours",
+    "label": "The fragrant one",
+    "axis": "place",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
+        "naka"
       ]
     },
-    "terms": [
-      {
-        "original": "武夷岩茶",
-        "pinyin": "wǔyí yánchá",
-        "gloss": "Wuyi rock tea"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi rock tea, yan cha, is the oolong of the Wuyi mountains around Wuyishan City in northern Fujian, and only tea from that area may be sold under the name. The bushes grow among rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the rock, with much fog and rain. The leaf is twisted into long thin strips, not rolled into balls, and it is finished with a long charcoal roast.",
-    "sourceIds": [],
+    "scope": "Reputation of Naka tea.",
+    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi rock tea, yan cha, is the oolong of the Wuyi mountains around Wuyishan City in northern Fujian, and only tea from that area may be sold under the name. The bushes grow among rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the rock, with much fog and rain. The leaf is twisted into long thin strips, not rolled into balls, and it is finished with a long charcoal roast.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
+        "scope": "Reputation of Naka tea.",
+        "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in three Global Tea Hut articles.",
+        "evidenceIds": [
+          "EVIDENCE-67746C330C01A4C5AD1FF734",
+          "EVIDENCE-C20C3132CADAF1101D8F7A32",
+          "EVIDENCE-C105779A3C091DD440D0DE38"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:history",
+    "pageId": "naka",
+    "sectionKey": "history",
+    "label": "Bamboo tubes and tribute",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhutong cha",
+        "gloss": "tea packed and dried in a bamboo tube"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tribute tradition and recent market history.",
+    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tradition and recent market history.",
+        "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Tribute told as told; the buying company is not named or mentioned.",
+        "evidenceIds": [
+          "EVIDENCE-0DAAA33795875C9624189924",
+          "EVIDENCE-A8B92BEC84426FE0305FB338",
+          "EVIDENCE-10BA6727F77A0685922914ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:mengsong-mountain",
+    "pageId": "naka",
+    "sectionKey": "mengsong-mountain",
+    "label": "Mengsong, and which Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Mengsong",
+        "gloss": "the Menghai township and its mountain"
+      },
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the smooth bamboo ridge, the high peak"
+      },
+      {
+        "original": "小勐宋",
+        "pinyin": "Xiao Mengsong",
+        "gloss": "Little Mengsong, in Jinghong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Mengsong mountain and the two places named Mengsong.",
+    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Mengsong mountain and the two places named Mengsong.",
+        "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Mengsongs confirmed in two sources; peak height from Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-BA4B0FB061D4CEBC059AF5E4",
+          "EVIDENCE-861FEBA1DF248385AC347560",
+          "EVIDENCE-15E8ADB4530F1CDE4484A1B4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:seed-why",
+    "pageId": "naka",
+    "sectionKey": "seed-why",
+    "label": "Why no two trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+        "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Figures checked in the abstract; agrees with the live Yunnan page.",
+        "evidenceIds": [
+          "EVIDENCE-0A414DB7AF07BD58463A227D",
+          "EVIDENCE-1D74390272AE91722281D8A8"
+        ]
       }
     ],
     "pageVisibility": "public"

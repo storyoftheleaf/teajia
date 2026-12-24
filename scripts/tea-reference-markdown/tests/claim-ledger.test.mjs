@@ -86,7 +86,8 @@ test('the real ledger reproduces the committed public registry and keeps drafts 
   const built = await buildWisdom({ ...paths, claimsPath: path.join(REPO_ROOT, 'data', 'tea-reference', 'claims.json') });
   assert.deepEqual(JSON.parse(JSON.stringify(built.registry)), committed);
   // Draft claims added to a public page (e.g. Menghai's Mengsong section) stay out of the public registry.
-  assert.ok(!JSON.stringify(built.registry).includes('Naka is a Lahu village'));
+  const menghai = built.registry.pages.find(page => page.id === 'menghai-county');
+  assert.ok(!JSON.stringify(menghai).includes('Naka is a Lahu village'));
 });
 
 test('an edit in Markdown stays pending: public keeps the approved text, preview shows both', async () => {

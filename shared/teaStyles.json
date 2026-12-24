@@ -80,6 +80,15 @@
     "nativeName": "六堡茶"
   },
   {
+    "id": "oriental-beauty",
+    "parent": "oolong",
+    "word": "Oriental Beauty",
+    "names": [
+      "Oriental Beauty"
+    ],
+    "nativeName": "东方美人"
+  },
+  {
     "id": "shai-hong",
     "parent": "red",
     "word": "Shai Hong",

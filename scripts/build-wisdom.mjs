@@ -80,6 +80,18 @@ const consider = row => {
 for (const file of batches) parseCsv(readFileSync(join(batchDir, file), 'utf8')).forEach(consider);
 parseCsv(readFileSync(join(source, 'cultivars-flat.csv'), 'utf8')).forEach(consider);
 
+// Checked facts over the research export (cultivar-corrections.json, one block per plant id): the
+// export was machine drafted, so a value here wins, and null blanks a field nobody could prove.
+const corrections = JSON.parse(readFileSync(join(source, 'cultivar-corrections.json'), 'utf8'));
+const corrected = entry => {
+  const { story: prose, why: _why, ...facts } = corrections[entry.id] ?? {};
+  const over = (base, changes = {}) => ({ ...base, ...Object.fromEntries(Object.entries(changes).map(([key, value]) => [key, value ?? undefined])) });
+  const result = over(entry, facts);
+  return { ...result, altNames: result.altNames ?? [], story: Object.fromEntries(Object.entries(entry.story).map(([key, value]) => (
+    [key, prose && key in prose ? prose[key] ?? (typeof value === 'string' ? '' : null) : value]
+  ))) };
+};
+
 const cultivars = [...byName.values()]
   .map(({ row }) => {
     const name = row.name_english.trim();
@@ -109,7 +121,11 @@ const cultivars = [...byName.values()]
       },
     };
   })
+  .map(corrected)
   .sort((left, right) => left.name.localeCompare(right.name));
+
+const unknownCorrections = Object.keys(corrections).filter(id => !cultivars.some(entry => entry.id === id));
+if (unknownCorrections.length) throw new Error(`cultivar-corrections.json names unknown plants: ${unknownCorrections.join(', ')}`);
 
 // ------------------------------------------------------------------ regions
 // Only name / country / region / altitude / climate are kept. The export's

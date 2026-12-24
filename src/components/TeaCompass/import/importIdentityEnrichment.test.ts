@@ -81,7 +81,7 @@ describe('enrichImportIdentity', () => {
 describe('matchCultivar', () => {
   it('resolves a written tea name to the plant it is made from', () => {
     expect(matchCultivar('2019 Rou Gui Yancha')).toMatchObject({ name: 'Rou Gui' });
-    expect(matchCultivar('Cui Yu high mountain oolong')).toMatchObject({ name: 'Cui Yu', parentage: expect.stringContaining('Tainung') });
+    expect(matchCultivar('Cui Yu high mountain oolong')).toMatchObject({ name: 'Cui Yu', parentage: 'Ying Zhi Hong Xin x Tai Nong 80' });
   });
 
   it('returns nothing rather than a wrong lineage', () => {

@@ -3,8 +3,9 @@
   "name": "Tongmu Village, Wuyi",
   "country": "China",
   "province": "Fujian",
-  "altitude": "400-800m",
-  "climate": "High altitude village, birthplace of Lapsang Souchong",
+  "altitude": null,
+  "climate": "Cold and very wet, with more than 2,300 mm of rain and more than 100 foggy days a year.",
+  "description": "A mountain village inside the Wuyishan nature reserve in northern Fujian, the home of Lapsang Souchong.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

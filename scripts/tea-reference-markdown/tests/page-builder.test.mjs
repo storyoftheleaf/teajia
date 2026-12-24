@@ -294,7 +294,7 @@ test('validates every canonical Markdown file but generates only the approved, r
   const expectedIds = pages.filter(page => page.visibility === 'public' && page.kind !== 'reference_topic'
     && page.sections.some(section => approved.has(`${page.id}:${section.key}`))).map(page => page.id).sort();
   assert.deepEqual(registry.pages.map(page => page.id), expectedIds);
-  assert.ok(registry.pages.every(page => ['tea_family', 'tea_type', 'major_region', 'tea_area', 'leaf_grade', 'named_tea'].includes(page.kind)));
+  assert.ok(registry.pages.every(page => ['tea_family', 'tea_type', 'major_region', 'tea_area', 'leaf_grade', 'cultivar', 'named_tea'].includes(page.kind)));
   assert.doesNotMatch(JSON.stringify(registry), /reference_topic|mountain-circuit|mountain-names|xishuangbanna-tea-mountains/i);
   assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'wet-piling-why', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'rice-scent', 'rice-scent-why', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged', 'hong-kong-cellars-history', 'menghai-factory-timeline-history']);
   const y562 = registry.pages.find(page => page.id === 'y562');
