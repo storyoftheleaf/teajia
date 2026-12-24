@@ -4847,3 +4847,21 @@ CREATE TABLE IF NOT EXISTS word_highlights (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (account_id, user_id, piece_id)
 );
+
+-- 0203_record_questions.sql: small questions about a shop's records, for its owner to answer on Your Table.
+CREATE TABLE IF NOT EXISTS record_questions (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  product_id TEXT,
+  about TEXT NOT NULL,
+  question TEXT NOT NULL,
+  why TEXT,
+  options TEXT NOT NULL DEFAULT '[]',
+  when_answered TEXT,
+  asked_at TEXT NOT NULL DEFAULT (datetime('now')),
+  answer TEXT,
+  answered_by TEXT,
+  answered_at TEXT,
+  closed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_record_questions_open ON record_questions(account_id, closed_at, answered_at);

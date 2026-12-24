@@ -16,3 +16,8 @@ export function markTaggedSeen(permissionId: string): Promise<{ ok: true }> {
 export function markMovedSeen(attendeeId: string): Promise<{ ok: true }> {
   return authedFetch(`${API_URL}/api/me/moved/${encodeURIComponent(attendeeId)}/seen`, { method: 'POST' });
 }
+
+/** The owner's answer to a question about the shop's records; it can be changed for a few minutes. */
+export function answerRecordQuestion(questionId: string, answer: string): Promise<{ ok: true }> {
+  return authedFetch(`${API_URL}/api/me/questions/${encodeURIComponent(questionId)}/answer`, { method: 'POST', body: JSON.stringify({ answer }) });
+}

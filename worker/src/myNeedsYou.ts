@@ -17,7 +17,9 @@
 //    familyRoutes.ts) and article offers from hosts (hostArticleOffers.ts);
 //  - someone asking to connect with them (connection_invites);
 //  - a table they hold a seat at whose host changed its day or hour, until
-//    they look at it (tableMoved.ts).
+//    they look at it (tableMoved.ts);
+//  - small questions about a shop's records only its owner can answer
+//    (recordQuestions.ts). These wait quietly: they do not light the dot.
 //
 // Asks to host at one of their tea spaces have their own read already
 // (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
@@ -28,6 +30,7 @@
 import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
 import { MOVED_UNSEEN } from './tableMoved';
+import { readMyRecordQuestions } from './recordQuestions';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
 
@@ -86,7 +89,7 @@ export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves, questions] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -173,6 +176,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY e.event_date
         LIMIT 6`,
     ).bind(at, userId, userId).all<MyNeedsYou['table_moves'][number]>(),
+    readMyRecordQuestions(db, userId),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
@@ -190,6 +194,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
     restock: (restock.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     article_offers: articles.results ?? [],
     connect_asks: connects.results ?? [],
+    questions,
   };
 }
 
