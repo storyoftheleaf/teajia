@@ -44,6 +44,20 @@ describe('needsYou', () => {
     expect(groups([tea('t', { ...chosen, stock: live, wisdomEntry: true })])).toEqual({});
   });
 
+  it('counts a composed entry as the write-up, whose description is cleared', () => {
+    const cleared = { stockGrams: 100, status: 'Draft', costAmount: 10, quantityPurchased: 100, description: null };
+    const chosen = { entry: { ...tasted, decision: 'selected' } };
+    expect(groups([tea('t', { ...chosen, stock: cleared, wisdomEntry: true })])).toEqual({ priced: ['t'] });
+    expect(groups([tea('t', { ...chosen, stock: cleared, wisdomEntry: false })])).toEqual({ writeup: ['t'] });
+  });
+
+  it('never asks a private tea for writing, a price, a photo or the site', () => {
+    const cabinet = { stockGrams: 100, status: 'Active', costAmount: 10, quantityPurchased: 100, inventoryPurpose: 'personal' };
+    expect(groups([stockOnlyTea('mine', cabinet, false)])).toEqual({});
+    expect(groups([stockOnlyTea('mine', { ...cabinet, costAmount: null }, false)])).toEqual({ cost: ['mine'] });
+    expect(groups([stockOnlyTea('sold', { ...cabinet, inventoryPurpose: 'working', isPersonal: true }, false)])).toEqual({ writeup: ['sold'] });
+  });
+
   it('never asks a sample to be weighed', () => {
     expect(teaPath({ entry: { sampleState: 'received' } }).steps.some(s => /weigh/i.test(s.todoLabel))).toBe(false);
   });

@@ -150,6 +150,8 @@ const handler: ToolHandler = async (env, auth, args) => {
       shownInShop: product.shown_in_shop == null ? true : !!product.shown_in_shop,
       quantityPurchased: product.quantity_purchased == null ? null : Number(product.quantity_purchased),
       type: product.type ?? null,
+      inventoryPurpose: product.inventory_purpose ?? null,
+      isPersonal: !!product.is_personal,
     } : null,
     wisdomEntry: productId && !teaware ? hasWisdomEntry(productId) : undefined,
   });

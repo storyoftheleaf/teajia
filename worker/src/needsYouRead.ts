@@ -38,6 +38,8 @@ function stockFacts(row: Record<string, any>): StockFacts {
     shownInShop: row.shown_in_shop == null ? true : !!row.shown_in_shop,
     quantityPurchased: num(row.quantity_purchased),
     type: row.type ?? null,
+    inventoryPurpose: row.inventory_purpose ?? null,
+    isPersonal: !!row.is_personal,
   };
 }
 
@@ -62,7 +64,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
     ).bind(accountId).all<Record<string, any>>(),
     env.DB.prepare(
       `SELECT id, given_name, product_name, type, status, stock_grams, stock_verified_at, quantity_units, cost_amount, quantity_purchased,
-              description, image_url, is_public, shown_in_shop, inventory_purpose, source_compass_entry_id
+              description, image_url, is_public, shown_in_shop, inventory_purpose, is_personal, source_compass_entry_id
          FROM products
         WHERE account_id = ?`
     ).bind(accountId).all<Record<string, any>>(),

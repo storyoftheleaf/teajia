@@ -53,6 +53,9 @@ export interface StockFacts {
    *  gives no price. Teaware is never asked it. */
   quantityPurchased?: number | null;
   type?: string | null;
+  /** Where the tea belongs. The older personal flag speaks only without it. */
+  inventoryPurpose?: string | null;
+  isPersonal?: boolean | null;
 }
 
 export interface TeaPathInput {
@@ -92,20 +95,30 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
     const costKnown = inStock && stock!.costAmount != null;
     const weightKnown = teaware || (inStock && Number(stock!.quantityPurchased) > 0);
     steps.push({ id: 'cost', doneLabel: 'Cost recorded', todoLabel: costKnown ? 'How much that cost bought' : 'What it cost', done: costKnown && weightKnown });
-    // The tea is told through the schema before it is priced, photographed or
-    // shown (Adrian, 2026-12-16: "You need to be using the structure"): its
-    // composed Tea Wisdom entry comes straight after the write-up, not after the shop.
-    steps.push({ id: 'writeup', doneLabel: 'Written up', todoLabel: 'Write it up', done: inStock && !!stock!.description?.trim() });
-    if (wisdomEntry !== undefined && entry.category !== 'teaware') {
-      steps.push({ id: 'entry', doneLabel: 'Tea Wisdom entry', todoLabel: 'Tea Wisdom entry', done: wisdomEntry });
+    // A private tea is his own cabinet, never sold (Adrian, 2026-12-16), so it is
+    // never asked for writing, a price, a photo or a place on the site.
+    if (!stock || !isPrivate(stock)) {
+      // The tea is told through the schema before it is priced, photographed or
+      // shown (Adrian, 2026-12-16: "You need to be using the structure"): its
+      // composed Tea Wisdom entry comes straight after the write-up, not after the shop.
+      // The page shows a composed entry in place of the description, which is then
+      // cleared, so either one is the write-up.
+      steps.push({ id: 'writeup', doneLabel: 'Written up', todoLabel: 'Write it up', done: inStock && (wisdomEntry === true || !!stock!.description?.trim()) });
+      if (wisdomEntry !== undefined && entry.category !== 'teaware') {
+        steps.push({ id: 'entry', doneLabel: 'Tea Wisdom entry', todoLabel: 'Tea Wisdom entry', done: wisdomEntry });
+      }
+      // Past the write-up, the tea on the site (Adrian, 2026-11-27, the tea
+      // system map's gap 1). A price of zero is a price.
+      steps.push({ id: 'priced', doneLabel: 'Priced', todoLabel: 'Give it a price', done: inStock && stock!.pricePerGramUSD != null });
+      steps.push({ id: 'photo', doneLabel: 'Main photo', todoLabel: 'Add a main photo', done: inStock && !!stock!.imageUrl?.trim() });
+      steps.push({ id: 'public', doneLabel: 'On the site', todoLabel: 'Put it on the site', done: inStock && isOnSite(stock!) });
     }
-    // Past the write-up, the tea on the site (Adrian, 2026-11-27, the tea
-    // system map's gap 1). A price of zero is a price.
-    steps.push({ id: 'priced', doneLabel: 'Priced', todoLabel: 'Give it a price', done: inStock && stock!.pricePerGramUSD != null });
-    steps.push({ id: 'photo', doneLabel: 'Main photo', todoLabel: 'Add a main photo', done: inStock && !!stock!.imageUrl?.trim() });
-    steps.push({ id: 'public', doneLabel: 'On the site', todoLabel: 'Put it on the site', done: inStock && isOnSite(stock!) });
   }
   return { steps, next: passed ? null : steps.find(step => !step.done) ?? null, passed };
+}
+
+function isPrivate(stock: StockFacts): boolean {
+  return stock.inventoryPurpose ? stock.inventoryPurpose === 'personal' : !!stock.isPersonal;
 }
 
 export function isOnSite(stock: StockFacts): boolean {
