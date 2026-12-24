@@ -366,6 +366,7 @@ test.describe('guest public checkout', () => {
     await page.goto('/shop');
     await page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true }).click();
     const chooser = page.getByRole('dialog', { name: 'Moonlight White', exact: true });
+    await chooser.getByRole('combobox', { name: 'Currency for every price on this page' }).selectOption('IDR');
     await expect(chooser.getByTestId('amount-total-25')).toHaveCount(0);
     const twoBoxes = chooser.getByRole('button', { name: /Two boxes/ });
     await expect(twoBoxes).toBeVisible();
