@@ -1,16 +1,19 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T03:35:27.809Z",
+  "composedAt": "2026-12-24T06:13:05.768Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "76396f61-48ec-4bd6-bcf1-dd22c73633f4",
-    "name": "Anhua Yi Ji",
+    "name": "An Cha Yi Ji",
     "chineseName": "一级",
     "type": "Dark",
     "form": "Loose",
     "year": 2020,
-    "origin": "Anhua, Hunan, China",
+    "origin": "Qimen County, Anhui, China",
+    "nameNotes": [
+      "Yi Ji (一级) means first grade."
+    ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": [
@@ -24,48 +27,52 @@
     "productId": "76396f61-48ec-4bd6-bcf1-dd22c73633f4",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [first-grade](anhua-dark:grades) [Anhua dark tea](anhua-dark:definition), made in 2020 from spring leaf grown in cultivated gardens. The county's raw leaf is sorted into numbered grades, and each finished tea draws on the grade that suits it. Anhua sits in the mountains on the Zi river in north-central Hunan, and its name is a protected origin in China, tied to a defined place of making."
+        "layer": "type",
+        "label": "The grade",
+        "text": "Yi Ji, 一级, is Chinese for first grade, but on An Cha it doesn’t stand at the top. There are [commonly five grades](liu-an:an-cha-grades), and the three with the most tender leaf have names of their own: special tribute, tribute tip and downy tip. The numbers only start after those, so Yi Ji is the fourth."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "For decades An Cha was nearly gone. Its makers sold to the south, and when war [cut that trade](liu-an:southern-trade) in the 1930s and 1940s, production stopped. It took a basket of old tea, sent up to Anhui from Hong Kong in 1983, to get people to try again. By the early 1990s it was being made for sale."
       },
       {
         "layer": "age",
-        "text": "Every tea from the area begins as one raw tea, [heimaocha](anhua-dark:making): large leaf fixed, rolled, piled and rolled again before it is dried. At six years this one is still young for a tea that is kept for years and said to improve, though the trade has no agreed count of years that makes one [aged](anhua-dark:ageing). It is best kept clean, dry and aired, away from mould and other smells."
+        "label": "The years",
+        "text": "This An Cha was made in 2020, so it is six years old. That is twice the three years it commonly rests before it is sold. People say An Cha [improves with its years](liu-an:ageing) in the basket."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "Anhua dark tea",
-      "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on."
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "anhua-dark:grades",
+      "claimId": "liu-an:an-cha-grades",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:definition",
+      "claimId": "liu-an:southern-trade",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:making",
+      "claimId": "liu-an:ageing",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:common-impressions",
+      "claimId": "liu-an:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T03:39:26.821Z"
+  "approvedAt": "2026-12-24T10:03:03.641Z"
 }

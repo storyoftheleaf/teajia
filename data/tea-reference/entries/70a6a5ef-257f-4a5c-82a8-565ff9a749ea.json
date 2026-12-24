@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:47:44.486Z",
+  "composedAt": "2026-12-24T04:20:36.995Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,24 @@
     "productId": "70a6a5ef-257f-4a5c-82a8-565ff9a749ea",
     "paragraphs": [
       {
+        "layer": "type",
+        "label": "The strain",
+        "text": "This An Cha was made in 2015, so it has eleven years behind it. An Cha is the [basket tea](liu-an:definition) of Qimen County, and down in the south of China it was sold as Liu An. You will still see both names today, along with Lao Liu An, and they all mean this same dark tea."
+      },
+      {
         "layer": "place",
-        "text": "An tea (安茶) comes from Qimen County in southern Anhui, where it is made around Luxi and Rongkou from the local Qimen bush, the same plant that gives [Keemun](anhui:keemun) red tea. Sellers also call it Liu An, which leads to some confusion. The name is said to come from the old Liu An way of making and trading the tea, and it has nothing to do with [Lu'an Guapian](anhui:lu-an-names), the green tea from that city."
+        "label": "The place",
+        "text": "The hills it comes from are in southern Anhui, but the people who drank it lived a long way off. Baskets travelled to [Guangdong, Hong Kong and Macau](liu-an:southern-trade), and on to Chinese families in Southeast Asia. They kept the tea at home and in medicine shops, where it went into herbal remedies. Older drinkers in the south still call it a cooling tea, in the traditional Chinese sense of the word."
       },
       {
         "layer": "type",
-        "text": "An tea is a [Liu An basket tea](liu-an:definition), which makes it a [dark tea](dark:definition): after the leaf is made, it is left to change slowly in warmth and moisture. Spring leaf is first made much like a green tea. In autumn it is fired over charcoal, then spread on bamboo mats outdoors for one night to take the [night dew](liu-an:making) and gathered before sunrise. After that it is steamed soft, packed into small baskets lined with [bamboo leaf](liu-an:basket) and fired once more. For most of its history the tea went south to Guangdong, Hong Kong and Macau. War stopped its making in the 1930s and 1940s, and it only came back in the early 1990s, after tea people in Hong Kong sent an old basket to Anhui and asked for it to be made again. You can read more about this in [the southern trade](liu-an:southern-trade)."
+        "label": "The making",
+        "text": "An Cha was nearly lost. War cut off the southern trade, and in the 1930s and 1940s the making of it stopped. Then in 1983 some tea people in Hong Kong sent an aged basket up to Anhui and asked for it to be made again. By the early 1990s An Cha was being produced for sale once more, so a basket from 2015 belongs to the tea’s second life."
       },
       {
         "layer": "age",
-        "text": "Basket tea is sold only after it has rested for some years, commonly three, and it is [said to improve](liu-an:ageing) the longer it stays in its basket. This basket is from 2015."
+        "label": "The years",
+        "text": "An Cha usually [rests about three years](liu-an:making) before it is sold, and this one is well beyond that. While the tea is young you can still tell it was fired over charcoal. With [more years in the basket](liu-an:ageing) that edge settles, and the cup grows redder."
       }
     ],
     "notice": {
@@ -37,37 +45,23 @@
       "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "anhui:keemun",
-      "rev": 1
-    },
-    {
-      "claimId": "anhui:lu-an-names",
-      "rev": 1
-    },
-    {
       "claimId": "liu-an:definition",
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
+      "claimId": "liu-an:southern-trade",
       "rev": 1
     },
     {
       "claimId": "liu-an:making",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-an:basket",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-an:southern-trade",
       "rev": 1
     },
     {
@@ -81,5 +75,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:42.507Z"
+  "approvedAt": "2026-12-24T10:03:02.721Z"
 }

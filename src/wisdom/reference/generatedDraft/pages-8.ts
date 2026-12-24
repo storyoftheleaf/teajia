@@ -433,7 +433,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "white-needle-golden-lotus",
     "kind": "leaf_grade",
     "label": "White Needle Golden Lotus",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "白针金莲",
     "classOf": "shou",
     "sourceIds": [

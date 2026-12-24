@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T07:24:17.320Z",
+  "composedAt": "2026-12-24T04:20:36.988Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,24 +11,30 @@
     "form": "Brick",
     "year": "1990s",
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "This brick was pressed under the Xiaguan name. Xiaguan is a town in Dali, in western Yunnan, known for pressing and trading tea rather than growing it. Its merchants first pressed the tuo in 1902, and its factory began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet."
+    ],
     "stockGrams": 250,
-    "pricePerGramUsd": 1.12,
+    "pricePerGramUsd": null,
     "tags": []
   },
   "entry": {
     "productId": "4f910dce-bd4c-4a7c-b030-d391ee2f6707",
     "paragraphs": [
       {
-        "layer": "named",
-        "text": "Xiaguan is one of the oldest names in Yunnan tea. Merchants first pressed the tuo, a compressed cake shaped like a nest, under that name in 1902. The craft carried on through the Kangzang Tea Factory, founded in 1941, and then the Yunnan Xiaguan Tea Factory, which grew into the largest maker of compressed tea in the province. The name comes from the town of Xiaguan in Dali, in western Yunnan, which was a place for trading and pressing tea rather than growing it. This brick of [ripe pu’er](shou:definition) was pressed under the Xiaguan brand in the 1990s."
+        "layer": "place",
+        "label": "The place",
+        "text": "Xiaguan is a town in Dali, in western Yunnan, and it made its name by pressing and trading tea more than by growing it. Merchants there first pressed the tuo in 1902. The factory came in 1941 as the Kangzang Tea Factory, and its job was to press tea for Tibet. This brick was pressed under the Xiaguan name."
       },
       {
         "layer": "type",
-        "text": "The factory had its own part in how ripe pu’er came to be. In 1958 a [steam method](shou:piling-history) at Xiaguan cut fermentation to about fifteen days. In 1973 Xiaguan joined Kunming and Menghai in a [team of seven](shou:piling-1973) sent to the Guangzhou tea factory to learn [wet piling](shou:wet-piling), the warm, damp heap that gives in weeks what raw leaf reaches only after years of keeping. Each factory then worked out its own way of piling."
+        "label": "The making",
+        "text": "The town was early to ripe pu’er as well. In 1958 a [steam method at Xiaguan](shou:piling-history) brought fermentation down to about fifteen days. Then in 1973 its factory joined Kunming and Menghai in sending [a team of seven to Guangzhou](shou:piling-1973) to learn how leaf was fermented in a wet pile, and Xiaguan went home and worked out its own way of doing it."
       },
       {
         "layer": "age",
-        "text": "Made in the 1990s, this brick counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage shapes it as much as the years do."
+        "label": "The years",
+        "text": "The brick was made in the 1990s, roughly two decades after that trip. Even the last year of the decade is twenty-seven years ago now, and the trade begins to talk about [aged ripe pu’er](shou:age-aged) at around ten. The leaf inside goes on changing slowly with the air and moisture around it."
       }
     ],
     "notice": {
@@ -38,15 +44,13 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
-    {
-      "claimId": "shou:definition",
-      "rev": 1
-    },
     {
       "claimId": "shou:piling-history",
       "rev": 2
@@ -54,10 +58,6 @@
     {
       "claimId": "shou:piling-1973",
       "rev": 1
-    },
-    {
-      "claimId": "shou:wet-piling",
-      "rev": 2
     },
     {
       "claimId": "shou:age-aged",
@@ -70,5 +70,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T07:48:32.798Z"
+  "approvedAt": "2026-12-24T10:02:56.533Z"
 }

@@ -6,7 +6,7 @@ label: White Needle Golden Lotus
 native_name: 白针金莲
 parent: none
 class: shou
-visibility: draft
+visibility: public
 source_ids:
   - global-tea-hut-2014-09-p15
   - global-tea-hut-2018-12-p19

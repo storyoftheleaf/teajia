@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:40:56.427Z",
+  "composedAt": "2026-12-24T04:20:37.068Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Cake",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Yun Shen Chu (云深处) means the place deep in the clouds. It is a poetic name for the cake, not a place."
+    ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": [
@@ -24,12 +27,14 @@
     "productId": "b6654adc-2754-4388-8e6b-f9c9660f2f96",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "Yun Shen Chu is a cake of [Yunnan white](yunnan-white:definition), white tea made from Yunnan’s large-leaf tea plants rather than from the smaller bush cultivars of Fujian. The style is [new to the market](yunnan-white:history): its trade has grown only in recent years, though local practice may be older."
+        "layer": "lot",
+        "label": "The place",
+        "text": "Yun Shen Chu, 云深处, means the place deep in the clouds. It is a poetic name for this cake, not a spot on the map. The leaf itself is from Yunnan."
       },
       {
         "layer": "type",
-        "text": "It is made the [white tea](white:definition) way, in the fewest steps. The leaf is only withered and dried, never heated to stop its change and never rolled, so it keeps its natural shape. In Yunnan the [withering](yunnan-white:making) is done indoors or in shade rather than under the midday sun, and the leaf then dries in the air, without the final low bake Fujian white usually gets. Once dried, the leaf can be sold loose or, as here, pressed into the cake shape of pu’er."
+        "label": "The making",
+        "text": "White tea is still a young trade in Yunnan. It has only [caught on in recent years](yunnan-white:history), though people there may have been making it for longer than that. What they work with is the local [large-leaf plant](yunnan-white:definition), mostly picked in spring, with large buds covered in silver hair. The picked leaf is withered indoors or in the shade, dried in the air and, for a tea like this one, pressed into a cake."
       }
     ],
     "notice": {
@@ -40,25 +45,19 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "yunnan-white:definition",
-      "rev": 1
-    },
-    {
       "claimId": "yunnan-white:history",
       "rev": 1
     },
     {
-      "claimId": "white:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "yunnan-white:making",
+      "claimId": "yunnan-white:definition",
       "rev": 1
     },
     {
@@ -68,5 +67,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.172Z"
+  "approvedAt": "2026-12-24T10:03:12.148Z"
 }

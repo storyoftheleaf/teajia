@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:54:10.402Z",
+  "composedAt": "2026-12-24T04:20:37.059Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Cake",
     "year": 2015,
     "origin": "Yiwu, Yunnan, China",
+    "leftOutNameWords": [
+      "Monkey Black"
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -19,16 +22,24 @@
     "productId": "8cfed807-4557-4409-bd82-7d373c549421",
     "paragraphs": [
       {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "Old tea trees gave the leaf for this cake, not plantation bushes. That is what [gushu](gushu:definition) means, and people most often draw the line at [100 years](gushu:age-and-plantation), though some hold out for 300. They stand as full trees and [yield much less](gushu:why-valued) than the low, clipped rows of a plantation."
+      },
+      {
         "layer": "place",
-        "text": "This cake was made from [Yiwu](greater-yiwu:where-it-is) leaf, grown in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River. The area is one of the old Six Famous Tea Mountains, and its town has long been where the surrounding villages bring their tea to be gathered and processed."
+        "label": "The place",
+        "text": "[Yiwu](greater-yiwu:where-it-is) is on the east side of the Lancang River, the upper Mekong, in the north of Mengla County. It is one of the old Six Famous Tea Mountains. The surrounding villages have long brought their tea into the town to be gathered and processed, and old trees still grow around places like Mahei, Mansa and Luoshuidong."
       },
       {
         "layer": "type",
-        "text": "The leaf was made into [ripe pu’er](shou:definition) by [wet piling](shou:wet-piling). It was wetted and heaped so that microbes could warm it from within, covered to hold that heat and turned about once a week to let air in, then dried after one to two months and pressed into a cake in 2015. The pile exists to give, in weeks, the change that raw pu’er only reaches after years of keeping."
+        "label": "The making",
+        "text": "Gushu names the trees and not a style, so you will see it on raw pu’er, red tea and white tea as well. Here the old tree leaf was made into [ripe pu’er](shou:definition), which means it was [fermented in a damp pile](shou:wet-piling) and dried before it was pressed."
       },
       {
         "layer": "age",
-        "text": "At eleven years it has passed into what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf still changes slowly with the air and moisture around it, which is why storage matters as much as the years."
+        "label": "The years",
+        "text": "The cake was made in 2015. At eleven years it has just passed the ten or so at which people start to call a ripe pu’er [aged](shou:age-aged)."
       }
     ],
     "notice": {
@@ -37,11 +48,24 @@
       "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
     {
       "claimId": "greater-yiwu:where-it-is",
       "rev": 1
@@ -65,5 +89,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.964Z"
+  "approvedAt": "2026-12-24T10:03:05.500Z"
 }
