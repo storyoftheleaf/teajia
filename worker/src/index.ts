@@ -33,6 +33,7 @@ import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { readMySitTeaRecord } from './mySitTeaRecord';
 import { myNeedsYouRoutes } from './myNeedsYou';
+import { recordQuestionRoutes } from './recordQuestions';
 import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
@@ -36106,6 +36107,7 @@ const routes: [string, string, Handler][] = [
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...recordQuestionRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...pushDeviceRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),

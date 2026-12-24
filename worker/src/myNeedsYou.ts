@@ -17,7 +17,9 @@
 //    familyRoutes.ts) and article offers from hosts (hostArticleOffers.ts);
 //  - someone asking to connect with them (connection_invites);
 //  - a table they hold a seat at whose host changed its day or hour, until
-//    they look at it (tableMoved.ts).
+//    they look at it (tableMoved.ts);
+//  - small questions about a shop's records only its owner can answer
+//    (recordQuestions.ts). These wait quietly: they do not light the dot.
 //
 // Asks to host at one of their tea spaces have their own read already
 // (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
@@ -28,6 +30,8 @@
 import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
 import { MOVED_UNSEEN } from './tableMoved';
+import { readMyRecordQuestions } from './recordQuestions';
+import { shopOwners } from './shopOwners';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
 
@@ -61,17 +65,13 @@ export const TAGGED_SHOWN = `FROM sit_photo_tags t
           AND a.status = 'confirmed' AND a.attended = 1
           AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})`;
 
-/** Owners (`m.user_id`) of an open shop (`o`): restock asks and article offers wait on them. */
-const SHOP_OWNERS = `JOIN accounts o ON o.id = %s AND o.status = 'active'
-        JOIN account_members m ON m.account_id = o.id AND m.role = 'owner' AND m.status = 'active'`;
-
 /** Open restock asks (`r`) at a shop the person owns; the email reads the same words. */
-export const RESTOCK_OPEN = `FROM restock_requests r ${SHOP_OWNERS.replace('%s', 'r.account_id')}
+export const RESTOCK_OPEN = `FROM restock_requests r ${shopOwners('r.account_id')}
         JOIN products p ON p.id = r.product_id AND p.account_id = r.account_id
        WHERE r.status = 'open'`;
 
 /** Article offers (`h`) to a shop the person owns, not yet published or declined. */
-export const ARTICLE_OFFERED = `FROM host_article_offers h ${SHOP_OWNERS.replace('%s', 'h.account_id')}
+export const ARTICLE_OFFERED = `FROM host_article_offers h ${shopOwners('h.account_id')}
        WHERE h.status = 'offered'`;
 
 /** Connection asks (`c`) still pending, from someone who still has an account. */
@@ -86,7 +86,7 @@ export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves, questions] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -173,6 +173,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY e.event_date
         LIMIT 6`,
     ).bind(at, userId, userId).all<MyNeedsYou['table_moves'][number]>(),
+    readMyRecordQuestions(db, userId),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
@@ -190,6 +191,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
     restock: (restock.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     article_offers: articles.results ?? [],
     connect_asks: connects.results ?? [],
+    questions,
   };
 }
 

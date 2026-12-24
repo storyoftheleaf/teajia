@@ -238,6 +238,29 @@ test.describe('Your Table as a page, open', () => {
     }
   });
 
+  test('a question about a tea is answered in place, by a tap or in the owner\'s own words', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.route('**/api/me/questions/q1/answer', route => {
+      asked.answer = (route.request().postDataJSON() as { answer: string }).answer;
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: 'Answer: Xiniu Tang Gushu' }).click();
+    await row.getByRole('button', { name: '帕沙 Pasha' }).click();
+    await expect(row).toContainText('You said: 帕沙 Pasha');
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await row.getByRole('textbox').fill('The wrapper is gone');
+    await row.getByRole('button', { name: 'Save' }).click();
+    await expect(row).toContainText('You said: The wrapper is gone');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
   test('the switcher does not report a failed search before a member has more tables', async ({ page }) => {
     await prepare(page, SIZES[0], { memberships: [] });
     await page.goto('/account/tea-houses');
