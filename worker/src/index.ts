@@ -41,6 +41,7 @@ import { sendTableMovedMail } from './tableMoved';
 import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
+import { tableThanksRoutes } from './tableThanks';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
@@ -36115,6 +36116,11 @@ const routes: [string, string, Handler][] = [
       const actor = await requireAuthenticatedUser(request, env);
       return 'error' in actor ? null : actor.userId;
     },
+  }),
+  ...tableThanksRoutes<Env>({
+    requireOwnTable: requireOwnHostedTable,
+    limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),
+    readPublic: sessionTeaReader, appOrigin,
   }),
   ...tablePourRoutes<Env>({
     stockChanged: invalidatePouredCatalogue,

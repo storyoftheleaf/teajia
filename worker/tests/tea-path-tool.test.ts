@@ -54,6 +54,15 @@ describe('tea_path', () => {
     expect(result.before_anything[0]).toMatch(/Whose tea/);
   });
 
+  it('ends a private tea at its cost', async () => {
+    const db = setup();
+    db.sqlite.prepare(`INSERT INTO products(id,account_id,type,product_name,status,stock_grams,cost_amount,cost_currency,quantity_purchased,inventory_purpose,is_personal)
+      VALUES ('mine','a','Shou','Cabinet Brick','Active',100,10,'Yuan',100,'personal',1)`).run();
+    const result = await call(db, 'mine');
+    expect(result.steps.map((s: any) => s.step)).not.toContain('writeup');
+    expect(result.next.said).toMatch(/private tea/);
+  });
+
   it('answers a reader without Curate management with nothing', async () => {
     const db = setup();
     seedIdentity(db, { accountId: 'a', userId: 'viewer', role: 'viewer' });

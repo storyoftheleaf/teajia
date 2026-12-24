@@ -78,7 +78,7 @@ export function withoutSource<T>(value: T): T {
  */
 const NEVER_SHOWN = [
   '/mcp/public', '/sitemap', '/api/public/', '/api/products/public', '/api/s/', '/api/shelf/',
-  '/api/events', '/api/rsvp/', '/api/guest-invite/', '/api/t/', '/api/pour/', '/api/people', '/api/articles',
+  '/api/events', '/api/rsvp/', '/api/guest-invite/', '/api/t/', '/api/thanks/', '/api/pour/', '/api/people', '/api/articles',
   '/api/venues/public', '/api/network/', '/api/catalog', '/api/collections/inbound', '/api/collections/shop',
 ];
 export function sourceNeverShown(path: string): boolean {

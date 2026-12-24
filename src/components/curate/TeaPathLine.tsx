@@ -26,7 +26,7 @@ export function TeaPathLine({ path, actions, lead = false, children }: { path: T
   return <section aria-label="Where this tea is" className="space-y-2 py-2" data-testid="tea-path">
     {steps}
     {path.passed && <p className="text-ui-12 text-tea-text-sec">Rejected. It stays here with its notes.</p>}
-    {!next && !path.passed && <p className="text-ui-12 text-tea-text-sec">All the way through: in Stock, written up and on the site.</p>}
+    {!next && !path.passed && <p className="text-ui-12 text-tea-text-sec">{path.private ? 'All the way through: in Stock, kept private.' : 'All the way through: in Stock, written up and on the site.'}</p>}
     {next && <div className="flex min-h-tap flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <span className="text-ui-13 text-tea-text">Next: {next.todoLabel}{action?.hint ? <span className="text-ui-12 text-tea-text-sec"> · {action.hint}</span> : null}</span>
       {action?.to ? <Link to={action.to} className="btn-secondary tap-target btn-words">{action.label}</Link>

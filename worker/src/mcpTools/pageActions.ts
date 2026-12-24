@@ -192,6 +192,45 @@ const markWhoCame = writeTool({
   result: () => ({ ok: true }),
 });
 
+// The evening after, in one go: who came, what was poured, and a word for them.
+const prepareTableThanks = writeTool({
+  name: 'prepare_table_thanks', scope: 'sales:write', available: hosting,
+  description: 'After your table has ended, save in one step who came, the teas you poured and a few words for your guests, from what the host says. Pass names and teas as said: guests already on the table are matched, new ones are added, and each tea is matched to the shop or the host\'s Tea Chest. The preview lists what to check with the host. The table is then finished. Nothing is sent and no link is opened.',
+  properties: {
+    table_id: tableId,
+    came: { type: 'array', items: { type: 'object', properties: { name: string, phone: string }, required: ['name'] } },
+    teas: {
+      type: 'array',
+      description: 'Teas as said. Give product_id to choose one of the teas offered in the preview, or as_typed to keep the name as it is.',
+      items: { type: 'object', properties: { name: string, product_id: string, as_typed: { type: 'boolean' } }, required: ['name'] },
+    },
+    words: { type: 'string', description: 'The host\'s own words to the guests. Never write them for the host.' },
+  },
+  required: ['table_id'],
+  plan: async (env, auth, args) => {
+    const table = await ownTable(env, auth, args.table_id);
+    if (isRefusal(table)) return table;
+    const path = `/api/me/tables/${seg(args.table_id)}/thanks`;
+    const said = { came: args.came ?? [], teas: args.teas ?? [], words: args.words };
+    const read = await run(env, auth, { method: 'POST', path: `${path}/plan`, body: said });
+    if (!read.ok) return refusalOf(read, 'table_not_found');
+    const plan = read.body;
+    // What was read over is what is saved: each tea is pinned to the one shown.
+    const teas = plan.teas.filter((tea: Body) => !tea.already)
+      .map((tea: Body) => ({ name: tea.said, ...(tea.product_id ? { product_id: tea.product_id } : { as_typed: true }) }));
+    return {
+      step: { method: 'PUT', path, body: { ...said, teas } },
+      preview: {
+        table_id: text(args.table_id), title: tableTitle(table), came: plan.guests, did_not_come: plan.absent,
+        teas: plan.teas.map((tea: Body) => ({ said: tea.said, saved_as: tea.name, from: tea.source, already_on_the_table: tea.already })),
+        words: plan.words, check_with_host: plan.check,
+        effect: `Save who came, the teas and the words, and finish the table.${plan.recap_public && plan.words_changed ? ' The words also show on the table\'s public page, which is already published.' : ''} Nothing is sent.`,
+      },
+    };
+  },
+  result: body => ({ table_page: body.page, note: 'Nothing was sent. get_guest_thanks_link makes the link for one guest.' }),
+});
+
 const guestThanksLink = writeTool({
   name: 'get_guest_thanks_link', scope: 'sales:write', available: hosting,
   description: 'Make the thank-you link for a guest who came to your table, to send them yourself. Nothing is sent by Teajia.',
@@ -539,7 +578,7 @@ const listTeaTable = readTool({
 });
 
 const tools = [
-  changeMyTable, markWhoCame, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
+  changeMyTable, markWhoCame, prepareTableThanks, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
   listMyTeaSpaces, addMyTeaSpace, setMyTeaSpacePage, setTableTeaSpace,
   setHostReach, listReports, resolveReport, reviewArticleOffer, listTeaTable,
 ];

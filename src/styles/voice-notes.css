@@ -3,7 +3,7 @@
    and Curate Source's notes (src/components/curate/SourceNotes.tsx), with its photo tile. */
 
 /* Record: the one filled control among the notes. */
-.record-note-btn { flex: none; gap: var(--space-2); background: var(--tea-accent-sub); color: var(--tea-text); font-size: var(--fs-ui-15); font-weight: 500; }
+.record-note-btn { flex: none; gap: var(--space-2); background-color: var(--tea-accent-sub); color: var(--tea-text); font-size: var(--fs-ui-15); font-weight: 500; }
 .record-note-btn svg { flex: none; color: var(--tea-gold-lt); }
 .record-note-btn.is-wide { flex: 1 1 10rem; min-width: 0; justify-content: flex-start; }
 .record-note-btn[aria-pressed='true'] { border-color: var(--tea-gold); color: var(--tea-gold-lt); }
