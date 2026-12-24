@@ -16,6 +16,7 @@ import { BottomSheet } from '../shared/BottomSheet';
 import { useIsWide } from '../../hooks/useIsWide';
 import { ShareCollectionButton } from './ShareCollection';
 import { ToastContainer } from '../shared/Toast';
+import { Button } from '../shared/Button';
 
 /**
  * Save and collections in one place (Adrian, 2026-12-04: "when you hit save,
@@ -118,15 +119,16 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
       {noted && !open && (slot ? createPortal(
         <div
           role="status"
-          className="-mt-2 flex animate-[fadeIn_0.2s_ease-out] cursor-default items-center gap-3 pb-1.5 pl-16 motion-reduce:animate-none"
+          className="flex flex-wrap animate-[fadeIn_0.2s_ease-out] cursor-default items-center justify-between gap-x-2 border-t border-tea-border motion-reduce:animate-none sm:justify-start sm:gap-x-4"
           onClick={event => event.stopPropagation()}
         >
-          <span aria-hidden="true" className="h-px w-5 bg-tea-gold" />
-          <span className={`${CAPS} text-tea-gold`}>Kept for you</span>
-          <button type="button" onClick={() => setOpen(true)} className={`inline-flex min-h-tap items-center gap-1 ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap py-1 font-sans text-ui-13 text-tea-text-sec">
+            <Icons.Check className="h-4 w-4 text-tea-gold" aria-hidden="true" />
+            Kept for you
+          </span>
+          <Button type="button" variant="quiet" className="underline decoration-tea-gold underline-offset-4" onClick={() => setOpen(true)}>
             Add to a collection
-            <Icons.Next className="h-3 w-3" aria-hidden="true" />
-          </button>
+          </Button>
         </div>,
         slot,
       ) : (

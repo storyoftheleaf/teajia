@@ -213,6 +213,28 @@ test.describe('the Tea Table, open', () => {
     await expectQuietAndFitting(page);
   });
 
+  test('keeping a tea on a narrow card leaves its name in place and its collection action visible', async ({ page }) => {
+    await prepare(page, fresh(), { signedIn: true, width: 320 });
+    const product = { id: 'tea-1', product_name: 'Moonlight White', type: 'White', status: 'Active' };
+    await page.route('**/api/public/sit-recaps/autumn-sit', route => route.fulfill({ json: { recap: {
+      slug: 'autumn-sit', title: 'Autumn sit', event_date: '2026-11-20', people: [], note: null, galleryPhoto: null, guestBook: [], table: [],
+      teas: [{ kind: 'tea', id: 'tea-1', items: [], name: product.product_name, type: 'White', place: 'Fujian', offer: { product } }],
+    } } }));
+    await page.goto('/tea-table');
+    const card = page.getByTestId('session-tea-card');
+    const name = card.getByText(product.product_name, { exact: true });
+    await expect(name).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await name.boundingBox();
+    await card.getByTestId('session-tea-save').click();
+    const add = card.getByRole('button', { name: 'Add to a collection' });
+    await expect(add).toBeVisible();
+    expect((await name.boundingBox())?.width).toEqual(before?.width);
+    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await add.click();
+    await expect(page.getByTestId('save-picker')).toBeVisible();
+  });
+
   test('on a desktop the page fits and reads the same', async ({ page }) => {
     await prepare(page, fresh(), { width: 1280, height: 800 });
     await page.goto('/tea-table');

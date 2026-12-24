@@ -214,6 +214,46 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
   await expect(page.getByTestId('shop-bar').getByRole('button', { name: 'Share Evening teas', exact: true })).toBeVisible();
 });
 
+test('keeping a tea leaves its confirmation and collection action on one clear line', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+
+  // A list row and the short message on a tea's own page share the same words.
+  for (const path of ['/shop', '/shop/product/tea-1']) {
+    await page.goto(path);
+    const fromRow = path === '/shop';
+    const keep = fromRow ? page.getByRole('button', { name: 'Keep Grounded Shou' })
+      : page.getByRole('group', { name: 'With this tea' }).getByRole('button', { name: 'Keep' });
+    await expect(keep).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await keep.click();
+    const note = page.getByRole('status').filter({ hasText: 'Add to a collection' });
+    await expect(note.getByText('Kept for you', { exact: true })).toBeVisible();
+    const fit = await note.evaluate(el => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const words = document.createRange();
+      const lines: DOMRect[] = [];
+      while (walker.nextNode()) {
+        if (!walker.currentNode.textContent?.trim()) continue;
+        words.selectNodeContents(walker.currentNode);
+        lines.push(...Array.from(words.getClientRects()));
+      }
+      const above = el.closest('[data-save-slot]')?.previousElementSibling;
+      return {
+        count: lines.length,
+        aligned: Math.max(...lines.map(r => r.top)) - Math.min(...lines.map(r => r.top)) <= 2,
+        fits: lines.every(r => r.left >= 0 && r.right <= innerWidth),
+        separate: !above || el.getBoundingClientRect().top >= above.getBoundingClientRect().bottom,
+      };
+    });
+    expect(fit).toEqual({ count: 2, aligned: true, fits: true, separate: true });
+    await note.getByRole('button', { name: 'Add to a collection' }).click();
+    await expect(page.getByTestId('save-picker')).toBeVisible();
+  }
+});
+
 test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {
   await mockPublicShop(page);
   await page.goto('/shop', { waitUntil: 'domcontentloaded' });
