@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { jpegFixture } from './helpers/jpegFixture';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 
@@ -33,21 +34,11 @@ const tokenHash = async (token: string) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))]
     .map(value => value.toString(16).padStart(2, '0')).join('');
 
-/** A tiny real JPEG header: SOI, SOF0 with the given size, SOS, EOI. */
-function jpeg(width: number, height: number) {
-  return new Uint8Array([
-    0xff, 0xd8,
-    0xff, 0xc0, 0x00, 0x0b, 0x08, height >> 8, height & 0xff, width >> 8, width & 0xff, 0x01, 0x01, 0x11, 0x00,
-    0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00,
-    0x00, 0xff, 0xd9,
-  ]);
-}
-
 /** Stands in for the Images binding: answers with a JPEG at the requested edge. */
 const images = {
   input: () => ({
     transform: (options: Record<string, any>) => ({
-      output: async () => ({ response: () => new Response(jpeg(options.width, Math.round(options.width * 0.75))) }),
+      output: async () => ({ response: () => new Response(jpegFixture(options.width, Math.round(options.width * 0.75))) }),
     }),
   }),
 };
@@ -79,7 +70,7 @@ async function call(db: SqliteD1, media: ReturnType<typeof bucket>, args: Record
   return JSON.parse(body.result?.content?.[0]?.text ?? '{}');
 }
 
-const PHOTO = jpeg(3000, 2000);
+const PHOTO = jpegFixture(3000, 2000);
 const asBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 
 describe('offer_photograph', () => {
@@ -102,7 +93,7 @@ describe('offer_photograph', () => {
     const db = await makeDb();
     const media = bucket();
     const preview = await call(db, media, { product_id: 'tea-1', image_base64: asBase64(PHOTO), mime_type: 'image/jpeg' });
-    const swapped = await call(db, media, { product_id: 'tea-1', image_base64: asBase64(jpeg(1200, 800)), mime_type: 'image/jpeg', confirm: preview.confirmation_token });
+    const swapped = await call(db, media, { product_id: 'tea-1', image_base64: asBase64(jpegFixture(1200, 800)), mime_type: 'image/jpeg', confirm: preview.confirmation_token });
     expect(swapped).toMatchObject({ error: 'picture_changed' });
     expect(await call(db, media, { product_id: 'nope', image_base64: asBase64(PHOTO), mime_type: 'image/jpeg' })).toMatchObject({ error: 'product_not_found' });
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM member_photographs').get()).toEqual({ n: 0 });
