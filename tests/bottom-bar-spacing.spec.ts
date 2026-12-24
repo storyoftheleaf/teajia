@@ -17,6 +17,26 @@ for (const [path, label, width] of [['/signin', 'Sign in', 640], ['/signup', 'Cr
   });
 }
 
+for (const [path, first, next] of [
+  ['/signin', 'signin-identifier', 'signin-password'],
+  ['/signup', 'signup-name', 'signup-email'],
+]) {
+  test(`Shift+Tab keeps the first label visible on ${path}`, async ({ page }) => {
+    await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.goto(path);
+    const field = page.locator('#' + first);
+    const label = page.locator(`label[for="${first}"]`);
+    await page.locator('#' + next).focus();
+    await page.evaluate(() => document.fonts.ready);
+    // The previous input is still on screen but its label has just scrolled out.
+    await field.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top, behavior: 'instant' }));
+    await page.keyboard.press('Shift+Tab');
+    await expect(field).toBeFocused();
+    await expect(label).toBeInViewport({ ratio: 0.99 });
+  });
+}
+
 test('the full width of every phone label belongs to its own button', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
