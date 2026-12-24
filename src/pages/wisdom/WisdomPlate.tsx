@@ -128,7 +128,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
   const threads = useThreads(body, hero, at + web.N.size, Boolean(inMap));
   const settled = usePicturesSettled();
   const isOwner = useAppStore(selectIsOwnerTier);
-  const ownPhoto = Boolean(useWisdomPhotos().data?.photos?.[at]);
+  const ownPhoto = useWisdomPhotos().data?.photos?.[at];
   if (!node) return <>{fallback}</>;
   // A country whose own page carries the same name (Taiwan) is said once.
   const chain = [...chainOf(web, at)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? at)?.short);
@@ -165,7 +165,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
           {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
           {standIn && <div className="plate-photo is-stand-in" style={{ backgroundImage: `url("${standIn}")` }} />}
           <div className={`plate-shade${standIn ? ' is-stand-in' : ''}`} />
-          {mayAddPhoto && <Suspense fallback={null}><WisdomPhotoButton pageId={at} hasPhoto={ownPhoto} /></Suspense>}
+          {mayAddPhoto && <Suspense fallback={null}><WisdomPhotoButton pageId={at} photo={ownPhoto} /></Suspense>}
           <div className="plate-words">
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}
             <div className="plate-kind">{kind}</div>

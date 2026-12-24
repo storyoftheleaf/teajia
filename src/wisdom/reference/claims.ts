@@ -181,7 +181,7 @@ export interface DraftReferencePage {
   /** A plant's home (a place page) and the plants it was bred from. */
   growsIn?: string;
   bredFrom?: string[];
-  /** The stand-in picture of its tea: public/photos/wisdom-leaves/<leaf>.jpg. */
+  /** The stand-in picture of its tea: public/photos/pour-leaves/<leaf>.jpg. */
   leaf?: string;
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];

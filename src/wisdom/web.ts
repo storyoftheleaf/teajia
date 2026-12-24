@@ -13,6 +13,7 @@
  * tastes (a tea and the notes it tastes of).
  */
 import web from './generated/wisdomGraph.json';
+import { typeLeafPhoto } from '../lib/photoPlaces';
 import { wisdomPageHref } from './reference/pageHref';
 import type { DraftReferencePage } from './reference/claims';
 
@@ -88,7 +89,7 @@ export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string>
     N.set(page.id, {
       id: page.id, label: page.label, short: kind === 'plant' ? shortOf(page.label).split(',')[0] : shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
       ...(page.cn ? { cn: page.cn } : {}), ...(photo ? { photo } : {}),
-      ...(page.leaf ? { leaf: `/photos/pour-leaves/${page.leaf}.jpg` } : {}),
+      ...(page.leaf ? { leaf: typeLeafPhoto(page.leaf) } : {}),
     });
   }
   for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
@@ -109,7 +110,7 @@ export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string>
   for (const node of N.values()) {
     if (node.photo || node.kind === 'place' || node.kind === 'plant') continue;
     const leaf = [node.id, ...chainOf({ N }, node.id)].map(id => LEAF[id]).find(Boolean);
-    if (leaf) node[LEAF[node.id] ? 'photo' : 'leaf'] = `/photos/pour-leaves/${leaf}.jpg`;
+    if (leaf) node[LEAF[node.id] ? 'photo' : 'leaf'] = typeLeafPhoto(leaf);
   }
   const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chainOf({ N }, other).includes(id)));
   const placeByLabel = new Map([...N.values()].filter(node => node.kind === 'place').map(node => [node.short.toLowerCase(), node.id]));

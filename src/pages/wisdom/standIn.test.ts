@@ -19,8 +19,8 @@ describe('a placeholder leaf', () => {
   });
 
   it('keeps every other page when one photo is added or taken off', () => {
-    const one = withPagePhoto({}, 'anxi', 'a.jpg');
-    const two = withPagePhoto(one, 'luxi', 'l.jpg');
+    const one = withPagePhoto({}, 'anxi', { url: 'a.jpg' });
+    const two = withPagePhoto(one, 'luxi', { url: 'l.jpg' });
     expect(Object.keys(two.photos!)).toEqual(['anxi', 'luxi']);
     expect(Object.keys(withPagePhoto(two, 'anxi', null).photos!)).toEqual(['luxi']);
   });
