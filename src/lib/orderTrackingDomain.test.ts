@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createAsyncResultGuard, loadTrackingRequest, receiptItems, trackingItemQuantity } from './orderTrackingDomain';
+import { createAsyncResultGuard, loadTrackingRequest, matchesOrderRequest, orderDisplayItems, receiptItems, trackingItemQuantity } from './orderTrackingDomain';
 
 describe('order tracking stale response guard', () => {
   it('prevents an older request from applying after cleanup', () => {
@@ -45,6 +45,16 @@ describe('the receipt after an order is saved', () => {
     expect(receiptItems(basket, saved).map(item => [item.packs, item.packGrams, item.totalPrice])).toEqual([[2, 25, 36], [1, 50, 34]]);
     // The shop may answer in any order; each price still lands on its own pack.
     expect(receiptItems(basket, [...saved].reverse()).map(item => [item.packs, item.packGrams, item.totalPrice])).toEqual([[1, 50, 34], [2, 25, 36]]);
+  });
+
+  it('collapses only identical lines and keeps changed names, packs, prices and quantities visible', () => {
+    const requested = orderDisplayItems({ items_json: JSON.stringify([{ ...basket[0], category: 'tea' }]) });
+    const same = orderDisplayItems({ invoice_items: [saved[0]] });
+    expect(matchesOrderRequest(requested, same)).toBe(true);
+    for (const change of [{ name: 'Different tea' }, { name: 'Ya Bao Cake (50 g)' }, { id: 'other' }, { totalPrice: 37 }, { quantityGrams: 100 }]) {
+      expect(matchesOrderRequest(requested, [{ ...same[0], ...change }])).toBe(false);
+    }
+    expect(matchesOrderRequest(requested, [])).toBe(false);
   });
 
   it('keeps the basket name and takes the price the shop saved', () => {

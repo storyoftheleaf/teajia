@@ -17,6 +17,7 @@ import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, upd
 import { isoCurrencyCode } from '../../lib/currency';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { Button } from './Button';
+import { Modal } from './Modal';
 import { Icons } from '../Icons';
 import { CartItemRow, type CartRowFocus } from './CartItem';
 import { api, ApiError, getTokenClaims } from '../../lib/api';
@@ -181,6 +182,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const [isPersisting, setIsPersisting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState<SavedOrder | null>(null);
   const [recentRequests, setRecentRequests] = useState(() => readRecentOrderRequests(storeSlug, undefined, activeUserId));
+  const [showQr, setShowQr] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
   const [undoItem, setUndoItem] = useState<PublicCartItem | null>(null);
   const [pendingAttempt, setPendingAttempt] = useState(() => ({
@@ -294,6 +296,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   // completed orders in Recent requests, just as a fresh mount would.
   useLayoutEffect(() => {
     if (isOpen) setPlacedOrder(null);
+    else setShowQr(false);
   }, [isOpen]);
 
   useEffect(() => {
@@ -639,12 +642,18 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         {receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
           <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.handoff ? 'Open WhatsApp with the button below and tap Send, so we can reply to you.' : 'We’ll write to your number. To start sooner, open WhatsApp with the button below and tap Send.'} The message carries your order and its link; nothing is sent until you tap Send.</p>
-          <details><summary className="checkout-text-action text-ui-13 cursor-pointer">Using a computer? Scan with your phone</summary>
-            <div className="py-3 space-y-2">
-              <QRCodeSVG value={buildWhatsAppUrl(receiptWhatsApp, `Hi, I would like to discuss invoice ${placedOrder.invoiceNumber || placedOrder.request.reference}. Order ${placedOrder.request.reference}. Details: ${window.location.origin}${recentOrderRequestPath(placedOrder.request)}`)} size={176} includeMargin bgColor="#ffffff" fgColor="#000000" aria-label="Scan to open WhatsApp with this invoice link" />
-              <p className="font-body text-ui-13 text-tea-text-sec">Scan to open your invoice conversation on your phone, then tap Send. Keep this code private.</p>
-            </div>
-          </details>
+          <button type="button" className="checkout-text-action text-ui-13" onClick={() => setShowQr(true)} aria-haspopup="dialog">Scan with your phone</button>
+          <div onKeyDown={event => {
+            // Escape belongs to the code dialog, leaving the receipt open.
+            if (event.key === 'Escape') { event.stopPropagation(); setShowQr(false); }
+          }}>
+            <Modal isOpen={isOpen && showQr} onClose={() => setShowQr(false)} title="Open WhatsApp">
+              <div className="p-5 flex flex-col items-center gap-3">
+                <QRCodeSVG value={buildWhatsAppUrl(receiptWhatsApp, `Hi, I would like to discuss invoice ${placedOrder.invoiceNumber || placedOrder.request.reference}. Order ${placedOrder.request.reference}. Details: ${window.location.origin}${recentOrderRequestPath(placedOrder.request)}`)} size={176} includeMargin bgColor="#ffffff" fgColor="#000000" aria-label="Scan to open WhatsApp with this invoice link" />
+                <p className="font-body text-ui-13 text-tea-text-sec">Scan with your phone, then tap Send. Keep this code private.</p>
+              </div>
+            </Modal>
+          </div>
         </section>}
         <section className="space-y-2" aria-label="Your order page">
           <h3>
@@ -709,11 +718,19 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 </div>
                 <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We send to the United States today. Send us this order on WhatsApp and we will tell you what is possible where you are.</p>
               </div> : <>
-              {details.delivery !== 'bali-pickup' && field('location', details.delivery === 'bali-delivery' ? 'Your area in Bali' : details.delivery === 'indonesia' ? 'City and province' : isBaliStore && isUsDelivery(details) ? 'City' : isUsDelivery(details) ? 'City and state' : 'Town or city', { autoComplete: 'address-level2', placeholder: details.delivery === 'bali-delivery' ? 'e.g. Ubud or Canggu' : details.delivery === 'indonesia' ? 'e.g. Jakarta, DKI Jakarta' : undefined })}
-              {details.delivery === 'international' && (isBaliStore ? <p className="font-body text-ui-13 text-tea-text-sec">United States only</p> : field('country', 'Country', { autoComplete: 'country-name' }))}
-              {isBaliStore && isUsDelivery(details) && field('state', 'State (two-letter code)', { autoComplete: 'address-level1', maxLength: 2, placeholder: 'CA' })}
-              {(details.delivery === 'indonesia' || details.delivery === 'international') && field('postcode', isUsDelivery(details) ? 'ZIP code' : 'Postcode (optional)', { autoComplete: 'postal-code' })}
-              {details.delivery !== 'bali-pickup' && field('address', isBaliStore ? 'Street address and apartment' : 'Street address (optional)', { autoComplete: 'street-address', maxLength: 500 })}
+              {isBaliStore && isUsDelivery(details) ? <>
+                {field('address', 'Street address and apartment', { autoComplete: 'street-address', maxLength: 500 })}
+                {field('location', 'City', { autoComplete: 'address-level2' })}
+                <div className="grid grid-cols-2 gap-3">
+                  {field('state', 'State', { 'aria-label': 'State (two-letter code)', autoComplete: 'address-level1', maxLength: 2, placeholder: 'CA' })}
+                  {field('postcode', 'ZIP code', { autoComplete: 'postal-code' })}
+                </div>
+              </> : details.delivery !== 'bali-pickup' && <>
+                {field('location', details.delivery === 'bali-delivery' ? 'Your area in Bali' : details.delivery === 'indonesia' ? 'City and province' : isUsDelivery(details) ? 'City and state' : 'Town or city', { autoComplete: 'address-level2', placeholder: details.delivery === 'bali-delivery' ? 'e.g. Ubud or Canggu' : details.delivery === 'indonesia' ? 'e.g. Jakarta, DKI Jakarta' : undefined })}
+                {details.delivery === 'international' && !isBaliStore && field('country', 'Country', { autoComplete: 'country-name' })}
+                {(details.delivery === 'indonesia' || details.delivery === 'international') && field('postcode', isUsDelivery(details) ? 'ZIP code' : 'Postcode (optional)', { autoComplete: 'postal-code' })}
+                {field('address', isBaliStore ? 'Street address and apartment' : 'Street address (optional)', { autoComplete: 'street-address', maxLength: 500 })}
+              </>}
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{isFixedPackOrder ? 'The seller confirms your order before you pay. Shipping is quoted separately.'
                 : details.delivery === 'bali-pickup' ? 'Pickup is free. If we can confirm your order now, you can pay right away.'
                 : quoteBeforePayment ? 'Once we confirm shipping and accept your order, we’ll hold your items for 24 hours. You’ll pay for everything together.'
@@ -751,7 +768,10 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                   {errors.contact && <p id="checkout-contact-error" role="alert" className="font-body text-ui-14 text-tea-error">{errors.contact}</p>}
                 </div>}
             {channel === 'whatsapp' && <WhatsAppUpdatesConsent storeName={storeName} quoteBeforePayment={quoteBeforePayment} consent={whatsappConsent} onConsent={whatsappConsent => editUpdates({ whatsappConsent })} email={updateEmail} onEmail={updateEmail => { editUpdates({ updateEmail }); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
-            <details><summary className="checkout-text-action text-ui-13 cursor-pointer">Add a note (optional)</summary><label htmlFor="checkout-notes" className="sr-only">Order note</label><textarea id="checkout-notes" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input mt-2" rows={3} /></details>
+            <div className="space-y-1">
+              <label htmlFor="checkout-notes" className="block font-body text-ui-13 text-tea-text-sec">Add a note (optional)</label>
+              <textarea id="checkout-notes" aria-label="Order note" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input block" rows={2} />
+            </div>
             </>}
           </fieldset>
         </form>}

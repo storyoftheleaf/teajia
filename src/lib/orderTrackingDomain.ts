@@ -105,6 +105,23 @@ export function orderDisplayItems(inquiry: {
   } catch { return []; }
 }
 
+// The invoice adds its pack to the name. Only drop the second copy of the
+// basket when every line, pack and amount still matches the saved request.
+export function matchesOrderRequest(
+  requested: ReturnType<typeof orderDisplayItems>,
+  agreed: ReturnType<typeof orderDisplayItems>,
+): boolean {
+  return requested.length === agreed.length && requested.every((item, index) => {
+    const sale = agreed[index];
+    const quantity = trackingItemQuantity(item);
+    const isTea = item.category === 'tea';
+    const suffix = isTea ? quantity.replace(/g$/, ' g') : `${item.quantityGrams} pcs`;
+    return item.id === sale.id && item.quantityGrams === sale.quantityGrams &&
+      isTea === (sale.category === 'tea') && item.totalPrice === sale.totalPrice &&
+      (sale.name === `${item.name} (${suffix})` || (item.name === sale.name && quantity === trackingItemQuantity(sale)));
+  });
+}
+
 export function refundProgress(order: { status?: string; refund_required?: boolean | number; refunded_usd?: number } | null | undefined): string | null {
   if (order?.status !== 'Void') return null;
   if (order.refund_required) return Number(order.refunded_usd) > 0 ? 'Cancelled · refund in progress' : 'Cancelled · refund due';

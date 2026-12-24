@@ -791,7 +791,12 @@ test.describe('guest public checkout', () => {
     const requests = await prepare(page);
     await beginOrder(page);
     await expect(page.getByRole('radio', { name: 'US shipping quoted before payment', exact: true })).toBeChecked();
-    await expect(page.getByText('United States only', { exact: true })).toBeVisible();
+    const state = page.getByLabel('State (two-letter code)', { exact: true });
+    const zip = page.getByLabel('ZIP code', { exact: true });
+    await expect(state).toBeVisible();
+    await expect(zip).toBeVisible();
+    expect((await state.boundingBox())?.y).toEqual((await zip.boundingBox())?.y);
+    await expect(page.getByRole('textbox', { name: 'Order note' })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
     await expect(page.locator('input[name=delivery]')).toHaveCount(3);
     await expect(page.getByRole('radio', { name: 'Pickup by arrangement in Bali' })).not.toBeChecked();
@@ -888,10 +893,19 @@ test('saves an invoice without a phone number before offering the connected What
   expect(message).toContain(`/order/${requests[1].tracking_token}`);
   expect(message).not.toContain('/admin');
   expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
-  await page.getByText('Using a computer? Scan with your phone', { exact: true }).click();
+  const scan = page.getByRole('button', { name: 'Scan with your phone' });
+  await scan.click();
+  const qr = page.getByRole('dialog', { name: 'Open WhatsApp' });
+  await expect(qr).toBeVisible();
   await expect(page.getByRole('link', { name: 'Discuss this order on WhatsApp', exact: true })).toBeInViewport();
   await page.getByLabel('Scan to open WhatsApp with this invoice link').scrollIntoViewIfNeeded();
   await expect(page.getByLabel('Scan to open WhatsApp with this invoice link')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(qr).toHaveCount(0);
+  await expect(scan).toBeVisible();
+  await scan.click();
+  await qr.getByRole('button', { name: 'Close' }).click();
+  await expect(qr).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'One more step', exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('invoice-whatsapp-handoff.png'), fullPage: true });
   expect(await page.getByRole('region', { name: 'Order request confirmation' }).evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
@@ -936,6 +950,11 @@ test('a US tracking link waits through a saved quote, then shows one balance and
   for (const quoteSaved of [false, true]) {
     if (quoteSaved) { quoted = true; await page.reload(); }
     await expect(page.getByTestId('order-journey-detail')).toHaveText(detail);
+    await expect(page.getByTestId('order-journey-label')).toBeInViewport();
+    const another = page.getByRole('textbox', { name: 'Look up another order' });
+    await expect(another).toHaveValue('');
+    await expect(another).toHaveAttribute('placeholder', 'Private tracking code');
+    await expect(page.getByText('Looking up a private tracking link')).toHaveCount(0);
     await expect(page.getByText('Estimated subtotal', { exact: true })).toBeVisible();
     await expect(page.getByText(/charged separately|Balance|Invoice total|Pay by|Reserved until/i)).toHaveCount(0);
     await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
@@ -963,6 +982,15 @@ test('a US tracking link waits through a saved quote, then shows one balance and
   await expect(page.getByText('Pay by', { exact: false })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('us-accepted.png'), fullPage: true });
+  const second = 'b'.repeat(43);
+  await page.route(`**/api/inquiries/${second}`, route => json(route, {
+    ref_number: 'TJ-SECOND', total_estimate_usd: 16, currency: 'USD', items_json: JSON.stringify([CART_ITEM]),
+  }));
+  await page.getByRole('textbox', { name: 'Look up another order' }).fill(second);
+  await page.getByRole('button', { name: 'Look up', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Order TJ-SECOND' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Look up another order' })).toHaveValue('');
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
 });
 
 test('reopens the saved invoice conversation from its private status page after reload', async ({ page }) => {
