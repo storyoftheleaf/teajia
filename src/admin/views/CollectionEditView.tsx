@@ -11,6 +11,9 @@ import { api, collectionShareUrl } from '../../lib/api';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { useAppStore } from '../../lib/store';
 import { useToast } from '../components/Toast';
+import { useLinkCopy } from '../../hooks/useLinkCopy';
+import { ManualCopyLink } from '../../components/shared/ManualCopyLink';
+import { PublicationLink } from '../components/collections/PublicationLink';
 import { RecipientTypeahead } from '../components/collections/RecipientTypeahead';
 import { STATUS_PILL_VARIANTS, STATUS_PILL_BASE, type StatusPillVariant } from '../constants';
 import { ConfirmModal } from '../components/ConfirmModal';
@@ -286,20 +289,32 @@ export const CollectionEditView: React.FC = () => {
   const [order, setOrder] = useState<string[]>([]);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
-  // Link-first send: "Copy link" creates an open (recipient-less) link and
-  // copies it. `copyingLink` guards the in-flight create; `linkCopied` flashes.
+  const { copy, copiedUrl, manualUrl, reset } = useLinkCopy();
   const [copyingLink, setCopyingLink] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
-  // Remember the open link's slug locally so a second click reuses it even
-  // before the server refetch lands, never mint two open links.
-  const openLinkSlugRef = useRef<string | null>(null);
+  // A retry can arrive before the publication list includes the new open link.
+  const [pendingSlug, setPendingSlug] = useState<string | null>(null);
+  const [copyRowId, setCopyRowId] = useState<string | null>(null);
+  const openRequest = useRef<{ shouldCopy: boolean } | null>(null);
+  const openPublication = detail?.publications.find(
+    p => !p.unpublished_at && p.target_type === 'person' && p.recipients.length === 0,
+  );
+  const pendingListed = detail?.publications.some(p => p.slug === pendingSlug);
+  const openSlug = openPublication?.slug ?? (pendingListed ? null : pendingSlug);
+  const openUrl = openSlug ? collectionShareUrl(openSlug) : null;
+
+  useEffect(() => {
+    setCopyRowId(null);
+    setPendingSlug(null);
+    setCopyingLink(false);
+    reset();
+    return () => { openRequest.current = null; };
+  }, [id, reset]);
 
   useEffect(() => {
     if (detail) {
       setTitleDraft(detail.collection.title);
       setNoteDraft(detail.collection.note ?? '');
     }
-    openLinkSlugRef.current = null; // new collection, forget the prior open link
   }, [detail?.collection.id]);
 
   // Keep the local drag order in sync with the server, except mid-drag (the
@@ -409,40 +424,38 @@ export const CollectionEditView: React.FC = () => {
     }
   };
 
-  // The primary, most-common action: get a link to the public page and copy it.
-  // Reuses an existing open (recipient-less) link if one is already active so we
-  // don't mint a new link on every click; otherwise creates one. The recipient
-  // needs no account to open it.
   const copyShareLink = async () => {
     if (!id || copyingLink) return;
+    const request = { shouldCopy: true };
+    openRequest.current = request;
+    setCopyRowId(null);
+    reset();
     setCopyingLink(true);
     try {
-      // Reuse, in order: a link we already made this session, then any open link
-      // from the server, else create one. Guarantees the same link every time.
-      const openPub = (detail?.publications ?? []).find(
-        p => !p.unpublished_at && p.target_type === 'person' && p.recipients.length === 0,
-      );
-      let slug = openLinkSlugRef.current || openPub?.slug;
-      if (!slug) {
-        const res = await api.collections.publish(id, []); // open link, no recipients
-        slug = res.slug;
-        invalidate();
+      if (openUrl) {
+        await copy(openUrl);
+        return;
       }
-      openLinkSlugRef.current = slug;
-      const url = collectionShareUrl(slug);
-      try {
-        await navigator.clipboard.writeText(url);
-        setLinkCopied(true);
-        setTimeout(() => setLinkCopied(false), 1800);
-      } catch {
-        // Clipboard blocked (rare): surface the URL so the link is never lost.
-        showToast(url, 'success');
-      }
+      const { slug } = await api.collections.publish(id, []);
+      invalidate();
+      if (openRequest.current !== request) return;
+      setPendingSlug(slug);
+      if (request.shouldCopy) await copy(collectionShareUrl(slug));
     } catch (err: any) {
-      showToast(err?.message || 'Could not create a link. Try again.', 'error');
+      if (openRequest.current === request) showToast(err?.message || 'Could not create a link. Try again.', 'error');
     } finally {
-      setCopyingLink(false);
+      if (openRequest.current === request) {
+        openRequest.current = null;
+        setCopyingLink(false);
+      }
     }
+  };
+
+  const copyPublication = (pub: CollectionPublication) => {
+    // A slower open-link creation must not overwrite the link chosen from the list.
+    if (openRequest.current) openRequest.current.shouldCopy = false;
+    setCopyRowId(pub.id);
+    void copy(collectionShareUrl(pub.slug));
   };
 
   const setStatus = async (status: CollectionStatus) => {
@@ -648,7 +661,7 @@ export const CollectionEditView: React.FC = () => {
             ) : (
               <>
                 {/* Primary action, copy a link to send however you like. */}
-                <div className="bg-tea-surface border border-tea-border rounded-xl px-5 py-4 flex items-center gap-4">
+                <div className="bg-tea-surface border border-tea-border rounded-xl px-5 py-4 flex flex-wrap items-center gap-4">
                   <div className="w-9 h-9 rounded-md bg-tea-elevated flex items-center justify-center flex-shrink-0">
                     <LinkIcon size={15} className="text-tea-gold" strokeWidth={1.75} />
                   </div>
@@ -665,10 +678,11 @@ export const CollectionEditView: React.FC = () => {
                   >
                     {copyingLink
                       ? <><Loader2 size={13} className="animate-spin" /> …</>
-                      : linkCopied
+                      : copyRowId === null && openUrl && copiedUrl === openUrl
                         ? <><Check size={13} /> Copied</>
                         : <><Copy size={13} /> Copy link</>}
                   </button>
+                  {copyRowId === null && openUrl && manualUrl === openUrl && <ManualCopyLink url={openUrl} className="selection:text-tea-text" />}
                 </div>
 
                 {/* Optional: send to a specific person / tag / tea house. */}
@@ -688,6 +702,9 @@ export const CollectionEditView: React.FC = () => {
                         <PublicationRow
                           pub={pub}
                           storeNameById={storeNameById}
+                          onCopy={() => copyPublication(pub)}
+                          copiedUrl={copyRowId === pub.id ? copiedUrl : null}
+                          manualUrl={copyRowId === pub.id ? manualUrl : null}
                           onUnpublish={() => unpublish(pub.id)}
                         />
                         {/* A link sent to someone carries what they did with it (sendRecords.ts). */}
@@ -788,22 +805,16 @@ const StatusPill: React.FC<{ status: CollectionStatus; onSet: (s: CollectionStat
 const PublicationRow: React.FC<{
   pub: CollectionPublication;
   storeNameById?: Map<string, string>;
+  onCopy: () => void;
+  copiedUrl: string | null;
+  manualUrl: string | null;
   onUnpublish: () => void;
-}> = ({ pub, storeNameById, onUnpublish }) => {
-  const [copied, setCopied] = useState(false);
+}> = ({ pub, storeNameById, onCopy, copiedUrl, manualUrl, onUnpublish }) => {
   const active = !pub.unpublished_at;
   const url = collectionShareUrl(pub.slug);
   const isStore = pub.target_type === 'store';
   // A person-target publication with no recipients is an open "copy link" share.
   const isOpenLink = !isStore && pub.recipients.length === 0;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch { /* noop */ }
-  };
 
   const headline = isStore
     ? (pub.target_id && storeNameById?.get(pub.target_id)) || 'Partner tea house'
@@ -812,7 +823,7 @@ const PublicationRow: React.FC<{
       : pub.recipients.map(r => r.name).join(', ');
 
   return (
-    <li className={`flex items-center gap-3 px-4 md:px-6 py-3 transition-colors ${active ? 'hover:bg-tea-accent-sub' : 'opacity-60'}`}>
+    <li className={`flex flex-wrap items-center gap-3 px-4 md:px-6 py-3 transition-colors ${active ? 'hover:bg-tea-accent-sub' : 'opacity-60'}`}>
       <div className="w-8 h-8 rounded-md bg-tea-elevated flex items-center justify-center flex-shrink-0 text-tea-text-sec">
         {isStore ? <Building2 size={14} /> : isOpenLink ? <LinkIcon size={14} /> : <UserIcon size={14} />}
       </div>
@@ -833,11 +844,11 @@ const PublicationRow: React.FC<{
         <div className="flex items-center gap-1 shrink-0">
           {!isStore && (
             <button
-              onClick={copy}
+              onClick={onCopy}
               className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors"
               title="Copy link"
             >
-              {copied ? <Check size={13} className="text-tea-gold" /> : <Copy size={13} />}
+              {copiedUrl === url ? <Check size={13} className="text-tea-gold" /> : <Copy size={13} />}
             </button>
           )}
           <button
@@ -848,6 +859,7 @@ const PublicationRow: React.FC<{
           </button>
         </div>
       )}
+      {active && !isStore && manualUrl === url && <ManualCopyLink url={url} className="selection:text-tea-text" />}
     </li>
   );
 };
@@ -1201,17 +1213,7 @@ const PublicationSuccessCard: React.FC<{
   recipients: CollectionRecipient[];
   onDone: () => void;
 }> = ({ collectionTitle, slug, recipients, onDone }) => {
-  const [copied, setCopied] = useState(false);
   const url = collectionShareUrl(slug);
-
-  const copyUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch { /* clipboard blocked, silent */ }
-  };
-
   const withPhone = recipients.filter(r => r.phone && r.phone.trim());
   const withoutPhone = recipients.filter(r => !r.phone || !r.phone.trim());
 
@@ -1240,22 +1242,7 @@ const PublicationSuccessCard: React.FC<{
         </header>
 
         <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-4 pt-2 flex flex-col gap-4">
-          <div>
-            <label className="block text-ui-10 uppercase tracking-caps text-tea-text-dim mb-1.5">
-              Shareable link
-            </label>
-            <div className="flex items-stretch gap-2">
-              <div className="flex-1 min-w-0 px-3 py-2 bg-tea-bg border border-tea-border rounded-xl overflow-hidden">
-                <p className="text-ui-12 text-tea-text font-mono truncate">{url}</p>
-              </div>
-              <button
-                onClick={copyUrl}
-                className="btn-secondary"
-              >
-                {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
-              </button>
-            </div>
-          </div>
+          <PublicationLink url={url} />
 
           {withPhone.length > 0 && (
             <div>

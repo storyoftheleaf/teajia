@@ -12,6 +12,7 @@ import { api, collectionShareUrl } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { useAppStore } from '../../../lib/store';
 import type { CollectionListRow, CollectionRecipient } from '../../../types';
+import { PublicationLink } from './PublicationLink';
 import { RecipientTypeahead } from './RecipientTypeahead';
 
 interface CollectionShareSheetProps {
@@ -769,20 +770,10 @@ const FormPhase: React.FC<FormPhaseProps> = ({
 
 const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({ success, onDone }) => {
   const navigate = useNavigate();
-  const [copied, setCopied] = useState(false);
 
   const url = success.publicationSlug
     ? collectionShareUrl(success.publicationSlug)
     : null;
-
-  const copyUrl = async () => {
-    if (!url) return;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch { /* clipboard blocked, silent */ }
-  };
 
   const recipientsWithPhone = success.recipients.filter(r => r.phone && r.phone.trim());
   const recipientsWithoutPhone = success.recipients.filter(r => !r.phone || !r.phone.trim());
@@ -883,28 +874,7 @@ const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({
 
       <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-4 pt-2 flex flex-col gap-4">
 
-        {url && (
-          <div>
-            <label className="block text-ui-10 uppercase tracking-[1.2px] text-tea-text-dim mb-1.5">
-              Shareable link
-            </label>
-            <div className="flex items-stretch gap-2">
-              <div className="flex-1 min-w-0 px-3 py-2 bg-tea-bg border border-tea-border rounded-xl overflow-hidden">
-                <p className="text-ui-12 text-tea-text font-mono truncate">{url}</p>
-              </div>
-              <button
-                type="button"
-                onClick={copyUrl}
-                className="btn-secondary"
-              >
-                {copied
-                  ? <><Check size={11} /> Copied</>
-                  : <><Copy size={11} /> Copy</>
-                }
-              </button>
-            </div>
-          </div>
-        )}
+        {url && <PublicationLink url={url} />}
 
         {recipientsWithPhone.length > 0 && url && (
           <div>
