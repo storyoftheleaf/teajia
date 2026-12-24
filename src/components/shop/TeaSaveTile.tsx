@@ -42,7 +42,9 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
   const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
   const size = word ? ' tea-save-tile-word' : String(year ?? '').length > 4 ? ' tea-save-tile-year-long' : '';
   const bare = kindless && !year && mark == null;
-  const date = bare ? null : <span className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
+  // A style can wrap at a space. A longer single word such as Tieguanyin needs the smaller step.
+  const longWord = /\S{8,}/.test(word);
+  const date = bare ? null : <span data-long-word={longWord || undefined} className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
   const look = `${glass ? ' tea-save-tile-glass' : ''}${bare ? ' tea-save-tile-bare' : ''}`;
   if (!onToggle) {
     return (

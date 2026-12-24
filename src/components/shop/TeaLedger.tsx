@@ -236,10 +236,12 @@ export function TeaLedger({
     /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
     const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
     const inOrder = inOrderFor?.(item) ?? null;
+    const solePackInOrder = item.exactPackPriceUsd != null && !!inOrder;
 
     const trailing = purchase ? (
       <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-        onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
+        onAddToCart={solePackInOrder ? undefined : onAddToCart}
+        onChooseAmount={solePackInOrder ? undefined : onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
         addWord={inOrder ? 'Add more' : undefined} lastOfStock={shopList} />
     ) : (
       <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
@@ -260,7 +262,7 @@ export function TeaLedger({
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
           priceWeight={priceWeight}
           formatPrice={formatPrice}
-          onAdd={onChooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          onAdd={solePackInOrder ? undefined : onChooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
         />
       );

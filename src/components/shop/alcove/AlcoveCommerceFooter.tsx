@@ -276,6 +276,9 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const orderedPacks = publicCart
     .filter(line => line.id === item.id)
     .map(line => ({ grams: line.packGrams ?? line.quantityGrams, packs: line.packs ?? 1 }));
+  // A personal offer is a single pack. The cart cannot take another copy.
+  const solePackInOrder = fixedPack && !isAdmin && !isSoldOut && orderedPacks.some(pack => pack.grams === grams);
+  const orderState = solePackInOrder || added ? 'added' : isSoldOut ? 'sold-out' : 'default';
   const inOrderGrams = orderedPacks.reduce((sum, p) => sum + p.grams * p.packs, 0);
   const inOrderLabel = !isTea ? `${inOrderGrams} ${inOrderGrams === 1 ? 'piece' : 'pieces'}` : orderedPacks
     .map(p => (p.packs > 1 ? `${p.packs} \u00d7 ${p.grams}g` : `${p.grams}g`))
@@ -446,8 +449,8 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <Share size={18} strokeWidth={1.2} />
             </button>
           </div>
-          <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={isSoldOut} data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}>
-            {isSoldOut ? (Number.isFinite(pricePerGram) ? 'Sold out' : 'Unavailable') : added ? 'Added ✓' : 'Add to order'}
+          <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={isSoldOut || solePackInOrder} data-state={orderState}>
+            {isSoldOut ? (Number.isFinite(pricePerGram) ? 'Sold out' : 'Unavailable') : solePackInOrder ? 'In your order' : added ? 'Added ✓' : 'Add to order'}
           </button>
         </>
       ) : isDocked && onChooseAmount ? (
@@ -528,14 +531,14 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 window.setTimeout(() => setJustAdded(false), 1600);
                 onAdd?.(grams, addTotalUsd);
               }}
-              disabled={isSoldOut}
+              disabled={isSoldOut || solePackInOrder}
               className="alcove-dock-add tap-target inline-flex items-center"
-              data-state={justAdded ? 'added' : 'default'}
-              aria-label={justAdded ? undefined : 'Add to order'}
+              data-state={justAdded || solePackInOrder ? 'added' : 'default'}
+              aria-label={solePackInOrder ? 'In your order' : justAdded ? undefined : 'Add to order'}
             >
               {/* The narrowest phones show only "Add", so the total is never cut. */}
               {/* On a phone's tea ledge the total rides in the button: Add · $14 (Adrian, 2026-12-21). */}
-              {isTea ? <>{justAdded ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{resolvedTotal(addTotalUsd)}</span></> : justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
+              {isTea ? <>{justAdded || solePackInOrder ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{resolvedTotal(addTotalUsd)}</span></> : justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a
@@ -640,8 +643,8 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           type="button"
           className={`alcove-order-btn${isRail ? ' alcove-order-btn--rail' : ''}`}
           onClick={handleAdd}
-          disabled={isSoldOut}
-          data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}
+          disabled={isSoldOut || solePackInOrder}
+          data-state={orderState}
         >
           {isSoldOut ? (
             <span className="alcove-order-verb">{Number.isFinite(pricePerGram) ? 'Sold Out' : 'Unavailable'}</span>
@@ -649,7 +652,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             <span className="alcove-order-verb">Added ✓</span>
           ) : (
             <>
-              <span className="alcove-order-verb">{isRail ? 'Add' : 'Add to order'}</span>
+              <span className="alcove-order-verb">{solePackInOrder ? 'In your order' : isRail ? 'Add' : 'Add to order'}</span>
               {/* The total is what the reader is deciding about; the rate is a
                   footnote to it, not its equal. */}
               <span className="alcove-order-amt">

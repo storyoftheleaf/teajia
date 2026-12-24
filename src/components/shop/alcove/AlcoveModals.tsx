@@ -175,14 +175,10 @@ export const SampleModal: React.FC<SampleModalProps> = ({
 
 interface CustomAmountModalProps {
   /** Commits a finished choice, never an input preview. */
-  onConfirm?: (grams: number) => void;
+  onConfirm: (grams: number) => void;
   confirmLabel?: string;
-  open: boolean;
   onClose: () => void;
   sliderMax: number;
-  customInput: string;
-  setCustomInput: (v: string) => void;
-  setGrams: (g: number) => void;
   /** Per-gram price in the base currency, for the live running total. */
   pricePerGram?: number;
   /** Formats a gram amount into the currency the reader chose. */
@@ -203,21 +199,18 @@ interface CustomAmountModalProps {
  * else, a 10 g taste included, is entered or picked here.
  */
 export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
-  open,
   onClose,
   onConfirm,
   confirmLabel = 'Confirm',
   sliderMax,
-  customInput,
-  setCustomInput,
-  setGrams,
   pricePerGram = 0,
   formatTotal,
   wholePiece,
   unitGrams,
 }) => {
-  const dialogRef = useDialog(open, onClose);
-  if (!open) return null;
+  // Cancel, Escape and backdrop dismissal discard the draft with the dialog.
+  const [customInput, setCustomInput] = React.useState('');
+  const dialogRef = useDialog(true, onClose);
 
   // Held as a local const so the narrowing survives into the callbacks below.
   const unit = unitGrams && unitGrams > 0 ? unitGrams : undefined;
@@ -246,17 +239,13 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
             }]
           : []),
       ];
-  const entered = parseInt(customInput);
-  const enteredValid = !isNaN(entered) && entered >= floor && entered <= sliderMax;
+  const entered = Number(customInput);
+  const enteredValid = Number.isInteger(entered) && entered >= floor && entered <= sliderMax;
+  const sendable = unit && enteredValid ? snapToUnit(entered, unit, sliderMax) : entered;
   const priceOf = (g: number) =>
     formatTotal ? formatTotal(g) : `$${Math.ceil(pricePerGram * g)}`;
   const commit = (g: number) => {
-    // Round to something the shop can actually send BEFORE it is shown back,
-    // so the reader never reads one number here and another on the button.
-    const sendable = unit ? snapToUnit(g, unit, sliderMax) : Math.min(g, sliderMax);
-    setCustomInput(String(sendable));
-    setGrams(sendable);
-    onConfirm?.(sendable);
+    onConfirm(g);
     onClose();
   };
 
@@ -300,13 +289,9 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
             type="number"
             min={floor}
             max={sliderMax}
-            step={unit ?? 5}
+            step={1}
             value={customInput}
-            onChange={e => {
-              setCustomInput(e.target.value);
-              const v = parseInt(e.target.value);
-              if (!isNaN(v) && v >= 5) setGrams(Math.min(v, sliderMax));
-            }}
+            onChange={e => setCustomInput(e.target.value)}
             placeholder="e.g. 200"
             aria-label="Amount in grams"
             autoFocus
@@ -314,8 +299,9 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
           />
           <span className={`${BODY} ${NUMERAL} text-tea-text-sec`}>g</span>
         </div>
-        <p className={`${BODY} ${NUMERAL} m-0 mb-5 min-h-[18px] text-tea-text-sec`}>
-          {enteredValid && pricePerGram > 0 ? priceOf(entered) : '\u00a0'}
+        <p role="status" className={`${BODY} ${NUMERAL} m-0 mb-5 min-h-[18px] text-tea-text-sec`}>
+          {!enteredValid ? customInput ? `Enter ${floor}–${sliderMax} g in whole grams` : '\u00a0'
+            : [sendable !== entered ? `${sendable} g` : '', pricePerGram > 0 ? priceOf(sendable) : ''].filter(Boolean).join(' · ')}
         </p>
 
         {/* Cancel left, commit right. */}
@@ -325,7 +311,7 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => { if (enteredValid) commit(entered); }}
+            onClick={() => { if (enteredValid) commit(sendable); }}
             disabled={!enteredValid}
             className={`alcove-modal-primary ${LABEL} flex-1`}
           >

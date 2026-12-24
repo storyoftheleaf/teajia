@@ -203,7 +203,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const tastingEntry = useTastingEntry(item.id);
   const [chosenGrams, setGrams] = useState(() => teaPurchaseQuote(item)?.grams ?? 50);
   const [customMode, setCustomMode] = useState(false);
-  const [customInput, setCustomInput] = useState('');
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [expandedImageUrl, setExpandedImageUrl] = useState<string | null>(null);
@@ -416,18 +415,15 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         pricePerGram={pricePerGram}
         formatTotal={(usd) => resolvedFormatPrice(usd, 1)}
       />
-      <CustomAmountModal
-        open={customMode}
+      {customMode && <CustomAmountModal
         onClose={() => setCustomMode(false)}
         sliderMax={sliderMax}
-        customInput={customInput}
-        setCustomInput={setCustomInput}
-        setGrams={setGrams}
+        onConfirm={handleChooseAmount}
         pricePerGram={pricePerGram}
         formatTotal={(g) => resolvedFormatPrice(pricePerGram, g)}
         wholePiece={wholePiece}
         unitGrams={unitGrams}
-      />
+      />}
       {layout === 'card' && <ImageOverlayModal
         open={imageExpanded}
         expandedImageUrl={expandedImageUrl}

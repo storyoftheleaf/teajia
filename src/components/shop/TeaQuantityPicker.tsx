@@ -26,8 +26,6 @@ interface TeaQuantityPickerProps {
 /** The product page's price list, opened before a catalogue choice is added. */
 export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, sentence }: TeaQuantityPickerProps) {
   const [customMode, setCustomMode] = useState(false);
-  const [customInput, setCustomInput] = useState('');
-  const [, setDraftGrams] = useState(0);
   const shopPrice = useShopPrice();
   // On a phone the list is the tea page's own ledge, rising from behind the bottom bar (Adrian, 2026-12-19).
   const wide = useIsWide(640);
@@ -91,13 +89,9 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
           ) : <p className={`${T.body} px-4 py-3 text-tea-text-sec`}>This tea is currently unavailable.</p>}
         </div>
       </Modal>
-      <CustomAmountModal
-        open={customMode}
+      {customMode && <CustomAmountModal
         onClose={() => setCustomMode(false)}
         sliderMax={maxGrams}
-        customInput={customInput}
-        setCustomInput={setCustomInput}
-        setGrams={setDraftGrams}
         onConfirm={choose}
         confirmLabel={onChooseGrams ? 'Use this amount' : 'Add to cart'}
         pricePerGram={pricePerGram}
@@ -108,7 +102,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
         }}
         wholePiece={wholePiece}
         unitGrams={onChooseGrams ? undefined : sellUnit?.grams}
-      />
+      />}
     </>
   );
 }

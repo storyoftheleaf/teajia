@@ -22,6 +22,8 @@ async function sharedShop(page: Page, isMobile: boolean) {
     const path = new URL(route.request().url()).pathname;
     if (path.startsWith('/api/media/')) return route.fallback();
     if (path === '/api/products/public') return route.fulfill({ json: products });
+    const item = products.find(product => path === `/api/products/public/${product.id}`);
+    if (item) return route.fulfill({ json: item });
     if (path.startsWith('/api/auth/')) return route.fulfill({ status: 401, json: {} });
     return route.fulfill({ json: [] });
   });
@@ -164,3 +166,102 @@ test('a failed shared collection load offers a retry and repeated IDs appear onc
   await expect(page.getByText('1 selection chosen for you')).toBeVisible();
   await expect(page.getByRole('button', { name: /Moonlight White/ })).toHaveCount(1);
 });
+
+test('a single fixed pack stays in the order without offering a second Add', async ({ page, isMobile }) => {
+  await sharedShop(page, isMobile);
+  const link = url(['exact', 'box']);
+  await page.goto(link);
+  const open = page.getByRole('button', { name: /Fixed pack/ }).first();
+  await open.click();
+  const card = page.locator('[data-alcove-card-wrapper]');
+  await card.getByRole('button', { name: /Add to order/ }).click();
+  await expect(card).toBeHidden();
+  await open.click();
+  const inOrder = card.getByRole('button', { name: /In your order/ });
+  await expect(inOrder).toBeDisabled();
+  await expect(inOrder).toContainText('USD 9.45');
+  await expect(inOrder).toContainText('100 g pack');
+  await page.reload();
+  await open.click();
+  await expect(inOrder).toBeDisabled();
+  await page.keyboard.press('ArrowRight');
+  await expect(card.getByRole('button', { name: /Add to order/ })).toBeEnabled();
+  await page.goto('/shop/product/exact');
+  const added = page.getByRole('button', { name: 'In your order', exact: true }).filter({ visible: true });
+  await expect(added).toBeDisabled();
+  await page.goto('/shop');
+  const line = page.locator('[data-tea-ledger-row]').filter({ hasText: 'Fixed pack' });
+  await expect(line.getByTestId('tea-ledger-in-order')).toContainText('100g');
+  await expect(line.getByRole('button', { name: /Add another/ })).toHaveCount(0);
+  await expect(line.locator('.tea-weigh-price')).toBeDisabled();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
+  expect(stored).toMatchObject([{ id: 'exact', quantityGrams: 100, packs: 1, totalPrice: 9.45 }]);
+});
+
+test('canceling a custom weight keeps the previous selection and total', async ({ page, isMobile }) => {
+  await sharedShop(page, isMobile);
+  await page.goto(url(['white', 'box']));
+  await page.getByRole('button', { name: /Moonlight White/ }).first().click();
+  const card = page.locator('[data-alcove-card-wrapper]');
+  const toggle = card.locator('button[aria-controls^="alcove-amounts-"]');
+  const open = async () => {
+    await toggle.click();
+    await card.getByRole('button', { name: /Custom amount/ }).click();
+  };
+  const editor = page.getByRole('dialog', { name: 'Custom amount', exact: true });
+  const grams = editor.getByRole('spinbutton', { name: 'Amount in grams' });
+  const confirm = editor.getByRole('button', { name: 'Confirm', exact: true });
+  await open();
+  await grams.fill('75');
+  await editor.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(toggle).toContainText('50g');
+  await expect(toggle).toContainText('$10');
+  await open();
+  await expect(grams).toHaveValue('');
+  await grams.fill('12.5');
+  await expect(confirm).toBeDisabled();
+  await grams.fill('75');
+  await confirm.click();
+  await expect(toggle).toContainText('75g');
+  await expect(toggle).toContainText('$14');
+  await open();
+  await grams.fill('150');
+  await page.keyboard.press('Escape');
+  await expect(editor).toBeHidden();
+  await expect(toggle).toContainText('75g');
+  await expect(toggle).toContainText('$14');
+});
+
+for (const [width, height] of [[568, 320], [844, 390]]) {
+  test(`collection amount choices stay reachable at ${width} by ${height}`, async ({ page, browserName }) => {
+    await sharedShop(page, false);
+    await page.setViewportSize({ width, height });
+    await page.goto(url(['white', 'box']));
+    await page.getByRole('button', { name: /Moonlight White/ }).first().click();
+    const card = page.locator('[data-alcove-card-wrapper]');
+    const toggle = card.locator('button[aria-controls^="alcove-amounts-"]');
+    const close = card.getByRole('button', { name: 'Close', exact: true });
+    const add = card.getByRole('button', { name: /^Add to order/ });
+    await toggle.click();
+    const list = card.getByRole('group', { name: 'Amount', exact: true });
+    const custom = list.getByRole('button', { name: /Custom amount/ });
+    await expect(list).toHaveCSS('overflow-y', 'auto');
+    await toggle.focus();
+    for (let index = 0; index < 8 && !await custom.evaluate(el => el === document.activeElement); index++) {
+      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    }
+    await expect(custom).toBeFocused();
+    for (const control of [custom, close, add, toggle]) {
+      await expect(control).toBeInViewport({ ratio: 0.99 });
+      expect(await control.evaluate(el => {
+        const b = el.getBoundingClientRect();
+        return [b.top + 2, b.bottom - 2].every(y => el.contains(document.elementFromPoint(b.left + b.width / 2, y)));
+      })).toBe(true);
+    }
+    await page.keyboard.press('Enter');
+    const editor = page.getByRole('dialog', { name: 'Custom amount' });
+    await editor.getByRole('button', { name: 'Cancel' }).click();
+    await close.click();
+    await expect(card).toBeHidden();
+  });
+}

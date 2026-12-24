@@ -330,6 +330,7 @@ test.describe('guest public checkout', () => {
     await chooser.getByRole('button', { name: 'A larger number of units' }).click();
     const custom = page.getByRole('dialog', { name: 'Custom amount', exact: true });
     await custom.getByRole('spinbutton', { name: 'Amount in grams' }).fill('130');
+    await expect(custom.getByRole('status')).toHaveText('200 g · Rp480k');
     expect(await savedCart(page)).toEqual([]);
     await custom.getByRole('button', { name: 'Add to cart', exact: true }).click();
     expect(await savedCart(page)).toMatchObject([{ packGrams: 200, packs: 1, quantityGrams: 200, totalPrice: 30 }]);

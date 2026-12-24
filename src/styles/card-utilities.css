@@ -2727,6 +2727,41 @@ input[type="number"]::-webkit-outer-spin-button {
   overflow-y: auto;
 }
 
+/* Both the tea footer and the piece order can hold a list taller than the
+   card. Let those wrappers shrink. Only the rows scroll, keeping Add in reach. */
+.alcove-shell :has([id^="alcove-amounts-"]) {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-block-size: 0;
+}
+.alcove-shell > :has([id^="alcove-amounts-"]) {
+  max-block-size: calc(100% - var(--tap-min) - var(--space-4));
+}
+.alcove-shell [id^="alcove-amounts-"] {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  /* With the list open, the close button and amount share the top row. */
+  .alcove-shell > :has([id^="alcove-amounts-"]) { max-block-size: 100%; }
+  .alcove-shell [aria-controls^="alcove-amounts-"][aria-expanded="true"] {
+    margin-inline-start: var(--space-12);
+    inline-size: auto;
+  }
+  .alcove-shell .alcove-modal-backdrop:has(.alcove-amount-input) {
+    padding-block: var(--space-2) calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--space-2));
+  }
+  .alcove-shell .alcove-modal-panel:has(.alcove-amount-input) {
+    padding-block: var(--space-2);
+    max-block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .alcove-shell .alcove-modal-panel:has(.alcove-amount-input) > * { margin-block-end: var(--space-1); }
+}
+
 .alcove-fade-anchor {
   position: relative;
   flex-shrink: 0;
@@ -3666,6 +3701,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 @media (min-width: 640px) {
   .alcove-dock-add { padding: 0 22px; }
+}
+/* A single pack already in the cart is a confirmation. Keep its amount legible. */
+:is(.alcove-order-btn, .alcove-dock-add, .order-ledger__add):disabled[data-state="added"] {
+  opacity: 1;
+  cursor: default;
 }
 /* Nothing to the right of it, so it keeps itself off the edge. */
 .alcove-dock-add:last-child { margin-right: 10px; }
@@ -4731,7 +4771,15 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   letter-spacing: 0.02em;
 }
 .tea-ledger-shop .tea-ledger-row .tea-save-tile-action::before { display: none; }
-.tea-ledger-shop .tea-ledger-row .tea-save-tile-word { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); letter-spacing: 0; }
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-word {
+  font-size: calc(var(--fs-ui-14) * var(--display-small-scale));
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+}
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-word[data-long-word] {
+  font-size: calc(var(--fs-ui-11) * var(--display-small-scale));
+}
 .tea-save-tile-han { padding-top: var(--space-1); font-family: var(--font-brush); font-size: var(--fs-ui-17); letter-spacing: 0.04em; white-space: nowrap; color: var(--tea-gold-lt); }
 /* A tea that cannot be ordered steps back, its words kept to the price column. */
 .tea-ledger-shop .tea-ledger-closed {
