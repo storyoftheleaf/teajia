@@ -93,20 +93,33 @@ export const AnchoredMenu: React.FC<AnchoredMenuProps> = ({
         VIEWPORT_PAD,
         Math.min(rawLeft, window.innerWidth - width - VIEWPORT_PAD)
       );
-      // Below the trigger, unless it would run off the bottom and there is more room above.
+      // Prefer below, then above. A tall menu may fit on neither side.
       const height = panelRef.current?.offsetHeight ?? 0;
       const below = r.bottom + GAP;
       const above = r.top - GAP - height;
-      const top = height && below + height > window.innerHeight - VIEWPORT_PAD && above >= VIEWPORT_PAD ? above : below;
+      const lastTop = window.innerHeight - VIEWPORT_PAD - height;
+      const preferred = below > lastTop && above >= VIEWPORT_PAD ? above : below;
+      const top = Math.max(VIEWPORT_PAD, Math.min(preferred, lastTop));
       setPos(prev => (prev && prev.top === top && prev.left === left ? prev : { top, left }));
     };
     place();
-    // Once the panel is on the page its height is known: place it again.
-    const settle = requestAnimationFrame(place);
+    // Only the second render mounts the panel. Its content can arrive later.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+      place();
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && panelRef.current?.contains(active) && active.matches(':focus-visible')) {
+        active.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    const settle = requestAnimationFrame(() => {
+      place();
+      if (panelRef.current) observer?.observe(panelRef.current);
+    });
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => {
       cancelAnimationFrame(settle);
+      observer?.disconnect();
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
@@ -115,7 +128,10 @@ export const AnchoredMenu: React.FC<AnchoredMenuProps> = ({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      if (panelRef.current?.contains(document.activeElement)) btnRef.current?.focus({ preventScroll: true });
+      close();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

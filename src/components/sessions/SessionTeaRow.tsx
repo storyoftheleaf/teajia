@@ -100,6 +100,7 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
         showType
         saved={Boolean(saveId && favorites.includes(saveId))}
         onToggleSave={saveId ? () => toggleFavorite(saveId) : undefined}
+        collectId={saveId ?? undefined}
         onOpen={onOpen ?? (href ? () => navigate(href) : undefined)}
         openLabel={`Open ${identity.name}`}
         photoLook={photoLook}

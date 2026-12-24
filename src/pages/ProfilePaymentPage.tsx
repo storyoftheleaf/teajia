@@ -82,7 +82,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
-  const { keep: keepInvoice, notKept, retryKeep } = useInvoiceKeep({
+  const { keep: keepInvoice, returning, notKept, retryKeep } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
   });
@@ -93,14 +93,16 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // amount to send and the reference agree with the sheet.
   const owedUsd = access?.invoice?.outstanding_usd;
   useEffect(() => {
-    if (owedUsd === undefined || owedUsd <= 0) return;
+    // Let the sign-in return remove its one-use Keep parameters first.
+    // Replacing from the same URL twice would restore them on refresh.
+    if (returning || owedUsd === undefined || owedUsd <= 0) return;
     if ((search.get('currency') ?? 'USD').toUpperCase() !== 'USD') return;
     const sent = Number(search.get('amount'));
     if (!search.get('amount') || Math.abs(sent - owedUsd) < 0.005) return;
     const next = new URLSearchParams(search);
     next.set('amount', owedUsd.toFixed(2));
     setSearch(next, { replace: true }); // history: refine
-  }, [owedUsd, search, setSearch]);
+  }, [returning, owedUsd, search, setSearch]);
 
   // The amount and the customer's currency travel with the request, because the
   // conversion is the worker's to make: it holds the live rate table and the
@@ -286,7 +288,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   );
   const chooser = (
     <PaymentChooser contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={context} local={normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={summary}
-      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend /> : undefined} />
+      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend invoiceNumber={access.invoice.invoice_number} /> : undefined} />
   );
   // The same quiet offer the collection link makes: an account is never
   // needed to read or pay, and joining brings them back to this page.

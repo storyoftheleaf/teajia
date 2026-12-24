@@ -24,7 +24,7 @@
 
 .tea-pick-list { flex: var(--sheet-list-flex, 1); min-height: 0; overflow: var(--sheet-list-overflow, clip auto); overscroll-behavior: contain; padding: 0 var(--space-4) var(--space-4); }
 /* The headings hold at the top of the list itself, not under the shop's bar. */
-.tea-pick.tea-ledger-shop .tea-ledger-head { top: 0; }
+.tea-pick.tea-ledger-shop .tea-ledger-group { --tea-heading-top: 0px; }
 
 /* In a short sheet the filters and rows scroll together. */
 .fit-sheet-window .tea-pick.tea-ledger-shop .tea-ledger-head { position: var(--sheet-heading-position, sticky); }

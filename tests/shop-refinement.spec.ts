@@ -83,7 +83,8 @@ async function mockPublicShop(page: Page, products = PRODUCTS, rates = [
 
 test('all shop shelves are distinct and reachable with a four-letter currency on a phone', async ({ page }) => {
   const last_updated = new Date().toISOString();
-  await mockPublicShop(page, PRODUCTS, [{ currency: 'USD', rate_to_usd: 1, last_updated }, { currency: 'Yuan', rate_to_usd: 7, last_updated }]);
+  const teas = Array.from({ length: 12 }, (_, i) => ({ ...PRODUCTS[0], id: 'shelf-' + i, product_name: 'Spring white ' + i }));
+  await mockPublicShop(page, teas, [{ currency: 'USD', rate_to_usd: 1, last_updated }, { currency: 'Yuan', rate_to_usd: 7, last_updated }]);
   await page.addInitScript(() => localStorage.setItem('teajia-storage', JSON.stringify({
     version: 6, state: { currency: 'Yuan', hasCurrencyPreference: true },
   })));
@@ -111,8 +112,20 @@ test('all shop shelves are distinct and reachable with a four-letter currency on
     }).toBeLessThanOrEqual(1);
     // The three live shelves fit together. The test preview also exposes Sets.
     if (await shelves.getByRole('tab').count() === 3 || width >= 360) {
-      expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(50);
+      expect((await bar.boundingBox())!.height, `Shop at ${width}px`).toBeLessThanOrEqual(50);
     }
+    // Place the heading just inside its sticky region after each resize.
+    // Its background needs to appear at the current toolbar edge.
+    await page.evaluate(() => {
+      const marker = document.querySelector('.tea-ledger-shop .tea-ledger-group')!;
+      const title = marker.querySelector('.tea-ledger-head')!;
+      const gap = parseFloat(getComputedStyle(title).top);
+      const y = marker.getBoundingClientRect().top + parseFloat(getComputedStyle(marker).paddingTop);
+      window.scrollBy({ top: y - gap + 4, behavior: 'instant' });
+    });
+    await expect(heading).toHaveAttribute('data-held', 'true');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(heading).not.toHaveAttribute('data-held');
   }
 });
 
@@ -287,6 +300,87 @@ test('keeping a tea leaves its confirmation and collection action on one clear l
     await note.getByRole('button', { name: 'Add to a collection' }).click();
     await expect(page.getByTestId('save-picker')).toBeVisible();
   }
+});
+
+test('a long collection picker shows a failed add and the newly checked collection without searching', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const title = 'Winter teas to try with friends on an early morning walk';
+  const collections = Array.from({ length: 10 }, (_, i) => ({
+    id: 'col-' + i, slug: 'spring-' + i, title: 'Spring teas ' + i,
+    source: 'made', item_count: 1, product_ids: ['tea-2'], thumbnails: [],
+  }));
+  await page.route('**/api/me/collections**', route => {
+    const req = route.request();
+    if (req.method() === 'GET') return route.fulfill({ json: { collections } });
+    if (req.url().endsWith('/make')) {
+      const { title, product_ids } = req.postDataJSON();
+      collections.unshift({ ...collections[0], id: 'col-winter', slug: 'winter', title, product_ids });
+      return route.fulfill({ status: 201, json: { id: 'col-winter', slug: 'winter', item_count: 1, left_out: 0 } });
+    }
+    return route.fulfill({ status: 400, json: { error: 'Make a collection from one shop at a time' } });
+  });
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Keep Moonlight White', exact: true }).click();
+  await page.getByRole('status').getByRole('button', { name: 'Add to a collection' }).click();
+  const picker = page.getByTestId('save-picker');
+  const first = picker.getByRole('menuitemcheckbox', { name: 'Spring teas 0' });
+  await first.click();
+  await expect(picker.getByRole('alert')).toBeInViewport({ ratio: 0.99 });
+  await expect(first).toBeInViewport({ ratio: 0.99 });
+  await picker.getByRole('menuitem', { name: 'New collection' }).click();
+  await picker.getByRole('textbox', { name: 'Collection name' }).fill(title);
+  await picker.getByRole('button', { name: 'Make', exact: true }).click();
+  const created = picker.getByRole('menuitemcheckbox', { name: title });
+  await expect(created).toHaveAttribute('aria-checked', 'true');
+  await expect(created).toBeInViewport({ ratio: 0.99 });
+  await expect(picker.getByRole('alert')).toHaveCount(0);
+});
+
+test('the desktop collection menu stays in reach when a long list loads after it opens', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1280, height: 768 });
+  const teas = Array.from({ length: 15 }, (_, i) => ({ ...PRODUCTS[0], id: 'tea-' + i, product_name: 'Moonlight White ' + i }));
+  await mockPublicShop(page, teas);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const collections = Array.from({ length: 12 }, (_, i) => ({
+    id: 'col-' + i, slug: 'spring-' + i, title: 'Spring teas ' + i,
+    source: 'made', item_count: 1, product_ids: ['tea-2'], thumbnails: [],
+  }));
+  let release!: () => void;
+  const ready = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/me/collections**', async route => {
+    await ready;
+    await route.fulfill({ json: { collections } });
+  });
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+  const tile = page.getByRole('button', { name: 'Keep Moonlight White 7', exact: true });
+  await tile.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await tile.press('Shift+Enter');
+  const picker = page.getByTestId('save-picker');
+  const menu = page.getByRole('menu').filter({ has: picker });
+  // Let the short menu settle before returning the collection rows.
+  const create = picker.getByRole('menuitem', { name: 'New collection' });
+  await create.click({ trial: true });
+  release();
+  await expect(picker.getByRole('menuitemcheckbox')).toHaveCount(collections.length + 1);
+  await expect(menu).toBeInViewport({ ratio: 0.99 });
+  const title = menu.getByText('Moonlight White 7', { exact: true });
+  expect(await title.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+  await expect(picker.getByRole('menuitemcheckbox', { name: 'Kept' })).toBeFocused();
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(tab);
+  await expect(picker.getByRole('menuitemcheckbox', { name: 'Spring teas 0' })).toBeFocused();
+  await create.press(tab);
+  const last = picker.getByRole('link', { name: 'Your collections' });
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await page.setViewportSize({ width: 1280, height: 640 });
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press('Escape');
+  await expect(tile).toBeFocused();
 });
 
 test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {

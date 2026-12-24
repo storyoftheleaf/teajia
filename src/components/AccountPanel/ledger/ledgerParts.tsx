@@ -238,10 +238,12 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   const yes = actions.find(action => action.primary) ?? actions[0];
   const ordered = yes ? [...actions.filter(action => action !== yes), yes] : [];
   const second = [meta, note, amount].filter(Boolean).join(' · ');
+  // Never put cents or an order number behind an ellipsis.
+  const fit = amount ? 'break-words text-balance' : 'truncate';
   const words = (
     <>
-      <span className="block truncate font-display text-ui-16 font-medium leading-snug text-tea-text">{title}</span>
-      {second && <span className="block truncate font-sans text-ui-12 text-tea-text-sec">{second}</span>}
+      <span className={`block ${fit} font-display text-ui-16 font-medium leading-snug text-tea-text`}>{title}</span>
+      {second && <span className={`block ${fit} font-sans text-ui-12 text-tea-text-sec`}>{second}</span>}
     </>
   );
   return (

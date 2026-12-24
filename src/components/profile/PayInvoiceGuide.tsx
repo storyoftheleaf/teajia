@@ -77,15 +77,15 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   const busy = useRef<typeof scope | null>(null);
   const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => {
     if (!token || !signedIn || yoursToSend || busy.current === scope) return;
+    // A signed-out Keep returns here before the tea has been saved. Save only
+    // that line, independently of the invoice. A retry must respect later removals.
+    const state = useAppStore.getState();
+    if (!userId || state.activeUserId !== userId || state.activeAccountId !== accountId) return;
+    if (requestedTea && lines.some(line => line.product_id === requestedTea) && !state.favoriteTeas.includes(requestedTea)) {
+      state.setFavoriteTea(requestedTea, true);
+    }
+    if (kept) return;
     const beforeKeep = [...new Set([...preserve, ...useAppStore.getState().favoriteTeas])];
-    const saveTea = () => {
-      const current = useAppStore.getState();
-      if (userId && current.activeUserId === userId && current.activeAccountId === accountId && requestedTea
-        && lines.some(line => line.product_id === requestedTea) && !current.favoriteTeas.includes(requestedTea)) {
-        current.toggleFavoriteTea(requestedTea);
-      }
-    };
-    if (kept) { saveTea(); return; }
     busy.current = scope;
     setNotice(null);
     void keepPayInvoice(slug, token)
@@ -121,8 +121,9 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   };
   // Back from joining with the marker: finish the keep, once.
   const finished = useRef<typeof scope | null>(null);
+  const returning = signedIn && search.get(KEEP_PARAM) === '1';
   useEffect(() => {
-    if (finished.current === scope || !signedIn || search.get(KEEP_PARAM) !== '1') return;
+    if (finished.current === scope || !returning || !userId) return;
     finished.current = scope;
     const next = new URLSearchParams(search);
     const requestedTea = next.get(KEEP_TEA_PARAM);
@@ -131,9 +132,9 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     setSearch(next, { replace: true });
     keep(requestedTea);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signedIn, search, scope]);
+  }, [returning, search, scope, userId]);
   const shown = notice?.scope === scope && signedIn && !yoursToSend && !(kept && notice.failed) ? notice : null;
-  return { keep, notKept: shown?.text ?? null, retryKeep: shown?.retry ? () => keep(null, shown.retry) : undefined };
+  return { keep, returning, notKept: shown?.text ?? null, retryKeep: shown?.retry ? () => keep(null, shown.retry) : undefined };
 }
 
 /** The one plain line for a line that has no tea behind it to keep. */
@@ -173,9 +174,9 @@ export function PayInvoiceAfter({ kept, collection, notKept = null, retryKeep }:
 }
 
 /** The short form of this invoice's address when it has one, else the address itself. */
-export function invoiceLinkToSend(location: Pick<Location, 'href' | 'origin' | 'search'>): string {
+export function invoiceLinkToSend(location: Pick<Location, 'href' | 'origin' | 'search'>, invoiceNumber?: string | null): string {
   const search = new URLSearchParams(location.search);
-  const path = invoiceShortPath(search.get('reference'), search.get('t'));
+  const path = invoiceShortPath(invoiceNumber ?? search.get('reference'), search.get('t'));
   return path ? `${shortLinkOrigin(location.origin)}${path}` : location.href;
 }
 
@@ -183,8 +184,8 @@ export function invoiceLinkToSend(location: Pick<Location, 'href' | 'origin' | '
  * For the shop that sent it: the link to copy, sitting with the amount and
  * the reference it asks for (Adrian, 2026-11-27).
  */
-export function PayInvoiceSend() {
-  const url = invoiceLinkToSend(window.location);
+export function PayInvoiceSend({ invoiceNumber }: { invoiceNumber?: string | null }) {
+  const url = invoiceLinkToSend(window.location, invoiceNumber);
   const { copy, copiedUrl, manualUrl } = useLinkCopy();
   const copied = copiedUrl === url;
   return (

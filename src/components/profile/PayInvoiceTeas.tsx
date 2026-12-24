@@ -164,7 +164,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           setOpenId(card.id);
         }}
         weighOptionsFor={card => { const row = byId.get(card.id); return row ? [row.amount] : undefined; }}
-        actsOn={card => Boolean(byId.get(card.id)?.line.product_id)}
+        productIdFor={card => byId.get(card.id)?.line.product_id}
         onTaste={onJoin ? card => { if (byId.get(card.id)?.line.product_id) openTasting(card.id); } : undefined}
       />
       {(discountEditor || (discount && discount.amount_usd > 0)) && (

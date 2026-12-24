@@ -195,17 +195,23 @@ test.describe('Your Table as a page, open', () => {
     const name = 'Mei Reader with a very long family name';
     await prepare(page, { width: 320, height: 640 }, { name });
     await page.route('**/api/me/hosting', route => route.fulfill({ json: { doors: ['request'] } }));
-    const numbers = ['TJ-00011', 'L5-GUEST-2', 'L5-GUEST-3'];
-    const orders = ['TJ-00012', ...numbers].map((invoice_number, i) => ({
+    const numbers = ['TJ-00011', 'L5-GUEST-2', 'L5-GUEST-3', 'L5-GUEST-4'];
+    const orders = ['TJ-00012', 'HOLD-ENDED', ...numbers, 'REPORTED'].map((invoice_number, i) => ({
       id: String(i), invoice_number, created_at: '2026-12-18', line_items_count: 1, currency: 'USD', total_amount_usd: 50,
-      journey: i ? { stage: 'awaiting_payment', label: 'Awaiting payment' } : { stage: 'paid', label: 'Paid in full' },
+      payment: invoice_number === 'HOLD-ENDED' ? { hold_expired: true } : invoice_number === 'REPORTED' ? { claims_pending: 1 }
+        : invoice_number === 'TJ-00011' ? { outstanding_usd: 30 } : null,
+      journey: invoice_number === 'TJ-00011' ? { stage: 'part_paid', label: 'Part paid' }
+        : i ? { stage: 'awaiting_payment', label: 'Awaiting payment' } : { stage: 'paid', label: 'Paid in full' },
     }));
     await page.route('**/api/me/orders', route => route.fulfill({ json: { orders } }));
     await page.goto('/account');
     const ledger = page.getByTestId('your-table-ledger');
-    await expect(ledger.getByTestId('ledger-lead')).toHaveText('three orders are waiting for your payment.');
+    await expect(ledger.getByTestId('ledger-lead')).toHaveText('four orders are waiting for your payment.');
     const asks = ledger.getByTestId('ledger-ask-pay');
     await expect(asks).toHaveCount(numbers.length);
+    await expect(ledger.getByText('Stock hold expired', { exact: true })).toBeVisible();
+    await expect(asks.first()).toContainText('Part paid');
+    await expect(asks.first()).toContainText('Total $50.00');
     const doors = ledger.getByRole('navigation', { name: 'Add to your table' }).locator('a, button');
     await expect(doors).toHaveCount(4);
 
@@ -220,6 +226,9 @@ test.describe('Your Table as a page, open', () => {
       expect(tops[0]).toBe(tops[1]);
       expect(tops[2]).toBe(tops[3]);
       if (size.width >= 390) expect(tops[0]).toBe(tops[3]);
+      const total = asks.first().getByText('Total $50.00', { exact: true });
+      await expect(total).toBeVisible();
+      expect(await total.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
       for (const [i, number] of numbers.entries()) {
         const title = asks.nth(i).getByText(number, { exact: false });
         await expect(title).toBeVisible();

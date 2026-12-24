@@ -72,6 +72,16 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
     },
   });
 
+  const changeContact = (clear: boolean) => {
+    if (confirmMutation.isPending) return;
+    if (clear) setContact('');
+    setCompletionError('');
+    setCodeDigits(['', '', '', '', '', '']);
+    confirmMutation.reset();
+    requestMutation.reset();
+    setStep('contact');
+  };
+
   const handleCodeInput = (idx: number, val: string) => {
     const digit = val.replace(/\D/g, '').slice(-1);
     const next = [...codeDigits];
@@ -91,6 +101,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
   };
 
   const handleCodePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    if (confirmMutation.isPending) return;
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
     e.preventDefault();
@@ -219,7 +230,8 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                 Code sent to <span className="break-words text-tea-text">{contact}</span>.
                 <button
                   type="button"
-                  onClick={() => { setCompletionError(''); setStep('contact'); }}
+                  disabled={confirmMutation.isPending}
+                  onClick={() => changeContact(false)}
                   className="btn-quiet ml-1"
                 >
                   Change
@@ -243,6 +255,7 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                       onChange={(e) => handleCodeInput(idx, e.target.value)}
                       onKeyDown={(e) => handleCodeKeyDown(idx, e)}
                       onPaste={handleCodePaste}
+                      readOnly={confirmMutation.isPending}
                       aria-invalid={confirmMutation.isError || undefined}
                       className="h-14 w-11 min-w-0 text-center bg-tea-bg border border-tea-border rounded-md text-tea-text text-ui-20 focus:outline-none focus:border-tea-gold transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
@@ -264,14 +277,8 @@ const VerifySheet: React.FC<VerifySheetProps> = ({ onClose, onVerified, purpose 
                   <p className="text-ui-12 text-tea-text-sec">{completionError}</p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setCompletionError('');
-                      setContact('');
-                      setCodeDigits(['', '', '', '', '', '']);
-                      confirmMutation.reset();
-                      requestMutation.reset();
-                      setStep('contact');
-                    }}
+                    disabled={confirmMutation.isPending}
+                    onClick={() => changeContact(true)}
                     className="mt-3 min-h-tap px-3 text-ui-13 font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
                   >
                     Try another email

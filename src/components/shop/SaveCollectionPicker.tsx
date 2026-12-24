@@ -140,7 +140,7 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
       <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={wide && open} onOpenChange={setOpen} trigger={menu => trigger(menu.ref)}>
         {() => (
           <>
-            <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+            <p className="shrink-0 truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
             {list}
           </>
         )}
@@ -175,7 +175,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
     )}>
       {() => (
         <>
-          <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+          <p className="shrink-0 truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
           {list}
         </>
       )}
@@ -195,32 +195,36 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   );
 };
 
+// A long list can hide both a failed action and the new collection at the top.
+const revealResult = (node: HTMLElement | null) => node?.scrollIntoView({ block: 'nearest' });
+
 /** The list itself: Likes, the person's own collections, a new one, and where they live. */
 const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: boolean; share?: { onShare: () => void; copied: boolean } }> = ({ productId, close, signedIn = true, share }) => {
   const queryClient = useQueryClient();
+  const wide = useIsWide();
   const made = useMyCollections().filter(row => row.source === 'made');
   const liked = useAppStore(state => state.favoriteTeas.includes(productId));
   const toggleLike = useAppStore(state => state.toggleFavoriteTea);
   const [busy, setBusy] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);
   const [title, setTitle] = useState('');
-  const [error, setError] = useState('');
+  const [feedback, setFeedback] = useState<{ id: string; error?: string } | null>(null);
 
   const keep = () => {
     const state = useAppStore.getState();
     if (!state.favoriteTeas.includes(productId)) state.toggleFavoriteTea(productId);
   };
-  const run = async (id: string, work: () => Promise<unknown>, slug?: string | null) => {
+  const run = async <T,>(id: string, work: () => Promise<T>, slug?: string | null) => {
     setBusy(id);
-    setError('');
+    setFeedback(null);
     try {
-      await work();
+      const result = await work();
       await queryClient.invalidateQueries({ queryKey: MY_COLLECTIONS_KEY });
       if (slug) void queryClient.invalidateQueries({ queryKey: ['public-collection', slug] });
-      return true;
+      return result;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'That did not work. Try again.');
-      return false;
+      setFeedback({ id, error: err instanceof Error ? err.message : 'That did not work. Try again.' });
+      return null;
     } finally {
       setBusy(null);
     }
@@ -235,8 +239,17 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
     const name = title.trim();
     if (!name) return;
     keep();
-    if (await run('new', () => makeCollection({ title: name, product_ids: [productId] }))) { setNaming(false); setTitle(''); }
+    const created = await run('new', () => makeCollection({ title: name, product_ids: [productId] }));
+    if (created) {
+      setNaming(false);
+      setTitle('');
+      setFeedback({ id: created.id });
+    }
   };
+
+  const failure = (id: string) => feedback?.id === id && feedback.error && (
+    <p ref={revealResult} role="alert" className="w-full py-2 text-ui-12 text-tea-error">{feedback.error}</p>
+  );
 
   const line = 'flex min-h-12 items-center gap-2 border-t border-tea-border';
   const pick = 'flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 text-left disabled:opacity-60';
@@ -248,7 +261,7 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
   return (
     <div data-testid="save-picker" className="flex w-full flex-col">
       <div className={line}>
-        <button type="button" role="menuitemcheckbox" aria-checked={liked} onClick={() => toggleLike(productId)} className={pick}>
+        <button type="button" autoFocus={wide} role="menuitemcheckbox" aria-checked={liked} onClick={() => toggleLike(productId)} className={pick}>
           <span className={name(liked)}>Kept</span>
           {mark(liked)}
         </button>
@@ -256,12 +269,13 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
       {made.map(row => {
         const inIt = row.product_ids?.includes(productId) ?? false;
         return (
-          <div key={row.id} className={`${line} flex-wrap`}>
+          <div key={row.id} ref={feedback?.id === row.id && !feedback.error ? revealResult : undefined} className={`${line} flex-wrap`}>
             <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={pick}>
               <span className={name(inIt)}>{row.title}</span>
               {mark(inIt)}
             </button>
             {row.slug && <ShareCollectionButton slug={row.slug} title={row.title} className="border-l border-tea-border pl-3" />}
+            {failure(row.id)}
           </div>
         );
       })}
@@ -295,7 +309,7 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
           <Icons.Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       )}
-      {error && <p role="alert" className="py-2 text-ui-12 text-tea-error">{error}</p>}
+      {failure('new')}
       {signedIn && <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
         Your collections
         <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />

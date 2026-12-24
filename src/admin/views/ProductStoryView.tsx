@@ -56,6 +56,7 @@ interface EventRef {
   event_date?: string | null;
   eventDate?: string;
   status?: string;
+  lifecycle_status?: string | null;
   timezone?: string | null;
 }
 
@@ -86,6 +87,15 @@ interface CompassEntry {
 // ────────────────────────────────────────────────────────
 // Helpers
 // ────────────────────────────────────────────────────────
+
+// Check the written day before converting to the table's timezone. JavaScript
+// otherwise rolls impossible dates such as February 31 into the following month.
+function hasCalendarDay(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const day = value.trim().slice(0, 10);
+  const date = new Date(`${day}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
+}
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
@@ -305,10 +315,15 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
     const rows: EventRef[] = Array.isArray(eventsRaw) ? eventsRaw : [];
     const now = Date.now();
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const seen = new Set<string>();
     return rows.flatMap(event => {
+      // A tea can appear in several menu slots at the same gathering.
+      if (!event.id || seen.has(event.id) || sessionCancelled(event) || event.status === 'draft') return [];
       const value = event.event_date ?? event.eventDate;
+      if (!hasCalendarDay(value)) return [];
       const start = sessionInstant(value, event.timezone ?? zone);
-      if (!start || start.at > now || sessionCancelled(event) || event.status === 'draft') return [];
+      if (!start || start.at > now) return [];
+      seen.add(event.id);
       return [{ ...event, value, at: start.at }];
     });
   }, [eventsRaw]);

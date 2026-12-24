@@ -30,9 +30,15 @@ async function prepare(page: Page, { bareTeas = false } = {}) {
     if (pathname === '/api/products/tea-1/events') body = [
       { id: 'upcoming', title: 'Coming soon', event_date: '2099-05-11', status: 'active' },
       { id: 'unknown', title: 'Missing date', event_date: null },
-      { id: 'second', title: 'Another gathering', event_date: '2024-11-02' },
-      { id: 'first', title: 'Autumn tea', event_date: '2024-10-01' },
+      // The same tea occupied two menu slots at one table. The next table
+      // began 90 minutes later, even though its local clock reads earlier.
+      { id: 'first', title: 'Autumn tea', event_date: '2024-09-30T16:30:00Z', timezone: 'Asia/Makassar', brew_order: 1 },
+      { id: 'first', title: 'Autumn tea', event_date: '2024-09-30T16:30:00Z', timezone: 'Asia/Makassar', brew_order: 2 },
+      { id: 'second', title: 'Another gathering', event_date: '2024-09-30T11:00', timezone: 'America/Los_Angeles', status: 'active', lifecycle_status: 'draft' },
+      { id: 'draft', title: 'Draft sit', event_date: '2024-06-01', status: 'draft' },
+      { id: 'called-off', title: 'Called off', event_date: '2024-05-01', status: 'active', lifecycle_status: 'cancelled' },
       { id: 'cancelled', title: 'Cancelled sit', event_date: '2024-04-01', status: 'cancelled' },
+      { id: 'bad-date', title: 'Impossible day', event_date: '2024-02-31' },
     ];
     if (pathname === '/api/customers/vendor-1') body = { id: 'vendor-1', name: 'Target Vendor', tags: [], contacts: [] };
     if (pathname === '/api/customers/vendor-1/products') body = [{

@@ -247,9 +247,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
 
   // An order asks for payment until the person has said the money is on its
   // way; after that it waits on the shop, not on them.
-  const owesNow = (order: { journey?: unknown; payment?: { claims_pending?: number } | null }) =>
-    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '') && !((order.payment?.claims_pending ?? 0) > 0);
-  const payOrders = (orders.data?.orders ?? []).filter(owesNow);
+  const payOrders = (orders.data?.orders ?? []).filter(order =>
+    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')
+    && !order.payment?.hold_expired && !((order.payment?.claims_pending ?? 0) > 0)
+  );
   const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
   const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay: payOrders.length, nextSeat: nextSeats[0] ?? null });
 
@@ -268,16 +269,18 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const payAsks = payOrders.slice(0, 3).map(order => {
+  const payAsks = payOrders.map(order => {
     const path = `/account/orders/${encodeURIComponent(order.id)}`;
+    const partial = normalizeJourney(order.journey)?.stage === 'part_paid';
+    const total = formatOrderAmount(order.total_amount_usd, order.currency, rates ?? []);
     return (
       <LedgerAsk
         key={order.id}
         testId="ledger-ask-pay"
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
-        title={`Order ${order.invoice_number}`}
-        meta={order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
-        amount={formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])}
+        title={partial ? `${order.invoice_number} · Part paid` : `Order ${order.invoice_number}`}
+        meta={!partial && order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
+        amount={partial ? `Total ${total}` : total}
         to={path}
         actions={[{ label: 'Pay', to: path, primary: true }]}
       />
@@ -506,7 +509,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`order-${order.id}`}
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
         title={`Order ${order.invoice_number}`}
-        meta={[order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
+        meta={order.payment?.hold_expired ? 'Stock hold expired' : [order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
         to={`/account/orders/${encodeURIComponent(order.id)}`}
       />
     )),
