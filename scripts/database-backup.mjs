@@ -72,7 +72,9 @@ export async function restore(sql, file) {
   const { DatabaseSync } = await import('node:sqlite');
   const db = new DatabaseSync(file, { enableForeignKeyConstraints: false });
   try {
-    db.exec(`BEGIN;\n${sql}\nCOMMIT;`);
+    // SQLite's message can quote the statement it stopped on, rows and all.
+    try { db.exec(`BEGIN;\n${sql}\nCOMMIT;`); }
+    catch (error) { throw new Error(`The copy did not load (SQLite error ${error.errcode ?? 'unknown'}).`); }
     const integrity = db.prepare('PRAGMA integrity_check').all().map(row => row.integrity_check);
     const objects = db.prepare('SELECT type, name, tbl_name, sql FROM sqlite_master').all();
     const counts = Object.fromEntries(planBackup(objects).tables
@@ -165,9 +167,10 @@ async function backup() {
 }
 
 async function check(file) {
-  const target = resolve(`restored-${Date.now()}.sqlite`);
+  // Beside the copy, never inside whatever folder the command was run from.
+  process.umask(0o077);
+  const target = resolve(dirname(file), `restored-${Date.now()}.sqlite`);
   const restored = await restore(gunzipSync(readFileSync(file)).toString('utf8'), target);
-  chmodSync(target, 0o600);
   console.log(`Restored into ${target}`);
   console.log(`Integrity: ${restored.integrity.join(', ')}. ${Object.keys(restored.counts).length} tables, ${Object.values(restored.counts).reduce((a, b) => a + b, 0)} rows.`);
   if (restored.integrity.join() !== 'ok') process.exitCode = 1;

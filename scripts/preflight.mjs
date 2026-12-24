@@ -108,7 +108,7 @@ if (worker) {
   }).filter(t => !skippedSqlite.includes(t) && !workerGuards.includes(t));
   if (direct.length) step(`Worker tests that import what changed (${direct.length} files)`, `npx vitest run ${qs(direct)} --testTimeout=20000`, workerEnv);
 }
-if (platform) step('Platform hardening', 'node --test scripts/platform-hardening.test.mjs');
+if (platform) step('Platform hardening', 'node --test scripts/platform-hardening.test.mjs scripts/database-backup.test.mjs');
 
 console.log(`preflight: ${changed.length} files changed since ${base.slice(0, 9)} (${upstream}); ${steps.length} checks, side by side\n`);
 

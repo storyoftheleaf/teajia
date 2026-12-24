@@ -474,7 +474,7 @@ function withCurateImportAccount(
   write = false,
 ): Handler {
   return async (request, env, params) => {
-    const ctx = write ? await requireBundle(request, env, 'catalog') : await requireSourcing(request, env);
+    const ctx = write ? await requireBundle(request, env, 'catalog') : await requireImportReader(request, env);
     if ('error' in ctx) return ctx.error;
     return handler(request, env, { accountId: ctx.accountId, userId: ctx.userId }, params);
   };
@@ -1117,6 +1117,13 @@ async function requireBundle(
   if ('error' in ctx) return ctx;
   if (ctx.bundles.includes(bundle)) return ctx;
   return { error: restError(403, 'Insufficient bundle for this action', 'insufficient_bundle', { account_id: ctx.accountId, required_bundle: bundle }) };
+}
+
+/** Reading an import: the people who source, and `stock`, whose Purchases screen opens the invoice an arrival came from. */
+async function requireImportReader(request: Request, env: Env): Promise<AccountCtx | { error: Response }> {
+  const ctx = await getActiveAccount(request, env);
+  if ('error' in ctx || ctx.bundles.includes('stock')) return ctx;
+  return requireSourcing(request, env);
 }
 
 /**
@@ -11840,7 +11847,8 @@ const handleRecentRecipients: Handler = async (request, env) => {
      LIMIT ?
   `).bind(accountId, cutoffIso, limit).all();
 
-  return json(results || []);
+  const relationships = await listContactRelationshipsForCustomers(env, accountId, results.map(r => r.customer_id as string));
+  return json(results.filter(r => canAccessCustomerRelationships(ctx, relationships.get(r.customer_id as string) || [])));
 };
 
 // All customers carrying a given tag. Used by tag-expansion in the picker.

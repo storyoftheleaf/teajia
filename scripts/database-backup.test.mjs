@@ -69,6 +69,11 @@ test('a copy missing rows, a table or an index is refused', async () => {
   assert.match(compare(plan, gone, counts, counts).join(), /teas is missing/);
 });
 
+test('a copy that will not load never quotes a row', async () => {
+  const broken = `CREATE TABLE people (name TEXT);\nINSERT INTO people VALUES('Private Person);`;
+  await assert.rejects(restore(broken, ':memory:'), error => !error.message.includes('Private'));
+});
+
 test('a row written while the copy is taken is not a failure', async () => {
   const { plan, counts, sql } = live();
   const restored = await restore(sql, ':memory:');

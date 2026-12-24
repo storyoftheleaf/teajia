@@ -18,6 +18,7 @@ function shop() {
   seedIdentity(db, { userId: 'owner', accountId: 'acc-shop' });
   seedIdentity(db, { userId: 'seller', accountId: 'acc-shop', role: 'staff', bundles: ['sell'] });
   seedIdentity(db, { userId: 'gatherer', accountId: 'acc-shop', role: 'staff', bundles: ['gather'] });
+  seedIdentity(db, { userId: 'stockist', accountId: 'acc-shop', role: 'staff', bundles: ['stock'] });
   seedIdentity(db, { userId: 'viewer', accountId: 'acc-shop', role: 'viewer', bundles: [] });
   seedIdentity(db, { userId: 'curator', accountId: 'acc-shop', role: 'staff', bundles: [] });
   seedIdentity(db, { userId: 'other', accountId: 'acc-other' });
@@ -68,6 +69,25 @@ describe('staff read what their work covers', () => {
       for (const who of ['viewer', 'seller']) expect(await status(db, path, who), `${path} ${who}`).toBe(403);
       for (const who of ['owner', 'gatherer', 'curator']) expect(await status(db, path, who), `${path} ${who}`).toBe(200);
     }
+  });
+
+  it('still opens an import for whoever keeps the purchases', async () => {
+    const db = shop();
+    // 404, not 403: there is no such import, and the door let them look.
+    expect(await status(db, '/api/curate/imports/none', 'stockist')).toBe(404);
+    expect(await status(db, '/api/curate/imports/none', 'seller')).toBe(403);
+  });
+
+  it('holds recent recipients to the reader too', async () => {
+    const db = shop();
+    db.sqlite.exec(`
+      INSERT INTO collections (id, account_id, title, status) VALUES ('col', 'acc-shop', 'Spring', 'active');
+      INSERT INTO collection_publications (id, collection_id, target_type, slug, recipients_json, created_by_user_id)
+        VALUES ('pub', 'col', 'person', 'spring', '[{"customer_id":"c-buyer","name":"Buyer","phone":"555-0101"}]', 'owner');
+    `);
+    const count = async (who: string) => (await (await call(db, '/api/collection-publications/recent-recipients', who)).json() as unknown[]).length;
+    expect(await count('owner')).toBe(1);
+    expect(await count('gatherer')).toBe(0);
   });
 
   it('shows a viewer the stock and the price, never what was paid', async () => {
