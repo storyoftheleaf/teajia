@@ -6,7 +6,7 @@ const products = [
   { id: 'single-photo-tea', type: 'Green', images: ['/leaf.jpg'] },
   { id: 'single-photo-pot', type: 'Teaware', images: ['/pot.jpg'] },
   { id: 'photographed-tea', type: 'Green', images: ['/leaf.jpg', '/cake.jpg', '/leaves.jpg'] },
-  { id: 'pot', type: 'Teaware', images: ['/pot.jpg', '/base.jpg', '/side.jpg'] },
+  { id: 'pot', type: 'Teaware', images: ['/pot.jpg', '/base.jpg', '/side.jpg', '/lid.jpg'] },
 ].map(({ id, type, images }) => ({
   id, type, slug: id, product_name: id, status: 'Active', stock_grams: 100, quantity_units: 1,
   image_url: images[0], additional_images: images.slice(1), tasting_notes: [],
@@ -36,6 +36,7 @@ for (const width of [320, 390, 1280]) {
       await expect(add).toBeVisible();
       if (product.image_url) {
         await expect(add).toHaveAccessibleName('Add your photo');
+        await page.evaluate(async () => { await document.fonts.ready; });
         const placement = await add.evaluate(button => ({
           strip: button.closest('.tea-product-strip__photos') ? 'folio' : button.closest('.alcove-gallery') ? 'gallery' : null,
           last: button.parentElement?.lastElementChild === button,
@@ -54,6 +55,30 @@ for (const width of [320, 390, 1280]) {
         if (placement.strip === 'folio') expect(placement.height).toBeGreaterThanOrEqual(placement.width);
         else expect(placement.width).toBe(placement.height);
         expect(placement.width).toBeGreaterThanOrEqual(44);
+        if (placement.strip !== 'folio') {
+          // A square can fit in its row while the words spill across its edges.
+          const caption = await add.evaluate(button => {
+            const box = button.getBoundingClientRect();
+            const tile = button.querySelector('.product-photo-add__tile') as HTMLElement;
+            const range = document.createRange();
+            range.selectNodeContents(tile);
+            const label = range.getBoundingClientRect();
+            return {
+              words: tile.innerText.trim(),
+              inset: Math.min(label.left - box.left, box.right - label.right, label.top - box.top, box.bottom - label.bottom),
+            };
+          });
+          expect(caption.words).toMatch(/^(Your photo|Photo)$/);
+          expect(caption.inset, product.id).toBeGreaterThanOrEqual(2);
+        }
+        if (width === 320 && product.id === 'pot') {
+          await add.locator('.product-photo-add__tile').evaluate(tile => {
+            (tile as HTMLElement).style.fontSize = `${2 * parseFloat(getComputedStyle(tile).fontSize)}px`;
+          });
+          await expect(add.locator('.product-photo-add__camera')).toBeVisible();
+          await expect(add.locator('.product-photo-add__short')).toBeHidden();
+          await expect(add).toHaveAccessibleName('Add your photo');
+        }
         if (product.id === 'photographed-tea') {
           const lead = page.getByRole('group', { name: 'Product gallery' }).locator('img.alcove-thumb-img').first();
           const strip = page.getByRole('group', { name: 'Photo thumbnails' });

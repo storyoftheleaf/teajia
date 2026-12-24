@@ -6234,6 +6234,21 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   letter-spacing: 0;
 }
 .product-photo-add svg { inline-size: var(--space-4); block-size: var(--space-4); }
+/* Fit the caption to the square at its actual text size. When even “Photo”
+   cannot fit at enlarged text sizes, keep the camera and the accessible name. */
+.product-photo-add.btn-secondary > span { inline-size: 100%; }
+.product-photo-add__tile { container: photo-add / inline-size; }
+.product-photo-add__camera, .product-photo-add__short, .product-photo-add__long { display: none; }
+@container photo-add (width < 3.25em) {
+  .product-photo-add__plus { display: none; }
+  .product-photo-add .product-photo-add__camera { display: block; inline-size: var(--space-6); block-size: var(--space-6); }
+}
+@container photo-add (3.25em <= width < 6em) {
+  .product-photo-add__short { display: inline; }
+}
+@container photo-add (width >= 6em) {
+  .product-photo-add__long { display: inline; }
+}
 .alcove-featured-thumbnails:has(.product-photo-add) {
   display: grid;
   grid-auto-flow: column;
@@ -6274,6 +6289,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 @media (max-width: 47.99rem) {
   .alcove-page-lead__side > .product-photo-add--line.btn-secondary {
     grid-column: 1 / -1; justify-self: start; inline-size: auto; aspect-ratio: auto;
+    max-inline-size: 100%; white-space: normal;
     min-block-size: var(--tap-min); padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--tea-gold);
   }
   .alcove-page-lead__side > .product-photo-add--line.btn-secondary:hover { background: transparent; color: var(--tea-gold-lt); }
@@ -6749,9 +6765,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   .tea-product-strip__photos .product-photo-add.btn-secondary { background: transparent; color: var(--tea-gold); }
   .tea-product-strip__photos .product-photo-add.btn-secondary:hover { background: rgb(var(--tea-gold-rgb) / 0.08); }
   .tea-product-strip__photos .product-photo-add svg { inline-size: var(--space-6); block-size: var(--space-6); stroke-width: 1.1; }
-  .tea-product-strip__photos .product-photo-add .text-ui-11 {
-    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
+  .tea-product-strip__photos .product-photo-add__tile { container-name: none; }
   .tea-product-strip .tea-cup { display: grid; align-content: center; margin: 0; padding: var(--space-2) var(--folio-pad); border: 0; text-align: start; }
   .tea-product-strip .tea-cup__actions {
     display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-2);

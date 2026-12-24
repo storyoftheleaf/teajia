@@ -132,7 +132,12 @@ export function ProductDetailLayout({
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
       {emptyGallery ? '+ Add picture' : <>
-        <span className="product-photo-add__tile flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>
+        <span aria-hidden="true" className="product-photo-add__tile flex flex-col items-center gap-1 text-ui-11 font-normal normal-case tracking-normal">
+          <Icons.Plus className="product-photo-add__plus" />
+          <Icons.Camera className="product-photo-add__camera" />
+          <span className="product-photo-add__short">Photo</span>
+          <span className="product-photo-add__long">Your photo</span>
+        </span>
         {addAsLine && <span aria-hidden="true" className="product-photo-add__words">+ Add your own photo</span>}
       </>}
     </Button>
