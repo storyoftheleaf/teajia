@@ -2,10 +2,12 @@
 // while the taste is still there, or taste it if it is already at home
 // (Adrian, 2026-12-24).
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { PublicSessionTea } from '../../../shared/sessionTea';
 import type { InventoryItem } from '../../types';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
+import { guestSignInPath } from '../../lib/authNavigation';
+import { holdKeepTeaser } from '../../lib/keepTeaser';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { boughtAmount, useMyBoughtTeas } from '../../lib/myBoughtTeas';
 import { rememberOrderVia } from '../../lib/orderVia';
@@ -46,6 +48,16 @@ export function ThanksTeaPath({ teas, thanksRef, onAddToCart, onTouched, preview
   const [have, setHave] = useState<string[]>([]);
   const bought = useMyBoughtTeas(!preview);
   const { openId, open, close } = useOpenLinkTea();
+  const signedIn = useAppStore(state => Boolean(state.activeUserId));
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // A tasting is kept in an account, so signed out the account comes first and brings them back to this tasting.
+  const taste = (item: InventoryItem) => {
+    rememberOrderVia(thanksRef);
+    if (signedIn) return open(item.id, { taste: true });
+    holdKeepTeaser({ path: pathname, from: '', teas: [{ name: item.name }], what: { tea: item.name } });
+    navigate(guestSignInPath(`${pathname}?tea=${encodeURIComponent(item.id)}&taste=1`));
+  };
   const reading = openId ? rows.find(row => row.item?.id === openId)?.item : null;
   if (!rows.length) return null;
 
@@ -68,7 +80,7 @@ export function ThanksTeaPath({ teas, thanksRef, onAddToCart, onTouched, preview
                   <p className={`${T.bodyLight} mt-1`}>{known ? boughtAmount(known) : teaLine(row.tea, row.index)}</p>
                   <OpenTea key={row.item.id} item={row.item} atHome={atHome(row)} preview={preview}
                     onHave={() => setHave(list => [...list, row.item!.id])}
-                    onTaste={() => { rememberOrderVia(thanksRef); open(row.item!.id, { taste: true }); }}
+                    onTaste={() => taste(row.item!)}
                     onAdd={onAddToCart && ((item, grams, total) => { rememberOrderVia(thanksRef); onAddToCart(item, grams, total); })} />
                 </div>
               </li>
@@ -115,11 +127,11 @@ function OpenTea({ item, atHome, preview, onHave, onTaste, onAdd }: {
   };
   return (
     <div className="mt-4 grid gap-3">
-      {atHome && <Button type="button" size="lg" fullWidth className="tap-target" onClick={preview ? undefined : onTaste}>Taste this tea</Button>}
+      {atHome && <Button type="button" size="lg" fullWidth className="mx-auto tap-target" onClick={preview ? undefined : onTaste}>Taste this tea</Button>}
       {buying && (
         <>
           <TeaAmountTiles item={item} grams={grams} onChange={setGrams} />
-          <Button type="button" size="lg" fullWidth variant={atHome ? 'secondary' : 'primary'} className="tap-target" onClick={preview ? undefined : take}>
+          <Button type="button" size="lg" fullWidth variant={atHome ? 'secondary' : 'primary'} className="mx-auto tap-target" onClick={preview ? undefined : take}>
             {atHome ? 'Take more home' : 'Take some home'}
           </Button>
         </>

@@ -58,7 +58,7 @@ export function ThanksPhotos({ photos, from, actions }: { photos: ThanksPhoto[];
           ))}
         </ul>
       )}
-      {own.some(photo => !photo.shown) && !picked.length && <p role="status" className={`${T.body} mt-2`}>{from ?? 'Your host'} has them, and will add them to the evening.</p>}
+      {own.some(photo => !photo.shown) && !picked.length && <p role="status" className={`${T.body} mt-2`}>{from ?? 'Your host'} sees yours first, then it joins the evening.</p>}
       {picked.length > 0 ? (
         <form className="mt-5 grid gap-4" onSubmit={event => { event.preventDefault(); send.mutate(); }}>
           {!guest?.name && (
@@ -84,7 +84,7 @@ export function ThanksPhotos({ photos, from, actions }: { photos: ThanksPhoto[];
           onClick={actions ? () => picker.current?.click() : undefined}>
           <ImagePlus className="h-6 w-6 shrink-0 text-tea-text-sec" strokeWidth={1.25} aria-hidden="true" />
           <span>
-            <span className="block font-display text-ui-20 leading-tight text-tea-text">{own.length ? 'Add another' : 'Yours'}</span>
+            <span className="block font-display text-ui-20 leading-tight text-tea-text">{own.length ? 'Add another' : 'Your photographs'}</span>
             <span className={T.bodyLight}>Add them to the evening</span>
           </span>
         </Button>

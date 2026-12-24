@@ -110,7 +110,7 @@ function ThanksAccount({ page, teaPhoto, actions }: { page: ThanksPageData; teaP
       <div className="mt-6 grid justify-items-center gap-3">
         {kept ? <Link to="/account/sits" className="btn-secondary btn-lg tap-target w-full">Your tables</Link>
           : actions?.signedIn ? (
-            <Button type="button" size="lg" fullWidth className="tap-target" loading={actions.keeping} onClick={actions.onKeep}>Keep this table</Button>
+            <Button type="button" size="lg" fullWidth className="mx-auto tap-target" loading={actions.keeping} onClick={actions.onKeep}>Keep this table</Button>
           ) : actions ? (
             <>
               <GoogleDoor href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', back))}`)}>Continue with Google</GoogleDoor>

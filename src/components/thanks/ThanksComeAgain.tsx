@@ -43,7 +43,7 @@ export function ThanksComeAgain({ from, photo, actions }: { from: string | null;
           </div>
         </form>
       ) : (
-        <Button type="button" size="lg" fullWidth className="tap-target mt-5" onClick={actions ? () => setAsking(true) : undefined}>Yes, I’d like to come again</Button>
+        <Button type="button" size="lg" fullWidth className="mx-auto tap-target mt-5" onClick={actions ? () => setAsking(true) : undefined}>Yes, I’d like to come again</Button>
       )}
     </section>
   );
