@@ -1,222 +1,157 @@
-// The top of the host's page for one table (Launch 2, H4): the day and time,
-// the door in words, seats taken of seats, the link to send, and two quiet
-// controls for the door and the seats while the table is still ahead. The day
-// and hour sit in the same row and open the calendar and hours of Host a
-// table (guest walk, 2026-12-16, C12).
-import { clockWords, dayWords, tableClock } from '../../lib/tableWords';
-import { useStepParam } from '../../hooks/useStepParam';
-import { MoonCalendar, WarmHours } from './tableCard/TableCard';
-import { seatsTakenWord } from '../../lib/seatsWord';
-import { useState, type FormEvent } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+// The top of the host's page for one table: the card the host wrote when they
+// made it (TableCard.tsx), now the table's own (Adrian, 2026-12-24: "it looked
+// significantly better before when I went to host it"). The photograph, the
+// name, and the written lines for the day, the hour, the cups and the door.
+// While the table is ahead each line opens its tray, as it did when it was
+// made, and one Save keeps what changed. Once it has ended the card is sealed,
+// and "Change the table" (a step in the address) opens the lines again.
+import { useState, type ReactNode } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
+import { useAuth } from '../../hooks/useAuth';
+import { useStepParam } from '../../hooks/useStepParam';
+import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
+import { seatsTakenWord } from '../../lib/seatsWord';
+import { dayWords, moonEvent, readDay, seatWords, tableClock } from '../../lib/tableWords';
 import { sessionMoment } from '../../../shared/sessionEnd';
-import { HostTableLinks } from './HostTableLinks';
-import { TablePourLink } from './PourLink';
+import { DoorDrawing } from '../teaSpace/drawings';
 import type { HostedTableChange, HostedTableDoor } from '../../lib/hostingApi';
 import {
-  DOOR_WORDS, TABLE_AREA_HINT, doorOf, doorWords, hostSmallText, hostTableQueryKey, hostText, tableWhen, type HostTablePartProps,
-} from './hostTableParts';
-
-const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
-const labelClass = `${TYPOGRAPHY_CLASSES.label} grid min-w-0 gap-1 text-tea-text-sec`;
-
-export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
-  const { table } = detail;
-  const when = tableWhen(table.event_date, table.timezone);
-  const [feedback, setFeedback] = useState('');
-  // "Join my tea table" is no use once the table has ended; its thanks are sent from the After part.
-  const ended = sessionMoment({
-    event_date: table.event_date, event_end_date: table.event_end_date,
-    timezone: table.timezone, lifecycle_status: table.lifecycle_status,
-  }) === 'after';
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Join my tea table on ${when}. ${table.link}`)}`;
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(table.link);
-      setFeedback('Link copied.');
-    } catch {
-      setFeedback('Select the link above to copy it.');
-    }
-  }
-
-  return (
-    <header className="space-y-3">
-      <h1 className={TYPOGRAPHY_CLASSES.h1}>{table.title}</h1>
-      <p className={hostText}>{when}</p>
-      <p className={hostText} data-host-door={table.door ?? 'request'}>{doorWords(table.door)}</p>
-      <p className={hostText} data-host-seats>
-        {seatsTakenWord(table.seats_taken, table.seats)}
-      </p>
-      <input className={fieldClass} type="text" aria-label="Table link" value={table.link} readOnly
-        onFocus={event => event.target.select()} />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" className="tap-target" onClick={() => void copyLink()}>Copy link</Button>
-        {!ended && <a className="btn-secondary tap-target" href={whatsapp} target="_blank" rel="noreferrer">Send in WhatsApp</a>}
-        <TablePourLink tableId={tableId} />
-      </div>
-      {feedback && <p className={hostSmallText} role="status">{feedback}</p>}
-      <HostTableLinks tableId={tableId} detail={detail} only={['page', 'card']} />
-      {table.lifecycle_status === 'published' && (
-        <>
-          <TableSettings key={`${table.door}-${table.seats}-${table.event_date}`} tableId={tableId} detail={detail} />
-          <TableArea key={table.area_hint ?? ''} tableId={tableId} detail={detail} />
-        </>
-      )}
-      {typeof table.is_tasting === 'boolean' && <TastingSwitch key={`${tableId}-${table.is_tasting}`} tableId={tableId} detail={detail} />}
-    </header>
-  );
-}
+  CardTop, Chevron, CupRow, CupSeats, DayGlyph, DoorChoice, MoonCalendar, SunGlyph, TableCardSealed, Tray, WarmHours, hourLine,
+  type TableCardSpace, type TableCardValue,
+} from './tableCard/TableCard';
+import { DOOR_WORDS, TABLE_AREA_HINT, doorOf, hostTableQueryKey, type HostTablePartProps } from './hostTableParts';
 
 /** Said beside Save while a new day or hour is picked and seats are taken: the guests hear of it (worker/src/tableMoved.ts). */
 export function movedTellsLine(seatsTaken: number): string {
   return seatsTaken === 1 ? 'Your guest will be told the new day and hour.' : 'Your guests will be told the new day and hour.';
 }
 
-function TableSettings({ tableId, detail }: HostTablePartProps) {
-  const queryClient = useQueryClient();
+/** Whether the table's time is over, by the same end the worker reads. */
+export function tableEnded(table: HostTablePartProps['detail']['table']): boolean {
+  return sessionMoment({
+    event_date: table.event_date, event_end_date: table.event_end_date,
+    timezone: table.timezone, lifecycle_status: table.lifecycle_status,
+  }) === 'after';
+}
+
+/** The tea space the table is set in, for its photograph. */
+function useTableSpace(spaceId: string | null | undefined): TableCardSpace | undefined {
+  const { user } = useAuth();
+  const places = useQuery({
+    queryKey: ['your-table', user?.email], queryFn: () => api.hosting.yourTable(), retry: false,
+    enabled: yourTablePlaceOpen() && Boolean(spaceId),
+  });
+  return places.data?.places.find(place => place.id === spaceId);
+}
+
+type Line = 'day' | 'time' | 'seats' | 'door';
+
+export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
   const { table, doors } = detail;
-  const [door, setDoor] = useState<HostedTableDoor>(doorOf(table.door));
-  const [seats, setSeats] = useState(String(table.seats));
-  // The day and hour on the table's own clock. The picker is a step in the address, so Back closes it.
+  const queryClient = useQueryClient();
+  const space = useTableSpace(table.space_id);
+  const ended = tableEnded(table);
+  const came = detail.guests.filter(guest => guest.attended === 1).length;
   const saved = tableClock(table.event_date, table.timezone);
-  const [when, setWhen] = useState(saved);
-  const [picker, setPicker] = useStepParam('when');
+  const until = table.event_end_date ? tableClock(table.event_end_date, table.timezone).time : '';
+  // What the host is changing; a line not in it is as saved.
+  const [draft, setDraft] = useState<Partial<{ date: string; time: string; seats: number; door: HostedTableDoor; area: string }>>({});
+  // The open tray is a step in the address, so Back closes it.
+  const [open, setOpen] = useStepParam('line');
+  const [changing, setChanging] = useStepParam('card');
+  const mayChange = table.lifecycle_status === 'published';
+  const editing = mayChange && (!ended || changing === 'change');
+  const value: TableCardValue = {
+    spaceId: table.space_id ?? '', name: space?.name === table.title ? '' : table.title,
+    area: draft.area ?? table.area_hint ?? '', date: draft.date ?? saved.date, time: draft.time ?? saved.time,
+    seats: draft.seats ?? table.seats, door: draft.door ?? doorOf(table.door),
+  };
+  const next: HostedTableChange = {};
+  if (value.door !== doorOf(table.door)) next.door = value.door;
+  if (value.seats !== table.seats) next.seats = value.seats;
+  if (value.date !== saved.date || value.time !== saved.time) { next.date = value.date; next.time = value.time; }
+  if (value.area.trim() !== (table.area_hint ?? '')) next.area = value.area.trim() || null;
+  const changed = Object.keys(next).length > 0;
   const change = useMutation({
-    mutationFn: (next: HostedTableChange) => api.tables.change(tableId, next),
+    mutationFn: (sent: HostedTableChange) => api.tables.change(tableId, sent),
     retry: false,
-    onSuccess: () => {
-      if (picker) setPicker(null, { refine: true }); // history: refine
-      return queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });
+      setDraft({});
+      if (open) setOpen(null, { refine: true }); // history: refine
     },
   });
-  const seatsNumber = Number(seats);
-  const whenChanged = when.date !== saved.date || when.time !== saved.time;
-  const changed = door !== doorOf(table.door) || seatsNumber !== table.seats || whenChanged;
+  const tasting = useMutation({
+    mutationFn: (on: boolean) => api.tables.setTasting(tableId, on),
+    retry: false,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
+  });
+  const isTasting = tasting.isPending ? tasting.variables === true : table.is_tasting === true;
   const today = tableClock(new Date().toISOString(), table.timezone).date;
-  const tooFew = Number.isInteger(seatsNumber) && seatsNumber < table.seats_taken;
+  const moon = value.date ? moonEvent(readDay(value.date)) : null;
+  const [hour, , tail] = hourLine(value.time, until);
+  const pick = (part: typeof draft) => {
+    setDraft(now => ({ ...now, ...part }));
+    setOpen(null, { refine: true }); // history: refine
+  };
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!changed || tooFew) return;
-    const next: HostedTableChange = {};
-    if (door !== doorOf(table.door)) next.door = door;
-    if (seatsNumber !== table.seats) next.seats = seatsNumber;
-    if (whenChanged) { next.date = when.date; next.time = when.time; }
-    change.mutate(next);
+  const line = (key: Line, glyph: ReactNode, words: ReactNode) => (
+    <button type="button" className="htc-line" aria-expanded={open === key} data-host-line={key} data-host-door={key === 'door' ? value.door : undefined}
+      onClick={() => setOpen(open === key ? null : key)}>
+      {glyph}<span className="htc-w">{words}</span><Chevron />
+    </button>
+  );
+  const cups = <CupRow seats={value.seats} taken={ended ? came : table.seats_taken} steaming={!ended} />;
+
+  if (!editing) {
+    return (
+      <TableCardSealed value={value} space={space} until={until} hostPage={{
+        taken: ended ? came : table.seats_taken, steaming: !ended,
+        seatsWords: ended ? seatWords(table.seats) : seatsTakenWord(table.seats_taken, table.seats),
+      }} />
+    );
   }
 
   return (
-    <form className="flex flex-wrap items-end gap-3" onSubmit={submit} aria-label="Day, door and seats">
-      <div className={`${labelClass} w-full sm:w-auto`}>
-        <span id="host-table-when-label">Day and hour</span>
-        <button type="button" className={`${fieldClass} text-left`} aria-labelledby="host-table-when-label host-table-when"
-          aria-expanded={picker === 'open'} data-host-when onClick={() => setPicker(picker === 'open' ? null : 'open')}>
-          <span id="host-table-when" className="tabular-nums lining-nums">{dayWords(when.date)}, {clockWords(when.time)}</span>
-        </button>
-      </div>
-      <label className={`${labelClass} min-w-48 flex-1`}>
-        How guests get a seat
-        <select className={fieldClass} value={door} onChange={event => setDoor(event.target.value as HostedTableDoor)}>
-          {(['request', 'link', 'open'] as const).filter(option => doors.includes(option) || option === doorOf(table.door)).map(option => (
-            <option key={option} value={option}>{DOOR_WORDS[option]}</option>
-          ))}
-        </select>
-      </label>
-      <label className={`${labelClass} w-24`}>
-        Seats
-        <input className={fieldClass} type="number" min={1} max={40} step={1} value={seats}
-          onChange={event => setSeats(event.target.value)} />
-      </label>
-      <Button type="submit" variant="quiet" className="tap-target" disabled={!changed || tooFew || change.isPending}>
-        {change.isPending ? 'Saving…' : 'Save'}
-      </Button>
-      {picker === 'open' && (
-        <div className="htc-card w-full space-y-4 rounded-md p-4" data-host-when-picker>
-          <MoonCalendar value={when.date < today ? today : when.date} onChange={date => setWhen(now => ({ ...now, date }))} />
-          <WarmHours value={when.time} onChange={time => setWhen(now => ({ ...now, time }))} />
+    <header className="htc-card" data-host-card="open">
+      <CardTop value={value} space={space} editing nameFixed pageTitle onChange={part => setDraft(now => ({ ...now, ...part }))} />
+      {line('day', <DayGlyph date={value.date} />, <>{dayWords(value.date)}{moon && <i className="htc-w-tail"> {moon} moon</i>}</>)}
+      {open === 'day' && <Tray><MoonCalendar value={value.date < today ? today : value.date} onChange={date => pick({ date })} /></Tray>}
+      {line('time', <SunGlyph time={value.time} />, <>{hour}{tail && <i className="htc-w-tail"> {tail}</i>}</>)}
+      {open === 'time' && <Tray><WarmHours value={value.time} onChange={time => pick({ time })} /></Tray>}
+      <button type="button" className="htc-line htp-line-cups" aria-expanded={open === 'seats'} data-host-line="seats" data-host-seats
+        onClick={() => setOpen(open === 'seats' ? null : 'seats')}>
+        {cups}<span className="htp-line-sub">{seatsTakenWord(table.seats_taken, value.seats)}</span><Chevron />
+      </button>
+      {open === 'seats' && <Tray><CupSeats value={value.seats} least={table.seats_taken} onChange={seats => setDraft(now => ({ ...now, seats }))} /></Tray>}
+      {line('door', <DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />, DOOR_WORDS[value.door])}
+      {open === 'door' && <Tray><DoorChoice value={value.door} doors={doors} onChange={door => pick({ door })} /></Tray>}
+      {typeof table.is_tasting === 'boolean' && (
+        <label className="htc-line htc-tick htp-line-tick">
+          <input type="checkbox" role="switch" checked={isTasting} aria-checked={isTasting} disabled={tasting.isPending}
+            onChange={event => tasting.mutate(event.target.checked)} data-testid="host-table-tasting" />
+          This is a tasting
+        </label>
+      )}
+      {tasting.isError && <p className="htp-quiet htp-card-save" role="alert">{tasting.error.message}</p>}
+      {(changed || change.isError || (ended && changing === 'change')) && (
+        <div className="htp-card-save">
+          {next.date && table.seats_taken > 0 && <p className="htp-quiet" data-host-when-tells>{movedTellsLine(table.seats_taken)}</p>}
+          {next.area && <p className="htp-quiet">{TABLE_AREA_HINT}</p>}
+          {change.isError && <p className="htp-quiet" role="alert">{change.error.message}</p>}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Button type="button" variant="quiet" className="tap-target"
+              onClick={() => { setDraft({}); if (ended) setChanging(null); }}>{changed ? 'Cancel' : 'Done'}</Button>
+            {changed && (
+              <Button type="button" className="tap-target" disabled={change.isPending} onClick={() => change.mutate(next)}>
+                {change.isPending ? 'Saving…' : 'Save'}
+              </Button>
+            )}
+          </div>
         </div>
       )}
-      {whenChanged && table.seats_taken > 0 && (
-        <p className={`${hostSmallText} w-full`} data-host-when-tells>{movedTellsLine(table.seats_taken)}</p>
-      )}
-      {tooFew && (
-        <p className={`${hostSmallText} w-full`} role="alert">
-          {table.seats_taken} {table.seats_taken === 1 ? 'seat is' : 'seats are'} already taken, so the table needs at least {table.seats_taken}.
-        </p>
-      )}
-      {change.isError && <p className={`${hostSmallText} w-full`} role="alert">{change.error.message}</p>}
-    </form>
-  );
-}
-
-/**
- * The area people are told, one short line, never the address (Launch 2,
- * check run H13, finding 1). The worker refuses a link or the saved address
- * (worker/src/hostTableArea.ts). Left blank, the public page names no place.
- */
-function TableArea({ tableId, detail }: HostTablePartProps) {
-  const queryClient = useQueryClient();
-  const saved = detail.table.area_hint ?? '';
-  const [area, setArea] = useState(saved);
-  const change = useMutation({
-    mutationFn: (next: string) => api.tables.change(tableId, { area: next.trim() || null }),
-    retry: false,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
-  });
-  const changed = area.trim() !== saved;
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!changed || change.isPending) return;
-    change.mutate(area);
-  }
-
-  return (
-    <form className="flex flex-wrap items-end gap-3" onSubmit={submit} aria-label="Area">
-      <label className={`${labelClass} flex-1`}>
-        Area
-        <input className={fieldClass} type="text" maxLength={80} value={area} aria-describedby="host-table-area-hint"
-          onChange={event => setArea(event.target.value)} />
-      </label>
-      <Button type="submit" variant="quiet" className="tap-target" disabled={!changed || change.isPending}>
-        {change.isPending ? 'Saving…' : 'Save'}
-      </Button>
-      <p id="host-table-area-hint" className={`${hostSmallText} w-full`}>{TABLE_AREA_HINT}</p>
-      {change.isError && <p className={`${hostSmallText} w-full`} role="alert">{change.error.message}</p>}
-    </form>
-  );
-}
-
-/**
- * "This is a tasting" (J13 finding 4): the host's own choice, the same write
- * as the set_session_tasting agent tool. On the day, a confirmed guest's page
- * then opens the tasting; nothing is sent to anyone.
- */
-function TastingSwitch({ tableId, detail }: HostTablePartProps) {
-  const queryClient = useQueryClient();
-  const saved = detail.table.is_tasting === true;
-  // What the host chose shows at once; a refusal puts the saved answer back.
-  const [shown, setShown] = useState(saved);
-  const change = useMutation({
-    mutationFn: (next: boolean) => api.tables.setTasting(tableId, next),
-    retry: false,
-    onError: () => setShown(saved),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
-  });
-  return (
-    <div className="space-y-1">
-      <label className={`${hostText} inline-flex min-h-tap cursor-pointer items-center gap-2`}>
-        <input type="checkbox" role="switch" className="h-4 w-4 shrink-0 accent-tea-gold"
-          checked={shown} aria-checked={shown} disabled={change.isPending}
-          onChange={event => { setShown(event.target.checked); change.mutate(event.target.checked); }} data-testid="host-table-tasting" />
-        This is a tasting
-      </label>
-      <p className={hostSmallText}>On the day, each guest with a seat can open the tasting from their own page.</p>
-      {change.isError && <p className={hostSmallText} role="alert">{change.error.message}</p>}
-    </div>
+    </header>
   );
 }

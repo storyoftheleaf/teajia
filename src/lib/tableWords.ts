@@ -6,6 +6,8 @@ import { sessionInstant } from '../../shared/sessionEnd';
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const NUMBERS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+/** A count as it is written on a table's card: "Four", and figures past twelve. */
+export const numberWord = (n: number): string => NUMBERS[n] ?? String(n);
 
 /** A local calendar day as YYYY-MM-DD (never through toISOString, which is UTC). */
 export function dayValue(day: Date): string {
@@ -93,7 +95,7 @@ export const WARM_HOURS: { time: string; word: string }[] = [
 
 /** "Six seats", "One seat", "14 seats". */
 export function seatWords(seats: number): string {
-  return `${seats <= 12 && seats >= 0 ? NUMBERS[seats] : seats} ${seats === 1 ? 'seat' : 'seats'}`;
+  return `${numberWord(seats)} ${seats === 1 ? 'seat' : 'seats'}`;
 }
 
 /** Where the moon is in its month on that day, 0 new, 0.5 full. */

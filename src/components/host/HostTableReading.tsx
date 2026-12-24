@@ -2,11 +2,10 @@
 // (Adrian, 2026-12-15). The invitation shows it above the teas, so a guest can
 // arrive having read it. One choice, saved as it is made.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
-import { hostSmallText } from './hostTableParts';
+import { hostLabel, tableQuiet } from './hostTableParts';
 
 function isChoice(piece: { id: string; title: string }) {
   return typeof piece?.id === 'string' && typeof piece.title === 'string';
@@ -33,14 +32,16 @@ export function HostTableReading({ tableId }: { tableId: string }) {
   if (choices.length === 0) return null;
   return (
     <div className="space-y-2 border-t border-tea-border pt-5" data-host-reading>
-      <label htmlFor="host-table-reading" className={`${TYPOGRAPHY_CLASSES.label} block text-tea-text-sec`}>To read before coming</label>
-      <select id="host-table-reading" value={selected?.id ?? ''} disabled={choose.isPending}
-        onChange={event => choose.mutate(event.target.value || null)}
-        className="min-h-tap w-full rounded-md border border-tea-border bg-tea-surface px-3 font-body text-ui-15 text-tea-text focus:border-tea-gold focus:outline-none">
-        <option value="">Nothing</option>
-        {choices.map(piece => <option key={piece.id} value={piece.id}>{piece.title}</option>)}
-      </select>
-      {choose.isError && <p className={hostSmallText} role="alert">Could not save the reading. Try again.</p>}
+      <p id="host-table-reading" className={hostLabel}>To read before coming</p>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="host-table-reading">
+        {choices.map(piece => (
+          <button key={piece.id} type="button" role="radio" aria-checked={selected?.id === piece.id} disabled={choose.isPending}
+            className="btn-secondary btn-words tap-target" onClick={() => choose.mutate(selected?.id === piece.id ? null : piece.id)}>
+            {piece.title}
+          </button>
+        ))}
+      </div>
+      {choose.isError && <p className={tableQuiet} role="alert">Could not save the reading. Try again.</p>}
     </div>
   );
 }

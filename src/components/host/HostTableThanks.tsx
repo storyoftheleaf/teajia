@@ -4,7 +4,6 @@
 // are the table's own. The site sends nothing.
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useStepParam } from '../../hooks/useStepParam';
 import { API_URL, authedBlobFetch } from '../../lib/api';
 import { PART_QUERY, partView } from '../../lib/closedPart';
@@ -16,7 +15,9 @@ import { LoadFailed } from '../shared/LoadFailed';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { ThanksView } from '../thanks/ThanksView';
-import { guestWhatsApp, hostSmallText, hostText } from './hostTableParts';
+import { WrittenLink } from './tableCard/TableCard';
+import { HostTablePost } from './HostTablePost';
+import { guestWhatsApp, hostSubhead, tableQuiet } from './hostTableParts';
 
 /** The one read of a table's thank-you, shared with the list of who came. */
 export function useHostThanks(tableId: string, enabled = true) {
@@ -44,14 +45,15 @@ function usePrivatePictures(tableId: string, photos: Array<{ id: string; src: st
   return urls;
 }
 
-export function HostTableThanks({ tableId }: { tableId: string }) {
+/** `show` draws the photographs alone, or the link to send alone (with the Tea table piece); two of them on a page read the same thank-you. */
+export function HostTableThanks({ tableId, show = 'all' }: { tableId: string; show?: 'all' | 'photos' | 'send' }) {
   const thanks = useHostThanks(tableId);
   const view = partView(thanks);
-  if (thanks.data) return <Thanks tableId={tableId} thanks={thanks.data} />;
+  if (thanks.data) return <Thanks tableId={tableId} thanks={thanks.data} show={show} />;
   return view.state === 'failed' ? <LoadFailed sentence="Could not open the thank-you just now." onRetry={view.retry} /> : null;
 }
 
-function Thanks({ tableId, thanks }: { tableId: string; thanks: HostThanks }) {
+function Thanks({ tableId, thanks, show }: { tableId: string; thanks: HostThanks; show: 'all' | 'photos' | 'send' }) {
   const client = useQueryClient();
   const picker = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useStepParam('thanks');
@@ -80,15 +82,12 @@ function Thanks({ tableId, thanks }: { tableId: string; thanks: HostThanks }) {
   };
   const picture = (id: string, alt: string) => pictures[id]
     ? <img src={pictures[id]} alt={alt} className="aspect-square w-full object-cover" /> : <div className="aspect-square w-full bg-tea-surface" />;
+  const photos = show !== 'send';
+  const send = show !== 'photos';
   return (
-    <section aria-labelledby="host-thanks" className="space-y-5" data-host-table-thanks>
-      <div>
-        <h3 id="host-thanks" className={TYPOGRAPHY_CLASSES.h3}>One thank-you for the whole table</h3>
-        <p className={`${hostText} mt-1`}>{open ? 'It is open to anyone you send the link to.' : 'Your words, the teas and the photographs on one page. Read it over, then open the link.'}</p>
-      </div>
-
-      {own.length > 0 && (
-        <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4" aria-label="Your photographs">
+    <section aria-label={send ? 'The thank-you' : 'Photographs'} className="space-y-5" data-host-table-thanks={show}>
+      {photos && (
+        <ul className="htp-photos" aria-label="Your photographs">
           {own.map((photo, index) => (
             <li key={photo.id}>
               {picture(photo.id, `Photograph ${index + 1}`)}
@@ -96,49 +95,60 @@ function Thanks({ tableId, thanks }: { tableId: string; thanks: HostThanks }) {
                 onClick={() => act.mutate(() => hostThanksApi.removePhoto(tableId, photo.id))}>Remove</Button>
             </li>
           ))}
+          <li>
+            <button type="button" className="htp-photo-add" disabled={act.isPending} onClick={() => picker.current?.click()}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8 3V13" /></svg>
+              <span>{act.isPending ? 'Adding' : 'Add'}</span>
+            </button>
+          </li>
         </ul>
       )}
-      {offered.length > 0 && (
+      {photos && offered.length > 0 && (
         <div>
-          <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>From your guests</p>
-          <ul className="m-0 mt-2 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4">
+          <p className={hostSubhead}>From your guests</p>
+          <ul className="htp-photos mt-2">
             {offered.map(photo => (
-              <li key={photo.id}>
+              <li key={photo.id} className={photo.shown ? undefined : 'htp-photo-waits'}>
                 {picture(photo.id, photo.by ? `Photograph by ${photo.by}` : 'A guest’s photograph')}
-                {photo.by && <p className={`${hostSmallText} mt-1`}>{photo.by}</p>}
                 <Button type="button" size="sm" variant={photo.shown ? 'quiet' : 'secondary'} className="tap-target w-full" disabled={act.isPending}
-                  onClick={() => act.mutate(() => hostThanksApi.showPhoto(tableId, photo.id, !photo.shown))}>{photo.shown ? 'Take it off' : 'Show it'}</Button>
+                  aria-label={`${photo.shown ? 'Take off' : 'Show'} the photograph${photo.by ? ` by ${photo.by}` : ''}`}
+                  onClick={() => act.mutate(() => hostThanksApi.showPhoto(tableId, photo.id, !photo.shown))}>{photo.shown ? 'Take off' : 'Show'}</Button>
+                {photo.by && <p className={`${tableQuiet} text-center`}>{photo.by}</p>}
               </li>
             ))}
           </ul>
         </div>
       )}
+      {act.isError && <p className={tableQuiet} role="alert">{act.error.message}</p>}
 
-      {!open && missing.length > 0 && <p className={hostText}>Still to add: {missing.join(', ')}.</p>}
-      {act.isError && <p className={hostSmallText} role="alert">{act.error.message}</p>}
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button type="button" variant="quiet" className="tap-target mr-auto" loading={act.isPending} onClick={() => picker.current?.click()}>Add photographs</Button>
-        <Button type="button" variant="secondary" className="tap-target" onClick={() => setReading('read')}>See it as they will</Button>
-        {!open && <Button type="button" className="tap-target" disabled={act.isPending} onClick={() => setOpen(true)}>Open the link</Button>}
-      </div>
-      {link && (
-        <div className="border-t border-tea-border pt-4">
-          <ShareLinkRow url={link} message={`Thank you for coming to ${page.title}. The teas and photographs are here:`} />
-          <div className="mt-2 flex justify-center">
-            <Button type="button" size="sm" variant="quiet" className="tap-target" disabled={act.isPending} onClick={() => setOpen(false)}>Close the link</Button>
-          </div>
+      {send && !open && missing.length > 0 && <p className={tableQuiet}>Still to add: {missing.join(', ')}.</p>}
+      {send && link && (
+        <div>
+          <WrittenLink url={link} label="Thank-you link" className="htp-link" />
+          <ShareLinkRow linkShown className="mt-3" url={link} message={`Thank you for coming to ${page.title}. The teas and photographs are here:`} />
+        </div>
+      )}
+      {send && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {open
+            ? <Button type="button" variant="quiet" className="tap-target" disabled={act.isPending} onClick={() => setOpen(false)}>Close the link</Button>
+            : <span />}
+          <span className="flex flex-wrap items-center gap-2">
+            <Button type="button" variant="secondary" className="tap-target" onClick={() => setReading('read')}>See it as they will</Button>
+            {!open && <Button type="button" className="tap-target" disabled={act.isPending} onClick={() => setOpen(true)}>Open the link</Button>}
+          </span>
         </div>
       )}
 
-      {thanks.come_again.length > 0 && (
+      {send && thanks.come_again.length > 0 && (
         <div>
-          <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Would like to come again</p>
-          <ul className="m-0 mt-1 list-none p-0">
+          <p className={hostSubhead}>Would like to come again</p>
+          <ul className="m-0 list-none p-0">
             {thanks.come_again.map((guest, index) => {
               const write = guestWhatsApp(guest);
               return (
-                <li key={`${guest.name}-${index}`} className="flex min-h-tap items-center justify-between gap-3 border-b border-tea-border">
-                  <span className={hostText}>{guest.name}</span>
+                <li key={`${guest.name}-${index}`} className="htp-row flex items-center justify-between gap-3">
+                  <span className="htp-name">{guest.name}</span>
                   {write && <a href={write} target="_blank" rel="noreferrer" className="btn-quiet btn-sm tap-target" aria-label={`Write to ${guest.name} in WhatsApp`}>WhatsApp</a>}
                 </li>
               );
@@ -147,12 +157,16 @@ function Thanks({ tableId, thanks }: { tableId: string; thanks: HostThanks }) {
         </div>
       )}
 
+      {send && <HostTablePost tableId={tableId} thanks={thanks} pictures={pictures} act={act} />}
+
       <input ref={picker} type="file" accept="image/*" multiple hidden
         onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }} />
       {photoEditor}
-      <BottomSheet open={reading === 'read'} onOpenChange={next => { if (!next) setReading(null); }} title="As your guests will see it" full slim>
-        <ThanksView page={{ ...page, photos: page.photos.flatMap(photo => (pictures[photo.id] ? [{ ...photo, src: pictures[photo.id] }] : [])) }} />
-      </BottomSheet>
+      {send && (
+        <BottomSheet open={reading === 'read'} onOpenChange={next => { if (!next) setReading(null); }} title="As your guests will see it" full slim>
+          <ThanksView page={{ ...page, photos: page.photos.flatMap(photo => (pictures[photo.id] ? [{ ...photo, src: pictures[photo.id] }] : [])) }} />
+        </BottomSheet>
+      )}
     </section>
   );
 }

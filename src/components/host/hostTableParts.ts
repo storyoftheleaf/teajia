@@ -13,13 +13,18 @@ export interface HostTablePartProps {
   detail: HostedTableDetail;
 }
 
-export const HOST_TABLE_PARTS = ['guests', 'teas', 'way', 'after'] as const;
-export type HostTablePart = typeof HOST_TABLE_PARTS[number];
-
 export const hostTableQueryKey = (id: string) => ['host-table', id] as const;
 
 export const hostText = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
 export const hostSmallText = `${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`;
+
+// The table's own page stands on the card's ground (hostTablePage.css): its
+// heads, labels and rows are written in the card's serif, with hairlines.
+export const hostHead = 'htp-head';
+export const hostSubhead = 'htp-sub';
+export const hostLabel = 'htp-label';
+export const tableText = 'htp-text';
+export const tableQuiet = 'htp-quiet';
 
 /** Under the Area field: what it is for, and that it is never the way in (H13 finding 1). */
 export const TABLE_AREA_HINT = 'Shown to anyone with the link, such as a neighbourhood. Never the address.';
@@ -40,10 +45,6 @@ export const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
 
 /** Only automatic seating needs additional permission. */
 export const DOOR_LATER = 'You can host now and confirm each guest. Automatic seating needs separate approval.';
-
-export function doorWords(door: HostedTableDetail['table']['door']): string {
-  return door === 'link' || door === 'open' ? DOOR_WORDS[door] : DOOR_WORDS.request;
-}
 
 /** The stored door as one of the three, an older NULL read as by request. */
 export const doorOf = (door: HostedTableDetail['table']['door']): HostedTableDoor =>

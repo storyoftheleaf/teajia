@@ -7,13 +7,15 @@ import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { clockWords } from '../../lib/tableWords';
 import type { GatheringPourer } from '../../lib/hostingApi';
-import { hostSmallText, type HostTablePartProps } from './hostTableParts';
+import { hostSubhead, tableQuiet, type HostTablePartProps } from './hostTableParts';
 
 const pourersKey = (tableId: string) => ['host-table', tableId, 'pourers'] as const;
+/** Who the host has asked to pour at this table. */
+export const usePourers = (tableId: string, enabled = true) =>
+  useQuery({ queryKey: pourersKey(tableId), queryFn: () => api.tables.pourers(tableId), enabled });
 
 /** The pourer's answer as the host reads it. */
 export function pourerWords(pourer: GatheringPourer): string {
@@ -28,7 +30,7 @@ export function pourerWords(pourer: GatheringPourer): string {
 export function PourInvites({ tableId, detail }: HostTablePartProps) {
   const queryClient = useQueryClient();
   const [name, setName] = useState('');
-  const list = useQuery({ queryKey: pourersKey(tableId), queryFn: () => api.tables.pourers(tableId) });
+  const list = usePourers(tableId);
   const keep = (answer: { pourers: GatheringPourer[] }) => queryClient.setQueryData(pourersKey(tableId), answer);
   const invite = useMutation({
     mutationFn: (who: string) => api.tables.invitePourer(tableId, who),
@@ -50,23 +52,22 @@ export function PourInvites({ tableId, detail }: HostTablePartProps) {
 
   return (
     <section aria-labelledby="host-part-pourers" className="space-y-3" data-testid="pour-invites">
-      <h3 id="host-part-pourers" className={TYPOGRAPHY_CLASSES.h3}>Who pours with you</h3>
-      <p className={hostSmallText}>Ask someone to bring their teas. They choose the hours they’ll be there, and guests see what they poured.</p>
+      <h3 id="host-part-pourers" className={hostSubhead}>Who pours with you</h3>
       {pourers.length > 0 && (
-        <ul className="space-y-3">
+        <ul>
           {pourers.map(pourer => (
-            <li key={pourer.id} className="rounded-card border border-tea-border bg-tea-surface p-3" data-testid="pourer-row">
+            <li key={pourer.id} className="htp-row" data-testid="pourer-row">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <p className="font-body text-ui-15 text-tea-text">{pourer.name || 'Someone'}</p>
-                <p className="font-sans text-ui-12 tabular-nums text-tea-text-sec" data-testid="pourer-status">{pourerWords(pourer)}</p>
+                <p className="htp-name">{pourer.name || 'Someone'}</p>
+                <p className={`${tableQuiet} tabular-nums lining-nums`} data-testid="pourer-status">{pourerWords(pourer)}</p>
               </div>
-              {pourer.needs && <p className="mt-1 font-body text-ui-13 italic text-tea-text-sec">{pourer.needs}</p>}
+              {pourer.needs && <p className={tableQuiet}>{pourer.needs}</p>}
               {pourer.status === 'invited' && (
                 <ShareLinkRow className="mt-2" url={`${window.location.origin}/pour/${pourer.token}`}
                   message={`You're invited to share your teas with us at ${title}. Will you join?`} />
               )}
               <div className="mt-1 flex justify-end">
-                <button type="button" className="tap-target text-ui-12 text-tea-text-sec underline underline-offset-4"
+                <button type="button" className="btn-quiet btn-sm tap-target"
                   disabled={takeBack.isPending} onClick={() => takeBack.mutate(pourer.id)}>
                   Take back
                 </button>
@@ -78,12 +79,12 @@ export function PourInvites({ tableId, detail }: HostTablePartProps) {
       <form className="flex flex-wrap items-end gap-2" onSubmit={submit}>
         <label className="min-w-0 flex-1">
           <span className="sr-only">Their name</span>
-          <input value={name} onChange={event => setName(event.target.value)} maxLength={80} placeholder="Their name"
-            className="btn-field block min-h-tap w-full min-w-0" data-testid="pourer-name" />
+          <input value={name} onChange={event => setName(event.target.value)} maxLength={80} placeholder="Someone who pours with you"
+            className="htp-write" data-testid="pourer-name" />
         </label>
         <Button type="submit" variant="secondary" disabled={invite.isPending} data-testid="pourer-invite">Make their invite</Button>
       </form>
-      {(invite.isError || takeBack.isError) && <p className="text-ui-13 text-tea-text-sec" role="alert">That didn’t go through. Try again.</p>}
+      {(invite.isError || takeBack.isError) && <p className={tableQuiet} role="alert">That didn’t go through. Try again.</p>}
     </section>
   );
 }

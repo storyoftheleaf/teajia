@@ -120,8 +120,7 @@ async function addStep(page: Page, n: number, line: string) {
 test('a host adds three steps with photographs through the editor, reorders them and keeps the way', async ({ page }) => {
   const state = hostState();
   await openWay(page, state);
-  await expect(page.getByText('Guests see this only after your yes, and only until the session ends. A guest can still take a screenshot.')).toBeVisible();
-  await expect(page.getByText('Shown only to guests you have said yes to')).toBeVisible();
+  await expect(page.getByText('Shown only to guests you have said yes to, until the table ends')).toBeVisible();
   // No photograph is uploaded without the editor: the page has no visible file input.
   await expect(page.locator('input[type=file]:visible')).toHaveCount(0);
 
