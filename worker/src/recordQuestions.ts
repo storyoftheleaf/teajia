@@ -5,6 +5,7 @@
 // owner answers in Needs you on Your Table, and an agent puts the answer into
 // the record and closes the question. An answer changes no record by itself.
 import type { RecordQuestion } from '../../src/lib/recordQuestionTypes';
+import { shopOwners } from './shopOwners';
 
 type Db = { DB: D1Database };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -64,18 +65,14 @@ export async function closeRecordQuestion(env: Db, accountId: string, id: string
   return done.meta.changes > 0;
 }
 
-/** The person owns the open shop `account` names: nobody else sees or answers its questions. */
-const OWNED_BY = (account: string) => `EXISTS (SELECT 1 FROM accounts o
-    JOIN account_members m ON m.account_id = o.id AND m.role = 'owner' AND m.status = 'active'
-   WHERE o.id = ${account} AND o.status = 'active' AND m.user_id = ?)`;
-
 /** What Your Table shows the owner: every open question, and one just answered while it can still be changed. */
 export async function readMyRecordQuestions(db: D1Database, userId: string): Promise<RecordQuestion[]> {
   const rows = await db.prepare(
     `SELECT q.id, q.about, q.question, q.why, q.options, q.answer, p.image_url AS photo
        FROM record_questions q
+       ${shopOwners('q.account_id')}
        LEFT JOIN products p ON p.id = q.product_id AND p.account_id = q.account_id
-      WHERE q.closed_at IS NULL AND ${OWNED_BY('q.account_id')}
+      WHERE q.closed_at IS NULL AND m.user_id = ?
         AND (q.answered_at IS NULL OR q.answered_at > datetime('now', '${CHANGEABLE_FOR}'))
       ORDER BY q.asked_at
       LIMIT 30`,
@@ -97,7 +94,9 @@ export function recordQuestionRoutes<E extends Db>(deps: {
     const saved = await env.DB.prepare(
       `UPDATE record_questions
           SET answer = ?, answered_by = ?, answered_at = CASE WHEN ? THEN datetime('now') END
-        WHERE id = ? AND closed_at IS NULL AND ${OWNED_BY('record_questions.account_id')}`,
+        WHERE id = ? AND closed_at IS NULL
+          AND EXISTS (SELECT 1 FROM record_questions q ${shopOwners('q.account_id')}
+                       WHERE q.id = record_questions.id AND m.user_id = ?)`,
     ).bind(words || null, words ? user.userId : null, words ? 1 : 0, params.questionId, user.userId).run();
     if (!saved.meta.changes) return Response.json({ error: 'This question is no longer open.' }, { status: 404 });
     return Response.json({ ok: true });

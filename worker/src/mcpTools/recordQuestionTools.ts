@@ -59,7 +59,9 @@ export const recordQuestionTools: ToolModule = {
     },
   }, {
     name: 'list_owner_questions',
-    scope: 'inventory:read',
+    // Owner tier: the owner's answers are theirs, so a staff or viewer key never reads them.
+    scope: 'catalog:write',
+    annotations: { readOnlyHint: true },
     description: 'Questions left for the owner on Your Table. answered: the owner\'s words are in, with when_answered saying what to do; put the answer into the record with the usual tools, then close_owner_question. waiting: not answered yet, so do not ask again. Reads only.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   }, {
