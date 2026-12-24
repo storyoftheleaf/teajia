@@ -12,7 +12,7 @@ export interface TrackedOrder {
         invoice_number: string;
         status: string;
         fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
-        /** A US website request still awaiting acceptance, even if the shop saved a quote. */
+        /** An unaccepted US request, including a cancellation before the shop confirmed it. */
         quote_before_payment?: boolean;
         order_payment_deadline?: string | null;
         shipping_cost_usd?: number | null;

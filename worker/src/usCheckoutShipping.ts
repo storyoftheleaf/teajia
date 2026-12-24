@@ -59,10 +59,10 @@ export const US_WEBSITE_ORDER_SQL = `(i.fulfillment_method='us_shipping'
 const unaccepted = `i.order_payment_deadline IS NULL AND ${US_WEBSITE_ORDER_SQL}`;
 export const US_QUOTE_DRAFT_SQL = `CASE WHEN i.status='Draft' AND ${unaccepted} THEN 1 ELSE 0 END`;
 
-// Cancelling a draft leaves the shop's saved quote on file without publishing it.
-// Accepted orders keep their deadline and payment history after cancellation.
+// Cancelling before acceptance ends the request whether postage was saved or
+// still unknown. Accepted orders keep their deadline and payment history.
 export const US_PRIVATE_QUOTE_SQL = `CASE WHEN (i.status='Draft' OR
-  (i.status='Void' AND i.payment_status='unpaid' AND i.shipping_quote_status='confirmed'))
+  (i.status='Void' AND i.payment_status='unpaid'))
   AND ${unaccepted} THEN 1 ELSE 0 END`;
 
 // Once stock has been deducted the invoice no longer needs a temporary hold.

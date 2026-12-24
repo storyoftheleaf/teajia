@@ -5476,9 +5476,13 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   return { stage, label: copy.label, detail, at: journeyAt(stage, input) };
 }
 
-function awaitingUsQuote(at: string | null): OrderJourney {
+function unacceptedUsJourney(status: string | null, requestedAt: string | null): OrderJourney {
+  if (status === 'Void') return {
+    stage: 'closed', label: 'Order cancelled', at: null,
+    detail: 'Nothing is due. Write to us if this was a mistake.',
+  };
   return {
-    stage: 'received', label: 'Request received', at: toIsoTime(at),
+    stage: 'received', label: 'Request received', at: toIsoTime(requestedAt),
     detail: 'We’ll confirm availability and shipping before you pay. Your 24-hour reservation starts when the shop accepts.',
   };
 }
@@ -5537,8 +5541,8 @@ async function resolveOrderJourneys(
   const kept = await invoicesKeptFromPayLink(env, invoices);
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
-    if (invoice.quote_before_payment && invoice.status === 'Draft') {
-      journeys.set(invoice.id, awaitingUsQuote(request?.requestedAt ?? invoice.created_at));
+    if (invoice.quote_before_payment) {
+      journeys.set(invoice.id, unacceptedUsJourney(invoice.status, request?.requestedAt ?? invoice.created_at));
       continue;
     }
     journeys.set(invoice.id, deriveOrderJourney({
@@ -17551,7 +17555,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   });
   if (order?.quote_before_payment) {
     payment = null;
-    if (order.status === 'Draft') journey = awaitingUsQuote(row.created_at);
+    journey = unacceptedUsJourney(order.status, row.created_at);
   } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',

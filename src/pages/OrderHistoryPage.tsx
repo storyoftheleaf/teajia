@@ -78,6 +78,7 @@ export default function OrderHistoryPage() {
             // Same derived stage the detail page reads, so a customer moving
             // between the two never sees the order described two ways.
             const journey = normalizeJourney(order.journey);
+            const refundLabel = refundProgress(order, journey);
             const estimate = order.quote_before_payment === true;
             const amount = formatOrderAmount(order.total_amount_usd, order.currency, rates);
             const offersPayment = !estimate && offersOrderPayment(order.status, journey, order.payment);
@@ -96,7 +97,7 @@ export default function OrderHistoryPage() {
                         filing. The row shows the customer's stage instead, and
                         shows nothing at all when there is no stage to show. */}
                     <OrderJourneyStatus journey={journey} variant="inline" />
-                    {refundProgress(order) && <span className="text-ui-12 text-tea-text-sec">{refundProgress(order)}</span>}
+                    {refundLabel && <span className="text-ui-12 text-tea-text-sec">{refundLabel}</span>}
                   </div>
                   <p className="text-ui-12 text-tea-text-sec mt-1">
                     {formatDate(order.created_at)}

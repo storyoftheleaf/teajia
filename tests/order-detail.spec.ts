@@ -124,6 +124,27 @@ test('zero shipping is displayed explicitly and email is the inquiry fallback', 
   await expect(page.getByRole('link', { name: 'Ask about this order by email' })).toHaveAttribute('href', /mailto:orders@store\.test/);
 });
 
+test('a cancelled US request shows one status and no balance or future shipping charge', async ({ page }) => {
+  const cancelled = {
+    status: 'Void', quote_before_payment: true, payment: null, shipping_quote_status: 'requested',
+    journey: { stage: 'closed', label: 'Order cancelled', detail: 'Nothing is due. Write to us if this was a mistake.' },
+  };
+  await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [{ ...history.orders[0], ...cancelled }] } }));
+  await page.route('**/api/me/orders/inv-a', route => route.fulfill({ json: {
+    ...detail, ...cancelled, payment_date: null, fulfilled_at: null, shipping_amount_usd: 0, total_amount_usd: 13,
+  } }));
+  await page.goto('/account/orders');
+  const row = page.getByRole('button', { name: /A-001, Order cancelled/ });
+  await expect(row).toBeVisible();
+  await expect(row.getByText(/cancelled/i)).toHaveCount(1);
+  await row.click();
+  await expect(page.getByTestId('order-journey-label')).toHaveText('Order cancelled');
+  await expect(page.getByTestId('order-journey-detail')).toContainText('Nothing is due');
+  await expect(page.getByText(/cancelled/i)).toHaveCount(1);
+  await expect(page.getByText(/charged separately|balance|awaiting payment/i)).toHaveCount(0);
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+});
+
 test('a US request in order history shows only an estimate until the shop accepts the quote', async ({ page }) => {
   let accepted = false;
   await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [{

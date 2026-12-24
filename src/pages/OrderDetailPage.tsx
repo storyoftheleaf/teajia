@@ -110,6 +110,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
 
   const isMissing = order === null;
   const journey = normalizeJourney(order?.journey);
+  const refundLabel = refundProgress(order, journey);
   const askChannel = (message: string) => resolveContactChannels({
     whatsappNumber: order?.contact.whatsapp, email: order?.contact.email, subject: `Question about order ${order?.invoice_number ?? ''}`, message,
   });
@@ -247,7 +248,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
               absence the customer cannot act on. The payment controls sit inside
               the stage rather than beside it, so an order waiting for payment
               carries the way to pay directly under the line that says so. */}
-          <>{refundProgress(order) && <p role="status" className="text-ui-14 text-tea-text">{refundProgress(order)}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}</>
+          {refundLabel && <p role="status" className="text-ui-14 text-tea-text">{refundLabel}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}
           {/* The buyer's one word on a sent order, beside the state it answers. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
           <OrderJourneyStatus journey={journey} aside={journey?.stage === 'sent' ? (
             <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>

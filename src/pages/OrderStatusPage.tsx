@@ -143,7 +143,6 @@ const OrderStatusPage: React.FC = () => {
   const requested = showingAgreedItems ? orderDisplayItems({ items_json: inquiry?.items_json }) : [];
   const unchanged = showingAgreedItems && matchesOrderRequest(requested, agreedItems);
   const items = unchanged ? requested : agreedItems;
-  const refundLabel = refundProgress(inquiry?.order);
   // The stage the worker derived from the order itself, replacing the four
   // fixed words this page used to read off a column Adrian sets by hand in a
   // different place from where he works the order.
@@ -153,6 +152,7 @@ const OrderStatusPage: React.FC = () => {
     : inquiry?.order?.shipping_status === 'shipped'
       ? { stage: 'sent' as const, label: 'Shipped', detail: derivedJourney?.detail ?? null, at: inquiry.order.shipped_at ?? derivedJourney?.at ?? null }
       : derivedJourney;
+  const refundLabel = refundProgress(inquiry?.order, journey);
   // Two gates, and both must open. The balance rules from round two decide
   // whether there is anything to settle; the stage decides whether settling it
   // is still a thing this order can do at all.
@@ -265,7 +265,7 @@ const OrderStatusPage: React.FC = () => {
             </section>
           )}
 
-          {!quoteBeforePayment && inquiry.order?.shipping_quote_status === 'requested' && !journey?.detail?.includes('Shipping is quoted and charged separately later.') && <p role="status" className="text-ui-13 text-tea-text-sec my-3">Shipping is quoted and charged separately later.</p>}
+          {!quoteBeforePayment && inquiry.order?.status !== 'Void' && inquiry.order?.shipping_quote_status === 'requested' && !journey?.detail?.includes('Shipping is quoted and charged separately later.') && <p role="status" className="text-ui-13 text-tea-text-sec my-3">Shipping is quoted and charged separately later.</p>}
           {(inquiry.order?.shipping_destination || inquiry.shipping_destination) && <p className="text-ui-13 text-tea-text-sec break-words">Delivery: {inquiry.order?.shipping_destination || inquiry.shipping_destination}</p>}
           {(inquiry.order?.tracking_number || inquiry.tracking_number) && <p className="text-ui-13 text-tea-text-sec break-words">Tracking: {inquiry.order?.tracking_number || inquiry.tracking_number}</p>}
 
