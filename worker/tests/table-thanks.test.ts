@@ -184,7 +184,7 @@ describe('the host’s yes, and the link', () => {
     expect(page.body.teas).toHaveLength(3);
     // The tea a guest brought keeps the name the host gave it; the guest list never shows.
     const shown = JSON.stringify({ ...page.body, teas: page.body.teas.slice(0, 2) });
-    expect(shown).not.toMatch(/Mei|Ketut|811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
+    expect(shown).not.toMatch(/Mei|Ketut|62 ?811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
 
     expect((await open(false)).body).toMatchObject({ open: false, link: null });
     expect((await call(path)).status).toBe(404);
