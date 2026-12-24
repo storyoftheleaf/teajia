@@ -224,6 +224,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       variant="sheet"
+      clearBottomNav={false}
       title={<>Edit invoice {invoice?.invoice_number}</>}
       className="sm:!max-w-2xl"
     >

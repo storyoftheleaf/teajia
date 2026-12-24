@@ -76,9 +76,23 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
+      if (e.key !== 'Tab' || e.defaultPrevented) return;
       const focusable = focusableNow();
-      if (!focusable.length) return;
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      // WebKit can skip every button in a confirmation and tab to a field
+      // behind the dialog. Leave native traversal intact for mixed forms.
+      if (container.getAttribute('role') === 'dialog' && focusable.every(el => el.tagName === 'BUTTON')) {
+        const buttons = focusable.filter(el => el.tabIndex >= 0 && el.getClientRects().length && !el.matches(':disabled'));
+        e.preventDefault();
+        if (!buttons.length) return;
+        const index = buttons.findIndex(el => el === document.activeElement);
+        const next = e.shiftKey ? (index <= 0 ? buttons.length - 1 : index - 1) : (index + 1) % buttons.length;
+        buttons[next].focus();
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (e.shiftKey) {

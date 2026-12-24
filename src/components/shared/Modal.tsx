@@ -24,7 +24,7 @@ interface ModalProps {
   initialFocus?: 'first' | 'container' | string;
   /** Disable closing on backdrop click (use for destructive confirms). */
   disableBackdropClose?: boolean;
-  /** Keep a centered dialog or sheet above the mobile bottom navigation. */
+  /** On phones, dialogs and sheets clear the bar by default. Opt out for content with its own clearance. */
   clearBottomNav?: boolean;
   /** Extra classes for the dialog panel. */
   className?: string;
@@ -64,7 +64,7 @@ export const Modal: React.FC<ModalProps> = ({
   hideClose = false,
   initialFocus = 'first',
   disableBackdropClose = false,
-  clearBottomNav = false,
+  clearBottomNav,
   className = '',
   headerActions,
   children,
@@ -95,6 +95,10 @@ export const Modal: React.FC<ModalProps> = ({
 
   // Close X position: top-right for centered modals, top-left for sheets/panels.
   const closeOnLeft = variant !== 'center';
+  // The bar sits above z-modal. Keep the entire scroll area inside the space
+  // above it, including when the viewport shrinks in landscape or for a keyboard.
+  const aboveNav = variant !== 'panel' && clearBottomNav !== false;
+  const heightLimit = !aboveNav ? '' : clearBottomNav ? '!max-h-full' : 'max-lg:!max-h-full';
 
   const closeButton = !hideClose && (
     <button
@@ -129,7 +133,7 @@ export const Modal: React.FC<ModalProps> = ({
       aria-labelledby={title ? titleId : undefined}
       aria-label={!title ? ariaLabel : undefined}
       tabIndex={initialFocus === 'container' ? -1 : undefined}
-      className={`${VARIANT_PANEL[variant]} ${clearBottomNav ? '!max-h-full' : ''} ${className}`}
+      className={`${VARIANT_PANEL[variant]} ${heightLimit} ${className}`}
       onClick={(e) => e.stopPropagation()}
     >
       {header}
@@ -146,7 +150,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   return createPortal(
     <div
-      className={`fixed inset-x-0 top-0 ${clearBottomNav ? 'bottom-nav' : 'bottom-0'} z-modal bg-tea-overlay animate-[fadeIn_0.2s_ease-out] ${VARIANT_BACKDROP[variant]}`}
+      className={`fixed inset-x-0 top-0 ${aboveNav ? 'bottom-nav' : 'bottom-0'} z-modal bg-tea-overlay animate-[fadeIn_0.2s_ease-out] ${VARIANT_BACKDROP[variant]}`}
       onClick={disableBackdropClose ? undefined : onClose}
     >
       {dialog}
