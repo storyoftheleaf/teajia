@@ -109,6 +109,11 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
 
   const waitingCount = pendingCount + (newInquiryCount ?? 0);
   const countUnavailable = inquiryAccountReady && inquiryCountQuery.isError;
+  // Keep the retry target intact. On a narrow phone the tabs can use some
+  // of the side padding and, if necessary, wrap beside the retry button.
+  const tabSpace = countUnavailable
+    ? 'max-sm:-mr-4 max-[360px]:-ml-2 max-[360px]:[&>[role=group]]:gap-x-1'
+    : waitingCount > 0 && claimsPendingCount > 0 ? 'max-[360px]:-mx-2' : '';
   const tabs: { id: ActivityTab; label: string; count?: React.ReactNode }[] = [
     {
       id: 'waiting',
@@ -134,7 +139,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
             <div ref={setHeadSlot} className="ml-auto flex max-w-full lg:hidden" />
             <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
-          <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
+          <div className={`flex items-center border-b border-tea-border sm:gap-x-2 [&>[role=group]]:gap-y-1 ${tabSpace}`}>
             <CapsTabs compact ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
             {countUnavailable && (
               <Button

@@ -261,6 +261,38 @@ test.describe('Your Table as a page, open', () => {
     await noSideScroll(page);
   });
 
+  test('the table switcher shows each location once and keeps long names inside the button', async ({ page, browserName }) => {
+    const longName = 'SnowMountain'.repeat(6);
+    const longPlace = 'Highlands'.repeat(7).toLowerCase();
+    const memberships = [
+      ...MEMBERSHIPS,
+      { ...MEMBERSHIPS[1], account_id: 'third', account_name: longName, role: 'staff', slug: 'tokyo' },
+      { ...MEMBERSHIPS[1], account_id: 'fourth', account_name: 'Hilltop', role: 'viewer', slug: longPlace },
+    ];
+    await prepare(page, SIZES[0], { memberships });
+    await page.goto('/account/tea-houses');
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    const third = page.getByRole('button', { name: new RegExp('^' + longName) });
+    const fourth = page.getByRole('button', { name: /^Hilltop/ });
+    await expect(second).toHaveAccessibleName(/^Second Table member USD$/i);
+    await expect(third).toHaveAccessibleName(new RegExp('^' + longName + ' staff Japan · JPY$', 'i'));
+    await expect(fourth).toHaveAccessibleName(new RegExp('^Hilltop ' + longPlace + ' · USD$', 'i'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const size of [{ width: 320, height: 640 }, ...SIZES]) {
+      await page.setViewportSize(size);
+      await page.getByPlaceholder(/search locations/i).press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect(second).toBeFocused();
+      const name = (await second.getByText('Second Table', { exact: true }).boundingBox())!;
+      const currency = (await second.getByText('USD', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - currency.y - currency.height / 2)).toBeLessThan(1);
+      for (const button of [second, third, fourth]) {
+        expect(await button.evaluate(row => row.scrollWidth <= row.clientWidth)).toBe(true);
+      }
+      await noSideScroll(page);
+    }
+  });
+
   test('the switcher does not report a failed search before a member has more tables', async ({ page }) => {
     await prepare(page, SIZES[0], { memberships: [] });
     await page.goto('/account/tea-houses');

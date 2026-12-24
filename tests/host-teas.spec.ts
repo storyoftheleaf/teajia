@@ -134,6 +134,47 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await noSideScroll(page);
 });
 
+test('a slow tea save leaves the next name intact and never reopens a closed picker', async ({ page }) => {
+  const saves: unknown[] = [];
+  await openTeas(page, tableState(), saves);
+  const add = page.getByRole('button', { name: 'Add a tea', exact: true });
+  await add.click();
+  const list = page.getByRole('dialog', { name: 'Teas for the table' });
+  const field = list.getByRole('searchbox', { name: 'Search teas' });
+  for (const [name, next] of [['Spring Jade', 'Silver mist'], ['Silver mist', '']]) {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/me/tables/t-ana/teas', async route => {
+      await held;
+      await route.fallback();
+    }, { times: 1 });
+    try {
+      await field.fill(name);
+      await list.getByRole('button', { name: 'Add “' + name + '” as written' }).click();
+      await expect(list.getByRole('status').filter({ hasText: 'Saving' })).toBeVisible();
+      if (next) {
+        await field.fill(next);
+        await expect(page).toHaveURL(url => url.searchParams.get('host_tea_q') === next);
+      } else {
+        await page.goBack();
+        await expect(list).toHaveCount(0);
+      }
+    } finally {
+      release();
+    }
+    await expect(teaNames(page).last()).toContainText(name);
+    if (next) {
+      await expect(list.getByRole('status').filter({ hasText: 'Added' })).toContainText(name);
+      await expect(field).toHaveValue(next);
+      await expect(page).toHaveURL(url => url.searchParams.get('host_tea_q') === next);
+    } else {
+      await expect(list).toHaveCount(0);
+      await expect(page).toHaveURL(url => !url.searchParams.has('host_tea'));
+    }
+  }
+  expect(saves).toHaveLength(2);
+});
+
 test('where a tea is from and its photograph are optional, and the photograph opens in the photo editor first', async ({ page }) => {
   const saves: unknown[] = [];
   const state = tableState();

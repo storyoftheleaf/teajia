@@ -56,7 +56,9 @@ export function YourWordsView() {
       return pieces.length > 0 && (!words || tea.name.toLowerCase().includes(words) || pieces.some(piece => piece.text.toLowerCase().includes(words)));
     });
   }, [teas, tab, search]);
-  const tea = listed.find(item => item.id === teaParam) ?? listed[0];
+  // A filter can hide the open tea. Never substitute another tea's notes or
+  // point the writing tools at it while the address names the original.
+  const tea = teaParam ? teas?.find(item => item.id === teaParam) : listed[0];
   const leave = useAdminBack('/admin/stock');
   const backToList = useAdminBack('/admin/stock/words');
 
@@ -117,9 +119,17 @@ export function YourWordsView() {
     setSought(null);
   }, [sought, tea]);
 
-  const pieces = tea?.pieces.filter(tab.has) ?? [];
+  const pieces = tea && listed.includes(tea) ? tea.pieces.filter(tab.has) : [];
+  const emptyTea = search.trim() ? 'No matching entries for this tea.' : {
+    all: 'No entries for this tea.',
+    highlighted: 'No highlights for this tea yet.',
+    unused: 'No unused entries for this tea.',
+    practical: 'No practical notes for this tea.',
+  }[tab.id];
+  const unavailable = read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : null;
+  const retry = read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>;
   const anyPractical = teas?.some(item => item.pieces.some(piece => piece.practical));
-  const tabs = <CapsTabs ariaLabel="Which words" active={tab.id} onChange={id => setShow(id === 'all' ? null : id)}
+  const tabs = <CapsTabs compact ariaLabel="Which words" active={tab.id} onChange={id => setShow(id === 'all' ? null : id)}
     tabs={TABS.filter(({ id }) => id !== 'practical' || anyPractical || tab.id === id).map(({ id, label }) => ({ id, label }))} />;
 
   return <div className="your-words h-full" data-open={teaParam ? true : undefined}>
@@ -137,8 +147,9 @@ export function YourWordsView() {
           {item.pieces.some(isUnused) && <span className="your-words__dot" role="img" aria-label="Words not used yet" title="Words not used yet" />}
         </button>
       </li>)}</ul>
-      {!listed.length && <p className="your-words__none">{read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : search ? 'No words match.' : tab.empty}
-        {read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>}</p>}
+      {!listed.length && <p className="your-words__none" role="status">
+        {unavailable ?? (search.trim() ? 'No words match.' : tab.empty)}{retry}
+      </p>}
     </section>
 
     <div className="your-words__read" ref={reading}>
@@ -146,9 +157,12 @@ export function YourWordsView() {
         <button type="button" className="your-words__back your-words__back--tea tap-target" aria-label="Back to your teas" onClick={backToList}><ChevronLeft size={20} aria-hidden="true" /></button>
         {tabs}
       </div>
+      {!tea && teaParam && <p className={`your-words__none ${listed.length ? '' : 'md:hidden'}`} role="status">
+        {unavailable ?? 'No notes are available for this tea.'}{retry}
+      </p>}
       {tea && <article className="your-words__body">
         <h1>{tea.productId ? <Link to={`/admin/stock?panel=${encodeURIComponent(tea.productId)}`}>{tea.name}</Link> : tea.name}</h1>
-        <p className="your-words__count">{pieces.length === 1 ? '1 piece of your words' : `${pieces.length} pieces of your words`}</p>
+        <p className="your-words__count" role="status">{!pieces.length ? emptyTea : pieces.length === 1 ? '1 entry' : `${pieces.length} entries`}</p>
         {pieces.map(piece => <section key={piece.id} id={`words-${piece.id}`}>
           <div className="your-words__meta">
             <span>{[piece.at && noteDay(piece.at), HOW[piece.how]].filter(Boolean).join(' · ')}</span>

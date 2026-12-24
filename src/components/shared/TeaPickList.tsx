@@ -144,6 +144,7 @@ export const TeaPickList: React.FC<TeaPickListProps> = ({ teas, param, amounts, 
   const [typeParam, setType] = useStepParam(`${param}_type`);
   const [sellerParam, setSeller] = useStepParam(`${param}_seller`);
   const [q, setQ] = useInputParam(`${param}_q`);
+  const searchInput = React.useRef<HTMLInputElement>(null);
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [allFaces, setAllFaces] = useState(false);
 
@@ -171,7 +172,10 @@ export const TeaPickList: React.FC<TeaPickListProps> = ({ teas, param, amounts, 
   const openType = (key: string | null) => setType(key, { refine: Boolean(typeParam && key), drop: [`${param}_q`] });
   const openSeller = (key: string | null) => { setAllFaces(false); setSeller(key, { refine: Boolean(sellerParam && key), drop: [`${param}_q`, `${param}_type`] }); };
   const showBy = (next: PickBy) => { rememberBy(next); setBy(next, { refine: true }); };
-  const clear = () => setQ('');
+  // A save can finish after the picker closes or the next name is underway.
+  const clear = () => {
+    if (searchInput.current?.value === q) setQ('');
+  };
 
   const hidden = by === 'seller' && !allFaces && sellers.length > FACES + 1
     ? sellers.filter((group, at) => at >= FACES && group.key !== seller?.key) : [];
@@ -190,7 +194,7 @@ export const TeaPickList: React.FC<TeaPickListProps> = ({ teas, param, amounts, 
         {hasTea && hasWare && <CapsTabs ariaLabel="Tea or teaware" tabs={WARE_TABS} active={ware ? 'ware' : 'tea'} onChange={next => setWare(next === 'ware' ? '1' : null)} />}
         <label className="tea-pick-search">
           <Search size={16} strokeWidth={1.5} aria-hidden />
-          <input type="search" value={q} onChange={event => setQ(event.target.value)} placeholder="Search" aria-label="Search teas" autoCapitalize="off" autoCorrect="off" />
+          <input ref={searchInput} type="search" value={q} onChange={event => setQ(event.target.value)} placeholder="Search" aria-label="Search teas" autoCapitalize="off" autoCorrect="off" />
         </label>
         {sellers.length > 0 && <CapsTabs ariaLabel="Show teas by" tabs={BY_TABS} active={by} onChange={showBy} />}
       </div>

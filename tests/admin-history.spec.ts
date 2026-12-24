@@ -84,6 +84,59 @@ test.describe('Manage search history', () => {
     await page.route('**/api/your-words', route => route.fulfill({ json: { teas: notes } }));
   });
 
+  test('word filters keep the selected tea and explain an empty result on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/admin/stock/words');
+    await page.getByRole('button', { name: /^Moonlight White/ }).click();
+    await expect(page.getByRole('heading', { name: 'Moonlight White' })).toBeVisible();
+    const filters = page.getByRole('group', { name: 'Which words' });
+    await page.evaluate(() => document.fonts.ready);
+    const rows = () => filters.getByRole('button').evaluateAll(items =>
+      items.map(button => Math.round(button.getBoundingClientRect().top)));
+    expect(new Set(await rows()).size).toBe(1);
+    await filters.getByRole('button', { name: 'Highlighted' }).click();
+    await expect(page.getByRole('heading', { name: 'Moonlight White' })).toBeVisible();
+    await expect(page.getByText('No highlights for this tea yet.')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByText('Orange blossom and honey')).toBeVisible();
+
+    // Only the other tea has a practical note. Opening that filter must not
+    // change which tea the writing tools will act on.
+    const longName = 'Moonlight'.repeat(10);
+    await page.route('**/api/your-words', route => route.fulfill({ json: { teas: [
+      { id: 'first', name: longName, pieces: [{ id: 'a', how: 'typed', text: 'First note', practical: false, marks: [] }] },
+      { id: 'other', name: 'Silver Needle', pieces: [{ id: 'b', how: 'typed', text: 'Different tea', practical: true, marks: [] }] },
+    ] } }));
+    await page.goto('/admin/stock/words?tea=first');
+    await expect(filters.getByRole('button', { name: 'Practical' })).toBeVisible();
+    const [a, b, c, d] = await rows();
+    expect(a).toBe(b);
+    expect(c).toBe(d);
+    expect(c).toBeGreaterThan(a);
+    await filters.getByRole('button', { name: 'Practical' }).click();
+    await expect(page.getByRole('heading', { name: longName })).toBeVisible();
+    await expect(page.getByText('No practical notes for this tea.')).toBeVisible();
+    await expect(page.getByText('Different tea')).not.toBeVisible();
+    await expect(page).toHaveURL(url => url.searchParams.get('tea') === 'first');
+    expect(await page.locator('.your-words__read').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+
+  test('a missing or interrupted words link can never open the first tea instead', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    let interrupted = true;
+    await page.route('**/api/your-words', route => interrupted
+      ? route.fulfill({ status: 503, json: { error: 'Synthetic read interruption' } })
+      : route.fallback());
+    await page.goto('/admin/stock/words?tea=gone');
+    const retry = page.getByRole('button', { name: 'Try again' });
+    await expect(retry).toBeVisible({ timeout: 15_000 });
+    interrupted = false;
+    await retry.click();
+    await expect(page.getByText('No notes are available for this tea.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Moonlight White' })).toHaveCount(0);
+    await expect(retry).toHaveCount(0);
+  });
+
   for (const [path, label, query] of [
     ['/admin/pour?kind=White', 'Find a tea', 'Moonlight White'],
     ['/admin/stock/walk?part=photos', 'Find the tea in your hand', 'Moonlight White'],

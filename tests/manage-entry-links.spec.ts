@@ -46,6 +46,7 @@ async function seedRecords(page: Page, role: 'owner' | 'staff' = 'owner', accoun
     { id: 'old', product_id: 'outside-current-stock', product_name: 'Unavailable tea', delta: -30, balance_after: 0 },
   ] } }));
   await page.route('**/api/sales/grants?**', route => route.fulfill({ json: [] }));
+  await page.route('**/api/admin/inquiries**', route => route.fulfill({ json: { inquiries: [] } }));
   await page.route('**/api/admin/events/pending-attendees', route => route.fulfill({ json: [] }));
 }
 
@@ -95,6 +96,31 @@ test('narrow sales rows keep the order status and wholesale quantities legible',
       return range.getClientRects().length;
     }), label).toBe(1);
   }
+});
+
+test('the Sales retry stays beside the tabs on a narrow phone and restores the count', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  let unavailable = true;
+  await page.route('**/api/admin/inquiries?status=new', route => unavailable
+    ? route.fulfill({ status: 503, json: { error: 'Temporarily unavailable' } })
+    : route.fulfill({ json: { inquiries: [{ id: 'new', account_id: 'acct-bali', status: 'new' }] } }));
+  await page.goto('/admin/activity?tab=orders');
+  const retry = page.getByRole('button', { name: 'Retry inquiry count' });
+  const sales = page.getByRole('group', { name: 'Sales', exact: true });
+  await expect(retry).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(retry).toBeInViewport({ ratio: 1 });
+  const tops = await sales.getByRole('button').evaluateAll(buttons => buttons.map(b => Math.round(b.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+  const groupBox = (await sales.boundingBox())!;
+  const retryBox = (await retry.boundingBox())!;
+  expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(retryBox.x + 1);
+  expect(Math.abs(groupBox.y + groupBox.height / 2 - retryBox.y - retryBox.height / 2)).toBeLessThan(2);
+  unavailable = false;
+  await retry.click();
+  await expect(sales.getByLabel('Waiting count 1')).toBeVisible();
+  await expect(retry).toHaveCount(0);
 });
 
 test('Sales keeps every typed character when searching orders and clears a missing match', async ({ page }) => {

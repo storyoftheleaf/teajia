@@ -678,6 +678,9 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const InactiveLocationCard: React.FC<{ membership: AccountMembership }> = ({ membership }) => {
     const isLoading = switchingTo === membership.account_id;
+    const place = getLocationFromSlug(membership.slug).trim();
+    const showPlace = place && place.toLowerCase() !== membership.account_name.trim().toLowerCase();
+    const displayCurrency = getCurrencyFromSlug(membership.slug);
     return (
       <button
         onClick={() => handleSwitchLocation(membership)}
@@ -687,18 +690,23 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-tea-text-sec group-hover:bg-tea-gold transition-colors shrink-0" />
-            <span className="font-display text-ui-15 text-tea-text-sec group-hover:text-tea-text transition-colors truncate">
-              {membership.account_name}
-            </span>
-            {membership.role !== 'viewer' && (
-              <span className="inline-flex px-2 py-0.5 rounded-full text-ui-9 uppercase tracking-caps bg-tea-elevated text-tea-text-sec shrink-0">
-                {membership.role}
+            <div className="min-w-0 flex-1 flex flex-wrap items-center gap-1">
+              <span className="font-display text-ui-15 text-tea-text-sec group-hover:text-tea-text transition-colors min-w-0 break-words">
+                {membership.account_name}
               </span>
-            )}
+              {membership.role !== 'viewer' && (
+                <span className="inline-flex px-2 py-0.5 rounded-full text-ui-9 uppercase tracking-caps bg-tea-elevated text-tea-text-sec shrink-0">
+                  {membership.role}
+                </span>
+              )}
+              {!showPlace && <span className="ml-auto text-ui-12 text-tea-text-sec">{displayCurrency}</span>}
+            </div>
           </div>
-          <span className="text-ui-12 text-tea-text-sec mt-1 block ml-4">
-            {getLocationFromSlug(membership.slug)} · {getCurrencyFromSlug(membership.slug)}
-          </span>
+          {showPlace && (
+            <span className="text-ui-12 text-tea-text-sec mt-1 block ml-4 break-words">
+              {place} · {displayCurrency}
+            </span>
+          )}
         </div>
         {isLoading ? (
           <Loader2 size={14} className="animate-spin text-tea-text-sec shrink-0 ml-2" />
