@@ -302,6 +302,47 @@ test('keeping a tea leaves its confirmation and collection action on one clear l
   }
 });
 
+test('a tea page keeps both save controls in reach with doubled text at 320 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  await page.goto('/shop/product/tea-1');
+  const keep = page.getByRole('group', { name: 'With this tea' }).getByRole('button', { name: 'Keep' });
+  await expect(keep).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await keep.press('Enter');
+  const note = page.getByRole('status').filter({ hasText: 'Kept for you' });
+  const action = note.getByRole('button', { name: 'Add to a collection' });
+  const dismiss = note.getByRole('button', { name: 'Dismiss notification' });
+  // Double just the text. A fixed notification can lose the end of a label
+  // without increasing the page's scroll width.
+  for (const label of [note.getByText('Kept for you', { exact: true }), action]) {
+    await label.evaluate(el => {
+      el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * 2 + 'px';
+      el.style.lineHeight = '1.35';
+    });
+  }
+  await expect(dismiss).toBeInViewport({ ratio: 0.99 });
+  const fits = await note.evaluate(el => {
+    const frame = el.getBoundingClientRect();
+    const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (nodes.nextNode()) {
+      if (!nodes.currentNode.textContent?.trim()) continue;
+      range.selectNodeContents(nodes.currentNode);
+      for (const r of Array.from(range.getClientRects())) {
+        if (r.left < Math.max(0, frame.left) - 1 || r.right > Math.min(innerWidth, frame.right) + 1) return false;
+      }
+    }
+    return true;
+  });
+  expect(fits).toBe(true);
+  await dismiss.click({ trial: true });
+  await action.press('Enter');
+  await expect(page.getByTestId('save-picker')).toBeVisible();
+});
+
 test('a long collection picker shows a failed add and the newly checked collection without searching', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await mockPublicShop(page);

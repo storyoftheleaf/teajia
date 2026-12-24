@@ -11,7 +11,8 @@ interface ToastProps {
 
 const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
   const { id, message, type, action } = toast;
-  // Keep the message, action and dismiss target together on a narrow phone.
+  // Reserve the dismiss target on the first line only. An enlarged action
+  // can then use the full next line without changing keyboard order.
   const actionableNote = type === 'note' && !!action;
 
   const bgColor = {
@@ -37,15 +38,15 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: 80, scale: 0.95 }}
       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-      className={`${bgColor} text-tea-bg rounded-md shadow-lg flex items-center ${actionableNote ? 'gap-1 pl-3' : 'gap-3 px-4 py-3'} min-w-[280px] max-w-[90vw] md:max-w-md`}
+      className={`${bgColor} text-tea-bg rounded-md shadow-lg ${actionableNote ? 'relative pl-3 before:float-right before:ml-1 before:h-tap before:min-w-tap' : 'flex items-center gap-3 px-4 py-3'} min-w-[280px] max-w-[90vw] md:max-w-md`}
       role="alert"
     >
       {!actionableNote && <div className="shrink-0">{icon}</div>}
-      <div className={`flex-1 font-medium ${actionableNote ? 'font-sans text-ui-13' : 'text-sm'}`}>{message}</div>
+      <div className={`font-medium ${actionableNote ? 'mr-1 inline-flex min-h-tap items-center align-middle font-sans text-ui-13' : 'flex-1 text-sm'}`}>{message}</div>
       {action && (
         <button type="button" onClick={action.onClick}
           className={actionableNote
-            ? 'btn-quiet underline decoration-tea-gold underline-offset-4'
+            ? 'btn-quiet max-w-full h-auto whitespace-normal align-middle underline decoration-tea-gold underline-offset-4'
             : 'tap-target shrink-0 text-ui-13 font-medium text-tea-gold underline-offset-4 hover:underline'}
         >
           {action.label}
@@ -53,7 +54,7 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
       )}
       <button
         onClick={() => onDismiss(id)}
-        className={actionableNote ? 'btn-icon' : 'shrink-0 hover:bg-tea-elevated/20 p-1 transition-colors'}
+        className={actionableNote ? 'btn-icon absolute right-0 top-0' : 'shrink-0 hover:bg-tea-elevated/20 p-1 transition-colors'}
         aria-label="Dismiss notification"
       >
         <Icons.Close className="w-4 h-4" />
