@@ -299,6 +299,19 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     expect(await page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(0);
     mkdirSync('test-results', { recursive: true });
     await page.screenshot({ path: 'test-results/invoice-added-to-open.png', animations: 'disabled' });
+    const send = page.getByRole('dialog', { name: 'Ready to send' });
+    await send.waitFor();
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
+    await send.getByRole('button', { name: 'Copy link' }).click();
+    const link = send.getByRole('textbox', { name: 'Private link to copy' });
+    await link.click();
+    expect(await link.inputValue()).toBe('https://teajia.com/i/7-abc');
+    expect(await link.evaluate((el: HTMLInputElement) => el.selectionEnd! - el.selectionStart!)).toBe('https://teajia.com/i/7-abc'.length);
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true }));
+    await send.getByRole('button', { name: 'Copy link' }).click();
+    await send.getByRole('button', { name: 'Link copied' }).waitFor();
+    expect(await link.count()).toBe(0);
+    expect(await page.evaluate(() => (window as any).quickInvoiceTest.updateCalls().length)).toBe(1);
   }, 20_000);
 
   it('takes a big amount in two taps on a phone, changes it from the row, and keeps it through Review and back', async () => {

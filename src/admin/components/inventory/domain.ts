@@ -1,6 +1,7 @@
 import { hasProductName, isIncomingOnly, needsPublicationReview, publicationRefusal } from '../../../lib/productPublication';
 import { retailValueFor } from '../../lib/inventoryMetrics';
 import type { InventoryPurpose, Product } from '../../types';
+import { isStoredTeaType } from '../../../wisdom/vocabulary';
 import { isLowStock } from '../../../../shared/lowStock';
 
 export type TeaReadinessMissing =
@@ -22,6 +23,13 @@ export function effectivePurpose(product: PurposeFields): InventoryPurpose {
   if (product.isSample) return 'sample';
   if (product.isPersonal) return 'personal';
   return 'working';
+}
+
+/** A product can be offered in the picker only if it belongs on an invoice.
+ * The sales API still determines the permitted quantity and price at save. */
+export function isInvoiceProduct(product: Product): boolean {
+  return product.status === 'Active' && effectivePurpose(product) !== 'personal'
+    && (isStoredTeaType(product.type) || product.type === 'Teaware');
 }
 
 /** Identifies legacy ambiguity or a failed dual-write without changing the effective value. */

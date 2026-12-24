@@ -4,7 +4,7 @@ import type { Product } from './types';
 /** Routes whose content receives the admin shell's full product list.
  * Other screens own their queries (People, collections, tea pickers, etc.). */
 export function adminShellNeedsProducts(pathname: string, overlays: {
-  registry?: boolean; commandPalette?: boolean; createProduct?: boolean; importProducts?: boolean;
+  registry?: boolean; commandPalette?: boolean; createProduct?: boolean; importProducts?: boolean; quickInvoice?: boolean;
 } = {}): boolean {
   return /^\/admin\/(stock|inventory|capture|activity)\/?$/.test(pathname)
     || Object.values(overlays).some(Boolean);

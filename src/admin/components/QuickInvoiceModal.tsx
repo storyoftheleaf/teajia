@@ -5,7 +5,6 @@ import Fuse from 'fuse.js';
 import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
 import type { EligibleSalesProduct } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
-import { isStoredTeaType } from '../../wisdom/vocabulary';
 import { Currency, InvoiceDisplayItem, Product, ContactChannel, ContactEntry } from '../types';
 import { useRates } from '../hooks/useAdminData';
 import { formatCurrency, productToInventoryItem } from '../utils';
@@ -16,6 +15,9 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { payLinkWhatsAppHref } from './OrderPayLink';
 import { Button } from '../../components/shared/Button';
 import { parseShortCode } from '../../lib/shortCodes';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { useLinkCopy } from '../../hooks/useLinkCopy';
+import { ManualCopyLink } from '../../components/shared/ManualCopyLink';
 import { useStepParam } from '../../hooks/useStepParam';
 import { rateToUsd } from '../../lib/currency';
 import { CapsTabs } from '../../components/shared/CapsTabs';
@@ -33,7 +35,7 @@ import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './
 import { invoicePrefixOf } from './invoiceWords';
 import { nextInvoiceNumber } from '../../lib/invoiceEditApi';
 import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
-import { effectivePurpose } from './inventory/domain';
+import { isInvoiceProduct } from './inventory/domain';
 
 interface QuickLineItem {
   previousLineId?: string;
@@ -106,7 +108,7 @@ export function buildEligibleQuickInvoiceSuggestions(
   return eligibleRows.flatMap(eligibility => {
     const product = productsById.get(eligibility.product_id);
     // A Private tea is the owner's own cabinet and never goes on an invoice.
-    if (!product || product.status !== 'Active' || effectivePurpose(product) === 'personal' || (!isStoredTeaType(product.type) && product.type !== 'Teaware')) return [];
+    if (!product || !isInvoiceProduct(product)) return [];
     const physicalUnit = product.type === 'Teaware' ? 'unit' : 'g';
     if ((eligibility.quantity_unit ?? 'g') !== physicalUnit || !Number.isFinite(eligibility.available_quantity) || eligibility.available_quantity < 0) return [];
     const price = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
@@ -207,7 +209,8 @@ interface QuickInvoiceModalPrefill {
 
 interface QuickInvoiceModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  /** Parents using local state also need to close it. A URL-driven draft closes with qi. */
+  onClose?: () => void;
   onSuccess: () => void;
   products: Product[];
   showToast: (msg: string, type?: string) => void;
@@ -297,7 +300,10 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const savedInvoiceRef = useRef<SavedInvoice | null>(null);
   const [shareError, setShareError] = useState<string | null>(null);
   const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
-  const [linkCopied, setLinkCopied] = useState(false);
+  const { copy, copiedUrl, manualUrl, reset: resetCopy } = useLinkCopy();
+  const draftDialog = useFocusTrap(isOpen && !savedInvoice && !readyToSend, { visibleOnly: true });
+  const savedDialog = useFocusTrap(isOpen && !!savedInvoice && !readyToSend, { visibleOnly: true });
+  const sendDialog = useFocusTrap(isOpen && !!readyToSend, { visibleOnly: true });
   // The invoice's number: the next one for a new invoice, or the opened invoice's own.
   const [nextNumber, setNextNumber] = useState<string | null>(null);
   const [opened, setOpened] = useState<OpenableInvoice | null>(null);
@@ -373,6 +379,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     savedInvoiceRef.current = null;
+    setReadyToSend(null);
+    resetCopy();
     setSaving(false);
     setSavedInvoice(null);
     setCreationUnconfirmed(false);
@@ -604,11 +612,21 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     draftViewRevision.current += 1;
     setSearchParams(current => {
       const out = new URLSearchParams(current);
-      [...pickKeys('invoice'), 'invoice_page', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      [...pickKeys('invoice'), 'qi', 'invoice_page', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
       return out;
     // history: refine
     }, { replace: true });
-    onClose();
+    onClose?.();
+  };
+
+  const onDialogKey = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing || openSheet === '1') return;
+    event.stopPropagation();
+    if (customerPickerOpen && customerSuggestions.length && customerRef.current?.contains(event.target as Node)) {
+      setCustomerPickerOpen(false);
+      return;
+    }
+    if (!saving && !recoveringCreate && !openingInvoice) close();
   };
 
   const pickCustomer = (customer: any) => {
@@ -916,7 +934,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
   if (readyToSend) return (
     <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-tea-bg/80 p-4">
-      <div role="dialog" aria-modal="true" aria-label="Ready to send" data-testid="invoice-ready-to-send" className="w-full max-w-md rounded-xl border border-tea-border bg-tea-surface p-6 pb-nav-gap shadow-2xl">
+      <div ref={sendDialog} onKeyDown={onDialogKey} role="dialog" aria-modal="true" aria-label="Ready to send" data-testid="invoice-ready-to-send" className="w-full max-w-md max-h-full overflow-y-auto break-words rounded-xl border border-tea-border bg-tea-surface p-6 pb-nav-gap shadow-2xl">
         <p className="label-caps text-tea-gold">Invoice {readyToSend.number} saved</p>
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} mt-1 text-tea-text`}>
           Send it to {readyToSend.to}{readyToSend.totalUsd != null ? ` · $${readyToSend.totalUsd.toFixed(2)}` : ''}
@@ -941,18 +959,19 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <Button variant="quiet" type="button" onClick={() => { setReadyToSend(null); close(); }}>Done</Button>
           {readyToSend.url && (
-            <Button variant="quiet" type="button" onClick={() => {
-              void navigator.clipboard?.writeText(readyToSend.url ?? '').then(() => setLinkCopied(true)).catch(() => undefined);
-            }}>{linkCopied ? 'Link copied' : 'Copy link'}</Button>
+            <Button variant="quiet" type="button" onClick={() => { if (readyToSend.url) void copy(readyToSend.url); }}>
+              {copiedUrl === readyToSend.url ? 'Link copied' : 'Copy link'}
+            </Button>
           )}
         </div>
+        {manualUrl && manualUrl === readyToSend.url && <ManualCopyLink url={manualUrl} privateLink className="mt-3" />}
       </div>
     </div>
   );
 
   if (savedInvoice) return (
     <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-tea-bg/80 p-4">
-      <div role="dialog" aria-modal="true" aria-label="Invoice saved" className="w-full max-w-md rounded-xl border border-tea-border bg-tea-surface p-6 pb-nav-gap shadow-2xl">
+      <div ref={savedDialog} onKeyDown={onDialogKey} role="dialog" aria-modal="true" aria-label="Invoice saved" className="w-full max-w-md max-h-full overflow-y-auto break-words rounded-xl border border-tea-border bg-tea-surface p-6 pb-nav-gap shadow-2xl">
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Invoice {savedInvoice.invoiceNumber} was saved</h2>
         <p role={shareError ? 'alert' : 'status'} className="mt-3 text-ui-14 text-tea-text-sec">{shareError || (savedInvoice.share ? 'Ready to share. Retrying will share this invoice without creating another.' : 'Recovered after the page reloaded. You can find it in Orders.')}</p>
         <div className="mt-5 flex flex-wrap justify-end gap-3">
@@ -998,7 +1017,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
       onClick={e => { if (e.target === e.currentTarget) close(); }}
     >
-      <div role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : 'New invoice'} data-page={reviewing ? 'review' : 'teas'}
+      <div ref={draftDialog} onKeyDown={onDialogKey} role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : 'New invoice'} data-page={reviewing ? 'review' : 'teas'}
         className="surface-warm bg-tea-bg w-full max-w-xl lg:max-w-[1440px] shadow-2xl relative flex flex-col h-[100dvh] sm:h-[88vh] sm:rounded-xl sm:overflow-hidden lg:grid lg:h-[92vh] lg:w-[96vw] lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
 
         {/* Head: who it is for, and the number, which opens another invoice */}
