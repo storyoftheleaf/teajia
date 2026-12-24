@@ -9,6 +9,7 @@ import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { Button } from '../../../components/shared/Button';
 import { GroupHead, IndexRow, Settled, useIsWide } from '../IndexRow';
 import { groupStock, onHand } from '../inventory/phone/groupStock';
+import { SHELF_WALK_PATH } from '../inventory/walk/shelfWalk';
 import { StockCountBar } from '../inventory/stock/StockCount';
 import { NOTE } from '../sendType';
 import { ActionWord } from '../Sheet';
@@ -319,7 +320,8 @@ export const TodayList: React.FC<{
             <React.Fragment key={group.id}>
               <GroupHead label={group.label} count={group.id === 'count' ? toCount.length : group.rows.length}>
                 {group.id === 'count' && (
-                  <span className="flex items-center gap-3" data-testid="today-count-by">
+                  <span className="flex flex-wrap items-center gap-3" data-testid="today-count-by">
+                    <ActionWord data-testid="today-shelf-walk" onClick={() => navigate(SHELF_WALK_PATH)}>Walk the shelf</ActionWord>
                     {(Object.keys(COUNT_BY_WORD) as CountBy[]).map(by => (
                       <ActionWord key={by} aria-pressed={countBy === by} className={countBy === by ? 'text-tea-text underline decoration-tea-gold underline-offset-4' : 'text-tea-text-dim'} onClick={() => setCountBy(by)}>{COUNT_BY_WORD[by]}</ActionWord>
                     ))}

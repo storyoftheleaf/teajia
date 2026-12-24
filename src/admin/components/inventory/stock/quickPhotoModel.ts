@@ -1,4 +1,5 @@
 import type { Product } from '../../../types';
+import { api } from '../../../../lib/api';
 export type PhotoSlot = 'main' | '1' | '2';
 type PhotoProduct = Pick<Product, 'imageUrl' | 'additionalImages'>;
 export function firstPhotoSlot(product: PhotoProduct): PhotoSlot | null {
@@ -20,4 +21,10 @@ export function reorderPhotos(product: PhotoProduct, from: number, to: number): 
   const [moved] = photos.splice(from, 1);
   if (moved !== undefined) photos.splice(to, 0, moved);
   return { imageUrl: photos[0] ?? null, additionalImages: photos.slice(1) };
+}
+
+/** Uploads a framed product photo under its own new name, so the old picture stays whole if saving the tea fails. */
+export function uploadProductPhoto(file: File): Promise<string> {
+  const extension = file.name.split('.').pop()?.replace(/[^a-z0-9]/gi, '').toLowerCase() || 'jpg';
+  return api.uploadImage(file, { filename: `product-photo-${crypto.randomUUID()}.${extension}` });
 }
