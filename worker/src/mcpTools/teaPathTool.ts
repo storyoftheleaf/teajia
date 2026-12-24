@@ -151,6 +151,7 @@ const handler: ToolHandler = async (env, auth, args) => {
       quantityPurchased: product.quantity_purchased == null ? null : Number(product.quantity_purchased),
       type: product.type ?? null,
       inventoryPurpose: product.inventory_purpose ?? null,
+      isSample: !!product.is_sample,
       isPersonal: !!product.is_personal,
     } : null,
     wisdomEntry: productId && !teaware ? hasWisdomEntry(productId) : undefined,
@@ -211,7 +212,7 @@ const handler: ToolHandler = async (env, auth, args) => {
       ? { said: 'Rejected. Nothing more to do unless he changes his mind.' }
       : next
         ? { ...stopOf(next.id), step: next.id, said: HOW[next.id].say, tools: HOW[next.id].tools, open: `https://www.teajia.com${fill(HOW[next.id].screen, teaId, productId)}` }
-        : { said: 'All the way through: on the shop and buyable.' },
+        : { said: path.private ? 'All the way through: a private tea, never written up, priced or put on the shop.' : 'All the way through: on the shop and buyable.' },
     rules: 'Every write previews first; confirm only after Adrian says yes to the read-back. Freight is the boat rate unless he quotes air. Repeat back the code, total and place for any stock number he gives.',
   };
 };
@@ -221,7 +222,7 @@ export const teaPathTools: ToolModule = {
   defs: [{
     name: 'tea_path',
     scope: 'inventory:read',
-    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, the five stops Adrian knows (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; a bought tea or teaware skips Taste and pick) and every step inside them done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
+    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, the five stops Adrian knows (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; a bought tea or teaware skips Taste and pick) and every step inside them done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. A private tea stops at its cost: it has no write-up, price, photo, shop or entry step. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
     inputSchema: { type: 'object', properties: { tea: { type: 'string', description: 'V1T12, a Curate or Stock id, or the tea\'s name.' } }, required: ['tea'], additionalProperties: false },
   }],
   handlers: { tea_path: handler },

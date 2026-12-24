@@ -1,3 +1,4 @@
+import { effectivePurpose, type InventoryPurpose } from '../inventoryPurpose';
 import { entryHasBeenTasted, type SampleFacts, type TastingFacts } from './teaFacts';
 
 // One tea's path from the Library to a written-up, costed tea in Stock
@@ -25,6 +26,8 @@ export interface TeaPath {
   next: TeaPathStep | null;
   /** Rejected: the path stops at the decision. */
   passed: boolean;
+  /** A private tea: its path ends at its cost. */
+  private: boolean;
 }
 
 /** What a purchase of the tea has reached. */
@@ -53,8 +56,9 @@ export interface StockFacts {
    *  gives no price. Teaware is never asked it. */
   quantityPurchased?: number | null;
   type?: string | null;
-  /** Where the tea belongs. The older personal flag speaks only without it. */
-  inventoryPurpose?: string | null;
+  /** Where the tea belongs. The older flags speak only without it. */
+  inventoryPurpose?: InventoryPurpose | null;
+  isSample?: boolean | null;
   isPersonal?: boolean | null;
 }
 
@@ -82,6 +86,7 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
   }
   const passed = entry.decision === 'passed_on' && !bought && !inStock;
   steps.push({ id: 'decide', doneLabel: passed ? 'Rejected' : 'Chosen', todoLabel: 'Want it?', done: passed || entry.decision === 'selected' || bought || inStock });
+  const isPrivate = !!stock && effectivePurpose(stock) === 'personal';
   if (!passed) {
     steps.push({ id: 'stock', doneLabel: 'In Stock', todoLabel: 'Add to Stock', done: inStock });
     // A new Stock record starts at a zero nobody counted, so zero only counts
@@ -97,7 +102,7 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
     steps.push({ id: 'cost', doneLabel: 'Cost recorded', todoLabel: costKnown ? 'How much that cost bought' : 'What it cost', done: costKnown && weightKnown });
     // A private tea is his own cabinet, never sold (Adrian, 2026-12-16), so it is
     // never asked for writing, a price, a photo or a place on the site.
-    if (!stock || !isPrivate(stock)) {
+    if (!isPrivate) {
       // The tea is told through the schema before it is priced, photographed or
       // shown (Adrian, 2026-12-16: "You need to be using the structure"): its
       // composed Tea Wisdom entry comes straight after the write-up, not after the shop.
@@ -114,11 +119,7 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
       steps.push({ id: 'public', doneLabel: 'On the site', todoLabel: 'Put it on the site', done: inStock && isOnSite(stock!) });
     }
   }
-  return { steps, next: passed ? null : steps.find(step => !step.done) ?? null, passed };
-}
-
-function isPrivate(stock: StockFacts): boolean {
-  return stock.inventoryPurpose ? stock.inventoryPurpose === 'personal' : !!stock.isPersonal;
+  return { steps, next: passed ? null : steps.find(step => !step.done) ?? null, passed, private: isPrivate };
 }
 
 export function isOnSite(stock: StockFacts): boolean {

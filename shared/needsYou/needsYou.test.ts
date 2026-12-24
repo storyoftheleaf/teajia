@@ -56,6 +56,7 @@ describe('needsYou', () => {
     expect(groups([stockOnlyTea('mine', cabinet, false)])).toEqual({});
     expect(groups([stockOnlyTea('mine', { ...cabinet, costAmount: null }, false)])).toEqual({ cost: ['mine'] });
     expect(groups([stockOnlyTea('sold', { ...cabinet, inventoryPurpose: 'working', isPersonal: true }, false)])).toEqual({ writeup: ['sold'] });
+    expect(groups([stockOnlyTea('old', { ...cabinet, inventoryPurpose: null, isSample: true, isPersonal: true }, false)])).toEqual({ writeup: ['old'] });
   });
 
   it('never asks a sample to be weighed', () => {
