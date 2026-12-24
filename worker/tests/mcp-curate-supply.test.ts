@@ -65,7 +65,7 @@ describe('one sentence about Deep Forest lands where the app reads it', () => {
       price_amount: 100, price_currency: 'HKD', price_per_unit_grams: 100, storage: 'Hong Kong', year: 2008,
       description: 'A calm, smoky shou with the soft depth of Hong Kong storage.',
     });
-    expect(tea.description).not.toMatch(/Yee On/);
+    expect(tea.description).not.toMatch(/Yew Lane/);
     expect(JSON.parse(tea.tasting)).toEqual({ flavor: ['smoky'], feeling: ['calming'], finish: ['finish-dry'] });
   });
 

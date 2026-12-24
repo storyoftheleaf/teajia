@@ -41,7 +41,8 @@ async function shop() {
     vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => { asked.push(JSON.parse(String(init.body))); return Response.json({ stop_reason: stop, content: [{ type: 'text', text: JSON.stringify(answer) }] }); }));
     return asked;
   };
-  return { db, run, env, call, words, reader };
+  const sort = async (tea: string, ...note_ids: string[]) => (await call('POST', '/sort-tea', { tea, note_ids })).json();
+  return { db, run, env, call, words, reader, sort, note };
 }
 
 describe('your words', () => {
@@ -76,17 +77,114 @@ describe('your words', () => {
   });
 
   it('sets practical requests apart, once, and a choice by hand stands', async () => {
-    const { call, words, reader, env } = await shop();
+    const { call, words, reader, env, sort } = await shop();
     const asked = reader({ practical: [1] });
-    expect(await (await call('POST', '/sort')).json()).toEqual({ sorted: ['good', 'ask'], practical: ['ask'] });
+    expect(await sort('oolong', 'good', 'ask', 'theirs')).toEqual({ sorted: ['good', 'ask'], practical: ['ask'] });
     expect(asked[0].messages[0].content).not.toContain('Not his');
     expect((await words())[1].pieces.map(piece => piece.practical)).toEqual([false, true]);
     expect((await readWaitingTeaNotes(env as never, 'shop', 'adrian')).flatMap(tea => tea.notes.map(note => note.note_id))).toEqual(['good']);
     expect((await call('PUT', '/practical', { note_id: 'ask', practical: false })).status).toBe(200);
     expect((await call('PUT', '/practical', { note_id: 'theirs', practical: true })).status).toBe(404);
-    await call('POST', '/sort');
+    expect(await sort('oolong', 'good', 'ask')).toEqual({ sorted: [], practical: [] });
     expect(asked).toHaveLength(1);
     expect((await words())[1].pieces[1].practical).toBe(false);
+  });
+
+  it('refuses legacy and malformed selections without sending any words', async () => {
+    const { call, reader } = await shop();
+    const asked = reader({ practical: [] });
+    const selection = { tea: 'oolong', note_ids: ['good'] };
+    expect((await call('POST', '/sort')).status).toBe(404);
+    expect((await call('POST', '/sort', selection)).status).toBe(404);
+    for (const body of [
+      undefined, null, {}, { tea: 'oolong' }, { note_ids: ['good'] }, { ...selection, all: true },
+      ...['', ' ', 42, 'sample:', 'other:Unfiled'].map(tea => ({ ...selection, tea })),
+      ...[[], 'good', [null], [''], ['good', ' '], ['good', 'good'], ['good', 42], ['good', ...Array.from({ length: 100 }, (_, n) => String(n))]]
+        .map(note_ids => ({ ...selection, note_ids })),
+    ]) expect((await call('POST', '/sort-tea', body)).status).toBe(400);
+    expect(asked).toHaveLength(0);
+  });
+
+  it('sends just the chosen visible notes on one tea for the signed-in writer and shop', async () => {
+    const { db, run, note, reader, sort, words } = await shop();
+    const asked = reader({ practical: [] });
+    seedIdentity(db, { accountId: 'second', userId: 'adrian' });
+    for (const id of ['deleted', 'copy', 'second-shop', 'late']) note(id, 'oolong', id, '2026-12-19T10:00:00Z');
+    run("UPDATE notes SET source_type = 'manual' WHERE id = 'ask'");
+    run("UPDATE notes SET deleted = 1 WHERE id = 'deleted'");
+    run("UPDATE notes SET source_type = 'tasting' WHERE id = 'copy'");
+    run("UPDATE notes SET account_id = 'second' WHERE id = 'second-shop'");
+    note('blank', 'oolong', '   ', '2026-12-19T10:00:00Z');
+    note('duplicate', 'oolong', 'It does taste   very good.', '2026-12-12T10:00:00Z');
+    note('wrong-tea', 'shou', 'Quietly sweet', '2026-12-13T10:00:00Z');
+    note('loose', 'missing', 'Loose words', '2026-12-11T10:00:00Z');
+    expect((await words()).find(tea => tea.id === 'oolong')!.pieces.map(piece => piece.noteId)).toEqual(['late', 'good', 'ask']);
+    const excluded = ['gone', 'deleted', 'blank', 'copy', 'duplicate', 'theirs', 'wrong-tea', 'second-shop', 'loose'];
+    expect(await sort('oolong', ...excluded)).toEqual({ sorted: [], practical: [] });
+    expect(await sort('missing', 'loose')).toEqual({ sorted: [], practical: [] });
+    expect(asked).toHaveLength(0);
+    expect(await sort('oolong', 'ask', ...excluded)).toEqual({ sorted: ['ask'], practical: [] });
+    expect(asked).toHaveLength(1);
+    expect(JSON.parse(asked[0].messages[0].content)).toEqual([{ n: 0, note: 'Give me all the numbers of the other cakes' }]);
+    expect(db.sqlite.prepare('SELECT id FROM notes WHERE practical IS NOT NULL').all()).toEqual([{ id: 'ask' }]);
+  });
+
+  it('accepts 100 notes without filling the batch from the rest of the tea', async () => {
+    const { note, reader, sort } = await shop();
+    const asked = reader({ practical: [99] });
+    const ids = Array.from({ length: 100 }, (_, n) => 'manual-' + n);
+    ids.forEach(id => note(id, 'oolong', id, '2026-12-13T10:00:00Z'));
+    expect(await sort('oolong', ...ids)).toEqual({ sorted: ids, practical: [ids[99]] });
+    expect(asked).toHaveLength(1);
+    expect(JSON.parse(asked[0].messages[0].content)).toHaveLength(100);
+  });
+
+  it('sorts a sample by its visible id and follows it into Stock without accepting the old id', async () => {
+    const { run, reader, sort, words } = await shop();
+    const asked = reader({ practical: [0] });
+    run("INSERT INTO tea_compass_entries (id, account_id, user_id, name) VALUES ('bud', 'shop', 'adrian', 'Rain bud')");
+    run("UPDATE notes SET tea_key = NULL, compass_entry_id = 'bud' WHERE id IN ('good', 'ask')");
+    expect((await words()).find(tea => tea.sampleId === 'bud')!.id).toBe('sample:bud');
+    expect(await sort('sample:bud', 'good')).toEqual({ sorted: ['good'], practical: ['good'] });
+    run("UPDATE tea_compass_entries SET draft_product_id = 'shou' WHERE id = 'bud'");
+    expect((await words()).find(tea => tea.sampleId === 'bud')!.id).toBe('shou');
+    expect(await sort('sample:bud', 'ask')).toEqual({ sorted: [], practical: [] });
+    expect(asked).toHaveLength(1);
+    expect(await sort('shou', 'ask')).toEqual({ sorted: ['ask'], practical: ['ask'] });
+    expect(asked).toHaveLength(2);
+  });
+
+  it('keeps manual choices and discards stale results while the reader is working', async () => {
+    const { db, run, call, note, sort } = await shop();
+    note('edited', 'oolong', 'Earlier', '2026-12-13T10:00:00Z');
+    note('moved', 'oolong', 'Now elsewhere', '2026-12-12T10:00:00Z');
+    const during = vi.fn(async () => {
+      await call('PUT', '/practical', { note_id: 'good', practical: false });
+      run("UPDATE notes SET text = 'New words' WHERE id = 'edited'");
+      run("UPDATE notes SET tea_key = 'shou' WHERE id = 'moved'");
+      return Response.json({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ practical: [0, 1, 2, 3] }) }] });
+    });
+    vi.stubGlobal('fetch', during);
+    expect(await sort('oolong', 'good', 'ask', 'edited', 'moved')).toEqual({ sorted: ['ask'], practical: ['ask'] });
+    expect(during).toHaveBeenCalledOnce();
+    expect(db.sqlite.prepare('SELECT id, practical FROM notes WHERE practical IS NOT NULL ORDER BY id').all()).toEqual([
+      { id: 'ask', practical: 1 }, { id: 'good', practical: 0 },
+    ]);
+  });
+
+  it('keeps provider and permission checks and leaves notes untouched on a failed answer', async () => {
+    const { db, env, call, reader } = await shop();
+    const body = { tea: 'oolong', note_ids: ['good'] };
+    const asked = reader({ practical: [0] }, 'refusal');
+    seedIdentity(db, { accountId: 'shop', userId: 'visitor', role: 'staff', bundles: [] });
+    expect((await call('POST', '/sort-tea', body, 'visitor')).status).toBe(403);
+    expect((await call('POST', '/sort-tea', body)).status).toBe(502);
+    env.PROVIDER_LIMITER.limit = async () => ({ success: false });
+    expect((await call('POST', '/sort-tea', body)).status).toBe(429);
+    env.ANTHROPIC_API_KEY = '';
+    expect((await call('POST', '/sort-tea', body)).status).toBe(503);
+    expect(asked).toHaveLength(1);
+    expect(db.sqlite.prepare("SELECT practical FROM notes WHERE id = 'good'").get()).toEqual({ practical: null });
   });
 
   it('answers only with lines that are really there', async () => {

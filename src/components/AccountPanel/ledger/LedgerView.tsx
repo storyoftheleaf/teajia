@@ -44,6 +44,7 @@ import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
 import { YourPlace } from './YourPlace';
 import { LedgerCostAsks } from './LedgerCostAsks';
+import { RecordQuestionAsk } from './RecordQuestions';
 import { LedgerAsk, LedgerBlock, LedgerDoorGrid, LedgerDoors, LedgerGo, LedgerLine, LedgerRow, LedgerSection, LedgerSub, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
@@ -454,9 +455,18 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const shopWaits = isOwnerTier || shopWaiting.length > 0;
   const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits || shopAsks.length > 0;
 
+  // Small questions about the shop's records, for its owner.
+  const questions = needsYou.data?.questions ?? [];
+
   const needGroups = [
     forYou.length > 0 ? <div key="for-you" className="min-w-0"><LedgerSub>For you</LedgerSub><ul className="m-0 list-none p-0">{forYou}</ul></div> : null,
-    atTables.length > 0 ? <div key="tables" className="min-w-0" data-block="your-tables"><LedgerSub>At your tables</LedgerSub><ul className="m-0 list-none p-0">{atTables}</ul></div> : null,
+    atTables.length > 0 || questions.length > 0 ? (
+      <div key="tables" className="min-w-0">
+        {atTables.length > 0 && <div data-block="your-tables"><LedgerSub>At your tables</LedgerSub><ul className="m-0 list-none p-0">{atTables}</ul></div>}
+        {/* PLACEHOLDER label, Adrian to name. Under the tables, so it never takes a column and cuts the others short. */}
+        {questions.length > 0 && <div data-block="questions"><LedgerSub>To settle</LedgerSub><ul className="m-0 list-none p-0">{questions.map(asked => <RecordQuestionAsk key={asked.id} asked={asked} />)}</ul></div>}
+      </div>
+    ) : null,
     hasShopNeeds ? (
       <div key="shop" className="min-w-0">
         <LedgerSub>Your shop</LedgerSub>

@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { primaryNav } from './helpers/navigation';
 
@@ -233,6 +233,177 @@ test.describe('Your Table as a page, open', () => {
         const title = asks.nth(i).getByText(number, { exact: false });
         await expect(title).toBeVisible();
         expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+      await noSideScroll(page);
+    }
+  });
+
+  test('a question about a tea is answered in place, by a tap or in the owner\'s own words', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.route('**/api/me/questions/q1/answer', route => {
+      asked.answer = (route.request().postDataJSON() as { answer: string }).answer;
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: 'Answer: Xiniu Tang Gushu' }).click();
+    await row.getByRole('button', { name: '帕沙 Pasha' }).click();
+    await expect(row).toContainText('You said: 帕沙 Pasha');
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    const own = row.getByRole('textbox');
+    await expect(own).toHaveValue('');
+    await own.fill('The wrapper is gone');
+    await row.getByRole('button', { name: 'Save' }).click();
+    await expect(row).toContainText('You said: The wrapper is gone');
+
+    // Change should let the owner correct a saved sentence without retyping it.
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.reload();
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue('The wrapper is gone');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
+    const sentence = 'The wrapper is gone. The date on the paper inside the cake is 2008.';
+    await own.fill(sentence);
+    await own.press('Enter');
+    await expect(row).toContainText(sentence);
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue(sentence);
+    expect(await own.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await own.clear();
+    await expect(own).toHaveValue('');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('a late answer keeps the other draft open and a failed answer can be retried after Back', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const first = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    const second = { ...first, id: 'q2', about: 'Quiet Oolong', question: 'Is the wrapper still there?', options: [] };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [first, second] } }));
+    const saves: Route[] = [];
+    await page.route('**/api/me/questions/q1/answer', route => { saves.push(route); });
+    await page.goto('/account');
+    const rows = page.getByTestId('ledger-ask-question');
+    const one = rows.filter({ hasText: first.about });
+    const two = rows.filter({ hasText: second.about });
+    await one.getByRole('button', { name: /^Answer:/ }).click();
+    await one.getByRole('textbox').fill('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(1);
+    await two.getByRole('button', { name: /^Answer:/ }).click();
+    await two.getByRole('textbox').fill('Still on the cake');
+    await saves[0].fulfill({ status: 503, json: { error: 'Unavailable' } });
+
+    await page.goBack();
+    await expect(one.getByRole('alert')).toBeVisible();
+    await expect(one.getByRole('textbox')).toHaveValue('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(2);
+    await page.goForward();
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    first.answer = saves[1].request().postDataJSON().answer;
+    await saves[1].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The wrapper is gone');
+    await expect(page).toHaveURL(/question=q2$/);
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    await page.goBack();
+    await one.getByRole('textbox').fill('The label is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(3);
+    await one.getByRole('textbox').fill('Only the label is gone');
+    first.answer = saves[2].request().postDataJSON().answer;
+    await saves[2].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The label is gone');
+    await expect(one.getByRole('textbox')).toHaveValue('Only the label is gone');
+    await expect(one.getByRole('button', { name: 'Save' })).toBeEnabled();
+  });
+
+  test('long wrapper codes and full-length options stay inside a narrow question', async ({ page }) => {
+    await prepare(page, { width: 320, height: 780 });
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu · Spring 2008', question: 'Does the wrapper say ' + 'XiniuTangGushu'.repeat(3) + '?',
+      why: 'Compare the label with ' + 'XiniuTangGushu'.repeat(4), options: ['帕沙易武'.repeat(6)], answer: null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: /^Answer:/ }).click();
+    await expect(row.getByRole('button', { name: asked.options[0] })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // The year distinguishes two lots. An owner must see it before choosing an answer.
+    const name = row.getByText(asked.about, { exact: true });
+    await expect(name).toBeVisible();
+    expect(await name.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await row.locator('form, form p, form button').evaluateAll(elements =>
+      elements.every(element => element.scrollWidth <= element.clientWidth))).toBe(true);
+    await noSideScroll(page);
+  });
+
+  test('the table switcher keeps every typed character and restores locations on clear', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    await page.goto('/account/tea-houses');
+    const search = page.getByPlaceholder(/search locations/i);
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    await expect(second).toBeVisible();
+    const history = await page.evaluate(() => window.history.length);
+    await search.pressSequentially('Second Table');
+    await expect(search).toHaveValue('Second Table');
+    await expect(page).toHaveURL(url => url.searchParams.get('q') === 'Second Table');
+    await expect(second).toBeVisible();
+
+    await search.pressSequentially(' missing');
+    await expect(page.getByText('No locations match "Second Table missing"')).toBeVisible();
+    await expect(second).toHaveCount(0);
+    await search.clear();
+    await expect(page).toHaveURL(url => !url.searchParams.has('q'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await expect(second).toBeVisible();
+    expect(await page.evaluate(() => window.history.length)).toBe(history);
+    await noSideScroll(page);
+  });
+
+  test('the table switcher shows each location once and keeps long names inside the button', async ({ page, browserName }) => {
+    const longName = 'SnowMountain'.repeat(6);
+    const longPlace = 'Highlands'.repeat(7).toLowerCase();
+    const memberships = [
+      ...MEMBERSHIPS,
+      { ...MEMBERSHIPS[1], account_id: 'third', account_name: longName, role: 'staff', slug: 'tokyo' },
+      { ...MEMBERSHIPS[1], account_id: 'fourth', account_name: 'Hilltop', role: 'viewer', slug: longPlace },
+    ];
+    await prepare(page, SIZES[0], { memberships });
+    await page.goto('/account/tea-houses');
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    const third = page.getByRole('button', { name: new RegExp('^' + longName) });
+    const fourth = page.getByRole('button', { name: /^Hilltop/ });
+    await expect(second).toHaveAccessibleName(/^Second Table member USD$/i);
+    await expect(third).toHaveAccessibleName(new RegExp('^' + longName + ' staff Japan · JPY$', 'i'));
+    await expect(fourth).toHaveAccessibleName(new RegExp('^Hilltop ' + longPlace + ' · USD$', 'i'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const narrow = { width: 320, height: 640 };
+    for (const size of [narrow, ...SIZES, { ...narrow, fallback: true }]) {
+      // Check a wide system font as well. Even the site font has different widths on Linux.
+      if ('fallback' in size) {
+        await page.addStyleTag({ content: '[data-testid="your-table-page"] button span { font-family: Verdana, system-ui, sans-serif !important; }' });
+      }
+      await page.setViewportSize(size);
+      await page.getByPlaceholder(/search locations/i).press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect(second).toBeFocused();
+      const name = (await second.getByText('Second Table', { exact: true }).boundingBox())!;
+      const role = (await second.getByText('member', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - role.y - role.height / 2)).toBeLessThan(1);
+      const currency = (await second.getByText('USD', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - currency.y - currency.height / 2)).toBeLessThan(1);
+      for (const button of [second, third, fourth]) {
+        expect(await button.evaluate(row => row.scrollWidth <= row.clientWidth)).toBe(true);
       }
       await noSideScroll(page);
     }

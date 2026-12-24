@@ -94,7 +94,9 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await expect(list.getByTestId('tea-pick-row')).toHaveCount(2);
   await expect(list).not.toContainText(/\$|left/i);
   const field = list.getByRole('searchbox', { name: 'Search teas' });
-  await field.fill('shoulder');
+  await field.pressSequentially('shoulder');
+  await expect(field).toHaveValue('shoulder');
+  await expect(page).toHaveURL(url => url.searchParams.get('host_tea_q') === 'shoulder');
   await expect(list.getByTestId('tea-pick-row')).toHaveCount(1);
   await expect(list.getByTestId('tea-pick-row')).toContainText('Your Tea Chest');
   await noSideScroll(page);
@@ -106,10 +108,12 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await list.getByRole('button', { name: 'Add Shoulder of the mountain oolong' }).click();
   await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Shoulder of the mountain oolong']);
 
-  await field.fill('Spring green from Mei');
+  await field.pressSequentially('Spring green from Mei');
+  await expect(field).toHaveValue('Spring green from Mei');
   await list.getByRole('button', { name: 'Add “Spring green from Mei” as written' }).click();
   await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Shoulder of the mountain oolong', '3. Spring green from Mei']);
   await expect(field).toHaveValue('');
+  await expect(page).toHaveURL(url => !url.searchParams.has('host_tea_q'));
   await list.getByRole('button', { name: 'Done' }).click();
   await expect(list).toHaveCount(0);
   expect(saves.at(-1)).toEqual([
@@ -128,6 +132,47 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await page.reload();
   await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Spring green from Mei']);
   await noSideScroll(page);
+});
+
+test('a slow tea save leaves the next name intact and never reopens a closed picker', async ({ page }) => {
+  const saves: unknown[] = [];
+  await openTeas(page, tableState(), saves);
+  const add = page.getByRole('button', { name: 'Add a tea', exact: true });
+  await add.click();
+  const list = page.getByRole('dialog', { name: 'Teas for the table' });
+  const field = list.getByRole('searchbox', { name: 'Search teas' });
+  for (const [name, next] of [['Spring Jade', 'Silver mist'], ['Silver mist', '']]) {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/me/tables/t-ana/teas', async route => {
+      await held;
+      await route.fallback();
+    }, { times: 1 });
+    try {
+      await field.fill(name);
+      await list.getByRole('button', { name: 'Add “' + name + '” as written' }).click();
+      await expect(list.getByRole('status').filter({ hasText: 'Saving' })).toBeVisible();
+      if (next) {
+        await field.fill(next);
+        await expect(page).toHaveURL(url => url.searchParams.get('host_tea_q') === next);
+      } else {
+        await page.goBack();
+        await expect(list).toHaveCount(0);
+      }
+    } finally {
+      release();
+    }
+    await expect(teaNames(page).last()).toContainText(name);
+    if (next) {
+      await expect(list.getByRole('status').filter({ hasText: 'Added' })).toContainText(name);
+      await expect(field).toHaveValue(next);
+      await expect(page).toHaveURL(url => url.searchParams.get('host_tea_q') === next);
+    } else {
+      await expect(list).toHaveCount(0);
+      await expect(page).toHaveURL(url => !url.searchParams.has('host_tea'));
+    }
+  }
+  expect(saves).toHaveLength(2);
 });
 
 test('where a tea is from and its photograph are optional, and the photograph opens in the photo editor first', async ({ page }) => {

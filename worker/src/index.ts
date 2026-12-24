@@ -33,6 +33,7 @@ import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { readMySitTeaRecord } from './mySitTeaRecord';
 import { myNeedsYouRoutes } from './myNeedsYou';
+import { recordQuestionRoutes } from './recordQuestions';
 import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
@@ -21034,8 +21035,9 @@ const handlePracticalNote = yourWords(async (env, { accountId, userId }, body) =
   if (typeof body?.note_id !== 'string' || typeof body.practical !== 'boolean') return restError(400, 'Choose the note', 'validation_failed');
   return await setPractical(env, accountId, userId, body.note_id, body.practical) ? json({ ok: true }) : restError(404, 'Note not found', 'note_not_found');
 });
-const handleSortWords = yourWords(async (env, { accountId, userId }) => {
-  const sorted = await sortNotes(env, accountId, userId);
+const handleSortWords = yourWords(async (env, { accountId, userId }, body) => {
+  const sorted = await sortNotes(env, accountId, userId, body);
+  if (sorted === 'invalid') return restError(400, 'Choose one tea and up to 100 notes', 'validation_failed');
   return sorted ? json(sorted) : restError(502, 'Could not sort the notes', 'provider_error');
 }, true);
 const handleAskWords = yourWords(async (env, { accountId, userId }, body) => {
@@ -36106,6 +36108,7 @@ const routes: [string, string, Handler][] = [
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...recordQuestionRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...pushDeviceRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
@@ -36466,7 +36469,8 @@ const routes: [string, string, Handler][] = [
   ['GET',  '/api/your-words',            handleYourWords],
   ['PUT',  '/api/your-words/highlights', handleHighlightWords],
   ['PUT',  '/api/your-words/practical',  handlePracticalNote],
-  ['POST', '/api/your-words/sort',       handleSortWords],
+  // A separate path keeps a scoped request from reaching an older Worker's all-tea sorter.
+  ['POST', '/api/your-words/sort-tea',   handleSortWords],
   ['POST', '/api/your-words/ask',        handleAskWords],
   ['POST', '/api/note-sessions/sync', handleSyncNoteSessions],
 

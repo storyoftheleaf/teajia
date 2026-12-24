@@ -24,7 +24,7 @@ import { notifyCommerceChanged } from '../../lib/refreshCommerce';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { TYPOGRAPHY_CLASSES, getTeaLedgerTones } from '../../designTokens';
 import { useTheme } from '../../context/ThemeContext';
-import { useStepParam } from '../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../hooks/useStepParam';
 import { useAdminBack } from '../hooks/useAdminBack';
 import { selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { PourersSheet } from '../components/PourersSheet';
@@ -84,7 +84,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const [byParam, setBy] = useStepParam('by', 'type');
   const by: PourGrouping = byParam === 'supplier' && !tableId ? 'supplier' : 'type';
   const [within, setWithin] = useStepParam('within');
-  const [query, setQuery] = useStepParam('q');
+  const [query, setQuery] = useInputParam('q');
   const { theme } = useTheme();
   const [order, setOrder] = useStepParam('order', 'price');
   const [teaId, setTeaId] = useStepParam('tea');
@@ -380,7 +380,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
 
         <div className="flex flex-col gap-2">
           <input type="search" value={query} placeholder="Find a tea" aria-label="Find a tea"
-            className="btn-field w-full" onChange={event => setQuery(event.target.value, { refine: true })} />
+            className="btn-field w-full" onChange={event => setQuery(event.target.value)} />
         </div>
 
         {teas === null && !failed && <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Reading the shelf…</p>}
@@ -411,7 +411,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery('', { refine: true }))}>{by === 'supplier' ? 'All suppliers' : 'All kinds'}</Button>
+                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery(''))}>{by === 'supplier' ? 'All suppliers' : 'All kinds'}</Button>
                 {kind && <h2 className={TYPOGRAPHY_CLASSES.h2}>{kind}</h2>}
               </div>
               {withinKinds.length > 0 && (

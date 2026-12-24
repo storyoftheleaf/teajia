@@ -1,3 +1,7 @@
+## 2026-12-24: Small questions about teas wait on Your Table
+
+Adrian, asked in a chat what a wrapper says: "There should be a spot inside of the your table that has me handle these rather than here." Your Table's Needs you now holds these questions for the shop's owner: the tea, the question, ready answers to tap or their own words, and a few minutes to change it. A question waits there until answered. Agents ask, read the answers and close them on the connector (`ask_owner_question`, `list_owner_questions`, `close_owner_question`). The label "To settle" is a placeholder for Adrian to name.
+
 ## 2026-12-23: Home opens as one quiet day of tea
 
 Adrian, choosing from three: "You can build number three I like. Obvious links inside of each one though and on the last one I should pause before you continue down." Home's cover and its four rows of doors are now one opening: a still picture at a time coming up out of the dark, dawn to night, with the door's name, its words and its links under it. The night holds for a screen before the page goes on. Parts: `HomeDay`, `usePinnedProgress`; `HomeFourDoors` is gone.

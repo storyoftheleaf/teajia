@@ -7,7 +7,7 @@ import { CapsTabs } from '../../../../components/shared/CapsTabs';
 import { RecordNoteButton } from '../../../../components/shared/RecordNoteButton';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
 import { usePhotoEditor } from '../../../../components/shared/usePhotoEditor';
-import { useStepParam } from '../../../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../../../hooks/useStepParam';
 import { useVoiceRecorder } from '../../../../hooks/useVoiceRecorder';
 import { api } from '../../../../lib/api';
 import { mediaUrl } from '../../../../lib/mediaUrl';
@@ -51,7 +51,7 @@ export function ShelfWalkView() {
   const [teaId, setTea] = useStepParam('tea');
   const [partParam, setPart] = useStepParam('part', 'teas');
   const [here, setHere] = useStepParam('at');
-  const [search, setSearch] = useStepParam('q');
+  const [search, setSearch] = useInputParam('q');
   const leave = useAdminBack('/admin/stock');
   const part = PARTS.find(one => one.id === partParam)?.id ?? 'teas';
   const saves = useWalkSaves();
@@ -120,7 +120,7 @@ export function ShelfWalkView() {
         ) : (
           <>
             <h1 className={`${T.h2} pb-3`}>The shelf</h1>
-            <input type="search" value={search} onChange={event => setSearch(event.target.value, { refine: true })} aria-label="Find the tea in your hand" placeholder="Find the tea in your hand"
+            <input type="search" value={search} onChange={event => setSearch(event.target.value)} aria-label="Find the tea in your hand" placeholder="Find the tea in your hand"
               className="admin-input w-full px-3 py-2.5 text-ui-16" />
             {isLoading && <p role="status" className="py-6 text-ui-14 text-tea-text-sec">Loading…</p>}
             {isError && <p role="alert" className="flex items-center justify-between py-6 text-ui-14 text-tea-text">The shelf could not load. <Button variant="secondary" size="sm" onClick={() => void refetch()}>Try again</Button></p>}
