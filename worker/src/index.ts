@@ -111,7 +111,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { CHECKOUT_HOLD_DEADLINE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
+import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
 import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articleLive';
@@ -5537,7 +5537,7 @@ async function resolveOrderJourneys(
   const kept = await invoicesKeptFromPayLink(env, invoices);
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
-    if (invoice.quote_before_payment) {
+    if (invoice.quote_before_payment && invoice.status === 'Draft') {
       journeys.set(invoice.id, awaitingUsQuote(request?.requestedAt ?? invoice.created_at));
       continue;
     }
@@ -6997,8 +6997,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
     }
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
       const amount = body.shipping_cost_usd;
-      if (invoice.quote_before_payment && (typeof amount !== 'number' ||
-          !Number.isSafeInteger(Math.round(amount * 100)) || Math.round(amount * 100) / 100 !== amount)) {
+      if (invoice.quote_before_payment && !readPersonalTeaMoney(amount, 'USD')) {
         return restError(400, 'Enter shipping in dollars and cents. Use 0 for free delivery.', 'invalid_shipping_quote');
       }
       body.shipping_cost_usd = validateShippingCostUsd(amount);
@@ -7028,9 +7027,17 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   const quoteChanged = Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd') &&
     (Number(body.shipping_cost_usd) !== Number(lease.invoice.shipping_cost_usd) || lease.invoice.shipping_quote_status === 'requested');
   const currentQuoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0);
+  // A private save must not become a customer notification if another editor
+  // accepts in between. Acceptance alone does not bump the quote revision.
+  if (body.expected_quote_draft === true && (!invoice.quote_before_payment ||
+      lease.invoice.status !== 'Draft' || lease.invoice.order_payment_deadline != null)) {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'This request is no longer a private draft. Review the order before changing shipping.', 'shipping_quote_changed');
+  }
+  const repeatAcceptance = !acceptingQuote && body.status === 'Pending' && body.expected_order_total_usd !== undefined;
   // Check the revision again under the lease even for a status-only acceptance.
   const acceptingSavedQuote = acceptingQuote && lease.invoice.shipping_quote_status === 'confirmed';
-  if ((acceptingSavedQuote || ((quoteChanged || acceptingQuote) && expectedQuoteRevision !== undefined)) &&
+  if ((acceptingSavedQuote || repeatAcceptance || ((quoteChanged || acceptingQuote) && expectedQuoteRevision !== undefined)) &&
       currentQuoteRevision !== expectedQuoteRevision) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'The shipping quote has changed. Review the current quote before saving a new amount.', 'shipping_quote_changed');
@@ -7043,6 +7050,21 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   if (lease.invoice.status !== invoice.status || Number(lease.invoice.inventory_deducted) !== Number(invoice.inventory_deducted)) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'Order changed before editing', 'invoice_edit_conflict');
+  }
+  // A second acceptance can acknowledge the original reservation only while
+  // its reviewed amount and stock are still current. Never start another hold.
+  if (repeatAcceptance) {
+    try {
+      const current = await loadLedgerInvoice(env, params.id, accountId);
+      if (current?.status !== 'Pending' || current.total_usd !== body.expected_order_total_usd || lease.invoice.inventory_deducted) {
+        return restError(409, 'The order has changed. Review its current status and total.', 'invoice_edit_conflict');
+      }
+      const deadline = await invoiceEditHoldDeadline(env, params.id, true);
+      if (!deadline) return restError(409, HOLD_EXPIRED_MESSAGE, 'invoice_hold_expired');
+      return json({ success: true, idempotent: true });
+    } finally {
+      await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    }
   }
   try {
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
@@ -16686,29 +16708,25 @@ async function currentInvoiceItems(env: Env, accountId: string, invoiceId: strin
 const PICKUP_DESTINATION = 'In-person pickup in Bali, Indonesia';
 
 async function savedInvoiceContents(env: Env, accountId: string, invoiceId: string) {
-  const [invoice_items, fulfillment, checkout] = await Promise.all([
+  const [invoice_items, fulfillment] = await Promise.all([
     currentInvoiceItems(env, accountId, invoiceId),
-    env.DB.prepare(`SELECT fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
-        ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    // A retry must agree with the payment page, including partial stock holds.
+    env.DB.prepare(`SELECT i.status, fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
+        ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment,
+        CASE WHEN i.status='Pending' AND i.inventory_deducted=0 AND i.deleted_at IS NULL
+          THEN ${CHECKOUT_HOLD_DEADLINE_SQL} END AS deadline
       FROM invoices i WHERE i.id=? AND i.account_id=?`)
-      .bind(invoiceId, accountId).first<{ quote_before_payment: number; fulfillment_method: string | null; shipping_quote_status: string | null; checkout_shipping_grams: number | null; shipping_cost_usd: number }>(),
-    env.DB.prepare(`SELECT i.shipping_cost_usd, i.checkout_shipping_grams,
-        MIN(h.expires_at) AS deadline
-      FROM invoices i JOIN stock_holds h ON h.invoice_id=i.id AND h.account_id=i.account_id
-      WHERE i.id=? AND i.account_id=? AND i.status='Pending' AND i.inventory_deducted=0
-        AND julianday(h.expires_at)>julianday('now')
-      GROUP BY i.id, i.shipping_cost_usd, i.checkout_shipping_grams`
-    ).bind(invoiceId, accountId).first<{
-      deadline: string;
-      checkout_shipping_grams: number | null;
-      shipping_cost_usd: number;
-    }>(),
+      .bind(invoiceId, accountId).first<{
+        status: string; quote_before_payment: number; fulfillment_method: string | null; shipping_quote_status: string | null;
+        checkout_shipping_grams: number | null; shipping_cost_usd: number; deadline: string | null;
+      }>(),
   ]);
   const waiting = Boolean(fulfillment?.quote_before_payment);
+  const checkout = fulfillment?.deadline ? fulfillment : null;
   const manualQuote = fulfillment?.fulfillment_method === 'us_shipping' && fulfillment.shipping_quote_status === 'confirmed';
   return {
     invoice_items,
-    ...(waiting || fulfillment?.shipping_quote_status === 'requested' ? { shipping_quote_requested: true } : {}),
+    ...(fulfillment?.status !== 'Void' && (waiting || fulfillment?.shipping_quote_status === 'requested') ? { shipping_quote_requested: true } : {}),
     ...(!waiting && fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
       shipping_quote: { packed_grams: fulfillment.checkout_shipping_grams, shipping_usd: fulfillment.shipping_cost_usd },
     } : {}),
@@ -17476,7 +17494,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
     const invoice = await env.DB.prepare(
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
-              fulfillment_method,shipping_quote_status,order_payment_deadline,${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
+              fulfillment_method,shipping_quote_status,${US_PRIVATE_QUOTE_SQL} AS quote_before_payment,
               cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
          FROM invoices i WHERE i.id = ? AND i.account_id=? AND i.deleted_at IS NULL`
@@ -17515,7 +17533,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
         fulfillment_method: invoice.fulfillment_method,
         shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
         ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
-        ...(invoice.order_payment_deadline && invoice.status === 'Pending' ? { order_payment_deadline: invoice.order_payment_deadline } : {}),
+        ...(payment.payment_deadline ? { order_payment_deadline: payment.payment_deadline } : {}),
         shipping_status: invoice.fulfilled_at ? 'shipped' : invoice.inventory_deducted ? 'ready_to_pack' : 'not_ready',
         shipping_destination: invoice.shipping_destination,
         shipping_cost_usd: invoice.quote_before_payment ? null : invoice.shipping_cost_usd,
@@ -17533,7 +17551,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   });
   if (order?.quote_before_payment) {
     payment = null;
-    journey = awaitingUsQuote(row.created_at);
+    if (order.status === 'Draft') journey = awaitingUsQuote(row.created_at);
   } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',
@@ -27364,7 +27382,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
             COALESCE(t.line_count, 0) as line_count,
             i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
-            ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+            ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment
      FROM invoices i
      LEFT JOIN (
        SELECT invoice_id, account_id,
@@ -27444,7 +27462,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
             i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
-            ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+            ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
        AND ${ownership.predicate}

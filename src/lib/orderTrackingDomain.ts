@@ -24,6 +24,23 @@ export async function loadTrackingRequest<T>(load: () => Promise<T | null>): Pro
   } catch { return { status: 'unavailable' }; }
 }
 
+// Shared with the worker that prices each requested pack and names the invoice line.
+export function inquiryPacking(item: Record<string, any>): { packGrams: number; packs: number } | null {
+  const packGrams = item.packGrams ?? item.quantityGrams ?? item.qty;
+  const packs = item.packs ?? 1;
+  if (!Number.isInteger(packGrams) || packGrams <= 0 || packGrams > 9999
+    || !Number.isInteger(packs) || packs < 1 || packs > 99
+    || (item.quantityGrams != null && packGrams * packs !== item.quantityGrams)) return null;
+  return { packGrams, packs };
+}
+
+export function inquiryPackingLabel(item: Record<string, any>): string {
+  const packing = inquiryPacking(item);
+  if (!packing) return '';
+  const amount = item.category === 'ware' ? `${packing.packGrams} pcs` : `${packing.packGrams} g`;
+  return packing.packs > 1 ? `${packing.packs} × ${amount}` : amount;
+}
+
 export function trackingItemQuantity(item: { category?: string; quantityGrams?: number; packGrams?: number; packs?: number }): string {
   if (item.category !== 'tea') return `×${item.quantityGrams}`;
   const packs = Number(item.packs);
@@ -115,10 +132,10 @@ export function matchesOrderRequest(
     const sale = agreed[index];
     const quantity = trackingItemQuantity(item);
     const isTea = item.category === 'tea';
-    const suffix = isTea ? quantity.replace(/g$/, ' g') : `${item.quantityGrams} pcs`;
+    const suffix = inquiryPackingLabel(item);
     return item.id === sale.id && item.quantityGrams === sale.quantityGrams &&
       isTea === (sale.category === 'tea') && item.totalPrice === sale.totalPrice &&
-      (sale.name === `${item.name} (${suffix})` || (item.name === sale.name && quantity === trackingItemQuantity(sale)));
+      ((suffix !== '' && sale.name === `${item.name} (${suffix})`) || (item.name === sale.name && quantity === trackingItemQuantity(sale)));
   });
 }
 

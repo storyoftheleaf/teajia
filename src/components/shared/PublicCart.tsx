@@ -61,6 +61,7 @@ type SavedOrder = {
   shippingTotal?: string;
   shippingQuoteRequested?: boolean;
   quoteBeforePayment: boolean;
+  checkExistingOrder: boolean;
   handoff: boolean;
   /** Collected in Bali: nothing is shipped, so the receipt must not talk about shipping. */
   pickup: boolean;
@@ -76,6 +77,7 @@ function receiptNextStep(order: SavedOrder): string {
     }
     return 'Open your order to pay securely and follow its payment status.';
   }
+  if (order.checkExistingOrder) return 'Open your private order page to check the current status and balance.';
   if (order.quoteBeforePayment) return 'We’ll check stock and confirm shipping. Once we accept your order, we’ll reserve it for 24 hours.';
   return order.pickup
     ? 'We’ll confirm your tea, then arrange the pickup with you.'
@@ -480,6 +482,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       const total = shipping ? savedSubtotal + shipping.shipping_usd : savedSubtotal;
       // A replay may already have a reservation, including an older tea-only order.
       const paymentDeadline = result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline;
+      // A completed, cancelled or expired order is neither a new request nor a fresh hold.
+      const checkExistingOrder = result.idempotent === true && quoteBeforePayment && !paymentDeadline && !result.shipping_quote_requested;
       // The catalogue rounds up to whole dollars. A saved shipping charge can include cents.
       const receiptTotal = (usd: number) => quoteBeforePayment && shipping && !Number.isInteger(usd)
         ? formatOrderAmount(usd, orderCurrency, rates) : formatTotal(usd);
@@ -495,7 +499,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         customerName: details.name.trim(), customerContact: contact, customerLocation: location,
         notes: details.notes.trim(), currency: orderCurrency,
         items: savedItems.map(item => ({ name: item.name, variant: item.variant?.trim().toLowerCase() === item.name.trim().toLowerCase() ? undefined : item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
-        subtotal: formatTotal(savedSubtotal), total: formatTotal(total),
+        subtotal: receiptTotal(savedSubtotal), total: receiptTotal(total),
+        shipping: quoteBeforePayment && shipping ? receiptTotal(shipping.shipping_usd) : undefined,
       });
       const request: RecentOrderRequest = { trackingToken: result.tracking_token, reference: result.ref_number, storeSlug, createdAt: new Date().toISOString() };
       const remembered = rememberRecentOrderRequest(request, undefined, activeUserId);
@@ -506,7 +511,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       setPlacedOrder({
         request, storeName, whatsappNumber: channels.whatsapp ? whatsappNumber : undefined,
         items: savedItems, total: receiptTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number,
-        paymentDeadline, quoteBeforePayment: quoteBeforePayment && !paymentDeadline && !shipping,
+        paymentDeadline, checkExistingOrder, quoteBeforePayment: quoteBeforePayment && !checkExistingOrder && !paymentDeadline && !shipping,
         shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? receiptTotal(shipping.shipping_usd) : undefined,
         handoff: channel === 'whatsapp-chat', pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit,
       });
@@ -611,7 +616,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               {placedOrder.paymentDeadline ? 'Your order is reserved.' : placedOrder.storeName}
             </p>
             {placedOrder.invoiceNumber && <p className="min-w-0 break-words num text-ui-13 text-tea-text-sec">
-              {placedOrder.paymentDeadline ? 'Invoice' : 'Draft invoice'} {placedOrder.invoiceNumber}
+              {placedOrder.paymentDeadline || placedOrder.checkExistingOrder ? 'Invoice' : 'Draft invoice'} {placedOrder.invoiceNumber}
             </p>}
           </div>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{receiptNextStep(placedOrder)}</p>
@@ -642,10 +647,10 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             <span className="font-body text-ui-13 text-tea-text-sec">{receiptTotalLabel(placedOrder)}</span>
             <span className="num text-ui-20 text-tea-text">{placedOrder.total}</span>
           </div>
-          <p className="font-body text-ui-13 text-tea-text-sec">{placedOrder.paymentDeadline
+          {!placedOrder.checkExistingOrder && <p className="font-body text-ui-13 text-tea-text-sec">{placedOrder.paymentDeadline
             ? `Pay by ${new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Makassar' }).format(new Date(placedOrder.paymentDeadline))} Bali time to keep your reservation.`
             : placedOrder.quoteBeforePayment ? 'Nothing is due now. You’ll pay once, including shipping.'
-            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : placedOrder.pickup ? 'Pickup is free. No payment has been taken.' : 'Shipping is arranged personally. No payment has been taken.'}</p>
+            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : placedOrder.pickup ? 'Pickup is free. No payment has been taken.' : 'Shipping is arranged personally. No payment has been taken.'}</p>}
         </div>
         {receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
           <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>

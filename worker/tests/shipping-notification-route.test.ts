@@ -27,6 +27,24 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
  return{db,env,request,token,id:created.invoice_id,quote,messages,acknowledgements,accept};
 }
 describe('shipping quote save notifications',()=>{
+ it('rejects a private save after another operator accepts the same revision without sending a second charge', async () => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  const save = (amount: number, revision: number) => f.request('/api/invoices/' + f.id, {
+   shipping_cost_usd: amount, expected_shipping_quote_revision: revision, expected_quote_draft: true,
+  }, true, 'PUT');
+  expect((await save(6.25, 0)).status).toBe(200);
+  expect((await f.accept(1, 6.25)).status).toBe(200);
+  expect(f.messages).toHaveLength(1);
+  const late = await save(13, 1);
+  expect(late.status).toBe(409);
+  expect(await late.json()).toMatchObject({ code: 'shipping_quote_changed' });
+  expect(f.messages).toHaveLength(1);
+  expect(f.db.sqlite.prepare('SELECT shipping_cost_usd,shipping_quote_revision FROM invoices').get())
+   .toEqual({ shipping_cost_usd: 6.25, shipping_quote_revision: 1 });
+  // Existing clients may still revise an accepted order through Shipping.
+  expect((await f.quote(7)).status).toBe(200);
+  expect(f.messages).toHaveLength(2);
+ });
  it.each([0,6.25])('sends no payment request for a private draft and only the accepted balance for $%s shipping',async amount=>{
   const f=await fixture('customer@example.test',false,{},false);
   const receipt = f.acknowledgements.find(m => m.body.subject.includes('we have your order')).body.html;
@@ -37,11 +55,14 @@ describe('shipping quote save notifications',()=>{
   expect(receipt).not.toContain('>Total</td>');
   expect(f.acknowledgements.some(m=>m.body.subject.includes('Shipping payment'))).toBe(false);
   expect((await f.quote(9)).status).toBe(200);
+  // The earlier private quote must not consume the single immediate delivery slot.
+  f.db.exec("UPDATE shipping_payment_notifications SET created_at=datetime('now','-1 hour')");
   expect((await f.quote(amount)).status).toBe(200);
   expect(f.messages).toHaveLength(0);
   expect((await f.accept(1)).status).toBe(409);
   expect(f.messages).toHaveLength(0);
   expect((await f.accept(2,amount)).status).toBe(200);
+  expect(f.messages).toHaveLength(amount===0?0:1);
   expect((await f.accept(2,amount)).status).toBe(200);
   expect(f.messages).toHaveLength(amount===0?0:1);
   if(amount>0){

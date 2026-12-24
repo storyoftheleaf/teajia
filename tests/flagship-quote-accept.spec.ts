@@ -111,7 +111,7 @@ for (const amount of [12.5, 0]) {
     await expect(sheet.getByTestId('send-next-move')).toHaveCount(0);
     await expect(sheet.getByText('not paid yet', { exact: true })).toHaveCount(0);
     await quote.press('Enter');
-    expect(writes).toEqual([{ shipping_cost_usd: amount, expected_shipping_quote_revision: 0 }]);
+    expect(writes).toEqual([{ shipping_cost_usd: amount, expected_quote_draft: true, expected_shipping_quote_revision: 0 }]);
     expect(paymentActions).toEqual([]);
     expect(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth && document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await accept.scrollIntoViewIfNeeded();
@@ -119,7 +119,7 @@ for (const amount of [12.5, 0]) {
     await accept.click();
     await expect(sheet.getByTestId('send-next-move')).toBeVisible();
     expect(writes).toEqual([
-      { shipping_cost_usd: amount, expected_shipping_quote_revision: 0 },
+      { shipping_cost_usd: amount, expected_quote_draft: true, expected_shipping_quote_revision: 0 },
       { status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 40 + amount },
     ]);
   });
@@ -137,7 +137,7 @@ test('a new edit or another operator’s quote requires a fresh review', async (
   await expect(sheet).toContainText('Total $60.00');
   await expect(quote).toHaveValue('20');
   expect(writes).toEqual([
-    { shipping_cost_usd: 15, expected_shipping_quote_revision: 1 },
+    { shipping_cost_usd: 15, expected_quote_draft: true, expected_shipping_quote_revision: 1 },
     { status: 'Pending', expected_shipping_quote_revision: 2, expected_order_total_usd: 55 },
   ]);
   await accept.click();

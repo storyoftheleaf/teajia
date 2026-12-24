@@ -1,6 +1,8 @@
 import { sendStates, sentDay } from './sendStates';
 import type { InvoiceWithItems, SendSummary } from '../types';
 import { refundProgress } from '../../lib/orderTrackingDomain';
+import { roundUsd } from '../../components/shared/paymentClaimDomain';
+import { readPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { enteredNumber } from '../productUpdatePayload';
 
 /** One row of GET /api/invoices: the invoice with what the worker adds up for it. */
@@ -16,11 +18,11 @@ export const isQuoteDraft = (order: Pick<OrderFacts, 'status' | 'quote_before_pa
 export function quoteAcceptance(order: Pick<OrderFacts, 'status' | 'quote_before_payment' | 'shipping_quote_status' | 'shipping_quote_revision' | 'shipping_cost_usd' | 'computed_total'>) {
   if (!isQuoteDraft(order) || order.shipping_quote_status !== 'confirmed') return null;
   const revision = order.shipping_quote_revision;
-  const shipping = enteredNumber(order.shipping_cost_usd);
+  const shipping = readPersonalTeaMoney(enteredNumber(order.shipping_cost_usd), 'USD')?.amount;
   const subtotal = enteredNumber(order.computed_total);
   if (revision === undefined || !Number.isSafeInteger(revision) || revision < 0 ||
-      shipping === null || shipping < 0 || subtotal === null || subtotal < 0) return null;
-  return { revision, shipping, total: Math.round((subtotal + shipping) * 100) / 100 };
+      shipping === undefined || subtotal === null || subtotal < 0) return null;
+  return { revision, shipping, total: roundUsd(subtotal + shipping) };
 }
 
 export const orderTotal = (order: OrderFacts) => (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);

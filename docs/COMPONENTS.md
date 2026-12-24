@@ -150,6 +150,9 @@ there, so the shop page keeps being the one place the tea is drawn.
 | What an amount of a tea costs at any rate, exactly as the cart prices it | `teaAmountTotalUsd` | `src/lib/shopPurchase.ts` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
+| Reviewing a flagship US request in Sales, including a saved zero shipping quote and the total the seller accepts | `OrderShipping`, `isQuoteDraft`, `quoteAcceptance` | `src/admin/components/OrderShipping.tsx`, `src/admin/components/orderRows.ts` |
+| Showing the order and its reservation deadline on tracking and buyer pages, including a PayPal-only reservation | `PayOrderAction` with `reservationDeadline`, `useCheckoutHoldExpired` | `src/components/shared/PayOrderAction.tsx`, `src/components/shared/useCheckoutHoldExpired.ts` |
+| Matching a requested pack to the invoice, including multiple packs of the same tea or piece | `inquiryPacking`, `inquiryPackingLabel`, `receiptItems`, `matchesOrderRequest` | `src/lib/orderTrackingDomain.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
 | A tile in a basket, chosen or not (pack size, how much, ships by, delivery, reply): quiet fill, no gold line | `tileFill` | `src/components/shared/tileFill.ts` |

@@ -524,6 +524,25 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('link',{name:'View order and pay'})).toHaveAttribute('href',`/order/${requests[0].tracking_token}`);
   });
 
+  test('an order retry without a current hold offers tracking without promising another reservation', async ({ page }) => {
+    await prepare(page, { whatsapp: false });
+    await page.route('**/api/inquiries', route => {
+      const request = route.request().postDataJSON();
+      return json(route, {
+        success: true, idempotent: true, tracking_token: request.tracking_token, ref_number: request.ref_number,
+        invoice_number: 'TJB-0001', total_estimate_usd: 16,
+      });
+    });
+    await beginOrder(page, false);
+    await fillUsAddress(page);
+    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toContainText('Open your private order page to check the current status and balance.');
+    await expect(receipt).not.toContainText(/24 hours|draft invoice|reserved|pay by|nothing is due/i);
+    await expect(page.getByRole('link', { name: /View order status/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveCount(0);
+  });
+
   test('a retry after acceptance shows the saved US shipping charge and total before bank transfer', async ({ page }) => {
     const requests = await prepare(page, { whatsapp: false, usShipping: 6, canonicalPrice: 16, failFirst: true });
     await beginOrder(page, false);
@@ -557,6 +576,15 @@ test.describe('guest public checkout', () => {
       await expect(receipt.getByText('US shipping', { exact: true }).locator('..')).toContainText(`$${shipping}`);
       await expect(receipt.getByText('Total with shipping', { exact: true }).locator('..')).toContainText(`$${16 + shipping}`);
       await expect(receipt).not.toContainText(/nothing is due|free pickup|charged separately/i);
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true,
+          value: { writeText: async (value: string) => { (window as any).copiedReceipt = value; } },
+        });
+      });
+      await receipt.getByRole('button', { name: 'Copy order details and link' }).click();
+      const copied = await page.evaluate(() => (window as any).copiedReceipt);
+      expect(copied).toContain(`Shipping: $${shipping}\nInvoice total: $${16 + shipping}`);
+      expect(copied).not.toContain('will be confirmed by message');
     });
   }
 

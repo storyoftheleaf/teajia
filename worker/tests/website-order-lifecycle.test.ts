@@ -184,7 +184,11 @@ describe('website order lifecycle', () => {
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 6 }, 'PUT')).status).toBe(200);
     expect(invoice(db, id)).toMatchObject({ shipping_quote_status: 'confirmed', order_payment_deadline: deadline });
+    // A shipping balance on tea already taken from stock outlives its original hold.
+    db.sqlite.prepare("UPDATE invoices SET order_payment_deadline=datetime('now','-1 day') WHERE id=?").run(id);
     const balance = await (await buyerRequest(db, `/api/inquiries/${body.tracking_token}`)).json() as any;
+    expect(balance.order).not.toHaveProperty('order_payment_deadline');
+    expect(balance.payment).not.toHaveProperty('hold_expired');
     expect(balance.payment).toMatchObject({ paid_usd: 14, outstanding_usd: 6 });
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 6, request_id: 'later_shipping_test', method_label: 'Test transfer' })).status).toBe(201);

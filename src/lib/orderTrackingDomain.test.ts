@@ -57,6 +57,17 @@ describe('the receipt after an order is saved', () => {
     expect(matchesOrderRequest(requested, [])).toBe(false);
   });
 
+  it('recognizes the invoice packing on multiple pieces of teaware', () => {
+    const requested = orderDisplayItems({ items_json: JSON.stringify([
+      { id: 'cup', name: 'Cup', category: 'ware', quantityGrams: 2, packGrams: 1, packs: 2, totalPrice: 30 },
+    ]) });
+    const agreed = orderDisplayItems({ invoice_items: [
+      { id: 'ware', product_id: 'cup', name: 'Cup (2 × 1 pcs)', quantity: 2, quantity_unit: 'unit', unit_price_usd: 15, line_total_usd: 30 },
+    ] });
+    expect(matchesOrderRequest(requested, agreed)).toBe(true);
+    expect(matchesOrderRequest(requested, [{ ...agreed[0], name: 'Cup (2 pcs)' }])).toBe(false);
+  });
+
   it('keeps the basket name and takes the price the shop saved', () => {
     const [, second] = receiptItems(basket, saved);
     expect(second.name).toBe('Ya Bao Cake');

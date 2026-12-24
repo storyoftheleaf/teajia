@@ -4,6 +4,7 @@ import { useAppStore } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { shippingNotificationMessage, type ShippingPaymentNotification } from '../../lib/shippingNotification';
 import { Button } from '../../components/shared/Button';
+import { readPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { enteredNumber } from '../productUpdatePayload';
 import { isQuoteDraft, quoteAcceptance, type OrderFacts } from './orderRows';
 import { usd } from './sendType';
@@ -70,7 +71,7 @@ export const OrderShipping: React.FC<{
       setError('Shipping must be a valid amount of 0 or more.');
       return;
     }
-    if (quoteDraft && (amount === null || !Number.isSafeInteger(Math.round(amount * 100)) || Math.round(amount * 100) / 100 !== amount)) {
+    if (quoteDraft && !readPersonalTeaMoney(amount, 'USD')) {
       setError('Enter the shipping quote in dollars and cents.');
       return;
     }
@@ -85,6 +86,7 @@ export const OrderShipping: React.FC<{
     try {
       const saved = await api.invoices.update(order.id, {
         ...(saveQuote && amount !== null ? { shipping_cost_usd: Math.round(amount * 100) / 100,
+          ...(quoteDraft ? { expected_quote_draft: true } : {}),
           ...(quoteEdit?.revision !== undefined ? { expected_shipping_quote_revision: quoteEdit.revision } : {}),
         } : {}),
         ...(destinationEdit === null ? {} : { shipping_destination: destinationEdit.trim() || null }),

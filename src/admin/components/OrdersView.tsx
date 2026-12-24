@@ -392,7 +392,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     const review = quoteAcceptance(invoice);
     if (isQuoteDraft(invoice) && (!review || invoice.id !== shownId || invoice.id !== viewingInvoice?.id)) return;
     try {
-      await api.invoices.update(invoice.id, {
+      const result = await api.invoices.update(invoice.id, {
         status: 'Pending',
         ...(review ? { expected_shipping_quote_revision: review.revision, expected_order_total_usd: review.total } : {}),
         ...(allowUnpriced ? { allow_unpriced_lines: true } : {}),
@@ -403,14 +403,16 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       if (review) {
         void queryClient.invalidateQueries({ queryKey: ['invoices-pending-summary'] });
         void queryClient.invalidateQueries({ queryKey: ['products'] });
-        showToast(`Order ${invoice.invoice_number} accepted. Stock held for 24 hours.`, 'success');
+        showToast(result?.idempotent
+          ? `Order ${invoice.invoice_number} was already accepted. The original deadline still applies.`
+          : `Order ${invoice.invoice_number} accepted. Stock held for 24 hours.`, 'success');
         return;
       }
       showToast(Number(invoice.computed_total) + Number(invoice.shipping_cost_usd || 0) === 0
         ? `No-charge order ${invoice.invoice_number} accepted. Review stock before shipping.`
         : `Order ${invoice.invoice_number} accepted. Review payment before shipping.`, 'success');
     } catch (err: any) {
-      if (review && ['shipping_quote_changed', 'shipping_quote_required', 'invoice_edit_conflict'].includes(err?.data?.code)) {
+      if (review && ['shipping_quote_changed', 'shipping_quote_required', 'invoice_edit_conflict', 'invoice_hold_expired'].includes(err?.data?.code)) {
         setConfirmState(null);
         if (err.data.code === 'invoice_edit_conflict') {
           // A line edit can change the total without changing the quote revision.

@@ -52,6 +52,46 @@ async function shopRequest(db: SqliteD1, path: string, body?: object, method = b
 }
 
 describe('a US quote precedes acceptance and the stock hold', () => {
+  it('keeps a private quote out of tracking and buyer history when the shop cancels before acceptance', async () => {
+    const db = seed();
+    const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };
+    const order = 'invoices/' + receipt.invoice_id;
+    const tracking = 'inquiries/' + receipt.tracking_token;
+    expect((await shopRequest(db, tracking + '/claim', {}, 'POST')).status).toBe(200);
+    expect((await shopRequest(db, order, { shipping_cost_usd: 6.25 })).status).toBe(200);
+    expect((await shopRequest(db, 'rpc/cancel-invoice', { invoice_id: receipt.invoice_id }, 'POST')).status).toBe(200);
+    const cancelled = { payment: null, journey: { stage: 'closed', label: 'Order cancelled' } };
+    expect(await (await shopRequest(db, tracking)).json()).toMatchObject({
+      ...cancelled, order: { status: 'Void', shipping_cost_usd: null },
+    });
+    const summary = { ...cancelled, status: 'Void', total_amount_usd: 14 };
+    expect((await (await shopRequest(db, 'me/orders')).json() as any).orders[0]).toMatchObject(summary);
+    expect(await (await shopRequest(db, 'me/orders/' + receipt.invoice_id)).json()).toMatchObject({
+      ...summary, shipping_amount_usd: 0,
+    });
+  });
+
+  it.each(['partial', 'expired'])('a retry never promises payment when the reservation is %s', async state => {
+    const db = seed();
+    const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };
+    expect((await shopRequest(db, 'invoices/' + receipt.invoice_id, {
+      status: 'Pending', shipping_cost_usd: 6.25,
+    })).status).toBe(200);
+    if (state === 'partial') db.sqlite.exec('UPDATE stock_holds SET held_grams=25');
+    else db.sqlite.exec("UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')");
+    const tracking = await (await shopRequest(db, 'inquiries/' + receipt.tracking_token)).json();
+    expect(tracking).toMatchObject({ payment: { hold_expired: true } });
+    const replay = await (await create(db)).json();
+    expect(replay).toMatchObject({ idempotent: true, invoice_id: receipt.invoice_id });
+    expect(replay).not.toHaveProperty('checkout_payment_deadline');
+    expect(replay).not.toHaveProperty('shipping_checkout');
+    const stale = await shopRequest(db, 'invoices/' + receipt.invoice_id, {
+      status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 20.25,
+    });
+    expect(stale.status).toBe(409);
+    expect(await stale.json()).toMatchObject({ code: 'invoice_hold_expired' });
+  });
+
   it('requires the reviewed full amount when another editor changes the tea after a shipping quote', async () => {
     const db = seed();
     const receipt = await (await create(db)).json() as { invoice_id: string };

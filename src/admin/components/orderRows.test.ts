@@ -14,7 +14,7 @@ describe('shipping before acceptance', () => {
     const requested = order({ ...draft, shipping_quote_status: 'requested' });
     expect(orderWords(requested, sendFromOrder(requested))).toEqual(['Quote needed']);
     expect(quoteAcceptance(requested)).toBeNull();
-    for (const missing of [{ shipping_cost_usd: null }, { shipping_cost_usd: '' }, { shipping_cost_usd: -1 },
+    for (const missing of [{ shipping_cost_usd: null }, { shipping_cost_usd: '' }, { shipping_cost_usd: -1 }, { shipping_cost_usd: 0.001 },
       { shipping_quote_revision: undefined }, { shipping_quote_revision: -1 }, { computed_total: null }]) {
       expect(quoteAcceptance(order({ ...draft, shipping_quote_status: 'confirmed', ...missing }))).toBeNull();
     }
