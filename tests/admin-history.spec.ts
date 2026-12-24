@@ -147,6 +147,21 @@ test.describe('Manage search history', () => {
     await expect(page.getByText('Different tea')).not.toBeVisible();
     await expect(page).toHaveURL(url => url.searchParams.get('tea') === 'first');
     expect(await page.locator('.your-words__read').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+    for (const width of [412, 768, 1180]) {
+      await page.setViewportSize({ width, height: 840 });
+      await filters.evaluate(group => { group.style.fontFamily = 'Verdana, system-ui, sans-serif'; });
+      await expect.poll(async () => new Set(await rows()).size).toBe(1);
+      await expect(filters.getByRole('button', { name: 'Practical' })).toBeInViewport({ ratio: 1 });
+    }
+
+    await page.setViewportSize({ width: 320, height: 640 });
+    const buttons = filters.getByRole('button');
+    await buttons.evaluateAll(items => {
+      for (const button of items) button.style.fontSize = `${parseFloat(getComputedStyle(button).fontSize) * 2}px`;
+    });
+    await expect.poll(() => buttons.evaluateAll(items => items.every(button =>
+      button.scrollWidth <= button.clientWidth && button.getBoundingClientRect().right <= innerWidth))).toBe(true);
   });
 
   test('AI sorting waits for a tap and stays on the tea being read', async ({ page }) => {
@@ -241,6 +256,16 @@ test.describe('Manage search history', () => {
     const sort = page.getByRole('button', { name: 'Sort notes with AI' });
     await expect(sort).toHaveAccessibleDescription('Sends 100 note excerpts from this tea to Anthropic.');
     await expect(sort).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.evaluate(() => document.fonts.ready);
+    const info = page.getByText('Sends 100 note excerpts from this tea to Anthropic.');
+    await expect(info).toBeInViewport({ ratio: 1 });
+    await expect(sort).toBeInViewport({ ratio: 1 });
+    const ask = await page.getByRole('button', { name: 'Ask your words', exact: true }).boundingBox();
+    for (const control of [info, sort]) {
+      const box = await control.boundingBox();
+      expect(box!.y + box!.height).toBeLessThan(ask!.y);
+    }
     await sort.press('Enter');
     await expect(sort).toHaveAccessibleDescription('Sends 1 note excerpt from this tea to Anthropic.');
     expect(sent).toEqual([{ tea: tea.id, note_ids: pieces.slice(0, 100).map(piece => piece.noteId) }]);

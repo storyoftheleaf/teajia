@@ -188,7 +188,7 @@ export function YourWordsView() {
       {tea && <article className="your-words__body">
         <h1>{tea.productId ? <Link to={`/admin/stock?panel=${encodeURIComponent(tea.productId)}`}>{tea.name}</Link> : tea.name}</h1>
         <p className="your-words__count" role="status">{!pieces.length ? emptyTea : pieces.length === 1 ? '1 entry' : `${pieces.length} entries`}</p>
-        {toSort.length > 0 && <div className="mb-4">
+        {toSort.length > 0 && <div className="your-words__sort mb-4">
           <Button variant="quiet" size="sm" type="button" className="tap-target" aria-describedby="sort-notes-info"
             disabled={sortingTea !== null} onClick={() => void sortNotes()}>
             {sortingTea === tea.id ? 'Sorting…' : 'Sort notes with AI'}
