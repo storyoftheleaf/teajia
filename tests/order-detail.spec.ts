@@ -1,8 +1,9 @@
 import { test, expect, type Page } from './fixtures';
 
+const member = { id: 'user-a', email: 'member@example.com', name: 'Member', role: 'member', active_account_id: 'acct-a', memberships: [] };
 const token = [
   btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' })),
-  btoa(JSON.stringify({ sub: 'user-a', email: 'member@example.com', name: 'Member', role: 'member', active_account_id: 'acct-a', memberships: [] })),
+  btoa(JSON.stringify({ ...member, sub: member.id })),
   'signature',
 ].join('.');
 
@@ -26,6 +27,10 @@ const detail = {
 
 test.beforeEach(async ({ page }, testInfo) => {
   if (!testInfo.title.includes('unauthenticated')) {
+    // Keep the synthetic member out of real authentication and background sync.
+    // Order responses are installed per test below and take precedence.
+    await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.route('**/api/auth/me', route => route.fulfill({ json: member }));
     await page.addInitScript(value => localStorage.setItem('teajia_token', value), token);
   }
 });

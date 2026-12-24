@@ -111,7 +111,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
+import { CHECKOUT_HOLD_DEADLINE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
 import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articleLive';
@@ -4853,26 +4853,6 @@ function checkoutPaymentRefusal(hold: CheckoutPaymentHold | undefined) {
   }
   return null;
 }
-
-// Callers supply the invoice as i. Even after old holds are cleaned up, every
-// stocked line must still be covered before this checkout can take payment.
-const CHECKOUT_HOLD_DEADLINE_SQL = `CASE WHEN NOT EXISTS (
-            SELECT 1 FROM invoice_line_items li
-            WHERE li.invoice_id = i.id AND li.account_id = i.account_id AND li.product_id IS NOT NULL
-            GROUP BY li.product_id
-            HAVING SUM(li.quantity) > COALESCE((
-              SELECT SUM(h.held_grams) FROM stock_holds h
-              WHERE h.invoice_id = i.id AND h.account_id = i.account_id AND h.product_id = li.product_id
-                AND julianday(h.expires_at) > julianday('now')
-            ), 0)
-          ) THEN CASE WHEN i.order_payment_deadline IS NOT NULL THEN
-            CASE WHEN julianday(i.order_payment_deadline)>julianday('now') THEN i.order_payment_deadline END
-          ELSE (
-            SELECT h.expires_at FROM stock_holds h
-            WHERE h.invoice_id = i.id AND h.account_id = i.account_id
-              AND julianday(h.expires_at) > julianday('now')
-            ORDER BY julianday(h.expires_at) LIMIT 1
-          ) END END`;
 
 async function loadCheckoutPaymentHolds(env: Env, invoiceIds: string[]) {
   const holds = new Map<string, CheckoutPaymentHold>();
