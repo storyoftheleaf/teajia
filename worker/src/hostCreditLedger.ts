@@ -46,7 +46,7 @@
 // nothing new and reads no source: it only records the order's own Void and
 // first Fill, in one batch.
 
-import { US_QUOTE_DRAFT_SQL } from './usCheckoutShipping';
+import { US_CHECKOUT_HOLD_EXPIRED_SQL, US_WEBSITE_ORDER_SQL } from './usCheckoutShipping';
 import { TEA_TYPES } from '../../src/wisdom/vocabulary';
 import {
   HOST_CREDIT_DEFAULT_ORDER_CEILING_USD,
@@ -263,6 +263,17 @@ async function reverseAwards(
   return written.reduce((sum, row, index) => sum + (index % 2 === 0 ? Number(row.meta?.changes || 0) : 0), 0);
 }
 
+// A reopened US request keeps its original deadline but loses its reservation.
+// A Pending request uses the same line coverage and clock as a cash payment.
+const US_CREDIT_BLOCKED_SQL = `CASE WHEN i.status='Draft' AND ${US_WEBSITE_ORDER_SQL}
+  THEN 1 ELSE ${US_CHECKOUT_HOLD_EXPIRED_SQL} END`;
+
+const RELEASE_UNRESERVED_SQL = (scope: string) => `UPDATE host_credit_spend_requests AS h
+      SET status = 'declined', decided_by_user_id = '${SYSTEM}', decided_at = datetime('now'), release_reason = 'order_changed'
+    WHERE ${scope} AND h.status = 'held'
+      AND EXISTS (SELECT 1 FROM invoices i WHERE i.id = h.invoice_id AND i.account_id = h.account_id
+                   AND (${US_CREDIT_BLOCKED_SQL}))`;
+
 /** Holds on an order that can never take them (Void or removed) end, with their history kept. */
 const RELEASE_VOIDED_SQL = (scope: string) => `UPDATE host_credit_spend_requests AS h
       SET status = 'declined', decided_by_user_id = '${SYSTEM}', decided_at = datetime('now'), release_reason = 'order_void'
@@ -278,6 +289,7 @@ const RELEASE_VOIDED_SQL = (scope: string) => `UPDATE host_credit_spend_requests
 async function recordVoidAndFill(db: D1Database, invoiceId: string, open: boolean, staffFill: string | null): Promise<number> {
   await db.batch([
     db.prepare(RELEASE_VOIDED_SQL('h.invoice_id = ?1')).bind(invoiceId),
+    ...(open ? [db.prepare(RELEASE_UNRESERVED_SQL('h.invoice_id = ?1')).bind(invoiceId)] : []),
     db.prepare('UPDATE host_credit_fills SET credit_open = ?2 WHERE invoice_id = ?1 AND credit_open IS NULL')
       .bind(invoiceId, open ? 1 : 0),
     // A staff seller's Fill (A8-6), only while the order is Filled. Taking it
@@ -306,14 +318,18 @@ export async function hostCreditStaffFill(db: D1Database, accountId: string, use
 /**
  * Brings rows written before these fixes up to the rules, before any balance
  * is shown or spent: an award on a Void order with no reversal (A8-4, A10-1)
- * is reversed, and a hold on a Void or removed order (A8-9) is released.
+ * is reversed, and a hold on a Void or removed order (A8-9) or an expired
+ * US checkout is released.
  * Idempotent; called only while open, by the reads and the spend paths.
  */
 export async function reconcileHostCredit(db: D1Database, scope: { accountId?: string; hostUserId?: string }): Promise<void> {
   const by = scope.accountId ? 'account_id' : 'host_user_id';
   const value = scope.accountId ?? scope.hostUserId;
   if (!value) return;
-  await db.prepare(RELEASE_VOIDED_SQL(`h.${by} = ?1`)).bind(value).run();
+  await db.batch([
+    db.prepare(RELEASE_VOIDED_SQL(`h.${by} = ?1`)).bind(value),
+    db.prepare(RELEASE_UNRESERVED_SQL(`h.${by} = ?1`)).bind(value),
+  ]);
   await reverseAwards(db, `e.${by} = ?1`, [value], 'void');
 }
 
@@ -762,7 +778,7 @@ async function ownOrdersForCredit(
        JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?
        LEFT JOIN accounts a ON a.id = i.account_id
       WHERE i.account_id IN (${shops.map(() => '?').join(', ')})
-        AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})
+        AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_CREDIT_BLOCKED_SQL})
       ORDER BY i.created_at DESC, i.id DESC LIMIT 50`,
   ).bind(userId, ...shops).all<Record<string, any>>();
   const available = new Map(balances.map(balance => [balance.account_id, balance.available]));
@@ -810,6 +826,8 @@ export async function useHostCreditOnOrder(
   env: CreditEnv, input: { hostUserId: string; invoiceId: string; requestKey?: string | null },
 ): Promise<HostCreditUse | { error: 'closed' | 'not_found' | 'not_covered' }> {
   if (!hostCreditOpen(env)) return { error: 'closed' };
+  // A retry should see its released request even if nobody has read the balance yet.
+  await reconcileHostCredit(env.DB, { hostUserId: input.hostUserId });
   const key = readRequestKey(input.requestKey);
   if (key) {
     const prior = await requestByKey(env.DB, input.hostUserId, input.invoiceId, key);
@@ -818,10 +836,9 @@ export async function useHostCreditOnOrder(
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.account_id FROM invoices i
        JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?
-      WHERE i.id = ? AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})`,
+      WHERE i.id = ? AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_CREDIT_BLOCKED_SQL})`,
   ).bind(input.hostUserId, input.invoiceId).first<{ id: string; account_id: string }>();
   if (!invoice) return { error: 'not_found' };
-  await reconcileHostCredit(env.DB, { hostUserId: input.hostUserId });
   const balances = (await readBalances(env.DB, 'host_user_id = ? AND account_id = ?', [input.hostUserId, invoice.account_id]))
     .map(({ host_user_id: _host, ...rest }) => rest);
   const order = (await ownOrdersForCredit(env.DB, input.hostUserId, balances)).find(row => row.invoice_id === invoice.id);
@@ -935,6 +952,7 @@ const ORDER_STILL_TAKES_SQL = `EXISTS (SELECT 1 FROM invoices i
     JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = r.host_user_id
    WHERE i.id = r.invoice_id AND i.account_id = r.account_id
      AND i.status IS NOT 'Void' AND i.deleted_at IS NULL AND i.cancelled_at IS NULL
+     AND NOT (${US_CREDIT_BLOCKED_SQL})
      AND r.amount + ${CREDIT_SPENT_SQL} <= ${TEA_TOTAL_SQL} + 0.004
      AND r.amount <= ${OWED_SQL} + 0.004)`;
 
@@ -960,7 +978,7 @@ export async function holdHostCreditSpend(
      SELECT ?4, ?1, ?2, ?5, ?6, ?3, 'held', ?7
       WHERE EXISTS (SELECT 1 FROM invoices i
               JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?2
-             WHERE i.id = ?5 AND i.account_id = ?1 AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})
+             WHERE i.id = ?5 AND i.account_id = ?1 AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_CREDIT_BLOCKED_SQL})
                AND ?6 + ${HELD_ON_ORDER_SQL} <= ${OWED_SQL} + 0.004)
         AND ?6 + COALESCE((SELECT SUM(o.amount) FROM host_credit_spend_requests o
               WHERE o.invoice_id = ?5 AND o.account_id = ?1 AND o.status IN ('held','approved')), 0)

@@ -20,7 +20,8 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
  const acknowledgements=messages.splice(0);
  const accept=(revision:number)=>request('/api/invoices/'+created.invoice_id,{status:'Pending',expected_shipping_quote_revision:revision},true,'PUT');
  if(legacy){
-  expect((await request('/api/invoices/'+created.invoice_id,{shipping_cost_usd:0,status:'Pending'},true,'PUT')).status).toBe(200);
+  expect((await quote(0)).status).toBe(200);
+  expect((await accept(1)).status).toBe(200);
   restoreLegacyShipping(db,created.invoice_id);
  }
  return{db,env,request,token,id:created.invoice_id,quote,messages,acknowledgements,accept};
@@ -43,8 +44,45 @@ describe('shipping quote save notifications',()=>{
    expect(f.messages[0].body.text).toContain('/order/'+f.token);
   }
  });
- it('saves a protected customer target and sends the same private order link after quote save',async()=>{
+ it.each([
+  ['the original deadline passes', "UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')"],
+  ['the hold expires first', "UPDATE stock_holds SET expires_at=datetime('now','-1 second')"],
+  ['stock is released', 'DELETE FROM stock_holds'],
+  ['only part of the tea is held', 'UPDATE stock_holds SET held_grams=49'],
+ ])('suppresses a delayed payment request when %s', async (_reason, invalidate) => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  delete f.env.RESEND_API_KEY;
+  expect((await f.quote(8)).status).toBe(200);
+  expect((await f.accept(1)).status).toBe(200);
+  const notice = () => f.db.sqlite.prepare(
+   'SELECT state, code, attempts FROM shipping_payment_notifications WHERE invoice_id=?'
+  ).get(f.id);
+  expect(notice()).toMatchObject({ state: 'config_required', code: 'email_setup_required', attempts: 0 });
+  f.db.exec(invalidate);
+  f.env.RESEND_API_KEY = 'test-resend-key';
+  const tick = () => processPendingShippingQuoteNotifications(f.db as any, f.env);
+  expect(await tick()).toMatchObject({ suppressed: 1, accepted: 0 });
+  expect(notice()).toMatchObject({ state: 'suppressed', code: 'invoice_hold_expired', attempts: 0 });
+  expect(await tick()).toMatchObject({ examined: 0 });
+  expect(f.messages).toHaveLength(0);
+ });
+ it('stops scheduled retries when a previously valid reservation expires', async () => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  const fetcher = vi.fn(async () => new Response(null, { status: 429 }));
+  vi.stubGlobal('fetch', fetcher);
+  expect((await f.quote(8)).status).toBe(200);
+  expect((await f.accept(1)).status).toBe(200);
+  const notice = () => f.db.sqlite.prepare('SELECT state, attempts FROM shipping_payment_notifications').get();
+  expect(notice()).toEqual({ state: 'retry_scheduled', attempts: 1 });
+  f.db.exec(`UPDATE shipping_payment_notifications SET next_attempt_at=NULL;
+   UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')`);
+  expect(await processPendingShippingQuoteNotifications(f.db as any, f.env)).toMatchObject({ suppressed: 1 });
+  expect(notice()).toEqual({ state: 'suppressed', attempts: 1 });
+  expect(fetcher).toHaveBeenCalledTimes(1);
+ });
+ it('saves a protected customer target and sends the same private link for a legacy order with a valid stock hold',async()=>{
   const f=await fixture();const target=f.db.sqlite.prepare('SELECT channel,tracking_token_sealed FROM order_shipping_notification_targets').get()!;expect(target.channel).toBe('email');expect(target.tracking_token_sealed).not.toContain(f.token);
+  f.db.exec('UPDATE invoices SET order_payment_deadline=NULL');
   expect((await f.quote(8)).status).toBe(200);expect(f.messages).toHaveLength(1);expect(f.messages[0].body.to).toBe('customer@example.test');expect(f.messages[0].body.text).toContain('/order/'+f.token);expect(f.messages[0].body.text).toContain(encodeURIComponent(f.id));
   const status=await(await f.request('/api/invoices/'+f.id+'/shipping-notification',undefined,true)).json();expect(status).toMatchObject({state:'accepted',channel:'email'});expect(JSON.stringify(status)).not.toContain(f.token);expect(JSON.stringify(status)).not.toContain('customer@example.test');
  });
@@ -53,6 +91,8 @@ describe('shipping quote save notifications',()=>{
   const stock=f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams;
   // Recording the tea payment tells the buyer it arrived; the quote is the second mail.
   expect(f.messages).toHaveLength(1);expect(f.messages[0].body.subject).toContain('payment received');
+  // The original reservation no longer matters after the tea has been allocated.
+  f.db.exec("UPDATE invoices SET order_payment_deadline=datetime('now','-1 day')");
   await f.quote(8);expect(f.messages).toHaveLength(2);expect(f.messages[1].body.text).toContain('Total remaining balance: USD 8.00');
   expect(f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams).toBe(stock);
  });
