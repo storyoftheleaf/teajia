@@ -16,6 +16,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { ThanksView } from '../thanks/ThanksView';
+import { HostTablePost } from './HostTablePost';
 import { guestWhatsApp, hostSmallText, hostText } from './hostTableParts';
 
 /** The one read of a table's thank-you, shared with the list of who came. */
@@ -146,6 +147,8 @@ function Thanks({ tableId, thanks }: { tableId: string; thanks: HostThanks }) {
           </ul>
         </div>
       )}
+
+      <HostTablePost tableId={tableId} thanks={thanks} pictures={pictures} act={act} />
 
       <input ref={picker} type="file" accept="image/*" multiple hidden
         onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }} />

@@ -34,6 +34,8 @@ export interface HostThanks {
   /** Photographs guests added, waiting or shown. */
   offered: Array<{ id: string; src: string; by: string | null; shown: boolean; may_post: boolean }>;
   come_again: Array<{ name: string; phone: string | null }>;
+  /** The evening on the Tea table; absent for a host who may not put one there. */
+  post?: { on: boolean; slug: string; photos: Array<{ id: string; chosen: boolean }>; no_photographs: string[] };
 }
 
 const root = (code: string) => `${API_URL}/api/thanks/${encodeURIComponent(code)}`;
@@ -100,6 +102,8 @@ export const hostThanksApi = {
   read: (tableId: string): Promise<HostThanks> => authedFetch(own(tableId)),
   open: (tableId: string, open: boolean): Promise<HostThanks> =>
     authedFetch(`${own(tableId)}/open`, { method: 'PUT', body: JSON.stringify({ open }) }),
+  post: (tableId: string, change: { on: boolean; photos?: string[] }): Promise<HostThanks> =>
+    authedFetch(`${own(tableId)}/post`, { method: 'PUT', body: JSON.stringify(change) }),
   addPhoto: (tableId: string, photo: Blob): Promise<HostThanks> => {
     const form = new FormData();
     form.append('image', photo, 'photo.jpg');

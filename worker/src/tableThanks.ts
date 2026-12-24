@@ -23,6 +23,7 @@ import { privatePhotoResponse, readPrivatePhotoUpload, servePrivatePhotoObject, 
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
 import { sitDoors } from './sitDoors';
+import { mayPostTables, readTablePost, readTablePostChange, saveTablePost } from './tablePost';
 import { firstName } from './sitTablePhotos';
 import {
   findThanksGuest, GUEST_PHOTOS_MAX, newSecret, offeredPhotos, readThanksGuestChange, saveThanksGuest, TABLE_GUEST_PHOTOS_MAX,
@@ -341,17 +342,20 @@ async function thanksBody(db: D1Database, readPublic: PublicProductReader, event
 }
 
 /** The host's own view: whether the link is open, the link, and exactly what a guest sees. */
-export async function readTableThanks(db: D1Database, readPublic: PublicProductReader, table: OwnHostedTable, origin: string) {
+export async function readTableThanks(db: D1Database, readPublic: PublicProductReader, table: OwnHostedTable, origin: string, userId: string) {
   const thanks = await db.prepare('SELECT code, approved_at FROM table_thanks WHERE event_id = ? AND account_id = ?')
     .bind(table.id, table.account_id).first<{ code: string; approved_at: string | null }>();
   const open = Boolean(thanks?.approved_at);
   const photoPath = (id: string) => `/api/me/tables/${encodeURIComponent(table.id)}/thanks/photos/${id}`;
-  const [page, offered, comeAgain] = await Promise.all([
+  const [page, offered, comeAgain, post, mayPost] = await Promise.all([
     thanksBody(db, readPublic, table, photoPath), offeredPhotos(db, table, photoPath), whoWouldComeAgain(db, table),
+    readTablePost(db, table), mayPostTables(db, userId),
   ]);
   return {
     open, link: open ? `${origin}/thanks/${thanks!.code}` : null,
     page, offered, come_again: comeAgain,
+    // Shown to a host who may put an evening on the Tea table, or has one there to take off.
+    ...(mayPost || post.on ? { post } : {}),
   };
 }
 
@@ -387,10 +391,10 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
       const own = await deps.requireOwnTable(request, env, params.id);
       return 'error' in own ? own.error : run(own, request, env, params);
     };
-  const view = async (env: E, table: OwnHostedTable, status = 200) =>
-    reply(await readTableThanks(env.DB, deps.readPublic(env), table, deps.appOrigin(env)), status);
+  const view = async (env: E, { table, host }: Own, status = 200) =>
+    reply(await readTableThanks(env.DB, deps.readPublic(env), table, deps.appOrigin(env), host.userId), status);
 
-  const read = forHost(async ({ table }, _request, env) => view(env, table));
+  const read = forHost(async ({ table, host }, _request, env) => view(env, { table, host }));
 
   // POST .../thanks/plan and PUT .../thanks {came, teas, words}: the same input, read over or saved.
   const plan = forHost(async ({ table }, request, env) => {
@@ -399,19 +403,19 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     const planned = await planTableThanks(env.DB, table, input);
     return 'refused' in planned ? refusal(planned) : reply(planned);
   });
-  const save = forHost(async ({ table }, request, env) => {
+  const save = forHost(async ({ table, host }, request, env) => {
     const input = readThanksInput(await request.json().catch(() => null));
     if ('refused' in input) return refusal(input);
     const saved = await saveTableThanks(env.DB, table, input);
-    return 'refused' in saved ? refusal(saved) : view(env, table);
+    return 'refused' in saved ? refusal(saved) : view(env, { table, host });
   });
 
   // PUT .../thanks/open {open}: the host's yes, and taking it back.
-  const open = forHost(async ({ table }, request, env) => {
+  const open = forHost(async ({ table, host }, request, env) => {
     const body = await request.json().catch(() => null) as { open?: unknown } | null;
     if (typeof body?.open !== 'boolean') return refusal(refuse(400, 'table_thanks_open', 'Say whether the link is open.'));
     const set = await setThanksOpen(env.DB, table, body.open);
-    return 'refused' in set ? refusal(set) : view(env, table);
+    return 'refused' in set ? refusal(set) : view(env, { table, host });
   });
 
   // POST .../thanks/photos (multipart, one photograph already framed in the
@@ -437,9 +441,16 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     await env.ATLAS_BUCKET.delete(key);
     return refusal(refuse(409, 'table_photos_full', by ? `You can add up to ${GUEST_PHOTOS_MAX} photographs.` : `A table keeps up to ${TABLE_PHOTOS_MAX} photographs.`));
   };
+  // PUT .../thanks/post {on, photos}: the evening on the Tea table, and off it again (tablePost.ts).
+  const post = forHost(async ({ table, host }, request, env) => {
+    const change = readTablePostChange(await request.json().catch(() => null));
+    if ('refused' in change) return refusal(change);
+    const saved = await saveTablePost(env.DB, table, host.userId, change);
+    return 'refused' in saved ? refusal(saved) : view(env, { table, host });
+  });
   const addPhoto = forHost(async ({ table, host }, request, env) => {
     const limited = await deps.limit(request, env, `table-photo:${host.userId}`);
-    return limited ?? await storePhoto(request, env, table, null) ?? view(env, table, 201);
+    return limited ?? await storePhoto(request, env, table, null) ?? view(env, { table, host }, 201);
   });
   const photoOf = (env: E, event: { id: string; account_id: string }, id: string) => env.DB.prepare(
     'SELECT id, object_key FROM table_photos WHERE id = ? AND event_id = ? AND account_id = ?',
@@ -456,18 +467,18 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     await env.DB.prepare('DELETE FROM table_photos WHERE id = ?').bind(photo.id).run();
     return null;
   };
-  const removePhoto = forHost(async ({ table }, _request, env, { photoId }) => {
+  const removePhoto = forHost(async ({ table, host }, _request, env, { photoId }) => {
     const photo = await photoOf(env, table, photoId);
-    return photo ? await erasePhoto(env, photo) ?? view(env, table) : noPhoto();
+    return photo ? await erasePhoto(env, photo) ?? view(env, { table, host }) : noPhoto();
   });
   // PUT .../thanks/photos/:photoId {shown}: a guest's photograph joins the page on the host's yes, and leaves it on his no.
-  const showPhoto = forHost(async ({ table }, request, env, { photoId }) => {
+  const showPhoto = forHost(async ({ table, host }, request, env, { photoId }) => {
     const body = await request.json().catch(() => null) as { shown?: unknown } | null;
     if (typeof body?.shown !== 'boolean') return refusal(refuse(400, 'table_photo_shown', 'Say whether the photograph shows.'));
     const set = await env.DB.prepare(
       `UPDATE table_photos SET shown_at = CASE WHEN ? THEN COALESCE(shown_at, datetime('now')) END WHERE id = ? AND event_id = ? AND account_id = ? AND guest_id IS NOT NULL`,
     ).bind(body.shown ? 1 : 0, photoId, table.id, table.account_id).run();
-    return set.meta?.changes ? view(env, table) : noPhoto();
+    return set.meta?.changes ? view(env, { table, host }) : noPhoto();
   });
 
   // GET /api/thanks/:code, and its photographs: anyone with the link, no
@@ -526,6 +537,7 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     ['PUT', '/api/me/tables/:id/thanks', save],
     ['POST', '/api/me/tables/:id/thanks/plan', plan],
     ['PUT', '/api/me/tables/:id/thanks/open', open],
+    ['PUT', '/api/me/tables/:id/thanks/post', post],
     ['POST', '/api/me/tables/:id/thanks/photos', addPhoto],
     ['GET', '/api/me/tables/:id/thanks/photos/:photoId', hostPhoto],
     ['DELETE', '/api/me/tables/:id/thanks/photos/:photoId', removePhoto],

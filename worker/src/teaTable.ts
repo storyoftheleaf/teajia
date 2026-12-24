@@ -49,6 +49,7 @@ import { formalSessionCardColumns, publishedSitRecap, sessionCards, type Session
 import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph } from '../../src/lib/familyContract';
 import { recapPath } from '../../src/lib/publicSitConnections';
 import { teaTableOpen } from '../../src/lib/teaTable';
+import { firstName } from './sitTablePhotos';
 import { withdrawTastingShare } from './tastingWithdrawal';
 import { ownQuestionKeys, questionsOpen, tableQuestionsRead } from './knowThisTea';
 import {
@@ -95,7 +96,7 @@ const TASTING_ON_TABLE = `
   AND a.status = 'active' AND a.public_enabled = 1`;
 
 /** A recap on the table. Needs e (events) and a (accounts). */
-const RECAP_ELIGIBLE = `e.network_discovery = 1 AND ${publishedSitRecap}`;
+const RECAP_ELIGIBLE = `(e.network_discovery = 1 OR e.recap_posted_at IS NOT NULL) AND ${publishedSitRecap}`;
 const RECAP_ON_TABLE = `
   ${RECAP_ELIGIBLE}
   AND e.tea_table_at IS NOT NULL AND e.tea_table_hidden_at IS NULL`;
@@ -266,7 +267,7 @@ function tastingsRead(db: D1Database, filter: Filter): TableRead<TeaTableTasting
   })) };
 }
 
-type RecapRow = SessionCardRow & { id: string; at: string; timezone: string | null };
+type RecapRow = SessionCardRow & { id: string; at: string; timezone: string | null; poster?: string | null };
 
 /** The printed day belongs to the sit. Keep the zone and venue out of the public card. */
 function recapDay(value: string, zone: string | null): string {
@@ -287,12 +288,13 @@ function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
   const binds: unknown[] = [];
   const conditions = where('recap', 'e.tea_table_at', 'e.id', filter, binds);
   const statement = db.prepare(
-    `SELECT e.id, e.tea_table_at AS at, e.timezone, ${formalSessionCardColumns}, a.name AS host
+    `SELECT e.id, e.tea_table_at AS at, e.timezone, ${formalSessionCardColumns}, a.name AS host,
+            CASE WHEN e.recap_posted_at IS NOT NULL THEN (SELECT u.name FROM users u WHERE u.id = e.host_user_id) END AS poster
        FROM events e JOIN accounts a ON a.id = e.account_id
       WHERE ${RECAP_ON_TABLE}${conditions}
       ORDER BY datetime(e.tea_table_at) DESC, e.id DESC LIMIT ?`,
   ).bind(...binds, filter.limit);
-  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & Pick<RecapRow, 'id' | 'at' | 'timezone'>>).map(card => ({
+  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & Pick<RecapRow, 'id' | 'at' | 'timezone' | 'poster'>>).map(card => ({
     kind: 'recap' as const,
     id: card.id,
     at: card.at,
@@ -300,7 +302,8 @@ function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
     title: card.title,
     session_date: card.event_date,
     session_day: recapDay(card.event_date, card.timezone),
-    host: card.host ?? null,
+    // A person's own table is signed by first name, as their thank-you is.
+    host: firstName(card.poster) || card.host || null,
     writing: card.writing,
     teas: card.teas.map(tea => tea.name),
     tea_type: card.teas[0]?.type ?? null,
@@ -501,7 +504,8 @@ export async function setTeaTableRecap(db: D1Database, accountId: string, userId
     ).bind(userId, eventId, accountId, eventId).run();
   } else if (onTable === false) {
     await db.batch([
-      db.prepare('UPDATE events SET tea_table_at = NULL, tea_table_by = NULL WHERE id = ? AND account_id = ?').bind(eventId, accountId),
+      // An evening posted from a table that goes by its link was public for the Tea table alone.
+      db.prepare('UPDATE events SET tea_table_at = NULL, tea_table_by = NULL, recap_posted_at = NULL WHERE id = ? AND account_id = ?').bind(eventId, accountId),
       db.prepare(`DELETE FROM tea_table_holds WHERE item_kind = 'recap' AND item_id = ?
         AND EXISTS (SELECT 1 FROM events WHERE id = ? AND account_id = ?)`).bind(eventId, eventId, accountId),
     ]);

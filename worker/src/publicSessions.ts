@@ -16,6 +16,9 @@
 import { publicSitProfile, publishedSitRecap } from './publicSitConnections';
 import { privateAttendeeSeatMatch } from './privateSessionReflections';
 import { readSitPhotoRendition, sitPhotoRenditionResponse } from './revocableSitPhotos';
+import { publishedPageOf } from './sitDoors';
+import { postedPhotoKey, postedPhotos } from './tablePost';
+import { servePrivatePhotoObject } from './privatePhotoUpload';
 import { resolveSessionTeas, type PublicProductReader, type PublicSessionTea, type SessionTeaRef } from './sessionTeas';
 import { GUEST_BOOK_NOTE_LIMIT, guestSignature, prepareGuestBookNote } from './sessionGuestBook';
 import { readSessionServedTeas } from './sessionServedTeas';
@@ -29,7 +32,9 @@ type Auth<E> = (request: Request, env: E) => Promise<{ userId: string } | { erro
 import type { SessionGuestItem, SessionPerson, SessionPhotograph, SessionSignature } from '../../shared/sessionTea';
 
 type EventRow = { id: string; account_id: string; slug: string; title: string; event_date: string;
-  notes: string | null; gallery: string | null };
+  notes: string | null; gallery: string | null;
+  /** The host of a table of their own, posted by them (tablePost.ts). */
+  poster?: string | null };
 
 const noStore = { 'Cache-Control': 'no-store' };
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: noStore });
@@ -40,6 +45,7 @@ const roleOrder = `CASE ec.role WHEN 'lead_host' THEN 0 WHEN 'co_host' THEN 1
   WHEN 'guest_host' THEN 2 WHEN 'photographer' THEN 3 ELSE 4 END`;
 
 const publishedEvent = `SELECT e.id, e.account_id, e.slug, e.title, e.event_date,
+    CASE WHEN e.recap_posted_at IS NOT NULL THEN e.host_user_id END AS poster,
     (SELECT ps.session_notes FROM event_post_session ps WHERE ps.event_id = e.id AND ps.account_id = e.account_id LIMIT 1) AS notes,
     (SELECT ps.gallery_images FROM event_post_session ps WHERE ps.event_id = e.id AND ps.account_id = e.account_id LIMIT 1) AS gallery
   FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap}`;
@@ -292,10 +298,15 @@ export async function formalSessionRecap(db: D1Database, readPublic: PublicProdu
   const event = await readEventBySlug(db, slug);
   if (!event) return null;
   const people = (await peopleOf(db, [event])).get(event.id) ?? [];
-  const [teas, photos, notes, pouredWith, space] = await Promise.all([
+  // A table of one's own carries no written credits: its host is whoever posted it, once their page is published.
+  if (event.poster && !people.some(person => person.role === 'lead_host')) {
+    const page = await publishedPageOf(db, event.poster);
+    if (page) people.unshift({ ...page, role: 'lead_host' });
+  }
+  const [teas, photos, notes, pouredWith, space, posted] = await Promise.all([
     teasOf(db, readPublic, event), publicGuestPhotos(db, event), publicGuestNotes(db, event),
     acknowledged ? pouredWithOf(db, event) : Promise.resolve(null),
-    sitSpace(db, event),
+    sitSpace(db, event), postedPhotos(db, event),
   ]);
   const host = hostSignature(people);
   const placed = placeGuestItems(teas, photos, notes);
@@ -310,7 +321,7 @@ export async function formalSessionRecap(db: D1Database, readPublic: PublicProdu
     note: writing ? { text: writing, by: host } : null,
     galleryPhoto: images[0] ?? null,
     teas: placed.teas,
-    table: [...images.slice(1).map(src => ({ src, alt: `Photo from ${event.title}`, by: host })), ...placed.table],
+    table: [...images.slice(1).map(src => ({ src, alt: `Photo from ${event.title}`, by: host })), ...posted.map(photo => ({ ...photo, by: photo.by ?? host })), ...placed.table],
     guestBook: placed.guestBook,
   };
 }
@@ -354,6 +365,13 @@ export function publicSessionRoutes<E extends Env>(deps: {
     // Recheck after the storage read so a withdrawal during I/O takes effect.
     return bytes && (await read())?.object_key === source.object_key
       ? sitPhotoRenditionResponse(request, bytes) : json({ error: 'Photo not found.' }, 404);
+  };
+
+  // A photograph its host chose for the Tea table; asked again on every read, so taking it off closes it.
+  const tablePhoto: Handler<E> = async (_request, env, { slug, photoId }) => {
+    const event = await readEventBySlug(env.DB, slug);
+    const key = event && await postedPhotoKey(env.DB, event, photoId);
+    return key ? servePrivatePhotoObject(env.ATLAS_BUCKET, key) : json({ error: 'Photo not found.' }, 404);
   };
 
   // "Add yours": only someone who sat at this table, by the existing seat check.
@@ -412,6 +430,7 @@ export function publicSessionRoutes<E extends Env>(deps: {
     ['DELETE', '/api/me/sit-recaps/:slug/photos/:photoId', addPhoto],
     ['GET', '/api/public/sit-recaps/:slug', recap],
     ['GET', '/api/public/sit-recaps/:slug/photos/:photoId', photo],
+    ['GET', '/api/public/sit-recaps/:slug/table-photos/:photoId', tablePhoto],
     ['GET', '/api/me/sit-recaps/:slug/guest-book', mine],
     ['PUT', '/api/me/sit-recaps/:slug/guest-book', mine],
   ];
