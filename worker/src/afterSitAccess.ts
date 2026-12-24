@@ -60,7 +60,7 @@ const eventJoins = `
   JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
   JOIN accounts shop ON shop.id = a.account_id`;
 
-function privateResponse(response: Response) {
+export function privateResponse(response: Response) {
   response.headers.set('Cache-Control', 'private, no-store');
   response.headers.set('Referrer-Policy', 'no-referrer');
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');

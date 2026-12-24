@@ -3,11 +3,10 @@ import { Camera, ImagePlus } from 'lucide-react';
 import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
 import { selectIsOwnerTier, useAppStore } from '../../../../lib/store';
-import { api } from '../../../../lib/api';
 import { mediaUrl } from '../../../../lib/mediaUrl';
 import type { Product } from '../../../types';
 import type { SaveField } from './MiniPageSheets';
-import { firstPhotoSlot, photoFieldUpdate, reorderPhotos, type PhotoSlot } from './quickPhotoModel';
+import { firstPhotoSlot, photoFieldUpdate, reorderPhotos, uploadProductPhoto, type PhotoSlot } from './quickPhotoModel';
 import { usePhotoEditor } from '../../../../components/shared/usePhotoEditor';
 import { looksLikePhoto } from '../../../../components/vendors/facePhotoFile';
 
@@ -71,9 +70,7 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
     try {
       if (!next.url) {
         setStatus('Uploading photo…');
-        const extension = next.file.name.split('.').pop()?.replace(/[^a-z0-9]/gi, '').toLowerCase() || 'jpg';
-        // A unique upload keeps the old image intact if saving the product fails.
-        const url = await api.uploadImage(next.file, { filename: `product-photo-${crypto.randomUUID()}.${extension}` });
+        const url = await uploadProductPhoto(next.file);
         next = { ...next, url }; setPending(next);
       }
       setStatus('Saving photo…');

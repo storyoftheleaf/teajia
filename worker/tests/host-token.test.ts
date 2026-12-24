@@ -38,7 +38,7 @@ const HOST_SET = [
   'make_circle', 'put_table_in_circle', 'list_my_circles',
   'list_my_favourites', 'set_my_favourite', 'set_my_recap_on_tea_table',
   // The rest of the host's page (review A11-10), each through its own route.
-  'change_my_table', 'mark_who_came', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
+  'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
   'set_your_table', 'ask_guest_back', 'offer_article',
   'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
 ].sort();
