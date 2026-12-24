@@ -12,15 +12,14 @@
  * own files come from what the first open loaded, as a phone's browser keeps
  * them. The steps and photographs must come from what the page itself kept.
  *
- * The host's page exists only while Launch 2 is open, so this spec needs a
- * site started with VITE_FEW_HOSTS_OPEN=true and is skipped otherwise.
+ * Hosting is open by default. Skip only when the test site explicitly closes it.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { BrowserContext, Page, Route } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-test.skip(process.env.VITE_FEW_HOSTS_OPEN !== 'true', 'Needs a site started with VITE_FEW_HOSTS_OPEN=true');
+test.skip(process.env.VITE_FEW_HOSTS_OPEN === 'false', 'The test site has hosting turned off.');
 test.use({ viewport: { width: 390, height: 844 } });
 
 const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -54,8 +53,15 @@ function hostState() {
     places: [] as Array<{ id: string; name: string; address: string | null; map_link: string | null; venue_guide: any }>,
     saved: [] as any[],
     kept: [] as string[],
+    replies: { save: Promise.resolve(), keep: Promise.resolve(), photo: Promise.resolve() },
     uploads: 0,
   };
+}
+
+function holdReply(state: ReturnType<typeof hostState>, action: keyof typeof state.replies) {
+  let release!: () => void;
+  state.replies[action] = new Promise<void>(resolve => { release = resolve; });
+  return release;
 }
 
 async function openWay(page: Page, state: ReturnType<typeof hostState>) {
@@ -71,10 +77,12 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
       const body = request.postDataJSON();
       state.saved.push(body);
       state.way = { ...body, place_id: state.way.place_id };
+      await state.replies.save;
       return route.fulfill({ json: { way: state.way, places: state.places } });
     }
     if (pathname === '/api/me/tables/t-ana/way/photos' && method === 'POST') {
       state.uploads += 1;
+      await state.replies.photo;
       expect(request.headers()['content-type']).toContain('multipart/form-data');
       return route.fulfill({ status: 201, json: { url: photo(`up-${state.uploads}`), key: `accounts/ana-personal/venue-guide/up-${state.uploads}.png` } });
     }
@@ -84,6 +92,7 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
       const place = { id: 'p-new', name, address: state.way.address, map_link: state.way.map_link, venue_guide: state.way.venue_guide };
       state.places = [place];
       state.way.place_id = 'p-new';
+      await state.replies.keep;
       return route.fulfill({ json: { place } });
     }
     return route.fulfill({ json: {} });
@@ -92,15 +101,19 @@ async function openWay(page: Page, state: ReturnType<typeof hostState>) {
   await expect(page.getByRole('heading', { name: 'The way in', level: 2 })).toBeVisible();
 }
 
-async function addStep(page: Page, n: number, line: string) {
-  await page.getByRole('button', { name: 'Add a step' }).click();
-  await page.getByLabel(`Step ${n}`, { exact: true }).fill(line);
+async function frameStepPhoto(page: Page, n: number) {
   // The photograph is picked, then opens in the shared photo editor; only the framed photograph is uploaded.
   await page.getByTestId(`way-step-photo-picker-${n}`).setInputFiles({ name: `step-${n}.png`, mimeType: 'image/png', buffer: picture });
   const editor = page.getByRole('dialog', { name: `Photograph for step ${n}` });
   await expect(editor).toBeVisible();
   await editor.getByRole('button', { name: 'Use photograph' }).click();
   await expect(editor).toHaveCount(0);
+}
+
+async function addStep(page: Page, n: number, line: string) {
+  await page.getByRole('button', { name: 'Add a step' }).click();
+  await page.getByLabel(`Step ${n}`, { exact: true }).fill(line);
+  await frameStepPhoto(page, n);
   await expect(page.locator(`[data-way-step="${n}"] img`)).toHaveAttribute('src', new RegExp(`up-${n}\\.png$`));
 }
 
@@ -141,20 +154,31 @@ test('a host adds three steps with photographs through the editor, reorders them
   });
 
   await page.getByLabel('Place name').fill('Ubud house');
-  await page.getByRole('button', { name: 'Keep this for next time' }).click();
+  const release = holdReply(state, 'keep');
+  try {
+    await page.getByRole('button', { name: 'Keep this for next time' }).click();
+    await expect.poll(() => state.kept).toEqual(['Ubud house']);
+    await page.getByLabel('Place name').fill('Annex');
+  } finally {
+    release();
+  }
   await expect(page.getByText('Kept as Ubud house for next time.')).toBeVisible();
-  expect(state.kept).toEqual(['Ubud house']);
+  await expect(page.getByLabel('Place name')).toHaveValue('Annex');
+  await expect(page.getByRole('button', { name: 'Save the way in' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Use the way to Ubud house' })).toBeVisible();
 });
 
-test('a saved place’s way is copied in and saved for this table', async ({ page }) => {
+const ubudWay = {
+  address: 'Jalan Raya Ubud 12', map_link: 'https://maps.example.test/?q=ubud',
+  venue_guide: { steps: [{ description: 'Blue gate.', image_url: photo('kept-1') }, { description: 'Garden path.', image_url: photo('kept-2') }], parking_notes: 'By the wall.' },
+};
+const ubudPlace = { id: 'p-ubud', name: 'Ubud house', ...ubudWay };
+
+test('one tap saves a kept way for this table and only a new edit enables Save again', async ({ page }) => {
   const state = hostState();
   state.places = [
     { id: 'p-empty', name: 'Studio', address: 'Somewhere', map_link: null, venue_guide: null },
-    {
-      id: 'p-ubud', name: 'Ubud house', address: 'Jalan Raya Ubud 12', map_link: 'https://maps.example.test/?q=ubud',
-      venue_guide: { steps: [{ description: 'Blue gate.', image_url: photo('kept-1') }, { description: 'Garden path.', image_url: photo('kept-2') }], parking_notes: 'By the wall.' },
-    },
+    ubudPlace,
   ];
   await openWay(page, state);
   // Only a place with a way to copy is offered.
@@ -165,10 +189,109 @@ test('a saved place’s way is copied in and saved for this table', async ({ pag
   await expect(page.getByLabel('Where to park')).toHaveValue('By the wall.');
   await expect(page.getByLabel('Address')).toHaveValue('Jalan Raya Ubud 12');
   await expect(page.getByLabel('Place name')).toHaveValue('Ubud house');
-  await page.getByRole('button', { name: 'Save the way in' }).click();
+  await expect(page.getByText('Using the way to Ubud house for this table.')).toBeVisible();
+  const save = page.getByRole('button', { name: 'Save the way in' });
+  await expect(save).toBeDisabled();
+  expect(state.saved).toEqual([ubudWay]);
+
+  await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+  await expect(save).toBeEnabled();
+  await save.click();
   await expect(page.getByText('Saved.')).toBeVisible();
-  expect(state.saved.at(-1).venue_guide.steps).toEqual(state.places[1].venue_guide.steps);
+  await expect(save).toBeDisabled();
+  expect(state.saved).toEqual([ubudWay, { ...ubudWay, address: 'Jalan Raya Ubud 14' }]);
   await noSideScroll(page);
+});
+
+for (const action of ['Use the way to Ubud house', 'Save the way in', 'Keep this for next time']) {
+  test(`edits while “${action}” is pending stay unsaved and can be saved afterwards`, async ({ page }) => {
+    const state = hostState();
+    const keeping = action === 'Keep this for next time';
+    if (action === 'Use the way to Ubud house') state.places = [ubudPlace];
+    else state.way = { ...ubudWay, place_id: null };
+    const release = holdReply(state, keeping ? 'keep' : 'save');
+    await openWay(page, state);
+    const save = page.getByRole('button', { name: 'Save the way in' });
+    const step = page.getByLabel('Step 1', { exact: true });
+    if (!state.places.length) await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+    if (keeping) await page.getByLabel('Place name').fill('Ubud house');
+    try {
+      await page.getByRole('button', { name: action }).click();
+      await expect.poll(() => keeping ? state.kept.length : state.saved.length).toBe(1);
+      expect(state.saved[0].venue_guide.steps).toEqual(ubudWay.venue_guide.steps);
+      await step.fill('Use the side gate.');
+      if (keeping) await page.getByLabel('Place name').clear();
+    } finally {
+      release();
+    }
+    await expect(save).toBeEnabled();
+    await expect(step).toHaveValue('Use the side gate.');
+    await expect(page.locator('[data-host-part="way"] [role="status"]')).toHaveCount(0);
+    if (keeping) {
+      expect(state.kept).toEqual(['Ubud house']);
+      await expect(page.getByLabel('Place name')).toHaveValue('');
+    }
+    await save.click();
+    await expect(page.getByText('Saved.')).toBeVisible();
+    expect(state.saved).toHaveLength(2);
+    expect(state.saved[1].venue_guide.steps[0]).toEqual({ description: 'Use the side gate.', image_url: photo('kept-1') });
+    await expect(save).toBeDisabled();
+  });
+}
+
+for (const copying of [false, true]) {
+  test(`a step photograph still lands when ${copying ? 'using a saved place' : 'saving a blank step'} finishes first`, async ({ page }) => {
+    const state = hostState();
+    if (copying) state.places = [ubudPlace];
+    const releaseSave = holdReply(state, 'save');
+    const releasePhoto = holdReply(state, 'photo');
+    const save = page.getByRole('button', { name: 'Save the way in' });
+    await openWay(page, state);
+    try {
+      if (copying) {
+        await page.getByRole('button', { name: 'Use the way to Ubud house' }).click();
+      } else {
+        await page.getByLabel('Address').fill('Jalan Raya Ubud 14');
+        await page.getByRole('button', { name: 'Add a step' }).click();
+        await save.click();
+      }
+      await expect.poll(() => state.saved.length).toBe(1);
+      await frameStepPhoto(page, 1);
+      await expect.poll(() => state.uploads).toBe(1);
+      await expect(save).toHaveAttribute('aria-busy', 'true');
+      releaseSave();
+      await expect(save).toHaveAttribute('aria-busy', 'false');
+      await expect(save).toBeDisabled();
+      await expect(page.locator('[data-host-part="way"] [role="status"]')).toHaveCount(0);
+    } finally {
+      releaseSave();
+      releasePhoto();
+    }
+    await expect(page.locator('[data-way-step="1"] img')).toHaveAttribute('src', /up-1\.png$/);
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+    expect(state.saved).toHaveLength(2);
+    expect(state.saved[1].venue_guide.steps[0]).toEqual({
+      description: copying ? 'Blue gate.' : '', image_url: photo('up-1'),
+    });
+    await page.reload();
+    await expect(page.locator('[data-way-step="1"] img')).toHaveAttribute('src', /up-1\.png$/);
+    await expect(save).toBeDisabled();
+  });
+}
+
+test('a step with only a film can be kept as a place', async ({ page }) => {
+  const state = hostState();
+  state.way.venue_guide = {
+    steps: [{ description: '', video_url: 'https://media.teajia.co/accounts/ana-personal/venue-guide/entry.mp4' }],
+  };
+  await openWay(page, state);
+  await page.getByLabel('Place name').fill('Front gate');
+  await page.getByRole('button', { name: 'Keep this for next time' }).click();
+  await expect(page.getByText('Kept as Front gate for next time.')).toBeVisible();
+  expect(state.kept).toEqual(['Front gate']);
+  expect(state.saved).toEqual([]);
 });
 
 // ── The guest ──
@@ -250,14 +373,61 @@ async function stepThrough(page: Page) {
   await expect(reader.getByText('Step 2 of 3')).toBeVisible();
 }
 
-// Opening a cache creates it, so photographs are counted only in caches that
-// already exist, and never while checking that everything is gone.
-const keptOnPhone = (page: Page, countPhotos = true) => page.evaluate(async (count) => {
+// Inspect both the original cache and the phone's photo store. Never open
+// a missing store just to check that the invitation has been cleared.
+const keptOnPhone = (page: Page) => page.evaluate(async () => {
+  const records = Object.keys(localStorage).filter(key => key.startsWith('teajia.way.'));
   const names = (await caches.keys()).filter(name => name.startsWith('teajia-way:'));
   let photos = 0;
-  if (count) for (const name of names) photos += (await (await caches.open(name)).keys()).length;
-  return { records: Object.keys(localStorage).filter(key => key.startsWith('teajia.way.')), caches: names, photos };
-}, countPhotos);
+  for (const name of names) photos += (await (await caches.open(name)).keys()).length;
+  if (typeof indexedDB !== 'undefined' && (await indexedDB.databases()).some(db => db.name === 'teajia-way-photos')) {
+    photos += await new Promise<number>((resolve, reject) => {
+      const open = indexedDB.open('teajia-way-photos');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const count = db.transaction('photos').objectStore('photos').count();
+        count.onsuccess = () => resolve(count.result);
+        count.onerror = () => reject(count.error);
+        db.close();
+      };
+    });
+  }
+  return { records, caches: names, photos };
+});
+
+test('a long direction and a long place name fit the active card on a narrow phone', async ({ page, context }) => {
+  const answer = guestAnswer(2 * hour);
+  const guide = JSON.parse(answer.event.venue_guide);
+  const directions = [
+    'Start from the blue gate and follow the garden path past the two shade trees. Once you reach the courtyard, look to your right for the sign at the top of the stone steps. Continue through the covered walkway until you reach the small white house, and knock on the side door.',
+    `Follow the alley beside the house marked ${'WEST'.repeat(15)} and take the steps on your left.`,
+  ];
+  guide.steps = directions.map((description, i) => ({ description, image_url: photo('s' + (i + 1)) }));
+  await guestPage(context, () => ({ ...answer, event: { ...answer.event, venue_guide: JSON.stringify(guide) } }), { on: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/m/tok-rui');
+  const reader = page.locator('[data-way-reader]');
+  await expect(reader).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [index, line] of directions.entries()) {
+    if (index) await reader.getByRole('button', { name: 'Next' }).click();
+    const text = reader.locator('[data-way-line]');
+    await expect(text).toHaveText(line);
+    // overflow:hidden can lose the start or side of the line with no page overflow.
+    const card = (await reader.boundingBox())!;
+    const words = (await text.boundingBox())!;
+    expect(words.y).toBeGreaterThanOrEqual(card.y);
+    expect(words.y + words.height).toBeLessThanOrEqual(card.y + card.height);
+    expect(await text.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+    for (const name of ['Back', 'Next']) {
+      const control = (await reader.getByRole('button', { name }).boundingBox())!;
+      expect(control.y).toBeGreaterThanOrEqual(words.y + words.height);
+      expect(control.width).toBeGreaterThanOrEqual(120);
+    }
+    await noSideScroll(page);
+  }
+});
 
 test('a confirmed guest steps through the way, and it still opens without signal until the session ends', async ({ page, context }) => {
   test.setTimeout(60_000);
@@ -275,7 +445,7 @@ test('a confirmed guest steps through the way, and it still opens without signal
   expect(next!.height).toBeGreaterThanOrEqual(Math.max(36, tapMin));
   expect(next!.width).toBeGreaterThanOrEqual(120);
   await noSideScroll(page);
-  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: ['teajia-way:tok-rui'], photos: 3 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: [], photos: 3 });
 
   // The signal ends. A reload still shows all three steps and photographs.
   signal.on = false;
@@ -295,7 +465,7 @@ test('a confirmed guest steps through the way, and it still opens without signal
   }, 7 * hour);
   await page.reload();
   await expect(page.getByText('No signal. This is the way in, kept on this phone.')).toHaveCount(0);
-  await expect.poll(() => keptOnPhone(page, false)).toEqual({ records: [], caches: [], photos: 0 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   await expect(page.locator('[data-way-reader]')).toHaveCount(0);
 });
 
@@ -309,8 +479,144 @@ test('a guest whose seat is no longer confirmed loses the kept way at once', asy
 
   answer = { ...answer, attendee: { ...answer.attendee, status: 'cancelled' }, event: { ...answer.event, venue_guide: null as never, address_text: null as never, map_link: null as never } };
   await page.reload();
-  await expect.poll(() => keptOnPhone(page, false)).toEqual({ records: [], caches: [], photos: 0 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   signal.on = false;
   await page.reload();
   await expect(page.getByText('No signal. This is the way in, kept on this phone.')).toHaveCount(0);
+});
+
+test('a temporary interruption can be retried, and a withdrawn reservation clears the way even offline', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+
+  const reservation = '**/api/rsvp/tok-rui';
+  await page.route(reservation, route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Could not load your reservation' })).toBeVisible();
+  await expect(page.getByText('Jalan Raya Ubud 12')).toHaveCount(0);
+  expect((await keptOnPhone(page)).photos).toBe(3);
+  await page.unroute(reservation);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await stepThrough(page);
+
+  await page.route(reservation, route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+  await page.unroute(reservation);
+  signal.on = false;
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-kept-way]')).toHaveCount(0);
+});
+
+test('a guest who kept photographs in the earlier browser cache can still open them', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { value: undefined }));
+  await page.goto('/m/tok-rui');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: ['teajia-way:tok-rui'], photos: 3 });
+
+  // The first tab has the earlier cache. The next tab has both browser APIs.
+  signal.on = false;
+  const other = await context.newPage();
+  await other.goto('/m/tok-rui');
+  await expect(other.locator('[data-kept-way]')).toBeVisible({ timeout: 15_000 });
+  await stepThrough(other);
+  await expect(other.locator('[data-way-reader] img')).toHaveAttribute('src', /^blob:/);
+  await other.close();
+});
+
+test('removing one reservation keeps the other invitation’s offline directions on a shared phone', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  const other = guestAnswer(2 * hour);
+  other.attendee.magic_token = 'tok-lin';
+  other.attendee.id = 'g-lin';
+  other.event.address_text = 'Second entrance';
+  await page.route('**/api/rsvp/tok-lin', route => signal.on
+    ? route.fulfill({ json: other })
+    : route.abort('internetdisconnected'));
+  await page.goto('/m/tok-lin');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(6);
+
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.goto('/m/tok-rui');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-lin'], caches: [], photos: 3 });
+  signal.on = false;
+  await page.goto('/m/tok-lin');
+  await expect(page.locator('[data-kept-way]')).toContainText('Second entrance', { timeout: 15_000 });
+  await stepThrough(page);
+});
+
+test('a confirmed cancellation retires the directions even when the next refresh loses signal', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.route('**/api/rsvp/tok-rui', route => {
+    if (route.request().method() !== 'PUT') return route.abort('internetdisconnected');
+    expect(route.request().postDataJSON().status).toBe('cancelled');
+    signal.on = false;
+    return route.fulfill({ json: { success: true, status: 'cancelled' } });
+  });
+  await page.getByRole('button', { name: 'Cancel my reservation' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancel reservation' }).click();
+  await expect(page.getByRole('heading', { name: 'Reservation cancelled' })).toBeVisible();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-venue-guide]')).toHaveCount(0);
+});
+
+test('directions from an address alone still work when an open reservation loses signal', async ({ page, context }) => {
+  test.setTimeout(50_000);
+  const signal = { on: true };
+  const answer = guestAnswer(2 * hour);
+  await guestPage(context, () => ({ ...answer, event: { ...answer.event, venue_guide: null } }), signal);
+  await page.goto('/m/tok-rui');
+  await expect(page.locator('[data-way-line]')).toContainText('Jalan Raya Ubud 12');
+  signal.on = false;
+  // Let the open page refresh its seat as usual.
+  await expect(page.locator('[data-kept-way] [data-way-line]')).toContainText('Jalan Raya Ubud 12', { timeout: 35_000 });
+  await page.locator('[data-way-reader]').getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('[data-way-line]')).toContainText('At the door');
+});
+
+test('a withdrawal while the photo store is blocked is cleaned up when storage returns', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.addInitScript(() => {
+    if (location.pathname === '/m/tok-rui') Object.defineProperty(window, 'indexedDB', { value: undefined });
+  });
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect.poll(async () => (await keptOnPhone(page)).records).toEqual([]);
+  await page.goto('/');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+});
+
+test('returning to the invitation clears directions for a seat the host has withdrawn', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.evaluate(() => localStorage.setItem('teajia_rsvp_ana-next', 'tok-rui'));
+  await page.route('**/api/events/ana-next/public*', route => route.fulfill({ json: {
+    id: 't-ana', slug: 'ana-next', title: 'Ana’s next table', status: 'active',
+    event_date: new Date(Date.now() + 2 * hour).toISOString(), timezone: 'UTC',
+    total_capacity: 6, confirmed_count: 0, offered_count: 0, seats_remaining: 6, confirmed_names: [],
+    requires_approval: 1, door: 'request', hosts: [], host: null, pouring: [],
+  } }));
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ json: { attendee: { status: 'cancelled' } } }));
+  await page.goto('/event/ana-next');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_rsvp_ana-next'))).toBeNull();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
 });

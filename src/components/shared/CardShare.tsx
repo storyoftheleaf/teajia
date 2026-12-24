@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLinkCopy } from '../../hooks/useLinkCopy';
 import type { ShareArticle } from '../article/SharePanel';
 
 /**
@@ -51,17 +52,11 @@ export function useCardShare({ inSheet = false, piece = false }: {
   inSheet?: boolean;
 } = {}) {
   const [open, setOpen] = useState<ShareTarget | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedUrl, manualUrl, reset } = useLinkCopy();
   const returnFocus = useRef<HTMLElement | null>(null);
-  const copy = useCallback(async (url: string) => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch { /* no clipboard */ }
-  }, []);
 
   const share = useCallback(async (target: ShareTarget) => {
+    reset();
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (isPhone()) {
       // The link alone, no picture and no words (Adrian, 2026-12-23: "The most
@@ -76,7 +71,7 @@ export function useCardShare({ inSheet = false, piece = false }: {
     }
     if (inSheet) { await copy(target.url); return; }
     setOpen(target);
-  }, [copy, inSheet]);
+  }, [copy, inSheet, reset]);
 
   // Portalled to the body, so no page's own stacking puts the sheet under the bottom bar.
   const sheet = open && typeof document !== 'undefined' ? createPortal(
@@ -87,5 +82,5 @@ export function useCardShare({ inSheet = false, piece = false }: {
     document.body,
   ) : null;
 
-  return { share, copy, copied, sheet };
+  return { share, copy, copied: copiedUrl !== null, copiedUrl, manualUrl, sheet };
 }

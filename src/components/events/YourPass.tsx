@@ -2,8 +2,9 @@
 // seat's state and page, a +1 who gets their own invitation and asks for
 // their own seat (Adrian, 2026-12-02: "for +1 they reg also"; "her seat is
 // not held until she claims it"), and the account offered once.
-import { useState } from 'react';
+import { useState, type Ref } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { GuestPassLink } from './GuestPassLink';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { guestSignInPath } from '../../lib/authNavigation';
 import { holdKeepTeaser } from '../../lib/keepTeaser';
@@ -14,13 +15,15 @@ const SEAT_WORDS: Record<string, string> = {
   waitlist: 'On the waiting list',
 };
 
-export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownLink, children }: {
+export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownLink, byRequest, statusRef, children }: {
   status: string;
   name?: string | null;
   token?: string | null;
   inviteUrl: string;
   title: string;
   signedIn: boolean;
+  byRequest?: boolean;
+  statusRef?: Ref<HTMLHeadingElement>;
   /** At a by-link door, where no contact was given: the seat's own link to keep. */
   ownLink?: string | null;
   /** More of the guest's own pass, such as asking for a tea. */
@@ -28,33 +31,24 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
 }) {
   const location = useLocation();
   const [friend, setFriend] = useState('');
-  const [copied, setCopied] = useState(false);
-  const copyOwnLink = () => {
-    if (!ownLink) return;
-    navigator.clipboard?.writeText(ownLink).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }).catch(() => undefined);
-  };
   const friendName = friend.trim().split(/\s+/)[0] ?? '';
   const message = friendName ? `${friendName}, come to ${title} with me:` : `Come to ${title} with me:`;
 
   return (
     <div className="flex flex-col gap-5" data-testid="your-pass">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="label-caps text-tea-gold" data-testid="my-seat">{SEAT_WORDS[status] ?? 'Seat asked for'}</p>
+        <h2 ref={statusRef} tabIndex={-1} className="label-caps text-tea-gold scroll-mt-20" data-testid="my-seat">{SEAT_WORDS[status] ?? 'Seat asked for'}</h2>
         {name && <p className="font-display text-ui-20 text-tea-text">{name}</p>}
       </div>
       {status === 'requested' && (
         <p className="text-ui-14 text-tea-text-sec">The host will answer you, and this pass shows the answer.</p>
       )}
+      {status === 'waitlist' && byRequest && (
+        <p className="text-ui-14 text-tea-text-sec">The table is full. If a seat opens, the host will answer you.</p>
+      )}
       {ownLink && (
-        <div className="flex flex-col gap-2" data-testid="seat-by-link-done">
-          <p className="text-ui-14 text-tea-text-sec">Keep this link. It is your own page for this table, and the way back to your seat.</p>
-          <p className="break-all rounded-md border border-tea-border bg-tea-bg px-3 py-2.5 text-ui-13 text-tea-text">{ownLink}</p>
-          <button type="button" onClick={copyOwnLink} className="btn-primary tap-target w-full justify-center">
-            {copied ? 'Copied' : 'Copy my link'}
-          </button>
+        <div data-testid="seat-by-link-done">
+          <GuestPassLink url={ownLink} />
         </div>
       )}
       {token && (

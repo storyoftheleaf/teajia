@@ -18,7 +18,9 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api } from '../../lib/api';
-import { useAppStore } from '../store';
+import { lazyPreload } from '../../lib/lazyWithRetry';
+import { useStepParam } from '../../hooks/useStepParam';
+import { isInvoiceProduct } from '../components/inventory/domain';
 import type { Product } from '../types';
 import { mapAdminProduct } from '../productAdapter';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
@@ -254,11 +256,15 @@ const FlavorCloud: React.FC<{ words: string[] }> = ({ words }) => (
 // Main
 // ────────────────────────────────────────────────────────
 
-export const ProductStoryView: React.FC = () => {
+const QuickInvoiceModal = lazyPreload(() => import('../components/QuickInvoiceModal').then(m => ({ default: m.QuickInvoiceModal })));
+
+type StorySales = Pick<React.ComponentProps<typeof QuickInvoiceModal>, 'products' | 'showToast' | 'onSuccess'>;
+
+export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const goBack = useAdminBack('/admin/stock');
-  const { openPurchaseOrder } = useAppStore();
+  const [invoice, setInvoice] = useStepParam('qi');
   const scope = usePrivateQueryScope();
 
   // ── Product ───────────────────────────────────────────
@@ -640,16 +646,30 @@ export const ProductStoryView: React.FC = () => {
               </div>
             </div>
 
-            {stock != null && stock > 0 && (
-              <button
-                onClick={() => {
-                  openPurchaseOrder();
-                }}
-                className="btn-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40"
-              >
-                <ShoppingBag size={13} />
-                Add to invoice
-              </button>
+            {sales && stock != null && stock > 0 && isInvoiceProduct(product) && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setInvoice('1')}
+                  className="btn-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40"
+                >
+                  <ShoppingBag size={13} />
+                  Add to invoice
+                </button>
+                {invoice === '1' && (
+                  <React.Suspense fallback={<span role="status">Opening invoice…</span>}>
+                    <QuickInvoiceModal
+                      key={JSON.stringify([...scope.key, product.id])}
+                      isOpen
+                      onSuccess={sales.onSuccess}
+                      showToast={sales.showToast}
+                      // The story has the selected item even on a cold visit before the shelf loads.
+                      products={[product, ...sales.products.filter(p => p.id !== product.id)]}
+                      prefill={{ items: [{ productId: product.id, name: product.givenName || product.productName }] }}
+                    />
+                  </React.Suspense>
+                )}
+              </>
             )}
           </div>
 

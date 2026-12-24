@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink, Send, Share2 } from 'lucide-react';
 import { makeCollection } from '../../lib/madeCollectionsApi';
 import { useAppStore } from '../../lib/store';
 import { collectionCard, collectionLink } from './ShareCollection';
+import { ManualCopyLink } from '../shared/ManualCopyLink';
 import { useCardShare } from '../shared/CardShare';
 
 /**
@@ -29,7 +30,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ url: string; title: string; leftOut: number } | null>(null);
-  const { copied, copy, share, sheet } = useCardShare();
+  const { copiedUrl, manualUrl, copy, share, sheet } = useCardShare();
 
   if (!productIds.length) return null;
   const count = `${productIds.length} ${productIds.length === 1 ? 'tea' : 'teas'}`;
@@ -73,13 +74,15 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
               </p>
             )}
           </div>
-          <span className="break-all font-mono text-ui-12 text-tea-text-sec">{made.url}</span>
+          {manualUrl === made.url
+            ? <ManualCopyLink url={made.url} />
+            : <span className="break-all font-mono text-ui-12 text-tea-text-sec">{made.url}</span>}
           <div className="flex flex-wrap items-center justify-end gap-2">
             <a href={made.url} target="_blank" rel="noopener noreferrer" className="btn-quiet tap-target">
               <ExternalLink size={13} /> Open
             </a>
             <button type="button" onClick={() => void copy(made.url)} className="btn-secondary tap-target">
-              {copied ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy link</>}
+              {copiedUrl === made.url ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy link</>}
             </button>
             <button type="button" onClick={() => void share({ card: collectionCard(made.title), url: made.url })} className="btn-primary tap-target">
               <Share2 size={13} /> Share

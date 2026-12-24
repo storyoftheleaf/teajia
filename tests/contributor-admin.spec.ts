@@ -198,6 +198,12 @@ test('publish-bundle staff cannot open contributor administration', async ({ pag
     localStorage.setItem('teajia_token', jwt);
     localStorage.setItem('teajia-storage', JSON.stringify({ version: 2, state: { activeAccountId: 'acct-bali', memberships: [{ account_id: 'acct-bali', account_name: 'Teajia Bali', role: 'staff', bundles: ['publish'] }] } }));
   }, staffToken);
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/admin/magazine');
+  const screens = page.getByRole('navigation', { name: 'Publish screens' });
+  await expect(screens.getByRole('link', { name: 'Guest notes' })).toBeVisible();
+  await expect(screens.getByRole('link', { name: 'Hosts' })).toHaveCount(0);
   await page.goto('/admin/contributors');
   await expect(page.getByText('Access restricted')).toBeVisible();
 });

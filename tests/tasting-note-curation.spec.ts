@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, tapFloor, test, type Page } from './fixtures';
 
 test.use({ serviceWorkers: 'block' });
 
@@ -176,6 +176,45 @@ async function setup(page: Page, { failStar = false }: { failStar?: boolean } = 
   });
   return { journal: () => journal, placements, offer: () => offer, clearDescriptors: () => { showDescriptors = false; } };
 }
+
+test('Publish leads to Guest notes on a narrow phone and marks the current screen', async ({ page, isMobile }) => {
+  await setup(page);
+  await page.route('**/api/admin/articles*', route => route.fulfill({ json: { articles: [] } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin/magazine');
+  const tabs = page.getByRole('navigation', { name: 'Publish screens' });
+  const magazine = tabs.getByRole('link', { name: 'Publish', exact: true });
+  const notes = tabs.getByRole('link', { name: 'Guest notes', exact: true });
+  await expect(magazine).toHaveAttribute('aria-current', 'page');
+  const links = tabs.getByRole('link');
+  await expect(links).toHaveText(['Publish', 'Collections', 'Guest notes', 'Wisdom', 'Hosts']);
+  await page.evaluate(() => document.fonts.ready);
+  // A wide fallback can put Hosts on a row of its own on a Linux phone.
+  for (const [width, fallback] of [[390, false], [390, true], [320, true], [320, false]] as const) {
+    await tabs.evaluate((nav, wide) => {
+      if (wide) nav.style.setProperty('--font-sans', 'monospace');
+      else nav.style.removeProperty('--font-sans');
+    }, fallback);
+    await page.setViewportSize({ width, height: 640 });
+    const minimum = tapFloor();
+    const positions = await links.evaluateAll(items => items.map(item => {
+      const { left, right, width, height, top } = item.getBoundingClientRect();
+      return { left, right, width, height, top };
+    }));
+    expect(positions.every(box => box.left >= 0 && box.right <= width && box.width >= minimum && box.height >= minimum), JSON.stringify(positions)).toBe(true);
+    const rows = [...new Set(positions.map(box => box.top))];
+    expect(rows.length, JSON.stringify({ width, fallback, positions })).toBeLessThanOrEqual(width === 390 ? 1 : 2);
+    for (const top of rows) expect(positions.filter(box => box.top === top).length).toBeGreaterThan(1);
+  }
+  if (isMobile) await notes.tap();
+  else await notes.press('Enter');
+  await expect(page).toHaveURL(/\/admin\/tasting-notes$/);
+  await expect(page.getByRole('heading', { name: 'Guest notes' })).toBeVisible();
+  await expect(notes).toHaveAttribute('aria-current', 'page');
+  await expect(tabs.locator('[aria-current="page"]')).toHaveCount(1);
+  await page.goBack();
+  await expect(magazine).toHaveAttribute('aria-current', 'page');
+});
 
 test('a guest excerpt requires approval and an independent public placement', async ({ page }, testInfo) => {
   test.setTimeout(60_000);

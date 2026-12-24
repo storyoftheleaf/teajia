@@ -63,6 +63,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
 }) => {
   // ── Direction (sale vs purchase) ──────────────────────────────────────
   const direction = useAppStore((s) => s.cartDirection);
+  const isCartOpen = useAppStore((s) => s.isCartOpen);
   const storeVendorName = useAppStore((s) => s.cartVendorName);
   const setCartDirection = useAppStore((s) => s.setCartDirection);
   const isPurchase = direction === 'purchase';
@@ -419,20 +420,45 @@ export const AdminCart: React.FC<AdminCartProps> = ({
   const totalUSD = subtotalUSD + shippingCostUSD;
   const isEmpty = cart.length === 0;
 
-  // ── Auto-copy PO text when purchase receipt appears ─────────────────────
-  useEffect(() => {
-    if (transactionComplete && lastInvoice && isPurchase && lastInvoice._purchaseMessage) {
-      navigator.clipboard.writeText(lastInvoice._purchaseMessage).then(() => {
-        showToast('Copied.', 'success');
-      }).catch(() => { /* clipboard not available */ });
+  // Only the latest attempt on the open receipt can report a result.
+  const purchaseMessage: string | undefined = transactionComplete && isPurchase
+    ? lastInvoice?._purchaseMessage : undefined;
+  const copyAttempt = useRef(0);
+  const orderText = useRef<HTMLTextAreaElement>(null);
+  const [copyFallback, setCopyFallback] = useState<{ select: boolean } | null>(null);
+  const copyPurchaseOrder = useCallback(async (manual: boolean) => {
+    if (!purchaseMessage) return;
+    const attempt = ++copyAttempt.current;
+    try {
+      await navigator.clipboard.writeText(purchaseMessage);
+    } catch {
+      if (attempt === copyAttempt.current) setCopyFallback({ select: manual });
+      return;
     }
-  }, [transactionComplete, lastInvoice, isPurchase, showToast]);
+    if (attempt !== copyAttempt.current) return;
+    setCopyFallback(null);
+    showToast('Copied.', 'success');
+  }, [purchaseMessage, showToast]);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    setCopyFallback(null);
+    void copyPurchaseOrder(false);
+    return () => { copyAttempt.current++; };
+  }, [copyPurchaseOrder, isCartOpen]);
+
+  useEffect(() => {
+    if (copyFallback?.select) {
+      orderText.current?.focus();
+      orderText.current?.select();
+    }
+  }, [copyFallback]);
 
   // ── Receipt screen ─────────────────────────────────────────────────────
 
   if (transactionComplete && lastInvoice) {
     return (
-      <div className="flex flex-col h-full bg-tea-bg overflow-y-auto">
+      <div className={`flex flex-col h-full bg-tea-bg overflow-y-auto ${isPurchase ? 'pb-nav scroll-pb-nav-gap-lg' : ''}`}>
         <div className="flex items-center justify-between p-5 border-b border-tea-border bg-tea-surface/50">
           <h2 className="text-xl font-serif text-tea-text tracking-wide">{isPurchase ? 'Purchase Order Ready' : 'Order Submitted'}</h2>
           <button onClick={onClose} className="nav-control p-1.5">
@@ -502,13 +528,20 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               </div>
             </div>
             <div className="space-y-3 print:hidden">
-              {isPurchase && lastInvoice._purchaseMessage && (
-                <button
-                  onClick={() => { navigator.clipboard.writeText(lastInvoice._purchaseMessage); showToast('Copied.', 'success'); }}
-                  className="btn-primary btn-primary-lg flex w-full"
-                >
+              {purchaseMessage && (
+                <button type="button" onClick={() => void copyPurchaseOrder(true)} className="btn-primary btn-primary-lg flex w-full">
                   <Share2 size={16} /> Copy Order Text
                 </button>
+              )}
+              {purchaseMessage && copyFallback && (
+                <div className="text-left">
+                  <p role="status" className="text-ui-13 text-tea-text-sec">Select and copy the order text below.</p>
+                  <textarea
+                    ref={orderText} readOnly rows={4} value={purchaseMessage} aria-label="Purchase order text"
+                    onFocus={event => event.currentTarget.select()}
+                    className="input-field mt-1 resize-y px-3 py-2 text-ui-14"
+                  />
+                </div>
               )}
               {isPurchase && lastInvoice._vendorPhone && lastInvoice._vendorPhone.length >= 7 ? (
                 <a href={buildWhatsAppUrl(lastInvoice._vendorPhone, lastInvoice._purchaseMessage || '')} target="_blank" rel="noreferrer"
@@ -765,7 +798,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
       </div>
 
       {/* Footer */}
-      <div className="bg-tea-surface border-t border-tea-border p-6 space-y-4 z-20 flex-shrink-0" style={{ boxShadow: '0 -10px 40px var(--tea-accent-sub)' }}>
+      <div className={`bg-tea-surface border-t border-tea-border space-y-4 z-20 flex-shrink-0 ${isPurchase ? 'px-6 pt-6 pb-nav-gap' : 'p-6'}`} style={{ boxShadow: '0 -10px 40px var(--tea-accent-sub)' }}>
         <div className="flex gap-4">
           <div className="flex-1">
             <label className="text-ui-9 text-tea-text-sec uppercase block mb-1">Currency</label>

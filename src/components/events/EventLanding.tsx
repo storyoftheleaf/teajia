@@ -7,7 +7,9 @@ import { flowMoments, tableClock } from '../../lib/tableWords';
 import { GatheringTimingShown } from '../host/tableCard/GatheringTiming';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { forgetWay } from '../../lib/keptWay';
+import { useCancelRSVP } from '../../hooks/useEventPolling';
 import { MapPin, ChevronDown, Users, BookOpen, Edit3, UserCheck } from 'lucide-react';
 import { api, ApiError, hasToken, isTransientApiError } from '../../lib/api';
 import { LoadFailed } from '../shared/LoadFailed';
@@ -248,6 +250,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const queryClient = useQueryClient();
   const { data: event, isLoading, isError, error } = useQuery<PublicEvent>({
     queryKey: ['event-public', slug],
     // First names at the table come only with a confirmed seat taken on this device.
@@ -336,6 +339,15 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     return () => clearTimeout(t);
   }, [isLoading]);
   const [myAttendee, setMyAttendee] = useState<any>(null);
+  // Only move focus when the form the guest was using has been replaced.
+  // A saved pass arriving on page load should not take focus.
+  const focusNewPass = React.useRef(false);
+  const focusPassStatus = React.useCallback((heading: HTMLHeadingElement | null) => {
+    if (heading && focusNewPass.current) {
+      focusNewPass.current = false;
+      heading.focus();
+    }
+  }, []);
   // A guest with a seat at a person's table may write to its host; a seat found by the account carries no number, so its own page is read once.
   const seatToken: string | null = myAttendee && !('host_whatsapp' in myAttendee) && myAttendee.status === 'confirmed'
     ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
@@ -348,7 +360,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   });
   const seatWhatsapp: string | null = typeof (seatPage.data as any)?.attendee?.host_whatsapp === 'string' ? (seatPage.data as any).attendee.host_whatsapp : null;
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-  const [cancelling, setCancelling] = useState(false);
+  const { mutateAsync: cancelSeat, isPending: cancelling } = useCancelRSVP(myAttendee?.magic_token || myAttendee?.magicToken || '');
   const [cancelFeedback, setCancelFeedback] = useState('');
 
   // Parallax for flyer image
@@ -462,6 +474,11 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         if (!(error instanceof ApiError && (error.status === 404 || error.status === 410))) throw error;
       }
       if (!live) return;
+      // The invitation can hear about a withdrawn seat before the guest
+      // opens their own link again. Retire only that seat's private data.
+      void forgetWay(token);
+      queryClient.removeQueries({ queryKey: ['guest-management', token], exact: true });
+      queryClient.removeQueries({ queryKey: ['seat-host-whatsapp', token], exact: true });
       try {
         if (localStorage.getItem(key) === token) localStorage.removeItem(key);
       } catch { /* private mode */ }
@@ -472,7 +489,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       () => { if (live) setSeatLookup('failed'); },
     );
     return () => { live = false; };
-  }, [slug, event, seatLookups]);
+  }, [slug, event, seatLookups, queryClient]);
 
   if (isLoading) {
     return (
@@ -597,7 +614,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const seatBlock = (
       <>
             {myAttendee ? (
-              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
+              <YourPass statusRef={focusPassStatus} byRequest={privateHost && door === 'request' && anyoneHostsOpen()}
+                status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
                 token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
                 ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
                 {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
@@ -613,6 +631,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                       waitlist: showWaitlist,
                       hostName: hostFirst,
                       onAsked: answer => {
+                        focusNewPass.current = true;
                         setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
                         setSeatLookups(n => n + 1);
                       },
@@ -698,6 +717,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </TableGuestCard>
               {timing && <GatheringTimingShown {...timing} />}
               <p className="mt-3 text-center text-ui-13 text-tea-text-sec">
+                {eventFormat && (
+                  <>
+                    <span className="label-caps text-tea-text-sec">{EVENT_FORMAT_LABELS[eventFormat]}</span>
+                    {hostName && ' · '}
+                  </>
+                )}
                 {hostName && <span data-testid="session-host">Hosted by {sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>}
                 {pouring.length > 0 && (
                   <span data-testid="session-pouring">
@@ -1033,18 +1058,14 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                     </button>
                     <button
                       onClick={async () => {
-                        const token = myAttendee.magic_token || myAttendee.magicToken;
-                        setCancelling(true);
                         try {
-                          await api.rsvp.cancel(token);
+                          await cancelSeat(undefined);
                           // A new request from this browser is a new seat.
                           if (slug) forgetSeatKey(slug);
                           setMyAttendee(null);
                           setShowCancelConfirm(false);
                         } catch {
                           setCancelFeedback('Could not cancel. Please contact us directly.');
-                        } finally {
-                          setCancelling(false);
                         }
                       }}
                       disabled={cancelling}

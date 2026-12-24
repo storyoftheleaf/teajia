@@ -376,6 +376,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const needsProducts = adminShellNeedsProducts(location.pathname, {
     registry: isCartOpen, commandPalette: isCommandPaletteOpen,
     importProducts: isImportOpen,
+    quickInvoice: hasSellBundle && hasCatalogBundle && /^\/admin\/products\/[^/]+\/story\/?$/.test(location.pathname)
+      && new URLSearchParams(location.search).get('qi') === '1',
   });
   const { data: products = [], isLoading: productsLoading, isError: productsError, error: productsErrorObj,
     refetch: refetchProducts, refreshProducts, removeProduct } = useProducts({ enabled: isLoggedIn && needsProducts });
@@ -550,6 +552,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       showTeaReading={isOwnerTier}
                       products={products}
                       isLoading={loading}
+                      isError={productsError}
                       onDraftCreated={refetchProducts}
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}
@@ -613,7 +616,12 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               {/* Today folded into Your Table (Adrian, 2026-12-02). */}
               <Route path="dashboard" element={<Navigate to={carryQuery("/account", location.search)} replace />} />
               <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><VendorProfileView /></AdminPage></ProtectedRoute>} />
-              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><ProductStoryView /></AdminPage></ProtectedRoute>} />
+              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage>
+                <ProductStoryView sales={hasSellBundle ? {
+                  products, showToast,
+                  onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['orders', scopeAccount] }); },
+                } : undefined} />
+              </AdminPage></ProtectedRoute>} />
               {/* Purchases live in Curate (bringing tea in) and the audit in Settings
                   since 2026-09-29; both were People tabs. Same gates as before. */}
               <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><PurchaseOrdersPage /></AdminPage></ProtectedRoute>} />

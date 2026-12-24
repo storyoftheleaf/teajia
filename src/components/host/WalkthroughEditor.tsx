@@ -7,7 +7,7 @@
 // usePhotoEditor with freeShape) and is uploaded under venue-guide/, so it is
 // served private. Who sees the way is decided by the worker, not here: a guest
 // the host said yes to, until the session ends (sessionWalkthrough.ts).
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ImagePlus, Navigation, Trash2 } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -120,17 +120,28 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   const picker = useRef<HTMLInputElement>(null);
   const { editPhotos, photoEditor } = usePhotoEditor({ freeShape: true, title: 'Photograph for a new step', confirmLabel: 'Use photograph' });
   const [adding, setAdding] = useState(false);
+  const [uploads, setUploads] = useState(0);
+  async function trackUpload(request: Promise<{ url: string }>) {
+    setUploads(count => count + 1);
+    try {
+      return (await request).url;
+    } finally {
+      setUploads(count => count - 1);
+    }
+  }
   const [keptPlaceId, setKeptPlaceId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(() => draftFrom(answer.way.venue_guide, answer.way.address, answer.way.map_link));
+  // A response confirms the submitted way. The host can keep editing while it travels.
+  const editRevision = useRef(0);
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const currentPlace = answer.places.find(place => place.id === answer.way.place_id);
-  const [placeName, setPlaceName] = useState(currentPlace?.name ?? '');
+  const [editedPlaceName, setPlaceName] = useState<string | null>(null);
+  const placeName = editedPlaceName ?? currentPlace?.name ?? '';
   const reusable = answer.places.filter(hasSteps);
 
-  useEffect(() => { if (currentPlace && !placeName) setPlaceName(currentPlace.name); }, [currentPlace?.name]); // eslint-disable-line react-hooks/exhaustive-deps
-
   function change(next: Partial<Draft> | ((previous: Draft) => Partial<Draft>)) {
+    editRevision.current += 1;
     setDraft(previous => ({ ...previous, ...(typeof next === 'function' ? next(previous) : next) }));
     setDirty(true);
     setNotice(null);
@@ -176,12 +187,20 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   }
 
   const save = useMutation({
-    mutationFn: async (from?: Draft) => wayAnswer(await api.tables.saveWay(tableId, inputFrom(from ?? draft))),
-    onSuccess: saved => {
+    mutationFn: async ({ way }: { way: Draft; copiedFrom?: string }) => wayAnswer(await api.tables.saveWay(tableId, inputFrom(way))),
+    onMutate: () => editRevision.current,
+    onSuccess: (saved, { way, copiedFrom }, revision) => {
       queryClient.setQueryData(wayQueryKey(tableId), saved);
-      setDraft(draftFrom(saved.way.venue_guide, saved.way.address, saved.way.map_link));
+      if (editRevision.current !== revision) return;
+      // An editor or upload can still be open on a step. Keep its key, including
+      // when the server omits a blank step whose photograph has not arrived yet.
+      const normalized = draftFrom(saved.way.venue_guide, saved.way.address, saved.way.map_link);
+      if (normalized.steps.length === way.steps.length) setDraft({ ...normalized, keys: way.keys });
       setDirty(false);
-      setNotice('Saved.');
+      setNotice(copiedFrom ? `Using the way to ${copiedFrom} for this table.` : 'Saved.');
+    },
+    onError: (_, { copiedFrom }, revision) => {
+      if (copiedFrom && editRevision.current === revision) setNotice(`Copied in the way to ${copiedFrom}. Save to use it for this table.`);
     },
   });
   const keep = useMutation({
@@ -190,11 +209,13 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       await api.tables.keepWay(tableId, name);
       return wayAnswer(await api.tables.way(tableId));
     },
-    onSuccess: saved => {
+    onMutate: () => editRevision.current,
+    onSuccess: (saved, name, revision) => {
       queryClient.setQueryData(wayQueryKey(tableId), saved);
-      setDirty(false);
       setKeptPlaceId(saved.way.place_id ?? null);
-      setNotice(`Kept as ${placeName.trim()} for next time.`);
+      if (editRevision.current !== revision) return;
+      setDirty(false);
+      setNotice(`Kept as ${name} for next time.`);
     },
   });
 
@@ -216,17 +237,13 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
   // "Use the way to X" is the host's yes to copying it, so it saves on that tap (review W2-4).
   function copyWayFrom(place: HostedWayPlace) {
     const next = draftFrom(place.venue_guide, place.address, place.map_link);
-    setDraft(next);
+    change(next);
     setPlaceName(place.name);
-    setDirty(true);
-    save.mutate(next, {
-      onSuccess: () => setNotice(`Using the way to ${place.name} for this table.`),
-      onError: () => setNotice(`Copied in the way to ${place.name}. Save to use it for this table.`),
-    });
+    save.mutate({ way: next, copiedFrom: place.name });
   }
 
   const failure = (save.error ?? keep.error ?? makeTable.error) as Error | null;
-  const busy = save.isPending || keep.isPending || adding;
+  const busy = save.isPending || keep.isPending || adding || uploads > 0;
   const mapsHref = draft.map_link.trim() || (draft.address.trim()
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(draft.address.trim())}` : '');
 
@@ -248,7 +265,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       <div className="space-y-3">
         <h3 className={TYPOGRAPHY_CLASSES.h3}>The tea space</h3>
         <WayStepPhoto step={0} of="the tea space" imageUrl={draft.space_image_url || undefined}
-          upload={async file => (await api.tables.uploadWayPhoto(tableId, file)).url}
+          upload={file => trackUpload(api.tables.uploadWayPhoto(tableId, file))}
           onChange={url => change(() => ({ space_image_url: url }))} />
         <h3 className={TYPOGRAPHY_CLASSES.h3}>Steps</h3>
         {draft.steps.length === 0 && (
@@ -266,10 +283,10 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
                   value={step.description} placeholder="The blue gate after the warung"
                   onChange={event => changeStep(key, { description: event.target.value })} />
                 <WayStepPhoto step={n} imageUrl={step.image_url}
-                  upload={async file => (await api.tables.uploadWayPhoto(tableId, file)).url}
+                  upload={file => trackUpload(api.tables.uploadWayPhoto(tableId, file))}
                   onChange={url => changeStep(key, { image_url: url || undefined })} />
                 <WayStepFilm step={n} filmUrl={step.video_url}
-                  upload={async file => (await api.tables.uploadWayFilm(tableId, file)).url}
+                  upload={file => trackUpload(api.tables.uploadWayFilm(tableId, file))}
                   onChange={url => changeStep(key, { video_url: url || undefined })} />
                 <div className="flex flex-wrap items-center gap-2">
                   <Button type="button" variant="icon" className="tap-target" aria-label={`Move step ${n} up`}
@@ -338,8 +355,9 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-3">
-        {notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
-        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending} onClick={() => save.mutate(undefined)}>
+        {!busy && notice && <p className={`${hostSmallText} mr-auto`} role="status">{notice}</p>}
+        <Button type="button" className="tap-target" disabled={busy || !dirty} loading={save.isPending}
+          aria-label="Save the way in" aria-busy={save.isPending} onClick={() => save.mutate({ way: draft })}>
           Save the way in
         </Button>
       </div>
@@ -353,7 +371,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
           <input id={`${ids}-place`} type="text" className="btn-field block min-w-0 flex-1" maxLength={120}
             placeholder="Home" value={placeName} onChange={event => setPlaceName(event.target.value)} />
           <Button type="button" variant="secondary" className="tap-target" loading={keep.isPending}
-            disabled={busy || !placeName.trim() || !draft.steps.some(step => step.description.trim() || step.image_url)}
+            disabled={busy || !placeName.trim() || !draft.steps.some(step => step.description.trim() || step.image_url || step.video_url)}
             onClick={() => keep.mutate(placeName.trim())}>
             Keep this for next time
           </Button>

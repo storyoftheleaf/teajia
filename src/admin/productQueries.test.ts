@@ -16,13 +16,14 @@ describe('admin product demand', () => {
     for (const route of ['stock', 'inventory', 'capture', 'activity']) {
       expect(adminShellNeedsProducts(`/admin/${route}`)).toBe(true);
     }
-    for (const route of ['compass', 'people', 'currency', 'account-settings', 'events', 'access', 'wisdom']) {
+    for (const route of ['compass', 'people', 'currency', 'account-settings', 'events', 'access', 'wisdom', 'products/tea-1/story']) {
       expect(adminShellNeedsProducts(`/admin/${route}`)).toBe(false);
       expect(adminShellNeedsProducts(`/admin/${route}`, { commandPalette: true })).toBe(true);
     }
     for (const overlay of ['registry', 'createProduct', 'importProducts']) {
       expect(adminShellNeedsProducts('/admin/events', { [overlay]: true })).toBe(true);
     }
+    expect(adminShellNeedsProducts('/admin/products/tea-1/story', { quickInvoice: true })).toBe(true);
     expect(adminShellNeedsProducts('/admin/stock-fake')).toBe(false);
   });
 });

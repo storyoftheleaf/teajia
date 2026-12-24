@@ -5,6 +5,7 @@ import { api } from '../../lib/api';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { guestSignInPath } from '../../lib/authNavigation';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { GuestPassLink } from './GuestPassLink';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
 import type { RSVPFormData, ContactMethod, RSVPResponse, SessionDoor } from '../../types/events';
@@ -43,7 +44,6 @@ interface RSVPFormSheetProps {
 const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, timezone, requiresApproval = true, door = null, title, inline }) => {
   const byLink = door === 'link';
   const [seatKey] = useState(() => seatKeyFor(slug));
-  const [copied, setCopied] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -197,13 +197,6 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     ?? (byLink && (answer?.magicToken ?? answer?.magic_token)
       ? `${window.location.origin}/m/${answer?.magicToken ?? answer?.magic_token}`
       : undefined);
-  const copyOwnLink = async () => {
-    if (!ownLink) return;
-    try {
-      await navigator.clipboard.writeText(ownLink);
-      setCopied(true);
-    } catch { /* the link stays on screen to copy by hand */ }
-  };
 
   const updateField = <K extends keyof RSVPFormData>(field: K, value: RSVPFormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -455,19 +448,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                   <h3 className="h2 mb-3 text-center">
                     {answer?.repeat ? 'You already have a seat.' : 'You have a seat.'}
                   </h3>
-                  <p className="body-light text-center mb-4">
-                    Keep this link. It is your own page for this table, and the way back to your seat.
-                  </p>
-                  {ownLink && (
-                    <>
-                      <p className="w-full text-ui-12 text-tea-text break-all text-center px-3 py-2.5 bg-tea-bg border border-tea-border rounded-md mb-3">
-                        {ownLink}
-                      </p>
-                      <Button type="button" variant="primary" fullWidth onClick={copyOwnLink} className="mb-2">
-                        {copied ? 'Copied' : 'Copy my link'}
-                      </Button>
-                    </>
-                  )}
+                  {ownLink && <GuestPassLink url={ownLink} />}
                 </div>
               ) : answer?.status === 'waitlist' && anyoneHostsOpen() ? (
                 // A full table where the host says yes to each guest (J13 finding 1).

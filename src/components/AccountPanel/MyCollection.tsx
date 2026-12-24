@@ -11,6 +11,7 @@ import { TastingSession, type TastingItem } from '../tasting/TastingSession';
 import { ListShell } from './primitives';
 import { SendAsCollection } from '../shop/SendAsCollection';
 import { collectionCard } from '../shop/ShareCollection';
+import { ManualCopyLink } from '../shared/ManualCopyLink';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
@@ -33,21 +34,15 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
       .filter((item): item is InventoryItem => !!item);
   }, [favoriteTeas, inventory]);
 
-  const buildShareUrl = () => {
-    const ids = favoriteTeas.join(',');
-    const encoded = btoa(ids);
-    return siteUrl(`/collection?c=${encoded}`);
-  };
-
   const shareTarget = useMemo(() => ({
     card: collectionCard('Kept teas', mediaUrl(favoriteItems.find(item => item.image)?.image) || undefined,
       `${favoriteItems.length} ${favoriteItems.length === 1 ? 'tea' : 'teas'}`),
-    url: buildShareUrl(),
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    url: siteUrl(`/collection?c=${btoa(favoriteTeas.join(','))}`),
   }), [favoriteItems, favoriteTeas]);
-  const { share, copy, copied, sheet } = useCardShare();
+  const { share, copy, copiedUrl, manualUrl, sheet } = useCardShare();
+  const copied = copiedUrl === shareTarget.url;
   const handleShare = () => { void share(shareTarget); };
-  const handleCopyLink = () => { void copy(buildShareUrl()); };
+  const handleCopyLink = () => { void copy(shareTarget.url); };
 
   // With nothing saved, the one way to start, then what there is to see.
   if (favoriteItems.length === 0) {
@@ -106,6 +101,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
       </button>
       )}
 
+      {!authUser && manualUrl === shareTarget.url && <ManualCopyLink url={manualUrl} className="mb-4" />}
       {sheet}
 
       {/* Tasting Session Modal */}

@@ -1474,5 +1474,9 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 
 /* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
    How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */
-:root { --home-day-words: 370px; }
+:root {
+  --home-day-words: 370px;
+  --home-day-short-h: calc(100dvh - var(--bottom-nav-floor) - var(--bottom-nav-h));
+  --home-day-side: clamp(0px, 100vw - 24rem, min(38vw, var(--home-day-short-h)));
+}
 @media (min-width: 1024px) { :root { --home-day-words: 290px; } }

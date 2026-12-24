@@ -4,6 +4,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAdminBack } from '../hooks/useAdminBack';
 import { ArrowLeft, MessageCircle, Leaf, Loader2, ShoppingBag, Calendar, Edit3, Package, Lock, Save } from 'lucide-react';
 import { api } from '../../lib/api';
+import { isNotHereYet } from '../../lib/closedPart';
+import { LoadFailed } from '../../components/shared/LoadFailed';
+import { PageTop } from '../../components/shared/PageTop';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../../lib/contactTaxonomy';
 import { ContactRelationshipKind, Customer } from '../types';
@@ -201,13 +206,14 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
   const events = eventRows ?? [];
   const orders = orderRows ?? [];
   const [journey, setJourney] = useState<CustomerJourney | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadFailure, setLoadFailure] = useState<'missing' | 'failed' | null>(null);
 
   const [writing, setWriting] = useState<'recommend' | 'sample' | null>(null);
   const [showInvoice, setShowInvoice] = useState(false);
   const { data: allProducts = [] } = useProducts({ enabled: showInvoice });
 
   useEffect(() => {
+    if (loadFailure) return;
     let current = true;
     // Only the identity gates the page. Each history can arrive or fail independently.
     const read = <T,>(result: Promise<T>, apply: (value: T) => void) => {
@@ -215,6 +221,10 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
     };
     api.customers.get(customerId).then(c => {
       if (!current) return;
+      if (c?.id !== customerId || typeof c.name !== 'string' || !Array.isArray(c.contacts)) {
+        setLoadFailure('failed');
+        return;
+      }
       setCustomer({
         ...c,
         relationshipKinds: Array.isArray(c.relationship_kinds)
@@ -225,11 +235,11 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
       read(api.customers.getEvents(customerId), setEvents);
       read(api.customers.getOrders(customerId), setOrders);
       read(api.events.getCustomerJourney(customerId), setJourney);
-    }).catch(() => {
-      if (current) showToast('Failed to load profile', 'error');
-    }).finally(() => { if (current) setLoading(false); });
+    }).catch(error => {
+      if (current) setLoadFailure(isNotHereYet(error) ? 'missing' : 'failed');
+    });
     return () => { current = false; };
-  }, [customerId, showToast]);
+  }, [customerId, loadFailure]);
 
   // Build a unified activity timeline from orders, events, and impressions.
   const timeline = useMemo(() => {
@@ -273,21 +283,20 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
       .slice(0, 10);
   }, [orders, events, journey]);
 
-  if (loading) {
+  if (loadFailure) {
     return (
-      <div className="flex items-center justify-center h-full bg-tea-bg">
-        <Loader2 className="animate-spin text-tea-text-sec" size={20} />
+      <div className="page-column h-full overflow-y-auto pb-nav-gap">
+        <PageTop room back={{ onBack: goBack }} title="Customer profile" />
+        {loadFailure === 'missing' ? (
+          <p role="status" className={TYPOGRAPHY_CLASSES.body}>Customer not found.</p>
+        ) : (
+          <LoadFailed sentence="Could not load this profile." onRetry={() => setLoadFailure(null)} />
+        )}
       </div>
     );
   }
 
-  if (!customer) {
-    return (
-      <div className="p-8 text-tea-text-sec text-center bg-tea-bg h-full">
-        Customer not found.
-      </div>
-    );
-  }
+  if (!customer) return <PageOutline title="Customer profile" />;
 
   const whatsappHandle =
     customer.contacts.find(c => c.channel === 'whatsapp')?.handle ||

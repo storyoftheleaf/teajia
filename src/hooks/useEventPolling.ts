@@ -1,6 +1,7 @@
 import { askHostAgain } from '../lib/seatAskAgainApi';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
+import { forgetWay } from '../lib/keptWay';
 import {
   EventAvailability,
   GuestManagementData,
@@ -212,9 +213,26 @@ export function useUpdatePlusOne(token: string) {
 export function useCancelRSVP(token: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (note?: string) => api.rsvp.cancel(token, note),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['guest-management', token] });
+    mutationFn: async (note?: string) => {
+      const result = await api.rsvp.cancel(token, note);
+      if (!result?.success || result.status !== 'cancelled') throw new Error('Cancellation not confirmed');
+      return { cancelledToken: token, cancellationNote: result.cancellation_note };
+    },
+    onSuccess: async ({ cancelledToken, cancellationNote }) => {
+      // The seat has been returned. Do not rely on a second network request
+      // to retire the directions or let an older poll restore confirmation.
+      const queryKey = ['guest-management', cancelledToken];
+      void forgetWay(cancelledToken);
+      queryClient.removeQueries({ queryKey: ['seat-host-whatsapp', cancelledToken], exact: true });
+      await queryClient.cancelQueries({ queryKey, exact: true });
+      queryClient.setQueryData<GuestManagementData>(queryKey, previous => previous && ({
+        ...previous,
+        attendee: { ...previous.attendee, status: 'cancelled', cancellationNote },
+        event: { ...previous.event, addressText: undefined, mapLink: undefined, venueGuide: undefined, venuePhotos: [] },
+        guestInvites: [],
+        tasting: null,
+      }));
+      void queryClient.invalidateQueries({ queryKey, exact: true });
     },
   });
 }

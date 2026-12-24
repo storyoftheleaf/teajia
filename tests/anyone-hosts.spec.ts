@@ -45,7 +45,7 @@ const RUN = Date.now().toString(36).slice(-5);
 const ADDRESS = 'Jalan Hantu Teh 12, Ubud';
 const STEP_LINE = 'The blue gate after the warung.';
 const REPORT_REASON = `The host asked for money at the door ${RUN}`;
-const PASSWORD = 'teatable9';
+const PASSWORD = 'table-fixture-9';
 
 test.skip(!process.env.ANYONE_HOSTS_STATE, 'Needs the offline fixture sandbox: set ANYONE_HOSTS_STATE and the rest (see the header).');
 // A control that is not there must fail its check in seconds, not at the end of the test.
@@ -273,7 +273,12 @@ for (const size of SIZES) {
       const host = await newPerson(browser, size);
       try {
         await check(host, 'sign up and verify', `1-${tag}`, async () => {
-          await host.page.goto('/signup');
+          await host.page.goto('/');
+          const invitation = host.page.getByTestId('home-four-doors').getByRole('link', { name: 'Host a table' });
+          await invitation.focus();
+          await invitation.click();
+          await host.page.getByRole('link', { name: 'Sign in or create an account' }).click();
+          await host.page.getByRole('button', { name: /Create an account/ }).click();
           await host.page.locator('#signup-name').fill(name);
           await host.page.locator('#signup-email').fill(email);
           await host.page.locator('#signup-password').fill(PASSWORD);
@@ -284,6 +289,8 @@ for (const size of SIZES) {
           await host.page.locator('#signup-verification-code').fill(answer.verification_code!);
           await host.page.getByRole('button', { name: 'Verify email' }).click();
           await expect(host.page.locator('#signup-verification-code')).toHaveCount(0);
+          await expect(host.page).toHaveURL(/\/account\/host$/);
+          await expect(host.page.getByTestId('make-table')).toBeVisible();
         });
         const userId = await userIdOf(host.page);
         updateShared(w, { stranger: { name, email, userId } });
@@ -292,7 +299,8 @@ for (const size of SIZES) {
         // The door on Home's plate, and the one on Your Table.
         await check(host, 'Home plate to Host a table', `1-${tag}`, async () => {
           await host.page.goto('/');
-          const plate = host.page.getByRole('link', { name: /^Host a table/ });
+          const plate = host.page.getByRole('link', { name: /^Host a table/ }).filter({ hasText: 'A table of your own' });
+          await expect(host.page.getByTestId('home-four-doors').getByRole('link', { name: 'Host a table' })).toHaveAttribute('href', '/account/host');
           await expect(plate).toHaveCount(1);
           await expect(plate.getByText('A table of your own, in a space you choose.', { exact: true })).toBeVisible();
           await assertNoOverflow(host.page, 'Home');
@@ -305,7 +313,7 @@ for (const size of SIZES) {
           const wide = size.width >= 1024;
           const nav = host.page.getByTestId(wide ? 'left-sidebar' : 'bottom-tab-bar');
           await nav.locator('button[title="Your Table"], button[aria-label="Your Table"]').first().click();
-          const tile = host.page.getByRole('button', { name: /^Host a table/ });
+          const tile = host.page.getByRole('main').getByRole('link', { name: /^Host a table/ }).filter({ hasText: 'A table of your own' });
           await expect(tile).toBeVisible();
           await assertNoOverflow(host.page, 'Your Table');
           await tile.click();
@@ -317,18 +325,20 @@ for (const size of SIZES) {
           await host.page.goto('/account/host');
           await expect(host.page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
           const ways = await openDoors(host.page);
-          const doors = await ways.locator('[data-door]').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.door));
+          const doors = await ways.getByRole('radio').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.door));
           expect(doors, 'the doors offered').toEqual(['request']);
           await expect(host.page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
           await expect(host.page.getByText('People on Teajia can find it')).toHaveCount(0);
           await expect(ways.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
+          await expect(ways.getByText(/You can host now and confirm each guest/)).toBeVisible();
         });
 
         let t1: Table | undefined;
         await check(host, 'make the table', `1-${tag}`, async () => {
           t1 = await makeTable(host.page, date, { seats: 1 });
-          await expect(host.page.getByRole('link', { name: 'Send in WhatsApp' })).toBeVisible();
+          await expect(host.page.getByRole('link', { name: 'Send on WhatsApp' })).toBeVisible();
           await expect(host.page.getByRole('button', { name: 'Copy link' })).toBeVisible();
+          await expect(host.page.getByRole('button', { name: 'Make a circle or series' })).toBeVisible();
           updateShared(w, { t1 });
         });
         if (t1) await check(host, 'tell the way in', `1-${tag}`, async () => {
@@ -376,8 +386,8 @@ for (const size of SIZES) {
         await check(guest, 'the request is taken', `2-${tag}`, async () => {
           expect(asked.response.status(), `the request answered: ${asked.text}`).toBe(201);
           expect(asked.status).toBe('requested');
-          await expect(asked.sheet.getByRole('heading', { name: 'Request received.' })).toBeVisible();
-          await asked.sheet.getByRole('button', { name: 'Done' }).click();
+          await expect(asked.guest.page.getByTestId('my-seat')).toHaveText('Seat asked for');
+          await expect(asked.guest.page.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', '/m/' + asked.token);
           updateShared(w, { a: { name, token: asked.token } });
         });
         await check(guest, 'the guest page has no address', `2-${tag}`, async () => {
@@ -430,8 +440,11 @@ for (const size of SIZES) {
           updateShared(w, { b: { name: nameB, token: asked.token } });
           expect.soft(asked.response.status(), `the request answered: ${asked.text}`).toBe(201);
           expect.soft(asked.status, 'a full table puts the guest on its waiting list').toBe('waitlist');
-          await expect(asked.sheet.getByRole('heading', { name: 'You\'re on the waiting list.' })).toBeVisible();
-          await asked.sheet.getByRole('button', { name: 'Done' }).click();
+          const pass = asked.guest.page.getByTestId('your-pass');
+          await expect(pass.getByRole('heading', { name: 'On the waiting list' })).toBeFocused();
+          await expect(pass).toContainText('If a seat opens, the host will answer you.');
+          await expect(pass.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', '/m/' + asked.token);
+          await expectNoWay(asked.guest.page);
         });
         await check(guestB, 'the second guest is told they are waiting', `3-${tag}`, async () => {
           await guestB!.page.goto(`/m/${asked.token}`);
@@ -938,22 +951,32 @@ for (const size of SIZES) {
     test('10. with Launch 3 closed, hosting is by invitation again, exactly as after Launch 2', async ({ browser }) => {
       test.setTimeout(240_000);
       const { stranger, open, plain } = readShared(w);
-      const person = await newPerson(browser, size, [/\/api\/me\/(tables|hosting)/]);
+      const person = await newPerson(browser, size, [/\/api\/me\/(tables|hosting)/, /\/api\/me\/assistant-tokens$/]);
       const approved = await newPerson(browser, size);
       // The probes below ask for what is closed, so the refusals they get are expected.
       const guest = await newPerson(browser, size, [/\/api\/session-reports/, /\/api\/events\/[^/]+\/public/]);
       try {
         await signIn(person.page, stranger!.email, PASSWORD, OFF_URL);
-        await check(person, 'the stranger is told hosting opens by invitation', `10-${tag}`, async () => {
-          await person.page.goto(`${OFF_URL}/account/host`);
-          await expect(person.page.getByText('Hosting opens by invitation for now.')).toBeVisible();
+        await check(person, 'a new member is told new tables are unavailable', `10-${tag}`, async () => {
+          // A former host can still disconnect an existing assistant. This member
+          // has no keys, so only the private not-found reply is expected here.
+          const [keys] = await Promise.all([
+            person.page.waitForResponse(reply => new URL(reply.url()).pathname === '/api/me/assistant-tokens'),
+            person.page.goto(`${OFF_URL}/account/host`),
+          ]);
+          expect(keys.request().method()).toBe('GET');
+          expect(keys.status()).toBe(404);
+          expect(await keys.json()).toEqual({ code: 'not_found', error: 'Not found' });
+          await expect(person.page.getByText('New tables are temporarily unavailable.')).toBeVisible();
           await expect(person.page.getByRole('button', { name: 'Make the table' })).toHaveCount(0);
-          await assertNoOverflow(person.page, 'by invitation');
+          await expect(person.page.getByTestId('host-assistant')).toHaveCount(0);
+          await assertNoOverflow(person.page, 'new tables unavailable');
         });
-        await check(person, 'Home carries no Host a table', `10-${tag}`, async () => {
+        await check(person, 'Home keeps its public hosting link without the personal action', `10-${tag}`, async () => {
           await person.page.goto(`${OFF_URL}/`);
           await person.page.waitForLoadState('networkidle');
-          await expect(person.page.getByRole('link', { name: /^Host a table/ })).toHaveCount(0);
+          await expect(person.page.getByTestId('home-four-doors').getByRole('link', { name: 'Host a table' })).toHaveAttribute('href', '/account/host');
+          await expect(person.page.getByRole('link', { name: /^Host a table/ })).toHaveCount(1);
           await expect(person.page.getByText('A table of your own, in a space you choose.')).toHaveCount(0);
         });
         await check(person, 'the hosting answer gives no door and no table can be made', `10-${tag}`, async () => {

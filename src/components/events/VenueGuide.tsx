@@ -47,8 +47,12 @@ function usePhotoSources(urls: (string | undefined)[], keptPage: string | undefi
       if (!url) return;
       const local = await keptPhoto(keptPage, url);
       if (!local) return;
+      if (!live) {
+        URL.revokeObjectURL(local);
+        return;
+      }
       made.push(local);
-      if (live) setSources(previous => ({ ...previous, [url]: local }));
+      setSources(previous => ({ ...previous, [url]: local }));
     }));
     return () => {
       live = false;
@@ -92,6 +96,8 @@ const VenueGuide: React.FC<VenueGuideProps> = ({ venueGuide, mapLink, className 
   const photo = source(photoUrls[index]);
   // A film that is a file plays in place, silent and looping; any other link opens beside the page.
   const film = step?.video_url && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(step.video_url) ? wayPhotoUrl(step.video_url) ?? null : null;
+  const hasPicture = Boolean(film || photo);
+  const caption = hasPicture ? 'bg-tea-bg/90' : '';
   const notes = [
     venueGuide.parking_notes && { icon: Car, label: 'Parking', text: venueGuide.parking_notes },
     venueGuide.transit_notes && { icon: Train, label: 'Getting here', text: venueGuide.transit_notes },
@@ -119,7 +125,7 @@ const VenueGuide: React.FC<VenueGuideProps> = ({ venueGuide, mapLink, className 
 
       {step && (
         <div
-          className={`relative mb-6 flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-md border border-tea-border sm:aspect-[4/3] ${photoUrls[index] ? 'bg-tea-elevated' : 'bg-tea-surface'}`}
+          className={`relative mb-6 grid w-full grid-cols-1 overflow-hidden rounded-md border border-tea-border ${hasPicture ? 'bg-tea-elevated' : 'bg-tea-surface'}`}
           onTouchStart={e => setTouchStart(e.touches[0].clientX)}
           onTouchEnd={handleTouchEnd}
           data-way-reader
@@ -131,7 +137,6 @@ const VenueGuide: React.FC<VenueGuideProps> = ({ venueGuide, mapLink, className 
             <img src={photo} alt={step.description || `Step ${index + 1}`} className="absolute inset-0 h-full w-full object-cover"
               data-way-photo={index + 1} />
           )}
-          {(film || photoUrls[index]) && <div className="absolute inset-0 bg-gradient-to-t from-tea-bg via-tea-bg/60 to-transparent" aria-hidden />}
           {steps.length > 1 && (
             <div className="absolute inset-x-3 top-3 flex gap-1" aria-hidden>
               {steps.map((_, at) => (
@@ -139,28 +144,35 @@ const VenueGuide: React.FC<VenueGuideProps> = ({ venueGuide, mapLink, className 
               ))}
             </div>
           )}
-          <div className="relative space-y-2 p-4" aria-live="polite">
-            <p className={`font-display leading-none ${film || photoUrls[index] ? 'text-7xl text-tea-text' : 'text-9xl text-tea-gold'}`} aria-hidden>{index + 1}</p>
-            <p className="text-ui-12 uppercase tracking-[0.15em] text-tea-text-sec">
-              Step {index + 1} of {steps.length}
+          {/* The picture sets a minimum height. The caption can make the row
+              taller without hiding the first lines of a longer direction. */}
+          <div className="col-start-1 row-start-1 aspect-[3/4] w-full self-start sm:aspect-[4/3]" aria-hidden />
+          <div className="relative col-start-1 row-start-1 flex min-w-0 flex-col justify-end pt-6">
+            <p className={`relative px-4 py-2 font-display leading-none ${hasPicture ? 'bg-gradient-to-t from-tea-bg/90 to-transparent text-7xl text-tea-text' : 'text-9xl text-tea-gold'}`} aria-hidden>
+              {index + 1}
             </p>
-            {step.description && <p className="font-display text-ui-30 leading-tight text-tea-text" data-way-line>{step.description}</p>}
-            {step.video_url && !film && (
-              <a href={step.video_url} target="_blank" rel="noopener noreferrer" className="type-link">Watch the way in</a>
+            <div className={`relative space-y-2 px-4 pb-4 ${caption}`} aria-live="polite">
+              <p className="text-ui-12 uppercase tracking-[0.15em] text-tea-text-sec">
+                Step {index + 1} of {steps.length}
+              </p>
+              {step.description && <p className="break-words font-display text-ui-24 leading-tight text-tea-text sm:text-ui-30" data-way-line>{step.description}</p>}
+              {step.video_url && !film && (
+                <a href={step.video_url} target="_blank" rel="noopener noreferrer" className="type-link">Watch the way in</a>
+              )}
+            </div>
+            {steps.length > 1 && (
+              <div className={`relative grid grid-cols-2 gap-3 px-4 pb-4 ${caption}`}>
+                <Button type="button" variant="secondary" size="lg" fullWidth onClick={goPrev} disabled={index === 0}
+                  className="tap-target disabled:opacity-40">
+                  Back
+                </Button>
+                <Button type="button" variant="primary" size="lg" fullWidth onClick={goNext} disabled={index === steps.length - 1}
+                  className="tap-target disabled:opacity-40">
+                  Next
+                </Button>
+              </div>
             )}
           </div>
-          {steps.length > 1 && (
-            <div className="relative grid grid-cols-2 gap-3 px-4 pb-4">
-              <Button type="button" variant="secondary" size="lg" fullWidth onClick={goPrev} disabled={index === 0}
-                className="tap-target disabled:opacity-40">
-                Back
-              </Button>
-              <Button type="button" variant="primary" size="lg" fullWidth onClick={goNext} disabled={index === steps.length - 1}
-                className="tap-target disabled:opacity-40">
-                Next
-              </Button>
-            </div>
-          )}
         </div>
       )}
 

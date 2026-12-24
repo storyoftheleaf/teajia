@@ -3,7 +3,7 @@
 //
 // When a confirmed guest opens the way in, its steps and lines are kept in a
 // small localStorage record keyed by the guest's page, and its photographs in
-// the browser's Cache storage, so the page still shows the way where the
+// IndexedDB (or the earlier Cache), so the page still shows the way where the
 // signal ends. What was kept is removed whenever the site next opens after the
 // session's end (the same end the worker uses, shared/sessionEnd.ts), or 24
 // hours after it was kept when its end cannot be read, and at once when the
@@ -16,9 +16,9 @@
 import type { VenueGuide } from '../types/events';
 import { sessionEndsAt, type SessionTimes } from '../../shared/sessionEnd';
 import { mediaUrl } from './mediaUrl';
+import { forgetWayPhotos, keptPhotoPages, openWayPhotos } from './keptWayPhotos';
 
 const RECORD_PREFIX = 'teajia.way.';
-const CACHE_PREFIX = 'teajia-way:';
 /** How long a copy whose end cannot be read is kept. */
 export const UNDATED_WAY_KEEP_MS = 24 * 60 * 60 * 1000;
 
@@ -37,14 +37,9 @@ export interface KeptWay {
 }
 
 const recordKey = (page: string) => `${RECORD_PREFIX}${page}`;
-const cacheName = (page: string) => `${CACHE_PREFIX}${page}`;
 
 function storage(): Storage | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
-}
-
-function cacheStorage(): CacheStorage | null {
-  try { return typeof caches === 'undefined' ? null : caches; } catch { return null; }
 }
 
 /** The address a step photograph is fetched from, and kept under. */
@@ -86,7 +81,7 @@ function parse(raw: string | null): KeptWay | null {
 /** Remove what this guest page kept. */
 export async function forgetWay(page: string): Promise<void> {
   try { storage()?.removeItem(recordKey(page)); } catch { /* nothing kept */ }
-  try { await cacheStorage()?.delete(cacheName(page)); } catch { /* nothing kept */ }
+  await forgetWayPhotos(page);
 }
 
 /** What this guest page kept, or null. A copy past the session's end is removed, never returned. */
@@ -106,18 +101,18 @@ export function readKeptWay(page: string, now = Date.now()): KeptWay | null {
 export async function sweepEndedWays(now = Date.now()): Promise<void> {
   const store = storage();
   if (!store) return;
-  const pages: string[] = [];
+  const pages = await keptPhotoPages();
   try {
     for (let i = 0; i < store.length; i++) {
       const key = store.key(i);
-      if (key?.startsWith(RECORD_PREFIX)) pages.push(key.slice(RECORD_PREFIX.length));
+      if (key?.startsWith(RECORD_PREFIX)) pages.add(key.slice(RECORD_PREFIX.length));
     }
   } catch {
     return;
   }
-  await Promise.all(pages.map(async page => {
+  await Promise.all([...pages].map(async page => {
     let kept: KeptWay | null = null;
-    try { kept = parse(store.getItem(recordKey(page))); } catch { /* unreadable */ }
+    try { kept = parse(store.getItem(recordKey(page))); } catch { return; }
     if (!kept || keptWayExpired(kept, now)) await forgetWay(page);
   }));
 }
@@ -134,42 +129,49 @@ export async function keepWay(page: string, way: Omit<KeptWay, 'v' | 'photos'>, 
   const photos = [...new Set([...way.guide.steps.map(step => wayPhotoUrl(step.image_url)), wayPhotoUrl(way.guide.space_image_url)].filter((url): url is string => Boolean(url)))];
   // An undated copy keeps the time it was first kept, so opening the page
   // again does not keep it on for ever.
-  const earlier = (() => { try { return parse(storage()?.getItem(recordKey(page)) ?? null); } catch { return null; } })();
-  const keptAt = way.ends_at === null && typeof earlier?.kept_at === 'number' ? earlier.kept_at : now;
-  try {
-    storage()?.setItem(recordKey(page), JSON.stringify({ v: 1, ...way, kept_at: keptAt, photos } satisfies KeptWay));
-  } catch {
-    return;
-  }
-  const store = cacheStorage();
+  const store = storage();
   if (!store) return;
+  let earlier: KeptWay | null;
+  try { earlier = parse(store.getItem(recordKey(page))); } catch { return; }
+  const keptAt = way.ends_at === null && typeof earlier?.kept_at === 'number' ? earlier.kept_at : now;
+  const saved = JSON.stringify({ v: 1, ...way, kept_at: keptAt, photos } satisfies KeptWay);
+  try { store.setItem(recordKey(page), saved); } catch { return; }
+
+  // A late download must not put a removed photograph or a cancelled
+  // invitation back on the phone. A newer answer owns its own photograph list.
+  const current = () => store.getItem(recordKey(page)) === saved;
+  const files = await openWayPhotos(page);
+  if (!files) return;
   try {
-    const cache = await store.open(cacheName(page));
-    const kept = new Set((await cache.keys()).map(request => request.url));
-    await Promise.all(photos.map(async url => {
-      const key = keptPhotoKey(url);
+    const kept = await files.keys();
+    if (!current()) return;
+    const wanted = new Map(photos.map(url => [keptPhotoKey(url), url]));
+    await Promise.all([...kept].filter(key => !wanted.has(key)).map(key => files.remove(key)));
+    await Promise.all([...wanted].map(async ([key, url]) => {
       if (kept.has(key)) return;
       try {
         const response = await fetch(new URL(url, window.location.href).href, { credentials: 'same-origin' });
-        if (response.ok) await cache.put(key, response);
+        if (response.ok) await files.put(key, response, () => {
+          const latest = parse(store.getItem(recordKey(page)));
+          return !!latest?.photos?.some(photo => keptPhotoKey(photo) === key);
+        });
       } catch { /* left out; the steps are still kept */ }
     }));
-    // A photograph the host has since taken out is not kept.
-    const wanted = new Set(photos.map(keptPhotoKey));
-    await Promise.all([...kept].filter(url => !wanted.has(url)).map(url => cache.delete(url)));
   } catch { /* the steps are still kept */ }
+  finally { files.close(); }
 }
 
 /** A kept photograph as an address the page can show, or null. The caller revokes it. */
 export async function keptPhoto(page: string, url: string): Promise<string | null> {
-  const store = cacheStorage();
-  if (!store) return null;
+  const files = await openWayPhotos(page);
+  if (!files) return null;
   try {
-    const cache = await store.open(cacheName(page));
-    const response = await cache.match(keptPhotoKey(url));
-    if (!response) return null;
-    return URL.createObjectURL(await response.blob());
+    const key = keptPhotoKey(url);
+    const blob = await files.read(key);
+    const kept = readKeptWay(page);
+    if (!blob || !kept?.photos?.some(photo => keptPhotoKey(photo) === key)) return null;
+    return URL.createObjectURL(blob);
   } catch {
     return null;
-  }
+  } finally { files.close(); }
 }

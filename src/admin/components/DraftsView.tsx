@@ -1,7 +1,11 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { Loader2, ArrowRight, Compass, Check, FileStack } from 'lucide-react';
+import { Loader2, ArrowRight, Compass, FileStack } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '../../components/shared/Button';
+import { EmptyState } from '../../components/shared/EmptyState';
+import { LoadFailed } from '../../components/shared/LoadFailed';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { API_URL, authedFetch } from '../../lib/api';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useActivateDrafts } from '../hooks/useActivateDrafts';
@@ -12,8 +16,7 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 interface DraftsViewProps {
   products: Product[];
   isLoading: boolean;
-  isError?: boolean;
-  error?: Error | null;
+  isError: boolean;
   onDraftCreated: () => void;
   onAddClick: () => void;
   showTeaReading?: boolean;
@@ -51,12 +54,13 @@ function isReadyToApprove(p: Product): boolean {
 }
 
 export const DraftsView: React.FC<DraftsViewProps> = ({
-  products, isLoading, isError, error, onDraftCreated, onAddClick, showTeaReading,
+  products, isLoading, isError, onDraftCreated, onAddClick, showTeaReading,
 }) => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<FilterMode>('all');
 
-  const draftProducts = useMemo(() => products.filter(p => p.status === 'Draft'), [products]);
+  // A failed refresh can leave cached rows. Don't offer to activate stale drafts.
+  const draftProducts = useMemo(() => isError ? [] : products.filter(p => p.status === 'Draft'), [isError, products]);
   const toReview = useMemo(() => draftProducts.filter(p => !isReadyToApprove(p)), [draftProducts]);
   const readyToApprove = useMemo(() => draftProducts.filter(p => isReadyToApprove(p)), [draftProducts]);
 
@@ -152,14 +156,14 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
 
       {/* ── Spreadsheet body (drafts only) ────────────────────────────────── */}
       <div className="flex-1 min-h-0 overflow-hidden">
-        {draftProducts.length === 0 && !isLoading ? (
-          <EmptyState onCompass={goToCompass} />
+        {isLoading ? (
+          <PageOutline title="Drafts" />
+        ) : isError || draftProducts.length === 0 ? (
+          <QueueStatus onRetry={isError ? onDraftCreated : undefined} onCompass={goToCompass} />
         ) : (
           <InventoryView
             products={filteredDrafts}
             isLoading={isLoading}
-            isError={isError}
-            error={error}
             onAddClick={onAddClick}
             onRefresh={onDraftCreated}
           />
@@ -192,22 +196,22 @@ const SegmentChip: React.FC<{
   </button>
 );
 
-const EmptyState: React.FC<{ onCompass: () => void }> = ({ onCompass }) => (
-  <div className="h-full flex items-center justify-center px-6">
-    <div className="text-center max-w-sm">
-      <Check size={32} className="mx-auto mb-3 text-tea-text-dim opacity-30" />
-      <p className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-1`}>No drafts in the queue</p>
-      <p className="text-ui-13 text-tea-text-sec mb-5">
-        Every tea you capture in Curate lands here as a draft. Set price + stock to activate, mark personal to keep it private, or archive.
-      </p>
-      <button
-        type="button"
-        onClick={onCompass}
-        className="pill text-ui-12 px-3 py-1.5 inline-flex items-center gap-1.5"
-      >
-        <Compass size={12} /> Open Curate
-      </button>
-    </div>
+const QueueStatus: React.FC<{ onRetry?: () => void; onCompass: () => void }> = ({ onRetry, onCompass }) => (
+  <div className="h-full flex flex-col items-center justify-center gap-3 px-6 text-center">
+    <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Drafts</h1>
+    {onRetry ? (
+      <LoadFailed sentence="Could not load drafts." onRetry={onRetry} className="justify-center" />
+    ) : (
+      <EmptyState
+        className="!py-0"
+        title="No drafts in the queue"
+        action={
+          <Button type="button" variant="secondary" size="sm" className="tap-target" onClick={onCompass} icon={<Compass />}>
+            Open Curate
+          </Button>
+        }
+      />
+    )}
   </div>
 );
 

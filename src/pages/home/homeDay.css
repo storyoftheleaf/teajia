@@ -11,7 +11,8 @@
   --room: calc(100dvh - var(--home-day-words));
   position: absolute; inset-block-start: calc(var(--room) * 0.57); inset-inline-start: 50%; inline-size: min(108vw, var(--room) * 1.1); aspect-ratio: 1; transform: translate(-50%, -50%);
   /* No edge anywhere, and gone by the line where the words begin. */
-  mask-image: radial-gradient(closest-side, black 34%, color-mix(in srgb, black 72%, transparent) 56%, transparent 98%),
+  --home-day-fade: radial-gradient(closest-side, black 34%, color-mix(in srgb, black 72%, transparent) 56%, transparent 98%);
+  mask-image: var(--home-day-fade),
     linear-gradient(black calc(50% + var(--room) * 0.15), transparent calc(50% + var(--room) * 0.44));
   mask-composite: intersect;
 }
@@ -39,3 +40,26 @@
 
 /* While the owner changes a picture it sits whole above the words, so its buttons show and can be reached. */
 .home-day__picture[data-editing] { inset-block-start: calc(var(--room) * 0.5); inline-size: min(100vw, var(--room) * 0.96); mask-image: none; }
+
+/* Short phones have room beside the words, even when no picture fits above.
+   Keep every hour's links on the usable part of the screen above the bar. */
+@media (max-width: 1023px) and (max-height: 30em) {
+  .home-day__picture, .home-day__picture[data-editing] {
+    inset-block-start: calc(var(--home-day-short-h) / 2);
+    inset-inline-start: calc(var(--home-day-side) / 2);
+    inline-size: var(--home-day-side);
+  }
+  .home-day__picture:not([data-editing]) { mask-image: var(--home-day-fade); }
+  .home-day__words {
+    inset-inline: calc(var(--home-day-side) + var(--space-2)) var(--space-3);
+    inset-block-start: 0;
+    block-size: var(--home-day-short-h);
+    justify-content: safe center;
+    overflow-y: auto;
+  }
+  .home-day__words > * { flex-shrink: 0; }
+  .home-day__han { margin-block-end: var(--space-1); }
+  .home-day__say { font-size: var(--fs-ui-22); }
+  .home-day__title { font-size: var(--fs-ui-32); }
+  .home-day__links { margin-block-start: var(--space-3); gap: var(--space-2); }
+}
