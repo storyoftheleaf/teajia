@@ -185,8 +185,13 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   });
   await expect(attachedTea).toBeFocused();
   await expect.poll(() => attachedTea.evaluate(link => {
+    // Centred in the part of the screen the bars leave clear, which the page
+    // states as its scroll padding.
     const bounds = link.getBoundingClientRect();
-    return Math.abs(bounds.top + bounds.height / 2 - innerHeight / 2);
+    const clear = getComputedStyle(document.documentElement);
+    const top = parseFloat(clear.scrollPaddingTop) || 0;
+    const bottom = innerHeight - (parseFloat(clear.scrollPaddingBottom) || 0);
+    return Math.abs(bounds.top + bounds.height / 2 - (top + bottom) / 2);
   })).toBeLessThanOrEqual(3);
   const departure = await page.evaluate(() => scrollY);
   await page.keyboard.press('Enter');
