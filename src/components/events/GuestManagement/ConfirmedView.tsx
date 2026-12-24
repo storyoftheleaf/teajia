@@ -99,7 +99,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
   return (
     <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out]">
       {statusBanner}
-      <div className="max-w-xl mx-auto px-6 py-10">
+      <div className="max-w-xl mx-auto px-4 py-10 sm:px-6">
         {/* Ticket card */}
         <div className="border-2 border-tea-border rounded-md overflow-hidden mb-8">
           {event.flyerImageUrl && (

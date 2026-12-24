@@ -396,6 +396,39 @@ const keptOnPhone = (page: Page) => page.evaluate(async () => {
   return { records, caches: names, photos };
 });
 
+test('a long direction and a long place name fit the active card on a narrow phone', async ({ page, context }) => {
+  const answer = guestAnswer(2 * hour);
+  const guide = JSON.parse(answer.event.venue_guide);
+  const directions = [
+    'Start from the blue gate and follow the garden path past the two shade trees. Once you reach the courtyard, look to your right for the sign at the top of the stone steps. Continue through the covered walkway until you reach the small white house, and knock on the side door.',
+    `Follow the alley beside the house marked ${'WEST'.repeat(15)} and take the steps on your left.`,
+  ];
+  guide.steps = directions.map((description, i) => ({ description, image_url: photo('s' + (i + 1)) }));
+  await guestPage(context, () => ({ ...answer, event: { ...answer.event, venue_guide: JSON.stringify(guide) } }), { on: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/m/tok-rui');
+  const reader = page.locator('[data-way-reader]');
+  await expect(reader).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [index, line] of directions.entries()) {
+    if (index) await reader.getByRole('button', { name: 'Next' }).click();
+    const text = reader.locator('[data-way-line]');
+    await expect(text).toHaveText(line);
+    // overflow:hidden can lose the start or side of the line with no page overflow.
+    const card = (await reader.boundingBox())!;
+    const words = (await text.boundingBox())!;
+    expect(words.y).toBeGreaterThanOrEqual(card.y);
+    expect(words.y + words.height).toBeLessThanOrEqual(card.y + card.height);
+    expect(await text.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+    for (const name of ['Back', 'Next']) {
+      const control = (await reader.getByRole('button', { name }).boundingBox())!;
+      expect(control.y).toBeGreaterThanOrEqual(words.y + words.height);
+      expect(control.width).toBeGreaterThanOrEqual(120);
+    }
+    await noSideScroll(page);
+  }
+});
+
 test('a confirmed guest steps through the way, and it still opens without signal until the session ends', async ({ page, context }) => {
   test.setTimeout(60_000);
   const signal = { on: true };
