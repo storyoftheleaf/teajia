@@ -16,7 +16,7 @@
 import type { VenueGuide } from '../types/events';
 import { sessionEndsAt, type SessionTimes } from '../../shared/sessionEnd';
 import { mediaUrl } from './mediaUrl';
-import { forgetWayPhotos, openWayPhotos } from './keptWayPhotos';
+import { forgetWayPhotos, keptPhotoPages, openWayPhotos } from './keptWayPhotos';
 
 const RECORD_PREFIX = 'teajia.way.';
 /** How long a copy whose end cannot be read is kept. */
@@ -101,18 +101,18 @@ export function readKeptWay(page: string, now = Date.now()): KeptWay | null {
 export async function sweepEndedWays(now = Date.now()): Promise<void> {
   const store = storage();
   if (!store) return;
-  const pages: string[] = [];
+  const pages = await keptPhotoPages();
   try {
     for (let i = 0; i < store.length; i++) {
       const key = store.key(i);
-      if (key?.startsWith(RECORD_PREFIX)) pages.push(key.slice(RECORD_PREFIX.length));
+      if (key?.startsWith(RECORD_PREFIX)) pages.add(key.slice(RECORD_PREFIX.length));
     }
   } catch {
     return;
   }
-  await Promise.all(pages.map(async page => {
+  await Promise.all([...pages].map(async page => {
     let kept: KeptWay | null = null;
-    try { kept = parse(store.getItem(recordKey(page))); } catch { /* unreadable */ }
+    try { kept = parse(store.getItem(recordKey(page))); } catch { return; }
     if (!kept || keptWayExpired(kept, now)) await forgetWay(page);
   }));
 }

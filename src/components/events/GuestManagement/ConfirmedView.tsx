@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { ChevronDown, Check, Save } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { GuestManagementData } from '../../../types/events';
+import type { GuestManagementData, VenueGuide as Guide } from '../../../types/events';
 import { formatEventDate, formatTime } from './helpers';
 import EventCountdown from '../EventCountdown';
 import CalendarDownload from '../CalendarDownload';
@@ -11,7 +11,6 @@ import { AskForATea } from '../AskForATea';
 import TastingDoor from './TastingDoor';
 import { anyoneHostsOpen } from '../../../lib/anyoneHosts';
 import { wayEndsAt } from '../../../lib/keptWay';
-import { wayWithBasics } from '../../../lib/basicWay';
 import type { SessionMoment } from '../../../../shared/sessionEnd';
 
 const VenueGuide = lazy(() => import('../VenueGuide'));
@@ -19,6 +18,7 @@ const TeaMenuPreview = lazy(() => import('../TeaMenuPreview'));
 
 interface ConfirmedViewProps {
   data: GuestManagementData;
+  wayGuide: Guide | null;
   /** Where the table stands now. During and after, nothing asks the guest to plan (review A9-5). */
   moment?: SessionMoment;
   statusBanner: React.ReactNode;
@@ -55,6 +55,7 @@ interface ConfirmedViewProps {
 
 const ConfirmedView: React.FC<ConfirmedViewProps> = ({
   data,
+  wayGuide,
   moment = 'before',
   statusBanner,
   guidelinesExpanded,
@@ -83,8 +84,6 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
   cancelFailed,
 }) => {
   const { attendee, event, guestInvites } = data;
-  // A place given by its basics alone still reads as steps (src/lib/basicWay.ts).
-  const wayGuide = wayWithBasics(event.venueGuide, { place: event.locationName, address: event.addressText, mapLink: event.mapLink });
   const status = attendee.status;
   // "I can't come" at a person's table is Launch 3's (J13 finding 6); closed, main's words.
   const personsTableWords = event.privateHost === true && anyoneHostsOpen();

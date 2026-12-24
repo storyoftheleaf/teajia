@@ -519,3 +519,71 @@ test('removing one reservation keeps the other invitation’s offline directions
   await expect(page.locator('[data-kept-way]')).toContainText('Second entrance', { timeout: 15_000 });
   await stepThrough(page);
 });
+
+test('a confirmed cancellation retires the directions even when the next refresh loses signal', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.route('**/api/rsvp/tok-rui', route => {
+    if (route.request().method() !== 'PUT') return route.abort('internetdisconnected');
+    expect(route.request().postDataJSON().status).toBe('cancelled');
+    signal.on = false;
+    return route.fulfill({ json: { success: true, status: 'cancelled' } });
+  });
+  await page.getByRole('button', { name: 'Cancel my reservation' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancel reservation' }).click();
+  await expect(page.getByRole('heading', { name: 'Reservation cancelled' })).toBeVisible();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-venue-guide]')).toHaveCount(0);
+});
+
+test('directions from an address alone still work when an open reservation loses signal', async ({ page, context }) => {
+  test.setTimeout(50_000);
+  const signal = { on: true };
+  const answer = guestAnswer(2 * hour);
+  await guestPage(context, () => ({ ...answer, event: { ...answer.event, venue_guide: null } }), signal);
+  await page.goto('/m/tok-rui');
+  await expect(page.locator('[data-way-line]')).toContainText('Jalan Raya Ubud 12');
+  signal.on = false;
+  // Let the open page refresh its seat as usual.
+  await expect(page.locator('[data-kept-way] [data-way-line]')).toContainText('Jalan Raya Ubud 12', { timeout: 35_000 });
+  await page.locator('[data-way-reader]').getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('[data-way-line]')).toContainText('At the door');
+});
+
+test('a withdrawal while the photo store is blocked is cleaned up when storage returns', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.addInitScript(() => {
+    if (location.pathname === '/m/tok-rui') Object.defineProperty(window, 'indexedDB', { value: undefined });
+  });
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect.poll(async () => (await keptOnPhone(page)).records).toEqual([]);
+  await page.goto('/');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+});
+
+test('returning to the invitation clears directions for a seat the host has withdrawn', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  await page.evaluate(() => localStorage.setItem('teajia_rsvp_ana-next', 'tok-rui'));
+  await page.route('**/api/events/ana-next/public*', route => route.fulfill({ json: {
+    id: 't-ana', slug: 'ana-next', title: 'Ana’s next table', status: 'active',
+    event_date: new Date(Date.now() + 2 * hour).toISOString(), timezone: 'UTC',
+    total_capacity: 6, confirmed_count: 0, offered_count: 0, seats_remaining: 6, confirmed_names: [],
+    requires_approval: 1, door: 'request', hosts: [], host: null, pouring: [],
+  } }));
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ json: { attendee: { status: 'cancelled' } } }));
+  await page.goto('/event/ana-next');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_rsvp_ana-next'))).toBeNull();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+});

@@ -22,6 +22,7 @@ import PostEventView from './PostEventView';
 import ConfirmedView from './ConfirmedView';
 import { afterSitFromSeat } from '../../../lib/afterSitAccess';
 import type { InventoryItem } from '../../../types';
+import { wayWithBasics } from '../../../lib/basicWay';
 import { forgetWay, readKeptWay, sweepEndedWays } from '../../../lib/keptWay';
 import { sessionCancelled, sessionMoment, type SessionMoment } from '../../../../shared/sessionEnd';
 
@@ -76,15 +77,6 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     staleTime: 10 * 60_000,
   });
 
-  // A confirmed response without directions, a cancelled seat or a withdrawn
-  // link retires the saved copy. A service interruption does not revoke a seat.
-  useEffect(() => { void sweepEndedWays(); }, []);
-  const wayGiven = Boolean(data && data.attendee.status === 'confirmed' && data.event.venueGuide);
-  const withdrawn = error instanceof ApiError && [403, 404, 410].includes(error.status);
-  useEffect(() => {
-    if (magicToken && (withdrawn || (data && !wayGiven))) void forgetWay(magicToken);
-  }, [data, magicToken, wayGiven, withdrawn]);
-
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [guidelinesExpanded, setGuidelinesExpanded] = useState(false);
   const [showBriefing, setShowBriefing] = useState(false);
@@ -116,6 +108,20 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   } : null;
   const moment: SessionMoment = sessionTimes ? sessionMoment(sessionTimes) : 'before';
   const tableCancelled = sessionTimes ? sessionCancelled(sessionTimes) : false;
+
+  // A confirmed response without directions, a cancelled seat or a withdrawn
+  // link retires the saved copy. A service interruption does not revoke a seat.
+  useEffect(() => { void sweepEndedWays(); }, []);
+  const wayGuide = data?.attendee.status === 'confirmed' && !tableCancelled && moment !== 'after'
+    ? wayWithBasics(data.event.venueGuide, {
+      place: data.event.locationName, address: data.event.addressText, mapLink: data.event.mapLink,
+    })
+    : null;
+  const wayGiven = Boolean(wayGuide);
+  const withdrawn = error instanceof ApiError && [403, 404, 410].includes(error.status);
+  useEffect(() => {
+    if (magicToken && (withdrawn || (data && !wayGiven))) void forgetWay(magicToken);
+  }, [data, magicToken, wayGiven, withdrawn]);
 
   // ---- STORY CARDS BRIEFING ----
   // Show on first visit after confirmation if briefing cards exist, and only
@@ -170,6 +176,10 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
         </div>
       </div>
     );
+  }
+
+  if (isError && !withdrawn && data?.attendee.status === 'cancelled') {
+    return <CancelledView attendee={data.attendee} event={data.event} tableCancelled={tableCancelled} />;
   }
 
   if (isError || !data) {
@@ -338,6 +348,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   return (
     <ConfirmedView
       data={data}
+      wayGuide={wayGuide}
       moment={moment}
       statusBanner={statusBanner}
       guidelinesExpanded={guidelinesExpanded}

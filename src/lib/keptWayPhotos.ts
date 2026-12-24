@@ -4,7 +4,8 @@
 // Both stores are local to this site and share the same expiry and removal.
 const DATABASE = 'teajia-way-photos';
 const STORE = 'photos';
-const cacheName = (page: string) => `teajia-way:${page}`;
+const CACHE_PREFIX = 'teajia-way:';
+const cacheName = (page: string) => `${CACHE_PREFIX}${page}`;
 
 interface Photo {
   bytes: ArrayBuffer;
@@ -31,6 +32,28 @@ function transact<T>(db: IDBDatabase, mode: IDBTransactionMode, use: (store: IDB
     tx.oncomplete = () => resolve(request.result);
     tx.onabort = tx.onerror = () => reject(tx.error);
   });
+}
+
+// If the browser denied one store while an invitation was withdrawn, a
+// later visit must still find its photographs without the deleted directions.
+// Read keys only. A first visit should not create a database for this check.
+export async function keptPhotoPages(): Promise<Set<string>> {
+  const pages = new Set<string>();
+  try {
+    for (const name of await caches.keys()) {
+      if (name.startsWith(CACHE_PREFIX)) pages.add(name.slice(CACHE_PREFIX.length));
+    }
+  } catch { /* Cache Storage unavailable */ }
+  try {
+    if (indexedDB.databases && !(await indexedDB.databases()).some(db => db.name === DATABASE)) return pages;
+    const db = await openDatabase();
+    if (!db) return pages;
+    try {
+      const keys = await transact(db, 'readonly', store => store.getAllKeys());
+      for (const key of keys) if (Array.isArray(key) && typeof key[0] === 'string') pages.add(key[0]);
+    } finally { db.close(); }
+  } catch { /* try again on the next visit */ }
+  return pages;
 }
 
 export async function forgetWayPhotos(page: string) {
