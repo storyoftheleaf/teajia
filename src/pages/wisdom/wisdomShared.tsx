@@ -100,7 +100,7 @@ export const SectionHead: React.FC<{
   return (
     <div className={SPACE.head}>
       <Heading id={id} className="flex items-baseline gap-2.5">
-        <span className={`${LABEL} whitespace-nowrap`}>{label}</span>
+        <span className={`${LABEL} min-w-0 break-words text-balance`}>{label}</span>
         {count != null && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
       </Heading>
       <span aria-hidden className={`${RULE_SHORT} mt-2`} />

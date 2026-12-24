@@ -220,6 +220,7 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByText('Your order is reserved.')).toBeVisible();
     await expect(page.getByText('Total · free pickup')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).not.toContainText('charged separately');
     await expect(page.getByText(/Pay by .*Bali time/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'View order and pay' }))
       .toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
@@ -231,7 +232,12 @@ test.describe('guest public checkout', () => {
     const requests=await prepare(page,{whatsapp:false,teaOnlyReady:true});await beginOrder(page,false);await fillUsAddress(page);
     await page.getByRole('button',{name:'Place order request',exact:true}).click();
     const receipt=page.getByRole('region',{name:'Order request confirmation'});
-    await expect(receipt).toContainText('Your order is reserved.');await expect(receipt).toContainText('Tea subtotal');await expect(receipt).not.toContainText('free pickup');await expect(receipt).not.toContainText('bank details');
+    await expect(receipt).toContainText('Your order is reserved.');
+    await expect(receipt).toContainText('Tea subtotal');
+    await expect(receipt.getByRole('status')).toContainText('Shipping is quoted and charged separately later.');
+    await expect(receipt).toContainText(/Pay by .*Bali time/);
+    await expect(receipt).not.toContainText('free pickup');
+    await expect(receipt).not.toContainText('bank details');
     await expect(page.getByRole('link',{name:'View order and pay'})).toHaveAttribute('href',`/order/${requests[0].tracking_token}`);
   });
 
@@ -248,6 +254,7 @@ test.describe('guest public checkout', () => {
     await expect(receipt).toContainText('US shipping');
     await expect(receipt).toContainText('Rp96k');
     await expect(receipt).toContainText('Total with shipping');
+    await expect(receipt).not.toContainText('charged separately');
     await expect(receipt).toContainText('Rp352k');
     await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests[0]).toMatchObject({ us_shipping_postcode: '90012', delivery_address: '12 Test Lane' });

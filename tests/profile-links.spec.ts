@@ -34,16 +34,29 @@ test('a seller can select the same short invoice address when a copy fails and r
   // A stale link must still copy the invoice number the seller actually sees.
   await page.goto(share.replace('reference=TEST-005', 'reference=OLD-123'));
   const prompt = page.getByTestId('pay-yours-to-send');
+  const expectInlineIcon = async () => {
+    const layout = await prompt.getByRole('button', { name: /^(Copy the link|Link copied)$/ }).evaluate(button => {
+      const icon = button.querySelector('svg')!.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(button.lastElementChild!.lastChild!);
+      const label = text.getBoundingClientRect();
+      return { gap: label.left - icon.right, offset: Math.abs(icon.top + icon.height / 2 - label.top - label.height / 2) };
+    });
+    expect(layout.gap).toBeGreaterThan(0);
+    expect(layout.offset).toBeLessThan(3);
+  };
   const copy = prompt.getByRole('button', { name: 'Copy the link' });
   await copy.click();
   const field = prompt.getByRole('textbox', { name: 'Private link to copy' });
   const short = new URL('/i/TEST-005-' + KENJI_SHARE_TOKEN.slice(0, 12), page.url()).href;
   await expect(field).toHaveValue(short);
   await expect(field).toHaveJSProperty('readOnly', true);
+  await expectInlineIcon();
   await field.focus();
   expect(await field.evaluate((el: HTMLInputElement) => el.value.slice(el.selectionStart!, el.selectionEnd!))).toBe(short);
   await copy.click();
   await expect(prompt.getByText('Link copied')).toBeVisible();
+  await expectInlineIcon();
   await expect(page.locator('body')).toHaveAttribute('data-copied', short);
   await expect(field).toHaveCount(0);
 });

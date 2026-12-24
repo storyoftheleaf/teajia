@@ -191,8 +191,9 @@ export function PayInvoiceSend({ invoiceNumber }: { invoiceNumber?: string | nul
   return (
     <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-tea-border pt-2" data-testid="pay-yours-to-send">
       <span className="font-body text-ui-14 text-tea-text">This is your invoice to send.</span>
-      <Button variant="secondary" type="button" onClick={() => void copy(url)} className="tap-target shrink-0">
-        {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Link copied' : 'Copy the link'}
+      <Button variant="secondary" type="button" onClick={() => void copy(url)} className="tap-target shrink-0"
+        icon={copied ? <Check size={13} /> : <Copy size={13} />}>
+        {copied ? 'Link copied' : 'Copy the link'}
       </Button>
       {manualUrl === url && <ManualCopyLink url={url} privateLink />}
     </div>

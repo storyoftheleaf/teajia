@@ -51,6 +51,21 @@ test('Wisdom heading levels follow the region title once its reference loads', a
   await expect(page.getByRole('heading', { name: /Sits in/i, level: 2 })).toBeVisible();
 });
 
+test('a long reference heading keeps its fact count inside the column on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/wisdom/region/mengku-township-lincang');
+  const headings = page.locator('article section[aria-labelledby^="reference-"] h2');
+  await expect(headings.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const clipped = await headings.evaluateAll(items => items.flatMap(heading => {
+    const bounds = heading.getBoundingClientRect();
+    const count = heading.lastElementChild?.getBoundingClientRect();
+    return count && count.right <= bounds.right + 1 && heading.scrollWidth <= heading.clientWidth + 1
+      ? [] : [heading.textContent];
+  }));
+  expect(clipped).toEqual([]);
+});
+
 test('Glossary letters fit, clearing returns focus, and related entries are reachable by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/wisdom/glossary');
