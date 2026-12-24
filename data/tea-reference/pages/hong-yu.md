@@ -6,7 +6,7 @@ label: Hong Yu (Ruby, TTES 18)
 native_name: 红玉
 parent: none
 grows_in: yuchi
-leaf: hong-yu
+leaf: red
 visibility: public
 source_ids:
   - chen-tea-colour-2025

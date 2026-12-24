@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "昔归",
     "parentId": "lincang",
-    "leaf": "sheng-lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "lincang-genomes-2022",
       "puerh-aroma-regions-2025"
@@ -177,7 +177,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Ya'an",
     "visibility": "public",
     "nativeName": "雅安",
-    "leaf": "tibetan-brick",
+    "leaf": "dark",
     "sourceIds": [],
     "sections": [
       {
@@ -215,7 +215,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "芽苞",
     "classOf": "own",
-    "leaf": "ya-bao",
+    "leaf": "sheng",
     "sourceIds": [
       "camellia-purine-alkaloids-foods-2022"
     ],
@@ -267,7 +267,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鸭屎香",
     "growsIn": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "he-shaking-2026",
       "liu-2022-oolong-chloroplast",
@@ -344,7 +344,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yabukita",
     "visibility": "public",
     "nativeName": "薮北",
-    "leaf": "yabukita",
+    "leaf": "green",
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "global-tea-hut-2020-07-p13",
@@ -542,7 +542,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "倚邦",
     "parentId": "yunnan",
-    "leaf": "yibang-small-leaf",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-06-p19",
@@ -636,7 +636,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "易武绿芽茶",
     "growsIn": "greater-yiwu",
-    "leaf": "sheng-yiwu",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-06-p19",
@@ -691,7 +691,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "魚池",
     "parentId": "nantou",
-    "leaf": "hong-yu",
+    "leaf": "red",
     "sourceIds": [],
     "sections": [
       {
@@ -728,7 +728,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yunnan Pu’er Regions",
     "visibility": "public",
     "nativeName": "云南",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "teadb-yunnan-overview"
@@ -879,7 +879,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "政和",
     "parentId": "fujian",
-    "leaf": "white-peony",
+    "leaf": "white",
     "sourceIds": [],
     "sections": [
       {
@@ -917,7 +917,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "政和大白茶",
     "growsIn": "zhenghe",
-    "leaf": "white-peony",
+    "leaf": "white",
     "sourceIds": [
       "fddh-genome-2026",
       "fujian-white-cultivars-2026",

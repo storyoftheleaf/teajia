@@ -5,7 +5,7 @@ kind: tea_area
 label: Xigui
 native_name: 昔归
 parent: lincang
-leaf: sheng-lincang
+leaf: sheng
 visibility: public
 source_ids:
   - lincang-genomes-2022

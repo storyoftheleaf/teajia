@@ -6,7 +6,7 @@ label: Fo Shou, Buddha's Hand
 native_name: 佛手
 parent: none
 grows_in: fujian
-leaf: fo-shou
+leaf: oolong
 visibility: public
 source_ids:
   - doaj-foshou-fruit-2026

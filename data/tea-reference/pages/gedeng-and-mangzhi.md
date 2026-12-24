@@ -5,7 +5,7 @@ kind: tea_area
 label: Gedeng and Mangzhi
 native_name: 革登 莽枝
 parent: yunnan
-leaf: sheng-yiwu
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2018-06-p37

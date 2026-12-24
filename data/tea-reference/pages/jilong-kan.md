@@ -6,7 +6,7 @@ label: Jilong Kan
 native_name: 鸡笼刊
 parent: none
 grows_in: phoenix-mountain
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2022-06-p23

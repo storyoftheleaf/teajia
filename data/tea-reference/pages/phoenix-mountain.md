@@ -5,7 +5,7 @@ kind: major_region
 label: Phoenix Mountain
 native_name: 凤凰山
 parent: guangdong
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
   - tea-shading-2022

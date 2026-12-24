@@ -5,7 +5,7 @@ kind: tea_area
 label: Menghai County
 native_name: 勐海县
 parent: yunnan
-leaf: sheng-menghai
+leaf: sheng
 visibility: public
 source_ids:
   - teadb-menghai-county

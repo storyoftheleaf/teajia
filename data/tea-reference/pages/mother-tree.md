@@ -6,7 +6,7 @@ label: Mother tree
 native_name: 母树
 parent: none
 class: any
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
 ---

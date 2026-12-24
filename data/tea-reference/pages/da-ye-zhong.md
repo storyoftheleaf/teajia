@@ -6,7 +6,7 @@ label: Yunnan large leaf (Da Ye Zhong)
 native_name: 云南大叶种
 parent: none
 grows_in: yunnan
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
   - assamica-ancient-trees-plant-diversity-2024

@@ -6,7 +6,7 @@ label: Tie Luo Han
 native_name: 铁罗汉
 parent: none
 grows_in: wuyi-mountains
-leaf: wuyi-rock
+leaf: oolong
 visibility: public
 source_ids:
   - chen-2018-wuyi-metabolites

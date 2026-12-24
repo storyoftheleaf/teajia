@@ -6,7 +6,7 @@ label: Jin Xuan (TTES 12)
 native_name: 金萱
 parent: none
 grows_in: taiwan
-leaf: jin-xuan
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2015-03-p3

@@ -5,7 +5,7 @@ kind: major_region
 label: Dali
 native_name: 大理
 parent: yunnan
-leaf: tuo-cha
+leaf: sheng
 visibility: public
 ---
 

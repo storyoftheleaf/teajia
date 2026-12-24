@@ -5,7 +5,7 @@ kind: tea_area
 label: Kunlu Mountain
 native_name: 困鹿山
 parent: yunnan
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
 ---

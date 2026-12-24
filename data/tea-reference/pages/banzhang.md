@@ -5,7 +5,7 @@ kind: tea_area
 label: Banzhang
 native_name: 班章
 parent: menghai-county
-leaf: sheng-menghai
+leaf: sheng
 visibility: public
 ---
 

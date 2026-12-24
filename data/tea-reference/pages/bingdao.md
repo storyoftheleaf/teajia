@@ -5,7 +5,7 @@ kind: tea_area
 label: Bingdao
 native_name: 冰岛
 parent: lincang
-leaf: sheng-lincang
+leaf: sheng
 visibility: public
 ---
 

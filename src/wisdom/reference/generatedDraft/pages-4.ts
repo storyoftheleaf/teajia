@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "黄片",
     "classOf": "any",
-    "leaf": "huang-pian",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2015-05-p21",
       "global-tea-hut-2019-04-p4",
@@ -56,7 +56,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "江城",
     "parentId": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [
       "cao-jiangcheng-plants-2020",
       "global-tea-hut-2018-06-p25",
@@ -105,7 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鸡笼刊",
     "growsIn": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2022-06-p23",
       "liu-2022-oolong-chloroplast",
@@ -144,7 +144,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "金萱",
     "growsIn": "taiwan",
-    "leaf": "jin-xuan",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2015-03-p3",
       "hu-taiwan-ssr-2023",
@@ -208,7 +208,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "景迈山",
     "parentId": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [
       "jingmai-ancient-teagardens-jee-2023",
       "meng-forest-tea-arthropods-2021",
@@ -286,7 +286,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "基诺山",
     "parentId": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-06-p43",
       "global-tea-hut-2018-12-p19",
@@ -389,7 +389,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "困鹿山",
     "parentId": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -422,7 +422,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "老曼峨",
     "parentId": "bulang-mountain",
-    "leaf": "sheng-menghai",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p27",
@@ -558,7 +558,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梨山",
     "parentId": "taiwan",
-    "leaf": "taiwan-high-mountain",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -596,7 +596,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "临沧",
     "parentId": "yunnan",
-    "leaf": "sheng-lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "puerh-origin-isotopes-foods-2024",
       "puerh-origin-isotopes-sites-2024",
@@ -847,7 +847,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "六堡镇",
     "parentId": "cangwu",
-    "leaf": "liubao",
+    "leaf": "dark",
     "sourceIds": [
       "global-tea-hut-2016-12-p17",
       "global-tea-hut-2016-12-p43",
@@ -913,7 +913,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鹿谷",
     "parentId": "nantou",
-    "leaf": "dong-ding",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {

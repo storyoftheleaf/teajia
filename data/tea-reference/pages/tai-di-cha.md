@@ -6,7 +6,7 @@ label: Garden bushes
 native_name: 台地茶
 parent: none
 class: any
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
 ---

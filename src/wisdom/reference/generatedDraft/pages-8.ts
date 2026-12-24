@@ -44,7 +44,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "嫩芽",
     "classOf": "any",
-    "leaf": "gongting",
+    "leaf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -105,7 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "铁观音",
     "growsIn": "anxi",
-    "leaf": "tieguanyin",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2016-09-p49",
       "global-tea-hut-2018-08-p23",
@@ -189,7 +189,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "铁罗汉",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -330,7 +330,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "桐木",
     "parentId": "wuyi-mountains",
-    "leaf": "lapsang",
+    "leaf": "red",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "lapsang-enwiki",
@@ -417,7 +417,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "沱茶",
     "classOf": "any",
-    "leaf": "tuo-cha",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "liu-2019",
@@ -587,7 +587,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "野生",
     "classOf": "any",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -610,7 +610,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "乌岽山",
     "parentId": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "dancong-gardens-2025",
       "global-tea-hut-2022-06-p11",
@@ -675,7 +675,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "无量山",
     "parentId": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -718,7 +718,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "武夷菜茶",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2019-09-p29",
       "global-tea-hut-2019-09-p45",
@@ -818,7 +818,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梧州",
     "parentId": "guangxi",
-    "leaf": "liubao",
+    "leaf": "dark",
     "sourceIds": [],
     "sections": [
       {

@@ -21,6 +21,8 @@ const PAGE_KINDS = new Set([
   'reference_topic',
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
+/** The tea types that have a dry-leaf picture. */
+const LEAF_TYPES = new Set(['green', 'white', 'yellow', 'oolong', 'red', 'dark', 'sheng', 'shou']);
 const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
 const MADE_KINDS = new Set(['tea_type', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);
@@ -144,7 +146,7 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   const growsIn = typeof frontMatter.grows_in === 'string' && frontMatter.grows_in.trim() ? frontMatter.grows_in.trim() : undefined;
   const bredFrom = Array.isArray(frontMatter.bred_from) ? frontMatter.bred_from : undefined;
   // The stand-in picture of the tea this page is about, faded behind its name until it has a
-  // photo of its own: public/photos/wisdom-leaves/<leaf>.jpg (Adrian, 2026-12-24).
+  // photo of its own: public/photos/pour-leaves/<leaf>.jpg (Adrian, 2026-12-24).
   const leaf = typeof frontMatter.leaf === 'string' && frontMatter.leaf.trim() ? frontMatter.leaf.trim() : undefined;
 
   if (!ID_PATTERN.test(id)) fail(fileName, `invalid page id ${id}`);
@@ -167,7 +169,7 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   if (photo && !PHOTO_PATTERN.test(photo)) fail(fileName, 'photo must be /photos/wisdom/<name>.webp');
   if ((growsIn || bredFrom) && kind !== PLANT_KIND) fail(fileName, `grows_in and bred_from are only for ${PLANT_KIND} pages`);
   if ([growsIn, ...(bredFrom ?? [])].some(value => value && !ID_PATTERN.test(value))) fail(fileName, 'grows_in or bred_from contains an invalid page id');
-  if (leaf && !ID_PATTERN.test(leaf)) fail(fileName, `invalid leaf ${leaf}`);
+  if (leaf && !LEAF_TYPES.has(leaf)) fail(fileName, `invalid leaf ${leaf}: use ${[...LEAF_TYPES].join(', ')}`);
   if (classOf !== undefined && classOf !== 'any' && classOf !== 'own' && !ID_PATTERN.test(classOf)) fail(fileName, `invalid class ${classOf}`);
 
   const bodyLines = match[2].trim().split('\n');

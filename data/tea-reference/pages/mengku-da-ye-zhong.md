@@ -6,7 +6,7 @@ label: Mengku large leaf
 native_name: 勐库大叶种
 parent: none
 grows_in: mengku-township-lincang
-leaf: sheng-lincang
+leaf: sheng
 visibility: public
 source_ids:
   - lincang-resequencing-frontiers-2022

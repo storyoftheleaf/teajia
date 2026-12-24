@@ -5,7 +5,7 @@ kind: tea_area
 label: Jingmai
 native_name: 景迈山
 parent: yunnan
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
   - jingmai-ancient-teagardens-jee-2023

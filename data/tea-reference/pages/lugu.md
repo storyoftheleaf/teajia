@@ -5,7 +5,7 @@ kind: tea_area
 label: Lugu
 native_name: 鹿谷
 parent: nantou
-leaf: dong-ding
+leaf: oolong
 visibility: public
 ---
 

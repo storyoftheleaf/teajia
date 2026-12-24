@@ -6,7 +6,7 @@ label: Huang Jin Gui (Huang Dan)
 native_name: 黄金桂
 parent: none
 grows_in: anxi
-leaf: huang-jin-gui
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2018-08-p4

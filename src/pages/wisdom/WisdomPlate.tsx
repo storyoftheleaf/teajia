@@ -32,11 +32,15 @@ export function pictureOf(web: Web, id: string): string | undefined {
   if (node.photo) return node.photo;
   return teasUnder(web, id).map(teaId => web.N.get(teaId)?.photo).find(Boolean);
 }
+const thumbOf = (web: Web, id: string) => {
+  const node = web.N.get(id)!;
+  return pictureOf(web, id) ?? (node.kind === 'place' || node.kind === 'plant' ? undefined : node.leaf);
+};
 
 /** One tie as a card: its picture (or its characters), its name and what lies under it. */
 const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }> = ({ web, id, onPick }) => {
   const node = web.N.get(id)!;
-  const picture = pictureOf(web, id);
+  const picture = thumbOf(web, id);
   const brush = brushName(node);
   const under = node.kind === 'tea' ? 0 : teasUnder(web, id).length;
   const sub = [node.cn, under ? plural(under, 'tea') : node.kind === 'tea' ? '' : undefined].filter(Boolean).join(' · ');
@@ -118,11 +122,12 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
   const node = web.N.get(at);
   const threads = useThreads(body, hero, at + web.N.size, Boolean(inMap));
   if (!node) return <>{fallback}</>;
-  const chain = [...chainOf(web, at)].reverse();
+  // A country whose own page carries the same name (Taiwan) is said once.
+  const chain = [...chainOf(web, at)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? at)?.short);
   const brush = brushName({ ...node, cn: chineseName ?? node.cn });
   const made = web.E.filter(tie => tie.b === at && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
   const picture = node.photo ?? made ?? pictureOf(web, at);
-  // No photo of its own yet: its tea's stand-in picture, faded back so nobody takes it for this one.
+  // No photo of its own yet: its tea type's leaf, faded back so nobody takes it for this one.
   const standIn = picture ? undefined : node.leaf;
   const teas = teasUnder(web, at).length;
   const ties = groupsFor(web, at).reduce((sum, group) => sum + group.ids.length + (group.more ?? 0), 0);

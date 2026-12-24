@@ -6,7 +6,7 @@ label: Tender bud
 native_name: 嫩芽
 parent: none
 class: any
-leaf: gongting
+leaf: shou
 visibility: public
 ---
 

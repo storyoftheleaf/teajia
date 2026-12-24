@@ -5,7 +5,7 @@ kind: tea_area
 label: Liubao town
 native_name: 六堡镇
 parent: cangwu
-leaf: liubao
+leaf: dark
 visibility: public
 source_ids:
   - global-tea-hut-2016-12-p17

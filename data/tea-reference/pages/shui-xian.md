@@ -6,7 +6,7 @@ label: Shui Xian
 native_name: 水仙
 parent: none
 grows_in: fujian
-leaf: shui-xian
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2019-09-p55

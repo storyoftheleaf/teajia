@@ -6,7 +6,7 @@ label: Ya Bao
 native_name: 芽苞
 parent: none
 class: own
-leaf: ya-bao
+leaf: sheng
 visibility: public
 source_ids:
   - camellia-purine-alkaloids-foods-2022

@@ -5,7 +5,7 @@ kind: tea_area
 label: Yuchi
 native_name: 魚池
 parent: nantou
-leaf: hong-yu
+leaf: red
 visibility: public
 ---
 

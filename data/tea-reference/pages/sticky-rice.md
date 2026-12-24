@@ -6,7 +6,7 @@ label: Sticky rice
 native_name: 糯米香
 parent: none
 class: any
-leaf: shou-cake
+leaf: shou
 visibility: public
 source_ids:
 ---

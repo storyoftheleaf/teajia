@@ -6,7 +6,7 @@ label: Gongjian
 native_name: 贡尖
 parent: none
 class: any
-leaf: tian-jian
+leaf: dark
 visibility: public
 source_ids:
 ---

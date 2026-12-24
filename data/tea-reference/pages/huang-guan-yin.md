@@ -9,7 +9,7 @@ grows_in: fujian
 bred_from:
   - tie-guan-yin
   - huang-jin-gui
-leaf: wuyi-rock
+leaf: oolong
 visibility: public
 source_ids:
   - wang-2021-huangdan-genome

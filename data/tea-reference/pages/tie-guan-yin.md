@@ -6,7 +6,7 @@ label: Tie Guan Yin, the plant
 native_name: 铁观音
 parent: none
 grows_in: anxi
-leaf: tieguanyin
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2016-09-p49

@@ -39,7 +39,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "杉林溪",
     "parentId": "nantou",
-    "leaf": "taiwan-high-mountain",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2016-09-p29",
       "gth-mountain-pass-2019",
@@ -100,7 +100,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "参香",
     "classOf": "any",
-    "leaf": "shou-cake",
+    "leaf": "shou",
     "sourceIds": [
       "global-tea-hut-2017-03-p41",
       "global-tea-hut-2017-05-p17",
@@ -391,7 +391,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "水金龟",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -447,7 +447,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "水仙",
     "growsIn": "fujian",
-    "leaf": "shui-xian",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2019-09-p55",
       "li-cp-2021",
@@ -526,7 +526,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "四季春",
     "growsIn": "muzha",
-    "leaf": "four-seasons",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2013-06-p2",
       "global-tea-hut-2016-09-p29",
@@ -653,7 +653,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "单株",
     "classOf": "any",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -731,7 +731,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "宋种",
     "growsIn": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p2",
@@ -787,7 +787,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "糯米香",
     "classOf": "any",
-    "leaf": "shou-cake",
+    "leaf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -815,7 +815,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "酸柑茶",
     "classOf": "own",
-    "leaf": "suan-gan-cha",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -848,7 +848,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "台地茶",
     "classOf": "any",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -870,7 +870,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Taiwan",
     "visibility": "public",
     "nativeName": "台湾",
-    "leaf": "taiwan-high-mountain",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {

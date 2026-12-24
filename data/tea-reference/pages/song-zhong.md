@@ -6,7 +6,7 @@ label: Song Zhong
 native_name: 宋种
 parent: none
 grows_in: phoenix-mountain
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
   - global-tea-hut-2018-07-p4

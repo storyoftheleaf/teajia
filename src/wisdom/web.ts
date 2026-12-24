@@ -28,9 +28,9 @@ export interface WebNode {
   parent?: string;
   /** Its name in characters, as the page or the tea carries it. */
   cn?: string;
-  /** Its picture: a place's own trip photograph, a type's dry leaf, a tea's first shop photograph. */
+  /** Its picture: a place's own trip photograph, a family's own dry leaf, a tea's first shop photograph. */
   photo?: string;
-  /** The stand-in picture of its tea, shown faded only while nothing better exists. */
+  /** Its tea type's dry leaf (public/photos/pour-leaves), shown faded only while it has no picture of its own. */
   leaf?: string;
 }
 export interface Tie { a: string; b: string; k: TieKind; derived?: boolean }
@@ -87,7 +87,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     N.set(page.id, {
       id: page.id, label: page.label, short: kind === 'plant' ? shortOf(page.label).split(',')[0] : shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
       ...(page.cn ? { cn: page.cn } : {}), ...(page.photo ? { photo: page.photo } : {}),
-      ...(page.leaf ? { leaf: `/photos/wisdom-leaves/${page.leaf}.jpg` } : {}),
+      ...(page.leaf ? { leaf: `/photos/pour-leaves/${page.leaf}.jpg` } : {}),
     });
   }
   for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
@@ -104,11 +104,11 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     for (const plantId of page.bredFrom ?? []) if (N.has(plantId)) E.push({ a: node.id, b: plantId, k: 'bred' });
     for (const placeId of page.madeIn ?? []) if (N.has(placeId)) E.push({ a: node.id, b: placeId, k: 'made' });
   }
-  // A type, grade or named tea without its own photograph shows its family's dry leaf.
+  // A family (and Sheng, Shou) is shown by its own dry leaf; a type, grade or named tea under it only borrows that leaf.
   for (const node of N.values()) {
     if (node.photo || node.kind === 'place' || node.kind === 'plant') continue;
     const leaf = [node.id, ...chainOf({ N }, node.id)].map(id => LEAF[id]).find(Boolean);
-    if (leaf) node.photo = `/photos/pour-leaves/${leaf}.jpg`;
+    if (leaf) node[LEAF[node.id] ? 'photo' : 'leaf'] = `/photos/pour-leaves/${leaf}.jpg`;
   }
   const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chainOf({ N }, other).includes(id)));
   const placeByLabel = new Map([...N.values()].filter(node => node.kind === 'place').map(node => [node.short.toLowerCase(), node.id]));

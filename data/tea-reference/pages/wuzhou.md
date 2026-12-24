@@ -5,7 +5,7 @@ kind: major_region
 label: Wuzhou
 native_name: 梧州
 parent: guangxi
-leaf: liubao
+leaf: dark
 visibility: public
 source_ids:
 ---

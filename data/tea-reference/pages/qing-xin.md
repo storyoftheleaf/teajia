@@ -6,7 +6,7 @@ label: Qing Xin
 native_name: 青心乌龙
 parent: none
 grows_in: fujian
-leaf: taiwan-high-mountain
+leaf: oolong
 visibility: public
 source_ids:
   - chen-tea-ppo-2022

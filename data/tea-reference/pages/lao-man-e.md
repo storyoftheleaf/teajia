@@ -5,7 +5,7 @@ kind: tea_area
 label: Lao Man'e
 native_name: 老曼峨
 parent: bulang-mountain
-leaf: sheng-menghai
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2021-07-p17

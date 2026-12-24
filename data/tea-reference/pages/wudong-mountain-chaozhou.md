@@ -5,7 +5,7 @@ kind: tea_area
 label: Wudong
 native_name: 乌岽山
 parent: phoenix-mountain
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
   - dancong-gardens-2025

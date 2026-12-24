@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "老茶梗",
     "classOf": "any",
-    "leaf": "old-tea-stems",
+    "leaf": "dark",
     "sourceIds": [
       "fan-white-storage-2024",
       "huang-stems-2024",
@@ -209,7 +209,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "帕沙",
     "parentId": "menghai-county",
-    "leaf": "sheng-menghai",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p41",
@@ -260,7 +260,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰山",
     "parentId": "guangdong",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "tea-shading-2022"
     ],
@@ -307,7 +307,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "坪林",
     "parentId": "taiwan",
-    "leaf": "baozhong",
+    "leaf": "oolong",
     "sourceIds": [
       "gth-north-2016",
       "gth-tw-history-2016",
@@ -367,7 +367,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "明前",
     "classOf": "any",
-    "leaf": "gongting",
+    "leaf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -439,7 +439,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "紫芽",
     "classOf": "any",
-    "leaf": "purple-leaf",
+    "leaf": "sheng",
     "sourceIds": [
       "csan1-zijuan-scirep-2016",
       "global-tea-hut-2017-08-p15",
@@ -504,7 +504,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "祁门种",
     "growsIn": "qimen",
-    "leaf": "keemun",
+    "leaf": "red",
     "sourceIds": [
       "global-tea-hut-2017-06-p21",
       "global-tea-hut-2017-06-p3",
@@ -580,7 +580,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "祁门",
     "parentId": "anhui",
-    "leaf": "keemun",
+    "leaf": "red",
     "sourceIds": [],
     "sections": [
       {
@@ -613,7 +613,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "青心乌龙",
     "growsIn": "fujian",
-    "leaf": "taiwan-high-mountain",
+    "leaf": "oolong",
     "sourceIds": [
       "chen-tea-ppo-2022",
       "global-tea-hut-2016-09-p29",
@@ -685,7 +685,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "青心大冇",
     "growsIn": "hsinchu",
-    "leaf": "oriental-beauty",
+    "leaf": "oolong",
     "sourceIds": [
       "cho-2007",
       "hu-tea-germplasm-2014",
@@ -853,7 +853,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "肉桂",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "deng-rougui-2026",
       "fan-wuyi-cp-2022",

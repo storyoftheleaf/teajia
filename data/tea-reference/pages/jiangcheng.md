@@ -5,7 +5,7 @@ kind: tea_area
 label: Jiangcheng
 native_name: 江城
 parent: yunnan
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
   - cao-jiangcheng-plants-2020

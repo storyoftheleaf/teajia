@@ -5,7 +5,7 @@ kind: major_region
 label: Ya'an
 native_name: 雅安
 parent: none
-leaf: tibetan-brick
+leaf: dark
 visibility: public
 ---
 

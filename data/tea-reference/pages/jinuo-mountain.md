@@ -5,7 +5,7 @@ kind: tea_area
 label: Jinuo Mountain
 native_name: 基诺山
 parent: yunnan
-leaf: maocha
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2018-06-p43

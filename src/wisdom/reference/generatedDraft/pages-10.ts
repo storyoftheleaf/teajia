@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "正岩",
     "parentId": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2019-09-p19",
       "global-tea-hut-2019-09-p37",
@@ -80,7 +80,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "芝兰香",
     "growsIn": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p23",
@@ -166,7 +166,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "状元红",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2019-09-p45",
       "global-tea-hut-2021-12-p20",
@@ -220,7 +220,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "紫娟",
     "growsIn": "yunnan",
-    "leaf": "purple-leaf",
+    "leaf": "sheng",
     "sourceIds": [
       "csan1-zijuan-scirep-2016",
       "global-tea-hut-2017-08-p15",

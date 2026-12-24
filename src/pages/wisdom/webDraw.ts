@@ -292,8 +292,9 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       const r = ({ family: 24, type: 16, named: 13, grade: 8, tea: 12 } as Record<string, number>)[node.kind] * (here ? 1.5 : 1) * Math.max(1, k * 0.7);
       if (here) el('circle', { r: r + 14 * k, class: 'night-halo' }, g);
       let fill = '';
-      if (node.photo) {
-        fill = photoFill(defs, `night-p${patterns += 1}`, node.photo);
+      const face = node.photo ?? node.leaf;
+      if (face) {
+        fill = photoFill(defs, `night-p${patterns += 1}`, face);
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
       const family = node.kind === 'family';

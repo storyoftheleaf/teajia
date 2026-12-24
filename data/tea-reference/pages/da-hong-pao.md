@@ -6,7 +6,7 @@ label: Da Hong Pao
 native_name: 大红袍
 parent: none
 grows_in: wuyi-mountains
-leaf: wuyi-rock
+leaf: oolong
 visibility: public
 source_ids:
   - chen-2018-wuyi-metabolites

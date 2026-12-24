@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "芦溪乡",
     "parentId": "qimen",
-    "leaf": "an-cha",
+    "leaf": "dark",
     "sourceIds": [
       "global-tea-hut-2017-03-p15",
       "global-tea-hut-2017-03-p19",
@@ -81,7 +81,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "麻黑",
     "parentId": "greater-yiwu",
-    "leaf": "sheng-yiwu",
+    "leaf": "sheng",
     "sourceIds": [
       "ma-zhefeng-mahei-road",
       "mengla-mahei-spring"
@@ -164,7 +164,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "蛮砖",
     "parentId": "yunnan",
-    "leaf": "sheng-yiwu",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p25",
@@ -224,7 +224,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "毛蟹",
     "growsIn": "anxi",
-    "leaf": "mao-xie",
+    "leaf": "oolong",
     "sourceIds": [
       "cao-trichomes-2020",
       "global-tea-hut-2018-08-p23",
@@ -288,7 +288,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梅占",
     "growsIn": "anxi",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4",
@@ -352,7 +352,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "勐海县",
     "parentId": "yunnan",
-    "leaf": "sheng-menghai",
+    "leaf": "sheng",
     "sourceIds": [
       "menghai-factory-zhwiki",
       "menghai-factory-zhwiki-wetpile",
@@ -466,7 +466,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "勐库大叶种",
     "growsIn": "mengku-township-lincang",
-    "leaf": "sheng-lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "lincang-resequencing-frontiers-2022",
       "mengku-daye-zhwiki"
@@ -520,7 +520,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "勐库",
     "parentId": "lincang",
-    "leaf": "sheng-lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "ancient-tea-plantations-2022",
       "mengku-daye-zhwiki"
@@ -569,7 +569,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "蜜兰香",
     "growsIn": "phoenix-mountain",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p23",
@@ -634,7 +634,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "母树",
     "classOf": "any",
-    "leaf": "dancong",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -662,7 +662,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "木柵",
     "parentId": "taiwan",
-    "leaf": "muzha",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -700,7 +700,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "那卡",
     "parentId": "menghai-county",
-    "leaf": "sheng-menghai",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-03-p04",
@@ -768,7 +768,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南糯山",
     "parentId": "menghai-county",
-    "leaf": "sheng-menghai",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-03-p15",
       "global-tea-hut-2018-03-p45",
@@ -859,7 +859,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南投",
     "parentId": "taiwan",
-    "leaf": "taiwan-high-mountain",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -905,7 +905,7 @@ export const PART: readonly DraftReferencePage[] = [
     "kind": "major_region",
     "label": "Northern Vietnam highlands",
     "visibility": "public",
-    "leaf": "snow-shan",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {

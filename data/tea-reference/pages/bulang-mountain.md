@@ -5,7 +5,7 @@ kind: tea_area
 label: Bulang Mountain
 native_name: 布朗山
 parent: menghai-county
-leaf: sheng-menghai
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2021-07-p23

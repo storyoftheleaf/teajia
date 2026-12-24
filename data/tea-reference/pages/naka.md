@@ -5,7 +5,7 @@ kind: tea_area
 label: Naka
 native_name: 那卡
 parent: menghai-county
-leaf: sheng-menghai
+leaf: sheng
 visibility: public
 source_ids:
   - assamica-ancient-trees-plant-diversity-2024

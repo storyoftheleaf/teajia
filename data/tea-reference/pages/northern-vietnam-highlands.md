@@ -5,7 +5,7 @@ kind: major_region
 label: Northern Vietnam highlands
 native_name:
 parent: none
-leaf: snow-shan
+leaf: sheng
 visibility: public
 source_ids:
 ---

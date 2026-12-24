@@ -6,7 +6,7 @@ label: Single bush
 native_name: 单株
 parent: none
 class: any
-leaf: dancong
+leaf: oolong
 visibility: public
 source_ids:
 ---

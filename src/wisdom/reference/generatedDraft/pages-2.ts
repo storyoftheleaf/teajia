@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大红袍",
     "growsIn": "wuyi-mountains",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "dahongpao-zhwiki",
@@ -88,7 +88,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大雪山",
     "parentId": "yunnan",
-    "leaf": "sheng-lincang",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -126,7 +126,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "云南大叶种",
     "growsIn": "yunnan",
-    "leaf": "maocha",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "dayecha-zhwiki",
@@ -189,7 +189,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大理",
     "parentId": "yunnan",
-    "leaf": "tuo-cha",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -483,7 +483,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤庆",
     "parentId": "lincang",
-    "leaf": "dian-hong",
+    "leaf": "red",
     "sourceIds": [
       "lincang-genomes-2022",
       "zhwiki-fengqing-county-2026",
@@ -535,7 +535,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "佛手",
     "growsIn": "fujian",
-    "leaf": "fo-shou",
+    "leaf": "oolong",
     "sourceIds": [
       "doaj-foshou-fruit-2026",
       "global-tea-hut-2015-01-p3",
@@ -600,7 +600,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "福鼎",
     "parentId": "fujian",
-    "leaf": "silver-needle",
+    "leaf": "white",
     "sourceIds": [],
     "sections": [
       {
@@ -638,7 +638,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "福鼎大白茶",
     "growsIn": "fuding",
-    "leaf": "silver-needle",
+    "leaf": "white",
     "sourceIds": [
       "fddb-genome-2026",
       "fddh-genome-2026",
@@ -715,7 +715,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Fujian",
     "visibility": "public",
     "nativeName": "福建",
-    "leaf": "wuyi-rock",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -876,7 +876,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "革登 莽枝",
     "parentId": "yunnan",
-    "leaf": "sheng-yiwu",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-06-p37",
       "global-tea-hut-2018-06-p43",
