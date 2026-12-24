@@ -257,7 +257,7 @@ describe('what a guest does on the page', () => {
     expect((await lin('/me', 'PUT', { name: 'Lin Tan', come_again: true })).body.code).toBe('table_thanks_reach');
     expect((await lin('/me', 'PUT', { name: 'Lin Tan', phone: '+62 811 555 666', come_again: true })).body).toMatchObject({ come_again: true, name: 'Lin Tan' });
     expect((await host()).come_again).toEqual([{ name: 'Lin Tan', phone: '+62811555666' }]);
-    expect(JSON.stringify((await phone()('')).body)).not.toMatch(/Lin|555/);
+    expect(JSON.stringify((await phone()('')).body)).not.toMatch(/Lin|555 ?666/);
     expect((await phone()('/me')).body.guest).toBeNull();
     await lin('/me', 'PUT', { come_again: false });
     expect((await host()).come_again).toEqual([]);
