@@ -7073,6 +7073,18 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
         'SELECT id,product_id,custom_name,quantity,price_at_sale,quantity_unit FROM invoice_line_items WHERE invoice_id=? AND account_id=?'
       ).bind(params.id, accountId).all();
 
+      // An edit to the tea can change the reviewed total without changing the
+      // shipping revision. Compare the server's own lines under the same lease.
+      if (acceptingSavedQuote) {
+        const subtotal = (current.results ?? []).reduce(
+          (sum, line) => sum + Number(line.quantity) * Number(line.price_at_sale), 0);
+        const total = subtotal + Number(body.shipping_cost_usd ?? lease.invoice.shipping_cost_usd);
+        if (!Number.isFinite(total) || body.expected_order_total_usd !== roundUsd(total)) {
+          await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+          return restError(409, 'The order has changed. Review the current items and total before accepting.', 'invoice_edit_conflict');
+        }
+      }
+
       // Sending is where a draft becomes a real ask for money. A line still at
       // zero would ask the customer for too little, so say so and let the
       // operator decide, rather than sending it quietly.

@@ -10,7 +10,7 @@ import { usd } from './sendType';
 
 type ShippingOrder = Pick<OrderFacts, 'id' | 'status' | 'source_inquiry_id' | 'shipping_cost_usd' |
   'shipping_destination' | 'delivery_address' | 'shipping_quote_status' | 'shipping_quote_revision' |
-  'tracking_number' | 'computed_total' | 'quote_before_payment'>;
+  'tracking_number' | 'computed_total' | 'quote_before_payment' | 'payment'>;
 
 /** Save delivery separately from line-item edits and the payment ledger. */
 export const OrderShipping: React.FC<{
@@ -171,7 +171,11 @@ export const OrderShipping: React.FC<{
           <span className="num text-ui-13 text-tea-text-sec">Shipping {usd(review.shipping)}</span>
           <strong className="num text-ui-17 text-tea-text">Total {usd(review.total)}</strong>
         </div>
-        <p className="text-ui-13 text-tea-text-sec">Accepting holds stock for 24 hours. The buyer pays once on their private order page.</p>
+        <p className="text-ui-13 text-tea-text-sec">
+          Accepting holds stock for 24 hours. The buyer pays once on their private order page.
+          {review.shipping === 0 && (order.payment?.outstanding_usd ?? review.total) > 0 &&
+            ' Free shipping has no automatic reminder. Let the buyer know when payment is due.'}
+        </p>
         <div className="flex justify-end">
           <Button type="button" disabled={saving} onClick={accept}>{saving ? 'Accepting…' : 'Accept order'}</Button>
         </div>

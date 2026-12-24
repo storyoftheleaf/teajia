@@ -18,7 +18,7 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
  const quote=(usd:number)=>request('/api/invoices/'+created.invoice_id,{shipping_cost_usd:usd},true,'PUT');
  // Separate the existing request acknowledgements from subsequent payment requests.
  const acknowledgements=messages.splice(0);
- const accept=(revision:number)=>request('/api/invoices/'+created.invoice_id,{status:'Pending',expected_shipping_quote_revision:revision},true,'PUT');
+ const accept=(revision:number,shipping=0)=>request('/api/invoices/'+created.invoice_id,{status:'Pending',expected_shipping_quote_revision:revision,expected_order_total_usd:14+shipping},true,'PUT');
  if(legacy){
   expect((await quote(0)).status).toBe(200);
   expect((await accept(1)).status).toBe(200);
@@ -41,8 +41,8 @@ describe('shipping quote save notifications',()=>{
   expect(f.messages).toHaveLength(0);
   expect((await f.accept(1)).status).toBe(409);
   expect(f.messages).toHaveLength(0);
-  expect((await f.accept(2)).status).toBe(200);
-  expect((await f.accept(2)).status).toBe(200);
+  expect((await f.accept(2,amount)).status).toBe(200);
+  expect((await f.accept(2,amount)).status).toBe(200);
   expect(f.messages).toHaveLength(amount===0?0:1);
   if(amount>0){
    const deadline = f.db.sqlite.prepare('SELECT order_payment_deadline FROM invoices WHERE id=?').get(f.id)!.order_payment_deadline;
@@ -61,7 +61,7 @@ describe('shipping quote save notifications',()=>{
   const f = await fixture('customer@example.test', false, {}, false);
   delete f.env.RESEND_API_KEY;
   expect((await f.quote(8)).status).toBe(200);
-  expect((await f.accept(1)).status).toBe(200);
+  expect((await f.accept(1,8)).status).toBe(200);
   const notice = () => f.db.sqlite.prepare(
    'SELECT state, code, attempts FROM shipping_payment_notifications WHERE invoice_id=?'
   ).get(f.id);
@@ -79,7 +79,7 @@ describe('shipping quote save notifications',()=>{
   const fetcher = vi.fn(async () => new Response(null, { status: 429 }));
   vi.stubGlobal('fetch', fetcher);
   expect((await f.quote(8)).status).toBe(200);
-  expect((await f.accept(1)).status).toBe(200);
+  expect((await f.accept(1,8)).status).toBe(200);
   const notice = () => f.db.sqlite.prepare('SELECT state, attempts FROM shipping_payment_notifications').get();
   expect(notice()).toEqual({ state: 'retry_scheduled', attempts: 1 });
   f.db.exec(`UPDATE shipping_payment_notifications SET next_attempt_at=NULL;

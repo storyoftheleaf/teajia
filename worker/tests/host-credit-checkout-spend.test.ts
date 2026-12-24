@@ -144,7 +144,7 @@ async function flagshipOrder() {
   const edit = (body: unknown) => call(`/api/invoices/${id}`, { as: 'owner', method: 'PUT', body });
   const accept = async () => {
     expect((await edit({ shipping_cost_usd: 0 })).status).toBe(200);
-    expect((await edit({ status: 'Pending', expected_shipping_quote_revision: 1 })).status).toBe(200);
+    expect((await edit({ status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 14 })).status).toBe(200);
   };
   const approve = (request: string) => call(`/api/host-credit/spend-requests/${request}/approve`, { as: 'owner', method: 'POST' });
   return { id, use, hold, orders, edit, accept, approve };
@@ -157,7 +157,7 @@ it('offers Tea Credit only after the flagship confirms US shipping and accepts',
   expect((await edit({ shipping_cost_usd: 5 })).status).toBe(200);
   expect((await use()).status).toBe(404);
   expect(requests()).toEqual([]);
-  expect((await edit({ status: 'Pending', expected_shipping_quote_revision: 1 })).status).toBe(200);
+  expect((await edit({ status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 19 })).status).toBe(200);
   expect(await orders()).toContainEqual(expect.objectContaining({ invoice_id: id, may_use: 10 }));
   expect((await approve(await hold())).status).toBe(200);
   expect(db.sqlite.prepare("SELECT amount FROM host_credit_entries WHERE kind='spent'").all()).toEqual([{ amount: 10 }]);

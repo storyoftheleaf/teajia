@@ -380,8 +380,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     });
   };
 
-  const refreshEditedInvoice = async () => {
-    const id = editInvoice?.id;
+  const refreshEditedInvoice = async (id = editInvoice?.id) => {
     const result = await refetch();
     const updated = result.data?.find(order => order.id === id);
     if (updated && openingInvoice.current === id) await handleView(updated);
@@ -395,7 +394,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     try {
       await api.invoices.update(invoice.id, {
         status: 'Pending',
-        ...(review ? { expected_shipping_quote_revision: review.revision } : {}),
+        ...(review ? { expected_shipping_quote_revision: review.revision, expected_order_total_usd: review.total } : {}),
         ...(allowUnpriced ? { allow_unpriced_lines: true } : {}),
       });
       setViewingInvoice((prev) => prev?.id === invoice.id ? { ...prev, status: 'Pending' } : prev);
@@ -413,7 +412,13 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     } catch (err: any) {
       if (review && ['shipping_quote_changed', 'shipping_quote_required', 'invoice_edit_conflict'].includes(err?.data?.code)) {
         setConfirmState(null);
-        await refreshViewedInvoice();
+        if (err.data.code === 'invoice_edit_conflict') {
+          // A line edit can change the total without changing the quote revision.
+          await Promise.all([
+            refreshEditedInvoice(invoice.id),
+            queryClient.invalidateQueries({ queryKey: ['send-record', 'invoice', invoice.id] }),
+          ]);
+        } else await refreshViewedInvoice();
       }
       // A line still at no price is a question, not a fault. Converting leaves
       // a retired tea at zero on purpose, so the operator is the one who knows
@@ -594,7 +599,12 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     <Sheet
       label="Order details"
       kind="Invoice"
-      refText={viewingInvoice.invoice_number}
+      refText={
+        <span className="relative block pr-12 lg:pr-0">
+          <span className="[overflow-wrap:anywhere]">{viewingInvoice.invoice_number}</span>
+          <ActionWord className="absolute -right-4 top-1/2 min-w-tap -translate-y-1/2 justify-center lg:hidden" aria-label="Close" onClick={closeInvoice}><X size={18} /></ActionWord>
+        </span>
+      }
       refIsFigure
       title={viewingInvoice.customer_name || 'No name'}
       titleLink={{ title: 'Open their page', onClick: () => openCustomer(viewingInvoice) }}
@@ -606,8 +616,6 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         viewingInvoice.website_order_reference ? `Website order ${viewingInvoice.website_order_reference}` : null,
       ].filter(Boolean).map((word, index) => <React.Fragment key={index}>{index > 0 && <Dot />}{word}</React.Fragment>)}
     >
-      <ActionWord className="absolute right-2 top-1 lg:hidden" aria-label="Close" onClick={closeInvoice}><X size={18} /></ActionWord>
-
       {quoteDraft && (
         <SheetSection label="Shipping" trailing={viewingInvoice.computed_total != null && <Figure>Subtotal {usd(viewingInvoice.computed_total)}</Figure>}>
           <OrderShipping key={viewingInvoice.id} order={viewingInvoice}
@@ -847,7 +855,12 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         caption={sentDay(order.created_at)}
         ground="Oolong"
         name={order.customer_name || 'No name'}
-        after={order.invoice_number}
+        after={order.notes ? (
+          <span className="inline-flex max-w-full items-center gap-1">
+            <span className="min-w-0">{order.invoice_number}</span>
+            <span title={order.notes} className="shrink-0"><StickyNote size={10} aria-label="Has a note" /></span>
+          </span>
+        ) : order.invoice_number}
         afterIsFigure
         wrapReference
         noteOneLine={!needsReview}
@@ -870,18 +883,13 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
           : order.status === 'Draft' ? <Button size="sm" variant="quiet" icon={<Check size={15} />} onClick={() => acceptDraft(order)}>Accept</Button>
           : canMarkPaid ? <MarkPaidButton invoiceId={order.id} variant="quiet" /> : undefined}
         pressUnder
-        aside={(order.source_event_title || order.notes) ? (
-          <>
-            {order.source_event_title && (
-              <Button
-                variant="plain"
-                onClick={() => navigate(order.source_event_id ? `/admin/events/${encodeURIComponent(order.source_event_id)}` : `/admin/events?search=${encodeURIComponent(order.source_event_title ?? '')}`)}
-                className={`${MICRO} text-tea-text-sec hover:text-tea-gold-lt transition-colors`}
-                title={`Attributed to: ${order.source_event_title}`}
-              >{order.source_event_title}</Button>
-            )}
-            {order.notes && <span className="text-tea-text-dim" title={order.notes}><StickyNote size={10} aria-label="Has a note" /></span>}
-          </>
+        aside={order.source_event_title ? (
+          <Button
+            variant="plain"
+            onClick={() => navigate(order.source_event_id ? `/admin/events/${encodeURIComponent(order.source_event_id)}` : `/admin/events?search=${encodeURIComponent(order.source_event_title ?? '')}`)}
+            className={`${MICRO} text-tea-text-sec hover:text-tea-gold-lt transition-colors`}
+            title={`Attributed to: ${order.source_event_title}`}
+          >{order.source_event_title}</Button>
         ) : undefined}
         onToggle={() => toggleInvoice(order)}
         open={isOpen}

@@ -52,6 +52,26 @@ async function shopRequest(db: SqliteD1, path: string, body?: object, method = b
 }
 
 describe('a US quote precedes acceptance and the stock hold', () => {
+  it('requires the reviewed full amount when another editor changes the tea after a shipping quote', async () => {
+    const db = seed();
+    const receipt = await (await create(db)).json() as { invoice_id: string };
+    const path = 'invoices/' + receipt.invoice_id;
+    const accept = (expected_order_total_usd?: number) => shopRequest(db, path, {
+      status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd,
+    });
+    expect((await shopRequest(db, path, { shipping_cost_usd: 6.25 })).status).toBe(200);
+    db.sqlite.prepare('UPDATE invoice_line_items SET quantity=75 WHERE invoice_id=?').run(receipt.invoice_id);
+    for (const total of [undefined, 20.25]) {
+      const stale = await accept(total);
+      expect(stale.status).toBe(409);
+      expect(await stale.json()).toMatchObject({ code: 'invoice_edit_conflict' });
+      expect(db.sqlite.prepare('SELECT status,order_payment_deadline FROM invoices').get()).toEqual({status: 'Draft', order_payment_deadline: null});
+      expect(db.sqlite.prepare('SELECT * FROM stock_holds').all()).toHaveLength(0);
+    }
+    expect((await accept(27.25)).status).toBe(200);
+    expect(db.sqlite.prepare('SELECT held_grams FROM stock_holds').all()).toEqual([{ held_grams: 75 }]);
+  });
+
   it.each([0, 6.25])('keeps a saved $%s quote private until acceptance and returns the complete total on retry', async amount => {
     const db = seed();
     const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };
@@ -83,7 +103,7 @@ describe('a US quote precedes acceptance and the stock hold', () => {
     expect(await (await edit({ status: 'Pending', expected_shipping_quote_revision: 0 })).json()).toMatchObject({ code: 'shipping_quote_changed' });
     expect(held()).toHaveLength(0);
     const start = Date.now();
-    const accept = () => edit({ status: 'Pending', expected_shipping_quote_revision: 1 });
+    const accept = () => edit({ status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 14 + amount });
     expect((await accept()).status).toBe(200);
     const reserved = held();
     expect(reserved).toEqual([{ held_grams: 50, expires_at: expect.any(String) }]);
@@ -147,7 +167,7 @@ it('applies the same quote rule to the shop’s voice tools and buyer history', 
   expect(await rpc('mark_invoice_paid')).toMatchObject({ error: 'invoice_not_ready' });
   expect(await rpc('record_payment', { amount_usd: 14 })).toMatchObject({ error: 'invoice_not_ready' });
   expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_payments').get()).toEqual({ n: 0 });
-  expect((await shopRequest(db, 'invoices/' + id, { status: 'Pending', expected_shipping_quote_revision: 1 })).status).toBe(200);
+  expect((await shopRequest(db, 'invoices/' + id, { status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: 20.25 })).status).toBe(200);
   expect((await buyer('me/orders')).orders[0]).toMatchObject({ total_amount_usd: 20.25 });
   expect(await buyer('me/orders/' + id)).toMatchObject({ total_amount_usd: 20.25, shipping_amount_usd: 6.25 });
   expect(await rpc('record_payment', { amount_usd: 20.25 })).toHaveProperty('confirmation_token');

@@ -782,7 +782,7 @@ describe('website order lifecycle', () => {
     expect(pending.status).toBe(409);
     expect(invoice(db, id)).toMatchObject({ status: 'Draft', shipping_quote_status: 'requested' });
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 6 }, 'PUT')).status).toBe(200);
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', expected_shipping_quote_revision: 1 }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: result.total_estimate_usd + 6 }, 'PUT')).status).toBe(200);
     expect(invoice(db, id)).toMatchObject({ shipping_cost_usd: 6, shipping_quote_status: 'confirmed', fulfillment_method: 'us_shipping' });
     const { result: free } = await create(db, orderPayload('shop-a', 'free@example.test', { delivery_country: 'US' }));
     expect(free).toMatchObject({ shipping_quote_requested: true });

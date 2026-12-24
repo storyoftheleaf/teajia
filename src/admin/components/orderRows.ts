@@ -52,7 +52,7 @@ export function canShipNoChargeOrder(order: OrderFacts): boolean {
 export function orderTrouble(order: OrderFacts): string | null {
   if (order.status === 'Void') return refundProgress(order);
   if (order.stock_exception) return order.payment_status === 'paid' ? 'Paid, stock needs attention' : 'Stock needs attention';
-  if (isQuoteDraft(order)) return quoteAcceptance(order) ? 'Shipping saved' : 'Shipping quote needed';
+  if (isQuoteDraft(order)) return quoteAcceptance(order) ? 'Shipping saved' : 'Quote needed';
   if (order.status === 'Draft' && order.source_inquiry_id) return 'Pending request';
   if (order.status === 'Pending' && order.shipping_quote_status === 'requested') return order.payment_status === 'paid' ? 'Tea paid, shipping quote needed' : 'Shipping quote needed';
   if (order.status === 'Pending' && order.inventory_deducted && owed(order) > 0) return 'Shipping balance due';
@@ -65,7 +65,10 @@ export function orderTrouble(order: OrderFacts): string | null {
  * with the invoice, or where the parcel is once it has gone.
  */
 export function orderWords(order: OrderFacts, send: SendSummary | null): string[] {
-  const words = [orderTrouble(order)];
+  const trouble = orderTrouble(order);
+  // The payment link is unavailable until acceptance. Only the next step matters here.
+  if (trouble && isQuoteDraft(order)) return [trouble];
+  const words = [trouble];
   if (order.status === 'Draft') words.push('Draft');
   if (order.status === 'Void') return words.filter((word): word is string => Boolean(word));
   if (order.status === 'Filled') {

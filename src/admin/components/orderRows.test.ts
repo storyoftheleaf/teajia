@@ -12,7 +12,7 @@ describe('shipping before acceptance', () => {
   const draft = { status: 'Draft', source_inquiry_id: 'web-1', quote_before_payment: true, shipping_quote_revision: 1 };
   it('requires a confirmed amount and a revision even when the stored cost is zero', () => {
     const requested = order({ ...draft, shipping_quote_status: 'requested' });
-    expect(orderWords(requested, null)).toEqual(['Shipping quote needed', 'Draft']);
+    expect(orderWords(requested, sendFromOrder(requested))).toEqual(['Quote needed']);
     expect(quoteAcceptance(requested)).toBeNull();
     for (const missing of [{ shipping_cost_usd: null }, { shipping_cost_usd: '' }, { shipping_cost_usd: -1 },
       { shipping_quote_revision: undefined }, { shipping_quote_revision: -1 }, { computed_total: null }]) {
@@ -22,7 +22,8 @@ describe('shipping before acceptance', () => {
   it.each([0, 12.50])('reviews shipping of $%s as part of the full payment', shipping => {
     const saved = order({ ...draft, shipping_quote_status: 'confirmed', shipping_cost_usd: shipping });
     expect(quoteAcceptance(saved)).toEqual({ revision: 1, shipping, total: 40 + shipping });
-    expect(orderWords(saved, null)).toEqual(['Shipping saved', 'Draft']);
+    expect(orderWords(saved, sendFromOrder(saved))).toEqual(['Shipping saved']);
+    expect(orderWords({ ...saved, status: 'Pending' }, sendFromOrder(saved))).toEqual(['Not opened yet']);
   });
   it('leaves another shop, pickup, and earlier tea-first orders alone', () => {
     const other = order({ ...draft, quote_before_payment: undefined, shipping_quote_status: 'requested' });
