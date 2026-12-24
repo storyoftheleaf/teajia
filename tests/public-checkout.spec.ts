@@ -319,13 +319,61 @@ test.describe('guest public checkout', () => {
     expect(await savedCart(page)).toMatchObject([{ packGrams: 75, packs: 1, quantityGrams: 75, totalPrice: 14 }]);
   });
 
+  test('an incomplete or fractional pack edit leaves the saved order intact', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/shop');
+    await openCart(page);
+    const sizes = page.getByRole('group', { name: /Pack size for Moonlight White/ });
+    const other = sizes.getByRole('button', { name: 'A different weight' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(other).toHaveText('Other weight');
+    expect(await other.evaluate(el => {
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      const rows = [...text.getClientRects()].filter(rect => rect.width && rect.height);
+      return rows.every(rect => rect.top < rows[0].bottom && rect.bottom > rows[0].top);
+    })).toBe(true);
+    expect(await sizes.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      return [...el.querySelectorAll('button')].every(button => {
+        const rect = button.getBoundingClientRect();
+        return button.scrollWidth <= button.clientWidth + 1 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+      });
+    })).toBe(true);
+    await other.click();
+    const grams = page.getByRole('spinbutton', { name: 'Grams per pack' });
+    await expect(grams).toHaveValue('25');
+    for (const draft of ['', '12.5', '10000']) {
+      await grams.fill(draft);
+      await grams.press('Tab');
+      await expect(grams).toHaveValue('25');
+      expect(await savedCart(page)).toMatchObject([{ packGrams: 25, packs: 2, quantityGrams: 50 }]);
+    }
+    await grams.fill('75');
+    await grams.press('Enter');
+    await expect.poll(() => savedCart(page)).toMatchObject([{ packGrams: 75, packs: 2, quantityGrams: 150 }]);
+  });
+
   test('sealed tea offers whole units and normalizes a custom quantity before adding', async ({ page }) => {
     await prepare(page, { emptyCart: true, product: { sold_in_whole_units: 1, piece_weight_g: 100, form: 'Box', stock_grams: 350 } });
     await page.goto('/shop');
     await page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true }).click();
     const chooser = page.getByRole('dialog', { name: 'Moonlight White', exact: true });
     await expect(chooser.getByTestId('amount-total-25')).toHaveCount(0);
-    await expect(chooser.getByRole('button', { name: /Two boxes/ })).toBeVisible();
+    const twoBoxes = chooser.getByRole('button', { name: /Two boxes/ });
+    await expect(twoBoxes).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const option of [twoBoxes, chooser.getByRole('button', { name: /Three boxes/ })]) {
+      expect(await option.evaluate(button => {
+        const label = button.querySelector('span > span:first-child')!;
+        const caption = label.nextElementSibling!;
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const text = range.getBoundingClientRect();
+        const grams = caption.getBoundingClientRect();
+        return grams.top >= text.bottom - 1 || grams.left >= text.right;
+      })).toBe(true);
+    }
     await expect(chooser.getByRole('button', { name: /Four boxes/ })).toHaveCount(0);
     await chooser.getByRole('button', { name: 'A larger number of units' }).click();
     const custom = page.getByRole('dialog', { name: 'Custom amount', exact: true });

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, tapFloor, test, type Page } from './fixtures';
 import { injectAuth } from './helpers/inventoryMocks';
 
 const tea = { id: 'white', type: 'White', product_name: 'Moonlight White', status: 'Active', stock_grams: 200, retail_price_per_gram_usd: 0.15 };
@@ -196,6 +196,69 @@ test('a single fixed pack stays in the order without offering a second Add', asy
   await expect(line.locator('.tea-weigh-price')).toBeDisabled();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
   expect(stored).toMatchObject([{ id: 'exact', quantityGrams: 100, packs: 1, totalPrice: 9.45 }]);
+});
+
+test('Squares shows the exact pack price and adds that one pack without a chooser', async ({ page, isMobile }) => {
+  await sharedShop(page, isMobile);
+  await page.goto('/shop');
+  await page.getByRole('button', { name: /^(Show as )?squares$/i }).click();
+  const grid = page.locator('[data-tea-square]');
+  const exact = grid.filter({ hasText: 'Fixed pack' });
+  const price = exact.locator('.tea-square-price');
+  const add = exact.getByRole('button', { name: /^Add / });
+  await expect(price).toHaveText('USD 9.45');
+  await expect(exact.locator('.tea-square-amount')).toContainText('100g');
+  await expect(add).not.toHaveAttribute('aria-haspopup', 'dialog');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await exact.evaluate((tile, floor) => {
+    const bounds = tile.getBoundingClientRect();
+    const controls = tile.querySelectorAll<HTMLElement>('.tea-square-price, .tea-square-amount, .tea-square-add, .tea-square-keep button');
+    return controls.length === 4 && [...controls].every(control => {
+      const rect = control.getBoundingClientRect();
+      const tap = control.tagName !== 'BUTTON' || (rect.height >= floor && rect.width >= floor);
+      return tap && rect.left >= bounds.left && rect.right <= bounds.right && control.scrollWidth <= control.clientWidth + 1;
+    });
+  }, tapFloor())).toBe(true);
+  await add.click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(exact.getByTestId('tea-ledger-in-order')).toContainText('100g');
+  await expect(price).toHaveText('USD 9.45');
+  await expect(add).toHaveCount(0);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
+  expect(stored).toMatchObject([{ id: 'exact', quantityGrams: 100, packs: 1, totalPrice: 9.45 }]);
+  await grid.filter({ hasText: 'Boxed tea' }).getByRole('button', { name: /^Add / }).click();
+  await expect(page.getByRole('dialog', { name: 'Boxed tea' })).toBeVisible();
+});
+
+test('the largest custom pack is the amount the order can hold', async ({ page, isMobile }) => {
+  await sharedShop(page, isMobile);
+  await page.route('**/api/products/public*', route => route.fulfill({
+    json: [tea, box].map(product => ({ ...product, stock_grams: 12000 })),
+  }));
+  await page.goto('/shop');
+  await page.getByRole('button', { name: 'Choose amount for Boxed tea', exact: true }).click();
+  await page.getByRole('button', { name: 'A larger number of units' }).click();
+  const custom = page.getByRole('dialog', { name: 'Custom amount', exact: true });
+  const input = custom.getByRole('spinbutton');
+  const add = custom.getByRole('button', { name: 'Add to cart', exact: true });
+  await input.fill('9999');
+  await expect(add).toBeDisabled();
+  await expect(custom.getByRole('status')).toContainText('9900');
+  await input.fill('9899');
+  await expect(custom.getByRole('status')).toContainText('9900 g');
+  await add.click();
+  await expect(custom).toBeHidden();
+  await page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true }).click();
+  await page.getByRole('button', { name: /Custom amount/ }).click();
+  await input.fill('10000');
+  await expect(add).toBeDisabled();
+  await input.fill('9999');
+  await add.click();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
+  expect(stored).toMatchObject([
+    { id: 'box', quantityGrams: 9900, packs: 1, totalPrice: 1485 },
+    { id: 'white', quantityGrams: 9999, packs: 1, totalPrice: 1502 },
+  ]);
 });
 
 test('canceling a custom weight keeps the previous selection and total', async ({ page, isMobile }) => {

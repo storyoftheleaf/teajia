@@ -9,6 +9,7 @@ import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
@@ -249,6 +250,7 @@ export function TeaLedger({
       </span>
     );
     if (squares) {
+      const chooseAmount = item.exactPackPriceUsd == null ? onChooseAmount : undefined;
       return (
         <TeaSquare
           key={item.id}
@@ -262,7 +264,7 @@ export function TeaLedger({
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
           priceWeight={priceWeight}
           formatPrice={formatPrice}
-          onAdd={solePackInOrder ? undefined : onChooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          onAdd={solePackInOrder ? undefined : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
         />
       );
@@ -611,6 +613,7 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
   const photo = item.image || null;
   const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
   const quote = closed ? null : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
+  const fixedPack = item.exactPackPriceUsd != null;
   const stock = Math.floor(item.stock_g ?? 0);
   const amount = !quote ? '' : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
@@ -651,10 +654,12 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
       <div className="tea-square-buy">
         {quote ? (
           <>
-            <span className="tea-square-price">{formatPrice(quote.totalUsd)}</span>
+            <span className="tea-square-price">{fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
             <span className="tea-square-amount">{amount}</span>
             {onAdd && (
-              <button type="button" className="tea-square-add" aria-haspopup="dialog" aria-label={`Add ${item.name}: choose an amount`} onClick={() => onAdd(item, quote)}>
+              <button type="button" className="tea-square-add" aria-haspopup={fixedPack ? undefined : 'dialog'}
+                aria-label={fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
+                onClick={() => onAdd(item, quote)}>
                 {inOrder ? 'Add more' : 'Add'}
               </button>
             )}

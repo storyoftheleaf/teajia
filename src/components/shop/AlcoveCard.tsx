@@ -39,7 +39,7 @@ import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { siteUrl, useCardShare } from '../shared/CardShare';
-import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { resolveTermLabel } from '../../data/tastingTaxonomy';
@@ -237,7 +237,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     : undefined;
   const unitGrams = sellUnit?.grams;
   const sliderMin = minimumOrderGrams(unitGrams);
-  const sliderMax = Math.max(sliderMin, Math.floor(item.stock_g || 0));
+  const availableGrams = Math.max(sliderMin, Math.floor(item.stock_g || 0));
+  const sliderMax = isAdmin ? availableGrams : Math.min(availableGrams, maximumCartPackGrams(unitGrams));
   // One whole pressed piece ships as it is, so it is the one amount that
   // carries no handling. A sealed unit is the same fact, so it reads the same
   // way. Everything priced below reads this.

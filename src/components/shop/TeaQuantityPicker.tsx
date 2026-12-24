@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { InventoryItem } from '../../types';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
-import { quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
+import { maximumCartPackGrams, quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { useAppStore } from '../../lib/store';
 import { Modal } from '../shared/Modal';
 import { CustomAmountModal } from './alcove/AlcoveModals';
@@ -32,8 +32,9 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
   const cart = useAppStore(state => state.publicCart);
   const available = teaPurchaseQuote(item);
   const pricePerGram = Number.parseFloat(item.price_per_gram ?? '');
-  const maxGrams = Math.floor(item.stock_g ?? 0);
+  const stock = Math.floor(item.stock_g ?? 0);
   const sellUnit = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits);
+  const maxGrams = onChooseGrams ? stock : Math.min(stock, maximumCartPackGrams(sellUnit?.grams));
   const wholePiece = sellUnit ?? wholePieceOf(item.form, item.pieceWeightG);
   const inOrderLabel = cart.filter(line => line.id === item.id).map(line => {
     const grams = line.packGrams ?? line.quantityGrams;

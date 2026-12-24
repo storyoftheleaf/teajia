@@ -6,7 +6,7 @@ import { cartPricingOf, catalogueCanPrice } from './cartPricing';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
 import { firstVisitCurrency } from './firstVisitCurrency';
-import { minimumOrderGrams, quoteGrams, warePieceUsd } from './teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, warePieceUsd } from './teaPricing';
 import { capTastingJournal } from './tastingJournalCap';
 import { matchesEventTastingEntry } from './tastingAccessors';
 import { listenForOtherTabJournal } from './tastingJournalTabs';
@@ -59,9 +59,9 @@ export const lineKeyOf = (item: PublicCartItem) => item.lineKey ?? cartLineKey(i
 export function normalizeCartPackGrams(item: Pick<PublicCartItem, 'category' | 'unitGrams'>, packGrams: number): number {
   const minimum = item.category === 'tea' ? minimumOrderGrams(item.unitGrams) : 1;
   const requested = Number.isFinite(packGrams) ? Math.round(packGrams) : minimum;
-  return item.category === 'tea' && item.unitGrams && item.unitGrams > 0
-    ? Math.min(Math.max(1, Math.floor(9999 / item.unitGrams)) * item.unitGrams, Math.max(1, Math.ceil(requested / item.unitGrams)) * item.unitGrams)
-    : Math.min(9999, Math.max(minimum, requested));
+  const unit = item.category === 'tea' ? item.unitGrams : undefined;
+  const maximum = maximumCartPackGrams(unit);
+  return unit && unit > 0 ? Math.min(maximum, Math.max(1, Math.ceil(requested / unit)) * unit) : Math.min(maximum, Math.max(minimum, requested));
 }
 
 /** A line rebuilt around a pack size and a count, with every derived figure redone. */
