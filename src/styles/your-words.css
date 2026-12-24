@@ -49,6 +49,13 @@
 .words-ask__box button { display: inline-flex; flex: none; color: var(--tea-gold-lt); }
 .words-ask__box button:disabled { color: var(--tea-text-sec); }
 
+/* Feedback stays above the fixed Ask button until the full writing panel appears. */
+@media (width < 1180px) {
+  body:has(.your-words__askbar) .admin-toast-stack {
+    bottom: calc(var(--nav-storey-top) + var(--space-2));
+  }
+}
+
 /* One column on a phone: the teas, then the tea that was opened. */
 @media (max-width: 767px) {
   .your-words__teas, .your-words__read { padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + 5rem); }

@@ -173,7 +173,15 @@ test.describe('Manage search history', () => {
     const sort = page.getByRole('button', { name: 'Sort notes with AI' });
     await expect(sort).toHaveAccessibleDescription('Sends 1 note excerpt from this tea to Anthropic.');
     await sort.click();
-    await expect(page.getByText('Could not sort these notes. Try again.')).toBeVisible();
+    const failure = page.getByText('Could not sort these notes. Try again.');
+    await expect(failure).toBeVisible();
+    const ask = page.getByRole('button', { name: 'Ask your words', exact: true });
+    if (await ask.isVisible()) {
+      await expect.poll(() => failure.evaluate(el => {
+        const bar = document.querySelector('.your-words__askbar')!;
+        return bar.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().bottom;
+      })).toBeGreaterThanOrEqual(8);
+    }
     const wanted = ['/api/your-words/sort-tea', { tea: 'moon', note_ids: ['a'] }];
     expect(sent).toEqual([wanted]);
     await sort.click();
@@ -185,6 +193,34 @@ test.describe('Manage search history', () => {
     await expect(page.getByText('A trace of pine')).toBeVisible();
     await expect(sort).toBeVisible();
     expect(sent).toEqual([wanted, wanted]);
+  });
+
+  test('moving the only note to Practical keeps the open tea and shows where it went', async ({ page }) => {
+    const first = { id: 'note:a', noteId: 'a', text: 'Check the label', how: 'typed', practical: null as boolean | null, marks: [] };
+    const teas = [
+      { id: 'moon', productId: 'moon', name: 'Moonlight White', pieces: [first] },
+      { id: 'silver', productId: 'silver', name: 'Silver Needle', pieces: [{ ...first, id: 'note:b', noteId: 'b', text: 'A trace of pine' }] },
+    ];
+    await page.route('**/api/your-words', route => route.fulfill({ json: { teas } }));
+    await page.route('**/api/your-words/sort-tea', route => {
+      first.practical = true;
+      return route.fulfill({ json: { sorted: ['a'], practical: ['a'] } });
+    });
+    await page.goto('/admin/stock/words');
+    if (page.viewportSize()!.width < 768) await page.getByRole('button', { name: /^Moonlight White/ }).click();
+    const heading = page.getByRole('heading', { name: 'Moonlight White' });
+    await expect(heading).toBeVisible();
+    const history = await page.evaluate(() => window.history.length);
+    await page.getByRole('button', { name: 'Sort notes with AI' }).click();
+    await expect(page.getByText('1 note in Practical.')).toBeVisible();
+    await expect(heading).toBeVisible();
+    await expect(page).toHaveURL(url => url.searchParams.get('tea') === 'moon');
+    expect(await page.evaluate(() => window.history.length)).toBe(history);
+    await page.getByRole('group', { name: 'Which words' }).getByRole('button', { name: 'Practical' }).click();
+    await expect(page.getByText('Check the label')).toBeVisible();
+    await page.goBack();
+    await expect(heading).toBeVisible();
+    await expect(page.getByText('1 note in Practical.')).toBeVisible();
   });
 
   test('sorting a sample sends one displayed batch, with no automatic follow-up', async ({ page }) => {

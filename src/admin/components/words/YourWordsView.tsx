@@ -81,8 +81,14 @@ export function YourWordsView() {
       if (held) highlight(held, marksOn(held.text, [...held.marks, removed]));
     } } });
   };
+  // On desktop the first tea can be open without a selection in the address.
+  // Keep it in place when changing the last note visible in this filter.
+  const keepOpen = () => {
+    if (tea && !teaParam) setTea(tea.id, { refine: true }); // history: refine
+  };
   const setPractical = async (piece: WordPiece, practical: boolean) => {
     if (!piece.noteId) return;
+    keepOpen();
     change(piece.id, { practical });
     try { await yourWordsApi.setPractical(piece.noteId, practical); showNotesPractical([piece.noteId], practical); }
     catch { change(piece.id, { practical: piece.practical }); showToast('That did not save. Try again.', 'error'); }
@@ -105,12 +111,16 @@ export function YourWordsView() {
   }, [sought, tea]);
 
   const pieces = tea && listed.includes(tea) ? tea.pieces.filter(tab.has) : [];
-  const emptyTea = search.trim() ? 'No matching entries for this tea.' : {
-    all: 'No entries for this tea.',
-    highlighted: 'No highlights for this tea yet.',
-    unused: 'No unused entries for this tea.',
-    practical: 'No practical notes for this tea.',
-  }[tab.id];
+  const practicalCount = tea?.pieces.filter(piece => piece.practical).length ?? 0;
+  const onlyPractical = practicalCount > 0 && practicalCount === tea?.pieces.length;
+  const emptyTea = tab.id === 'all' && onlyPractical
+    ? (practicalCount === 1 ? '1 note in Practical.' : `${practicalCount} notes in Practical.`)
+    : search.trim() ? 'No matching entries for this tea.' : {
+      all: 'No entries for this tea.',
+      highlighted: 'No highlights for this tea yet.',
+      unused: 'No unused entries for this tea.',
+      practical: 'No practical notes for this tea.',
+    }[tab.id];
   const unavailable = read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : null;
   const retry = read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>;
   // Reading a tea never sends it to a provider. Only the batch counted beside
@@ -125,6 +135,7 @@ export function YourWordsView() {
       const state = useAppStore.getState();
       return state.activeAccountId === accountId && state.activeUserId === userId;
     };
+    keepOpen();
     setSortingTea(tea.id);
     try {
       const { sorted, practical } = await yourWordsApi.sort(tea.id, toSort, { accountId, userId });
@@ -162,7 +173,7 @@ export function YourWordsView() {
         </button>
       </li>)}</ul>
       {!listed.length && <p className="your-words__none" role="status">
-        {unavailable ?? (search.trim() ? 'No words match.' : tab.empty)}{retry}
+        {unavailable ?? (search.trim() ? 'No words match.' : tab.id === 'all' && anyPractical ? 'Your notes are in Practical.' : tab.empty)}{retry}
       </p>}
     </section>
 
@@ -182,7 +193,7 @@ export function YourWordsView() {
             disabled={sortingTea !== null} onClick={() => void sortNotes()}>
             {sortingTea === tea.id ? 'Sorting…' : 'Sort notes with AI'}
           </Button>
-          <p id="sort-notes-info" className="mt-1 text-ui-13 text-tea-text-sec">
+          <p id="sort-notes-info" className="mt-1 text-balance text-ui-13 text-tea-text-sec">
             Sends {toSort.length} {toSort.length === 1 ? 'note excerpt' : 'note excerpts'} from this tea to Anthropic.
           </p>
         </div>}
