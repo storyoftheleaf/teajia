@@ -131,6 +131,22 @@ describe('product fields on the page and quick view', () => {
 });
 
 describe('the line under the year', () => {
+  it('describes sticky rice as a scent without implying an ingredient', () => {
+    const tea = { ...item, type: 'Shou Puer', form: 'Cake', name: 'Wuliangshan Sticky Rice Ripe',
+      origin: "Wuliang Mountain, Jingdong County, Pu'er City, Yunnan, China",
+      description: '100% pu’er, with nothing added. It carries a sticky rice scent of its own.' };
+    expect(teaIntroduction(tea))
+      .toBe("Shou Puer, a tea cake from Wuliang Mountain in Jingdong County, Pu'er City, Yunnan, with a sticky rice scent.");
+  });
+
+  it.each([
+    ['Northern Vietnam highlands, on the Yunnan border', 'Northern Vietnam highlands on the Yunnan border'],
+    ['Tea Hill, near the river, China', 'Tea Hill near the river'],
+    ['Tea Hill, in the valley', 'Tea Hill in the valley'],
+  ])('keeps the recorded preposition in %s', (origin, place) => {
+    expect(teaIntroduction({ ...item, type: 'Shou Puer', origin })).toBe(`Shou Puer from ${place}.`);
+  });
+
   it('never says "tea tea" when the family is itself named a tea', () => {
     const line = teaIntroduction({ ...item, type: 'Dark', name: 'Inward', variant: 'Liu Bao', origin: 'Cangwu, Guangxi', origin_region: 'Cangwu, Guangxi', origin_country: 'China' } as InventoryItem);
     expect(line).not.toMatch(/\btea tea\b/);

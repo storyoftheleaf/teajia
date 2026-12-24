@@ -1,6 +1,6 @@
 # Shipping routes: pick up here
 
-Paused by Adrian on 2026-12-16: "I want to lay out the structure so I can resume at any point." Everything below is ready to resume from any step, by Adrian or any agent.
+Resumed 24 Dec 2026. The [US](../../data/logistics/lanes/bali-us.md), [Great Britain](../../data/logistics/lanes/bali-uk.md) and [Germany](../../data/logistics/lanes/bali-eu.md) notes now separate the services to check from a confirmed quote. None has a verified 500 g price.
 
 ## What Adrian decided
 
@@ -23,10 +23,8 @@ Paused by Adrian on 2026-12-16: "I want to lay out the structure so I can resume
 
 ## Next steps, in order
 
-1. **Ask the Pos Indonesia counter once** (Adrian, in person): EMS to the US, UK and Germany, 500 g of tea: the price, and is any paper needed? Write the answer into bali-us, bali-uk and bali-eu.
-2. **Three test parcels from Bali** to the US, UK and EU. Write the real cost, the days and any bill at the buyer's door into each lane; mark the way used on the map.
-3. **Fill the empty squares that matter**: EMS price Bali to UK and EU; whether Pos Indonesia still takes US parcels (many posts paused in Aug 2025). Run `ship-scout` on bali-uk and bali-eu.
-4. **Packaging**: sealed, labelled "tea, product of China, 100 g", value written honestly. Design it once, use it for every parcel.
-5. **Tax numbers** (UK VAT, EU IOSS) only once a few orders a month go there.
-6. **Checkout shipping price** per buyer place, read from the same lanes (one-way door, Adrian's yes).
-7. **China base**, when Adrian finds or hires someone: one seller or warehouse posting single orders on a tax-paid line (lanes china-us, china-uk, china-eu hold the research).
+1. **US counter check.** Ask about Pos Ekspor for a paid order of plain dried Chinese tea. The US row of the [service list](https://booking.posindonesia.co.id/posint) leaves EMS blank. The [US note](../../data/logistics/lanes/bali-us.md) has a question in Indonesian. Check the 500 g packed example and the real parcel’s weight, dimensions, ZIP code, minimum charge, food paperwork and buyer fees.
+2. **Price before payment.** Show the buyer the tea, confirmed shipping and total before asking for payment. The shop’s inbound freight and carrier examples do not supply checkout rates. Keep automatic rates off until the owner approves a verified tariff, currency, weight rules and destinations.
+3. **First US parcel.** Once authorised, use a sealed, accurately labelled pack, declaring its actual contents, origin, weight and sale value. Record the postage receipt, arrival date and any further charges. Only the owner marks a route used.
+4. **Great Britain and Germany.** Research only. Confirm entry documents and fees before booking separate tests. Neither is an enabled checkout destination.
+5. **China base.** Revisit when there is a shipper able to send individual orders with confirmed charges.
