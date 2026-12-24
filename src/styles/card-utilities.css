@@ -6296,9 +6296,12 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   .alcove-page-lead__side > .product-photo-add--line.btn-secondary {
     grid-column: 1 / -1; justify-self: start; inline-size: auto; aspect-ratio: auto;
     max-inline-size: 100%; white-space: normal;
-    min-block-size: var(--tap-min); padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--tea-gold);
+    min-block-size: var(--tap-min); padding: 0 var(--space-1); border: 0; background: transparent; color: var(--tea-readgold);
   }
-  .alcove-page-lead__side > .product-photo-add--line.btn-secondary:hover { background: transparent; color: var(--tea-gold-lt); }
+  .alcove-page-lead__side > .product-photo-add--line.btn-secondary:not(:focus-visible) { box-shadow: none; }
+  .alcove-page-lead__side > .product-photo-add--line.btn-secondary:hover {
+    background: transparent; color: rgb(var(--tea-readgold-lt-rgb, var(--tea-gold-lt-rgb)));
+  }
   .product-photo-add--line .product-photo-add__tile { display: none; }
   .product-photo-add--line .product-photo-add__words { display: inline; font-size: var(--fs-ui-13); letter-spacing: normal; text-transform: none; font-weight: var(--fw-normal); }
 }

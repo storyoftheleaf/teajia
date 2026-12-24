@@ -138,7 +138,7 @@ export function ProductDetailLayout({
           <span className="product-photo-add__short">Photo</span>
           <span className="product-photo-add__long">Your photo</span>
         </span>
-        {addAsLine && <span aria-hidden="true" className="product-photo-add__words">+ Add your own photo</span>}
+        {addAsLine && <span aria-hidden="true" className="product-photo-add__words">+ Add your photo</span>}
       </>}
     </Button>
   );

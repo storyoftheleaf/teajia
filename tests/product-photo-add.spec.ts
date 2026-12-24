@@ -12,14 +12,50 @@ const products = [
   image_url: images[0], additional_images: images.slice(1), tasting_notes: [],
 }));
 
-async function mockCatalog(page: Page) {
+async function mockCatalog(page: Page, catalog = products) {
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
-    const match = products.find(product => path.endsWith('/products/' + product.id));
-    const json = path.endsWith('/products/public') || path.endsWith('/products') ? products : match ?? [];
+    const match = catalog.find(product => path.endsWith('/products/' + product.id));
+    const json = path.endsWith('/products/public') || path.endsWith('/products') ? catalog : match ?? [];
     return route.fulfill({ json });
   });
 }
+
+test('a full photo row keeps a readable action with visible keyboard focus', async ({ page, browserName }) => {
+  const tea = products.find(p => p.id === 'photographed-tea')!;
+  await mockCatalog(page, [{ ...tea, additional_images: ['/2.jpg', '/3.jpg', '/4.jpg', '/5.jpg'] }]);
+  await page.addInitScript(() => localStorage.setItem('teajia_theme', 'light'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 650 });
+  const href = '/shop/product/photographed-tea?store=the-test-shop#gallery';
+  await page.goto(href, { waitUntil: 'domcontentloaded' });
+  const add = page.getByRole('button', { name: 'Add your photo', exact: true });
+  await expect(add).toBeVisible({ timeout: 15_000 });
+  const contrast = () => add.evaluate(button => {
+    button.getAnimations().forEach(animation => animation.finish());
+    const luminance = (color: string) => {
+      const [r, g, b] = color.match(/\d+/g)!.slice(0, 3).map(channel => {
+        const c = Number(channel) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const paper = luminance(getComputedStyle(document.body).backgroundColor);
+    const ink = luminance(getComputedStyle(button.querySelector('.product-photo-add__words')!).color);
+    return (paper + 0.05) / (ink + 0.05);
+  });
+  await expect.poll(contrast).toBeGreaterThanOrEqual(4.5);
+  await expect(add).toHaveText('+ Add your photo', { useInnerText: true });
+  await page.getByRole('button', { name: 'Show photo 5 of 5' }).focus();
+  // Option-Tab includes buttons in WebKit's keyboard navigation.
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(add).toBeFocused();
+  await expect(add).not.toHaveCSS('box-shadow', 'none');
+  await add.hover();
+  expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === href);
+});
 
 for (const width of [320, 390, 1280]) {
   test(`photo placement and sign-in return at ${width}px`, async ({ page }) => {
