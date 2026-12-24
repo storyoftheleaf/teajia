@@ -19,7 +19,8 @@ const words = () => (barOn() ? LAUNCH_FOUR : TODAY);
 
 /** Where each word leads. The Tea Table is open on both sites (every switch on, 2026-11-27); Offerings took Tea spaces' place on the bar (2026-12-07). */
 const DOORS: Record<string, string> = {
-  Read: '/read', Craft: '/craft', Advise: '/advise', Shop: '/shop',
+  // The older Advise button and its keyboard shortcut now open the Offerings section.
+  Read: '/read', Craft: '/craft', Advise: '/offerings', Shop: '/shop',
   'Tea table': '/tea-table', Offerings: '/offerings',
 };
 

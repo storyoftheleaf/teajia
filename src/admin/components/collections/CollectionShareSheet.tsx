@@ -5,6 +5,7 @@ import {
   Copy, MessageCircle, ArrowRight, CheckCircle2, Store, Share2,
 } from 'lucide-react';
 import { useCardShare } from '../../../components/shared/CardShare';
+import { ManualCopyLink } from '../../../components/shared/ManualCopyLink';
 import { NO_TEA_LINK, teaShareTarget } from '../inventory/teaLink';
 import type { Product } from '../../types';
 import { api, collectionShareUrl } from '../../../lib/api';
@@ -300,7 +301,7 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
       <div className="relative w-full max-w-md bg-tea-surface border border-tea-border rounded-xl shadow-2xl flex flex-col max-h-[90vh]">
         {phase === 'form' ? (
           <FormPhase
-            teaLink={tea && productIds.length === 1 && productIds[0] === tea.id ? <TeaLinkRow tea={tea} /> : null}
+            teaLink={tea && productIds.length === 1 && productIds[0] === tea.id ? <TeaLinkRow key={tea.id} tea={tea} /> : null}
             mode={mode} setMode={setMode}
             count={count}
             title={title} setTitle={setTitle}
@@ -345,20 +346,21 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
 /** Copy the tea's shop link to paste anywhere, or send it with its picture card (Adrian, 2026-12-20). */
 const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
   const target = useMemo(() => teaShareTarget(tea), [tea]);
-  const { share, copy, copied, sheet } = useCardShare();
+  const { share, copy, copiedUrl, manualUrl, sheet } = useCardShare();
   return (
     <div className="mx-5 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tea-border bg-tea-bg px-3 py-2" data-testid="share-tea-link">
       <span className="min-w-0 text-ui-12 text-tea-text-sec">{target ? 'This tea\'s link' : NO_TEA_LINK}</span>
       {target && (
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-secondary tap-target" onClick={() => void copy(target.url)}>
-            {copied ? <><Check size={13} aria-hidden="true" /> Copied</> : <><Copy size={13} aria-hidden="true" /> Copy link</>}
+            {copiedUrl === target.url ? <><Check size={13} aria-hidden="true" /> Copied</> : <><Copy size={13} aria-hidden="true" /> Copy link</>}
           </button>
           <button type="button" className="btn-quiet tap-target" onClick={() => void share(target)}>
             <Share2 size={13} aria-hidden="true" /> Share
           </button>
         </div>
       )}
+      {target && manualUrl === target.url && <ManualCopyLink url={target.url} className="selection:text-tea-text" />}
       {sheet}
     </div>
   );

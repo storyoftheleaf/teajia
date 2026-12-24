@@ -541,8 +541,7 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
   const [title, setTitle] = useState(sit.title);
   const [note, setNote] = useState(sit.note ?? '');
   const [places, setPlaces] = useState<Place[]>([]);
-  const [copied, setCopied] = useState(false);
-  useEffect(() => { setTitle(sit.title); setNote(sit.note ?? ''); setCopied(false); }, [sit.id, sit.title, sit.note, open]);
+  useEffect(() => { setTitle(sit.title); setNote(sit.note ?? ''); }, [sit.id, sit.title, sit.note, open]);
   useEffect(() => {
     if (!open) return undefined;
     let live = true;
@@ -551,14 +550,6 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
   }, [open, api]);
   const spaces = places.filter(place => place.space);
   const others = places.filter(place => !place.space);
-  const link = sit.link ?? '';
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }
-  };
-  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const shareTarget = useMemo(() => link ? { card: { title: sit.title, kicker: 'Teajia · A tea sit' }, url: link } : null, [link, sit.title]);
-  const { share } = useCardShare({ inSheet: true });
-
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title="Send this sit" large>
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-2 pt-1">
@@ -599,22 +590,38 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
           <p className={TYPOGRAPHY_CLASSES.bodyLight}>
             {sit.casual ? 'Anyone with the link can open this casual sit.' : 'Guests keep their existing RSVP and approval rules.'}
           </p>
-          {link && <p className={`${TYPOGRAPHY_CLASSES.mono} break-all text-tea-text-sec`}>{link}</p>}
-          <div className="flex flex-wrap justify-end gap-2">
-            {link ? (
-              <>
-                <Button type="button" variant="quiet" className="tap-target" disabled={busy}
-                  onClick={() => { setCopied(false); onChange({ link: false }); }}>Turn off link</Button>
-                {canShare && (
-                  <Button type="button" variant="secondary" className="tap-target" disabled={busy}
-                    onClick={() => { if (shareTarget) void share(shareTarget); }}>Share</Button>
-                )}
-                <Button type="button" className="tap-target" disabled={busy} onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
-              </>
-            ) : <Button type="button" className="tap-target" disabled={busy} onClick={() => onChange({ link: true })}>Create link</Button>}
-          </div>
+          {sit.link ? (
+            <SitLinkActions key={sit.id} link={sit.link} title={sit.title} busy={busy} onDisable={() => onChange({ link: false })} />
+          ) : (
+            <div className="flex justify-end">
+              <Button type="button" className="tap-target" disabled={busy} onClick={() => onChange({ link: true })}>Create link</Button>
+            </div>
+          )}
         </div>
       </div>
     </BottomSheet>
+  );
+}
+
+function SitLinkActions({ link, title, busy, onDisable }: {
+  link: string; title: string; busy: boolean; onDisable: () => void;
+}) {
+  const { share, copy, copiedUrl, manualUrl } = useCardShare({ inSheet: true });
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  return (
+    <>
+      <p data-vaul-no-drag className={`${TYPOGRAPHY_CLASSES.mono} select-all break-all text-tea-text-sec`}>{link}</p>
+      {manualUrl === link && <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Select the link above and copy it manually.</p>}
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button type="button" variant="quiet" className="tap-target" disabled={busy} onClick={onDisable}>Turn off link</Button>
+        {canShare && (
+          <Button type="button" variant="secondary" className="tap-target" disabled={busy}
+            onClick={() => void share({ card: { title, kicker: 'Teajia · A tea sit' }, url: link })}>Share</Button>
+        )}
+        <Button type="button" className="tap-target" disabled={busy} onClick={() => void copy(link)}>
+          {copiedUrl === link ? 'Copied' : 'Copy link'}
+        </Button>
+      </div>
+    </>
   );
 }

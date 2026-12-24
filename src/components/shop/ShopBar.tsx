@@ -280,14 +280,14 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     ),
     saved: saved && (
       <div className="flex w-full items-start gap-x-2">
-        <div role="group" aria-label="Collections" className="flex max-h-36 min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1.5 overflow-y-auto">
+        <div role="group" aria-label="Collections" className="flex max-h-36 min-w-0 flex-1 flex-wrap items-baseline gap-x-1.5 gap-y-1.5 overflow-y-auto">
           {saved.options.map(option => (
-            <span key={option.id || 'all'} className="flex h-11 max-w-full shrink-0 items-center">
-              <Button type="button" variant="chip" size="sm" className="max-w-full truncate" aria-pressed={saved.active === option.id} onClick={() => saved.pick(option.id)}>
+            <div key={option.id || 'all'} className="grid min-h-11 max-w-full shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center">
+              <Button type="button" variant="chip" size="sm" className="max-w-full justify-self-start [&>span]:truncate" aria-pressed={saved.active === option.id} onClick={() => saved.pick(option.id)}>
                 {option.label}
               </Button>
               {option.id && <ShareCollectionButton slug={option.id} title={option.label} />}
-            </span>
+            </div>
           ))}
         </div>
         {saved.make && (

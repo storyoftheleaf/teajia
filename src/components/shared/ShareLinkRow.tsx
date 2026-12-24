@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useLinkCopy } from '../../hooks/useLinkCopy';
+import { ManualCopyLink } from './ManualCopyLink';
 import { Check, Copy } from 'lucide-react';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 
@@ -7,22 +9,18 @@ import { buildWhatsAppUrl } from '../../lib/whatsapp';
  * the link written in, ready to pick who gets it; "Copy link" puts it on the
  * clipboard to paste anywhere. Nothing is sent by the site.
  */
-export function ShareLinkRow({ url, message, label, className = '' }: {
+export function ShareLinkRow({ url, message, label, linkShown = false, className = '' }: {
   /** The full address, with its origin. */
   url: string;
   /** The words before the link in the WhatsApp message. */
   message: string;
   /** One plain line above the two words, when the place needs one. */
   label?: string;
+  /** The host's confirmation already displays a selectable copy of this exact link. */
+  linkShown?: boolean;
   className?: string;
 }) {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard?.writeText(url).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }).catch(() => undefined);
-  };
+  const { copy, copiedUrl, manualUrl } = useLinkCopy();
   return (
     <div className={className} data-testid="share-link-row">
       {label && <p className="text-ui-12 text-tea-text-sec mb-1">{label}</p>}
@@ -37,12 +35,15 @@ export function ShareLinkRow({ url, message, label, className = '' }: {
         </a>
         <button
           type="button"
-          onClick={copy}
+          onClick={() => void copy(url)}
           className="tap-target inline-flex items-center gap-1.5 text-ui-13 font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
         >
-          {copied ? <><Check className="w-3.5 h-3.5" />Copied</> : <><Copy className="w-3.5 h-3.5" />Copy link</>}
+          {copiedUrl === url ? <><Check className="w-3.5 h-3.5" />Copied</> : <><Copy className="w-3.5 h-3.5" />Copy link</>}
         </button>
       </div>
+      {manualUrl === url && (linkShown
+        ? <p role="status" className="text-ui-13 text-tea-text-sec text-center">Select the link above and copy it manually.</p>
+        : <ManualCopyLink url={url} className="mt-2" />)}
     </div>
   );
 }

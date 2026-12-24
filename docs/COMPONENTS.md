@@ -33,6 +33,8 @@ cropper or a photo picker that skips the editor.
 |---|---|---|
 | Anyone adds a photo: crop, drag, zoom, straighten, turn, light and colour | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
 | Hold a line and drag it up or down to set the order (or, with `{ layout: 'grid' }`, a tile in a wrapping grid that follows the finger while the others slide to their new places) | `useDragReorder(keys, onReorder, { layout })`: spread `itemProps(key)` on each line; `inSavedOrder` and `moveKey` apply and move a saved order | `src/components/shared/useDragReorder.ts` |
+| Browser copy feedback for a link, with a selectable address when automatic copying fails | `useLinkCopy`, `ManualCopyLink` | `src/hooks/useLinkCopy.ts`, `src/components/shared/ManualCopyLink.tsx` |
+| A private seat link for a guest who joined by name | `GuestPassLink` | `src/components/events/GuestPassLink.tsx`, on the pass and the seat confirmation |
 | A link a person passes on themselves: Send on WhatsApp (the link written in, they pick who) and Copy link | `ShareLinkRow` | `src/components/shared/ShareLinkRow.tsx`, on a session's invitation and its seat sheet |
 | The editor itself (only reach for it when the hook can't do it, such as reframing a photo already saved) | `SquareCropModal` | `src/components/shared/SquareCropModal.tsx` |
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |

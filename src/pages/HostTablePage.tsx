@@ -370,8 +370,8 @@ function TableMade({ id, justMade, spaces, onAnother }: {
       </div>
       {!waiting && (
         <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
-          <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+          <ShareLinkRow linkShown className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
         </div>
       )}
       {waiting && ask.status !== 'withdrawn' && (

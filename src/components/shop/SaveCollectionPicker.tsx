@@ -254,7 +254,7 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
       {made.map(row => {
         const inIt = row.product_ids?.includes(productId) ?? false;
         return (
-          <div key={row.id} className={line}>
+          <div key={row.id} className={`${line} flex-wrap`}>
             <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={pick}>
               <span className={name(inIt)}>{row.title}</span>
               {mark(inIt)}

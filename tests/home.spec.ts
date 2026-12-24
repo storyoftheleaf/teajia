@@ -35,6 +35,31 @@ async function open(page: Page, consoleErrors: string[], articles: unknown[] = [
   await expect(page.getByRole('heading', { name: /Tea deepens with what/ })).toBeVisible();
 }
 
+test('the opening and every destination fit above the bar on a short landscape phone', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await open(page, []);
+  const day = page.getByTestId('home-day');
+  const words = day.locator('.home-day__words');
+  await expect(words).toHaveCount(5);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [568, 667]) {
+    await page.setViewportSize({ width, height: 320 });
+    for (const frame of await words.all()) {
+      await frame.locator('a').first().focus();
+      await expect(frame).toHaveCSS('opacity', '1');
+      const bar = await page.getByTestId('bottom-tab-bar').boundingBox();
+      expect(bar).not.toBeNull();
+      const outside = await frame.evaluate((el, bottom) =>
+        [...el.querySelectorAll('h1, h2, a, p')].filter(item => {
+          const box = item.getBoundingClientRect();
+          return box.top < 0 || box.bottom > bottom || box.left < 0 || box.right > innerWidth
+            || (item.matches('a') && !item.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)));
+        }).map(item => item.textContent), bar!.y);
+      expect(outside).toEqual([]);
+    }
+  }
+});
+
 test('home renders clean: no overflow, no crash, no 404, no console errors', async ({ page }) => {
   const consoleErrors: string[] = [];
   await open(page, consoleErrors);

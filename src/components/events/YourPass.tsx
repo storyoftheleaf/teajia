@@ -4,6 +4,7 @@
 // not held until she claims it"), and the account offered once.
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { GuestPassLink } from './GuestPassLink';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { guestSignInPath } from '../../lib/authNavigation';
 import { holdKeepTeaser } from '../../lib/keepTeaser';
@@ -28,14 +29,6 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
 }) {
   const location = useLocation();
   const [friend, setFriend] = useState('');
-  const [copied, setCopied] = useState(false);
-  const copyOwnLink = () => {
-    if (!ownLink) return;
-    navigator.clipboard?.writeText(ownLink).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }).catch(() => undefined);
-  };
   const friendName = friend.trim().split(/\s+/)[0] ?? '';
   const message = friendName ? `${friendName}, come to ${title} with me:` : `Come to ${title} with me:`;
 
@@ -49,12 +42,8 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
         <p className="text-ui-14 text-tea-text-sec">The host will answer you, and this pass shows the answer.</p>
       )}
       {ownLink && (
-        <div className="flex flex-col gap-2" data-testid="seat-by-link-done">
-          <p className="text-ui-14 text-tea-text-sec">Keep this link. It is your own page for this table, and the way back to your seat.</p>
-          <p className="break-all rounded-md border border-tea-border bg-tea-bg px-3 py-2.5 text-ui-13 text-tea-text">{ownLink}</p>
-          <button type="button" onClick={copyOwnLink} className="btn-primary tap-target w-full justify-center">
-            {copied ? 'Copied' : 'Copy my link'}
-          </button>
+        <div data-testid="seat-by-link-done">
+          <GuestPassLink url={ownLink} />
         </div>
       )}
       {token && (
