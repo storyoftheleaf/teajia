@@ -365,7 +365,7 @@ export function TeaLedger({
       })}
       {shopList && onEnd && teaCount > 0 && (
         <div className="tea-ledger-end">
-          <p className="tea-ledger-end-count">That is all {teaCount} {teaCount === 1 ? 'tea' : 'teas'}</p>
+          {teaCount > 1 && <p className="tea-ledger-end-count">That is all {teaCount} teas</p>}
           <button type="button" onClick={onEnd.go} className="tea-ledger-end-link">
             {onEnd.label} <span aria-hidden="true">&rarr;</span>
           </button>

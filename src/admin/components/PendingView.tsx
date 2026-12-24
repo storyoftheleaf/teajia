@@ -289,6 +289,7 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
             name={order.customer_name || 'No name'}
             after={order.invoice_number}
             afterIsFigure
+            wrapReference
             note={age >= 7 ? `${age}d` : undefined}
             figure={total > 0 ? <Figure>${total.toFixed(2)}</Figure> : undefined}
             // Requests awaiting review and accepted pending orders share this queue.

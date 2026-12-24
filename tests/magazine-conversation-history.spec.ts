@@ -205,6 +205,7 @@ test('Back returns to the surviving tea link when rotation makes the old offset 
   await expect.poll(() => attachedTea.evaluate(link => {
     const box = link.getBoundingClientRect();
     const bar = document.querySelector('[data-testid="bottom-tab-bar"]')?.getBoundingClientRect();
-    return !bar?.height || box.bottom <= bar.top;
+    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    return link.contains(hit) && (!bar?.height || box.bottom <= bar.top);
   })).toBe(true);
 });

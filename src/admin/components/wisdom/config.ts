@@ -75,7 +75,7 @@ export interface WisdomSlot {
 }
 
 export const WISDOM_SLOT: Record<'kind' | 'place' | 'detail' | 'when', WisdomSlot> = {
-  kind: { width: 'w-[18%]', at: 'always' },
+  kind: { width: 'w-[18%] min-w-20', at: 'always' },
   place: { width: 'w-[26%]', at: 'sm' },
   detail: { width: 'w-[18%]', at: 'md' },
   when: { width: 'w-[13%]', at: 'md', align: 'right' },
