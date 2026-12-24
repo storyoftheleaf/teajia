@@ -979,7 +979,7 @@ const AppContent = () => {
         isFocusedShareRoute
           ? 'lg:ml-0 lg:max-w-none'
           : 'lg:ml-[var(--teajia-sidebar-w)] lg:max-w-[calc(100vw-var(--teajia-sidebar-w))]'
-      } transition-[margin,max-width] duration-300`}>
+      } lg:transition-[margin,max-width] lg:duration-300`}>
 
       {isAdminRoute ? (
         <Suspense fallback={<PageOutline />}>

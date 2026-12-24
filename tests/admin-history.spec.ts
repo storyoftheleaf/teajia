@@ -94,6 +94,12 @@ test.describe('Manage search history', () => {
     const rows = () => filters.getByRole('button').evaluateAll(items =>
       items.map(button => Math.round(button.getBoundingClientRect().top)));
     expect(new Set(await rows()).size).toBe(1);
+    await filters.evaluate(group => { group.style.fontFamily = 'Verdana, system-ui, sans-serif'; });
+    const fallbackRows = await rows();
+    expect(fallbackRows).toHaveLength(3);
+    expect(new Set(fallbackRows).size).toBe(1);
+    await expect(filters).toBeInViewport({ ratio: 1 });
+    await filters.evaluate(group => { group.style.removeProperty('font-family'); });
     await filters.getByRole('button', { name: 'Highlighted' }).click();
     await expect(page.getByRole('heading', { name: 'Moonlight White' })).toBeVisible();
     await expect(page.getByText('No highlights for this tea yet.')).toBeVisible();

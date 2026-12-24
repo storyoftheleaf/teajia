@@ -279,11 +279,18 @@ test.describe('Your Table as a page, open', () => {
     await expect(fourth).toHaveAccessibleName(new RegExp('^Hilltop ' + longPlace + ' · USD$', 'i'));
     await expect(page.getByText('Current', { exact: true })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    for (const size of [{ width: 320, height: 640 }, ...SIZES]) {
+    const narrow = { width: 320, height: 640 };
+    for (const size of [narrow, ...SIZES, { ...narrow, fallback: true }]) {
+      // Check a wide system font as well. Even the site font has different widths on Linux.
+      if ('fallback' in size) {
+        await page.addStyleTag({ content: '[data-testid="your-table-page"] button span { font-family: Verdana, system-ui, sans-serif !important; }' });
+      }
       await page.setViewportSize(size);
       await page.getByPlaceholder(/search locations/i).press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
       await expect(second).toBeFocused();
       const name = (await second.getByText('Second Table', { exact: true }).boundingBox())!;
+      const role = (await second.getByText('member', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - role.y - role.height / 2)).toBeLessThan(1);
       const currency = (await second.getByText('USD', { exact: true }).boundingBox())!;
       expect(Math.abs(name.y + name.height / 2 - currency.y - currency.height / 2)).toBeLessThan(1);
       for (const button of [second, third, fourth]) {

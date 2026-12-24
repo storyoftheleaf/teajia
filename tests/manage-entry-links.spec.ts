@@ -1,4 +1,4 @@
-import { expect as playwrightExpect, test, type Page, type Route } from './fixtures';
+import { expect as playwrightExpect, tapFloor, test, type Page, type Route } from './fixtures';
 import { FAKE_TOKEN, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 const expect = playwrightExpect.configure({ timeout: 15_000 });
@@ -110,13 +110,21 @@ test('the Sales retry stays beside the tabs on a narrow phone and restores the c
   const sales = page.getByRole('group', { name: 'Sales', exact: true });
   await expect(retry).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await expect(retry).toBeInViewport({ ratio: 1 });
-  const tops = await sales.getByRole('button').evaluateAll(buttons => buttons.map(b => Math.round(b.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1);
-  const groupBox = (await sales.boundingBox())!;
-  const retryBox = (await retry.boundingBox())!;
-  expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(retryBox.x + 1);
-  expect(Math.abs(groupBox.y + groupBox.height / 2 - retryBox.y - retryBox.height / 2)).toBeLessThan(2);
+  const heading = (await page.getByRole('heading', { name: 'Sales', exact: true }).boundingBox())!;
+  const invoice = (await page.getByRole('button', { name: 'Invoice', exact: true }).boundingBox())!;
+  expect(Math.abs(heading.y + heading.height / 2 - invoice.y - invoice.height / 2)).toBeLessThan(2);
+  // A system fallback can be wider than the site's webfont.
+  for (const family of ['', 'sans-serif']) {
+    await sales.evaluate((group, font) => { group.style.fontFamily = font; }, family);
+    await expect(retry).toBeInViewport({ ratio: 1 });
+    const tops = await sales.getByRole('button').evaluateAll(buttons => buttons.map(b => Math.round(b.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    const groupBox = (await sales.boundingBox())!;
+    const retryBox = (await retry.boundingBox())!;
+    expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(retryBox.x + 1);
+    expect(Math.abs(groupBox.y + groupBox.height / 2 - retryBox.y - retryBox.height / 2)).toBeLessThan(2);
+    expect(Math.min(retryBox.width, retryBox.height)).toBeGreaterThanOrEqual(tapFloor());
+  }
   unavailable = false;
   await retry.click();
   await expect(sales.getByLabel('Waiting count 1')).toBeVisible();

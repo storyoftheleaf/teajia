@@ -69,6 +69,9 @@
     row-gap: var(--space-1);
   }
 }
+@media (width < 360px) {
+  .your-words__tabs > [role="group"] > button { letter-spacing: normal; }
+}
 @media (min-width: 768px) {
   .your-words { grid-template-columns: 280px minmax(0, 1fr); }
   .your-words__teas { border-right: var(--border-w) solid var(--tea-border); background: var(--tea-surface); }

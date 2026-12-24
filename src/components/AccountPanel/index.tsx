@@ -695,7 +695,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 {membership.account_name}
               </span>
               {membership.role !== 'viewer' && (
-                <span className="inline-flex px-2 py-0.5 rounded-full text-ui-9 uppercase tracking-caps bg-tea-elevated text-tea-text-sec shrink-0">
+                <span className="inline-flex px-2 max-[360px]:px-1 py-0.5 rounded-full text-ui-9 uppercase tracking-caps max-[360px]:tracking-normal bg-tea-elevated text-tea-text-sec shrink-0">
                   {membership.role}
                 </span>
               )}
