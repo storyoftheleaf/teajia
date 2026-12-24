@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 1200
 stock: 1200
-cost: "2400 Yuan"
-vendor: "Wuyi Women"
 restockable: true
 tastingNotes:
   - "cinnamon bark"

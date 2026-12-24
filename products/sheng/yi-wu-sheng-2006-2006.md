@@ -8,8 +8,6 @@ year: 2006
 origin: "Menghai, Yunnan, China"
 grams: 400
 stock: 400
-cost: "4500 NT"
-vendor: "White"
 tastingNotes:
   - "honey"
   - "camphor"

@@ -7,8 +7,6 @@ year: 2008
 origin: "Fuding, Fujian, China"
 grams: 350
 stock: 260
-cost: "3000 NT"
-vendor: "Yingge Puer"
 tastingNotes:
   - "dark honey"
   - "dried longan"

@@ -337,14 +337,14 @@ describe('Curate import analysis domain', () => {
   it('recognizes supplier, purchased tea lines, totals, and acquired grams in a pasted vendor record', () => {
     const evidence = { sources: [{
       id: 'source-huang', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
     }] };
 
     const hints = buildImportRecordHints(evidence);
 
     expect(hints).toMatchObject({
       complete: true,
-      suppliers: [{ name: 'Huang Wei' }],
+      suppliers: [{ name: 'Hazel Wen' }],
       items: [
         { originalName: '陈年六堡茶', packWeight: 500, weightUnit: 'g', packCount: 1, priceAmount: '380', currency: 'CNY', priceBasis: 'per_pack', lineTotal: '380', totalQuantityGrams: 500 },
         { originalName: '陈年旧熟普', packWeight: 500, weightUnit: 'g', packCount: 2, priceAmount: '400', currency: 'CNY', priceBasis: 'per_pack', lineTotal: '800', totalQuantityGrams: 1000 },
@@ -393,7 +393,7 @@ describe('Curate import analysis domain', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-annotations', kind: 'paste',
       text: [
-        'Huang Wei',
+        'Hazel Wen',
         'Spring order',
         '陈年六堡茶 380元/500克 x1=380元',
         'Note: bamboo wrapping damaged',
@@ -413,7 +413,7 @@ describe('Curate import analysis domain', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-multi', kind: 'paste',
       text: [
-        'Supplier: Huang Wei',
+        'Supplier: Hazel Wen',
         '陈年六堡茶 380元/500克 x1=380元',
         'Supplier: Chen Family Tea',
         'White Tea Cake | 357g x 2 @ CNY 120',
@@ -423,15 +423,15 @@ describe('Curate import analysis domain', () => {
 
     expect(hints.complete).toBe(true);
     expect(fallback.groups.map(group => ({ vendor: group.proposedVendorName, names: group.items.map(entry => entry.originalName) }))).toEqual([
-      { vendor: 'Huang Wei', names: ['陈年六堡茶'] },
+      { vendor: 'Hazel Wen', names: ['陈年六堡茶'] },
       { vendor: 'Chen Family Tea', names: ['White Tea Cake'] },
     ]);
   });
 
-  it('returns exactly the three Huang Wei teas with deterministic names, grams, and CNY line costs', () => {
+  it('returns exactly the three Hazel Wen teas with deterministic names, grams, and CNY line costs', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-huang-exact', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
     }] });
     const records = normalizeImportProposal(buildImportRecordFallbackProposal(hints)).groups.flatMap(group => group.items);
 
@@ -481,7 +481,7 @@ describe('Curate import analysis domain', () => {
   });
 
   it('reuses the canonical English identity for an exact original-name match', () => {
-    const evidence = { sources: [{ id: 'source-canonical', kind: 'paste', text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元' }] };
+    const evidence = { sources: [{ id: 'source-canonical', kind: 'paste', text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元' }] };
     const hints = buildImportRecordHints(evidence);
     const provider = proposal({ originalName: '陈年六堡茶', englishName: 'Old Liubao', sourceItemId: hints.items[0].sourceItemId });
     const applied = applyImportRecordHints(provider, hints, {
@@ -507,7 +507,7 @@ describe('Curate import analysis domain', () => {
 
   it('retains explicit facts but keeps an unlabeled item price basis unknown and the record incomplete', () => {
     const hints = buildImportRecordHints({ sources: [{
-      id: 'source-ambiguous-price', kind: 'paste', text: 'Huang Wei\nMystery Tea | 500g x 2 | CNY 380',
+      id: 'source-ambiguous-price', kind: 'paste', text: 'Hazel Wen\nMystery Tea | 500g x 2 | CNY 380',
     }] });
 
     expect(hints.complete).toBe(false);
@@ -550,7 +550,7 @@ describe('Curate import analysis domain', () => {
   });
 
   it('matches a canonical identity using the provider translated Chinese name', () => {
-    const evidence = { sources: [{ id: 'source-translated-chinese', kind: 'paste', text: 'Huang Wei\nOld Liubao | 500g x 1 @ CNY 380' }] };
+    const evidence = { sources: [{ id: 'source-translated-chinese', kind: 'paste', text: 'Hazel Wen\nOld Liubao | 500g x 1 @ CNY 380' }] };
     const hints = buildImportRecordHints(evidence);
     const provider = proposal({
       sourceItemId: hints.items[0].sourceItemId, originalName: 'Old Liubao', chineseName: '陈年六堡茶', englishName: 'Old Liubao',
@@ -568,13 +568,13 @@ describe('Curate import analysis domain', () => {
   it('recognizes multiple unlabelled supplier sections by their following purchase lines', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-unlabelled-suppliers', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\nChen Family Tea\nWhite Tea Cake | 357g x 2 @ CNY 120',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\nChen Family Tea\nWhite Tea Cake | 357g x 2 @ CNY 120',
     }] });
     const fallback = buildImportRecordFallbackProposal(hints);
 
     expect(hints.complete).toBe(true);
     expect(fallback.groups.map(group => ({ vendor: group.proposedVendorName, items: group.items.map(entry => entry.originalName) }))).toEqual([
-      { vendor: 'Huang Wei', items: ['陈年六堡茶'] },
+      { vendor: 'Hazel Wen', items: ['陈年六堡茶'] },
       { vendor: 'Chen Family Tea', items: ['White Tea Cake'] },
     ]);
   });
@@ -582,7 +582,7 @@ describe('Curate import analysis domain', () => {
   it('classifies Chinese fee and note prefixes despite Unicode word-boundary behavior', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-chinese-annotations', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n运费：50元\n备注：竹篮破损',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n运费：50元\n备注：竹篮破损',
     }] });
 
     expect(hints.complete).toBe(true);
@@ -604,10 +604,10 @@ describe('Curate import analysis domain', () => {
   it('uses subtotal and total amounts as arithmetic checks without applying their multiplier to item quantities', () => {
     const huang = buildImportRecordHints({ sources: [{
       id: 'source-total-check', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
     }] });
     const mismatch = buildImportRecordHints({ sources: [{
-      id: 'source-subtotal-mismatch', kind: 'paste', text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n小计：400元',
+      id: 'source-subtotal-mismatch', kind: 'paste', text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n小计：400元',
     }] });
 
     expect(huang.complete).toBe(true);
@@ -641,7 +641,7 @@ describe('Curate import analysis domain', () => {
   it('marks equal subtotal and total amounts incomplete when their currency differs from the item currency', () => {
     const hints = buildImportRecordHints({ sources: [{
       id: 'source-currency-mismatch', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\nSubtotal: USD 380\nTotal: USD 380',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\nSubtotal: USD 380\nTotal: USD 380',
     }] });
 
     expect(hints.complete).toBe(false);
@@ -716,20 +716,20 @@ describe('Curate import analysis domain', () => {
   });
 
   it('promotes an inferred Huang first-line supplier only after provider confirmation', () => {
-    const evidence = { sources: [{ id: 'source-huang-provider', kind: 'paste', text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元' }] };
+    const evidence = { sources: [{ id: 'source-huang-provider', kind: 'paste', text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元' }] };
     const hints = buildImportRecordHints(evidence);
     const provider = proposal({ originalName: '陈年六堡茶', englishName: 'Aged Liu Bao Tea', sourceItemId: hints.items[0].sourceItemId });
-    provider.groups[0].proposedVendorName = 'Huang Wei';
+    provider.groups[0].proposedVendorName = 'Hazel Wen';
     const normalized = normalizeImportProposal(applyImportRecordHints(provider, hints)).groups[0];
 
-    expect(normalized).toMatchObject({ proposedVendorName: 'Huang Wei', vendorConfidence: 1, uncertainty: {} });
+    expect(normalized).toMatchObject({ proposedVendorName: 'Hazel Wen', vendorConfidence: 1, uncertainty: {} });
     expect(normalized.items[0].blockingFields).not.toContain('vendor');
   });
 
   it('uses deterministic record facts while retaining the model translations', () => {
     const evidence = { sources: [{
       id: 'source-huang', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
     }] };
     const hints = buildImportRecordHints(evidence);
     const proposed = (sourceItemId: string, originalName: string, englishName: string) => ({
@@ -737,7 +737,7 @@ describe('Curate import analysis domain', () => {
     });
     const providerProposal: ImportAnalysisProposal = {
       overview: 'Imported lines', language: 'zh', groups: [{ key: 'unknown', proposedVendorName: null, items: [
-        proposed('supplier', 'Huang Wei', 'Huang Wei'),
+        proposed('supplier', 'Hazel Wen', 'Hazel Wen'),
         proposed('tea-1', '陈年六堡茶', 'Aged Liubao Tea'),
         proposed('tea-2', '陈年旧熟普', 'Aged Ripe Pu’er'),
         proposed('tea-3', '北越旧熟普', 'Northern Vietnam Aged Ripe Pu’er'),
@@ -748,7 +748,7 @@ describe('Curate import analysis domain', () => {
     const normalized = normalizeImportProposal(applyImportRecordHints(providerProposal, hints));
 
     expect(normalized.groups).toHaveLength(1);
-    expect(normalized.groups[0].proposedVendorName).toBe('Huang Wei');
+    expect(normalized.groups[0].proposedVendorName).toBe('Hazel Wen');
     expect(normalized.groups[0].items.map(entry => ({
       originalName: entry.originalName,
       englishName: entry.englishName,
@@ -764,7 +764,7 @@ describe('Curate import analysis domain', () => {
   it('keeps complete record facts reviewable when every model provider is unavailable', () => {
     const evidence = { sources: [{
       id: 'source-huang', kind: 'paste',
-      text: 'Huang Wei\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
+      text: 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元\n陈年旧熟普400元/500克 x2=800元\n北越旧熟普280元/500克 x4=1120元\n共计：2300元X2=4600元',
     }] };
 
     const normalized = normalizeImportProposal(buildImportRecordFallbackProposal(buildImportRecordHints(evidence)));
@@ -772,7 +772,7 @@ describe('Curate import analysis domain', () => {
     expect(normalized).toMatchObject({
       overview: 'Recovered 3 purchased items from the record; translation and identity need review.',
       groups: [{
-        proposedVendorName: 'Huang Wei',
+        proposedVendorName: 'Hazel Wen',
         items: [
           { originalName: '陈年六堡茶', englishName: 'Aged Liu Bao Tea', totalQuantityGrams: 500, lineCost: 380 },
           { originalName: '陈年旧熟普', englishName: 'Aged Ripe Pu-erh Tea', totalQuantityGrams: 1000, lineCost: 800 },

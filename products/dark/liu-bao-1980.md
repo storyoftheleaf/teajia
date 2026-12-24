@@ -8,8 +8,6 @@ year: 1980
 origin: "Cangwu, Guangxi, China"
 grams: 600
 stock: 600
-cost: "6000 NT"
-vendor: "Edward"
 tastingNotes:
   - "betel nut"
   - "aged camphor"

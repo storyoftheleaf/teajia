@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 250
 stock: Unknown
-cost: "700 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "wild herbs"

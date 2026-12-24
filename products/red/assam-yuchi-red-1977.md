@@ -7,8 +7,6 @@ year: 1977
 origin: "Yuchi, Nantou, Taiwan"
 grams: 300
 stock: 0
-cost: "3000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "malt"

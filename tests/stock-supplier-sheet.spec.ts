@@ -4,7 +4,7 @@
  * there shows in the list at once, without a reload. Every API call is
  * answered here; nothing reaches the live shop.
  *
- * Adrian, 2026-10-11: "I see someone called Master Bo. If that's not his name,
+ * Adrian, 2026-10-11: "I see someone called Maple Bay. If that's not his name,
  * there needs to be a button that I can click and change the name."
  */
 
@@ -23,7 +23,7 @@ async function shot(page: Page, name: string) {
 }
 
 const PREVIEW = {
-  vendor_id: 'bo', old_name: 'Master Bo', total: 6,
+  vendor_id: 'bo', old_name: 'Maple Bay', total: 6,
   counts: [
     { table: 'customers', label: 'the supplier card', by_id: 1, by_name: 0 },
     { table: 'products', label: 'teas on the shelf', by_id: 3, by_name: 0 },
@@ -37,7 +37,7 @@ async function prepare(page: Page): Promise<Seen> {
   // Keep new optional admin reads inside this mocked shelf, never the local API.
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   let chineseName = '';
-  let supplierName = 'Master Bo'; // the "database": a rename changes what the next read says
+  let supplierName = 'Maple Bay'; // the "database": a rename changes what the next read says
   const seen: Seen = { renames: [], productReads: 0, contacts: [] };
   const products = () => MOCK_PRODUCTS.slice(0, 6).map((p, i) => (
     i < 3 ? { ...p, vendor: supplierName, vendor_id: 'bo' } : { ...p, vendor: 'Chen Family', vendor_id: 'chen' }
@@ -52,7 +52,7 @@ async function prepare(page: Page): Promise<Seen> {
   await page.route('**/api/products', route => { seen.productReads += 1; return route.fulfill(json(products())); });
   await page.route('**/api/customers/bo', route => {
     if (route.request().method() === 'PUT') { const body = route.request().postDataJSON(); seen.contacts.push(body); if (body.chinese_name !== undefined) chineseName = body.chinese_name; return route.fulfill(json({ success: true })); }
-    return route.fulfill(json({ id: 'bo', name: supplierName, chinese_name: chineseName, whatsapp: '+86 138 0000 1111', wechat: 'masterbo88', company: 'Bo Tea House', city: 'Menghai', country: 'China', email: null, phone: null, address: null }));
+    return route.fulfill(json({ id: 'bo', name: supplierName, chinese_name: chineseName, whatsapp: '+86 138 0000 1111', wechat: 'maplebay88', company: 'Bo Tea House', city: 'Menghai', country: 'China', email: null, phone: null, address: null }));
   });
   await page.route('**/api/suppliers/bo/rename-preview**', route => {
     const name = new URL(route.request().url()).searchParams.get('name');
@@ -63,7 +63,7 @@ async function prepare(page: Page): Promise<Seen> {
     const body = route.request().postDataJSON();
     seen.renames.push(body);
     supplierName = body.name;
-    return route.fulfill(json({ ...PREVIEW, old_name: 'Master Bo', new_name: supplierName }));
+    return route.fulfill(json({ ...PREVIEW, old_name: 'Maple Bay', new_name: supplierName }));
   });
   await page.route('**/api/suppliers/bo/freight', route => route.fulfill(json([
     { id: 'f1', leg: 'Guangzhou to Bali', mode: 'air', total_amount: 850, currency: 'Yuan', weight_kg: 10, per_kg: 85, per_kg_usd: 11.97, transit_days: 6, observed_on: '2026-10-01', current: true },
@@ -104,7 +104,7 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
       await page.getByRole('button', { name: `Supplier actions for ${name}` }).first().click();
       await page.getByRole('menuitem', { name: 'Supplier details' }).click();
     };
-    await openSheet('Master Bo');
+    await openSheet('Maple Bay');
     await shot(page, 'laptop-sheet');
     const readsBefore = seen.productReads;
     await renameToBoLin(page, seen, 'laptop-preview');
@@ -144,8 +144,8 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
       useAppStore.getState().setInventoryGroupBy('vendor');
     });
     // On a phone each supplier has its own room; the strip on the left opens it.
-    await page.getByTestId('stock-phone-strip').getByRole('button', { name: /^Master Bo/ }).click();
-    await page.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true }).click();
+    await page.getByTestId('stock-phone-strip').getByRole('button', { name: /^Maple Bay/ }).click();
+    await page.getByRole('button', { name: 'Supplier actions for Maple Bay', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Edit supplier name', exact: true }).click();
     await shot(page, 'phone-sheet');
     await renameToBoLin(page, seen, 'phone-preview', true);
@@ -153,7 +153,7 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
 
     await page.getByTestId('stock-phone-strip').getByRole('button', { name: /^Bo Lin/ }).click();
     await expect(page.getByRole('button', { name: 'Supplier actions for Bo Lin', exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Supplier actions for Maple Bay', exact: true })).toHaveCount(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     expect(overflow).toBe(false);
     await shot(page, 'phone-renamed');
@@ -174,15 +174,15 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   });
   for (const width of [1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    const heading = page.locator('[data-stock-group="Master Bo"]');
-    await expect(heading.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true })).toBeVisible();
+    const heading = page.locator('[data-stock-group="Maple Bay"]');
+    await expect(heading.getByRole('button', { name: 'Supplier actions for Maple Bay', exact: true })).toBeVisible();
     await expect(heading.locator('.stock-group-edit')).toHaveCount(0);
-    await expect(heading.getByRole('button', { name: 'Collapse Master Bo', exact: true })).toBeVisible();
+    await expect(heading.getByRole('button', { name: 'Collapse Maple Bay', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
   await page.setViewportSize({ width: 1440, height: 844 });
-  await page.getByRole('button', { name: 'Collapse Master Bo', exact: true }).click();
-  const collapsed = page.locator('[data-stock-group="Master Bo"]');
+  await page.getByRole('button', { name: 'Collapse Maple Bay', exact: true }).click();
+  const collapsed = page.locator('[data-stock-group="Maple Bay"]');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('3 teas');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('87 g');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('$');
@@ -201,12 +201,12 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   await page.setViewportSize({ width: 1440, height: 844 });
   await expect(collapsed.locator('tr[data-product-id]')).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath('supplier-collapsed-heading.png') });
-  await collapsed.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true }).click();
+  await collapsed.getByRole('button', { name: 'Supplier actions for Maple Bay', exact: true }).click();
   await expect(page.getByRole('menuitem', { name: 'Edit supplier name', exact: true })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('supplier-edit-menu.png') });
   await page.getByRole('menuitem', { name: 'Edit supplier name', exact: true }).click();
   const sheet = page.getByTestId('supplier-sheet');
-  await expect(sheet.getByLabel('New name')).toHaveValue('Master Bo');
+  await expect(sheet.getByLabel('New name')).toHaveValue('Maple Bay');
   await sheet.getByLabel('New name').fill('博林 Bo Lin');
   await sheet.getByRole('button', { name: 'See what changes', exact: true }).click();
   await expect(sheet.getByRole('alert')).toContainText('English name');
@@ -217,17 +217,17 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   await expect.poll(() => seen.renames.length).toBe(1);
   await expect(sheet.getByRole('button', { name: 'Rename', exact: true })).toBeVisible();
   await sheet.getByRole('button', { name: 'Chinese name', exact: true }).click();
-  await sheet.getByRole('textbox', { name: 'Chinese name', exact: true }).fill('静趣礼承');
+  await sheet.getByRole('textbox', { name: 'Chinese name', exact: true }).fill('清和茶舍');
   await sheet.getByRole('textbox', { name: 'Chinese name', exact: true }).press('Tab');
   await expect.poll(() => seen.contacts.length).toBe(1);
-  expect(seen.contacts[0]).toEqual({ chinese_name: '静趣礼承' });
+  expect(seen.contacts[0]).toEqual({ chinese_name: '清和茶舍' });
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   const renamed = page.locator('[data-stock-group="Bo Lin"]');
   await expect(renamed).toBeVisible();
   await renamed.getByRole('button', { name: 'Expand Bo Lin', exact: true }).click();
   await expect(renamed.locator('tr[data-product-id]')).toHaveCount(3);
-  await expect(page.locator('[data-stock-group="Master Bo"]')).toHaveCount(0);
+  await expect(page.locator('[data-stock-group="Maple Bay"]')).toHaveCount(0);
   await expect(page.locator('[data-stock-group="Chen Family"] tr[data-product-id]')).toHaveCount(3);
   await page.screenshot({ path: test.info().outputPath('supplier-group-corrected.png') });
   await page.reload();
@@ -250,10 +250,10 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.getByRole('button', { name: /Everything else/ }).click();
   // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
-  await expect(picker).toHaveValue('Master Bo');
+  await expect(picker).toHaveValue('Maple Bay');
   await picker.fill('Mastre Bo');
   await picker.press('Tab');
-  await expect(picker).toHaveValue('Master Bo');
+  await expect(picker).toHaveValue('Maple Bay');
   expect(assignments).toBe(0);
   expect(creations).toBe(0);
   // Correcting a supplier's spelling everywhere is on the supplier group's own actions, tested above.
@@ -261,7 +261,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
 
 test('Stock shortcuts, smaller view menu and missing suppliers remain connected', async ({ page }) => {
   await prepare(page);
-  const shelf = MOCK_PRODUCTS.slice(0, 3).map((product, index) => ({ ...product, vendor: index < 2 ? (index ? '  ' : '') : 'Master Bo', vendor_id: index < 2 ? null : 'bo' }));
+  const shelf = MOCK_PRODUCTS.slice(0, 3).map((product, index) => ({ ...product, vendor: index < 2 ? (index ? '  ' : '') : 'Maple Bay', vendor_id: index < 2 ? null : 'bo' }));
   const writes: Array<{ id: string; vendor: string }> = [];
   await page.route('**/api/products', route => route.fulfill({ json: shelf }));
   await page.route('**/api/products/*', route => {
@@ -271,7 +271,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
     if (!product) return route.fallback();
     return route.fulfill({ json: product });
   });
-  await page.route('**/api/customers', route => route.fulfill({ json: [{ id: 'bo', name: 'Master Bo', tags: ['vendor'] }] }));
+  await page.route('**/api/customers', route => route.fulfill({ json: [{ id: 'bo', name: 'Maple Bay', tags: ['vendor'] }] }));
   await page.route('**/api/products/*/commercial', route => {
     const id = new URL(route.request().url()).pathname.split('/')[3];
     const body = route.request().postDataJSON();
@@ -294,9 +294,9 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   // The laptop row has no menu at all: a supplier in the address still narrows
   // the list, says so in one line, and Clear all undoes it.
   expect(await page.getByTestId('inventory-purpose-row').getByRole('combobox').count()).toBe(0);
-  await page.goto('/admin/stock?fold=-&vendor=Master%20Bo');
+  await page.goto('/admin/stock?fold=-&vendor=Maple%20Bay');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(1);
-  await expect(page.getByTestId('stock-active-filters')).toContainText('Supplier: Master Bo');
+  await expect(page.getByTestId('stock-active-filters')).toContainText('Supplier: Maple Bay');
   await page.getByTestId('stock-active-filters').getByRole('button', { name: 'Clear all' }).click();
   await expect(page).not.toHaveURL(/vendor=/);
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
@@ -335,15 +335,15 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await page.getByRole('menuitem', { name: 'Assign suppliers', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Unknown supplier', exact: true });
   const picker = sheet.getByRole('textbox', { name: 'Supplier for this tea' }).first();
-  await picker.fill('Master');
-  await sheet.getByRole('button', { name: 'Master Bo', exact: true }).click();
+  await picker.fill('Maple');
+  await sheet.getByRole('button', { name: 'Maple Bay', exact: true }).click();
   await sheet.getByRole('button', { name: `Save supplier for ${shelf[0].product_name}`, exact: true }).click();
   await expect.poll(() => writes.length).toBe(1);
-  expect(writes[0]).toEqual({ id: shelf[0].id, vendor: 'Master Bo' });
+  expect(writes[0]).toEqual({ id: shelf[0].id, vendor: 'Maple Bay' });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1440, height: 844 });
   await expect(page.locator('[data-stock-group="Unknown supplier"] tr[data-product-id]')).toHaveCount(1);
-  await expect(page.locator('[data-stock-group="Master Bo"] tr[data-product-id]')).toHaveCount(2);
+  await expect(page.locator('[data-stock-group="Maple Bay"] tr[data-product-id]')).toHaveCount(2);
   await page.screenshot({ path: test.info().outputPath('stock-simplified-and-unknown.png') });
   // No ⋯ on a laptop: the tasting library lives in Your Table (Adrian, 2026-12-23).
   await expect(page.getByRole('button', { name: 'Open inventory actions', exact: true })).toHaveCount(0);

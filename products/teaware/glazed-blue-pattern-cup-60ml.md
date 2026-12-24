@@ -7,8 +7,6 @@ capacity: 60
 teawareCategory: cup
 grams: 10
 stock: 10
-cost: "5.93 HKD"
-vendor: "HK Platform"
 restockable: true
 ---
 

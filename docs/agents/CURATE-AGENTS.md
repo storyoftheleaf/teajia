@@ -294,7 +294,7 @@ pass `bought` on `curate_add_tea` or `curate_update_tea` rather than losing it:
 
 ```json
 {"tool": "curate_add_tea", "args": {
-  "name": "Yiwu Gushu", "vendor_name": "Huang Wei", "type": "Sheng",
+  "name": "Yiwu Gushu", "vendor_name": "Hazel Wen", "type": "Sheng",
   "bought": {"quantity": {"amount": 2, "unit": "kg"}, "state": "in_transit"},
   "agent": "GrokBot"
 }}

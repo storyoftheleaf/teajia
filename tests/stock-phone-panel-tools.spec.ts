@@ -7,15 +7,15 @@ test('phone tea panel keeps Photo, Taste, Form and More', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await injectAuth(page);
   await mockInventoryApi(page);
-  const shelf = MOCK_PRODUCTS.slice(0, 3).map(product => ({ ...product, vendor: 'Master Bo' }));
+  const shelf = MOCK_PRODUCTS.slice(0, 3).map(product => ({ ...product, vendor: 'Maple Bay' }));
   await page.route('**/api/products', route => route.fulfill({ json: shelf }));
   await page.addInitScript(() => localStorage.setItem('teajia-stock-layout', 'table'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/admin/stock');
-  const supplier = page.getByRole('region', { name: 'Master Bo', exact: true });
+  const supplier = page.getByRole('region', { name: 'Maple Bay', exact: true });
   await expect(supplier).toBeVisible();
   await expect(page.locator('.stock-record')).toHaveCount(0);
-  await supplier.getByRole('button', { name: /^Master Bo/ }).click();
+  await supplier.getByRole('button', { name: /^Maple Bay/ }).click();
   await page.getByText(shelf[0].product_name, { exact: true }).first().click();
   const tools = page.getByRole('group', { name: `Tools for ${shelf[0].product_name}` });
   await expect(tools).toBeVisible();
@@ -27,7 +27,7 @@ test('phone tea panel keeps Photo, Taste, Form and More', async ({ page }) => {
   }
   await expect(tools.getByRole('button', { name: /tasting for/ })).toBeVisible();
   // Supplier menu on the phone line: details, and rename.
-  await page.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true }).click();
+  await page.getByRole('button', { name: 'Supplier actions for Maple Bay', exact: true }).click();
   await expect(page.getByRole('menuitem', { name: 'Edit supplier name', exact: true })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: 'Supplier details', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);

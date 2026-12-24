@@ -6,8 +6,6 @@ material: "Coarse pottery"
 teawareCategory: accessory
 grams: 8
 stock: 8
-cost: "58 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

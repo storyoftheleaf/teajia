@@ -13,8 +13,8 @@ export const YUAN_PER_USD = 7.2;
 export interface PreviewSupplier { code: string; name: string; id: string }
 
 export const SUPPLIERS: PreviewSupplier[] = [
-  { code: 'V1', name: 'Huang Wei', id: 'vendor-v1' },
-  { code: 'V17', name: 'Jingpintang', id: 'vendor-v17' },
+  { code: 'V1', name: 'Hazel Wen', id: 'vendor-v1' },
+  { code: 'V17', name: 'Jianyetang', id: 'vendor-v17' },
   { code: 'V37', name: 'San He', id: 'vendor-v37' },
   { code: 'V40', name: 'Lao Liu An', id: 'vendor-v40' },
 ];
@@ -84,7 +84,7 @@ const SEEDS: Record<string, TeaSeed[]> = {
   V1: [
     { code: 'V1T1', name: 'Jin Jun Mei', type: 'Red', year: 2025, shop: 600, house: 220, low: 300, costYuanPerG: 1.8, priceUsd: 0.85 },
     { code: 'V1T2', name: 'Lapsang Souchong', type: 'Red', year: 2025, shop: 310, house: 0, low: 400, costYuanPerG: 0.9, priceUsd: 0.45 },
-    { code: 'V1T3', name: 'Huang Wei Red', type: 'Red', year: 2024, shop: 1460, house: 0, low: 500, costYuanPerG: 0.7, priceUsd: 0.35 },
+    { code: 'V1T3', name: 'Hazel Wen Red', type: 'Red', year: 2024, shop: 1460, house: 0, low: 500, costYuanPerG: 0.7, priceUsd: 0.35 },
     { code: 'V1T4', name: 'Bai Mu Dan', type: 'White', year: 2019, shop: 1800, house: 400, low: 500, costYuanPerG: 0.6, priceUsd: 0.32 },
   ],
   V17: [
@@ -313,13 +313,13 @@ export const WAITING_SHARES = [{
 }];
 
 export const WAITING_TODOS = [
-  { id: 'todo-1', text: 'Ask about the 2018 cakes', compass_entry_id: null, vendor_id: 'vendor-v1', from_agent: null, created_at: day(23), tea_name: null, vendor_name: 'Huang Wei' },
+  { id: 'todo-1', text: 'Ask about the 2018 cakes', compass_entry_id: null, vendor_id: 'vendor-v1', from_agent: null, created_at: day(23), tea_name: null, vendor_name: 'Hazel Wen' },
   { id: 'todo-2', text: 'Photograph the new Dancong bags', compass_entry_id: null, vendor_id: null, from_agent: null, created_at: day(24), tea_name: null, vendor_name: null },
 ];
 
 /** A price list brought in and not yet confirmed. */
 export const WAITING_IMPORTS = [{
-  batch: { id: 'import-jpt', title: 'Jingpintang price list', review_state: 'reviewing', journey_id: null, visit_id: null, analysis_state: 'complete' },
+  batch: { id: 'import-jpt', title: 'Jianyetang price list', review_state: 'reviewing', journey_id: null, visit_id: null, analysis_state: 'complete' },
   sources: [], groups: [],
   items: ['Song Zhong Dancong', 'Tong Tian Xiang Dancong'].map((name, position) => ({
     id: `import-item-${position}`, batch_id: 'import-jpt', source_id: null, position, category: 'tea', name, raw_text: name,

@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 500
 stock: Unknown
-cost: "190 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "citrus peel"

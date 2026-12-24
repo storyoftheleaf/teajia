@@ -81,8 +81,8 @@ test('"shop default" on a tea opens Shipping rates with the shop default form re
     attention: [{ code: 'legacy_arrival', message: 'On the way.' }],
     arrival_proposal: { id, vendor_name: vendor, tea_name: name, quantity, unit: 'g', acquisition_state: state, compass_entry_id: `entry-${id}`, status: 'pending' } });
   await page.route('**/api/purchase-orders/tracking', route => route.fulfill({ json: { rows: [
-    proposal('a', 'Jingpintang', '30-Year Aged Fenghuang Shui Xian', 1400, 'in_transit'),
-    proposal('b', 'Jingpintang', '12-Year Aged Baxian Young Twig', 500, 'in_transit'),
+    proposal('a', 'Jianyetang', '30-Year Aged Fenghuang Shui Xian', 1400, 'in_transit'),
+    proposal('b', 'Jianyetang', '12-Year Aged Baxian Young Twig', 500, 'in_transit'),
     proposal('c', 'Lao Tongzhi Puer', 'Wuliang Mountain Ripe', 1071, 'ordered'),
   ] } }));
   await page.route('**/api/logistics', route => route.fulfill({ json: { orders: [], shipments: [], addresses: [], services } }));

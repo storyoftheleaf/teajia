@@ -7,8 +7,6 @@ year: Unknown
 origin: "Northern Vietnam wild tea trees, on the Yunnan border"
 grams: 250
 stock: Unknown
-cost: "3000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "earthy sweetness"

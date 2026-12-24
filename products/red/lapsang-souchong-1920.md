@@ -7,8 +7,6 @@ year: 1920
 origin: "Wuyi Mountains, Fujian, China"
 grams: 300
 stock: 100
-cost: "12000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "dried longan"

@@ -6,8 +6,6 @@ material: "Ceramic"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "42 Yuan"
-vendor: "Bali Cargo"
 ---
 
 The gaiwan (盖碗, covered bowl) is the most versatile brewing vessel in Chinese tea.

@@ -36,7 +36,7 @@ function makeDb() {
   seedIdentity(db, { userId: 'other', accountId: OTHER, role: 'owner' });
   db.sqlite.exec(`
     INSERT INTO customers (id, account_id, name, tags) VALUES
-      ('yunan', '${SHOP}', 'Yunan Fam', '["vendor"]'),
+      ('yunan', '${SHOP}', 'Yew House', '["vendor"]'),
       ('friend', '${SHOP}', 'A friend', '[]'),
       ('theirs', '${OTHER}', 'Their Supplier', '["vendor"]');
   `);
@@ -92,7 +92,7 @@ describe('registration', () => {
   });
 });
 
-describe('Yunan Fam gets a face', () => {
+describe('Yew House gets a face', () => {
   it('previews without storing anything', async () => {
     const db = makeDb();
     const { env, puts } = makeEnv(db);
@@ -100,7 +100,7 @@ describe('Yunan Fam gets a face', () => {
     expect(preview.confirmation_token).toBeTruthy();
     expect(preview.preview).toMatchObject({
       action: 'set_supplier_photo', photo: 'face', current_photo: null,
-      read_back: "Add this picture as Yunan Fam's face photo.",
+      read_back: "Add this picture as Yew House's face photo.",
       new_picture: { type: 'image/jpeg', size_bytes: JPEG_A.length },
     });
     expect(puts).toEqual([]);
@@ -111,7 +111,7 @@ describe('Yunan Fam gets a face', () => {
     const db = makeDb();
     const { env, puts, transforms } = makeEnv(db);
     const { result } = await setPhoto(env, { vendor_id: 'yunan', image_base64: b64(JPEG_A), agent: 'Claude' });
-    expect(result).toMatchObject({ committed: true, photo: 'face', replaced: null, framed: 'face', vendor: { id: 'yunan', name: 'Yunan Fam' } });
+    expect(result).toMatchObject({ committed: true, photo: 'face', replaced: null, framed: 'face', vendor: { id: 'yunan', name: 'Yew House' } });
     expect(transforms[0]).toMatchObject({ width: 800, height: 800, fit: 'cover', gravity: 'face' });
 
     expect(puts).toHaveLength(1);
@@ -141,7 +141,7 @@ describe('Yunan Fam gets a face', () => {
     const { env } = makeEnv(db);
     const first = (await setPhoto(env, { vendor_id: 'yunan', image_base64: b64(JPEG_A) })).result;
     const { preview, result: second } = await setPhoto(env, { vendor_id: 'yunan', image_base64: b64(JPEG_B) });
-    expect(preview.preview).toMatchObject({ current_photo: first.url, read_back: "Replace Yunan Fam's face photo with this picture." });
+    expect(preview.preview).toMatchObject({ current_photo: first.url, read_back: "Replace Yew House's face photo with this picture." });
     expect(second.replaced).toBe(first.url);
     expect(card(db).face_photo).toBe(second.url);
 

@@ -1,6 +1,6 @@
 -- The 1993 Y562 joins the rest of the catalogue on the shop freight rate.
 --
--- Migration 0010 cleared everything 0008 had written plus the three Huang Wei
+-- Migration 0010 cleared everything 0008 had written plus the three V1
 -- teas, and deliberately left this one alone: its stored rate is roughly 5 to 8
 -- USD/kg, which is not the old default, and a figure nobody recognises might be
 -- one Adrian set on purpose. Clearing it on a guess would have moved a real
@@ -11,7 +11,7 @@
 -- Matched by name because this session has no live database access and so no
 -- product id for it. 'Y562' is the export mark on the box (中茶吉幸 Y562,
 -- Zhongcha Jixing, China National Yunnan Tea I/E Corp, ~1993 ripe, 100 g boxes,
--- 60 CNY a box from Boyuan Tea Shop in Guangzhou). Both the mark and 吉幸 are
+-- 60 CNY a box from the seller in Guangzhou). Both the mark and 吉幸 are
 -- distinctive enough that nothing else in the shop can collide with them, and
 -- matching on either covers the tea being recorded under its Latin mark, its
 -- Chinese name, or both.

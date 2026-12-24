@@ -7,8 +7,6 @@ year: 1990
 origin: "Anhui, China"
 grams: 350
 stock: 290
-cost: "1200 NT"
-vendor: "Edward"
 tastingNotes:
   - "dried bamboo"
   - "aged plum"

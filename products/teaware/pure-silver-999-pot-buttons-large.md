@@ -6,8 +6,6 @@ material: "999 pure silver"
 teawareCategory: accessory
 grams: 3
 stock: 3
-cost: "43.55 Yuan"
-vendor: "Bali Cargo"
 ---
 
 <!-- No lore yet -->

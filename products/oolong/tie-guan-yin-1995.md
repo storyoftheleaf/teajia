@@ -8,8 +8,6 @@ year: 1995
 origin: "Anxi, Fujian, China"
 grams: 500
 stock: 250
-cost: "9500 NT"
-vendor: "Lidia"
 tastingNotes:
   - "roasted chestnut"
   - "dried apricot"

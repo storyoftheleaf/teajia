@@ -6910,7 +6910,7 @@ const TOOL_DEFS: ToolDefinition[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Vendor name (e.g. "Boyuan Tea Shop" or "Ruan Ying"). Matches existing by name for update.' },
+        name: { type: 'string', description: 'Vendor name (e.g. "Pinewood Tea Shop" or "Pan Lin"). Matches existing by name for update.' },
         company: { type: 'string', description: 'Company / store name.' },
         phone: { type: 'string', description: 'Phone number.' },
         whatsapp: { type: 'string', description: 'WhatsApp number.' },

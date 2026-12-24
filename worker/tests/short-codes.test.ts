@@ -24,7 +24,7 @@ function setup() {
 describe('short codes', () => {
   it('numbers vendors and their teas as they arrive, and never reuses a number', () => {
     const { db, run, get } = setup();
-    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Huang Wei',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Hazel Wen',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('lin','Lin',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('guest','A guest',?,'[]')`, ACCOUNT);
     expect(get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', 'huang').code).toBe('V1');
@@ -52,7 +52,7 @@ describe('short codes', () => {
 
   it('lets the agent find a tea or vendor by its code, typed codes included', async () => {
     const { db, run } = setup();
-    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Huang Wei',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Hazel Wen',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('lin','Lin',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('lin',?,'LN2')`, ACCOUNT);
     for (const [id, vendor] of [['a', 'huang'], ['b', 'huang'], ['c', 'lin']]) run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES (?,?,?,?,?)`, id, 'adrian', ACCOUNT, `Tea ${id}`, vendor);
@@ -74,7 +74,7 @@ describe('short codes', () => {
     const { db, run } = setup();
     seedIdentity(db, { userId: 'seller', accountId: 'acc-seller', role: 'owner' });
     run(`INSERT INTO account_members(account_id,user_id,role,status) VALUES (?,'seller','staff','active')`, ACCOUNT);
-    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Huang Wei',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Hazel Wen',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('a','seller',?,'Tea a','huang')`, ACCOUNT);
     const as = (who: typeof auth) => async (query: string) => (await curateIntakeTools.handlers.curate_find({ DB: db } as any, who, { query }) as R).teas.map((t: R) => [t.id, t.code]);
     const seller = as({ ...auth, userId: 'seller' });
@@ -110,8 +110,8 @@ describe('short codes', () => {
     db.close();
   });
 
-  it('0165 gives Huang Wei V1 and HangJia V27, once, in that shop only', () => {
-    // Adrian (2026-11-29) chose "Huang Wei keeps V1, HangJia V27".
+  it('0165 gives Hazel Wen V1 and SongYun V27, once, in that shop only', () => {
+    // Adrian (2026-11-29) chose "Hazel Wen keeps V1, SongYun V27".
     const { db, run, get } = setup();
     const shop = 'acc_teajia_bali', huang = '0e3a7a3e-7218-4231-b05e-8c31f01bc7b9', hang = '1556fb16-9e08-4345-aa5c-3f614b9841f2';
     run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES (?,?,'V1'),(?,?,'V27'),('other',?,'V5')`, hang, shop, huang, shop, shop);

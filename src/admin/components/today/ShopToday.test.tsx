@@ -68,7 +68,7 @@ describe("The owner's Today on Your Table", () => {
 
   it('sorts the teas to count by supplier, one line each, and by kind from the address', () => {
     const tea = (id: string, vendor: string, type: string, extra = {}) => ({ id, productName: id, vendor, type, status: 'Active', stockGrams: 100, lowStockThreshold: 0, stockKnownAt: '2026-09-01', stockVerifiedAt: null, ...extra });
-    state.products = [tea('a', 'Lao Tongzhi', 'Shou Puer'), tea('b', 'Lao Tongzhi', 'Oolong'), tea('c', 'Lidia', 'Oolong'), tea('counted', 'Lidia', 'Oolong', { stockVerifiedAt: '2026-11-28' })];
+    state.products = [tea('a', 'Lao Tongzhi', 'Shou Puer'), tea('b', 'Lao Tongzhi', 'Oolong'), tea('c', 'Linda', 'Oolong'), tea('counted', 'Linda', 'Oolong', { stockVerifiedAt: '2026-11-28' })];
     const html = waiting();
     expect(html).toContain('To count');
     expect(html).toContain('Lao Tongzhi');

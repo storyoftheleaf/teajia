@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: Unknown
 stock: Unknown
-cost: "170 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "evolving sweetness"

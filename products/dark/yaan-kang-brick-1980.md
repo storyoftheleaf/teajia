@@ -7,8 +7,6 @@ year: 1980
 origin: "Ya'an, Sichuan, China"
 grams: Unknown
 stock: 0
-cost: "10000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "aged earth"

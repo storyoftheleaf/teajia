@@ -2,7 +2,7 @@
  * `rename_supplier`: the agent door onto the same rename the Supplier sheet uses.
  *
  * The work lives in `../supplierRename.ts`; this file is only the two-step
- * preview/confirm around it, so a spoken "Master Bo is really called Bo Lin"
+ * preview/confirm around it, so a spoken "Maple Bay is really called Bo Lin"
  * shows Adrian what would change before it does.
  */
 import { applySupplierRename, previewSupplierRename, SupplierRenameRefusal } from '../supplierRename';
@@ -54,7 +54,7 @@ const defs: ToolDefinition[] = [
   {
     name: 'rename_supplier',
     scope: 'catalog:write',
-    description: 'Use this when Adrian says a supplier is not called what the shop has, e.g. "Master Bo is really Bo Lin". Renames the supplier card and every record that carries the name (Curate teas, the shelf, orders, visits, arrivals) in one step that lands whole or not at all. Rows tied to the supplier by id are renamed; rows that only held the old name as text are matched on the old name within this shop. The preview counts what would change; send confirm only after Adrian said yes. Contact details are changed with curate_save_vendor.',
+    description: 'Use this when Adrian says a supplier is not called what the shop has, e.g. "Maple Bay is really Bo Lin". Renames the supplier card and every record that carries the name (Curate teas, the shelf, orders, visits, arrivals) in one step that lands whole or not at all. Rows tied to the supplier by id are renamed; rows that only held the old name as text are matched on the old name within this shop. The preview counts what would change; send confirm only after Adrian said yes. Contact details are changed with curate_save_vendor.',
     inputSchema: {
       type: 'object',
       properties: {

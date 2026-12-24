@@ -5,8 +5,6 @@ type: Teaware
 teawareCategory: tray
 grams: 2
 stock: 2
-cost: "10 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

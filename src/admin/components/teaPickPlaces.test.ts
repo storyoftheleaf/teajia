@@ -3,7 +3,7 @@ import type { Product } from '../types';
 import { spreadAmount } from './invoiceLineAmounts';
 import { teaMessage } from './TeaMessageModal';
 
-const tea = (over: Partial<Product>) => ({ productName: 'Aged Liu Bao', type: 'Dark', originRegion: 'Guangxi', supplier: 'Huang Wei', shortCode: 'V12T3', ...over }) as Product;
+const tea = (over: Partial<Product>) => ({ productName: 'Aged Liu Bao', type: 'Dark', originRegion: 'Guangxi', supplier: 'Hazel Wen', shortCode: 'V12T3', ...over }) as Product;
 
 describe('one tea on several lines of an invoice, given one amount', () => {
   it('adds to the last line and takes away from the end', () => {

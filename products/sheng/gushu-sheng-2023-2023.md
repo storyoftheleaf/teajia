@@ -8,8 +8,6 @@ year: 2023
 origin: "Yunnan, China"
 grams: 800
 stock: 722
-cost: "3000 NT"
-vendor: "Edward"
 tastingNotes:
   - "bright floral"
   - "fresh vegetal"

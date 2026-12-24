@@ -843,7 +843,7 @@ describe('Curate import provenance API', () => {
 
   it('returns deterministic canonical records after both bounded providers fail', async () => {
     const db = new ImportDb();
-    const record = 'Supplier: Huang Wei\n陈年六堡茶380元/500克 x1=380元';
+    const record = 'Supplier: Hazel Wen\n陈年六堡茶380元/500克 x1=380元';
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({ title: 'All providers fail', pasted_text: record }) });
     const { batch, sources } = await created.json() as any;
     vi.spyOn(globalThis, 'fetch')
@@ -976,7 +976,7 @@ describe('Curate import provenance API', () => {
 
   it('marks partially parsed deterministic recovery as failed and reviewable instead of dropping source text', async () => {
     const db = new ImportDb();
-    const record = 'Supplier: Huang Wei\n\u9648\u5e74\u516d\u5821\u8336380\u5143/500\u514b x1=380\u5143\nUNPARSED handling instruction 123';
+    const record = 'Supplier: Hazel Wen\n\u9648\u5e74\u516d\u5821\u8336380\u5143/500\u514b x1=380\u5143\nUNPARSED handling instruction 123';
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({ title: 'Partial parser', pasted_text: record }) });
     const { batch, sources } = await created.json() as any;
     vi.spyOn(globalThis, 'fetch')
@@ -1038,17 +1038,17 @@ describe('Curate import provenance API', () => {
     expect(toMarkdown).toHaveBeenCalledOnce();
   });
 
-  it('turns a free-form Huang Wei purchase record into three translated teas with acquired grams', async () => {
+  it('turns a free-form Hazel Wen purchase record into three translated teas with acquired grams', async () => {
     const db = new ImportDb();
     const lines = [
-      'Huang Wei',
+      'Hazel Wen',
       '陈年六堡茶380元/500克 x1=380元',
       '陈年旧熟普400元/500克 x2=800元',
       '北越旧熟普280元/500克 x4=1120元',
       '共计：2300元X2=4600元',
     ];
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({
-      title: 'Huang Wei record', source_kind: 'paste', pasted_text: lines.join('\n'),
+      title: 'Hazel Wen record', source_kind: 'paste', pasted_text: lines.join('\n'),
       items: lines.map((line, position) => ({ position, category: 'tea', name: line, raw_text: line, parsed_data: { name: line } })),
     }) });
     const { batch, sources } = await created.json() as any;
@@ -1057,7 +1057,7 @@ describe('Curate import provenance API', () => {
     });
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify({
       overview: 'Three purchased teas', language: 'zh', groups: [{ key: 'unstructured', proposedVendorName: null, items: [
-        providerItem('supplier', 'Huang Wei', 'Huang Wei'),
+        providerItem('supplier', 'Hazel Wen', 'Hazel Wen'),
         providerItem('tea-1', '陈年六堡茶', 'Aged Liubao Tea'),
         providerItem('tea-2', '陈年旧熟普', 'Aged Ripe Pu’er'),
         providerItem('tea-3', '北越旧熟普', 'Northern Vietnam Aged Ripe Pu’er'),
@@ -1071,7 +1071,7 @@ describe('Curate import provenance API', () => {
     expect(analyzed.status).toBe(200);
     expect(body.batch).toMatchObject({ analysis_state: 'complete', analysis_model: CURATE_IMPORT_ANALYSIS_DEFAULT_MODEL });
     expect(body.groups).toHaveLength(1);
-    expect(body.groups[0]).toMatchObject({ proposed_vendor_name: 'Huang Wei' });
+    expect(body.groups[0]).toMatchObject({ proposed_vendor_name: 'Hazel Wen' });
     expect(body.items.map((entry: any) => ({
       name: entry.name,
       originalName: entry.parsed_data.originalName,
@@ -1089,7 +1089,7 @@ describe('Curate import provenance API', () => {
 
   it('falls back to Groq for translation when Anthropic is unavailable', async () => {
     const db = new ImportDb();
-    const record = 'Huang Wei\n陈年六堡茶380元/500克 x1=380元';
+    const record = 'Hazel Wen\n陈年六堡茶380元/500克 x1=380元';
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({
       title: 'Provider fallback', source_kind: 'paste', pasted_text: record,
       items: record.split('\n').map((line, position) => ({ position, category: 'tea', name: line, raw_text: line, parsed_data: { name: line } })),
@@ -1100,7 +1100,7 @@ describe('Curate import provenance API', () => {
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: 'credit balance is too low' } }), { status: 400 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({
-        overview: 'One purchased tea', language: 'zh', groups: [{ key: 'record', proposedVendorName: 'Huang Wei', items: [{
+        overview: 'One purchased tea', language: 'zh', groups: [{ key: 'record', proposedVendorName: 'Hazel Wen', items: [{
           ...itemProposal(`record:${sources[0].id}:1`, sources[0].id), originalName: '陈年六堡茶', englishName: 'Aged Liubao Tea',
         }] }],
       }) } }] }), { status: 200 }));
@@ -1155,7 +1155,7 @@ describe('Curate import provenance API', () => {
 
   it('uses deterministic recovery after a semantically invalid provider result when record facts are complete', async () => {
     const db = new ImportDb();
-    const sourceText = 'Supplier: Huang Wei\n陈年六堡茶380元/500克 x1=380元';
+    const sourceText = 'Supplier: Hazel Wen\n陈年六堡茶380元/500克 x1=380元';
     const created = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({ title: 'Semantic deterministic recovery', pasted_text: sourceText }) });
     const { batch, sources } = await created.json() as any;
     const sourceId = sources[0].id;
@@ -2007,12 +2007,12 @@ describe('Curate import provenance API', () => {
     expect(db.customers.get(vendorId)).toMatchObject({ name: 'Shared Farm' });
     expect(db.groups.get('group-contender')?.resolved_vendor_customer_id).toBe(vendorId);
   });
-  it('allows viewers to read imports but denies every import mutation', async () => {
+  it('denies a viewer every import, to read or to change: a batch names its supplier', async () => {
     const db = new ImportDb();
     const seeded = await request(db, '/api/curate/imports', { method: 'POST', body: JSON.stringify({ title: 'Seed', idempotency_key: 'owner-seed', items: [{ name: 'Tea' }] }) });
     const { batch, items } = await seeded.json() as any;
     db.role = 'viewer';
-    expect((await request(db, '/api/curate/imports')).status).toBe(200);
+    expect((await request(db, '/api/curate/imports')).status).toBe(403);
     const mutations: Array<[string, string, unknown?]> = [
       ['POST', '/api/curate/imports', { title: 'Denied', idempotency_key: 'viewer-create' }],
       ['POST', `/api/curate/imports/${batch.id}/abandon`],
@@ -2721,10 +2721,10 @@ describe('Curate import provenance API', () => {
       expect(input.name).toBe('phone.jpg');
       expect(input.blob.type).toBe('image/jpeg');
       expect(new Uint8Array(await input.blob.arrayBuffer())).toEqual(jpeg);
-      return { name: input.name, format: 'markdown', data: 'Huang Wei\n2018 Liubao 380 CNY / 500g x1' };
+      return { name: input.name, format: 'markdown', data: 'Hazel Wen\n2018 Liubao 380 CNY / 500g x1' };
     });
     const analyzedItem = { ...itemProposal('tea', 'phone-heic'), originalName: '2018 Liubao', englishName: '2018 Liubao' };
-    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify({ overview: 'one', language: 'zh', groups: [{ key: 'v', proposedVendorName: 'Huang Wei', items: [analyzedItem] }] }) }] }), { status: 200 }));
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify({ overview: 'one', language: 'zh', groups: [{ key: 'v', proposedVendorName: 'Hazel Wen', items: [analyzedItem] }] }) }] }), { status: 200 }));
 
     const result = await request(db, `/api/curate/imports/${batch.id}/analyze`, { method: 'POST' }, 'account-a', 'user-a', bucket, { AI: { toMarkdown }, IMAGES: images });
 

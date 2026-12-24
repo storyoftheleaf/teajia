@@ -7,8 +7,6 @@ year: 2004
 origin: "Yiwu, Yunnan, China"
 grams: 357
 stock: 357
-cost: "700 CNY"
-vendor: "静趣礼承 Jingqu Licheng (D & T Collectors)"
 tastingNotes:
   - "mineral"
   - "woody"

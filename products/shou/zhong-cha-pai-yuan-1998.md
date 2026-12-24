@@ -8,8 +8,6 @@ year: 1998
 origin: "Yunnan, China"
 grams: 357
 stock: 357
-cost: "2000 NT"
-vendor: "Edward"
 tastingNotes:
   - "clean earth"
   - "aged sweetness"

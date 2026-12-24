@@ -6,8 +6,6 @@ material: "Wood-fired ceramic"
 teawareCategory: cup
 grams: 2
 stock: 2
-cost: "68 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Wood-fired (柴烧) ceramics are fired in traditional kilns fueled by wood rather than gas or electricity.

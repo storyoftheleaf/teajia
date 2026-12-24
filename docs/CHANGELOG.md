@@ -2,6 +2,10 @@
 
 Adrian, choosing from three: "You can build number three I like. Obvious links inside of each one though and on the last one I should pause before you continue down." Home's cover and its four rows of doors are now one opening: a still picture at a time coming up out of the dark, dawn to night, with the door's name, its words and its links under it. The night holds for a screen before the page goes on. Parts: `HomeDay`, `usePinnedProgress`; `HomeFourDoors` is gone.
 
+## 2026-12-24: Safety check: a backup that proves it restores, and who may read what
+
+Adrian: "Number fifteen, yes, let's do it" (payments, private data, supplier secrecy, backups). A nightly copy of the live database is now restored and compared before it is kept ([Backups](claude/deploy-and-secrets.md#backups)). A viewer reads stock and prices, not costs; contacts, newsletter addresses, sourcing trips and imports open to the people whose permission covers them (guard: `worker/tests/staff-reads-stay-in-their-work.test.ts`). Files in the repo use invented supplier names, and `products/` holds the writing about a tea, not its buying (guard: `worker/tests/source-lock.test.ts`).
+
 ## 2026-12-04: A tea space is written on its own page
 
 Adrian: "It should look basically how it's gonna look for the public." A space's owner now edits it on its own page, `/tea-houses/space/:id`. The line and the three answers are written where they show and saved on leaving them. Photographs can be dropped onto the page or picked several at once, each opened in the one photo editor (crop, centre, zoom, straighten) and saved at 1600 pixels on the long edge. A bar over the page shows it on Tea spaces or takes it off, and "See it as a guest" shows the plain page. The hosting page shows each space as a small card that opens it. `WayStepPhoto` takes drops everywhere and several photographs with `many`. The owner's answer (`GET /api/me/your-table/:id/page`) now carries the space's name and area.
@@ -25,7 +29,7 @@ Placeholders, for Adrian to name: the tile words (`TILE_ORDER`, `TILE_RSVP`, `TI
 
 ## 2026-11-29: Stock's supplier list from iPad width, and the phone rail in his order
 
-Adrian: "if I want Hangjia to be lower and Lydia to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
+Adrian: "if I want [one] to be lower and [another] to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
 
 ## 2026-11-29: Objects are numbered apart from teas
 
@@ -41,11 +45,11 @@ Adrian: "Your look and your contrast is a bit too much across everything and act
 
 ## 2026-11-29: A merged vendor gives its number back
 
-Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
+Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 a second card into V17, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
 
-## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+## 2026-11-29: Two suppliers shared V1; one now holds V27
 
-"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+"V1" named two vendors: a private collection held V1 underneath, and a merchant showed V1 only because it was typed by hand over his own V27. Adrian chose that the merchant keeps V1 (his teas stay V1T1 to V1T8) and the collection takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears the merchant's typed V1, each step guarded by the current value.
 
 ## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
 
@@ -356,7 +360,7 @@ Every place a photo is added now opens it in the site's one photo editor before 
 
 ## 2026-11-25: Placing vendor faces by drag and drop
 
-People > Suppliers > Faces takes a whole batch of face photos at once: drop them on the page or press "Add photos to place", and they wait in a tray that stays above the vendors while you scroll. Drag a face onto its vendor, or tap the face and then the vendor (for the phone and iPad), and it is saved as that vendor's face; "Undo" puts the last one back the way it was. A photo whose file name names a vendor ("huang-wei.jpg") rings that vendor while it is picked up. The photos are squared with the face in the middle before they are dropped in; the page saves them as they come.
+People > Suppliers > Faces takes a whole batch of face photos at once: drop them on the page or press "Add photos to place", and they wait in a tray that stays above the vendors while you scroll. Drag a face onto its vendor, or tap the face and then the vendor (for the phone and iPad), and it is saved as that vendor's face; "Undo" puts the last one back the way it was. A photo whose file name names a vendor ("v1-merchant.jpg") rings that vendor while it is picked up. The photos are squared with the face in the middle before they are dropped in; the page saves them as they come.
 
 ## 2026-11-23: The Curate package scanner reads with ChatGPT
 

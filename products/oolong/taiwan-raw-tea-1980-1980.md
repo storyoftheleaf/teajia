@@ -7,8 +7,6 @@ year: 1980
 origin: "Taiwan"
 grams: 150
 stock: Unknown
-cost: "800 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "aged sweetness"

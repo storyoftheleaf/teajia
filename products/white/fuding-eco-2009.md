@@ -7,8 +7,6 @@ year: 2009
 origin: "Fuding, Fujian, China"
 grams: 357
 stock: 273
-cost: "800 NT"
-vendor: "Edward"
 tastingNotes:
   - "dried dates"
   - "aged honey"

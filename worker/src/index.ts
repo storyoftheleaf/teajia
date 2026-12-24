@@ -474,7 +474,7 @@ function withCurateImportAccount(
   write = false,
 ): Handler {
   return async (request, env, params) => {
-    const ctx = write ? await requireBundle(request, env, 'catalog') : await requireAccount(request, env);
+    const ctx = write ? await requireBundle(request, env, 'catalog') : await requireSourcing(request, env);
     if ('error' in ctx) return ctx.error;
     return handler(request, env, { accountId: ctx.accountId, userId: ctx.userId }, params);
   };
@@ -1120,7 +1120,7 @@ async function requireBundle(
 }
 
 /**
- * Sourcing work in Curate: anyone who gathers samples or curates the catalogue.
+ * Sourcing work in Curate: anyone who gathers samples, curates the catalogue or manages Curate.
  * A viewer is neither. Sample lists carry the supplier's name and contact, and
  * journeys and visits are shared by the whole shop, so a viewer may not read
  * the one or change the other.
@@ -1129,6 +1129,7 @@ async function requireSourcing(request: Request, env: Env): Promise<AccountCtx |
   const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return ctx;
   if (ctx.bundles.includes('gather') || ctx.bundles.includes('catalog')) return ctx;
+  if (await canManageCurate(env, ctx.accountId, ctx.userId)) return ctx;
   return { error: restError(403, 'Sourcing needs the gather or catalog permission', 'insufficient_bundle', { required_bundle: 'gather' }) };
 }
 
@@ -2999,6 +3000,11 @@ const handleGoogleCallback: Handler = async (request, env) => {
   return Response.redirect(destination.toString(), 302);
 };
 
+/** A stock row without what the shop paid for it or how it is marked up. */
+function withoutCosts(product: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(product).filter(([key]) => !/cost|markup|margin/i.test(key)));
+}
+
 const handleGetProducts: Handler = async (request, env, params) => {
   const ctx = await requireAccount(request, env);
   if ('error' in ctx) return ctx.error;
@@ -3052,7 +3058,10 @@ const handleGetProducts: Handler = async (request, env, params) => {
     }
     // Keep a missing balance from looking like a recorded zero after price projection.
     if ((p.type === 'Teaware' ? p.quantity_units : p.stock_grams) == null) p.stock_known_at = null;
-    return addPricingFields(p, rates, freightDefaults);
+    const priced = addPricingFields(p, rates, freightDefaults);
+    // What the shop paid is for the people who work in it. A viewer reads the
+    // stock and the prices.
+    return ctx.role === 'viewer' ? withoutCosts(priced) : priced;
   });
   return params?.id ? (products[0] ? json(products[0]) : restError(404, 'Product not found', 'product_not_found')) : json(products);
 };
@@ -8761,6 +8770,14 @@ function canAccessCustomerRelationships(ctx: AccountCtx, relationships: ContactR
   });
 }
 
+/** Lists of contacts: the owner, or staff who work with contacts at all. Each row is then held to `canAccessCustomerRelationships`. */
+async function requireContacts(request: Request, env: Env): Promise<AccountCtx | { error: Response }> {
+  const ctx = await requireAccount(request, env);
+  if ('error' in ctx) return ctx;
+  if (ctx.role === 'owner' || ctx.bundles.some(bundle => ['catalog', 'publish', 'gather', 'sell'].includes(bundle))) return ctx;
+  return { error: json({ error: 'Insufficient capability for contacts', code: 'insufficient_customer_capability' }, 403) };
+}
+
 async function requireCustomerCapability(
   request: Request,
   env: Env,
@@ -9051,12 +9068,9 @@ async function getRelationshipAudit(env: Env, accountId: string): Promise<Relati
 }
 
 const handleGetCustomers: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireContacts(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
-  if (ctx.role !== 'owner' && !ctx.bundles.some(bundle => ['catalog', 'publish', 'gather', 'sell'].includes(bundle))) {
-    return json({ error: 'Insufficient capability for contacts', code: 'insufficient_customer_capability' }, 403);
-  }
 
   const url = new URL(request.url);
   const typeFilter = url.searchParams.get('type'); // 'customer' | 'supplier' | null (all)
@@ -9166,14 +9180,9 @@ const handleGetCustomer: Handler = async (request, env, params) => {
 };
 
 const handleGetCustomerRelationships: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
-  const { accountId } = ctx;
-
-  const customer = await env.DB.prepare(
-    'SELECT id FROM customers WHERE id = ? AND account_id = ?'
-  ).bind(params.id, accountId).first();
-  if (!customer) return json({ error: 'Customer not found' }, 404);
+  const access = await requireCustomerCapability(request, env, params.id);
+  if ('error' in access) return access.error;
+  const { accountId } = access.ctx;
 
   try {
     const rows = await env.DB.prepare(
@@ -11635,6 +11644,10 @@ const handleLinkVendorProduct: Handler = async (request, env, params) => {
   const productId = body.product_id;
   if (!productId) return json({ error: 'product_id required' }, 400);
 
+  // Only this shop's own contact: the tea keeps the id, and later reads take the name from it.
+  const vendor = await env.DB.prepare('SELECT id FROM customers WHERE id = ? AND account_id = ?').bind(params.id, accountId).first();
+  if (!vendor) return json({ error: 'Vendor not found' }, 404);
+
   await env.DB.prepare('UPDATE products SET vendor_id = ? WHERE id = ? AND account_id = ?')
     .bind(params.id, productId, accountId).run();
   await ensureContactRelationship(env, accountId, params.id, 'vendor', 'workflow', 'product', productId);
@@ -11665,9 +11678,9 @@ function normalizeTag(raw: unknown): string | null {
 }
 
 const handleListCustomerTags: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
-  const { accountId } = ctx;
+  const access = await requireCustomerCapability(request, env, params.id);
+  if ('error' in access) return access.error;
+  const { accountId } = access.ctx;
 
   const { results } = await env.DB.prepare(
     `SELECT tag FROM customer_tags
@@ -11731,7 +11744,7 @@ const handleRemoveCustomerTag: Handler = async (request, env, params) => {
 // All distinct tags in the account, ordered by usage count desc.
 // Powers autocomplete (Phase A) and the picker tag chips (Phase B).
 const handleListAccountCustomerTags: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireContacts(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -11792,7 +11805,7 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
 // Recently shared-with customers across all active person/tag publications.
 // Powers the "Recently shared with" row in the recipient picker.
 const handleRecentRecipients: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireContacts(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -11832,7 +11845,7 @@ const handleRecentRecipients: Handler = async (request, env) => {
 
 // All customers carrying a given tag. Used by tag-expansion in the picker.
 const handleListCustomersByTag: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireContacts(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -11847,7 +11860,8 @@ const handleListCustomersByTag: Handler = async (request, env, params) => {
      ORDER BY c.name ASC`
   ).bind(accountId, tag, accountId).all();
 
-  return json(results);
+  const relationships = await listContactRelationshipsForCustomers(env, accountId, results.map(c => c.id as string));
+  return json(results.filter(c => canAccessCustomerRelationships(ctx, relationships.get(c.id as string) || [])));
 };
 
 // ── Cross-reference junction table handlers (article_products, module_products, project_products) ──
@@ -16587,7 +16601,7 @@ const handleNewsletterSubscribe: Handler = async (request, env) => {
 };
 
 const handleGetNewsletterSubscribers: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'publish');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
   const { results } = await env.DB.prepare(
@@ -19844,7 +19858,7 @@ const JOURNEY_FIELDS = ['name', 'season', 'year', 'started_at', 'ended_at', 'not
 const VISIT_FIELDS = ['journey_id', 'vendor_id', 'place', 'visited_at', 'notes'] as const;
 
 const handleListCurateJourneys: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireSourcing(request, env);
   if ('error' in ctx) return ctx.error;
   const result = await env.DB.prepare(
     'SELECT * FROM curate_journeys WHERE account_id = ? ORDER BY updated_at DESC'
@@ -19895,7 +19909,7 @@ const handleDeleteCurateJourney: Handler = async (request, env, params) => {
 };
 
 const handleListCurateVisits: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireSourcing(request, env);
   if ('error' in ctx) return ctx.error;
   const journeyId = new URL(request.url).searchParams.get('journey_id');
   const query = `SELECT * FROM curate_visits WHERE account_id = ?${journeyId ? ' AND journey_id = ?' : ''} ORDER BY updated_at DESC`;
@@ -22719,15 +22733,10 @@ const handleAddSampleTasting: Handler = async (request, env, params) => {
   let tasterId = 'guest_' + crypto.randomUUID().slice(0, 8);
   let tasterName = body.tasterName || 'Guest';
   let requesterEmail: string | null = null;
-  const token = isAuthed(request);
-  if (token) {
-    const valid = await verifyToken(token, env.JWT_SECRET);
-    if (valid) {
-      const claims = parseToken(token);
-      if (claims?.email) tasterId = requesterEmail = claims.email;
-      if (claims?.name) tasterName = claims.name;
-    }
-  }
+  // A session that was ended (password or email changed) no longer signs a tasting.
+  const taster = await optionalAuthenticatedUser(request, env);
+  if (taster?.email) tasterId = requesterEmail = taster.email;
+  if (taster?.name) tasterName = taster.name;
 
   const write = {
     tasting: JSON.stringify(body.tasting || {}),

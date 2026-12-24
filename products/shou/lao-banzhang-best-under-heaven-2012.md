@@ -7,8 +7,6 @@ year: 2012
 origin: "Banzhang, Yunnan, China"
 grams: 24
 stock: 24
-cost: "87 Yuan"
-vendor: "Lao Tong Zhi"
 personal: true
 sample: true
 tastingNotes: []

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isSourceKey, lockSource, sourceNeverShown, withoutSource } from '../src/sourceLock';
@@ -9,12 +10,15 @@ import { isSourceKey, lockSource, sourceNeverShown, withoutSource } from '../src
  */
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const root = new URL('../../', import.meta.url);
+const fromRoot = (path: string) => readFileSync(new URL(path.split('/').map(encodeURIComponent).join('/'), root), 'utf8');
+const filesUnder = (dir: string, keep: RegExp) => readdirSync(new URL(dir, root), { recursive: true }).map(f => dir + String(f)).filter(f => keep.test(f));
 
 describe('the source lock', () => {
   it('takes every vendor and supplier key out, at any depth', () => {
     const row = {
-      id: 't1', product_name: 'Dancong', vendor: 'Huang Wei', vendor_id: 'v1', linked_customer_id: 'c1',
-      lines: [{ name: 'Dancong', supplier_name: 'Huang Wei', vendor_code: 'V1', short_code: 'V1T2', price: 0.82 }],
+      id: 't1', product_name: 'Dancong', vendor: 'Hazel Wen', vendor_id: 'v1', linked_customer_id: 'c1',
+      lines: [{ name: 'Dancong', supplier_name: 'Hazel Wen', vendor_code: 'V1', short_code: 'V1T2', price: 0.82 }],
       seller_name: 'Teajia',
     };
     expect(withoutSource(row)).toEqual({ id: 't1', product_name: 'Dancong', lines: [{ name: 'Dancong', price: 0.82 }], seller_name: 'Teajia' });
@@ -22,8 +26,8 @@ describe('the source lock', () => {
 
   it('takes a renamed source key out too, wherever vendor or supplier sits in it', () => {
     const answer = {
-      suggestion: { name: 'Dancong', from_vendor_name: 'Huang Wei', proposedVendorName: 'Huang Wei', resolved_vendor_customer_id: 'c1' },
-      plan: { current_vendor_id: 'v1', by_vendor: [{ teas: 3 }], lowStockSuppliers: ['Huang Wei'], is_vendor_tagged: true },
+      suggestion: { name: 'Dancong', from_vendor_name: 'Hazel Wen', proposedVendorName: 'Hazel Wen', resolved_vendor_customer_id: 'c1' },
+      plan: { current_vendor_id: 'v1', by_vendor: [{ teas: 3 }], lowStockSuppliers: ['Hazel Wen'], is_vendor_tagged: true },
       seller_name: 'Teajia',
     };
     expect(withoutSource(answer)).toEqual({ suggestion: { name: 'Dancong' }, plan: {}, seller_name: 'Teajia' });
@@ -33,11 +37,11 @@ describe('the source lock', () => {
 
   it('takes the source out of JSON carried as text, as the connector answers', async () => {
     // mcpContent in mcp.ts: the same payload as pretty JSON in a text part and as structuredContent.
-    const payload = { matches: [{ id: 't1', display_name: 'Dancong', vendor: 'Huang Wei', stock_grams: 120 }] };
+    const payload = { matches: [{ id: 't1', display_name: 'Dancong', vendor: 'Hazel Wen', stock_grams: 120 }] };
     const rpc = { jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload, isError: false } };
     const hidden = await lockSource(new Response(JSON.stringify(rpc), { headers: { 'Content-Type': 'application/json' } }), async () => false);
     const text = await hidden.text();
-    expect(text).not.toContain('Huang Wei');
+    expect(text).not.toContain('Hazel Wen');
     expect(text).not.toMatch(/vendor/i);
     const safe = { matches: [{ id: 't1', display_name: 'Dancong', stock_grams: 120 }] };
     expect(JSON.parse(text).result.structuredContent).toEqual(safe);
@@ -45,12 +49,12 @@ describe('the source lock', () => {
   });
 
   it('sees a source key that sits only inside text, however deep it is quoted', async () => {
-    const column = JSON.stringify({ name: 'Dancong', supplier_name: 'Huang Wei' });
+    const column = JSON.stringify({ name: 'Dancong', supplier_name: 'Hazel Wen' });
     const twice = JSON.stringify({ fields_json: column });
     for (const body of [{ row: { fields_json: column } }, { row: { snapshot: twice } }]) {
       const hidden = await lockSource(new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } }), async () => false);
       const text = await hidden.text();
-      expect(text).not.toContain('Huang Wei');
+      expect(text).not.toContain('Hazel Wen');
       expect(text).toContain('Dancong');
     }
     // Words that only look like JSON, and plain sentences, come back as they went in.
@@ -71,12 +75,12 @@ describe('the source lock', () => {
   });
 
   it('answers without the source unless the viewer may see it', async () => {
-    const body = () => new Response(JSON.stringify({ tea: { name: 'Dancong', vendor: 'Huang Wei' } }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public' } });
+    const body = () => new Response(JSON.stringify({ tea: { name: 'Dancong', vendor: 'Hazel Wen' } }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public' } });
     const hidden = await lockSource(body(), async () => false);
     expect(await hidden.json()).toEqual({ tea: { name: 'Dancong' } });
     expect(hidden.headers.get('Cache-Control')).toBe('public');
     const shown = await lockSource(body(), async () => true);
-    expect(await shown.json()).toEqual({ tea: { name: 'Dancong', vendor: 'Huang Wei' } });
+    expect(await shown.json()).toEqual({ tea: { name: 'Dancong', vendor: 'Hazel Wen' } });
     const broken = await lockSource(body(), async () => { throw new Error('db down'); });
     expect(await broken.json()).toEqual({ tea: { name: 'Dancong' } });
   });
@@ -123,46 +127,62 @@ describe('the source lock', () => {
     expect(cols.filter(isSourceKey)).toEqual([]);
   });
 
-  it('ships no real vendor name in the files every visitor can download', () => {
-    // The names: every `vendor:` on the private write-ups in products/ and the
-    // vendor column of the Wisdom source sheet (neither is shipped).
-    const root = new URL('../../', import.meta.url);
-    const walk = (dir: string, keep: RegExp) => readdirSync(new URL(dir, root), { recursive: true }).map(f => dir + String(f)).filter(f => keep.test(f));
-    const names = new Set<string>();
-    for (const file of walk('products/', /\.md$/)) {
-      const named = /^vendor:\s*"?([^"\n]+?)"?\s*$/m.exec(readFileSync(new URL(file, root), 'utf8'));
-      if (named) names.add(named[1].trim());
-    }
-    for (const line of readFileSync(new URL('data/tea-wisdom-source/named-teas.csv', root), 'utf8').split('\n').slice(1)) {
-      const cells = line.split('","');
-      if (cells[9]) names.add(cells[9].trim());
-    }
-    // Not sources: freight forwarders typed into the vendor box (the logistics
-    // map draws them as carriers), a brand that is the tea's own name, and
-    // words too plain to tell from ordinary writing.
-    const notSources = new Set(['Bali Cargo', 'HK Platform', 'Lao Tong Zhi', 'Unknown', 'Direct', 'White', 'Lucky', 'Rong', 'Ivan', 'Stop By']);
-    const hidden = [...names].filter(name => name.length >= 4 && !notSources.has(name))
-      // "静趣礼承 Jingqu Licheng (D & T Collectors)" is three names for one seller.
-      .flatMap(name => [name, ...name.split(/[()]/).map(part => part.trim()).filter(part => part.length >= 6)]);
-    expect(hidden.length).toBeGreaterThan(15);
-    const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const anyName = new RegExp(hidden.map(name => /^[\x20-\x7e]+$/.test(name) ? `(?<![A-Za-z])${escape(name)}(?![A-Za-z])` : escape(name)).join('|'));
-    const shipped = [
-      ...walk('public/', /\.(json|csv|txt|xml|html|md|svg|webmanifest)$/),
-      ...walk('data/logistics/', /\.md$/),
-      ...walk('data/tea-reference/pages/', /\.(json|md)$/),
-      ...walk('data/tea-reference/entries/', /\.json$/),
-      ...walk('src/wisdom/generated/', /\.(ts|json)$/),
-      ...walk('src/wisdom/reference/', /\.(ts|json)$/).filter(f => !/\.test\.ts$/.test(f)),
-      ...walk('functions/', /\.json$/),
-      'index.html',
-    ];
-    expect(shipped.length).toBeGreaterThan(50);
-    for (const file of shipped) {
-      const found = anyName.exec(readFileSync(new URL(file, root), 'utf8'));
-      expect(found?.[0] ?? null, file).toBeNull();
-    }
+  it('keeps the vendor and the cost out of the tea write-ups', () => {
+    const files = filesUnder('products/', /\.md$/);
+    expect(files.length).toBeGreaterThan(300);
+    for (const file of files) expect(/^(vendor|supplier|cost)\w*:/m.exec(fromRoot(file))?.[0] ?? null, file).toBeNull();
+    const [header] = fromRoot('data/tea-wisdom-source/named-teas.csv').split('\n');
+    expect(header).not.toMatch(/vendor|supplier|cost/i);
+    // The export that writes those files from the live shop leaves both out too.
+    expect(fromRoot('scripts/sync-products.mjs')).not.toMatch(/\b(d1|meta)\.(vendor|cost)/);
   });
+
+  it('names no real vendor anywhere in the repo', () => {
+    // Fixtures and comments use invented names. The real ones are held here only
+    // as SHA-256 prefixes.
+    const hidden = new Set([
+      'd208c39090610ce7d758', '418905cbe875ee72dd96', '838392418965396fc634', '326aad66f6244e90659b',
+      '8e87c7409fb2ea4f1baf', 'e31bb07ab1997dfca10b', '2081d31fcc95bed3f402', '495804f210ae6d15fa9d',
+      '2ed8bee71aa9f075032e', '76e5f2a3392467ce0da9', '476357c911ab853c9592', '2be7b0e1c8c9e9cb9cd5',
+      'cb883e3a743057929258', 'ece12e82d0e1453533ba', '62a55e2b8a1788e5d33a', 'deabf1bed534e3bf0a80',
+      '8abb07444017a9117fd6', 'a46569295c2eb8afb783', '1552db05a75559105170', '673be34c550a988b15ac',
+      '0c198f7e45f73ae62d2d', 'e18eebcf22e54e17fdd7', '57ef3a8360b59267fc89', 'e952889acb8e50ebb085',
+      '3dd2c4701b29580d7282', '340cc4a1017beee67a58', 'bca63c5f001826566250', '71a7566bef1480fb162b',
+      'e0d1539d99b8d55d4210',
+    ]);
+    const hash = (text: string) => createHash('sha256').update(text).digest('hex').slice(0, 20);
+    const seen = new Map<string, boolean>();
+    const isHidden = (text: string) => {
+      if (text.length < 2 || text.length > 20) return false;
+      const known = seen.get(text);
+      if (known !== undefined) return known;
+      const answer = hidden.has(hash(text));
+      seen.set(text, answer);
+      return answer;
+    };
+    // The files every visitor can download, then the working files.
+    const files = [
+      ...['public/', 'functions/', 'data/', 'docs/', 'todo/', 'products/', 'scripts/', 'src/', 'tests/', 'worker/src/', 'worker/tests/', 'worker/migrations/', '.claude/']
+        .flatMap(dir => filesUnder(dir, /\.(ts|tsx|mjs|js|json|csv|txt|xml|html|md|sql|webmanifest)$/)),
+      'index.html', 'CLAUDE.md', 'TODO.md',
+    ].filter(file => !file.includes('node_modules/'));
+    expect(files.length).toBeGreaterThan(1500);
+    const found: string[] = [];
+    for (const file of files) {
+      const text = fromRoot(file);
+      // Runs of one to three words, however they are joined, and of two to five
+      // Chinese characters. A migration's file name cannot change once it has run.
+      const words = text.replace(/0165_huang\w+|%20/g, ' ').toLowerCase().match(/[a-z0-9]+/g) ?? [];
+      const named = words.some((word, i) => isHidden(word)
+        || (i > 0 && isHidden(`${words[i - 1]} ${word}`))
+        || (i > 1 && isHidden(`${words[i - 2]} ${words[i - 1]} ${word}`)))
+        || (text.match(/[\u4e00-\u9fff]{2,}/g) ?? []).some(han => [2, 3, 4, 5].some(size =>
+          Array.from({ length: Math.max(0, han.length - size + 1) }, (_, i) => han.slice(i, i + size)).some(isHidden)));
+      // Only the file: a run's log never prints the name.
+      if (named) found.push(file);
+    }
+    expect(found).toEqual([]);
+  }, 60_000);
 
   it('builds no source maps into the site', () => {
     // A source map carries every comment in src, and comments quote vendors by name.

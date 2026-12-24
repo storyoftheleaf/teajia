@@ -6,12 +6,12 @@
 > pointer back here — if you see content drift, this file wins.
 > Live worked examples: `products/dark/aged-liu-bao-tea.md`,
 > `products/shou/aged-ripe-pu-erh-tea.md`,
-> `products/shou/aged-northern-vietnam-ripe-pu-erh-tea.md` (Huang Wei intake,
+> `products/shou/aged-northern-vietnam-ripe-pu-erh-tea.md` (intake of
 > 2026-08-31).
 
 How a tea is CREATED and CONNECTED into the system so content lives once and is
 never forgotten. Verified from schema.sql + the published examples (Liu Bao
-"Velvet Earth", "Inward" (1980), Liao Fu 1980, Huang Wei 3-tea intake).
+"Velvet Earth", "Inward" (1980), Liao Fu 1980, the 3-tea intake of 2026-08-31).
 
 ## The END-TO-END shape of one tea
 1. **Durable repo file** (one-file-per-entity): `products/<category>/<slug>.md`
@@ -40,8 +40,6 @@ year: null                  # ONLY a verified year/decade; null if unknown (R9)
 origin: "Guangxi, China"    # harvest origin, NOT the trading house
 grams: 500
 stock: 500
-cost: "380 CNY"             # actual paid currency (CNY, NT, MYR, ...)
-vendor: "Huang Wei"
 tastingNotes:               # FLAVORS live here (catalog data), never in prose
   - "earthy"
   - "woody"
@@ -52,6 +50,9 @@ tastingNotes:               # FLAVORS live here (catalog data), never in prose
 ## Mood       # HUMAN-ONLY. Leave EMPTY for Adrian. Never AI-author.
 ## Experience # HUMAN-ONLY. Leave EMPTY for Adrian. Never AI-author.
 ```
+**Never a `vendor:` or a `cost:` line** (Adrian, 2026-12-24): the seller
+and what was paid go straight into the shop's own records. Guard: `worker/tests/source-lock.test.ts`.
+
 The 4-beat recipe maps onto this: intro = classification + one hook; `## Terroir`
 = the origin/region beat; `## Processing` = the one craft/history thread; history
 (diaspora, TCM, trade) belongs in `lore` if used. Keep EACH fact in exactly ONE
@@ -122,7 +123,7 @@ personal=true)`.
   `intake_set_group_vendor(import_id, group_id, vendor_customer_id)` or finalize
   fails "Choose a vendor for this group".
 - WeChat has NO `wechat` column on live `customers` — store in `contacts` JSON:
-  `[{"type":"wechat","value":"Weee36"}]` (upsert_vendor_contact does this).
+  `[{"type":"wechat","value":"their-id"}]` (upsert_vendor_contact does this).
 - Clean up duplicates/abandoned vendors with `remove_vendor_contact(customer_id)`
   (guarded; refuses if still referenced).
 

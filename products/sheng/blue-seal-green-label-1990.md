@@ -7,8 +7,6 @@ year: 1990
 origin: "Yunnan, China"
 grams: 250
 stock: 270
-cost: "2535 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "aged bitterness converting to sweetness"

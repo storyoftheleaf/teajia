@@ -20,21 +20,21 @@ beforeEach(() => {
   useTeaCompassStore.setState({
     entries: [
       entry('by-id', 'Bo (Menghai)', 'bo'),
-      entry('by-text', ' master bo '),
-      entry('other-id', 'Master Bo', 'someone-else'),
+      entry('by-text', ' maple bay '),
+      entry('other-id', 'Maple Bay', 'someone-else'),
       entry('unrelated', 'Lin Tea House', 'lin'),
     ],
-    pendingEntries: [entry('draft', 'Master Bo')],
-    lastVendorId: 'bo', lastVendorName: 'Master Bo',
+    pendingEntries: [entry('draft', 'Maple Bay')],
+    lastVendorId: 'bo', lastVendorName: 'Maple Bay',
   });
   useLedgerStore.setState({ transactions: [], activeTransactionId: null });
 });
 
 describe('the local copies follow a supplier rename', () => {
   it('renames this supplier\'s teas by id or by old name, leaves everyone else, and does not mark teas unsynced', () => {
-    applySupplierRenameLocally(new QueryClient(), { vendorId: 'bo', oldName: 'Master Bo', newName: 'Bo Lin' });
+    applySupplierRenameLocally(new QueryClient(), { vendorId: 'bo', oldName: 'Maple Bay', newName: 'Bo Lin' });
     const names = Object.fromEntries(useTeaCompassStore.getState().entries.map(e => [e.id, e.vendorName]));
-    expect(names).toEqual({ 'by-id': 'Bo Lin', 'by-text': 'Bo Lin', 'other-id': 'Master Bo', unrelated: 'Lin Tea House' });
+    expect(names).toEqual({ 'by-id': 'Bo Lin', 'by-text': 'Bo Lin', 'other-id': 'Maple Bay', unrelated: 'Lin Tea House' });
     expect(useTeaCompassStore.getState().pendingEntries[0].vendorName).toBe('Bo Lin');
     expect(useTeaCompassStore.getState().lastVendorName).toBe('Bo Lin');
     // The server already has the name; nothing is queued to send.
@@ -43,20 +43,20 @@ describe('the local copies follow a supplier rename', () => {
 
   it('renames the open buying basket for that supplier only', () => {
     const ledger = useLedgerStore.getState();
-    const mine = ledger.createTransaction('purchase', 'Master Bo', 'Yuan', 'bo');
+    const mine = ledger.createTransaction('purchase', 'Maple Bay', 'Yuan', 'bo');
     const theirs = ledger.createTransaction('purchase', 'Lin Tea House', 'Yuan', 'lin');
-    applySupplierRenameLocally(new QueryClient(), { vendorId: 'bo', oldName: 'Master Bo', newName: 'Bo Lin' });
+    applySupplierRenameLocally(new QueryClient(), { vendorId: 'bo', oldName: 'Maple Bay', newName: 'Bo Lin' });
     expect(useLedgerStore.getState().getTransaction(mine)?.counterpartyName).toBe('Bo Lin');
     expect(useLedgerStore.getState().getTransaction(theirs)?.counterpartyName).toBe('Lin Tea House');
   });
 
   it('refetches the cached reads that carry a supplier name, and only those', () => {
     const client = new QueryClient();
-    client.setQueryData(['purchase-orders', 'acct'], [{ vendor_name: 'Master Bo' }]);
+    client.setQueryData(['purchase-orders', 'acct'], [{ vendor_name: 'Maple Bay' }]);
     client.setQueryData(['customers', 'acct'], []);
-    client.setQueryData(['curate-samples-only', 'acct'], [{ entry: { vendor_name: 'Master Bo' } }]);
+    client.setQueryData(['curate-samples-only', 'acct'], [{ entry: { vendor_name: 'Maple Bay' } }]);
     client.setQueryData(['shop-freight-default'], { rate: 85 });
-    applySupplierRenameLocally(client, { vendorId: 'bo', oldName: 'Master Bo', newName: 'Bo Lin' });
+    applySupplierRenameLocally(client, { vendorId: 'bo', oldName: 'Maple Bay', newName: 'Bo Lin' });
     expect(client.getQueryState(['purchase-orders', 'acct'])?.isInvalidated).toBe(true);
     expect(client.getQueryState(['customers', 'acct'])?.isInvalidated).toBe(true);
     // The samples drawn in Stock carry the supplier's name too.
@@ -67,7 +67,7 @@ describe('the local copies follow a supplier rename', () => {
 
 describe('what the confirm step says', () => {
   const preview = (counts: Array<[string, string, number, number]>): SupplierRenamePreview => ({
-    vendor_id: 'bo', old_name: 'Master Bo', new_name: 'Bo Lin', total: 1,
+    vendor_id: 'bo', old_name: 'Maple Bay', new_name: 'Bo Lin', total: 1,
     counts: [{ table: 'customers', label: 'the supplier card', by_id: 1, by_name: 0 },
       ...counts.map(([table, label, by_id, by_name]) => ({ table, label, by_id, by_name }))],
   });

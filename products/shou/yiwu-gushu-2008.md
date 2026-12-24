@@ -7,8 +7,6 @@ year: 2008
 origin: "Yiwu, Yunnan, China"
 grams: 1071
 stock: 1071
-cost: "480 Yuan"
-vendor: "Kunming Xiongda"
 restockable: true
 tastingNotes:
   - "evolving honey"

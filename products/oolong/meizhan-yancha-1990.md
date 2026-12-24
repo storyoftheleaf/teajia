@@ -7,8 +7,6 @@ year: 1990
 origin: "Wuyi Mountains, Fujian, China"
 grams: 900
 stock: Unknown
-cost: "9000 NT"
-vendor: "Lidia"
 tastingNotes:
   - "charcoal mineral"
   - "dark plum"

@@ -7,8 +7,6 @@ year: 2008
 origin: "Zhenghe, Fujian, China"
 grams: 357
 stock: 0
-cost: "5000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "dark honey"
@@ -18,7 +16,7 @@ tastingNotes:
   - "light medicinal"
 ---
 
-A 2008 Zhenghe white tea cake from Master Bo's collection.
+A 2008 Zhenghe white tea cake from a private collection.
 
 Zhenghe is the other great white tea city alongside Fuding, and the two styles are distinct. Zhenghe white tends fuller, more robust, with deeper body and less of Fuding's delicate floral character. Compressed into cake form and aged nearly two decades, this has crossed well into aged white tea territory where the Chinese medicinal tradition considers it most valuable.
 

@@ -7,8 +7,6 @@ year: 2000
 origin: "Yunnan, China"
 grams: 357
 stock: 310
-cost: "3800 NT"
-vendor: "Lidia"
 tastingNotes:
   - "concentrated bitterness converting to sweetness"
   - "camphor"

@@ -7,8 +7,6 @@ year: 2001
 origin: "Yunnan, China"
 grams: 357
 stock: 250
-cost: "2500 NT"
-vendor: "Lidia"
 tastingNotes:
   - "clean earth"
   - "walnut"

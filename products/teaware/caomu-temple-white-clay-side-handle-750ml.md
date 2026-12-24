@@ -7,8 +7,6 @@ capacity: 750
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "128 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Caomu Tang (草木堂) is a maker's studio name.

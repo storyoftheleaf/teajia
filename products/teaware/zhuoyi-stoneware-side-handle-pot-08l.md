@@ -7,8 +7,6 @@ capacity: 800
 teawareCategory: pot
 grams: 2
 stock: 2
-cost: "194.04 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Stoneware side-handle pots bridge the gap between pottery and kettle.

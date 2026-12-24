@@ -7,8 +7,6 @@ year: Unknown
 origin: "China"
 grams: 250
 stock: Unknown
-cost: "7000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "complex floral"

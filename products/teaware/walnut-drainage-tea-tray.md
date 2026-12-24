@@ -6,8 +6,6 @@ material: "Walnut wood"
 teawareCategory: tray
 grams: 1
 stock: 1
-cost: "88 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A drainage tea tray (排水茶盘) collects overflow water during gongfu brewing, where rinsing and warming vessels is part of the ritual.

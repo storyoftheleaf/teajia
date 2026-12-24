@@ -7,8 +7,6 @@ year: Unknown
 origin: "Alishan, Chiayi, Taiwan"
 grams: 150
 stock: Unknown
-cost: "2200 NT"
-vendor: "Dihua"
 tastingNotes:
   - "buttery floral"
   - "fresh orchid"

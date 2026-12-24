@@ -7,8 +7,6 @@ year: Unknown
 origin: "Menghai, Yunnan, China"
 grams: 500
 stock: Unknown
-cost: "340 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "dark honey"

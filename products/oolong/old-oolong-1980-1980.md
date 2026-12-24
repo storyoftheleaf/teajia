@@ -7,8 +7,6 @@ year: 1980
 origin: "Taiwan"
 grams: 300
 stock: Unknown
-cost: "4000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "dark roast"

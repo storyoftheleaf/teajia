@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from 'react';
 
-// Hold a line, then drag it up or down (Adrian, 2026-11-29: "if I want Hangjia
+// Hold a line, then drag it up or down (Adrian, 2026-11-29: "if I want [one]
 // to be lower and Lydia to be higher, I can move them around"). A plain tap
 // still does what the line does, and a quick swipe still scrolls: the line only
 // lifts after it has been held still for a moment. While lifted it follows the

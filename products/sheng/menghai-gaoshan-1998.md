@@ -7,8 +7,6 @@ year: 1998
 origin: "Menghai, Yunnan, China"
 grams: 100
 stock: 100
-cost: "1200 NT"
-vendor: "Unknown"
 tastingNotes:
   - "aged camphor"
   - "dried longan"

@@ -7,8 +7,6 @@ year: 1990
 origin: "Yunnan, China"
 grams: 357
 stock: Unknown
-cost: "2621.51 NT"
-vendor: "Unknown"
 tastingNotes:
   - "smooth earth"
   - "walnut"

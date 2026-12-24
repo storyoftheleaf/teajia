@@ -7,8 +7,6 @@ year: 2020
 origin: "Anhua, Hunan, China"
 grams: Unknown
 stock: Unknown
-cost: "80 RMB"
-vendor: "Luxi Master"
 restockable: true
 tastingNotes:
   - "woody"

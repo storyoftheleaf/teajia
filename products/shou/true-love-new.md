@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 150
 stock: Unknown
-cost: "1800 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "smooth earth"

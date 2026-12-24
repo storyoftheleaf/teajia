@@ -8,8 +8,6 @@ year: 1970
 origin: "Anxi, Fujian, China"
 grams: 150
 stock: Unknown
-cost: "3500 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "roasted chestnut"

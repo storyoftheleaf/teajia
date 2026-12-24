@@ -204,7 +204,7 @@ test.describe('Curate Source form, default layout', () => {
     const now = new Date().toISOString();
     await page.route('https://img.test/**', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#8a6d4b"/></svg>' }));
     await installCompassHarness(page, { compassEntries: [{
-      id: 'photo-tea', category: 'tea', status: 'noted', name: 'Yiwu Gushu Spring', type: 'Sheng', year: '2021', vendor_name: 'Huang Wei',
+      id: 'photo-tea', category: 'tea', status: 'noted', name: 'Yiwu Gushu Spring', type: 'Sheng', year: '2021', vendor_name: 'Hazel Wen',
       notes: '', photos: JSON.stringify(['https://img.test/one.svg', 'https://img.test/two.svg']), audio_clips: '[]', created_at: now, updated_at: now,
     }] });
     await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });

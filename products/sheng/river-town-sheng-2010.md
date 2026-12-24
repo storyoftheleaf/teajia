@@ -6,8 +6,6 @@ year: 2010
 origin: "Yunnan, China"
 grams: 150
 stock: 150
-cost: "4500 NT"
-vendor: "White"
 tastingNotes:
   - "developing honey"
   - "light wood"

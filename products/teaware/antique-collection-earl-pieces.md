@@ -6,8 +6,6 @@ material: "Mixed"
 teawareCategory: decorative
 grams: 36
 stock: 36
-cost: "12 Yuan"
-vendor: "Bali Cargo"
 ---
 
 <!-- No lore yet -->

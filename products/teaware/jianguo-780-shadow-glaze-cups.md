@@ -6,8 +6,6 @@ material: "Porcelain"
 teawareCategory: cup
 grams: 7
 stock: 7
-cost: "14.66 HKD"
-vendor: "HK Platform"
 ---
 
 Yingqing (影青, shadow celadon) is one of the oldest Chinese glaze styles, dating to the Song Dynasty.

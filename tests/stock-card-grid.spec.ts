@@ -65,14 +65,14 @@ test('Stock below 768px is the 8 October supplier list, then becomes a spreadshe
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await injectAuth(page);
   await mockInventoryApi(page);
-  await page.route('**/api/products', route => route.fulfill({ json: MOCK_PRODUCTS.slice(0, 3).map(product => ({ ...product, vendor: 'Master Bo' })) }));
+  await page.route('**/api/products', route => route.fulfill({ json: MOCK_PRODUCTS.slice(0, 3).map(product => ({ ...product, vendor: 'Maple Bay' })) }));
   await page.addInitScript(() => {
     for (const key of ['stock-preview-auth', 'stock-preview-columns-v1', 'stock-preview-source-group-v3']) sessionStorage.setItem(key, '1');
     localStorage.setItem('teajia-stock-layout', 'table');
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/admin/stock?fold=-');
-  const supplier = page.getByRole('region', { name: 'Master Bo', exact: true });
+  const supplier = page.getByRole('region', { name: 'Maple Bay', exact: true });
   await expect(supplier).toBeVisible();
   await expect(supplier).toContainText('3 teas');
   for (const width of [320, 390, 600, 767]) {

@@ -4,7 +4,7 @@ import { dueLabel, groupIncoming } from './incomingGroups';
 
 function receipt(over: Partial<InventoryReceipt>, lines: Array<[number, number, number, 'g' | 'unit']> = [[500, 0, 0, 'g']]): InventoryReceipt {
   return {
-    id: over.id ?? 'r', state: 'in_transit', source_kind: 'invoice', vendor_name: 'Lidia',
+    id: over.id ?? 'r', state: 'in_transit', source_kind: 'invoice', vendor_name: 'Linda',
     lines: lines.map(([e, r, c, unit], i) => ({ id: `l${i}`, product_id: 'p', product_name: 'Tea', expected_quantity: e, received_quantity: r, cancelled_quantity: c, unit, intended_purpose: 'working' })) as InventoryReceipt['lines'],
     ...over,
   } as InventoryReceipt;
@@ -13,14 +13,14 @@ function receipt(over: Partial<InventoryReceipt>, lines: Array<[number, number, 
 describe('incoming grouped by supplier', () => {
   it('groups by supplier ignoring capitals, older entries and unnamed last', () => {
     const groups = groupIncoming([
-      receipt({ id: 'a', vendor_name: 'Master Bo' }),
-      receipt({ id: 'b', vendor_name: 'lidia' }),
+      receipt({ id: 'a', vendor_name: 'Maple Bay' }),
+      receipt({ id: 'b', vendor_name: 'linda' }),
       receipt({ id: 'c', legacy: true, vendor_name: null }),
-      receipt({ id: 'd', vendor_name: 'Lidia' }),
+      receipt({ id: 'd', vendor_name: 'Linda' }),
       receipt({ id: 'e', vendor_name: '' }),
     ]);
     expect(groups.map(g => [g.label, g.receipts.length])).toEqual([
-      ['Lidia', 2], ['Master Bo', 1], ['Earlier incoming stock', 1], ['No supplier recorded', 1],
+      ['Linda', 2], ['Maple Bay', 1], ['Earlier incoming stock', 1], ['No supplier recorded', 1],
     ]);
   });
 

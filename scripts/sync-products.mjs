@@ -168,31 +168,6 @@ function parseSections(body) {
   return sections;
 }
 
-// ── Parse cost string like "1200 NT" ──
-function parseCost(costStr) {
-  if (!costStr) return {};
-  const match = String(costStr).match(/^([\d,.]+)\s*(.*)$/);
-  if (!match) return {};
-  return {
-    cost_amount: parseFloat(match[1].replace(/,/g, "")),
-    cost_currency: normalizeCurrency(match[2].trim()),
-  };
-}
-
-function normalizeCurrency(c) {
-  if (!c) return "UNK";
-  const map = {
-    nt: "NT", twd: "NT", ntd: "NT",
-    rmb: "Yuan", cny: "Yuan", yuan: "Yuan",
-    usd: "USD", "$": "USD",
-    idr: "IDR", rp: "IDR",
-    jpy: "JPY", yen: "JPY",
-    hkd: "HKD", hk: "HKD",
-    myr: "MYR",
-  };
-  return map[c.toLowerCase()] || c;
-}
-
 // ── Read all markdown files ──
 function readAllProducts() {
   const products = [];
@@ -312,9 +287,8 @@ async function importToD1(fullImport = false) {
         }
       }
 
-      const cost = parseCost(md.meta.cost);
-      if (cost.cost_amount) payload.cost_amount = cost.cost_amount;
-      if (cost.cost_currency) payload.cost_currency = cost.cost_currency;
+      // No cost and no vendor: these files never carry them, so an import
+      // leaves what the shop's own records say alone.
 
       if (md.meta.grams) {
         const g = parseInt(String(md.meta.grams).replace(/,/g, ""));
@@ -323,9 +297,6 @@ async function importToD1(fullImport = false) {
       if (md.meta.stock) {
         const s = parseInt(String(md.meta.stock).replace(/,/g, ""));
         if (!isNaN(s)) payload.stock_grams = s;
-      }
-      if (md.meta.vendor && md.meta.vendor !== "Unknown") {
-        payload.vendor = md.meta.vendor;
       }
       if (md.meta.personal === true) payload.is_personal = true;
       if (md.meta.restockable === true) payload.can_reorder = true;
@@ -406,11 +377,7 @@ async function exportFromD1(exportAll = false) {
 
       // Update operational fields from D1
       if (d1.stock_grams !== undefined) meta.stock = String(d1.stock_grams);
-      if (d1.cost_amount && d1.cost_currency) {
-        meta.cost = `${d1.cost_amount} ${d1.cost_currency}`;
-      }
       if (d1.given_name) meta.givenName = d1.given_name;
-      if (d1.vendor) meta.vendor = d1.vendor;
       if (d1.fixed_retail_price_usd) meta.retailPrice = `${d1.fixed_retail_price_usd} USD`;
 
       // Rebuild the file
@@ -442,8 +409,6 @@ async function exportFromD1(exportAll = false) {
         origin: [d1.origin_region, d1.origin_country].filter(Boolean).join(", "),
         grams: d1.quantity_purchased ? String(d1.quantity_purchased) : "",
         stock: d1.stock_grams ? String(d1.stock_grams) : "",
-        cost: d1.cost_amount ? `${d1.cost_amount} ${d1.cost_currency || "UNK"}` : "",
-        vendor: d1.vendor || "",
         tastingNotes: d1.tasting_notes || [],
       };
 
@@ -473,6 +438,8 @@ async function exportFromD1(exportAll = false) {
 }
 
 // ── Helper: Rebuild markdown file from meta + body ──
+// Never the vendor or the cost: they live only in the shop's own records
+// (Adrian, 2026-12-24). Guard: worker/tests/source-lock.test.ts.
 function buildMarkdownFromMeta(meta, body) {
   const lines = ["---"];
 
@@ -499,8 +466,6 @@ function buildMarkdownFromMeta(meta, body) {
   if (meta.origin) lines.push(`origin: ${quote(meta.origin)}`);
   if (meta.grams) lines.push(`grams: ${yamlSafe(meta.grams)}`);
   if (meta.stock) lines.push(`stock: ${yamlSafe(meta.stock)}`);
-  if (meta.cost) lines.push(`cost: ${quote(meta.cost)}`);
-  if (meta.vendor) lines.push(`vendor: ${quote(meta.vendor)}`);
   if (meta.retailPrice) lines.push(`retailPrice: ${quote(meta.retailPrice)}`);
   if (meta.personal === true) lines.push("personal: true");
   if (meta.restockable === true) lines.push("restockable: true");

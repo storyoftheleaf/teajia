@@ -1,4 +1,4 @@
--- Three reviewed Huang Wei source messages each quote 500g. The old importer
+-- Three reviewed V1 source messages each quote 500g. The old importer
 -- stored money/g in the gram denominator. Repair only the exact known bad
 -- values; preserve any subsequent human edits and every original CNY quote.
 UPDATE tea_compass_entries SET price_per_unit_grams = 500

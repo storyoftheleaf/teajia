@@ -121,7 +121,7 @@ function representativeWordBinary(options: { sectorSize?: 512 | 4096; corruptPie
   writeDirectoryEntry(0, 'Root Entry', 5, rootMiniSectorId, 64);
   writeDirectoryEntry(1, 'WordDocument', 2, wordFirstSectorId, 4096, options.wordSizeHigh ?? 0);
 
-  const compressed = 'Supplier Huang Wei\r';
+  const compressed = 'Supplier Hazel Wen\r';
   const unicode = '陈年六堡茶 500g x 2\r';
   const compressedOffset = 1024;
   const unicodeOffset = 1536;
@@ -232,7 +232,7 @@ describe('curate import source normalization', () => {
     ], converters());
 
     expect(result.status).toBe('analyzed');
-    expect(result.text).toContain('Supplier Huang Wei');
+    expect(result.text).toContain('Supplier Hazel Wen');
     expect(result.text!.length).toBeLessThanOrEqual(LEGACY_DOC_MAX_OUTPUT_CHARS);
     expect(result.derived).toMatchObject({ converter: 'legacy-doc-bounded-text', version: '1' });
   });
@@ -246,7 +246,7 @@ describe('curate import source normalization', () => {
     }], converters());
 
     expect(result).toMatchObject({ status: 'analyzed', derived: { converter: 'legacy-doc-bounded-text' } });
-    expect(result.text).toContain('Supplier Huang Wei');
+    expect(result.text).toContain('Supplier Hazel Wen');
     expect(result.text).toContain('陈年六堡茶 500g x 2');
   });
 
@@ -259,7 +259,7 @@ describe('curate import source normalization', () => {
     }], converters());
 
     expect(result).toMatchObject({ status: 'analyzed', error: null });
-    expect(result.text).toBe('Supplier Huang Wei\n陈年六堡茶 500g x 2');
+    expect(result.text).toBe('Supplier Hazel Wen\n陈年六堡茶 500g x 2');
   });
 
   it('ignores an uninitialized stream-size high DWORD in a version-3 Compound File', async () => {
@@ -269,7 +269,7 @@ describe('curate import source normalization', () => {
     }], converters());
 
     expect(result).toMatchObject({ status: 'analyzed', error: null });
-    expect(result.text).toBe('Supplier Huang Wei\n陈年六堡茶 500g x 2');
+    expect(result.text).toBe('Supplier Hazel Wen\n陈年六堡茶 500g x 2');
   });
 
   it('rejects a version-4 Compound File stream outside the bounded 64-bit size range', async () => {
