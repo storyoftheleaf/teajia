@@ -6280,6 +6280,12 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
    five across on a phone, two across beside the large photo on a wider screen. */
 .alcove-page-lead__side { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: var(--space-2); }
 .alcove-page-lead__side > :not(button) { grid-column: 1 / -1; }
+/* With a single image there is no thumbnail to size the row. In WebKit the
+   button can keep its old grid track after rotation, putting its lower edge
+   under Taste. Size the empty next cell like a real thumbnail. */
+.alcove-page-lead .alcove-page-lead__side:has(> .product-photo-add:only-child)::after {
+  content: ""; aspect-ratio: 1;
+}
 .alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
   inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
 }

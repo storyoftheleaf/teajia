@@ -79,6 +79,19 @@ for (const width of [320, 390, 1280]) {
           await expect(add.locator('.product-photo-add__short')).toBeHidden();
           await expect(add).toHaveAccessibleName('Add your photo');
         }
+        if (product.id === 'single-photo-tea' && width === 320) {
+          // WebKit could keep the previous grid row height and route a tap on
+          // the bottom edge of Add your photo to Taste after widening a phone.
+          for (const size of [{ width: 568, height: 320 }, { width: 767, height: 920 }, { width, height: 850 }]) {
+            await page.setViewportSize(size);
+            await add.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await expect.poll(() => add.evaluate(button => {
+              const box = button.getBoundingClientRect();
+              return box.bottom <= button.parentElement!.getBoundingClientRect().bottom + 1
+                && button.contains(document.elementFromPoint(box.left + 3, box.bottom - 3));
+            })).toBe(true);
+          }
+        }
         if (product.id === 'photographed-tea') {
           const lead = page.getByRole('group', { name: 'Product gallery' }).locator('img.alcove-thumb-img').first();
           const strip = page.getByRole('group', { name: 'Photo thumbnails' });
