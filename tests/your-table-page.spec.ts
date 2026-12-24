@@ -329,7 +329,7 @@ test.describe('Your Table as a page, open', () => {
   test('long wrapper codes and full-length options stay inside a narrow question', async ({ page }) => {
     await prepare(page, { width: 320, height: 780 });
     const asked = {
-      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say ' + 'XiniuTangGushu'.repeat(3) + '?',
+      id: 'q1', about: 'Xiniu Tang Gushu · Spring 2008', question: 'Does the wrapper say ' + 'XiniuTangGushu'.repeat(3) + '?',
       why: 'Compare the label with ' + 'XiniuTangGushu'.repeat(4), options: ['帕沙易武'.repeat(6)], answer: null, photo: null,
     };
     await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
@@ -338,6 +338,10 @@ test.describe('Your Table as a page, open', () => {
     await row.getByRole('button', { name: /^Answer:/ }).click();
     await expect(row.getByRole('button', { name: asked.options[0] })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    // The year distinguishes two lots. An owner must see it before choosing an answer.
+    const name = row.getByText(asked.about, { exact: true });
+    await expect(name).toBeVisible();
+    expect(await name.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect(await row.locator('form, form p, form button').evaluateAll(elements =>
       elements.every(element => element.scrollWidth <= element.clientWidth))).toBe(true);
     await noSideScroll(page);

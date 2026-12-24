@@ -223,9 +223,11 @@ function LedgerAskButton({ action, about }: { action: LedgerActionDef; about: st
  * it is on the first line, where on the second, its buttons on the right: a
  * yes-or-no ask shows both, side by side, the yes on the right.
  */
-export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId, below }: {
+export function LedgerAsk({ tile, title, wrapTitle, meta, note, to, amount, actions, testId, below }: {
   tile: React.ReactNode;
   title: string;
+  /** An open question needs the tea’s full name, including a year or lot at the end. */
+  wrapTitle?: boolean;
   meta?: string | null;
   note?: string | null;
   to?: string;
@@ -239,10 +241,11 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   const ordered = yes ? [...actions.filter(action => action !== yes), yes] : [];
   const second = [meta, note, amount].filter(Boolean).join(' · ');
   // Never put cents or an order number behind an ellipsis.
-  const fit = amount ? 'break-words text-balance' : 'truncate';
+  const wrap = 'break-words text-balance';
+  const fit = amount ? wrap : 'truncate';
   const words = (
     <>
-      <span className={`block ${fit} font-display text-ui-16 font-medium leading-snug text-tea-text`}>{title}</span>
+      <span className={`block ${wrapTitle ? wrap : fit} font-display text-ui-16 font-medium leading-snug text-tea-text`}>{title}</span>
       {second && <span className={`block ${fit} font-sans text-ui-12 text-tea-text-sec`}>{second}</span>}
     </>
   );

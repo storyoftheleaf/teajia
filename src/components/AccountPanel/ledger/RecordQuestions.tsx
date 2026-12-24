@@ -76,6 +76,7 @@ export function RecordQuestionAsk({ asked }: { asked: RecordQuestion }) {
       testId="ledger-ask-question"
       tile={<LedgerTile photo={asked.photo} mark={['?']} />}
       title={asked.about}
+      wrapTitle={open}
       meta={asked.answer ? `You said: ${asked.answer}` : open ? null : asked.question}
       actions={[{ label, onClick: () => setOpenId(open ? null : asked.id), primary: label === 'Answer' }]}
       below={<AnswerForm asked={asked} open={open} onSaved={() => setOpenId(null)} />}
