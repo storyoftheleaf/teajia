@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 const [first, second] = MOCK_PRODUCTS.slice(0, 2).map((tea, index) => ({
-  ...tea, vendor: 'Chen Family', type: 'Red', status: 'Draft', stock_grams: 0, stock_verified_at: null, stock_known_at: null, product_name: `Walk tea ${index + 1}`, given_name: `Walk tea ${index + 1}`,
+  ...tea, vendor: 'Chen Family', type: 'Red', status: 'Draft', is_personal: 0, recheck_stock: 0, stock_grams: 0, stock_verified_at: null, stock_known_at: null, product_name: `Walk tea ${index + 1}`, given_name: `Walk tea ${index + 1}`,
 }));
 
 test('the shelf walk reads a count as it is said, saves it with its places and opens the next tea', async ({ page }) => {

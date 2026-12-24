@@ -12,7 +12,8 @@ import { useVoiceRecorder } from '../../../../hooks/useVoiceRecorder';
 import { api } from '../../../../lib/api';
 import { mediaUrl } from '../../../../lib/mediaUrl';
 import { saveRecordedProductNote } from '../../../../lib/recordedTeaNote';
-import { stockPlacesKey } from '../../../../lib/stockPlacesApi';
+import { stockPlacesKey, type StockPlacesSplit } from '../../../../lib/stockPlacesApi';
+import { findTeas } from '../../../../components/shared/teaPick';
 import { useAppStore } from '../../../../lib/store';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { readSpokenCount } from '../../../../../shared/spokenCount';
@@ -22,6 +23,8 @@ import { useAdminBack } from '../../../hooks/useAdminBack';
 import { useProducts } from '../../../hooks/useAdminData';
 import { teaShortCodeOf, useSupplierCodes } from '../../../hooks/useTeaShortCode';
 import { GroupHead } from '../../IndexRow';
+import { stockPickTea } from '../../stockPickTeas';
+import { useSupplierCards } from '../useSupplierCards';
 import { groupStock, isTeaware, onHand, supplierLabel } from '../phone/groupStock';
 import { hasNoAmount, hasNoPhoto, planCount, walkPart, type WalkPart } from './shelfWalk';
 import { useWalkSaves, type WalkPhoto } from './useWalkSaves';
@@ -55,22 +58,31 @@ export function ShelfWalkView() {
   // A counted tea keeps its place in the walk, with what was counted, until the page is left.
   const [counted, setCounted] = useState<ReadonlyMap<string, { part: WalkPart | null; says: string }>>(new Map());
 
+  // So does a tea just photographed: its new picture must not take it off the walk under him.
+  const [pictured, setPictured] = useState<ReadonlyMap<string, WalkPart | null>>(new Map());
+
   const parts = useMemo(() => {
     const out: Record<WalkPart, Product[]> = { teas: [], wares: [], chest: [], photos: [] };
     for (const product of products) {
       const held = counted.get(product.id);
-      const at = held ? held.part : walkPart(product);
+      const at = held ? held.part : pictured.has(product.id) ? pictured.get(product.id)! : walkPart(product);
       if (at) out[at].push(product);
     }
     return out;
-  }, [products, counted]);
+  }, [products, counted, pictured]);
   const groups = useMemo(() => groupStock(parts[part], 'vendor'), [parts, part]);
   const order = useMemo(() => groups.flatMap(group => group.products.map(product => product.id)), [groups]);
   const left = (id: WalkPart) => parts[id].filter(product => !counted.has(product.id) && !(id === 'photos' && saves.photos.get(product.id)?.state === 'saved')).length;
   const codeOf = useCallback((product: Product) => teaShortCodeOf(product, entries, codes), [entries, codes]);
-  const words = search.trim().toLowerCase();
-  const found = useMemo(() => (words ? products.filter(product => product.status !== 'Archived'
-    && [nameOf(product), product.productName, product.chineseName, product.vendor, codeOf(product)].some(value => value?.toLowerCase().includes(words))).slice(0, 40) : []), [products, words, codeOf]);
+  const words = search.trim();
+  const supplierCard = useSupplierCards();
+  const pickable = useMemo(() => products.filter(product => product.status !== 'Archived' && !product.personalOfferSourceId)
+    .map(product => ({ ...stockPickTea(product, supplierCard), code: codeOf(product) })), [products, supplierCard, codeOf]);
+  const found = useMemo(() => {
+    if (!words) return [];
+    const byId = new Map<string, Product>(products.map(product => [product.id, product]));
+    return findTeas(pickable, words).slice(0, 40).map(pick => byId.get(pick.id)!);
+  }, [products, pickable, words]);
 
   const tea = products.find(product => product.id === teaId);
   const at = order.indexOf(teaId);
@@ -89,15 +101,19 @@ export function ShelfWalkView() {
         </header>
         {failed.map(([id, photo]) => (
           <p key={id} role="alert" className="flex flex-wrap items-center justify-between gap-2 py-2 text-ui-13 text-tea-text">
-            <span>The photo of {nameOf(products.find(product => product.id === id) ?? ({ productName: 'a tea' } as Product))} did not save. {photo.why}</span>
-            <Button variant="secondary" size="sm" onClick={() => saves.retryPhoto(id)}>Try again</Button>
+            <span>The photo of {photo.name} did not save. {photo.why}</span>
+            <span className="flex gap-2">
+              <Button variant="secondary" size="sm" onClick={() => saves.retryPhoto(id)}>Try again</Button>
+              <Button variant="quiet" size="sm" onClick={() => saves.discardPhoto(id)}>Discard</Button>
+            </span>
           </p>
         ))}
         {tea ? (
           <TeaInHand key={tea.id} tea={tea} code={codeOf(tea)} here={here} setHere={id => setHere(id, { refine: true })} photo={saves.photos.get(tea.id)}
-            onPhoto={file => saves.addPhoto(tea, file)} onNext={next}
-            onSave={async (plan, onBooks) => {
-              await saves.saveCount(tea, plan, onBooks);
+            onPhoto={file => { setPictured(now => (now.has(tea.id) ? now : new Map(now).set(tea.id, walkPart(tea)))); saves.addPhoto(tea, file); }} onNext={next}
+            placesBefore={saves.placesBefore(tea.id)}
+            onSave={async (plan, onBooks, places) => {
+              await saves.saveCount(tea, plan, onBooks, places);
               setCounted(now => new Map(now).set(tea.id, { part: walkPart(tea), says: plan.says }));
               next();
             }} />
@@ -155,9 +171,10 @@ function WalkRow({ product, code, photo, says, onOpen }: { product: Product; cod
   );
 }
 
-function TeaInHand({ tea, code, here, setHere, photo, onPhoto, onSave, onNext }: {
+function TeaInHand({ tea, code, here, setHere, photo, placesBefore, onPhoto, onSave, onNext }: {
   tea: Product; code: string | null; here: string; setHere: (id: string) => void; photo?: WalkPhoto;
-  onPhoto: (file: File) => void; onSave: (plan: ReturnType<typeof planCount>, onBooks: number) => Promise<void>; onNext: () => void;
+  placesBefore?: StockPlacesSplit['places'];
+  onPhoto: (file: File) => void; onSave: (plan: ReturnType<typeof planCount>, onBooks: number, places: StockPlacesSplit['places']) => Promise<void>; onNext: () => void;
 }) {
   const accountId = useAppStore(state => state.activeAccountId) ?? 'guest';
   const userId = useAppStore(state => state.activeUserId) ?? 'guest';
@@ -167,7 +184,8 @@ function TeaInHand({ tea, code, here, setHere, photo, onPhoto, onSave, onNext }:
   const [error, setError] = useState('');
   const camera = useRef<HTMLInputElement>(null);
   const { editPhoto, photoEditor } = usePhotoEditor({ title: 'Product photo' });
-  const splitQuery = useQuery({ queryKey: stockPlacesKey(tea.id), queryFn: () => api.stockPlaces.forProduct(tea.id) });
+  // Read afresh each time the tea is picked up: a count is worked out from where it is now.
+  const splitQuery = useQuery({ queryKey: stockPlacesKey(tea.id), queryFn: () => api.stockPlaces.forProduct(tea.id), staleTime: 0 });
   const split = splitQuery.data?.stock_places;
   const places = split?.places ?? [];
   const hereId = places.some(place => place.id === here) ? here : places[0]?.id ?? null;
@@ -177,12 +195,12 @@ function TeaInHand({ tea, code, here, setHere, photo, onPhoto, onSave, onNext }:
     if (heardFor !== context) return false;
     setSaid(text.trim()); setError('');
     // More than the count was said: the words stay with the tea as a private note.
-    if (readSpokenCount(text, unit).talk && recording) await saveRecordedProductNote(tea.id, recording);
-    return true;
+    // Until the note is saved the recording is kept (a throw, or false, keeps it).
+    return readSpokenCount(text, unit).talk ? saveRecordedProductNote(tea.id, recording) : true;
   }, context, userId);
 
   const read = said.trim() ? readSpokenCount(said, unit, places) : null;
-  const plan = read?.ok && split ? planCount(split, read.amounts, hereId, unit) : null;
+  const plan = read?.ok && split ? planCount({ places: placesBefore ?? split.places }, read.amounts, hereId, unit) : null;
   const busy = voice.state === 'recording' || voice.state === 'transcribing';
 
   const pick = async (file?: File) => {
@@ -191,9 +209,9 @@ function TeaInHand({ tea, code, here, setHere, photo, onPhoto, onSave, onNext }:
     if (framed) onPhoto(framed);
   };
   const save = async () => {
-    if (!plan || !split || saving) return;
+    if (!plan || !split || saving || splitQuery.isFetching) return;
     setSaving(true); setError('');
-    try { await onSave(plan, split.total); }
+    try { await onSave(plan, split.total, split.places); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'The count did not save. Save again.'); setSaving(false); }
   };
   const picture = photo?.url || (tea.imageUrl ? mediaUrl(tea.imageUrl) : '');
@@ -234,7 +252,7 @@ function TeaInHand({ tea, code, here, setHere, photo, onPhoto, onSave, onNext }:
       {error && <p role="alert" className="text-ui-13 text-tea-text">{error}</p>}
       <div className="flex items-center justify-between gap-3">
         <Button variant="secondary" disabled={saving || busy} onClick={onNext}>{photo && !said ? 'Next' : 'Skip'}</Button>
-        <Button className="btn-words" disabled={!plan || busy} loading={saving} onClick={() => void save()} data-testid="walk-save">Save and next</Button>
+        <Button className="btn-words" disabled={!plan || busy || splitQuery.isFetching} loading={saving} onClick={() => void save()} data-testid="walk-save">Save and next</Button>
       </div>
     </section>
   );

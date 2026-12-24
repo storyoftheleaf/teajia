@@ -24,6 +24,10 @@ const TIMES = new Set(['of', 'at', 'x', '×', 'times', 'by']);
 const NONE = /\b(none|nothing|empty|all gone|sold out|finished|no more)\b/;
 /** What comes after a correction is what was meant: "230, no wait, 240 grams". */
 const CORRECTION = /\b(?:no wait|wait|sorry|actually|i mean|make that|correction)\b/g;
+/** A correction only counts when a number follows it: "sorry, the light is bad" corrects nothing. */
+const CORRECTED = /^[\s,.:;!-]*(?:(?:its|it is|it's|theres|there is|there's|thats|that's|make it)\s+)?(?:\d|(?:zero|one(?! (?:more|thing|moment|second|of)\b)|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|half|none|nothing|a hundred|a thousand|a kilo)\b)/i;
+/** Words that make a number something other than what is there now. */
+const TAKEN = /\b(?:drank|drunk|gave|took|minus|less than|used(?! to\b)|sold(?! out\b))\b/;
 const FILLER = new Set(('a an the and is are was it its this that there theres here ive got i have has we of at in on and to so ok okay um uh about left total all exactly just only now '
   + 'one ones each plus with my right well yes yeah grams tea teas weighs weight amount stock count shelf more another next then').split(' '));
 
@@ -31,11 +35,23 @@ type Token = { word: string; value?: number };
 
 /** Number words and digits become values; everything else stays a word. */
 function tokens(text: string): Token[] {
-  const words = text.toLowerCase().replace(/[’']/g, '').replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/(\d)(?=[a-z×])/g, '$1 ').replace(/\+/g, ' plus ')
+  const words = text.toLowerCase().replace(/[’']/g, '').replace(/(\d),(\d{1,2})(?=\s*(?:kg|kilo))/g, '$1.$2').replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/(\d)(?=[a-z×])/g, '$1 ').replace(/\+/g, ' plus ')
     .replace(/-/g, ' ').replace(/[^\p{L}\p{N}.×\s]/gu, ' ').replace(/\.(?!\d)/g, ' ').split(/\s+/).filter(Boolean);
   const out: Token[] = [];
+  // "one and a half", "one point five": the fraction belongs to the number before it.
+  const push = (word: string, value: number, at: number): number => {
+    let j = at;
+    const digit = words[j + 1] in ONES && ONES[words[j + 1]] < 10 ? String(ONES[words[j + 1]]) : /^\d+$/.test(words[j + 1] ?? '') ? words[j + 1] : null;
+    if (words[j] === 'point' && digit !== null && Number.isInteger(value)) { value = Number(`${value}.${digit}`); j += 2; }
+    else if (words[j] === 'and' && words[j + 1] === 'a' && words[j + 2] === 'half') { value += 0.5; j += 3; }
+    else if (words[j] === 'and' && words[j + 1] === 'half') { value += 0.5; j += 2; }
+    out.push({ word, value });
+    return j;
+  };
   for (let i = 0; i < words.length;) {
-    if (/^\d*\.?\d+$/.test(words[i])) { out.push({ word: words[i], value: Number(words[i]) }); i += 1; continue; }
+    if (/^\d*\.?\d+$/.test(words[i])) { i = push(words[i], Number(words[i]), i + 1); continue; }
+    if (words[i] === 'point' && words[i + 1] in ONES && ONES[words[i + 1]] < 10) { out.push({ word: 'point', value: ONES[words[i + 1]] / 10 }); i += 2; continue; }
+    if (words[i] === 'a' && KILOS.has(words[i + 1])) { out.push({ word: 'a', value: 1 }); i += 1; continue; }
     if (words[i] === 'half' && (KILOS.has(words[i + 1]) || (words[i + 1] === 'a' && KILOS.has(words[i + 2])))) {
       out.push({ word: 'half', value: 0.5 }); i += words[i + 1] === 'a' ? 2 : 1; continue;
     }
@@ -56,7 +72,7 @@ function tokens(text: string): Token[] {
       else break;
       seen = true; j += 1;
     }
-    if (seen) { out.push({ word: words.slice(i, j).join(' '), value: whole + part }); i = j; }
+    if (seen) i = push(words.slice(i, j).join(' '), whole + part, j);
     else { out.push({ word: words[i] }); i += 1; }
   }
   return out;
@@ -75,8 +91,15 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
   const said = text.trim();
   const corrected = [...said.toLowerCase().matchAll(CORRECTION)].pop();
   const after = corrected ? said.slice(corrected.index! + corrected[0].length) : said;
-  const list = tokens(/\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|\w+ty|hundred|thousand)\b/i.test(after) ? after : said);
+  const list = tokens(CORRECTED.test(after) ? after : said);
   const placeOf = new Map(places.flatMap(place => placeWords(place.name).map(word => [word, place.id] as const)));
+  // "None in the shop": beside a place, none is that place's amount.
+  const beside = (at: number, step: 1 | -1) => {
+    let k = at + step;
+    while (list[k] && list[k].value === undefined && FILLER.has(list[k].word)) k += step;
+    return placeOf.has(list[k]?.word ?? '');
+  };
+  list.forEach((token, at) => { if (['none', 'nothing', 'empty'].includes(token.word) && (beside(at, 1) || beside(at, -1))) token.value = 0; });
   const spare = list.filter(token => token.value === undefined && !FILLER.has(token.word) && !GRAMS.has(token.word) && !KILOS.has(token.word)
     && !PIECES.has(token.word) && !placeOf.has(token.word)).length;
   const talk = spare >= 4;
@@ -84,6 +107,7 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
   // Every number that is an amount, where it stands in what was said.
   type Found = { at: number; amount: number; measured: boolean; joined: boolean };
   const found: Found[] = [];
+  let unweighed = false; // "two cakes and 120 grams": what the cakes weigh was never said
   for (let i = 0; i < list.length; i += 1) {
     const value = list[i].value;
     if (value === undefined) continue;
@@ -91,7 +115,16 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
     // "This one is 230": a pointer, not a number.
     if (list[i].word === 'one' && ['this', 'that', 'other', 'next', 'last', 'the', 'which'].includes(list[i - 1]?.word ?? '')) continue;
     const joined = ['and', 'plus'].includes(list[i - 1]?.word ?? '');
+    if (['none', 'nothing', 'empty'].includes(list[i].word)) { found.push({ at: i, amount: 0, measured: true, joined }); continue; }
     if (unit === 'g') {
+      // "250 g x 3", "357 grams times 3": the weight first, then how many.
+      const weighed = GRAMS.has(next) || KILOS.has(next);
+      const sign = i + (weighed ? 2 : 1);
+      const many = list[sign + 1]?.value;
+      if ((weighed || value > 200) && ['x', '×', 'times'].includes(list[sign]?.word ?? '') && many !== undefined && Number.isInteger(many) && many > 0 && many <= 200) {
+        found.push({ at: i, amount: tidy(value * many * (KILOS.has(next) ? 1000 : 1)), measured: weighed, joined });
+        i = sign + 1; continue;
+      }
       // "3 cakes of 357 grams", "2 x 250": as many packs, each that heavy.
       let j = i + 1;
       if (PACKS.has(list[j]?.word)) j += 1;
@@ -106,13 +139,16 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
       }
       if (KILOS.has(next)) {
         // "one kilo two hundred" is 1,200 g.
-        const rest = list[i + 2]?.value;
-        const more = rest !== undefined && rest >= 10 && rest < 1000 ? rest : 0;
-        found.push({ at: i, amount: tidy(value * 1000 + more), measured: true, joined });
-        if (more) i += 2;
+        const joining = list[i + 2]?.word === 'and';
+        const half = joining && (list[i + 3]?.word === 'half' || (list[i + 3]?.word === 'a' && list[i + 4]?.word === 'half'));
+        const k = i + (joining ? 3 : 2);
+        const rest = list[k]?.value;
+        const more = rest !== undefined && rest >= 10 && rest < 1000 && !KILOS.has(list[k + 1]?.word ?? '') && !placeOf.has(list[k + 1]?.word ?? '') && (!joining || GRAMS.has(list[k + 1]?.word ?? '')) ? rest : 0;
+        found.push({ at: i, amount: tidy(value * 1000 + (half ? 500 : more)), measured: true, joined });
+        if (half) i += list[i + 3].word === 'half' ? 3 : 4; else if (more) i = k;
         continue;
       }
-      if (PACKS.has(next)) continue; // "two bags" alone says nothing about weight
+      if (PACKS.has(next)) { if (value > 1 && value <= 200) unweighed = true; continue; } // "two bags" alone says nothing about weight
       found.push({ at: i, amount: value, measured: GRAMS.has(next), joined });
     } else found.push({ at: i, amount: value, measured: PIECES.has(next), joined });
   }
@@ -128,6 +164,11 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
     return { ok: false, reason: unit === 'g' ? 'No weight heard. Say it again, or type the grams.' : 'No number heard. Say it again, or type how many.', talk };
   }
   if (unit === 'unit' && counts.some(one => !Number.isInteger(one.amount))) return { ok: false, reason: 'Pieces are counted in whole numbers.', talk };
+  const again = unit === 'g' ? 'Say only what is there now, or type the grams.' : 'Say only what is there now, or type how many.';
+  if (unweighed) return { ok: false, reason: 'How much does each one weigh? Say it again, or type the grams.', talk };
+  const range = list.some((token, at) => token.word === 'between'
+    || (token.value !== undefined && ['to', 'or'].includes(list[at + 1]?.word ?? '') && list[at + 2]?.value !== undefined));
+  if (range || TAKEN.test(said.toLowerCase().replace(/[’']/g, ''))) return { ok: false, reason: again, talk };
 
   // A place takes the amounts said just before it, or just after when places are said first.
   const mentions = list.flatMap((token, at) => (placeOf.has(token.word) ? [{ at, id: placeOf.get(token.word)! }] : []));
@@ -140,8 +181,8 @@ export function readSpokenCount(text: string, unit: 'g' | 'unit', places: Readon
     totals.set(id, tidy((totals.get(id) ?? 0) + one.amount));
     hits.set(id, (hits.get(id) ?? 0) + 1);
   }
-  // Two bare numbers with nothing joining them could be anything: ask, never add.
-  if (!anyMeasured && counts.some((one, index) => index > 0 && !one.joined) && [...hits.values()].some(count => count > 1)) {
+  // Two numbers for one place with nothing joining them could be anything, a repeat included: ask, never add.
+  if (counts.some((one, index) => index > 0 && !one.joined) && [...hits.values()].some(count => count > 1)) {
     return { ok: false, reason: 'Two numbers heard. Say it again, or type the amount.', talk };
   }
   return { ok: true, amounts: [...totals].map(([placeId, amount]) => ({ placeId, amount })), talk };

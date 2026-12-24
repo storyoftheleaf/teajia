@@ -24,7 +24,23 @@ describe('a count read the way it is said', () => {
     expect(grams('two bags of 250 grams at the shop')).toEqual({ s: 500 });
   });
 
+  it('reads fractions, and the weight said before how many', () => {
+    for (const [text, amount] of [['one and a half kilos', 1500], ['a kilo and a half', 1500], ['a kilo', 1000], ['point five kilos', 500], ['1,5 kg', 1500], ['250g x 3', 750], ['357 grams times 3', 1071]] as const) {
+      expect(grams(text)).toEqual({ here: amount });
+    }
+    expect(grams('230 grams, sorry, one more thing')).toEqual({ here: 230 });
+  });
+
+  it('keeps none at its own place', () => {
+    expect(grams('none in the shop, 140 at the house')).toEqual({ s: 0, h: 140 });
+    expect(grams('230 in the shop and nothing at home')).toEqual({ s: 230, h: 0 });
+  });
+
   it('asks rather than guesses', () => {
+    for (const text of ['two cakes and 120 grams', 'three and a half cakes of 357', '357 g, 3 cakes', 'between 200 and 250', 'I drank 5 grams so 225 left', '230 grams, 230 grams']) {
+      expect(typeof grams(text)).toBe('string');
+    }
+    expect(readSpokenCount('one set of six cups', 'unit').ok).toBe(false);
     expect(grams('This is lovely')).toMatch(/No weight heard/);
     expect(grams('two bags')).toMatch(/No weight heard/);
     expect(grams('230 140')).toMatch(/Two numbers/);

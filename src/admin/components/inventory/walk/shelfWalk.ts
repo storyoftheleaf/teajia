@@ -26,7 +26,8 @@ export function hasNoPhoto(product: Product): boolean {
 /** Which part of the walk a tea belongs to, or null when nothing is asked of it. */
 export function walkPart(product: Product): WalkPart | null {
   const place = teaPlace(product);
-  if (isCurateRow(product.id) || place === 'sample' || product.status === 'Archived') return null;
+  // An offer of someone's private tea is counted on the holding behind it, never here.
+  if (isCurateRow(product.id) || product.personalOfferSourceId || place === 'sample' || product.status === 'Archived') return null;
   if (hasNoAmount(product) || needsCount(product)) return place === 'private' ? 'chest' : isTeaware(product) ? 'wares' : 'teas';
   // Counted already, only its picture is missing. His own cabinet needs none.
   return place !== 'private' && onHand(product) > 0 && hasNoPhoto(product) ? 'photos' : null;
