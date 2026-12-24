@@ -7,8 +7,6 @@ year: Unknown
 origin: "Taiwan"
 grams: 300
 stock: 300
-cost: "2000 NT"
-vendor: "Taiwan Direct"
 restockable: true
 tastingNotes:
   - "tropical fruit"

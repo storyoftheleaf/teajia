@@ -7,8 +7,6 @@ year: Unknown
 origin: "Phoenix Mountain, Guangdong, China"
 grams: 500
 stock: 500
-cost: "600 Yuan"
-vendor: "Wuyi Women"
 restockable: true
 tastingNotes:
   - "honey"

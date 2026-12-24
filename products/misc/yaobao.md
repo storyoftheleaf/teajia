@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 200
 stock: Unknown
-cost: "240 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "sweet floral"

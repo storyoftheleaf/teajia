@@ -8,8 +8,6 @@ year: 1980s
 origin: "Yiwu, Yunnan, China"
 grams: 357
 stock: 700
-cost: "2000 NT"
-vendor: "Edward"
 tastingNotes:
   - "light honey"
   - "floral earth"

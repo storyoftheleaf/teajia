@@ -6,8 +6,6 @@ material: "Jade porcelain"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "198 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

@@ -7,8 +7,6 @@ capacity: 1500
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "51.26 HKD"
-vendor: "HK Platform"
 ---
 
 <!-- No lore yet -->

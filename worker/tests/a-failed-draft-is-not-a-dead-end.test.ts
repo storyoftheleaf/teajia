@@ -36,7 +36,7 @@ async function database() {
   db.sqlite.prepare(`INSERT INTO mcp_tokens (id, account_id, user_id, user_email, label, token_hash, token_prefix, scopes, creator_tier)
     VALUES ('token-draft', ?, ?, 'owner@test.dev', 'draft', ?, ?, '["inventory:read","stock:write"]', 'account_owner')`)
     .run(ACCOUNT, OWNER, await tokenHash(TOKEN), TOKEN.slice(0, 8));
-  db.sqlite.prepare(`INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor-1', ?, 'Huang Wei', '["vendor"]')`).run(ACCOUNT);
+  db.sqlite.prepare(`INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor-1', ?, 'Hazel Wen', '["vendor"]')`).run(ACCOUNT);
   return db;
 }
 
@@ -133,7 +133,7 @@ describe('the manual way through a failed draft', () => {
     const db = await database();
     const importId = await failedDraft(db);
 
-    const preview = await tool(db, 'intake_add_items', { import_id: importId, vendor_name: 'Huang Wei', items: [LINE] });
+    const preview = await tool(db, 'intake_add_items', { import_id: importId, vendor_name: 'Hazel Wen', items: [LINE] });
 
     expect(preview.confirmation_token).toBeTruthy();
     expect(preview.preview.analysis_state).toBe('failed');
@@ -145,7 +145,7 @@ describe('the manual way through a failed draft', () => {
   it('builds the items and their vendor group, then reaches a finalize preview', async () => {
     const db = await database();
     const importId = await failedDraft(db);
-    const preview = await tool(db, 'intake_add_items', { import_id: importId, vendor_name: 'Huang Wei', items: [LINE] });
+    const preview = await tool(db, 'intake_add_items', { import_id: importId, vendor_name: 'Hazel Wen', items: [LINE] });
 
     const added = await tool(db, 'intake_add_items', { import_id: importId, confirm: preview.confirmation_token });
 

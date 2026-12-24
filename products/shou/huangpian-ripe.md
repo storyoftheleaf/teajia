@@ -7,8 +7,6 @@ year: "1990s"
 origin: "Yunnan, China"
 grams: 50
 stock: 50
-cost: "20 CNY"
-vendor: "楚桓茶业"
 tastingNotes: []
 ---
 A ripe puerh (shou) made from huangpian, the older coarse leaves set aside in sorting.

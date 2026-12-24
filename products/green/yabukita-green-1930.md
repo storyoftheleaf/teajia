@@ -7,8 +7,6 @@ year: 1930
 origin: "Japan"
 grams: 300
 stock: 0
-cost: "12000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "aged umami"

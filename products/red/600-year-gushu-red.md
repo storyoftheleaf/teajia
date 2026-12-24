@@ -7,8 +7,6 @@ year: Unknown
 origin: "Lincang, Yunnan, China"
 grams: 500
 stock: Unknown
-cost: "1350 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "dark honey"

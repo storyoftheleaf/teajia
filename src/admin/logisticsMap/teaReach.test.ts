@@ -18,12 +18,12 @@ describe('where a tea can go', () => {
   });
 
   it('names the seller beside a held place, without the trip through Bali', () => {
-    const result = teaReach({ held: [{ name: 'The shop', amount: 300, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Zhang', region: 'china' }, lanes: LANES });
+    const result = teaReach({ held: [{ name: 'The shop', amount: 300, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Cheng', region: 'china' }, lanes: LANES });
     expect(reachTo(result, 'us').map(o => o.kind)).toEqual(['held', 'seller']);
   });
 
   it('adds the seller, straight and through Bali, when the shop holds none there', () => {
-    const result = teaReach({ held: [{ name: 'The shop', amount: 0, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Zhang', region: 'china' }, lanes: LANES });
+    const result = teaReach({ held: [{ name: 'The shop', amount: 0, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Cheng', region: 'china' }, lanes: LANES });
     const au = reachTo(result, 'australia');
     expect(au.map(o => [o.kind, o.lanes.map(l => l.id)])).toEqual([['seller', ['china-australia']], ['via', ['china-bali', 'bali-australia']]]);
     expect(optionLine(au[0])).toContain('smallest order A$100');

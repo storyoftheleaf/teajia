@@ -7,8 +7,6 @@ year: null
 origin: "Yunnan, China"
 grams: 1000
 stock: 1000
-cost: "800 CNY"
-vendor: "Huang Wei"
 tastingNotes:
   - "mineral"
   - "woody"

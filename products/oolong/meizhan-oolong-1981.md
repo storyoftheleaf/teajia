@@ -8,8 +8,6 @@ year: 1981
 origin: "Wuyi Mountains, Fujian, China"
 grams: 0
 stock: 75
-cost: "0 NT"
-vendor: "Edward"
 tastingNotes:
   - "plum blossom"
   - "toasted grain"

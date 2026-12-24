@@ -9,7 +9,7 @@ const tracking = {
     { id: 's2', logistics_company_id: 'c2', logistics_company_name: 'Suitcase', name: 'Suitcase', mode: 'air', basis: 'kg', rate: 0, currency: 'Yuan', active: true },
   ],
   orders: [{
-    purchase_id: 'p1', receipt_id: null, vendor_name: 'Lao Zhang', logistics_company_id: null, logistics_company_name: null,
+    purchase_id: 'p1', receipt_id: null, vendor_name: 'Lao Cheng', logistics_company_id: null, logistics_company_name: null,
     inbound_courier: null, inbound_tracking_number: null, logistics_arrived_at: null,
     lines: [
       { id: 'l1', product_id: 'a', product_name: 'Ripe', unit: 'g', expected_quantity: 2000, received_quantity: 0, cancelled_quantity: 0, available_quantity: 2000, original_cost_amount: 850, original_cost_currency: 'Yuan', image_url: null, source_url: null },
@@ -22,8 +22,8 @@ const build = () => buildMapData({
   tracking,
   shopRate: { rate: 85, currency: 'Yuan' },
   vendors: [
-    { id: 'v17', name: 'Lao Zhang', city: 'Guangzhou, Guangdong', country: 'China', code: 'V17' },
-    { id: 'v8', name: 'Lidia', city: null, country: 'China', code: 'V8' },
+    { id: 'v17', name: 'Lao Cheng', city: 'Guangzhou, Guangdong', country: 'China', code: 'V17' },
+    { id: 'v8', name: 'Linda', city: null, country: 'China', code: 'V8' },
     { id: 'c1', name: 'Suibo Logistics' },
   ],
   bills: [{ leg: 'Shenzhen to Bali by boat', mode: 'sea', total_amount: 3813, currency: 'Yuan', weight_kg: 105.1, transit_days: null, observed_on: '2026-11-06' }],
@@ -55,14 +55,14 @@ describe('logistics map data', () => {
   it('keeps logistics companies off the seller list', () => {
     const d = build();
     const sellers = d.places.flatMap(p => p.sellers ?? []);
-    expect(sellers).toEqual(expect.arrayContaining(['Lao Zhang V17', 'Lidia V8']));
+    expect(sellers).toEqual(expect.arrayContaining(['Lao Cheng V17', 'Linda V8']));
     expect(sellers.some(s => s.startsWith('Suibo'))).toBe(false);
-    expect(d.places.find(p => p.id === 'guangzhou')?.sellers).toEqual(['Lao Zhang V17']);
+    expect(d.places.find(p => p.id === 'guangzhou')?.sellers).toEqual(['Lao Cheng V17']);
   });
 
   it('shows the order still waiting at a seller, weighed by its grams', () => {
     const { parcel } = build();
-    expect(parcel).toMatchObject({ seller: 'Lao Zhang V17', at: 'guangzhou', purchases: 1, kg: 2, usd: 125 });
+    expect(parcel).toMatchObject({ seller: 'Lao Cheng V17', at: 'guangzhou', purchases: 1, kg: 2, usd: 125 });
     expect(parcel?.options).toContain('svc:s1');
   });
 
@@ -98,7 +98,7 @@ describe('logistics map data', () => {
     const d = build();
     expect(d.gaps[0].go).toEqual({ lane: 'china-bali' });
     expect(d.gaps.every(g => 'lane' in g.go)).toBe(true);
-    expect(d.places.find(p => p.id === 'china')?.sellers).toEqual(['Lidia V8']);
-    expect(d.sellerLinks['Lidia V8']).toBe('/admin/vendors/v8');
+    expect(d.places.find(p => p.id === 'china')?.sellers).toEqual(['Linda V8']);
+    expect(d.sellerLinks['Linda V8']).toBe('/admin/vendors/v8');
   });
 });

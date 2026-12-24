@@ -29,7 +29,7 @@ async function quoteWrite(db: SqliteD1, body: any, id?: string) {
   const prepared = await prepareCurateQuoteWrite(db as any, { ...auth, agent: 'Builder' }, body, id);
   db.batch(prepared.statements as any); return getCurateQuote(db as any, auth, prepared.id);
 }
-const quote = () => ({ vendor_id: 'vendor', reference: 'LKY-2026', issued_to: 'Teajia', quote_date: '2026-10-08', validity_days: 90, minimum_order_amount: 2000, currency: 'HKD', payment_terms: 'In advance', lines: [{ id: 'line1', compass_entry_id: 'tea', vendor_item_number: 'PE1', price_amount: 0, price_currency: 'HKD', price_per_unit_grams: 1000, discount_percent: 25, route_quotes: [route] }] });
+const quote = () => ({ vendor_id: 'vendor', reference: 'HTH-2026', issued_to: 'Teajia', quote_date: '2026-10-08', validity_days: 90, minimum_order_amount: 2000, currency: 'HKD', payment_terms: 'In advance', lines: [{ id: 'line1', compass_entry_id: 'tea', vendor_item_number: 'PE1', price_amount: 0, price_currency: 'HKD', price_per_unit_grams: 1000, discount_percent: 25, route_quotes: [route] }] });
 async function intake(db: SqliteD1, name: string, args: any, who = auth) {
   const tool = curateIntakeTools.handlers[name];
   const preview = await tool({ DB: db } as any, who, args) as any;
@@ -50,11 +50,11 @@ describe('structured private sourcing evidence boundaries', () => {
     expect(() => readRouteQuotes([{ ...route, amount: Infinity }])).toThrow();
     expect(() => readRouteQuotes([{ ...route, notes: 'misplaced' }])).toThrow(/no structured field/);
     expect(() => decodeCompassWrite({ route_quotes: [{ ...route, currency: 'unknown' }] }, true)).toThrow(/currency/);
-    expect(() => readVendorStructuredPatch({ contact_people: [{ id: 'kate', name: 'Kate', fax: 'misplaced' }] })).toThrow();
+    expect(() => readVendorStructuredPatch({ contact_people: [{ id: 'kit', name: 'Kit', fax: 'misplaced' }] })).toThrow();
   });
   it.each(['schema','migrations'] as const)('stores repeated contacts, labeled addresses and people on %s without notes', async shape => {
     const db = setup(shape);
-    let profile = await vendorWrite(db, { vendor_code: 'LKY', contact_people: [{ id: 'kate', name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], contacts: [{ id: 'personal-email', channel: 'email', handle: 'kate@example.com', person_id: 'kate' }, { id: 'office-email', channel: 'email', handle: 'info@example.com' }, { channel: 'fax', handle: '+852 123' }, { channel: 'facebook', handle: 'https://facebook.com/vendor' }], addresses: [{ id: 'office', label: 'Office', address: 'Office address', city: 'Hong Kong' }, { id: 'shop', label: 'Shop', address: 'Shop address' }] });
+    let profile = await vendorWrite(db, { vendor_code: 'HTH', contact_people: [{ id: 'kit', name: 'Kit Yau', title: 'Assistant Sales & Marketing Manager' }], contacts: [{ id: 'personal-email', channel: 'email', handle: 'kit@example.com', person_id: 'kit' }, { id: 'office-email', channel: 'email', handle: 'info@example.com' }, { channel: 'fax', handle: '+852 123' }, { channel: 'facebook', handle: 'https://facebook.com/vendor' }], addresses: [{ id: 'office', label: 'Office', address: 'Office address', city: 'Hong Kong' }, { id: 'shop', label: 'Shop', address: 'Shop address' }] });
     expect(profile?.contacts).toHaveLength(4); expect(profile?.addresses).toHaveLength(2);
     profile = await vendorWrite(db, { contacts: [{ channel: 'email', handle: 'third@example.com' }] });
     expect(profile?.contacts).toHaveLength(5);
@@ -68,7 +68,7 @@ describe('structured private sourcing evidence boundaries', () => {
   });
   it('validates person references and account ownership before any writes', async () => {
     const db = setup();
-    await expect(vendorWrite(db, { contacts: [{ channel: 'email', handle: 'kate@example.com', person_id: 'missing' }] })).rejects.toThrow(/missing person/);
+    await expect(vendorWrite(db, { contacts: [{ channel: 'email', handle: 'kit@example.com', person_id: 'missing' }] })).rejects.toThrow(/missing person/);
     await expect(prepareVendorStructuredProfileWrite(db as any, auth, 'foreign-vendor', { vendor_code: 'OTHER' })).rejects.toThrow(/account/);
     await expect(vendorWrite(db, { notes: 'misplaced' })).rejects.toThrow(/no structured/);
   });
@@ -76,7 +76,7 @@ describe('structured private sourcing evidence boundaries', () => {
 describe('a private quote is one header with linked tea snapshots', () => {
   it.each(['schema','migrations'] as const)('round trips quoted terms/route snapshots on %s without applying them to stock', async shape => {
     const db = setup(shape); const saved = await quoteWrite(db, quote());
-    expect(saved).toMatchObject({ reference: 'LKY-2026', issued_to: 'Teajia', minimum_order_amount: 2000, currency: 'HKD', lines: [{ price_amount: 0, discount_percent: 25, route_quotes: [route] }] });
+    expect(saved).toMatchObject({ reference: 'HTH-2026', issued_to: 'Teajia', minimum_order_amount: 2000, currency: 'HKD', lines: [{ price_amount: 0, discount_percent: 25, route_quotes: [route] }] });
     const tea = db.sqlite.prepare("SELECT * FROM tea_compass_entries WHERE id='tea'").get() as any;
     expect(tea.quote_id).toBe(saved!.id); expect(tea.price_amount).toBeNull(); expect(tea.discount_percent).toBeNull();
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM products WHERE account_id=?').get('a')).toMatchObject({ n: 0 });
@@ -84,7 +84,7 @@ describe('a private quote is one header with linked tea snapshots', () => {
     await validateCompassQuoteLink(db as any, 'a', tea);
     await expect(validateCompassQuoteLink(db as any, 'b', { ...tea, account_id: 'b' })).rejects.toThrow();
     const edited = await quoteWrite(db, { issued_to: null }, saved!.id);
-    expect(edited).toMatchObject({ issued_to: null, reference: 'LKY-2026', lines: [{ vendor_item_number: 'PE1' }] });
+    expect(edited).toMatchObject({ issued_to: null, reference: 'HTH-2026', lines: [{ vendor_item_number: 'PE1' }] });
   });
   it('soft removes/reassigns lines and clears prior links without deleting evidence', async () => {
     const db = setup(); const saved = await quoteWrite(db, quote());
@@ -109,7 +109,7 @@ describe('a private quote is one header with linked tea snapshots', () => {
     const preview = await tool({ DB: db } as any, auth, { quote: quote(), agent: 'Builder' }) as any;
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM curate_quotes').get()).toMatchObject({ n: 0 });
     const result = await tool({ DB: db } as any, auth, { confirm: preview.confirmation_token }) as any;
-    expect(result.committed).toBe(true); expect(result.quote.reference).toBe('LKY-2026');
+    expect(result.committed).toBe(true); expect(result.quote.reference).toBe('HTH-2026');
     expect((await tool({ DB: db } as any, auth, { confirm: preview.confirmation_token }) as any).error).toMatch(/confirmation/);
   });
 });
@@ -145,8 +145,8 @@ describe('agent tea fields, visibility and history', () => {
   });
   it('clears vendor contact channels, nullable profile fields and legacy note aliases explicitly', async () => {
     const db = setup();
-    await intake(db, 'curate_save_vendor', { vendor_id: 'vendor', chinese_name: '林奇苑', email: 'one@example.com', phone: '+852123', wechat: 'vendor-handle', vendor_code: 'LKY', storage: 'Hong Kong', addresses: [{ id: 'shop', label: 'Shop', address: 'Address' }] });
-    expect(db.sqlite.prepare("SELECT chinese_name FROM customers WHERE id='vendor'").get()).toMatchObject({ chinese_name: '林奇苑' });
+    await intake(db, 'curate_save_vendor', { vendor_id: 'vendor', chinese_name: '山岚苑', email: 'one@example.com', phone: '+852123', wechat: 'vendor-handle', vendor_code: 'HTH', storage: 'Hong Kong', addresses: [{ id: 'shop', label: 'Shop', address: 'Address' }] });
+    expect(db.sqlite.prepare("SELECT chinese_name FROM customers WHERE id='vendor'").get()).toMatchObject({ chinese_name: '山岚苑' });
     db.sqlite.prepare("UPDATE customers SET notes='Old factual note' WHERE id='vendor'").run();
     await intake(db, 'curate_save_vendor', { vendor_id: 'vendor', clear: ['chinese_name','email','note','storage','vendor_code','addresses'] });
     const profile = await readVendorStructuredProfile(db as any, auth, 'vendor');

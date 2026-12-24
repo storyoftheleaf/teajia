@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 50
 stock: Unknown
-cost: "200 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "honey"

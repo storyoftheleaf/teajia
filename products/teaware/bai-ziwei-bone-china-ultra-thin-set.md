@@ -6,8 +6,6 @@ material: "Bone china"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "116.95 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Bone china is the thinnest, most translucent ceramic material available.

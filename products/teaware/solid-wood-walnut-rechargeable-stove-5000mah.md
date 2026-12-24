@@ -6,8 +6,6 @@ material: "Walnut wood"
 teawareCategory: accessory
 grams: 2
 stock: 2
-cost: "229 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

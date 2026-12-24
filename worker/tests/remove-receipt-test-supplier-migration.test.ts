@@ -34,7 +34,7 @@ function seed() {
   add(POS[0], TEAS[0], TEST, 'Source closure 2cokwdqk9f · TEST ONLY', true);
   add(POS[1], TEAS[1], TEST, 'Receipt Retry Verification 192025 · TEST ONLY', true);
   add(POS[2], TEAS[2], TEST, 'Receipt Retry Verification 181615 · TEST ONLY', false);
-  add('real-po', 'real-tea', 'Lao Zhang', 'Real tea', true);
+  add('real-po', 'real-tea', 'Lao Cheng', 'Real tea', true);
   return db;
 }
 

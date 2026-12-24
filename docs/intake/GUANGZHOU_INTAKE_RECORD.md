@@ -56,20 +56,16 @@ Mood/Experience = human only (left empty for Adrian).
   called da ye in Malaysia. Re: our two HK-aged — frame as BENEFICIAL proper
   humid aging (complexity, depth, transformation). NEVER moldy.
 
-## One-hook-per-tea (Opus strategy) + per-gram cost
-| Tea | 钱/100g | Hook |
-|---|---|---|
-| 小篓 small-basket liu bao | ¥400 | small format; **HK-AGED** (beneficial humid aging) |
-| 原度生 yuandu sheng (80s) | ¥360 | the age; **HK-AGED** (beneficial humid aging) |
-| 马来回流 Malaysian-returned | ¥160 | the journey (Malaysia→Guangzhou) |
-| 三鹤 San He | ¥76.7 | the mark (Wuzhou factory, 1953, clean ferment) |
-| 大篓 large-basket liu bao | ¥70 | the basket (bamboo-aging craft) |
-| 熟普散茶 ripe puerh loose | ¥40 | the format (loose, not cake) |
-| 黄片熟 huangpian ripe | ¥40 | the leaf grade (huangpian/older leaves) |
-
-## Image deliverables
-/root/.hermes/profiles/teajia/images/receipt_1_No0000368.jpg (广易, R1),
-receipt_2_No0000365.jpg (楚桓, R2). Rotated + crops saved alongside.
+## One-hook-per-tea (Opus strategy)
+| Tea | Hook |
+|---|---|
+| 小篓 small-basket liu bao | small format; **HK-AGED** (beneficial humid aging) |
+| 原度生 yuandu sheng (80s) | the age; **HK-AGED** (beneficial humid aging) |
+| 马来回流 Malaysian-returned | the journey (Malaysia→Guangzhou) |
+| 三鹤 San He | the mark (Wuzhou factory, 1953, clean ferment) |
+| 大篓 large-basket liu bao | the basket (bamboo-aging craft) |
+| 熟普散茶 ripe puerh loose | the format (loose, not cake) |
+| 黄片熟 huangpian ripe | the leaf grade (huangpian/older leaves) |
 
 ## Status
 Repo files + index pushed to GitHub main (commit cc436bc8, rebased onto 6 remote

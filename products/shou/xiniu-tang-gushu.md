@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yiwu, Yunnan, China"
 grams: 357
 stock: 357
-cost: "320 Yuan"
-vendor: "Kunming Xiongda"
 restockable: true
 teaser: ""
 tastingNotes:

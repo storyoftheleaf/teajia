@@ -7,8 +7,6 @@ year: null
 origin: "Northern Vietnam, on the Yunnan border"
 grams: 2000
 stock: 2000
-cost: "1120 CNY"
-vendor: "Huang Wei"
 tastingNotes:
   - "mineral"
   - "woody"

@@ -208,7 +208,7 @@ describe('requests from people', () => {
 describe('low stock leads back to the supplier', () => {
   it('names the supplier card and the newest quote for a tea that came in through Curate', async () => {
     const db = await makeDb();
-    db.sqlite.prepare(`INSERT INTO customers (id, account_id, name) VALUES ('ven-1', ?, 'Master Bo')`).run(SHOP);
+    db.sqlite.prepare(`INSERT INTO customers (id, account_id, name) VALUES ('ven-1', ?, 'Maple Bay')`).run(SHOP);
     db.sqlite.prepare(`INSERT INTO tea_compass_entries (id, account_id, name, vendor_id) VALUES ('ce-1', ?, 'Gushu Red', 'ven-1')`).run(SHOP);
     db.sqlite.prepare(`INSERT INTO curate_quotes (id, account_id, vendor_id, created_by_user_id, updated_at) VALUES ('q-1', ?, 'ven-1', 'adrian', '2026-11-20')`).run(SHOP);
     db.sqlite.prepare(`INSERT INTO curate_quote_lines (id, account_id, quote_id, compass_entry_id, price_amount, price_currency, price_per_unit_grams) VALUES ('ql-1', ?, 'q-1', 'ce-1', 900, 'Yuan', 357)`).run(SHOP);
@@ -216,7 +216,7 @@ describe('low stock leads back to the supplier', () => {
     seedTea(db, 'plain', 10, { threshold: 50 });
     const low = await call(db, 'list_low_stock');
     const gushu = low.items.find((i: any) => i.id === 'gushu');
-    expect(gushu.reorder).toMatchObject({ vendor_id: 'ven-1', vendor_name: 'Master Bo', last_quote: { quote_id: 'q-1', price_amount: 900, price_currency: 'Yuan' } });
+    expect(gushu.reorder).toMatchObject({ vendor_id: 'ven-1', vendor_name: 'Maple Bay', last_quote: { quote_id: 'q-1', price_amount: 900, price_currency: 'Yuan' } });
     expect(low.items.find((i: any) => i.id === 'plain').reorder).toBeNull();
   });
 });

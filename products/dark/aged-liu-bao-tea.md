@@ -7,8 +7,6 @@ year: null
 origin: "Guangxi, China"
 grams: 500
 stock: 500
-cost: "380 CNY"
-vendor: "Huang Wei"
 tastingNotes:
   - "earthy"
   - "woody"

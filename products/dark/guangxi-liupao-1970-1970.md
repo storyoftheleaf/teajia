@@ -7,8 +7,6 @@ year: 1970
 origin: "Guangxi, China"
 grams: 300
 stock: 200
-cost: "8000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "deep betel nut"

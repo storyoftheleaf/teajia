@@ -7,8 +7,6 @@ year: Unknown
 origin: "China"
 grams: 75
 stock: Unknown
-cost: "2800 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "extraordinary depth"

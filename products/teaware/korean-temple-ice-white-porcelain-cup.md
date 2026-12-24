@@ -6,8 +6,6 @@ material: "White porcelain"
 teawareCategory: cup
 grams: 2
 stock: 2
-cost: "45.8 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Korean temple tea culture carries a Zen Buddhist influence distinct from Chinese or Japanese traditions.

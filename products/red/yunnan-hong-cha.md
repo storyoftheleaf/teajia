@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 100
 stock: Unknown
-cost: "100 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "malt"

@@ -6,8 +6,6 @@ material: "Copper"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "112.4 HKD"
-vendor: "HK Platform"
 ---
 
 Copper kettles have been used in Chinese tea culture for centuries.

@@ -8,8 +8,6 @@ year: 2006
 origin: "Anhua, Hunan, China"
 grams: 1700
 stock: 1600
-cost: "2500 NT"
-vendor: "Edward"
 tastingNotes:
   - "aged wood"
   - "pine mushroom"

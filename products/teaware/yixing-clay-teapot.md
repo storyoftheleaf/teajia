@@ -6,8 +6,6 @@ material: "Yixing clay"
 teawareCategory: pot
 grams: 5
 stock: 5
-cost: "700 Yuan"
-vendor: "Direct"
 restockable: true
 ---
 

@@ -50,14 +50,14 @@ ask him only for what is left. One read-back, one yes.
 
 **His example**, said to GrokBot:
 
-> "I have this 2008 cooked puer I just got from Yee On Tea. A hundred dollars
+> "I have this 2008 cooked puer I just got from Yew Lane Tea. A hundred dollars
 > per hundred grams. Smoky, calming, slightly dry. I'm interested in buying it.
 > Call it Deep Forest. It ships by boat to my Bali warehouse."
 
 | He said | It goes to | Tool and field |
 |---|---|---|
 | "2008 cooked puer" | The tea: type and year | `curate_add_tea` `type: "Shou"`, `year: "2008"` (cooked = shou, raw = sheng) |
-| "from Yee On Tea" | Who sold it | `vendor_name`. Then `curate_get_vendor` to read what the shop already knows about them |
+| "from Yew Lane Tea" | Who sold it | `vendor_name`. Then `curate_get_vendor` to read what the shop already knows about them |
 | "a hundred dollars per hundred grams" | The price as quoted | `price: {amount: 100, currency: ?, per_grams: 100}`. Which dollars? Yee On is in Hong Kong, so HKD. Read it back |
 | "smoky, calming, slightly dry" | Tasting | `tasting: {flavor: ["smoky"], feeling: ["calming"], finish: ["finish-dry"]}` |
 | the same words | The public description | `description`: two or three sentences in the shop's voice, built on his words and the storage |
@@ -70,7 +70,7 @@ ask him only for what is left. One read-back, one yes.
 
 - **The vendor's habits.** `curate_get_vendor` returns what the shop knows: the
   currency they quote in, how they store tea, where they ship from, the route
-  home, their story. A Yee On tea is Hong Kong stored, priced in HKD, and goes
+  home, their story. A Yew Lane tea is Hong Kong stored, priced in HKD, and goes
   courier to Guangzhou then boat to Bali. Use it.
 - **A vendor the shop does not know.** Research them online (their shop, their
   history, where they are), then `curate_save_vendor` with `price_currency`,
@@ -294,7 +294,7 @@ pass `bought` on `curate_add_tea` or `curate_update_tea` rather than losing it:
 
 ```json
 {"tool": "curate_add_tea", "args": {
-  "name": "Yiwu Gushu", "vendor_name": "Huang Wei", "type": "Sheng",
+  "name": "Yiwu Gushu", "vendor_name": "Hazel Wen", "type": "Sheng",
   "bought": {"quantity": {"amount": 2, "unit": "kg"}, "state": "in_transit"},
   "agent": "GrokBot"
 }}

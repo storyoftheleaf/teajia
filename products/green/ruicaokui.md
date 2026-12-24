@@ -7,8 +7,6 @@ year: Unknown
 origin: "Anhui, China"
 grams: 100
 stock: Unknown
-cost: "450 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "chestnut"

@@ -6,8 +6,6 @@ material: "Wood"
 teawareCategory: tray
 grams: 3
 stock: 3
-cost: "28 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

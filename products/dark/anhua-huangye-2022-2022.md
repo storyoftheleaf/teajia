@@ -7,8 +7,6 @@ year: 2022
 origin: "Anhua, Hunan, China"
 grams: Unknown
 stock: Unknown
-cost: "660 RMB"
-vendor: "Luxi Master"
 restockable: true
 tastingNotes:
   - "earthy wood"

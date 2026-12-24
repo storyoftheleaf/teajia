@@ -7,8 +7,6 @@ year: 2024
 origin: "Wuyi Mountains, Fujian, China"
 grams: Unknown
 stock: Unknown
-cost: "1000 RMB"
-vendor: "Wuyi Women"
 restockable: true
 tastingNotes:
   - "bright plum blossom"

@@ -8,8 +8,6 @@ year: 1980
 origin: "Yunnan, China"
 grams: 600
 stock: 500
-cost: "6000 NT"
-vendor: "Edward"
 tastingNotes:
   - "aged camphor"
   - "dried longan"

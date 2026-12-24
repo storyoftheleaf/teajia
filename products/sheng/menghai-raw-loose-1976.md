@@ -7,8 +7,6 @@ year: 1976
 origin: "Menghai, Yunnan, China"
 grams: 300
 stock: 0
-cost: "7500 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "aged camphor"

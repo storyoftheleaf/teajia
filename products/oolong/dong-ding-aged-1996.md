@@ -8,8 +8,6 @@ year: 1996
 origin: "Lugu, Nantou, Taiwan"
 grams: 300
 stock: 200
-cost: "3000 NT"
-vendor: "Dong Tai"
 tastingNotes:
   - "charcoal sweetness"
   - "ripe plum"

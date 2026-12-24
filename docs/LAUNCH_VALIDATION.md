@@ -43,7 +43,7 @@ Select the checks that support the release or operating claim being made. The se
 
 ## Curate inventory data review
 
-- [ ] **Verify the live Curate owner and backfill preview.** Confirm the MCP user/account matches Adrian's app; run the [read-only review](CURATE_INVENTORY_REVIEW.md) and approve missing shelf samples, including the three handoff XWT received assertions, before confirming writes. Review empty unnamed sets and repeated portions separately; do not delete them automatically.
+- [ ] **Verify the live Curate owner and backfill preview.** Confirm the MCP user/account matches Adrian's app; run the [read-only review](CURATE_INVENTORY_REVIEW.md) and approve missing shelf samples, including the three handoff V30 received assertions, before confirming writes. Review empty unnamed sets and repeated portions separately; do not delete them automatically.
 - [ ] **Decide freight allocation.** Choose weight or purchase-value allocation, how air/sea costs apply, and whether a proposed per-tea rate replaces the shop freight setting. Recorded shipment costs do not change shelf pricing until this decision is implemented and reviewed.
 
 ## Curate release and integration evidence — 2026-10-09

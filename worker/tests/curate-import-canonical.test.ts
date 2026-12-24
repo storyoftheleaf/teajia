@@ -37,7 +37,7 @@ const reviewedRecord = () => normalizeCanonicalImportRecord({
   totalUnits: null,
   disposition: 'received',
   inventoryPurpose: 'working',
-  vendorResolution: { kind: 'existing', vendorId: 'vendor-a', vendorName: ' Huang Wei ' },
+  vendorResolution: { kind: 'existing', vendorId: 'vendor-a', vendorName: ' Hazel Wen ' },
   identityResolution: { kind: 'new' },
   holdingResolution: { kind: 'new' },
 });
@@ -80,7 +80,7 @@ describe('canonical Curate import record', () => {
       totalUnits: null,
       disposition: 'received',
       inventoryPurpose: 'working',
-      vendorResolution: { kind: 'existing', vendorId: 'vendor-a', vendorName: 'Huang Wei' },
+      vendorResolution: { kind: 'existing', vendorId: 'vendor-a', vendorName: 'Hazel Wen' },
       identityResolution: { kind: 'new' },
       holdingResolution: { kind: 'new' },
     });
@@ -110,7 +110,7 @@ describe('canonical Curate import record', () => {
       description: 'Aged Liu Bao tea listed by the supplier.',
       notes: '陈年六堡茶380元/500克 x1=380元',
       vendor_id: 'vendor-a',
-      vendor_name: 'Huang Wei',
+      vendor_name: 'Hazel Wen',
       price_amount: '380',
       price_currency: 'CNY',
       price_per_unit_grams: 500,
@@ -167,7 +167,7 @@ describe('canonical Curate import record', () => {
       origin_region: 'Guangxi',
       description: 'Aged Liu Bao tea listed by the supplier.',
       vendor_id: 'vendor-a',
-      vendor: 'Huang Wei',
+      vendor: 'Hazel Wen',
       inventory_purpose: 'working',
     });
   });
@@ -400,8 +400,8 @@ describe('canonical Curate import record', () => {
 
   it('fails a malformed explicit existing-vendor resolution closed', () => {
     expect(normalizeCanonicalImportRecord({
-      vendorResolution: { kind: 'existing', vendorName: 'Huang Wei' },
-    }).vendorResolution).toEqual({ kind: 'unresolved', vendorName: 'Huang Wei' });
+      vendorResolution: { kind: 'existing', vendorName: 'Hazel Wen' },
+    }).vendorResolution).toEqual({ kind: 'unresolved', vendorName: 'Hazel Wen' });
   });
 
   it('accepts only Teajia-supported ISO 4217 currencies and known source aliases', () => {

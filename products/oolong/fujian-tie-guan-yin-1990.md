@@ -8,8 +8,6 @@ year: 1990
 origin: "Anxi, Fujian, China"
 grams: 270
 stock: 120
-cost: "3000 NT"
-vendor: "Edward"
 tastingNotes:
   - "roasted honey"
   - "dried longan"

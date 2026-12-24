@@ -7,8 +7,6 @@ year: 1930
 origin: "Yunnan, China"
 grams: 75
 stock: 70
-cost: "6600 NT"
-vendor: "Stop By"
 tastingNotes:
   - "ancient sweetness"
   - "faint wood"

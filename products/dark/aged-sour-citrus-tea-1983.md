@@ -7,8 +7,6 @@ year: 1983
 origin: "Taiwan"
 grams: 300
 stock: 0
-cost: "5000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "aged citrus peel"

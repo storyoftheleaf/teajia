@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: Unknown
 stock: Unknown
-cost: "3800 RMB"
-vendor: "Wuyi Women"
 restockable: true
 tastingNotes:
   - "dark honey"

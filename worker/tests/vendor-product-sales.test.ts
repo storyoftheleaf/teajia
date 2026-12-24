@@ -15,7 +15,7 @@ for (const schema of ['migrations', true] as const) {
     seedIdentity(db, { userId: 'owner', accountId: 'shop' });
     seedIdentity(db, { userId: 'other', accountId: 'elsewhere' });
     const run = (sql: string) => db.sqlite.prepare(sql).run();
-    run(`INSERT INTO customers (id, account_id, name, tags, type) VALUES ('bo', 'shop', 'Master Bo', '["vendor"]', 'customer')`);
+    run(`INSERT INTO customers (id, account_id, name, tags, type) VALUES ('bo', 'shop', 'Maple Bay', '["vendor"]', 'customer')`);
     run(`INSERT INTO customers (id, account_id, name, tags, type) VALUES ('mei', 'shop', 'Mei', '[]', 'customer')`);
     run(`INSERT INTO products (id, account_id, product_name, type, vendor_id) VALUES ('bo-tea', 'shop', 'Bo Gushu', 'Puer', 'bo')`);
     run(`INSERT INTO products (id, account_id, product_name, type, vendor_id) VALUES ('other-tea', 'shop', 'Other', 'Puer', 'someone')`);

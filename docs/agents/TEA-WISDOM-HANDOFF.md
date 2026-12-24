@@ -17,7 +17,7 @@ Models (Adrian kept this split on 2026-11-27): Sonnet researches and writes Wisd
 - 85 Wisdom Base pages: 66 public, 7 reference topics kept as drafts by rule (the four factories, Hengfengyuan, the Menghai route, the Xishuangbanna list, Yunnan mountain names), 12 thin drafts held for more research.
 - Batch 1 and 2 (45 pages and new Yiwu and Menghai place sections) were researched by Sonnet, one agent per page. Adrian asked Claude to decide the review, so Claude approved 187 sections where the research met the bar (5+ places, 3 agreeing); the ledger says so on each.
 - Palace Grade (`gong-ting`) is public (PR storyoftheleaf/teajia#585). Its claims apply only to form Loose.
-- The three Huang Wei invoice teas have approved entries. Menghai Tender-Bud Palace is Loose in the shop; the 1980s Guogai Bing has no direct mountain origin (Adrian: a medicinal-flavoured cake), so its origin stays blank.
+- The three V1 invoice teas have approved entries. Menghai Tender-Bud Palace is Loose in the shop; the 1980s Guogai Bing has no direct mountain origin (Adrian: a medicinal-flavoured cake), so its origin stays blank.
 - Records fixed to the sources: Lishan's region is Taichung and Alishan's is Chiayi (record names kept so their ids and links stay the same); Gong Jin is a selling name, not a grade, maker not established; Zhong Cha Pai is eight zhong around a central cha; the bare word "Menghai" is no longer a Menghai Tea Factory match word.
 - Research notes for every page: project files `tea-wisdom/research/<id>.md`.
 

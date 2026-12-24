@@ -25,9 +25,9 @@ function arrival(db: SqliteD1, key = 'curate:bought:entry:1') {
 }
 function order(db: SqliteD1) {
   db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, status, stock_grams, inventory_purpose, source_compass_entry_id, cost_amount, is_public) VALUES ('tea', ?, 'Sheng Puer', 'Yiwu', 'Draft', 0, 'working', 'entry', NULL, 0)`).run(ACCOUNT);
-  db.sqlite.prepare(`INSERT INTO inventory_receipts (id, account_id, state, vendor_name, source_kind, source_ref, created_by_user_id, idempotency_key, request_fingerprint) VALUES ('po_1', ?, 'ordered', 'Lao Zhang', 'purchase_order', '1', 'owner', 'purchase:1', '[]')`).run(ACCOUNT);
+  db.sqlite.prepare(`INSERT INTO inventory_receipts (id, account_id, state, vendor_name, source_kind, source_ref, created_by_user_id, idempotency_key, request_fingerprint) VALUES ('po_1', ?, 'ordered', 'Lao Cheng', 'purchase_order', '1', 'owner', 'purchase:1', '[]')`).run(ACCOUNT);
   db.sqlite.prepare(`INSERT INTO inventory_receipt_lines (id, receipt_id, account_id, product_id, expected_quantity, unit, intended_purpose, source_kind, original_cost_amount, original_cost_currency) VALUES ('line', 'po_1', ?, 'tea', 1000, 'g', 'working', 'purchase_order', 400, 'Yuan')`).run(ACCOUNT);
-  db.sqlite.prepare(`INSERT INTO purchase_orders (id, account_id, vendor_name, items_json, status, receipt_id, created_at, updated_at) VALUES ('1', ?, 'Lao Zhang', '[]', 'ordered', 'po_1', datetime('now'), datetime('now'))`).run(ACCOUNT);
+  db.sqlite.prepare(`INSERT INTO purchase_orders (id, account_id, vendor_name, items_json, status, receipt_id, created_at, updated_at) VALUES ('1', ?, 'Lao Cheng', '[]', 'ordered', 'po_1', datetime('now'), datetime('now'))`).run(ACCOUNT);
 }
 async function call(db: SqliteD1, method: string, path: string, body?: unknown) {
   const token = await signedToken(SECRET, { sub: 'owner', email: 'owner@test.dev', active_account_id: ACCOUNT });
@@ -190,7 +190,7 @@ describe('a tea is put on the way by hand', () => {
   it('orders a Tea chest tea again, and it lands back in the Tea chest', async () => {
     const db = shop(); order(db);
     db.sqlite.prepare("UPDATE products SET source_compass_entry_id = NULL, inventory_purpose = 'personal', is_personal = 1, stock_grams = 100").run();
-    const placed = await call(db, 'POST', '/api/purchase-orders', { vendor_name: 'Lao Zhang', status: 'shipped', idempotency_key: 'way:tap', items_json: JSON.stringify([{ product_id: 'tea', product_name: 'Yiwu', quantity: 300, quantity_grams: 300, unit: 'g' }]) });
+    const placed = await call(db, 'POST', '/api/purchase-orders', { vendor_name: 'Lao Cheng', status: 'shipped', idempotency_key: 'way:tap', items_json: JSON.stringify([{ product_id: 'tea', product_name: 'Yiwu', quantity: 300, quantity_grams: 300, unit: 'g' }]) });
     expect(placed.status).toBe(201);
     expect(placed.body.receipt_id).toBeTruthy();
     const line = one(db, `SELECT id, intended_purpose FROM inventory_receipt_lines WHERE receipt_id = '${placed.body.receipt_id}'`);

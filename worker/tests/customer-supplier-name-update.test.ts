@@ -58,11 +58,11 @@ describe('supplier corrections through the generic contact editor', () => {
     for (const supplier of [
       { tags: ['vendor'] }, { type: 'supplier' }, { type: 'vendor' }, { relationship_kinds: ['vendor'] },
     ]) {
-      const created = await call('', { ...supplier, name: '  Chu   Huan Tea ', chinese_name: '楚桓茶业' }, 'owner', 'shop', 'POST');
+      const created = await call('', { ...supplier, name: '  Chu   Huan Tea ', chinese_name: '春焕茶业' }, 'owner', 'shop', 'POST');
       expect(created.status, await created.clone().text()).toBe(201);
       const { id } = await created.json() as { id: string };
       expect(read('customers', 'name', id)).toBe('Chu Huan Tea');
-      expect(read('customers', 'chinese_name', id)).toBe('楚桓茶业');
+      expect(read('customers', 'chinese_name', id)).toBe('春焕茶业');
     }
     const ordinary = await call('', { name: '李女士', chinese_name: '李女士', type: 'customer', tags: ['friend'] }, 'owner', 'shop', 'POST');
     expect(ordinary.status).toBe(201);
@@ -79,14 +79,14 @@ describe('supplier corrections through the generic contact editor', () => {
       { tags: ['vendor'] }, { tags: 'vendor' }, { type: 'supplier' }, { type: 'vendor' },
       { relationship_kinds: ['vendor'] }, { relationship_kinds: '["vendor"]' },
     ]) {
-      for (const name of ['广易茶文化', '广易 Guang Yi Tea Culture']) {
-        const refused = await call('', { ...supplier, name, chinese_name: '广易茶文化' }, 'owner', 'shop', 'POST');
+      for (const name of ['光怡茶文化', '光怡 Guang Yi Tea Culture']) {
+        const refused = await call('', { ...supplier, name, chinese_name: '光怡茶文化' }, 'owner', 'shop', 'POST');
         expect(refused.status).toBe(400);
         expect(await refused.json()).toMatchObject({ code: 'english_name_required' });
       }
     }
     expect((db.sqlite.prepare('SELECT total_changes() AS n').get() as { n: number }).n).toBe(before);
-    const forbidden = await call('', { name: '广易茶文化', tags: ['vendor'] }, 'seller', 'shop', 'POST');
+    const forbidden = await call('', { name: '光怡茶文化', tags: ['vendor'] }, 'seller', 'shop', 'POST');
     expect(forbidden.status).toBe(403);
     expect(await forbidden.json()).toMatchObject({ code: 'insufficient_bundle', details: { required_bundle: 'gather' } });
     expect((db.sqlite.prepare('SELECT total_changes() AS n').get() as { n: number }).n).toBe(before);
@@ -94,18 +94,18 @@ describe('supplier corrections through the generic contact editor', () => {
 
   it('renames the contact, both teas, listings, Curate and operational records with the shared correction', async () => {
     const { db, call, read } = fixture();
-    const response = await call('supplier', { name: '  Huang   Wei ', notes: 'Corrected contact', phone: '+86 123' });
+    const response = await call('supplier', { name: '  Hazel   Wen ', notes: 'Corrected contact', phone: '+86 123' });
     expect(response.status, await response.clone().text()).toBe(200);
-    expect(read('customers', 'name', 'supplier')).toBe('Huang Wei');
+    expect(read('customers', 'name', 'supplier')).toBe('Hazel Wen');
     expect(read('customers', 'notes', 'supplier')).toBe('Corrected contact');
     expect(read('customers', 'phone', 'supplier')).toBe('+86 123');
-    for (const id of ['tea-one', 'tea-two', 'tea-text']) expect(read('products', 'vendor', id)).toBe('Huang Wei');
-    expect(read('product_listings', 'vendor', 'list_tea-one')).toBe('Huang Wei');
-    for (const id of ['curate-linked', 'curate-text']) expect(read('tea_compass_entries', 'vendor_name', id)).toBe('Huang Wei');
+    for (const id of ['tea-one', 'tea-two', 'tea-text']) expect(read('products', 'vendor', id)).toBe('Hazel Wen');
+    expect(read('product_listings', 'vendor', 'list_tea-one')).toBe('Hazel Wen');
+    for (const id of ['curate-linked', 'curate-text']) expect(read('tea_compass_entries', 'vendor_name', id)).toBe('Hazel Wen');
     for (const [table, column, id] of [
       ['purchase_orders', 'vendor_name', 'order'], ['batches', 'vendor', 'intake'],
       ['curate_visits', 'vendor_name', 'visit'], ['inventory_receipts', 'vendor_name', 'receipt'],
-    ]) expect(read(table, column, id)).toBe('Huang Wei');
+    ]) expect(read(table, column, id)).toBe('Hazel Wen');
     expect(read('products', 'vendor', 'tea-other')).toBe('Huang Wie');
     expect(read('products', 'vendor', 'tea-rival')).toBe('Huang Wie');
     expect(read('customers', 'name', 'foreign')).toBe('Huang Wie');
@@ -115,47 +115,47 @@ describe('supplier corrections through the generic contact editor', () => {
 
   it('keeps Chinese in its own editable field and refuses Chinese main names before any contact or tea write', async () => {
     const { db, call, read } = fixture();
-    expect((await call('supplier', { chinese_name: '黄维' })).status).toBe(200);
-    expect(read('customers', 'chinese_name', 'supplier')).toBe('黄维');
+    expect((await call('supplier', { chinese_name: '文真' })).status).toBe(200);
+    expect(read('customers', 'chinese_name', 'supplier')).toBe('文真');
     const changes = (db.sqlite.prepare('SELECT total_changes() AS n').get() as { n: number }).n;
-    for (const name of ['黄维', '黄维 Huang Wei', 'Huang Wei 黄维']) {
+    for (const name of ['文真', '文真 Hazel Wen', 'Hazel Wen 文真']) {
       const refused = await call('supplier', { name, chinese_name: 'Must not overwrite', phone: 'must-not-save' });
       expect(refused.status).toBe(400);
       expect(await refused.json()).toMatchObject({ code: 'english_name_required' });
     }
     expect((db.sqlite.prepare('SELECT total_changes() AS n').get() as { n: number }).n).toBe(changes);
-    expect(read('customers', 'chinese_name', 'supplier')).toBe('黄维');
+    expect(read('customers', 'chinese_name', 'supplier')).toBe('文真');
     expect(read('customers', 'name', 'supplier')).toBe('Huang Wie');
     expect(read('products', 'vendor', 'tea-one')).toBe('Huang Wie');
-    expect((await call('supplier', { name: 'Huang Wei', chinese_name: '黄伟' })).status).toBe(200);
-    expect(read('customers', 'name', 'supplier')).toBe('Huang Wei');
-    expect(read('customers', 'chinese_name', 'supplier')).toBe('黄伟');
-    expect(read('products', 'vendor', 'tea-two')).toBe('Huang Wei');
+    expect((await call('supplier', { name: 'Hazel Wen', chinese_name: '文榛' })).status).toBe(200);
+    expect(read('customers', 'name', 'supplier')).toBe('Hazel Wen');
+    expect(read('customers', 'chinese_name', 'supplier')).toBe('文榛');
+    expect(read('products', 'vendor', 'tea-two')).toBe('Hazel Wen');
     expect((await call('supplier', { notes: 'Contact-only edit' })).status).toBe(200);
-    expect(read('customers', 'chinese_name', 'supplier')).toBe('黄伟');
+    expect(read('customers', 'chinese_name', 'supplier')).toBe('文榛');
   });
 
   it('validates an unchanged legacy Chinese primary name too, without changing its separate Chinese field', async () => {
     const { db, call, read } = fixture();
-    db.exec("UPDATE customers SET name = '黄维', chinese_name = '黄维' WHERE id = 'supplier'");
-    const refused = await call('supplier', { name: '黄维', phone: 'must-not-save' });
+    db.exec("UPDATE customers SET name = '文真', chinese_name = '文真' WHERE id = 'supplier'");
+    const refused = await call('supplier', { name: '文真', phone: 'must-not-save' });
     expect(refused.status).toBe(400);
     expect(await refused.json()).toMatchObject({ code: 'english_name_required' });
-    expect(read('customers', 'name', 'supplier')).toBe('黄维');
-    expect(read('customers', 'chinese_name', 'supplier')).toBe('黄维');
+    expect(read('customers', 'name', 'supplier')).toBe('文真');
+    expect(read('customers', 'chinese_name', 'supplier')).toBe('文真');
     expect(read('customers', 'phone', 'supplier')).toBeNull();
   });
 
   it('requires catalog permission for a mixed buyer/supplier name, while preserving ordinary contact edits', async () => {
     const { call, read } = fixture();
     expect((await call('supplier', { notes: 'Sales contact' }, 'seller')).status).toBe(200);
-    const denied = await call('supplier', { name: 'Huang Wei', tags: [], notes: 'Must not save' }, 'seller');
+    const denied = await call('supplier', { name: 'Hazel Wen', tags: [], notes: 'Must not save' }, 'seller');
     expect(denied.status).toBe(403);
     expect(await denied.json()).toMatchObject({ code: 'insufficient_bundle', details: { required_bundle: 'catalog' } });
     expect(read('customers', 'name', 'supplier')).toBe('Huang Wie');
     expect(read('customers', 'notes', 'supplier')).toBe('Sales contact');
-    expect((await call('supplier', { name: 'Huang Wei' }, 'curator')).status).toBe(200);
-    expect(read('products', 'vendor', 'tea-two')).toBe('Huang Wei');
+    expect((await call('supplier', { name: 'Hazel Wen' }, 'curator')).status).toBe(200);
+    expect(read('products', 'vendor', 'tea-two')).toBe('Hazel Wen');
     expect((await call('foreign', { name: 'Not ours' })).status).toBe(404);
     expect(read('customers', 'name', 'foreign')).toBe('Huang Wie');
   });
@@ -173,7 +173,7 @@ describe('supplier corrections through the generic contact editor', () => {
     const clash = await call('supplier', { name: 'Other Supplier', notes: 'Must not save' });
     expect(clash.status).toBe(409);
     expect(await clash.json()).toMatchObject({ code: 'name_taken' });
-    const stale = await call('supplier', { name: 'Huang Wei', expected_old_name: 'Another old name', notes: 'Must not save' });
+    const stale = await call('supplier', { name: 'Hazel Wen', expected_old_name: 'Another old name', notes: 'Must not save' });
     expect(stale.status).toBe(409);
     expect(await stale.json()).toMatchObject({ code: 'name_changed' });
     expect(read('customers', 'name', 'supplier')).toBe('Huang Wie');
@@ -185,7 +185,7 @@ describe('supplier corrections through the generic contact editor', () => {
     const { db, call, read } = fixture();
     db.exec(`CREATE TRIGGER reject_contact_note BEFORE UPDATE OF notes ON customers
       WHEN NEW.notes = 'fail-contact' BEGIN SELECT RAISE(ABORT, 'Contact write failed'); END`);
-    const response = await call('supplier', { name: 'Huang Wei', notes: 'fail-contact' });
+    const response = await call('supplier', { name: 'Hazel Wen', notes: 'fail-contact' });
     expect(response.status).toBe(500);
     expect(read('customers', 'name', 'supplier')).toBe('Huang Wie');
     expect(read('customers', 'notes', 'supplier')).toBe('Original contact');

@@ -7,8 +7,6 @@ year: 2024
 origin: "Nantou, Taiwan"
 grams: 450
 stock: Unknown
-cost: "1500 NT"
-vendor: "Unknown"
 tastingNotes:
   - "warm honey"
   - "ripe fruit"

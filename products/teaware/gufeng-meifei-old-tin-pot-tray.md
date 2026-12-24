@@ -6,8 +6,6 @@ material: "Tin"
 teawareCategory: tray
 grams: 1
 stock: 1
-cost: "274.86 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Antique-style tin tray for pot display.

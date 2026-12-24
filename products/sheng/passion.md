@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 150
 stock: Unknown
-cost: "6000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "strong bitter-sweet"

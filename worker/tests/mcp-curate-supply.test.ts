@@ -6,7 +6,7 @@ import { curateSupplyTools } from '../src/mcpTools/curateSupply';
 /*
  * Adrian's example, 2026-10-07, said to GrokBot in one breath:
  *
- *   "I have this 2008 cooked puer I just got from Yee On Tea. A hundred dollars
+ *   "I have this 2008 cooked puer I just got from Yew Lane Tea. A hundred dollars
  *    per hundred grams. Smoky, calming, slightly dry. I'm interested in buying
  *    it. Call it Deep Forest. It ships by boat to my Bali warehouse."
  *
@@ -40,18 +40,18 @@ async function confirm(db: SqliteD1, name: string, args: any) {
 
 async function deepForest(db: SqliteD1) {
   await confirm(db, 'curate_save_vendor', {
-    name: 'Yee On Tea', agent: 'GrokBot', city: 'Hong Kong', country: 'Hong Kong',
+    name: 'Yew Lane Tea', agent: 'GrokBot', city: 'Hong Kong', country: 'Hong Kong',
     price_currency: 'hkd', storage: 'Hong Kong traditional storage', story: 'In business for about 70 years',
     ships_from: 'Sheung Wan, Hong Kong', route: 'courier to Guangzhou, then boat to Bali', lead_time_days: 35,
   });
   await confirm(db, 'curate_add_tea', {
-    agent: 'GrokBot', name: '2008 Shou', shop_name: 'Deep Forest', vendor_name: 'Yee On Tea',
+    agent: 'GrokBot', name: '2008 Shou', shop_name: 'Deep Forest', vendor_name: 'Yew Lane Tea',
     type: 'Shou', year: '2008', storage: 'Hong Kong', origin_country: 'China', origin_region: 'Yunnan',
     price: { amount: 100, currency: 'HKD', per_grams: 100 },
     tasting: { flavor: ['smoky'], feeling: ['calming'], finish: ['finish-dry'] },
     wants: 'considering', ships_by: 'sea',
     description: 'A calm, smoky shou with the soft depth of Hong Kong storage.',
-    said: 'I have this 2008 cooked puer I just got from Yee On Tea. A hundred dollars per hundred grams. Smoky, calming, slightly dry. Interested in buying. Call it Deep Forest. Ships by boat to Bali.',
+    said: 'I have this 2008 cooked puer I just got from Yew Lane Tea. A hundred dollars per hundred grams. Smoky, calming, slightly dry. Interested in buying. Call it Deep Forest. Ships by boat to Bali.',
   });
   return db.sqlite.prepare("SELECT * FROM tea_compass_entries WHERE name = '2008 Shou'").get() as R;
 }
@@ -72,7 +72,7 @@ describe('one sentence about Deep Forest lands where the app reads it', () => {
   it('the vendor remembers how it works, so the next tea from them needs fewer questions', async () => {
     const db = makeDb();
     await deepForest(db);
-    const v = await call(db, 'curate_get_vendor', { name: 'Yee On Tea' });
+    const v = await call(db, 'curate_get_vendor', { name: 'Yew Lane Tea' });
     expect(v.knows).toMatchObject({ quotes_in: 'HKD', storage: 'Hong Kong traditional storage', ships_from: 'Sheung Wan, Hong Kong', lead_time_days: 35 });
     expect(v.knows.story).toMatch(/70 years/);
     expect(v.teas[0]).toMatchObject({ name: '2008 Shou', shop_name: 'Deep Forest' });
@@ -81,8 +81,8 @@ describe('one sentence about Deep Forest lands where the app reads it', () => {
   it('a later fact about the vendor is added to their story, not written over it', async () => {
     const db = makeDb();
     await deepForest(db);
-    await confirm(db, 'curate_save_vendor', { name: 'Yee On Tea', story: 'Third generation runs the shop now' });
-    const v = await call(db, 'curate_get_vendor', { name: 'Yee On Tea' });
+    await confirm(db, 'curate_save_vendor', { name: 'Yew Lane Tea', story: 'Third generation runs the shop now' });
+    const v = await call(db, 'curate_get_vendor', { name: 'Yew Lane Tea' });
     expect(v.knows.story).toMatch(/70 years[\s\S]*Third generation/);
     expect(v.knows.quotes_in).toBe('HKD');
   });
@@ -93,16 +93,16 @@ describe('shipping costs are kept as he said them, per vendor and per leg', () =
     const db = makeDb();
     await deepForest(db);
     const { preview } = await confirm(db, 'curate_record_freight', {
-      vendor_name: 'Yee On Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier',
+      vendor_name: 'Yew Lane Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier',
       total: { amount: 450, currency: 'HKD' }, weight_kg: 3, observed_on: '2026-09-01',
     });
     expect(preview.preview.read_back).toMatch(/450 HKD for 3 kg, so 150 HKD a kilo/);
     const second = await confirm(db, 'curate_record_freight', {
-      vendor_name: 'Yee On Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier',
+      vendor_name: 'Yew Lane Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier',
       total: { amount: 600, currency: 'HKD' }, weight_kg: 5, observed_on: '2026-10-05',
     });
     expect(second.preview.preview.replaces_as_current.per_kg).toBe('150 HKD');
-    const v = await call(db, 'curate_get_vendor', { name: 'Yee On Tea' });
+    const v = await call(db, 'curate_get_vendor', { name: 'Yew Lane Tea' });
     expect(v.freight).toHaveLength(1);
     expect(v.freight[0]).toMatchObject({ leg: 'Hong Kong to Guangzhou', per_kg: '120 HKD' });
     expect((db.sqlite.prepare('SELECT COUNT(*) AS n FROM curate_freight_costs').get() as R).n).toBe(2);
@@ -118,7 +118,7 @@ describe('shipping costs are kept as he said them, per vendor and per leg', () =
 describe('"I want one kilo of it"', () => {
   async function withFreight(db: SqliteD1) {
     const tea = await deepForest(db);
-    await confirm(db, 'curate_record_freight', { vendor_name: 'Yee On Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier', total: { amount: 450, currency: 'HKD' }, weight_kg: 3 });
+    await confirm(db, 'curate_record_freight', { vendor_name: 'Yew Lane Tea', leg: 'Hong Kong to Guangzhou', mode: 'courier', total: { amount: 450, currency: 'HKD' }, weight_kg: 3 });
     await confirm(db, 'curate_record_freight', { shared: true, leg: 'Guangzhou to Bali by boat', mode: 'sea', total: { amount: 2000, currency: 'Yuan' }, weight_kg: 20, transit_days: 30 });
     return tea;
   }
@@ -127,7 +127,7 @@ describe('"I want one kilo of it"', () => {
     const db = makeDb();
     const tea = await withFreight(db);
     const { preview, result } = await confirm(db, 'curate_order', {
-      agent: 'GrokBot', vendor_name: 'Yee On Tea', ships_by: 'sea',
+      agent: 'GrokBot', vendor_name: 'Yew Lane Tea', ships_by: 'sea',
       lines: [{ tea_id: tea.id, quantity: { amount: 1, unit: 'kg' } }],
       shared_legs: ['Guangzhou to Bali by boat'],
       message: '你好，我想订购2008年熟普洱一公斤。\nHello, I would like 1 kg of the 2008 shou.',
@@ -138,7 +138,7 @@ describe('"I want one kilo of it"', () => {
     expect(result.committed).toBe(true);
 
     const po = db.sqlite.prepare('SELECT * FROM purchase_orders').get() as R;
-    expect(po).toMatchObject({ vendor_name: 'Yee On Tea', status: 'ordered', display_currency: 'HKD', total_usd: 128.21 });
+    expect(po).toMatchObject({ vendor_name: 'Yew Lane Tea', status: 'ordered', display_currency: 'HKD', total_usd: 128.21 });
     expect(po.message_text).toMatch(/熟普洱/);
     expect(po.notes).toBeNull();
     expect(JSON.parse(po.freight_estimate_json).landed_estimate_usd).toBeCloseTo(161.52, 2);
@@ -159,7 +159,7 @@ describe('"I want one kilo of it"', () => {
   it('says plainly when no shipping cost is on record, rather than inventing one', async () => {
     const db = makeDb();
     const tea = await deepForest(db);
-    const preview = await call(db, 'curate_order', { vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 2, unit: 'jin' } }] });
+    const preview = await call(db, 'curate_order', { vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 2, unit: 'jin' } }] });
     expect(preview.preview.read_back).toMatch(/landed cost is unknown/);
   });
 
@@ -167,22 +167,22 @@ describe('"I want one kilo of it"', () => {
     const db = makeDb();
     const tea = await deepForest(db);
     db.sqlite.prepare("DELETE FROM exchange_rates WHERE currency = 'HKD'").run();
-    await expect(call(db, 'curate_order', { vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 1, unit: 'kg' } }] }))
+    await expect(call(db, 'curate_order', { vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 1, unit: 'kg' } }] }))
       .rejects.toThrow(/no exchange rate for HKD/);
   });
 
   it('a cake ordered by the piece needs its weight', async () => {
     const db = makeDb();
     const tea = await deepForest(db);
-    await expect(call(db, 'curate_order', { vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 2, unit: 'piece' } }] }))
+    await expect(call(db, 'curate_order', { vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 2, unit: 'piece' } }] }))
       .rejects.toThrow(/piece_grams/);
   });
 
   it('a tea with no price asks for one', async () => {
     const db = makeDb();
-    await confirm(db, 'curate_add_tea', { name: 'Unpriced', vendor_name: 'Yee On Tea' });
+    await confirm(db, 'curate_add_tea', { name: 'Unpriced', vendor_name: 'Yew Lane Tea' });
     const id = (db.sqlite.prepare("SELECT id FROM tea_compass_entries WHERE name = 'Unpriced'").get() as R).id;
-    await expect(call(db, 'curate_order', { vendor_name: 'Yee On Tea', lines: [{ tea_id: id, quantity: { amount: 1, unit: 'kg' } }] }))
+    await expect(call(db, 'curate_order', { vendor_name: 'Yew Lane Tea', lines: [{ tea_id: id, quantity: { amount: 1, unit: 'kg' } }] }))
       .rejects.toThrow(/no price with a currency/);
   });
 });
@@ -204,8 +204,8 @@ describe('against the live database shape (migration ledger through 0032)', () =
     const db = makeDb('migrations');
     const tea = await deepForest(db);
     expect(tea.shop_name).toBe('Deep Forest');
-    await confirm(db, 'curate_record_freight', { vendor_name: 'Yee On Tea', leg: 'Hong Kong to Guangzhou', total: { amount: 450, currency: 'HKD' }, weight_kg: 3 });
-    const { result } = await confirm(db, 'curate_order', { vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 1, unit: 'kg' } }] });
+    await confirm(db, 'curate_record_freight', { vendor_name: 'Yew Lane Tea', leg: 'Hong Kong to Guangzhou', total: { amount: 450, currency: 'HKD' }, weight_kg: 3 });
+    const { result } = await confirm(db, 'curate_order', { vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 1, unit: 'kg' } }] });
     expect(result.committed).toBe(true);
   });
 });
@@ -223,7 +223,7 @@ describe('chosen tea name follows the MCP order into Stock', () => {
     const tea = await deepForest(db);
     db.sqlite.prepare('UPDATE tea_compass_entries SET given_name=?, shop_name=? WHERE id=?').run(givenName, shopName, tea.id);
     const { preview, result } = await confirm(db, 'curate_order', {
-      vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 100, unit: 'g' } }],
+      vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 100, unit: 'g' } }],
     });
     expect(preview.preview.read_back).toContain(`100 g of ${expected}`);
     expect(result.committed).toBe(true);
@@ -249,7 +249,7 @@ it('rolls back the handoff if its recorded name normalization becomes stale', as
   const tea = await deepForest(db);
   db.sqlite.prepare('UPDATE tea_compass_entries SET given_name=? WHERE id=?').run('  ', tea.id);
   const preview = await call(db, 'curate_order', {
-    vendor_name: 'Yee On Tea', lines: [{ tea_id: tea.id, quantity: { amount: 100, unit: 'g' } }],
+    vendor_name: 'Yew Lane Tea', lines: [{ tea_id: tea.id, quantity: { amount: 100, unit: 'g' } }],
   });
   const batch = db.batch.bind(db);
   db.batch = async statements => {

@@ -6,8 +6,6 @@ material: "Fabric"
 teawareCategory: tray
 grams: 3
 stock: 3
-cost: "12 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

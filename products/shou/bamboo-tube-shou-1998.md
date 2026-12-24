@@ -7,8 +7,6 @@ year: 1998
 origin: "Yunnan, China"
 grams: 500
 stock: Unknown
-cost: "1000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "bamboo sweetness"

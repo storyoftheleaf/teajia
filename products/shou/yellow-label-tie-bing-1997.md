@@ -7,8 +7,6 @@ year: 1997
 origin: "Yunnan, China"
 grams: 357
 stock: 280
-cost: "6000 NT"
-vendor: "Lidia"
 tastingNotes:
   - "dense earth"
   - "dark chocolate"

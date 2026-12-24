@@ -6,8 +6,6 @@ material: "999 pure silver"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "1639.8 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Pure silver tea vessels have a long history in Chinese and Japanese tea culture. Silver ionizes water slightly during boiling, producing a softer, sweeter quality that experienced brewers describe as 'silky.

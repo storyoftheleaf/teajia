@@ -6,8 +6,6 @@ material: "Thin porcelain"
 teawareCategory: cup
 grams: 3
 stock: 3
-cost: "17.95 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Botai (薄胎) means 'thin body.

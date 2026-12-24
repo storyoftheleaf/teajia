@@ -7,8 +7,6 @@ year: Unknown
 origin: "Anxi, Fujian, China"
 grams: 150
 stock: Unknown
-cost: "500 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "apricot"

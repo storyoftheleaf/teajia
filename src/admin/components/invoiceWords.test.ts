@@ -14,7 +14,7 @@ const product = (id: string, name: string): Product => ({
 const eligible = (id: string, code: string): EligibleSalesProduct => ({
   product_id: id, product_name: id, owner_id: null, owner_name: null, physical_quantity: 500,
   held_quantity: 0, available_quantity: 500, price_floor: null, grant_id: null,
-  permission_reason: 'account_owner', short_code: code, vendor_name: 'Huang Wei',
+  permission_reason: 'account_owner', short_code: code, vendor_name: 'Hazel Wen',
 });
 const teas = buildEligibleQuickInvoiceSuggestions(
   [product('rougui', 'Rou Gui'), product('shuixian', 'Shui Xian')],

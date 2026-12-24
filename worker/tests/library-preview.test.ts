@@ -52,14 +52,14 @@ describe('Library preview is a separate, read-only capability', () => {
   it('returns only this account Library fields and linked purchase quantities', async () => {
     const { db, request, session } = await setup();
     for (const [id, account, user] of [['tea-a','a','owner'], ['tea-b','b','outsider']]) {
-      db.sqlite.prepare("INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_name,price_amount,price_currency,price_per_unit_grams,notes,tasting) VALUES (?,?,?,?,?,500,'Yuan',250,'private note','{\"notes\":\"secret tasting\"}')").run(id, account, user, id, 'Huang Wei');
+      db.sqlite.prepare("INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_name,price_amount,price_currency,price_per_unit_grams,notes,tasting) VALUES (?,?,?,?,?,500,'Yuan',250,'private note','{\"notes\":\"secret tasting\"}')").run(id, account, user, id, 'Hazel Wen');
     }
     db.sqlite.prepare("INSERT INTO purchase_orders(id,account_id,vendor_name,items_json,status,created_at,updated_at) VALUES ('po','a','private supplier contact',?,'ordered',datetime('now'),datetime('now'))").run(JSON.stringify([{name:'tea-a',compass_entry_id:'tea-a',quantity:500,notes:'private line'}, {name:'unrelated',compass_entry_id:'unknown',quantity:900}]));
     const s = await session(); const r = await request('/api/dev/library-preview/snapshot','GET',undefined,s.token,ORIGIN);
     expect(r.status).toBe(200); const data = await r.json() as any;
     expect(data.entries).toHaveLength(1); expect(data.entries[0]).toMatchObject({ id:'tea-a',price_amount:500,price_per_unit_grams:250,preview_tasted:true });
     // A preview is a shared capability, not the curator: the vendor stays locked (Adrian, 2026-12-15).
-    expect(JSON.stringify(data)).not.toMatch(/Huang Wei|"vendor/);
+    expect(JSON.stringify(data)).not.toMatch(/Hazel Wen|"vendor/);
     expect(JSON.stringify(data)).not.toMatch(/private note|secret tasting|private supplier contact|private line|tea-b|unrelated/);
     expect(JSON.parse(data.purchaseOrders[0].items_json)).toHaveLength(1);
     expect(data.ledgerDraftsAvailable).toBe(false);

@@ -7,8 +7,6 @@ year: 1980
 origin: "Yunnan, China"
 grams: 357
 stock: 0
-cost: "12000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "camphor"

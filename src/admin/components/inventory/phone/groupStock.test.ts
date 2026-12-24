@@ -8,7 +8,7 @@ function tea(over: Partial<Product>): Product {
     id: over.productName ?? 'x',
     productName: 'Tea',
     type: 'Oolong',
-    vendor: 'Lidia',
+    vendor: 'Linda',
     stockGrams: 0,
     lowStockThreshold: 100,
     pricePerGramUSD: 1,
@@ -19,18 +19,18 @@ function tea(over: Partial<Product>): Product {
 describe('phone stock grouping', () => {
   it('groups by supplier, biggest supplier first, nothing-recorded last', () => {
     const groups = groupStock([
-      tea({ productName: 'a', vendor: 'Master Bo' }),
+      tea({ productName: 'a', vendor: 'Maple Bay' }),
       tea({ productName: 'b', vendor: '' }),
-      tea({ productName: 'c', vendor: 'Lidia' }),
-      tea({ productName: 'd', vendor: 'Lidia' }),
+      tea({ productName: 'c', vendor: 'Linda' }),
+      tea({ productName: 'd', vendor: 'Linda' }),
     ], 'vendor');
-    expect(groups.map(g => g.label)).toEqual(['Lidia', 'Master Bo', 'Unknown supplier']);
+    expect(groups.map(g => g.label)).toEqual(['Linda', 'Maple Bay', 'Unknown supplier']);
   });
 
   it('keeps the incoming order inside a group, so the chosen sort still holds', () => {
     const groups = groupStock([
-      tea({ productName: 'second', vendor: 'Lidia' }),
-      tea({ productName: 'first', vendor: 'Lidia' }),
+      tea({ productName: 'second', vendor: 'Linda' }),
+      tea({ productName: 'first', vendor: 'Linda' }),
     ], 'vendor');
     expect(groups[0].products.map(p => p.productName)).toEqual(['second', 'first']);
   });
@@ -55,13 +55,13 @@ describe('phone stock grouping', () => {
     expect(isUnchecked(tea({ stockGrams: 0 }))).toBe(false);
   });
 
-  it('treats "Lidia" and "lidia" as one supplier, labelled the way most of her teas spell it', () => {
+  it('treats "Linda" and "linda" as one supplier, labelled the way most of her teas spell it', () => {
     const groups = groupStock([
-      tea({ productName: 'a', vendor: 'Lidia' }),
-      tea({ productName: 'b', vendor: 'Lidia ' }),
-      tea({ productName: 'c', vendor: 'lidia' }),
+      tea({ productName: 'a', vendor: 'Linda' }),
+      tea({ productName: 'b', vendor: 'Linda ' }),
+      tea({ productName: 'c', vendor: 'linda' }),
     ], 'vendor');
-    expect(groups.map(g => [g.label, g.count])).toEqual([['Lidia', 3]]);
+    expect(groups.map(g => [g.label, g.count])).toEqual([['Linda', 3]]);
   });
 
   it('groups by stage in the lifecycle order, archived last', () => {

@@ -6,8 +6,6 @@ material: "Metal"
 teawareCategory: accessory
 grams: 2
 stock: 2
-cost: "70 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

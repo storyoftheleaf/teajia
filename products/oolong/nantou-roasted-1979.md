@@ -7,8 +7,6 @@ year: 1979
 origin: "Nantou, Taiwan"
 grams: 300
 stock: Unknown
-cost: "3000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "deep caramel"

@@ -6,7 +6,7 @@ import type { LogisticsOrder, LogisticsShipment } from '../../lib/logisticsTypes
 import type { TeaCompassEntry } from './types';
 
 const put = (over: Partial<TeaCompassEntry> & { id: string }) => {
-  const entry = { name: 'Tea', category: 'tea', status: 'noted', decision: 'selected', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000, vendorName: 'Huang Wei', vendorId: 'v1', ...over } as TeaCompassEntry;
+  const entry = { name: 'Tea', category: 'tea', status: 'noted', decision: 'selected', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000, vendorName: 'Hazel Wen', vendorId: 'v1', ...over } as TeaCompassEntry;
   useTeaCompassStore.setState(s => ({ entries: [...s.entries, entry] }));
   return entry;
 };
@@ -20,7 +20,7 @@ describe('a wanted tea and its supplier\'s next order', () => {
 
   it('wanting a tea orders nothing', () => {
     const tea = put({ id: 'a' });
-    expect(nextOrderFacts(tea, 'chosen', orders())).toEqual({ stage: 'wanted', supplier: 'Huang Wei' });
+    expect(nextOrderFacts(tea, 'chosen', orders())).toEqual({ stage: 'wanted', supplier: 'Hazel Wen' });
     expect(orders()).toHaveLength(0);
   });
 
@@ -31,7 +31,7 @@ describe('a wanted tea and its supplier\'s next order', () => {
     expect(addToNextOrder('b', 50)).toBe(first);
     expect(orders()).toHaveLength(1);
     expect(orders()[0].items.map(item => item.quantityGrams)).toEqual([200, 50]);
-    expect(nextOrderFacts(a, 'draft', orders())).toEqual({ stage: 'next', supplier: 'Huang Wei', grams: 200 });
+    expect(nextOrderFacts(a, 'draft', orders())).toEqual({ stage: 'next', supplier: 'Hazel Wen', grams: 200 });
     expect(orderAmountWords(nextOrderFacts(b, 'draft', orders()))).toBe('50 g');
   });
 
@@ -81,7 +81,7 @@ describe('a wanted tea and its supplier\'s next order', () => {
     const tx = addToNextOrder('a', 500)!;
     useLedgerStore.getState().confirmTransaction(tx);
     useLedgerStore.setState(s => ({ transactions: s.transactions.map(order => ({ ...order, updatedAt: '2026-11-28T09:00:00.000Z' })) }));
-    expect(nextOrderFacts(tea, 'ordered', orders())).toEqual({ stage: 'way', supplier: 'Huang Wei', orderedOn: '28 Nov', grams: 500 });
+    expect(nextOrderFacts(tea, 'ordered', orders())).toEqual({ stage: 'way', supplier: 'Hazel Wen', orderedOn: '28 Nov', grams: 500 });
   });
 
   it('a typed amount is grams or nothing', () => {

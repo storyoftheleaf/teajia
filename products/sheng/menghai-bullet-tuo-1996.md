@@ -7,8 +7,6 @@ year: 1996
 origin: "Menghai, Yunnan, China"
 grams: 1000
 stock: 620
-cost: "3000 NT"
-vendor: "Lucky"
 tastingNotes:
   - "concentrated camphor"
   - "dark fruit"

@@ -7,8 +7,6 @@ year: 1980
 origin: "Taiwan"
 grams: 150
 stock: Unknown
-cost: "500 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "dark roast"
