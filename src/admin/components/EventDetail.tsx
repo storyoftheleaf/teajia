@@ -24,24 +24,13 @@ import { ApprovalCard } from './ApprovalCard';
 import { BriefingCardsEditor } from './BriefingCardsEditor';
 import { ReminderTimeline } from './ReminderTimeline';
 import { ShareSheet } from './ShareSheet';
-import { EventStatus, BriefingCard, TastingNote, Venue } from '../../types/events';
+import { BriefingCard, TastingNote, Venue } from '../../types/events';
 import { VenueManager } from './VenueManager';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import { SESSION_STATUS_PILL, STATUS_PILL_BASE, STATUS_PILL_VARIANTS } from '../constants';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { ArticleEditorModal } from './ArticleEditorModal';
 import type { ReviewedDbArticle } from '../../types';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-
-const statusToVariant = (status: EventStatus): StatusPillVariant => {
-  switch (status) {
-    case 'active': return 'active';
-    case 'archived': return 'archived';
-    case 'completed': return 'success';
-    case 'closed': return 'archived';
-    case 'draft':
-    default: return 'draft';
-  }
-};
 
 type TabKey = 'requests' | 'attendees' | 'briefing' | 'tea-menu' | 'tasting-notes' | 'reminders' | 'notifications' | 'post-session' | 'venue' | 'interest';
 
@@ -577,7 +566,7 @@ export const EventDetail: React.FC = () => {
           </div>
 
           <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-            <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[statusToVariant(event.status)]}`}>
+            <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[SESSION_STATUS_PILL[event.status] ?? 'draft']}`}>
               {event.status}
             </span>
             <div className="flex items-center gap-3 flex-wrap justify-end">
@@ -992,7 +981,7 @@ export const EventDetail: React.FC = () => {
                   className="flex items-center gap-1.5 text-xs text-tea-gold hover:text-tea-gold-lt transition-colors"
                 >
                   <MapPin size={11} />
-                  Add venue
+                  Add place
                 </button>
               </div>
             ) : (

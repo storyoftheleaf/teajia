@@ -231,7 +231,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                     className="flex items-center gap-1.5 text-xs text-tea-gold hover:text-tea-gold-lt transition-colors"
                   >
                     <MapPin size={11} />
-                    Add venue
+                    Add place
                   </button>
                 </div>
               ) : (

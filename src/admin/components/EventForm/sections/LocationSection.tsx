@@ -100,7 +100,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
                   onClick={onOpenVenueManager}
                   className="btn-secondary"
                 >
-                  <MapPin size={11} /> Add venue
+                  <MapPin size={11} /> Add place
                 </button>
               </div>
             ) : (

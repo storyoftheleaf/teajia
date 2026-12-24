@@ -10,6 +10,9 @@ export function TastingEventForm() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [eventId, setEventId] = useState(searchParams.get('eventId') || '');
+  // Named, not a step back: choosing teas leaves entries of this same form behind it.
+  const from = searchParams.get('eventId');
+  const leave = () => navigate(from ? `/admin/events/${from}` : '/admin/events');
   const { data: events = [], isLoading: eventsLoading, isError: eventsFailed, refetch: reloadEvents } = useEvents();
   const selectedEventAvailable = !eventId || events.some(event => event.id === eventId);
   const [title, setTitle] = useState('');
@@ -43,9 +46,9 @@ export function TastingEventForm() {
       <header className="px-4 py-2 border-b border-tea-border flex items-center gap-2">
         <button
           type="button"
-          onClick={() => navigate('/admin/events')}
+          onClick={leave}
           className="grid h-11 w-11 place-items-center text-tea-text-sec hover:text-tea-text"
-          aria-label="Back to Sessions"
+          aria-label="Back"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -121,7 +124,7 @@ export function TastingEventForm() {
         <footer className="px-6 py-4 border-t border-tea-border flex items-center justify-between pb-nav-gap">
           <button
             type="button"
-            onClick={() => navigate('/admin/events')}
+            onClick={leave}
             className="text-tea-text-sec hover:text-tea-text text-ui-13 tap-target"
           >
             Cancel

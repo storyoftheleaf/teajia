@@ -35,9 +35,18 @@ describe('tables and tastings as one list', () => {
     expect(row.facts[2]).toBe('Garden pavilion');
   });
 
+  it('names the year of a day more than half a year away', () => {
+    expect(sessionRows([table('long-ago', '2025-03-01T08:00:00Z')], [], NOW)[0].facts[0]).toBe('Sat, Mar 1, 2025');
+  });
+
   it('keeps an open tasting in Upcoming after its day, until it is ended', () => {
     const [row] = sessionRows([], [tasting('left-open', { created_at: '2025-06-01T08:00:00Z' })], NOW);
     expect(row.tabs).toEqual(['upcoming']);
+  });
+
+  it('sets a tasting left open for days under what is still to come', () => {
+    const mixed = sessionRows([table('next', '2026-01-09T08:00:00Z')], [tasting('forgotten', { created_at: '2025-12-20T08:00:00Z' }), tasting('today')], NOW);
+    expect(ids(pickSessions(mixed, 'upcoming'))).toEqual(['tasting-today', 'table-next', 'tasting-forgotten']);
   });
 
   it('searches across every tab by word, place, year, kind and code', () => {

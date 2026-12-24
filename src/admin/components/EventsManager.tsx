@@ -9,8 +9,9 @@ import { Modal } from '../../components/shared/Modal';
 import { PageTop } from '../../components/shared/PageTop';
 import { useInputParam, useStepParam } from '../../hooks/useStepParam';
 import { api } from '../../lib/api';
+import { useAdminBack } from '../hooks/useAdminBack';
 import type { TeaEvent } from '../../types/events';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import { SESSION_STATUS_PILL, STATUS_PILL_BASE, STATUS_PILL_VARIANTS } from '../constants';
 import { useEvents } from '../hooks/useEventData';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { EventForm } from './EventForm';
@@ -19,7 +20,6 @@ import { pickSessions, sessionRows, spacedCode, type SessionRow, type SessionTab
 import { Trouble } from './Sheet';
 import { useToast } from './Toast';
 
-const PILL: Record<string, StatusPillVariant> = { active: 'active', open: 'active', completed: 'success', archived: 'archived', closed: 'archived' };
 const TABS: Array<{ id: SessionTab; label: string }> = [{ id: 'upcoming', label: 'Upcoming' }, { id: 'past', label: 'Past' }, { id: 'drafts', label: 'Drafts' }];
 const EMPTY: Record<SessionTab, string> = { upcoming: 'Nothing coming up.', past: 'Nothing past yet.', drafts: 'No drafts.' };
 const WORD = 'tap-target inline-flex items-center px-2 text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors';
@@ -40,6 +40,8 @@ export const EventsManager: React.FC = () => {
   const [tab, setTab] = useStepParam('tab');
   const [adding, setAdding] = useStepParam('new');
   const [search, setSearch] = useInputParam('search');
+  // Closing steps back off the entry that opened it, so Back never reopens it.
+  const closeNew = useAdminBack('/admin/events');
   const [duplicateDialog, setDuplicateDialog] = useState<{ event: TeaEvent; slug: string; eventDate: string; error: string | null } | null>(null);
 
   const events = eventsQuery.data;
@@ -80,7 +82,7 @@ export const EventsManager: React.FC = () => {
     void eventsQuery.refetch();
     // history: refine (the finished form gives its place to the table it made)
     if (createdEventId) navigate(`/admin/events/${createdEventId}`, { replace: true });
-    else setAdding(null);
+    else closeNew();
   };
 
   return (
@@ -125,6 +127,7 @@ export const EventsManager: React.FC = () => {
       {eventsQuery.isError && <Trouble className="mb-4" onRetry={() => void eventsQuery.refetch()}>Couldn’t load the tables.</Trouble>}
       {tastingsQuery.isError && <Trouble className="mb-4" onRetry={() => void tastingsQuery.refetch()}>Couldn’t load the tastings.</Trouble>}
 
+      {loading && <p role="status" className="sr-only">Loading sessions</p>}
       {loading ? (
         <IndexFrame className="bg-tea-surface">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -152,7 +155,7 @@ export const EventsManager: React.FC = () => {
         </div>
       )}
 
-      <Modal isOpen={adding === '1'} onClose={() => setAdding(null)} title="New session" variant="sheet" clearBottomNav>
+      <Modal isOpen={adding === '1'} onClose={closeNew} title="New session" variant="sheet" clearBottomNav>
         <div className="p-3">
         {/* history: refine (the choice gives its place to the form it opens) */}
         <SheetOption label="A table" hint="Guests ask for a seat and come on a day" onSelect={() => setAdding('table', { refine: true })} />
@@ -160,7 +163,7 @@ export const EventsManager: React.FC = () => {
         </div>
       </Modal>
 
-      <EventForm isOpen={adding === 'table'} onClose={() => setAdding(null)} onSuccess={handleCreated} />
+      <EventForm isOpen={adding === 'table'} onClose={closeNew} onSuccess={handleCreated} />
 
       {/* Duplicate Slug Dialog */}
       <Modal
@@ -252,7 +255,7 @@ function SessionLine({ row, dim, onDuplicate }: { row: SessionRow; dim: boolean;
 
       {/* On a phone the state stands at the right of the first line, so the title keeps the whole width. */}
       <div className="absolute right-3 top-1 flex items-center gap-x-1 sm:static sm:gap-x-2 sm:pr-3">
-        <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[PILL[row.status] ?? 'draft']}`}>{row.status}</span>
+        <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[SESSION_STATUS_PILL[row.status] ?? 'draft']}`}>{row.status}</span>
         {event ? (
           <button type="button" onClick={() => onDuplicate(event)} title="Duplicate table" aria-label={`Duplicate ${event.title}`}
             className="tap-target w-8 justify-center text-tea-text-dim opacity-100 transition-colors hover:text-tea-text-sec sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover:opacity-100">
