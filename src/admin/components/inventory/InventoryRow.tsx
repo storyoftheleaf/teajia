@@ -14,8 +14,9 @@ import { fmtNum } from '../../../utils/formatNumber';
 import { getThemeTextColor } from '../../themeUtils';
 import { TYPE_OPTIONS } from './config';
 import type { ColDef } from './types';
-import { DRAFT_NAME_ACTION, distinctGivenName, draftDisplayNames, stripMatchingYear } from './helpers';
-import { isOutOfStock } from './domain';
+import { draftNameAction, distinctGivenName, draftDisplayNames, stripMatchingYear } from './helpers';
+import { isOutOfStock, onHandQuantity } from './domain';
+import { teawareKindLabel } from '../../../lib/teawareKinds';
 import { sampleAcquisitionLabel, stockHoldingLabel } from './stockHoldingLabel';
 import { shippingRateUsdFor } from '../../../lib/shippingRate';
 import { isSampleRow, joinItemCode, linkedEntryId, notesKeyOfRow, sampleQuote, sampleQuotePerGramUsd, splitItemCode } from './sampleRows';
@@ -180,7 +181,7 @@ function InventoryRowBase(props: InventoryRowProps) {
   const numInputAlign: 'left' | 'right' = alignLeft ? 'left' : 'right';
 
   const renderCell = (colKey: string, colIndex: number, columnLabel?: string) => {
-    const sampleQuotes = sampling && (columnLabel === 'Quote' || columnLabel === 'Cost/g');
+    const sampleQuotes = sampling && (columnLabel === 'Quote' || columnLabel === 'Cost/g' || columnLabel === 'Cost/pc');
     const fr = focusedCol === colIndex ? 'ring-1 ring-tea-gold/50 rounded' : '';
     const own = props.ownCell?.(colKey, product);
     if (own !== undefined) return <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${own.number ? `num ${numCellAlign}` : ''} ${fr}`}>{own.content}</td>;
@@ -223,8 +224,10 @@ function InventoryRowBase(props: InventoryRowProps) {
         const subtitle = draftNames ? (
           <span className="flex min-w-0 items-baseline gap-1.5">
             {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
-            {canEditDraftName ? <HouseNameField value={draftNames.chosen} emptyLabel={DRAFT_NAME_ACTION}
-              aria={`${draftNames.chosen ? 'Edit chosen name' : DRAFT_NAME_ACTION} (${draftNames.primary})`}
+            {/* A piece seldom has a year, so its Chinese name holds the line a tea's year holds. */}
+            {product.type === 'Teaware' && !product.year && product.chineseName && <span lang="zh" className="shrink-0 opacity-80">{product.chineseName}</span>}
+            {canEditDraftName ? <HouseNameField value={draftNames.chosen} emptyLabel={draftNameAction(product)}
+              aria={`${draftNames.chosen ? 'Edit chosen name' : draftNameAction(product)} (${draftNames.primary})`}
               onSave={value => onProductUpdate(product.id, 'givenName', value)} className="text-ui-11" />
               : draftNames.chosen && <span className="truncate" title={draftNames.chosen}>{draftNames.chosen}</span>}
             <ItemCode code={coded.code} />
@@ -235,6 +238,8 @@ function InventoryRowBase(props: InventoryRowProps) {
             : product.form || ' '
           : <span className="flex items-baseline gap-1.5 min-w-0">
               {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
+            {/* A piece seldom has a year, so its Chinese name holds the line a tea's year holds. */}
+            {product.type === 'Teaware' && !product.year && product.chineseName && <span lang="zh" className="shrink-0 opacity-80">{product.chineseName}</span>}
               {houseName && <HouseNameField value={houseName} aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />}
               <ItemCode code={coded.code} />
               {props.mark && <span data-testid="row-mark" className="min-w-0 truncate text-tea-text-sec">{props.mark}</span>}
@@ -339,6 +344,7 @@ function InventoryRowBase(props: InventoryRowProps) {
             : <span className="truncate block">{product.originRegion}</span>}
         </td>
       );
+      case 'quantityUnits':
       case 'stockGrams': {
         if (sampleQuotes) {
           // A sample's stock does not matter; its quote does: how much, for how
@@ -374,7 +380,7 @@ function InventoryRowBase(props: InventoryRowProps) {
               className={`tap-target flex-col justify-center w-full max-w-full ${alignLeft ? 'items-start' : 'items-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors ${stockTone}`}
             >
               {/* How current the count is sits beside the number it is about (Adrian, 2026-12-17). */}
-              <span className="inline-flex items-center gap-1.5">{/* Nothing counted yet is unknown, not zero (Adrian, 2026-12-20: "don't put zero grams, just question mark"). */}{unknownAmount(product) ? '?' : isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
+              <span className="inline-flex items-center gap-1.5">{/* Nothing counted yet is unknown, not zero (Adrian, 2026-12-20: "don't put zero grams, just question mark"). */}{unknownAmount(product) ? '?' : isOut ? 0 : Number(onHandQuantity(product).toFixed(2))}<CountFreshness product={product} /></span>
             </button>
           </td>
         );
@@ -445,7 +451,7 @@ function InventoryRowBase(props: InventoryRowProps) {
         return (
           <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} ${overrideTone}`}>
             {isEditMode
-              ? <GhostInput id={ghostId(colIndex)} ariaLabel="Retail price per gram (USD)" value={sellingPrice?.toFixed(2) ?? ''} onSave={(val) => saveField(product.id, 'fixedRetailPriceUSD', val ? Number(val) : null)} type="number" align={numInputAlign} className={`num text-ui-13 ${overrideTone}`} />
+              ? <GhostInput id={ghostId(colIndex)} ariaLabel={`Retail price per ${product.type === 'Teaware' ? 'piece' : 'gram'} (USD)`} value={sellingPrice?.toFixed(2) ?? ''} onSave={(val) => saveField(product.id, 'fixedRetailPriceUSD', val ? Number(val) : null)} type="number" align={numInputAlign} className={`num text-ui-13 ${overrideTone}`} />
               : <span title={product.fixedRetailPriceUSD != null ? 'Price set by hand' : undefined}>{sellingPrice != null ? fmtNum(sellingPrice) : '—'}</span>}
           </td>
         );
@@ -454,28 +460,21 @@ function InventoryRowBase(props: InventoryRowProps) {
         <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${fr}`}>
           {isEditMode
             ? <GhostInput id={ghostId(colIndex)} ariaLabel="Material" value={product.material || ''} onSave={(val) => saveField(product.id, 'material', val)} className="font-sans text-ui-13 text-tea-text-sec truncate" />
-            : <span className="truncate block">{product.material || '—'}</span>}
+            : <span className="truncate block">{product.material}</span>}
         </td>
       );
       case 'teawareCategory': return (
         <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${fr}`}>
           {isEditMode
             ? <GhostInput id={ghostId(colIndex)} ariaLabel="Teaware category" value={product.teawareCategory || ''} onSave={(val) => saveField(product.id, 'teawareCategory', val)} className="font-sans text-ui-13 text-tea-text-sec truncate" />
-            : <span className="capitalize truncate block">{product.teawareCategory || '—'}</span>}
+            : <span className="truncate block">{teawareKindLabel(product.teawareCategory) || '—'}</span>}
         </td>
       );
       case 'capacityMl': return (
-        <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} ${numTone}`}>
+        <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec num align-middle overflow-hidden ${fr}`}>
           {isEditMode
-            ? <GhostInput id={ghostId(colIndex)} ariaLabel="Capacity (ml)" value={product.capacityMl || ''} onSave={(val) => saveField(product.id, 'capacityMl', val)} type="number" align={numInputAlign} className={`num text-ui-13 ${numTone}`} />
-            : <span>{product.capacityMl ? `${product.capacityMl}ml` : '—'}</span>}
-        </td>
-      );
-      case 'quantityUnits': return (
-        <td key={colKey} id={cellId(colIndex)} style={{ paddingTop: 0, paddingBottom: 0 }} className={`px-2 py-0 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} ${numTone}`}>
-          <button type="button" aria-label={`Change stock for ${product.productName || product.givenName}`} onClick={(event) => { event.stopPropagation(); onStockMovement(product, event.currentTarget); }} className={`tap-target w-full max-w-full ${alignLeft ? 'justify-start' : 'justify-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors ${numTone}`}>
-            {product.quantityUnits ?? 0}
-          </button>
+            ? <GhostInput id={ghostId(colIndex)} ariaLabel="Capacity (ml)" value={product.capacityMl || ''} onSave={(val) => saveField(product.id, 'capacityMl', val)} type="number" align="left" className="num text-ui-13 text-tea-text-sec" />
+            : <span>{product.capacityMl ? `${product.capacityMl} ml` : ''}</span>}
         </td>
       );
       case 'verified': {

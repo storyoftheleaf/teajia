@@ -23,13 +23,12 @@ const SPOKEN: Record<CountAge, string> = {
   never: 'Never counted',
 };
 
-/** A tea never counted that shows no grams: its amount is unknown, so it reads "?", never 0 g. */
-export function unknownAmount(product: Pick<Product, 'type' | 'stockVerifiedAt' | 'stockGrams'>): boolean {
-  return product.type !== 'Teaware' && !product.stockVerifiedAt && !(Number(product.stockGrams) > 0);
+/** A tea or piece never counted that shows no amount: it is unknown, so it reads "?", never 0. */
+export function unknownAmount(product: Pick<Product, 'type' | 'stockVerifiedAt' | 'stockGrams' | 'quantityUnits'>): boolean {
+  return !product.stockVerifiedAt && !(Number(product.type === 'Teaware' ? product.quantityUnits : product.stockGrams) > 0);
 }
 
-export function CountFreshness({ product }: { product: Pick<Product, 'type' | 'stockVerifiedAt'> }) {
-  if (product.type === 'Teaware') return null;
+export function CountFreshness({ product }: { product: Pick<Product, 'stockVerifiedAt'> }) {
   const age = countAge(product.stockVerifiedAt);
   return <span role="img" data-testid="count-freshness" data-age={age} aria-label={SPOKEN[age]} title={SPOKEN[age]}
     className={`count-freshness count-freshness-${age}`} />;
