@@ -4,7 +4,7 @@ import { Camera, MapPin, MoreHorizontal } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
 import { useAppStore } from '../../../../lib/store';
 import { TeaCodeButton } from '../../../../components/shared/TeaCodeButton';
-import { DRAFT_NAME_ACTION, draftDisplayNames } from '../helpers';
+import { draftNameAction, draftDisplayNames } from '../helpers';
 import { getStockTypeFinish } from '../../../themeUtils';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { sampleAcquisitionLabel, stockHoldingLabel } from '../stockHoldingLabel';
@@ -47,7 +47,7 @@ export function StockMobileRecord({product,name,teaCode,onOpenTea,onOpen,lowStoc
  const draftNames = draftIdentity ? draftDisplayNames(name, product.givenName, product.year) : null;
  const cardTitle = draftNames?.primary ?? name;
  const holding = stockHoldingLabel(product);
- const draftNameLabel = draftNames?.chosen || (draftNames && canEditDraftName ? DRAFT_NAME_ACTION : '');
+ const draftNameLabel = draftNames?.chosen || (draftNames && canEditDraftName ? draftNameAction(product) : '');
  const houseName = product.givenName?.trim();
  const distinctName = houseName && houseName !== 'Unnamed' && houseName !== product.productName?.trim();
  const field=(f:StockField)=><span key={f.key} id={f.id} data-field={f.key} className={`stock-field ${f.className}`}>{f.content}</span>;
@@ -76,7 +76,7 @@ export function StockMobileRecord({product,name,teaCode,onOpenTea,onOpen,lowStoc
     {!editing && draftNameLabel ? (
       <div className="stock-source-label flex min-w-0 items-center">
         {!canEditDraftName ? <span className="min-w-0 flex-1 truncate text-left" title={draftNameLabel}>{draftNameLabel}</span>
-          : <button type="button" className={`tap-target min-h-tap min-w-0 flex-1 justify-start text-left ${!draftNames?.chosen ? 'italic' : ''}`} aria-label={`${draftNames?.chosen ? 'Edit chosen name' : DRAFT_NAME_ACTION} (${cardTitle})`} title={draftNameLabel} onClick={open('givenName')}><span className="min-w-0 truncate">{draftNameLabel}</span></button>}
+          : <button type="button" className={`tap-target min-h-tap min-w-0 flex-1 justify-start text-left ${!draftNames?.chosen ? 'italic' : ''}`} aria-label={`${draftNames?.chosen ? 'Edit chosen name' : draftNameAction(product)} (${cardTitle})`} title={draftNameLabel} onClick={open('givenName')}><span className="min-w-0 truncate">{draftNameLabel}</span></button>}
         <button type="button" className="tap-target flex h-11 w-11 shrink-0 items-center justify-center" aria-label={`Source for ${name}: ${sourceLabel}`} title={sourceLabel} onClick={open('more')}><MapPin size={13} aria-hidden="true" /></button>
       </div>
     ) : <button type="button" className="tap-target stock-inline-edit stock-source-label" aria-label={`Source for ${name}: ${sourceLabel}`} title={sourceLabel} onClick={open('more')}><span>{sourceLabel}</span></button>}

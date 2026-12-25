@@ -19,7 +19,7 @@ const unitOf = (tea: Product): Unit => (tea.type === 'Teaware' ? 'unit' : 'g');
 // A tea with no balance yet stands at nothing on the books, the same as on the Recount sheet.
 const held = (value: unknown): number => { const amount = Number(value ?? NaN); return Number.isFinite(amount) ? amount : 0; };
 const booksOf = (tea: Product): number => held(unitOf(tea) === 'unit' ? tea.quantityUnits : tea.stockGrams);
-const say = (amount: number, unit: Unit) => (unit === 'unit' ? `${amount} ${amount === 1 ? 'unit' : 'units'}` : `${amount} g`);
+const say = (amount: number, unit: Unit) => (unit === 'unit' ? `${amount} ${amount === 1 ? 'piece' : 'pieces'}` : `${amount} g`);
 
 /** The teas on screen, top to bottom, so the count walks the list as it reads. */
 export function teasOnScreen(): string[] {
@@ -135,7 +135,7 @@ export function StockCountBar({ ids, from, find, onCounted, onClose, phone = fal
         <input ref={input} type="text" inputMode={readAmount ? 'text' : 'decimal'} autoComplete="off" value={value} disabled={saving || !tea}
           onChange={event => setValue(event.target.value)} aria-label={`Counted amount for ${tea?.productName || 'this tea'}`}
           placeholder="count" className="w-24 rounded-md bg-tea-surface px-3 py-2 text-right font-mono text-ui-15 tabular-nums lining-nums text-tea-text outline-none focus:ring-1 focus:ring-tea-gold" />
-        {unit === 'unit' ? 'units' : 'g'}
+        {unit === 'unit' ? 'pc' : 'g'}
       </label>
       <span className="font-mono text-ui-12 tabular-nums lining-nums text-tea-text-sec">{at + 1} of {ids.length}</span>
       {readAmount && value.trim() && !error ? (() => { const reading = tea ? readAmount.read(value, tea) : null;

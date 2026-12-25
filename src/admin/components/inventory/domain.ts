@@ -50,12 +50,7 @@ export function getTeaReadiness(product: Product): TeaReadiness {
     return { state: 'not_applicable', missing: [] };
   }
 
-  const missing: TeaReadinessMissing[] = [];
-  if (!product.description.trim()) missing.push('description');
-  if (!hasPositiveRetail(product)) missing.push('retail_price');
-  if (product.type === 'Misc' || product.type === 'MISSING_TYPE') missing.push('classification');
-  if (!product.stockKnownAt || !Number.isFinite(product.stockGrams)) missing.push('stock_amount');
-
+  const missing = missingListingFacts(product);
   return missing.length > 0
     ? { state: 'not_ready', missing }
     : { state: 'ready', missing };
@@ -265,6 +260,16 @@ function inventoryPublicationRefusal(product: Product, incoming = legacyIncoming
 
 export function isInventoryDraftReady(product: Product, incoming?: IncomingInventorySummary): boolean {
   return !inventoryPublicationRefusal(product, incoming);
+}
+
+/** The facts a shop listing still lacks, for a tea or a piece. Readiness asks it of teas for sale alone. */
+export function missingListingFacts(product: Product): TeaReadinessMissing[] {
+  const missing: TeaReadinessMissing[] = [];
+  if (!product.description.trim()) missing.push('description');
+  if (!hasPositiveRetail(product)) missing.push('retail_price');
+  if (product.type === 'Misc' || product.type === 'MISSING_TYPE') missing.push('classification');
+  if (!product.stockKnownAt || !Number.isFinite(product.type === 'Teaware' ? product.quantityUnits : product.stockGrams)) missing.push('stock_amount');
+  return missing;
 }
 
 /** The ledger tracks fractional grams. Round display noise only, after adding the holdings. */
