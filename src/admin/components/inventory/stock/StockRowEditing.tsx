@@ -78,7 +78,8 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
   // One write each time: a second setParams in the same tick would be built on
   // the old address and undo the first.
   const choose = (place: StockPlaceFilter | null) => {
-    if (samples?.on || way?.on) {
+    // Needs you is a list of its own over every place, so choosing a place leaves it too.
+    if (samples?.on || way?.on || params.get('view') === 'needs') {
       samples?.leave();
       setParams(current => withParam(withParam(withParam(withParam(current, 'view', null), 'step', null), 'way', null), 'place', place));
     } else setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
@@ -191,7 +192,8 @@ export function useStockRowEditing(o: RowEditingOptions) {
     const label = stockNextStepLabel(product, stage);
     const close = () => setExpandedRowId(() => null);
     return {
-      onPhoto: (p: Product) => { close(); setPhotoProduct(p); },
+      // A sample's photos are kept on its Curate record, so its record opens instead.
+      onPhoto: (p: Product) => { close(); if (isCurateRow(p.id)) o.openRecord(p); else setPhotoProduct(p); },
       onTaste: (p: Product) => { close(); o.startTasting(p); },
       nextStep: label ? { label, run: () => { close(); nextStep(product, stage); } } : null,
     };

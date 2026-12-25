@@ -11,8 +11,6 @@ import { entryHasDeliberateInput, useTeaCompassStore } from '../../lib/teaCompas
 import { LibraryCurrencyPicker } from './LibraryCurrencyPicker';
 import { sharedStockRecordId } from '../../lib/sharedTeaRecord';
 import { BrowseCard } from './BrowseCard';
-import { TastingSession } from '../tasting/TastingSession';
-import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { LibrarySupplierActions } from './LibrarySupplierActions';
 import { librarySupplierGroups, libraryEntryChosen, libraryEntryRejected } from './librarySupplierGroups';
 import { useRates, useCustomers } from '../../admin/hooks/useAdminData';
@@ -45,11 +43,10 @@ import type { CurateJourney, CurateVisit } from './types';
 import { useAppStore } from '../../lib/store';
 import { buildEntryPossessionMap } from './libraryPossession';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useAdminBack } from '../../admin/hooks/useAdminBack';
+import { useNavigate } from 'react-router-dom';
 import { useCurateRedesign } from '../curate/curateRedesign';
-import { pairAnswerOf, pairPatch } from '../curate/DecisionControl';
-import { TastingEndQuestion } from '../curate/TastingEndQuestion';
+import { EntryTasting } from '../curate/EntryTasting';
+import { useTasteStep } from '../curate/useTasteStep';
 import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { useStepParam } from '../../hooks/useStepParam';
 import { LoadFailed } from '../shared/LoadFailed';
@@ -183,22 +180,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   // The redesign: the tasting is a step in the address (?taste=), so Back
   // leaves it, and asks to save first when there are changes.
   const redesign = useCurateRedesign();
-  const location = useLocation();
   const addressTaste = !!redesign && !tastingStep;
-  const [tasteParam, setTasteParam] = useStepParam('taste');
-  const [heldTaste, setHeldTaste] = useState<string | null>(null);
-  const [tasteCloseAsk, setTasteCloseAsk] = useState(0);
-  // A Back that left the tasting holds it open in the same render, so the
-  // session is never remounted, and asks it to close (saving first when
-  // changed). Its own Close leaves the step without holding it.
-  const closingTaste = React.useRef(false);
-  const [lastTasteParam, setLastTasteParam] = useState(tasteParam);
-  if (lastTasteParam !== tasteParam) {
-    setLastTasteParam(tasteParam);
-    if (addressTaste && lastTasteParam && !tasteParam && !closingTaste.current) { setHeldTaste(lastTasteParam); setTasteCloseAsk(n => n + 1); }
-    if (!tasteParam) closingTaste.current = false;
-  }
-  const leaveTasteStep = useAdminBack(`${location.pathname}${(() => { const q = new URLSearchParams(location.search); q.delete('taste'); const t = q.toString(); return t ? `?${t}` : ''; })()}`);
+  const { id: tasteStepId, set: setTasteStep, move: moveTasteStep, closeRequest: tasteCloseAsk } = useTasteStep(addressTaste);
   // Curate draws the Library twice (phone and desk layouts, one hidden by CSS),
   // and both read the address: only the one on screen opens the tasting.
   const workspaceRef = React.useRef<HTMLDivElement>(null);
@@ -210,12 +193,12 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
   }, [addressTaste]);
-  const activeTastingId = tastingStep ? tastingStep.id : addressTaste ? (onScreen ? tasteParam || heldTaste : null) : ownTastingId;
+  const activeTastingId = tastingStep ? tastingStep.id : addressTaste ? (onScreen ? tasteStepId : null) : ownTastingId;
   const setActiveTastingId = useCallback((id: string | null) => {
     if (tastingStep) tastingStep.onChange(id, id ? 'open' : 'close');
-    else if (addressTaste) { if (id) { setHeldTaste(null); setTasteParam(id); } else if (tasteParam) { closingTaste.current = true; leaveTasteStep(); } else setHeldTaste(null); }
+    else if (addressTaste) setTasteStep(id);
     else setOwnTastingId(id);
-  }, [tastingStep, addressTaste, tasteParam, setTasteParam, leaveTasteStep]);
+  }, [tastingStep, addressTaste, setTasteStep]);
   const [collapsedSuppliers, setCollapsedSuppliers] = useState<Set<string>>(() => new Set());
   const [localPreference, setLocalPreference] = useState(readLibraryPricePreference);
   const pricePreference = displayPreference ?? localPreference;
@@ -703,7 +686,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     index: run.indexOf(activeTastingId),
     count: run.length,
     // history: refine (the same tasting step, now on another tea)
-    onSelect: (index: number) => { const id = run[index]; if (id) { if (tastingStep) tastingStep.onChange(id, 'move'); else if (addressTaste) setTasteParam(id, { refine: true }); else setOwnTastingId(id); } },
+    onSelect: (index: number) => { const id = run[index]; if (id) { if (tastingStep) tastingStep.onChange(id, 'move'); else if (addressTaste) moveTasteStep(id); else setOwnTastingId(id); } },
   } : undefined;
 
   // ─── Empty state ──────────────────────────────────────────────────────────
@@ -967,23 +950,8 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       />
 
       {/* The active tasting survives a saved tea leaving the To taste filter. */}
-      {activeTasting && <TastingSession key={activeTasting.id}
-        item={{ id: activeTasting.id, name: activeTasting.name, type: activeTasting.type, image: activeTasting.photos?.[0], sourceType: 'compass', compassEntryId: activeTasting.id }}
-        initialData={activeTasting.tasting ?? activeTasting.tastingHistory?.at(-1)?.data}
-        onClose={() => setActiveTastingId(null)}
-        sequence={tastingSequence}
-        onAfterSave={(data, verdict, _wouldBuy, record) => saveCurateTasting(activeTasting.id, data, verdict, { record })}
-        closeRequest={addressTaste ? tasteCloseAsk : undefined}
-        endQuestion={redesign?.pair ? ({ wantToPurchase }) => {
-          // One tap answers, then back to where he came from or on to the next tea.
-          const leave = () => {
-            const next = tastingSequence && tastingSequence.index < tastingSequence.count - 1 ? tastingSequence.index + 1 : -1;
-            if (next >= 0) tastingSequence!.onSelect(next); else setActiveTastingId(null);
-          };
-          return <TastingEndQuestion look={redesign.pairLook} wantToPurchase={wantToPurchase} current={pairAnswerOf(activeTasting)} onNotYet={leave}
-            onAnswer={async answer => { await saveCompassEntry(activeTasting.id, pairPatch(useTeaCompassStore.getState().getEntry(activeTasting.id) ?? activeTasting, answer)); leave(); }} />;
-        } : undefined}
-      />}
+      {activeTasting && <EntryTasting key={activeTasting.id} entry={activeTasting} onClose={() => setActiveTastingId(null)}
+        sequence={tastingSequence} closeRequest={addressTaste ? tasteCloseAsk : undefined} pairLook={redesign?.pair ? redesign.pairLook : undefined} />}
       {/* Batch tasting review, full-screen triage of untriaged tastings */}
       {reviewOpen && (
         <SessionReview

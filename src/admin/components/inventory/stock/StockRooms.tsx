@@ -63,6 +63,8 @@ export interface RoomActions {
   /** The one order of suppliers, the same on every tab. */
   supplierOrder?: SupplierOrder;
   /** On the way: each supplier says what is coming, opens its orders beside the list, and `rail` is what is open there. */
+  /** Needs you: a supplier says how many of its teas wait, and nothing here counts, moves or deletes. */
+  tally?: boolean;
   way?: { line: (label: string) => { note: string } | null; openSupplier: (label: string) => void; rail: ReactNode } | null;
 }
 
@@ -141,7 +143,7 @@ type Menu = { x: number; y: number; label: string; items: readonly PointerMenuIt
 const ARRANGE_ICON = { vendor: UserRound, type: Leaf } as const;
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, onPlace, codeOf, photoOf, way }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, onPlace, codeOf, photoOf, way, tally }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onGroupBy?: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
@@ -151,6 +153,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   codeOf?: (group: RoomGroup) => string | null | undefined;
   photoOf?: (group: RoomGroup) => string | null | undefined;
   way?: RoomActions['way'];
+  tally?: boolean;
 }) {
   // Side bar 5 (Adrian, 2026-12-19): each supplier's small face, name and what is
   // on its shelf, with a quiet bar for its share of the biggest supplier's.
@@ -167,12 +170,12 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
         onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>; })}
       {/* The whole list again, when one group is chosen: the count of everything, as a button. */}
       <Button variant="plain" type="button" aria-pressed={value === null} onClick={() => onChange(null)} className="stock-room-arrange-all" title={allLabel}>
-        {way && groupBy === 'vendor' ? `${groups.length} ${groups.length === 1 ? 'supplier' : 'suppliers'}` : faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
+        {way && groupBy === 'vendor' ? `${groups.length} ${groups.length === 1 ? 'supplier' : 'suppliers'}` : faces && !tally ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
     </div>
     : <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />}
     {groups.map(group => { const coming = groupBy === 'vendor' ? way?.line(group.key) : null; return <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' && !way ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
-      amount={coming ? coming.note : faces ? shelfText(onShelf(group.items)) : undefined} share={faces && !way ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
-      low={way ? 0 : group.items.filter(FLAG_TEST.low).length} uncounted={way ? 0 : group.items.filter(FLAG_TEST.uncounted).length}
+      amount={coming ? coming.note : faces && !tally ? shelfText(onShelf(group.items)) : undefined} share={faces && !way && !tally ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
+      low={way || tally ? 0 : group.items.filter(FLAG_TEST.low).length} uncounted={way || tally ? 0 : group.items.filter(FLAG_TEST.uncounted).length}
       flag={value === group.key ? flag : null}
       onClick={() => (coming ? way!.openSupplier(group.key) : onChange(value === group.key && !flag ? null : group.key))}
       onFlag={kind => onFlag(group.key, kind)}
@@ -216,7 +219,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   if (!on || !groups) return { active: null, rail: null, only: null, menu: null, full: false };
   const full = open && (!!fullParam || actions?.tea?.id === arrivedFor);
   const active = room !== null && groups.some(group => group.key === room) ? room : null;
-  const only = active && flag ? FLAG_TEST[flag] : null;
+  const only = active && flag && !actions?.tally ? FLAG_TEST[flag] : null;
   // Suppliers stand in one order on every tab, the Published one or his own; types
   // and stages keep the order the list itself uses.
   const order = groupBy === 'vendor' ? actions?.supplierOrder : undefined;
@@ -226,7 +229,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     order?.keep(moveKey(keys, dragged, Math.max(0, keys.indexOf(target))));
   };
 
-  const supplierMenu = groupBy === 'vendor' && actions ? (event: MouseEvent, group: RoomGroup) => {
+  const supplierMenu = groupBy === 'vendor' && actions && !actions.tally ? (event: MouseEvent, group: RoomGroup) => {
     event.preventDefault();
     event.stopPropagation();
     // Curate-only samples are not Stock teas: these actions leave them alone.
@@ -309,10 +312,10 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     : tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
       supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} onRemove={actions.remove} />
     : actions?.way?.rail ? actions.way.rail
-    : <StockRoomsRail way={actions?.way} groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel} onPlace={placeSeller}
+    : <StockRoomsRail way={actions?.way} tally={actions?.tally} groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel} onPlace={placeSeller}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
-      onCount={actions?.counted && !actions.way ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
+      onCount={actions?.counted && !actions.way && !actions.tally ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.way ? undefined : actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.way || actions?.tally ? undefined : actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} />,
   };
 }
