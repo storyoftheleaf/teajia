@@ -27,6 +27,7 @@ import {
   HOST_SELF_SCOPE, HOST_TOKEN_LABEL_MAX, hostTokensOpen,
   type HostToken, type HostTokenList, type HostTokenMinted,
 } from '../../src/lib/hostTokens';
+import { privateJson } from './privateJson';
 
 export type HostTokensEnv = {
   DB: D1Database; HOST_TOKENS_OPEN?: string; FEW_HOSTS_OPEN?: string; ANYONE_HOSTS_OPEN?: string;
@@ -78,12 +79,7 @@ export interface HostTokensDeps<E> {
   ensurePersonalAccount(env: E, userId: string, name: string | undefined): Promise<{ id: string } | null>;
 }
 
-function answer(value: unknown, status = 200): Response {
-  return new Response(JSON.stringify(value), {
-    status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' },
-  });
-}
-const refuse = (status: number, code: string, error: string) => answer({ error, code }, status);
+const refuse = (status: number, code: string, error: string) => privateJson({ error, code }, status);
 const notFound = () => refuse(404, 'not_found', 'Not found');
 
 function mcpUrlOf(request: Request): string {
@@ -140,7 +136,7 @@ export function hostTokensRoutes<E extends HostTokensEnv>(deps: HostTokensDeps<E
     const accountId = await personalAccountId(env.DB, host.userId);
     const tokens = accountId ? await liveHostTokens(env.DB, host.userId, accountId) : [];
     const body: HostTokenList = { tokens, may_connect: host.may, mcp_url: mcpUrlOf(request) };
-    return answer(body);
+    return privateJson(body);
   };
 
   const mint: Handler<E> = async (request, env) => {
@@ -184,7 +180,7 @@ export function hostTokensRoutes<E extends HostTokensEnv>(deps: HostTokensDeps<E
       id, label: input.label, prefix, created_at: row?.created_at ?? new Date().toISOString(), last_used_at: null,
       token: secret, mcp_url: mcpUrlOf(request),
     };
-    return answer(body, 201);
+    return privateJson(body, 201);
   };
 
   const revoke: Handler<E> = async (request, env, params) => {
@@ -201,7 +197,7 @@ export function hostTokensRoutes<E extends HostTokensEnv>(deps: HostTokensDeps<E
       `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
        VALUES (?, 'MCP_TOKEN_REVOKED', ?, ?, 'mcp_token', ?, ?)`,
     ).bind(crypto.randomUUID(), `Host assistant key disconnected: ${params.id}`, host.email, params.id, accountId).run();
-    return answer({ ok: true });
+    return privateJson({ ok: true });
   };
 
   return [

@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../components/shared/Button';
@@ -20,7 +20,7 @@ import { doorOf } from '../components/host/hostTableParts';
 import { ShareLinkRow } from '../components/shared/ShareLinkRow';
 import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
-  TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
+  TableCardEditor, TableCardSealed, WrittenLink, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
 import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
 import { dayWords, tableClock } from '../lib/tableWords';
@@ -325,6 +325,8 @@ function TableMade({ id, justMade, spaces, onAnother }: {
   spaces: TableCardSpace[]; onAnother: () => void;
 }) {
   const { user } = useAuth();
+  // The button that made it sits under a tall card, so the ending starts at its first line.
+  const top = useCallback((ending: HTMLDivElement | null) => { if (ending) window.scrollTo({ top: 0 }); }, []);
   const { data, isError, refetch } = useQuery({
     queryKey: ['host-table-link', user?.email, id],
     queryFn: () => api.tables.get(id),
@@ -361,7 +363,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
   const waiting = ask && ask.status !== 'yes';
   const owner = ask?.owner || space?.owner || 'The space’s owner';
   return (
-    <div data-testid="table-made">
+    <div data-testid="table-made" ref={top}>
       {waiting
         ? <h1 className="htc-title htc-rise">The table <span className="htc-gi">{ask.status === 'asked' ? 'is asked for.' : ask.status === 'withdrawn' ? 'is taken back.' : 'is not this time.'}</span></h1>
         : <h1 className="htc-title htc-rise">The table <span className="htc-gi">is set.</span></h1>}
@@ -370,7 +372,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
       </div>
       {!waiting && (
         <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+          <WrittenLink url={link} label="Table link" />
           <ShareLinkRow linkShown className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
         </div>
       )}

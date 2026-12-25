@@ -1,4 +1,3 @@
-import React from 'react';
 import { AtlasFrame, AtlasLoadState, AtlasSearchBox } from '../AtlasFrame';
 import { AtlasAddSourceLink } from '../AtlasAddSourceLink';
 import { TopicIndex } from '../AtlasIndex';

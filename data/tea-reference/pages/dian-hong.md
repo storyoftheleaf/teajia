@@ -9,9 +9,10 @@ made_in:
   - lincang
 visibility: public
 source_ids:
+  - black-tea-assamica-processing-metabolomics-2024
   - global-tea-hut-2017-02-p3
   - global-tea-hut-2017-08-p21
-  - black-tea-assamica-processing-metabolomics-2024
+  - zhwiki-dianhong
 ---
 
 ## What Dian Hong is {#definition}
@@ -32,7 +33,7 @@ When the war cut China off from its eastern tea regions, the country needed a ne
 
 ## The first batch to London {#history-history}
 
-In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
+The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. [cite:zhwiki-dianhong] Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
 
 ## How Dian Hong is made {#making}
 

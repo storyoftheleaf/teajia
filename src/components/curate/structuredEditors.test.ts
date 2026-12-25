@@ -7,19 +7,19 @@ const line = () => ({ id: 'line-1', compass_entry_id: 'tea-1', vendor_item_numbe
 
 describe('structured vendor editor payload', () => {
   it('preserves all hydrated contact entries and their order while explicitly replacing the complete list', () => {
-    const contacts = [{ channel: 'email', handle: 'kate@example.com' }, { channel: 'email', handle: 'info@example.com' }, { channel: 'signal', handle: '+123', label: 'Orders' }];
-    const payload = vendorFieldsPayload({ vendor_code: ' LKY ', contact_people: [{ id: 'kate', name: 'Kate Ng', title: 'Sales manager' }], addresses: [], contacts });
-    expect(payload).toMatchObject({ vendor_code: 'LKY', contacts_mode: 'replace', contacts });
-    expect(payload.contact_people).toEqual([{ id: 'kate', name: 'Kate Ng', title: 'Sales manager' }]);
+    const contacts = [{ channel: 'email', handle: 'kit@example.com' }, { channel: 'email', handle: 'info@example.com' }, { channel: 'signal', handle: '+123', label: 'Orders' }];
+    const payload = vendorFieldsPayload({ vendor_code: ' HTH ', contact_people: [{ id: 'kit', name: 'Kit Yau', title: 'Sales manager' }], addresses: [], contacts });
+    expect(payload).toMatchObject({ vendor_code: 'HTH', contacts_mode: 'replace', contacts });
+    expect(payload.contact_people).toEqual([{ id: 'kit', name: 'Kit Yau', title: 'Sales manager' }]);
   });
   it('uses explicit empty arrays and null code to clear fields without inventing replacements', () => {
     expect(vendorFieldsPayload({ vendor_code: '', contact_people: [], addresses: [], contacts: [] })).toEqual({ vendor_code: null, contacts_mode: 'replace', contact_people: [], addresses: [], contacts: [] });
   });
   it('keeps a person\'s Chinese name and a Chinese address in their own fields, and drops them when blank', () => {
-    const payload = vendorFieldsPayload({ vendor_code: '', contact_people: [{ id: 'xwt-owner', name: ' Liang Hongjie ', chinese_name: ' 梁弘杰 ' }, { id: 'kate', name: 'Kate Ng', chinese_name: '  ' }],
-      addresses: [{ id: 'shop', label: 'Shop', address: '2F, 508 Fangcun Tea Market, Guangzhou', address_chinese: '芳村茶叶城508号二楼' }, { id: 'office', label: 'Office', address: 'Chai Wan', address_chinese: '' }], contacts: [] });
-    expect(payload.contact_people).toEqual([{ id: 'xwt-owner', name: 'Liang Hongjie', chinese_name: '梁弘杰' }, { id: 'kate', name: 'Kate Ng' }]);
-    expect(payload.addresses).toEqual([{ id: 'shop', label: 'Shop', address: '2F, 508 Fangcun Tea Market, Guangzhou', address_chinese: '芳村茶叶城508号二楼' }, { id: 'office', label: 'Office', address: 'Chai Wan' }]);
+    const payload = vendorFieldsPayload({ vendor_code: '', contact_people: [{ id: 'myt-owner', name: ' Pei Songlin ', chinese_name: ' 裴松林 ' }, { id: 'kit', name: 'Kit Yau', chinese_name: '  ' }],
+      addresses: [{ id: 'shop', label: 'Shop', address: '3F, 12 Lotus Tea Market, Guangzhou', address_chinese: '莲花茶叶城12号三楼' }, { id: 'office', label: 'Office', address: 'Chai Wan', address_chinese: '' }], contacts: [] });
+    expect(payload.contact_people).toEqual([{ id: 'myt-owner', name: 'Pei Songlin', chinese_name: '裴松林' }, { id: 'kit', name: 'Kit Yau' }]);
+    expect(payload.addresses).toEqual([{ id: 'shop', label: 'Shop', address: '3F, 12 Lotus Tea Market, Guangzhou', address_chinese: '莲花茶叶城12号三楼' }, { id: 'office', label: 'Office', address: 'Chai Wan' }]);
   });
   it('refuses incomplete addresses instead of putting factual data in notes', () => {
     expect(() => vendorFieldsPayload({ vendor_code: '', contact_people: [], addresses: [{ id: 'office', label: '', address: 'Queen’s Road' }], contacts: [] })).toThrow();
@@ -44,10 +44,10 @@ describe('structured vendor quote editor payload', () => {
     expect(quoteDraftPayload('vendor-1', draft).lines?.[0].price_per_unit_grams).toBe(1000);
   });
   it('pairs the minimum order with its stated currency and keeps structured header terms', () => {
-    const draft = { ...quote(), reference: 'LKY 2026', issued_to: 'Adrian', quote_date: '2026-10-08', validity_days: '30', valid_until: '2026-11-07', minimum_order_amount: '0', payment_terms: 'Bank transfer' };
+    const draft = { ...quote(), reference: 'HTH 2026', issued_to: 'Adrian', quote_date: '2026-10-08', validity_days: '30', valid_until: '2026-11-07', minimum_order_amount: '0', payment_terms: 'Bank transfer' };
     expect(() => quoteDraftPayload('vendor-1', draft)).toThrow(/amount and currency/);
     const payload = quoteDraftPayload('vendor-1', { ...draft, currency: 'HKD' });
-    expect(payload).toMatchObject({ reference: 'LKY 2026', minimum_order_amount: 0, currency: 'HKD', validity_days: 30, payment_terms: 'Bank transfer' });
+    expect(payload).toMatchObject({ reference: 'HTH 2026', minimum_order_amount: 0, currency: 'HKD', validity_days: 30, payment_terms: 'Bank transfer' });
     expect(payload).not.toHaveProperty('notes');
   });
   it('rejects invalid calendar dates and discounts above the quoted limit', () => {
@@ -55,7 +55,7 @@ describe('structured vendor quote editor payload', () => {
     expect(() => quoteDraftPayload('vendor-1', { ...quote(), lines: [{ ...line(), discount_percent: '101' }] })).toThrow();
   });
   it('preserves hydrated discount facts when editing other quote fields', () => {
-    const saved = { id: 'quote-1', vendor_id: 'vendor-1', reference: 'LKY', minimum_order_amount: 2000, currency: 'HKD', discount_percent: 25, discount_condition_type: 'min_order_amount' as const, discount_min_amount: 5000, discount_min_currency: 'HKD', lines: [{ id: 'line-1', compass_entry_id: 'tea-1', discount_percent: 0 }] };
+    const saved = { id: 'quote-1', vendor_id: 'vendor-1', reference: 'HTH', minimum_order_amount: 2000, currency: 'HKD', discount_percent: 25, discount_condition_type: 'min_order_amount' as const, discount_min_amount: 5000, discount_min_currency: 'HKD', lines: [{ id: 'line-1', compass_entry_id: 'tea-1', discount_percent: 0 }] };
     const draft = quoteToDraft(saved); draft.payment_terms = 'Transfer';
     expect(quoteDraftPayload('vendor-1', draft)).toMatchObject({ discount_percent: 25, discount_condition_type: 'min_order_amount', discount_min_amount: 5000, discount_min_currency: 'HKD', minimum_order_amount: 2000, payment_terms: 'Transfer', lines: [{ discount_percent: 0 }] });
   });

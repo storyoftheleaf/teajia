@@ -2,6 +2,7 @@
 // are metadata on that object, so readers can never see a partial gallery.
 import { readTeawareDetails } from './teawareDetails';
 import { sha256Hex } from './inquiryDomain';
+import { digestOf } from './secretText';
 
 const PREFIX = '/api/admin/stock-gallery/';
 const UUID = /^(?:[a-f0-9]{32}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$/i;
@@ -89,8 +90,7 @@ async function stage(request: Request, bucket: R2Bucket, prefix: string, stockId
     if (bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff || bytes[bytes.length - 2] !== 0xff || bytes[bytes.length - 1] !== 0xd9) {
       return failure('Invalid JPEG file.', 415);
     }
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
-    const sha256 = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+    const sha256 = await digestOf(buffer);
     if (slots.some(slot => slot.sha256 === sha256)) return failure('A photo appears twice.', 400);
     slots.push({ sha256, length: file.size, type: 'image/jpeg' });
     images.push(buffer);

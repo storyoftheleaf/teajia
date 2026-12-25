@@ -6,8 +6,6 @@ material: "Jingdezhen porcelain"
 teawareCategory: cup
 grams: 10
 stock: 10
-cost: "11.03 HKD"
-vendor: "HK Platform"
 ---
 
 Hong Linglong (红玲珑) is the red-glazed version of the rice-grain perforation technique.

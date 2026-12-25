@@ -14,8 +14,10 @@ import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib
 import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { emailConsentApi, holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
+import { SHOWN_NAME_LABEL } from '../lib/shownName';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
 import { GoogleDoor } from '../components/auth/GoogleDoor';
+import { PasswordRecovery } from '../components/auth/PasswordRecovery';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md min-h-tap px-3 py-2 text-ui-16 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
 const labelClass = `${TYPOGRAPHY_CLASSES.label} block text-tea-text-sec mb-1`;
@@ -64,15 +66,12 @@ export default function SignInPage() {
   const [passwordOffered, setPasswordOffered] = useState(false);
   // A newcomer from an invoice joins here, so the sign-up box comes with them.
   const emailUpdates = useSignupEmailConsent();
+  const [firstNameShown, setFirstNameShown] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [requestRetryable, setRequestRetryable] = useState(false);
   const [loading, setLoading] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [forgotEmail, setForgotEmail] = useState('');
-  const [forgotLoading, setForgotLoading] = useState(false);
-  const [forgotError, setForgotError] = useState('');
-  const [forgotSent, setForgotSent] = useState(false);
   // One request per press. `loading` disables the button, but state lands a
   // render late, so a second Enter or a password manager's own submit can slip
   // in before it does. A ref is set the moment the first one starts.
@@ -90,20 +89,6 @@ export default function SignInPage() {
       return typeof value === 'string' ? value : fallback;
     };
     return { identifier: read('identifier', identifier).trim(), password: read('password', password) };
-  };
-
-  const handleForgotSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setForgotError('');
-    setForgotLoading(true);
-    try {
-      await api.auth.forgotPassword(forgotEmail.trim());
-      setForgotSent(true);
-    } catch (err: unknown) {
-      setForgotError((err as Error)?.message || 'Could not send reset email. Please try again.');
-    } finally {
-      setForgotLoading(false);
-    }
   };
 
   // Every method completes here; only the caller's destination varies.
@@ -171,7 +156,7 @@ export default function SignInPage() {
     setLoading(true);
     try {
       await auth.signInWithCode(identifier.trim(), code);
-      if (keeping) void emailConsentApi.finishSignup(emailUpdates.checked, 'code').catch(() => undefined);
+      if (keeping) void emailConsentApi.finishSignup(emailUpdates.checked, 'code', firstNameShown).catch(() => undefined);
     } catch (err: unknown) {
       setError((err as Error)?.message || 'Incorrect code. Please try again.');
     } finally {
@@ -192,13 +177,14 @@ export default function SignInPage() {
 
       {keeping && <div className="mb-3" data-testid="signin-email-consent">
         <EmailConsentBox id="signin-email-updates" checked={emailUpdates.checked} onChange={emailUpdates.choose} label={SIGNUP_EMAIL_CONSENT_LABEL} />
+        <EmailConsentBox id="signin-shown-name" checked={firstNameShown} onChange={setFirstNameShown} label={SHOWN_NAME_LABEL} />
       </div>}
 
       <GoogleDoor
         href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', googleReturn))}`)}
         onClick={() => {
           if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
-          if (keeping) holdSignupEmailConsent(emailUpdates.checked);
+          if (keeping) holdSignupEmailConsent(emailUpdates.checked, firstNameShown);
         }}
       >
         Continue with Google
@@ -289,39 +275,13 @@ export default function SignInPage() {
           {passwordMode ? (passwordOffered ? 'Email me a code instead' : 'Use email code instead') : 'Use password instead'}
         </button>
         {passwordMode && (
-          <button type="button" aria-expanded={forgotOpen} aria-controls="password-recovery" onClick={() => {
-            setForgotOpen(v => !v); setForgotError('');
-            if (!forgotOpen && !forgotEmail) setForgotEmail(identifier.includes('@') ? identifier.trim() : '');
-          }} className="tap-target min-h-tap text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">Forgot password?</button>
+          <button type="button" aria-expanded={forgotOpen} aria-controls="password-recovery" onClick={() => setForgotOpen(value => !value)} className="tap-target min-h-tap text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">Forgot password?</button>
         )}
       </div>
 
-      {passwordMode && forgotOpen && (
-        <section id="password-recovery" aria-label="Password recovery" className="mt-2 border-t border-tea-border pt-4">
-          {forgotSent ? (
-            <div role="status" className="text-ui-13 text-tea-text-sec">
-              <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Check your email</h2>
-              <p className="mt-1">If an account exists for that address, we’ve sent a password reset link.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleForgotSubmit} className="space-y-3" aria-busy={forgotLoading}>
-              <div>
-                <label className={labelClass} htmlFor="recovery-email">Recovery email</label>
-                <input id="recovery-email" type="email" value={forgotEmail} onChange={e => { setForgotEmail(e.target.value); setForgotError(''); }}
-                  autoComplete="email" className={inputClass} placeholder="you@example.com" required
-                  aria-invalid={Boolean(forgotError)} aria-describedby={forgotError ? 'recovery-error' : undefined} />
-              </div>
-              {forgotError && <p id="recovery-error" role="alert" className="text-ui-13 text-tea-error">{forgotError}</p>}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onClick={() => { setForgotOpen(false); setForgotError(''); }}
-                  className="tap-target min-h-tap text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">Cancel</button>
-                <button type="submit" disabled={forgotLoading || !forgotEmail.trim()}
-                  className="btn-primary">{forgotLoading ? 'Sending…' : 'Send reset link'}</button>
-              </div>
-            </form>
-          )}
-        </section>
-      )}
+      <PasswordRecovery open={passwordMode && forgotOpen}
+        suggestedEmail={identifier.includes('@') ? identifier.trim() : ''}
+        onCancel={() => setForgotOpen(false)} />
       {/* From Keep the emailed code makes the account, so there is no second door to offer. */}
       {!keeping && <div className="mt-3 border-t border-tea-border pt-2">
         <button type="button" onClick={() => {

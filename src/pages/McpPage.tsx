@@ -1,5 +1,5 @@
 import { PageTop } from '../components/shared/PageTop';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Eye, KeyRound, LogIn, ShieldCheck, ShoppingBag, Undo2 } from 'lucide-react';
@@ -111,11 +111,11 @@ export default function McpPage() {
         <meta name="description" content={DESCRIPTION} />
       </Helmet>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-6 pb-nav-gap md:px-6 lg:gap-20 lg:py-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-6 md:px-6 lg:gap-20 lg:py-8">
         {/* What it is */}
         <div className="max-w-3xl">
           <PageTop className="!mb-0 !pt-0" label="The Teajia connector" title="Run your tea shop from a conversation." />
-          <p className="body-prose mt-4 text-tea-text-sec">
+          <p className="max-w-[60ch] body-prose mt-4 text-tea-text-sec">
             Connect Claude, ChatGPT or your own agent to your Teajia shop. It works the same records you do:
             it brings a sample in, prices it, writes the invoice and sends the parcel. Every change is shown
             to you first and happens only when you say yes.

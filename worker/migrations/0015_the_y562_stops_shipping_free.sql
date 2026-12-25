@@ -22,7 +22,7 @@
 -- a 1993 non-teaware tea currently shipping free, which is this tea's own
 -- fingerprint. The known facts about it: 中茶吉幸 Y562, Zhongcha Jixing, China
 -- National Yunnan Tea I/E Corp, roughly 1993 ripe, 100 g boxes, 60 CNY a box
--- from Boyuan Tea Shop in Guangzhou.
+-- from the seller in Guangzhou.
 --
 -- If clause B does catch a second 1993 tea, what happens to it is that it stops
 -- shipping free and follows the shop rate like everything else on the shelf,

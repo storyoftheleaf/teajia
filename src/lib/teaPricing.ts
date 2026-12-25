@@ -119,6 +119,12 @@ export function minimumOrderGrams(unitGrams?: number, config: TeaPricingConfig =
   return unitGrams && unitGrams > 0 ? unitGrams : Math.min(...config.sizesG);
 }
 
+/** One cart pack can hold up to 9,999 g, in complete units when sealed. */
+export function maximumCartPackGrams(unitGrams?: number): number {
+  const limit = 9999;
+  return unitGrams && unitGrams > 0 ? Math.max(1, Math.floor(limit / unitGrams)) * unitGrams : limit;
+}
+
 /**
  * Round an amount to something the shop can actually send.
  *

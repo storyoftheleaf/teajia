@@ -36,7 +36,7 @@ const WHEN_0008_RAN = { Yuan: 7.16, USD: 1, HKD: 7.81, IDR: 17400 };
 /** Rates now. The yuan has moved; the migration still has to find those rows. */
 const TODAY = { Yuan: 7.12, USD: 1, HKD: 7.78, IDR: 17550 };
 
-const HUANG_WEI = [
+const HAZEL_WEN = [
   '2ec4bcf5-1773-453c-b710-5b859203cb4e',
   'd8b6bcc0-e5d1-4ed1-8cab-67b3bd62d0dc',
   'bb692acb-b4a0-4114-afa8-c9644140eb5f',
@@ -148,14 +148,14 @@ describe('migration 0010, freight follows the shop again', () => {
     }
   });
 
-  it('clears the three Huang Wei teas by id, not by their figure', () => {
+  it('clears the three Hazel Wen teas by id, not by their figure', () => {
     // They came in at the intake default of 10, which is a number that might be
     // deliberate somewhere else in the shop. Adrian authorised these three.
     const result = migrate([
-      ...HUANG_WEI.map(id => ({ id, type: 'Dark', currency: 'CNY', rate: 10 * WHEN_0008_RAN.Yuan })),
+      ...HAZEL_WEN.map(id => ({ id, type: 'Dark', currency: 'CNY', rate: 10 * WHEN_0008_RAN.Yuan })),
       { id: 'someone-elses-ten', type: 'Dark', currency: 'CNY', rate: 10 * WHEN_0008_RAN.Yuan },
     ]);
-    for (const id of HUANG_WEI) expect(result.get(id), `${id} is still pinned`).toBeNull();
+    for (const id of HAZEL_WEN) expect(result.get(id), `${id} is still pinned`).toBeNull();
     expect(result.get('someone-elses-ten'), 'a rate of 10 elsewhere was cleared on the strength of its number')
       .not.toBeNull();
   });

@@ -37,7 +37,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1980, this tea is now forty-six years old. Dark tea is made to be kept, and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it [cool and dry](dark:ageing) for a slow, clean change, others warmer and more humid for a faster, deeper one. Each style sets its own measure of when a tea counts as aged, and this one has had forty-six years to change."
+        "text": "Made in 1980, this tea is now {age 1980} years old. Dark tea is made to be kept, and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it [cool and dry](dark:ageing) for a slow, clean change, others warmer and more humid for a faster, deeper one. Each style sets its own measure of when a tea counts as aged, and this one has had {age 1980} years to change."
       }
     ],
     "notice": {

@@ -6,8 +6,6 @@ material: "Clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "208 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Another Chaozhou-style teapot.

@@ -6,8 +6,6 @@ material: "Cast iron"
 teawareCategory: decorative
 grams: 2
 stock: 2
-cost: "199 Yuan"
-vendor: "Bali Cargo"
 ---
 
 <!-- No lore yet -->

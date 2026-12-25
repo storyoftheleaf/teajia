@@ -36,7 +36,7 @@ import { buildTeaMasterReadiness, type ShopReadinessInput, type TeaMasterReadine
 import { usePersonReadiness } from '../readiness/usePersonReadiness';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { Button } from '../shared/Button';
-import { useStepParam } from '../../hooks/useStepParam';
+import { useInputParam, useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
@@ -204,10 +204,10 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // Location switch state
   const [switchingTo, setSwitchingTo] = useState<string | null>(null);
   const [overlayLocationSearch, setOverlayLocationSearch] = useState('');
-  const [pageLocationSearch, setPageLocationSearch] = useStepParam('q');
+  const [pageLocationSearch, setPageLocationSearch] = useInputParam('q');
   const locationSearch = asPage ? pageLocationSearch : overlayLocationSearch;
   const setLocationSearch = (text: string) => {
-    if (asPage) setPageLocationSearch(text, { refine: true }); // history: refine
+    if (asPage) setPageLocationSearch(text);
     else setOverlayLocationSearch(text);
   };
 
@@ -229,7 +229,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     retry: false,
   });
   const accountContextName = localAccountContextName || accountContext?.name || null;
-  const inactiveMemberships = memberships.filter(m => m.account_id !== activeAccountId);
+  const canSwitchLocation = memberships.some(m => m.account_id !== activeAccountId);
   const membershipRole = activeMembership?.role;
   const isStaff = membershipRole === 'staff' || membershipRole === 'owner' || auth.isAdmin;
   // The Manage rooms this person may open, from the same list the desktop
@@ -479,6 +479,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // `null` until the read succeeds, so the panel never claims a calm it has
   // not measured. An empty array is a real answer; a failed read is not.
   const attentionItems = attentionLoaded ? attention.items : null;
+  const curateWaiting = attentionLoaded ? attention.teas ?? [] : [];
 
   // Pay is private: requests to see this person's payment details, answered
   // here. Null for a reader with no public profile (the worker says 409 and
@@ -601,12 +602,16 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   // Header state
   const isSubView = panelView !== 'main';
+  // The page itself opens on the person's name and sets its own width; its
+  // views keep the bar with Back.
+  const isYourTable = asPage && !isSubView && auth.isAuthenticated;
   // One width rule for the whole panel. The panel fills the screen, so any
   // view left uncapped stretches its buttons edge to edge on desktop. Three
   // widths: the signed-in launchpad's tile grid, the three lists (sessions,
   // the tasting journal and the cellar, whose rows carry more than a form field), and
   // everything else.
   const panelColumn =
+    isYourTable ? '' :
     panelView === 'main' && auth.isAuthenticated ? 'max-w-[920px]' :
     panelView === 'events' || panelView === 'journal' || panelView === 'cellar' ? 'max-w-xl' :
     'max-w-sm';
@@ -620,16 +625,17 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     panelView === 'cellar' ? 'Tea Chest' :
     'Your Table';
 
-  // Filtered memberships for location switcher
+  // A direct visit can have only the current table, with nothing to search.
+  const locationQuery = canSwitchLocation ? locationSearch.trim() : '';
   const filteredMemberships = useMemo(() => {
-    if (!locationSearch.trim()) return memberships;
-    const q = locationSearch.toLowerCase();
+    if (!locationQuery) return memberships.filter(m => m.account_id !== activeAccountId);
+    const q = locationQuery.toLowerCase();
     return memberships.filter(m =>
       m.account_name.toLowerCase().includes(q) ||
       m.slug.toLowerCase().includes(q) ||
       getLocationFromSlug(m.slug).toLowerCase().includes(q)
     );
-  }, [memberships, locationSearch]);
+  }, [memberships, activeAccountId, locationQuery]);
 
   // ── Location card ───────────────────────────────────────────────────────────
   // Its Shop / Sessions / Ops links were cut (2026-09-29): the manage tile is
@@ -677,6 +683,9 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const InactiveLocationCard: React.FC<{ membership: AccountMembership }> = ({ membership }) => {
     const isLoading = switchingTo === membership.account_id;
+    const place = getLocationFromSlug(membership.slug).trim();
+    const showPlace = place && place.toLowerCase() !== membership.account_name.trim().toLowerCase();
+    const displayCurrency = getCurrencyFromSlug(membership.slug);
     return (
       <button
         onClick={() => handleSwitchLocation(membership)}
@@ -686,18 +695,23 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-tea-text-sec group-hover:bg-tea-gold transition-colors shrink-0" />
-            <span className="font-display text-ui-15 text-tea-text-sec group-hover:text-tea-text transition-colors truncate">
-              {membership.account_name}
-            </span>
-            {membership.role !== 'viewer' && (
-              <span className="inline-flex px-2 py-0.5 rounded-full text-ui-9 uppercase tracking-caps bg-tea-elevated text-tea-text-sec shrink-0">
-                {membership.role}
+            <div className="min-w-0 flex-1 flex flex-wrap items-center gap-1">
+              <span className="font-display text-ui-15 text-tea-text-sec group-hover:text-tea-text transition-colors min-w-0 break-words">
+                {membership.account_name}
               </span>
-            )}
+              {membership.role !== 'viewer' && (
+                <span className="inline-flex px-2 max-[360px]:px-1 py-0.5 rounded-full text-ui-9 uppercase tracking-caps max-[360px]:tracking-normal bg-tea-elevated text-tea-text-sec shrink-0">
+                  {membership.role}
+                </span>
+              )}
+              {!showPlace && <span className="ml-auto text-ui-12 text-tea-text-sec">{displayCurrency}</span>}
+            </div>
           </div>
-          <span className="text-ui-12 text-tea-text-sec mt-1 block ml-4">
-            {getLocationFromSlug(membership.slug)} · {getCurrencyFromSlug(membership.slug)}
-          </span>
+          {showPlace && (
+            <span className="text-ui-12 text-tea-text-sec mt-1 block ml-4 break-words">
+              {place} · {displayCurrency}
+            </span>
+          )}
         </div>
         {isLoading ? (
           <Loader2 size={14} className="animate-spin text-tea-text-sec shrink-0 ml-2" />
@@ -725,7 +739,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <div
         ref={focusTrapRef}
         className={asPage
-          ? 'page-bleed bg-tea-bg flex flex-col min-h-full'
+          ? 'page-bleed flex flex-col min-h-full'
           : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
@@ -745,7 +759,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
         />
 
         {/* Header: Close + Back cluster top-left; title absolutely centered; theme toggle demoted right */}
-        <div className="relative flex items-center px-4 py-2.5 border-b border-tea-border bg-tea-surface">
+        {isYourTable ? <h1 className="sr-only">{headerTitle}</h1> : <div className="relative flex items-center px-4 py-2.5 border-b border-tea-border bg-tea-surface">
           {/* Left cluster: Close, then Back (when in a sub-view) */}
           <div className="flex items-center gap-1 shrink-0 relative z-10">
             {asPage ? (
@@ -800,11 +814,11 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
               ? <Sun className="w-4 h-4" />
               : <Moon className="w-4 h-4" />}
           </button>
-        </div>
+        </div>}
 
         {/* Content */}
         <div ref={scrollRef} className={asPage
-          ? 'flex-1 relative pb-nav-gap surface-warm'
+          ? 'flex-1 relative pb-6'
           : 'flex-1 min-h-0 overflow-y-auto overscroll-contain relative pb-nav-gap surface-warm'}>
           {/* Account-switcher chip, only when user has multiple memberships
               and we're on the main panel view (any role: Operator/Member/Reader/Staff). */}
@@ -967,7 +981,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
             ══════════════════════════════════════════════════════════════ */}
             {panelView === 'location-switcher' && (
               <div className="px-6 pt-6 pb-6 animate-[fadeIn_0.3s_ease-out] space-y-4">
-                <div className="relative">
+                {canSwitchLocation && <div className="relative">
                   <Icons.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tea-text-sec pointer-events-none" />
                   <input
                     type="text"
@@ -977,30 +991,27 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                     autoFocus
                     className="w-full bg-tea-surface border border-tea-border rounded-md pl-9 pr-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors"
                   />
-                </div>
+                </div>}
 
-                {!locationSearch && (
+                {!locationQuery && (
                   <>
                     <div>
                       <ZoneLabel>Current</ZoneLabel>
                       <ActiveLocationCard />
                     </div>
-                    <Separator />
-                    <div>
+                    {canSwitchLocation && <>
+                      <Separator />
                       <ZoneLabel>All Locations ({memberships.length})</ZoneLabel>
-                    </div>
+                    </>}
                   </>
                 )}
 
                 <div className="space-y-2">
-                  {filteredMemberships
-                    .filter(m => locationSearch ? true : m.account_id !== activeAccountId)
-                    .map(m => (
-                      <InactiveLocationCard key={m.account_id} membership={m} />
-                    ))
-                  }
-                  {filteredMemberships.length === 0 && (
-                    <p className="text-ui-14 text-tea-text-sec text-center py-8">No locations match "{locationSearch}"</p>
+                  {filteredMemberships.map(m => (
+                    <InactiveLocationCard key={m.account_id} membership={m} />
+                  ))}
+                  {locationQuery && filteredMemberships.length === 0 && (
+                    <p className="break-words text-ui-14 text-tea-text-sec text-center py-8">No locations match "{locationQuery}"</p>
                   )}
                 </div>
               </div>
@@ -1014,6 +1025,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 still handles the signed-out case below. */}
             {panelView === 'main' && auth.isAuthenticated && asPage && (
               <LedgerView
+                // Another shop is another day's work: nothing done, ticked or cleared carries over.
+                key={activeAccountId ?? 'no-account'}
                 user={auth.user}
                 avatarDataUrl={avatarDataUrl}
                 onAvatarClick={handleAvatarClick}
@@ -1026,6 +1039,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 membershipsCount={memberships.length}
                 invoicesTable={invoiceCounts?.table ?? null}
                 attentionItems={attentionItems}
+                curate={curateWaiting}
+                themeDoor={{ label: theme === 'dark' ? 'Light mode' : 'Dark mode', onClick: toggleTheme }}
                 readiness={teaMasterReadiness}
                 payAccess={payAccessQuery.data ?? null}
                 payAccessBusy={payAccessMutation.isPending}

@@ -25,7 +25,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A brick of [raw pu’er](sheng:identity) from Yunnan, the branch of pu’er that is never darkened by fast fermentation. Like all raw pu’er it begins as large-leaf tea that is [fried in a wok to kill the green](sheng:making), rolled and dried in the sun rather than by hot air, so some of the leaf’s own activity survives and lets the tea keep changing for years."
+        "text": "A brick of [raw pu’er](sheng:identity) from Yunnan, the branch of pu’er that is never darkened by fast fermentation. Like all raw pu’er it begins as large-leaf tea that is [fried in a wok to kill the green](sheng:making), rolled and dried in the sun rather than by hot air, so some of the leaf’s own activity survives and helps the tea keep changing for years."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",

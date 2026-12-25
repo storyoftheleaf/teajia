@@ -61,7 +61,8 @@ class InquiryDb {
         // The paused-tea lookup reads the same table; no fixture tea is paused.
         if (normalized.includes('from products') && normalized.includes('stock_known_at') && !normalized.includes('p.is_public = 1')) return { results: [] };
         if (normalized.includes('from products') && normalized.includes('account_id = ?')) {
-          const [accountId, ...ids] = values.map(String);
+          // The ids are bound as one JSON list (worker/src/idList.ts).
+          const [accountId, ids] = [String(values[0]), JSON.parse(String(values[1])) as string[]];
           return {
             results: [...new Set(ids)]
               .filter((id) => this.products.get(id) === accountId)

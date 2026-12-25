@@ -1,6 +1,5 @@
 import { currentAfterSitLink } from './afterSitCredential';
 import { privateAttendeeSeatMatch } from './privateSessionReflections';
-import { eraseKeptSetup } from './privateKeptSetupPhotos';
 import { sessionServedTeas } from './sessionServedTeas';
 
 type Scope = { accountId: string; userId: string };
@@ -56,13 +55,6 @@ export async function saveKeptSetup(db: D1Database, scope: Scope, access: SetupA
     ).bind(scope.userId, new Date().toISOString(), ...binds),
   ]);
   return getKeptSetup(db, scope, access);
-}
-
-export async function removeKeptSetupFromGuestLink(db: D1Database, scope: Scope, token: string) {
-  const attendee = await db.prepare(
-    'SELECT event_id FROM event_attendees WHERE magic_token = ? AND account_id = ? AND user_id = ?'
-  ).bind(token, scope.accountId, scope.userId).first<{ event_id: string }>();
-  return attendee ? eraseKeptSetup(db, scope, attendee.event_id) : true;
 }
 
 export async function listKeptSetups(db: D1Database, scope: { accountId: string | null; userId: string }) {

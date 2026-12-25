@@ -13,7 +13,7 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false 
 
 const Harness: React.FC = () => {
   const [open, setOpen] = useState(true);
-  const [name, setName] = useState(params.get('name') ?? 'Master Bo');
+  const [name, setName] = useState(params.get('name') ?? 'Maple Bay');
   return (
     <MemoryRouter>
       <p data-testid="list-name">{name}</p>

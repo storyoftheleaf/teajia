@@ -7,6 +7,7 @@ native_name: 正山小种
 parent: red
 made_in:
   - wuyi-mountains
+leaf: red-dark
 visibility: public
 source_ids:
   - global-tea-hut-2017-06-p33

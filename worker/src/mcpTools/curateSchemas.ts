@@ -19,8 +19,8 @@ export const CONTACT_PEOPLE_SCHEMA = list({
   type: 'object', additionalProperties: false,
   properties: {
     id: text(100),
-    name: { ...text(), description: 'English name (romanised, e.g. Liang Hongjie). Never Chinese characters here.' },
-    chinese_name: { ...text(200), description: 'Original Chinese name, e.g. 梁弘杰. Optional; shown only as a secondary line.' },
+    name: { ...text(), description: 'English name (romanised, e.g. Pei Songlin). Never Chinese characters here.' },
+    chinese_name: { ...text(200), description: 'Original Chinese name, e.g. 裴松林. Optional; shown only as a secondary line.' },
     title: text(),
   }, required: ['id','name'],
 });

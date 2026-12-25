@@ -212,16 +212,16 @@ export async function closeProposalLink(db: D1Database, accountId: string, id: s
   return Number(done.meta?.changes ?? 0) > 0;
 }
 
-/** What the client reads: the proposal's own words and nothing of the shop's records. */
+/** What the client reads: the proposal's own words, the number the shop answers on, and nothing else of the shop's. */
 export async function readProposalByLink(db: D1Database, token: string) {
   if (!/^[0-9a-f]{32}$/.test(token)) return null;
-  const row = await db.prepare(`SELECT ${COLUMNS}, account_id FROM client_proposals WHERE link_token = ?`)
-    .bind(token).first<Row & { account_id: string }>();
+  const row = await db.prepare(`SELECT ${COLUMNS}, account_id, (SELECT whatsapp_number FROM accounts WHERE id = account_id) AS whatsapp
+     FROM client_proposals WHERE link_token = ?`).bind(token).first<Row & { account_id: string; whatsapp: string | null }>();
   if (!row) return null;
   const { client_name, title, talked_on, cover, heard: said, purpose, kept, brings, steps, after, price: cost, like_space_id } = proposalOf(row);
   const space = like_space_id ? await spaceToShow(db, row.account_id, like_space_id) : null;
   return {
-    client_name, title, talked_on, cover, heard: said, purpose, kept, brings, steps, after, price: cost,
+    client_name, title, talked_on, cover, heard: said, purpose, kept, brings, steps, after, price: cost, whatsapp: row.whatsapp,
     like: space && { id: space.id, name: space.name, line: space.line, photo: space.photos[0] ?? null },
   };
 }

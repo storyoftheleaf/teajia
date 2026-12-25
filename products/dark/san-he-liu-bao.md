@@ -7,8 +7,6 @@ year: "1990s"
 origin: "Wuzhou, Guangxi, China"
 grams: 600
 stock: 600
-cost: "460 CNY"
-vendor: "广易茶文化"
 tastingNotes: []
 ---
 A liu bao (六堡) dark tea from Guangxi, made by the San He brand of the Wuzhou Tea Factory.

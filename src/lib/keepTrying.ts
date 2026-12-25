@@ -20,6 +20,15 @@ export function isPassingFailure(error: unknown): boolean {
   return isTransientApiError(error) || error.status === 401 || error.status === 425 || error.status < 400;
 }
 
+/**
+ * True when a page should say it could not load, never that the thing is gone:
+ * a passing failure, or any server fault, including one not worth asking again
+ * on its own (a spent database allowance).
+ */
+export function couldNotLoad(error: unknown): boolean {
+  return isPassingFailure(error) || (error instanceof ApiError && error.status >= 500);
+}
+
 const WAITS_MS = [1_000, 2_000, 4_000, 8_000, 15_000];
 
 /** For `refetchInterval`: ask again after a passing failure, further apart each time, and stop once it is answered. */

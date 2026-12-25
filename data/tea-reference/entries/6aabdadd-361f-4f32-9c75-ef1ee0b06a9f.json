@@ -28,7 +28,7 @@
       },
       {
         "layer": "age",
-        "text": "Made in 2018, the tea is now eight years old. That puts it in the stretch of about five to ten years in which [the smell of the pile](shou:age-settling) usually airs away."
+        "text": "Made in 2018, the tea is now {age 2018} years old. Over about five to ten years, [the smell of the pile](shou:age-settling) usually airs away."
       }
     ],
     "notice": {

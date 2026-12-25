@@ -31,7 +31,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "Wuzhou is a city in the east of Guangxi, where the Xi and Gui rivers meet on the border with Guangdong. The tea is named for Liubao town in [Cangwu County](guangxi:wuzhou-and-cangwu), under the city, and Wuzhou was where it was gathered, finished and sent on, down the [old tea-boat road](wuzhou:liu-bao-trade) to Guangzhou and by sea to the Chinese communities of Malaya. Chinese miners in the tin mines there drank it [far from home](liu-bao:nanyang-trade), and the trade believed it eased the heat and damp of their work. By the Qing dynasty it was already counted among China's famous teas. The city sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that damp, steady warmth to the slow way Liu Bao ages."
+        "text": "Wuzhou is a city in the east of Guangxi, where the Gui and Xun rivers meet to form the Xi on the border with Guangdong. The tea is named for Liubao town in [Cangwu County](guangxi:wuzhou-and-cangwu), under the city, and Wuzhou was where it was gathered, finished and sent on, down the [old tea-boat road](wuzhou:liu-bao-trade) to Guangzhou and by sea to the Chinese communities of Malaya. Chinese miners in the tin mines there drank it [far from home](liu-bao:nanyang-trade), and the trade believed it eased the heat and damp of their work. By the Qing dynasty it was already counted among China's famous teas. The city sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that damp, steady warmth to the slow way Liu Bao ages."
       },
       {
         "layer": "type",
@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1999, this cake is twenty-seven years old, far past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How a Liu Bao was stored shapes it as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner."
+        "text": "Made in 1999, this cake is {age 1999} years old, far past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How a Liu Bao was stored shapes it as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner."
       }
     ],
     "notice": {

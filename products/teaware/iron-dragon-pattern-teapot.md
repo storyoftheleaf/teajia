@@ -6,8 +6,6 @@ material: "Cast iron"
 teawareCategory: pot
 grams: 2
 stock: 2
-cost: "158 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Cast iron teapots (tetsubin in Japanese, tie hu in Chinese) retain heat longer than any other material.

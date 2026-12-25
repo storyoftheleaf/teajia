@@ -1,3 +1,12 @@
+---
+title: "What an agent may do in Teajia"
+kg:
+  id: teajia:agent-tools
+  type: document
+  status: active
+  audience: private
+---
+
 # Voice and agent control (MCP)
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).
@@ -29,6 +38,7 @@ More tools ship as modules (see `mcpTools/registry.ts` for the current set), not
 - **`offerPhotograph.ts`**: `offer_photograph`, a photograph of a tea from a link or base64, kept as the caller's own photograph of it (`member_photographs`, both sizes made by the Images binding as the phone makes them, the same per-tea and per-day limits) and offered to the shop by default. It waits in the shop's offered photographs, where the shop places it, makes it lead, passes or hides it (`set_photograph_use`); nothing reaches the public tea page before that (Adrian, 2026-12-16: his "bump up and bump off" place). This is AR Create's door for photographs (docs/agents/AR-CREATE-CONTENT-MACHINE.md). Preview pins the picture's SHA-256. Test: `worker/tests/offer-photograph.test.ts`.
 - **`offerTeaNote.ts`**: `offer_tea_note`, a person's own words about a tea kept in their own tasting journal (`customer_tasting_journal`) as one more sitting, so the journal's join rule keeps it when a phone pushes an older copy; the write lands only if the sittings are unchanged. Private until the person shares the tasting; the shop then stars it onto the tea page with the excerpt tools. Use it, not `set_curator_notes` (public at once), for words that wait in the person's own view (Adrian, 2026-12-16). AR Create's door for tea notes. Test: `worker/tests/offer-tea-note.test.ts`.
 - **`offerTastingExcerpt.ts`**: `offer_tasting_excerpt` sends an exact saved note belonging to the signed-in author to the lot's shop for review, under the author's own published profile name. Preview and confirm with the journal entry ID, note key (`sitting_id` from `offer_tea_note`), and exact excerpt. The website and MCP share the same offer write. An offer isn't public: the shop must separately call `approve_tasting_excerpt` and `set_tasting_excerpt_placement`. The published quote links the author's profile while that profile is published and the byline still matches.
+- **`recordQuestionTools.ts`**: `ask_owner_question`, `list_owner_questions`, `close_owner_question`. A small fact about the shop's records that only its owner knows (what a wrapper says, raw or ripe) is asked on Your Table, not in chat (Adrian, 2026-12-24). All three need the owner's `catalog:write`, so a staff key neither asks nor reads answers. An answer changes no record: read `answered`, follow `when_answered`, put it in the record with the usual tools, then close it. Test: `worker/tests/record-questions.test.ts`.
 - **`writing.ts`** — articles, drafts and sample sets.
 - **`curateIntake.ts`** — Curate for agents (`curate_*`): find, get, what's missing, add/update a tea (with `bought`, a quantity and whether it is ordered, on the way or here), save a vendor, suggestions an agent found waiting for Adrian's pick, to-dos. Writes where the app reads (compass entries under the token's user, vendors as `customers` tagged vendor, transcripts as `voice` notes). Suggestions and to-dos are one step because neither changes the shop; everything else is preview/confirm. Playbook for the agents: [docs/agents/CURATE-AGENTS.md](../../docs/agents/CURATE-AGENTS.md).
 - **`curateSupply.ts`** — the back office of a Curate tea: `curate_get_vendor` (what the shop knows about how a vendor works), `curate_record_freight` (shipping costs kept as reported, a total, its currency and the weight; per kg worked out on read, newest per leg is current), `curate_order` (a `purchase_orders` row with the vendor message to copy, a landed-cost estimate from the real legs, and one pending `curate_receipt_proposals` row per tea to approve on arrival). It never touches a shelf price: the shelf still uses the shop freight rate. Tables from migration `0032`.

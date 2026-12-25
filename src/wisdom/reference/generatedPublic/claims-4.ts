@@ -3,926 +3,967 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "dancong:old-bushes",
-    "pageId": "dancong",
-    "sectionKey": "old-bushes",
-    "label": "Old bushes and Song tea",
+    "claimId": "ben-shan:making",
+    "pageId": "ben-shan",
+    "sectionKey": "making",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use and what is valued",
+    "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
+    "sourceIds": [
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:notice",
+    "pageId": "ben-shan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Commonly noticed traits",
+    "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
+    "sourceIds": [
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:parentage",
+    "pageId": "ben-shan",
+    "sectionKey": "parentage",
+    "label": "A child of Tie Guan Yin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA parentage and the dissent",
+    "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:parentage-why",
+    "pageId": "ben-shan",
+    "sectionKey": "parentage-why",
+    "label": "What 45 letters can and cannot say",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How the DNA test works and its limit",
+    "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
+    "sourceIds": [
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:plant",
+    "pageId": "ben-shan",
+    "sectionKey": "plant",
+    "label": "How to tell the two bushes apart",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits against Tie Guan Yin",
+    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:bushes-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "bushes-why",
+    "label": "The bushes are a crowd",
     "axis": "type",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "phoenix mountain"
+        "jiangsu"
       ],
-      "type": "Oolong",
       "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
     "terms": [
       {
-        "original": "老丛",
-        "pinyin": "lǎocóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "Song variety"
+        "original": "群体小叶种",
+        "pinyin": "qunti xiaoye zhong",
+        "gloss": "mixed small leaf population"
       }
     ],
     "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:ya-shi-xiang",
-    "pageId": "dancong",
-    "sectionKey": "ya-shi-xiang",
-    "label": "Ya Shi Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_any": [
-        "ya",
-        "duck"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鸭屎香",
-        "pinyin": "yā shǐ xiāng",
-        "gloss": "duck dung aroma"
-      },
-      {
-        "original": "银花香",
-        "pinyin": "yínhuā xiāng",
-        "gloss": "silver flower aroma"
-      }
+    "scope": "Resequencing of 95 Dongting plants",
+    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
     ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
-    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "dancong:zhi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "zhi-lan-xiang",
-    "label": "Zhi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "zhi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhīlánxiāng",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "bāxiān",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "jīlóngkān",
-        "gloss": "chicken-coop cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-    "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:ageing",
-    "pageId": "dark",
-    "sectionKey": "ageing",
-    "label": "Dark tea and age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:brewing",
-    "pageId": "dark",
-    "sectionKey": "brewing",
-    "label": "Brewing dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:brewing-pressed",
-    "pageId": "dark",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:common-impressions",
-    "pageId": "dark",
+    "claimId": "bi-luo-chun:common-impressions",
+    "pageId": "bi-luo-chun",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Dark"
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
+    "scope": "Dongting style",
+    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "dark:definition",
-    "pageId": "dark",
+    "claimId": "bi-luo-chun:definition",
+    "pageId": "bi-luo-chun",
     "sectionKey": "definition",
-    "label": "What dark tea is",
+    "label": "What Bi Luo Chun is",
     "axis": "type",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "黑茶",
-        "pinyin": "hēi chá",
-        "gloss": "dark tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:history",
-    "pageId": "dark",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:making",
-    "pageId": "dark",
-    "sectionKey": "making",
-    "label": "How dark tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:why",
-    "pageId": "dark",
-    "sectionKey": "why",
-    "label": "Why it was made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "边销茶",
-        "pinyin": "biān xiāo chá",
-        "gloss": "border tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:ageing",
-    "pageId": "dian-hong",
-    "sectionKey": "ageing",
-    "label": "Keeping Dian Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
-      "type": "Red",
       "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong changes in storage, but the trade treats it as best in its first one to three years. It is kept for freshness rather than for age.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:brewing",
-    "pageId": "dian-hong",
-    "sectionKey": "brewing",
-    "label": "Brewing Dian Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:common-impressions",
-    "pageId": "dian-hong",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:definition",
-    "pageId": "dian-hong",
-    "sectionKey": "definition",
-    "label": "What Dian Hong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
     "terms": [
       {
-        "original": "滇红",
-        "pinyin": "diān hóng",
-        "gloss": "Yunnan red"
+        "original": "碧螺春",
+        "pinyin": "bi luo chun",
+        "gloss": "green snail spring"
+      },
+      {
+        "original": "洞庭山",
+        "pinyin": "Dongting shan",
+        "gloss": "the Dongting hills of Lake Tai"
       }
     ],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:definition-tcm",
-    "pageId": "dian-hong",
-    "sectionKey": "definition-tcm",
-    "label": "Yang to pu'er's yin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yang to pu'er's yin",
-    "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+    "scope": "The type and its home",
+    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
     "sourceIds": [
-      "global-tea-hut-2017-02-p3"
+      "wiki-biluochun-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "dian-hong:history",
-    "pageId": "dian-hong",
-    "sectionKey": "history",
-    "label": "How Dian Hong began",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:history-history",
-    "pageId": "dian-hong",
-    "sectionKey": "history-history",
-    "label": "The first batch to London",
-    "axis": "process",
-    "basis": "trade_knowledge",
+    "claimId": "bi-luo-chun:down-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "down-why",
+    "label": "What is in the white down",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
-      "type": "Red",
       "name_any": [
-        "dian",
-        "dianhong"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "毫香",
+        "pinyin": "hao xiang",
+        "gloss": "down aroma"
+      }
+    ],
     "rev": 1,
-    "scope": "The first batch to London",
-    "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+    "scope": "Trichomes of one study sample, not Dongting tea",
+    "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p21"
+      "cao-trichomes-2020"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "dian-hong:large-leaf",
-    "pageId": "dian-hong",
-    "sectionKey": "large-leaf",
-    "label": "Why the large leaf matters",
+    "claimId": "bi-luo-chun:elsewhere",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "elsewhere",
+    "label": "The name in Yunnan, Taiwan and beyond",
     "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
-      "type": "Red",
       "name_any": [
-        "dian",
-        "dianhong"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
     "terms": [
       {
-        "original": "金毫",
-        "pinyin": "jīn háo",
-        "gloss": "golden buds"
+        "original": "青心柑仔",
+        "pinyin": "qingxin ganzai",
+        "gloss": "a Taiwanese green tea bush of Sanxia"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "da ye zhong",
+        "gloss": "large leaf variety"
       }
     ],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
-    "sourceIds": [],
+    "scope": "Uses of the name outside Dongting",
+    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
+    "sourceIds": [
+      "wiki-biluochun-en"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "dian-hong:making",
-    "pageId": "dian-hong",
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:making",
+    "pageId": "bi-luo-chun",
     "sectionKey": "making",
-    "label": "How Dian Hong is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金芽",
-        "pinyin": "jīn yá",
-        "gloss": "golden bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:making-why",
-    "pageId": "dian-hong",
-    "sectionKey": "making-why",
-    "label": "What the leaf does while it is made",
+    "label": "Buds rubbed into snails",
     "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
-      "type": "Red",
       "name_any": [
-        "dian",
-        "dianhong"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "搓团",
+        "pinyin": "cuo tuan",
+        "gloss": "rubbing into balls"
+      },
+      {
+        "original": "提毫",
+        "pinyin": "ti hao",
+        "gloss": "raising the down"
+      }
+    ],
     "rev": 1,
-    "scope": "What the leaf does while it is made",
-    "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+    "scope": "Dongting hand craft",
+    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
     "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024"
+      "wiki-biluochun-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "dian-hong:old-tree-and-sun-dried",
-    "pageId": "dian-hong",
-    "sectionKey": "old-tree-and-sun-dried",
-    "label": "Old-tree and sun-dried red",
-    "axis": "process",
+    "claimId": "bi-luo-chun:name-history",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "name-history",
+    "label": "Scary fragrance and an emperor",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吓煞人香",
+        "pinyin": "xia sha ren xiang",
+        "gloss": "scary fragrance"
+      },
+      {
+        "original": "碧螺峰",
+        "pinyin": "Biluo feng",
+        "gloss": "Green Snail Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naming legend and its challenge",
+    "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
+    "sourceIds": [
+      "wiki-biluochun-en",
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:five-villages",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages",
+    "label": "The five villages",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:five-villages-line",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages-line",
+    "label": "Five villages in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for",
+    "pageId": "bingdao",
+    "sectionKey": "known-for",
+    "label": "The tea Bingdao is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for-line",
+    "pageId": "bingdao",
+    "sectionKey": "known-for-line",
+    "label": "Bingdao in the cup",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees",
+    "label": "Old trees and the seed garden",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees-line",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees-line",
+    "label": "Old trees in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:on-a-label",
+    "pageId": "bingdao",
+    "sectionKey": "on-a-label",
+    "label": "Bingdao on a label",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
+        "bingdao"
       ]
     },
     "terms": [
       {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
       },
       {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
       }
     ],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
+    "scope": "Teas labelled Bingdao",
+    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fuding:inside-fuding",
-    "pageId": "fuding",
-    "sectionKey": "inside-fuding",
-    "label": "Taimu, Bailin and the other districts",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
-      },
-      {
-        "original": "白琳",
-        "pinyin": "báilín",
-        "gloss": "Bailin, a growing district in Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named districts within Fuding; no agreed difference between them is claimed",
-    "text": "Taimu Mountain and Bailin are the two places inside Fuding that the trade names most. Taimu is tied to the first famous bud tea and to the mother tree of the Fuding bush. Bailin is tied to an early bud tea of its own, known as white down tea. Diantou, Panxi and Guanyang are also named as main growing districts. Sellers say tea from higher and cooler ground is lighter and cleaner, and that each district differs in scent, body and sweetness, but too few places agree on how to tell them apart to treat any of that as settled. The year and the maker change the cup as much as the district does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:known-for",
-    "pageId": "fuding",
-    "sectionKey": "known-for",
-    "label": "What Fuding is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fuding's standing as the home of white tea and its main bushes; grades and styles are on the white tea pages",
-    "text": "Fuding is known as the home of white tea. Fuding, Zhenghe and Jianyang are the three places in Fujian that make it, and Fuding is the one most often named as its origin. Its way of making white tea, a long natural wither without any frying or rolling, is listed as national cultural heritage in China. The leaf comes mostly from two local bushes, Fuding Da Bai and Fuding Da Hao, which together make up nearly all the tea grown there. What the types and grades of white tea are, and how Fuding and Zhenghe compare, is covered on the white tea pages.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:on-a-label",
-    "pageId": "fuding",
-    "sectionKey": "on-a-label",
-    "label": "Fuding on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the protected name Fuding white tea says about place, and what it does not",
-    "text": "Fuding white tea is a protected origin name in China, recognised since 2009. On a label it means that the leaf grew and was made inside Fuding, which is a claim about place only. It does not say which grade the tea is, which year it was picked or how long it has aged. Taimu and Bailin are narrower names inside it, and a label rarely proves which of them is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:where-it-is",
-    "pageId": "fuding",
+    "claimId": "bingdao:where-it-is",
+    "pageId": "bingdao",
     "sectionKey": "where-it-is",
-    "label": "Where Fuding is",
+    "label": "Where Bingdao is",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fuding"
+        "bingdao"
       ]
     },
     "terms": [
       {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
       }
     ],
     "rev": 1,
-    "scope": "Where Fuding sits and its main landmark",
-    "text": "Fuding is a county-level city in the north-east corner of Fujian, on the coast and against the Zhejiang border. Mountains close it in on three sides and the East China Sea lies to the east. It is hilly almost everywhere, and Taimu Mountain, a scenic and geopark area, is its best known peak.",
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fuding:why-it-matters",
-    "pageId": "fuding",
-    "sectionKey": "why-it-matters",
-    "label": "Why people value Fuding",
+    "claimId": "bingdao:where-it-is-line",
+    "pageId": "bingdao",
+    "sectionKey": "where-it-is-line",
+    "label": "Bingdao in one line",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fuding"
+        "bingdao"
       ]
     },
     "terms": [
       {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
       }
     ],
     "rev": 1,
-    "scope": "The landscape and climate people cite as the reason for Fuding tea; general, not a rule for every tea",
-    "text": "Fuding is where mountain and sea meet, and that is the reason most often given for its tea. Hills and mountains cover most of the land and forest covers well over half of it, so the gardens sit on terraced mid-slopes with forest above them. The climate is mild, humid and often misty, with sea air moving up the valleys, and the soil is acidic red and yellow earth. The trade ties this to the plump, downy buds that white tea needs, and to a tea that is usually described as fresh, sweet and floral. Many gardens are also grown with other plants and animals around the bushes, which the region now presents as a farming heritage in its own right.",
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:ageing",
-    "pageId": "fujian-white",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Fujian white",
-    "axis": "type",
+    "claimId": "bingdao:why-prized",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized",
+    "label": "Why Bingdao costs so much",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "fujian"
+        "bingdao"
       ]
     },
     "terms": [
       {
-        "original": "一年茶，三年药，七年宝",
-        "pinyin": "yī nián chá, sān nián yào, qī nián bǎo",
-        "gloss": "one year tea, three years medicine, seven years treasure"
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
       }
     ],
     "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "The trade says white tea is tea in its first year, medicine at three years and a treasure at seven; it is a saying, not a tested claim, and no agreed number of years makes a tea aged. With age it moves from fresh and sweet toward jujube, dried fruit, honey, wood and herbs, with a deeper, redder liquor and a rounder body. Keep it dry, clean and aired, away from strong smells and sunlight.",
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:brewing",
-    "pageId": "fujian-white",
-    "sectionKey": "brewing",
-    "label": "Brewing Fujian white",
-    "axis": "type",
+    "claimId": "bingdao:why-prized-line",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized-line",
+    "label": "The price in one line",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "fujian"
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:history",
+    "pageId": "bulang-mountain",
+    "sectionKey": "history",
+    "label": "A newer famous mountain",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang is a pu’er area whose fame is recent. Its reputation grew with the rise of Banzhang, whose price pulled attention to the whole mountain.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:in-ripe-pu-er",
+    "pageId": "bulang-mountain",
+    "sectionKey": "in-ripe-pu-er",
+    "label": "Bulang in ripe pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang leaf is also used for ripe pu’er, and ripe cakes and loose tea sold under the name Bulang Mountain are common. The raw tea is strong, so ripe tea made from it is described by sellers as thick and full. Sellers disagree on whether it stays bitter after piling, so ripe Bulang tea is better judged cup by cup than from the name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:known-for",
+    "pageId": "bulang-mountain",
+    "sectionKey": "known-for",
+    "label": "The tea it is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:known-for-why",
+    "pageId": "bulang-mountain",
+    "sectionKey": "known-for-why",
+    "label": "Bitterness differs from village to village",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
       ]
     },
     "terms": [],
     "rev": 2,
-    "scope": "Fujian white style kit",
-    "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
-    "sourceIds": [],
+    "scope": "Bitter and sweet, measured",
+    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:cakes",
-    "pageId": "fujian-white",
-    "sectionKey": "cakes",
-    "label": "White tea cakes",
-    "axis": "type",
+    "claimId": "bulang-mountain:on-a-label",
+    "pageId": "bulang-mountain",
+    "sectionKey": "on-a-label",
+    "label": "Bulang Mountain on a label",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "fujian"
+        "bulang mountain"
       ]
     },
     "terms": [
       {
-        "original": "白茶饼",
-        "pinyin": "báichá bǐng",
-        "gloss": "white tea cake"
+        "original": "布朗山",
+        "pinyin": "Bùlǎngshān",
+        "gloss": "Bulang Mountain"
+      },
+      {
+        "original": "老曼峨",
+        "pinyin": "Lǎo Màn’é",
+        "gloss": "Lao Man’e village"
       }
     ],
     "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Pressed white tea is new. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf. A cake is made from one of several grades, White Peony, Gong Mei or Shou Mei, so its grade has to be read from its own description. Some cakes are pressed from leaf already aged loose for a few years, so the year on a cake can be the year it was pressed rather than picked.",
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:common-impressions",
-    "pageId": "fujian-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
+    "claimId": "bulang-mountain:people",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people",
+    "label": "Who lives there",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "fujian"
+        "bulang mountain"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "In young Fuding tea: a sweet cup, floral, fresh and brisk, with the scent of the down. Zhenghe tea is most often called thick and full.",
+    "scope": "bulang-mountain",
+    "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:cultivars",
-    "pageId": "fujian-white",
-    "sectionKey": "cultivars",
-    "label": "The bushes",
-    "axis": "type",
+    "claimId": "bulang-mountain:people-thought",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people-thought",
+    "label": "Pa'aileng's gift",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "fujian"
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pa'aileng's gift",
+    "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:where-it-is",
+    "pageId": "bulang-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Bulang Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
       ]
     },
     "terms": [
       {
-        "original": "福鼎大白",
-        "pinyin": "fúdǐng dàbái",
-        "gloss": "Fuding Da Bai"
+        "original": "布朗山",
+        "pinyin": "Bùlǎngshān",
+        "gloss": "Bulang Mountain"
       },
       {
-        "original": "福鼎大毫",
-        "pinyin": "fúdǐng dàháo",
-        "gloss": "Fuding Da Hao"
-      },
-      {
-        "original": "政和大白",
-        "pinyin": "zhènghé dàbái",
-        "gloss": "Zhenghe Da Bai"
-      },
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha"
+        "original": "老曼峨",
+        "pinyin": "Lǎo Màn’é",
+        "gloss": "Lao Man’e village"
       }
     ],
     "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian-white:definition",
-    "pageId": "fujian-white",
+    "claimId": "bullet-tuo:definition",
+    "pageId": "bullet-tuo",
     "sectionKey": "definition",
-    "label": "What Fujian white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "label": "Two small shapes",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
+      "grade": "bullet-tuo"
     },
     "terms": [
       {
-        "original": "福鼎白茶",
-        "pinyin": "fúdǐng báichá",
-        "gloss": "Fuding white tea"
+        "original": "子弹沱",
+        "pinyin": "zi dan tuo",
+        "gloss": "bullet tuo"
       },
       {
-        "original": "政和白茶",
-        "pinyin": "zhènghé báichá",
-        "gloss": "Zhenghe white tea"
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped tea"
       },
       {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
+        "original": "龙珠",
+        "pinyin": "long zhu",
+        "gloss": "dragon pearl"
       }
     ],
     "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:fuding-and-zhenghe",
-    "pageId": "fujian-white",
-    "sectionKey": "fuding-and-zhenghe",
-    "label": "Fuding and Zhenghe",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding buds are plumper and downier than Zhenghe's. In the cup, Fuding is most often called the lighter, fresher, more floral style, and Zhenghe the fuller, thicker, mellower one. That is the trade's comparison of the two places, not a rule for every tea.",
-    "sourceIds": [],
+    "scope": "Meaning of both shape names",
+    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
     "reviewState": "approved"
   }
 ];

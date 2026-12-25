@@ -3,28 +3,23 @@
   "name": "Ba Xian",
   "chineseName": "八仙",
   "altNames": [
-    "Eight Immortals Dan Cong"
+    "Eight Immortals Dan Cong",
+    "Ba Xian Guo Hai"
   ],
   "originCountry": "China",
   "originRegion": "Phoenix Mountains (Guangdong)",
-  "developedYear": 1990,
-  "parentage": "Clonal selection from a Song Zhong mother tree.",
-  "description": "'Eight Immortals'. A powerful and assertive clonal Dan Cong cultivar, developed from eight cuttings of a venerable Song Zhong mother tree. It is renowned for its intense, almost aggressive fragrance and a strong, impactful flavor profile that sets it apart from more delicate floral types.",
-  "plantType": "Vigorous arbor type with dark green, shiny leaves (Camellia sinensis var. sinensis).",
-  "environment": "Grows in the high-altitude, rocky terroir of the Phoenix Mountains, which provides the mineral foundation for its strong character.",
-  "processing": "integrate its flavors",
-  "oxidation": "and build a lasting",
-  "roasting": "resonant finish without overpowering the core aroma.,Highly specialized. Ba Xian is a singular expression of a powerful",
-  "versatility": "high-aroma Dan Cong oolong and is not used for other tea styles.\nLong Jing #43,龙井43号,The most widespread and commercially important modern cultivar for West Lake Long Jing tea. Developed in the 1970s",
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "developedYear": null,
+  "parentage": null,
+  "description": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Ba Xian Dan Cong": "A traditionally processed Dan Cong oolong where the processing is designed to highlight its powerful fragrance and 'cha qi' (tea energy)."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

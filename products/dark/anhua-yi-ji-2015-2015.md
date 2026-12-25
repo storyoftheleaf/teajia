@@ -7,8 +7,6 @@ year: 2015
 origin: "Anhua, Hunan, China"
 grams: Unknown
 stock: Unknown
-cost: "230 RMB"
-vendor: "Luxi Master"
 restockable: true
 tastingNotes:
   - "aged wood"

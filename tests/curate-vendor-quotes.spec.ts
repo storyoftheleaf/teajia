@@ -2,13 +2,13 @@ import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
 
 test('vendor people, contact channels, addresses and quote lines stay structured', async ({ page }, testInfo) => {
-  await installCompassHarness(page, { compassEntries: [{ id: 'tea-1', vendor_id: 'vendor-1', name: 'LKY PE1', category: 'tea', type: 'Shou', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08', updated_at: '2026-10-08' }] });
-  const legacy = [{ channel: 'email', handle: 'kate@example.com' }, { channel: 'email', handle: 'info@example.com', label: 'Office' }];
+  await installCompassHarness(page, { compassEntries: [{ id: 'tea-1', vendor_id: 'vendor-1', name: 'HTH PE1', category: 'tea', type: 'Shou', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08', updated_at: '2026-10-08' }] });
+  const legacy = [{ channel: 'email', handle: 'kit@example.com' }, { channel: 'email', handle: 'info@example.com', label: 'Office' }];
   let profile: any = { vendor_id: 'vendor-1', vendor_code: null, contact_people: [], addresses: [], contacts: legacy };
   let quote: any = null;
   const vendorWrites: any[] = [];
   const quoteWrites: any[] = [];
-  await page.route('**/api/customers/vendor-1', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'vendor-1', name: 'Lam Kie Yuen', tags: ['vendor'], contacts: legacy }) }));
+  await page.route('**/api/customers/vendor-1', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'vendor-1', name: 'Hill Tea House', tags: ['vendor'], contacts: legacy }) }));
   await page.route('**/api/customers/vendor-1/products', route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await page.route('**/api/customers/vendor-1/supplied-products', route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   for (const path of ['purchase-orders', 'inventory/receipts*']) await page.route(`**/api/${path}`, route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
@@ -29,7 +29,7 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await expect(vendor.getByLabel('Contact 1 value')).toHaveCount(0);
   await expect(vendor.getByLabel('Vendor code')).toHaveCount(0);
   await vendor.getByRole('button', { name: 'Add contact person', exact: true }).click();
-  await vendor.getByLabel('Person 1 name').fill('Kate Ng');
+  await vendor.getByLabel('Person 1 name').fill('Kit Yau');
   await vendor.getByLabel('Person 1 title').fill('Assistant Sales & Marketing Manager');
   await vendor.getByRole('button', { name: 'Add address', exact: true }).click();
   await vendor.getByLabel('Address 1 label').fill('Office');
@@ -37,14 +37,14 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await vendor.getByLabel('Address 1 city').fill('Hong Kong');
   await vendor.getByRole('button', { name: 'Save vendor details', exact: true }).click();
   await expect(vendor.getByRole('status')).toHaveText('Vendor details saved');
-  expect(vendorWrites[0]).toMatchObject({ contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
+  expect(vendorWrites[0]).toMatchObject({ contact_people: [{ name: 'Kit Yau', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
   for (const key of ['contacts', 'contacts_mode', 'vendor_code']) expect(vendorWrites[0]).not.toHaveProperty(key);
   expect(profile.contacts).toEqual(legacy);
 
   const quotes = page.getByTestId('curate-quotes-panel');
   await quotes.locator('summary').first().click();
   await quotes.getByRole('button', { name: 'New vendor quote', exact: true }).click();
-  await quotes.getByLabel('Quote reference').fill('LKY-2026');
+  await quotes.getByLabel('Quote reference').fill('HTH-2026');
   await quotes.getByLabel('Issued to').fill('Adrian');
   await quotes.getByLabel('Quote date').fill('2026-10-08');
   await quotes.getByLabel('Validity (days)').fill('30');
@@ -52,7 +52,7 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await quotes.getByLabel('Minimum order currency').fill('HKD');
   await quotes.getByLabel('Payment terms').fill('Bank transfer');
   await quotes.getByRole('button', { name: 'Add quote line', exact: true }).click();
-  await quotes.getByLabel('Line 1 tea').selectOption({ label: 'LKY PE1' });
+  await quotes.getByLabel('Line 1 tea').selectOption({ label: 'HTH PE1' });
   await quotes.getByLabel('Line 1 vendor item').fill('PE1');
   await quotes.getByLabel('Line 1 amount').fill('500');
   await quotes.getByLabel('Line 1 currency').fill('HKD');
@@ -72,7 +72,7 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await route.getByRole('button', { name: 'Save route quote', exact: true }).click();
   await quotes.getByRole('button', { name: 'Save vendor quote', exact: true }).click();
   await expect(quotes.getByRole('status')).toHaveText('Vendor quote saved');
-  expect(quoteWrites[0]).toMatchObject({ vendor_id: 'vendor-1', reference: 'LKY-2026', validity_days: 30, minimum_order_amount: 100, currency: 'HKD', payment_terms: 'Bank transfer', lines: [{ compass_entry_id: 'tea-1', price_amount: 500, price_currency: 'HKD', price_per_unit_grams: 1000, discount_percent: 25, route_quotes: [{ mode: 'air', amount: 650, currency: 'HKD', basis: 'kg', basis_quantity: 1, price_kind: 'landed' }] }] });
+  expect(quoteWrites[0]).toMatchObject({ vendor_id: 'vendor-1', reference: 'HTH-2026', validity_days: 30, minimum_order_amount: 100, currency: 'HKD', payment_terms: 'Bank transfer', lines: [{ compass_entry_id: 'tea-1', price_amount: 500, price_currency: 'HKD', price_per_unit_grams: 1000, discount_percent: 25, route_quotes: [{ mode: 'air', amount: 650, currency: 'HKD', basis: 'kg', basis_quantity: 1, price_kind: 'landed' }] }] });
   expect(quoteWrites[0]).not.toHaveProperty('notes');
   await quotes.getByLabel('Line 1 amount').scrollIntoViewIfNeeded();
   await page.screenshot({ path: `/tmp/teajia-vendor-quote-${testInfo.project.name.replace(/ /g, '-')}.png`, fullPage: true });

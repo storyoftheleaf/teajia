@@ -7,6 +7,7 @@ native_name: 台灣烏龍茶
 parent: oolong
 made_in:
   - taiwan
+leaf: oolong-rolled
 visibility: public
 source_ids:
 ---
@@ -41,7 +42,7 @@ Oolong came to Taiwan with settlers from Fujian and was grown for sale in the ni
 
 ## Keeping and ageing Taiwan oolong {#ageing}
 
-Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and it is roasted again at low heat from time to time to drive out the moisture it takes in; how often is a matter of the keeper’s judgement. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.
+Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and many keepers roast it again at low heat from time to time to drive out the moisture it takes in. Others never do, and rely on keeping it dry. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.
 
 ## Brewing Taiwan oolong {#brewing}
 

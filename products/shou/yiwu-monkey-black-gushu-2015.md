@@ -7,8 +7,6 @@ year: 2015
 origin: "Yiwu, Yunnan, China"
 grams: 2500
 stock: Unknown
-cost: "1050 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "dark honey"

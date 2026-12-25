@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { InventoryItem } from '../../types';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
-import { quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
+import { maximumCartPackGrams, quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { useAppStore } from '../../lib/store';
 import { Modal } from '../shared/Modal';
 import { CustomAmountModal } from './alcove/AlcoveModals';
@@ -26,16 +26,15 @@ interface TeaQuantityPickerProps {
 /** The product page's price list, opened before a catalogue choice is added. */
 export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, sentence }: TeaQuantityPickerProps) {
   const [customMode, setCustomMode] = useState(false);
-  const [customInput, setCustomInput] = useState('');
-  const [, setDraftGrams] = useState(0);
   const shopPrice = useShopPrice();
   // On a phone the list is the tea page's own ledge, rising from behind the bottom bar (Adrian, 2026-12-19).
   const wide = useIsWide(640);
   const cart = useAppStore(state => state.publicCart);
   const available = teaPurchaseQuote(item);
   const pricePerGram = Number.parseFloat(item.price_per_gram ?? '');
-  const maxGrams = Math.floor(item.stock_g ?? 0);
+  const stock = Math.floor(item.stock_g ?? 0);
   const sellUnit = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits);
+  const maxGrams = onChooseGrams ? stock : Math.min(stock, maximumCartPackGrams(sellUnit?.grams));
   const wholePiece = sellUnit ?? wholePieceOf(item.form, item.pieceWeightG);
   const inOrderLabel = cart.filter(line => line.id === item.id).map(line => {
     const grams = line.packGrams ?? line.quantityGrams;
@@ -67,6 +66,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
         ariaLabel={wide ? undefined : item.name}
         hideClose={!wide}
         variant="sheet"
+        clearBottomNav={false}
         initialFocus="container"
         className={`commerce-price-surface paper-surface dark${wide ? '' : ' tea-amount-sheet'}`}
       >
@@ -91,13 +91,9 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
           ) : <p className={`${T.body} px-4 py-3 text-tea-text-sec`}>This tea is currently unavailable.</p>}
         </div>
       </Modal>
-      <CustomAmountModal
-        open={customMode}
+      {customMode && <CustomAmountModal
         onClose={() => setCustomMode(false)}
         sliderMax={maxGrams}
-        customInput={customInput}
-        setCustomInput={setCustomInput}
-        setGrams={setDraftGrams}
         onConfirm={choose}
         confirmLabel={onChooseGrams ? 'Use this amount' : 'Add to cart'}
         pricePerGram={pricePerGram}
@@ -108,7 +104,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
         }}
         wholePiece={wholePiece}
         unitGrams={onChooseGrams ? undefined : sellUnit?.grams}
-      />
+      />}
     </>
   );
 }

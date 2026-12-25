@@ -6,13 +6,14 @@ label: Sticky rice
 native_name: 糯米香
 parent: none
 class: any
+leaf: shou
 visibility: public
 source_ids:
 ---
 
 ## What sticky rice means on a tea {#definition}
 
-Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.
+Sticky rice on a tea’s name usually means the dried leaf of a southern Yunnan herb has been mixed in, though a ripe pu’er can carry some of the scent with nothing added. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea.
 
 ## The herb {#the-herb}
 

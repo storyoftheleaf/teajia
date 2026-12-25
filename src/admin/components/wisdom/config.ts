@@ -1,4 +1,6 @@
+import { containsWholeToken, matchKey as wisdomKey } from '../../../wisdom/matchKey';
 import type React from 'react';
+import { editDistance } from '../../../../shared/editDistance';
 
 /**
  * The shape every Wisdom holding shares.
@@ -74,7 +76,7 @@ export interface WisdomSlot {
 }
 
 export const WISDOM_SLOT: Record<'kind' | 'place' | 'detail' | 'when', WisdomSlot> = {
-  kind: { width: 'w-[18%]', at: 'always' },
+  kind: { width: 'w-[18%] min-w-20', at: 'always' },
   place: { width: 'w-[26%]', at: 'sm' },
   detail: { width: 'w-[18%]', at: 'md' },
   when: { width: 'w-[13%]', at: 'md', align: 'right' },
@@ -1040,37 +1042,8 @@ export const haystack = (...parts: Array<string | number | null | undefined>): s
 
 /* ────────────────────────────── search ────────────────────────────────────── */
 
-/**
- * The wisdom base's own matching rule, applied to the browser's find field.
- *
- * `matchKey` folds away spacing, punctuation and case, so "dahongpao" and
- * "Da Hong Pao" are one key and an alias search behaves the way the import
- * editor and the capture card already behave.
- *
- * The shape is deliberately identical to `src/wisdom/producers.ts` and
- * `src/wisdom/cultivars.ts`, which is where it belongs; those modules keep it
- * private, and this screen may not edit them, so it is restated here rather than
- * approximated with `String.includes`.
- */
-export const wisdomKey = (value: string): string =>
-  value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9㐀-鿿]+/g, '');
-
-/**
- * Containment that will not cut a number in half, so "7572" never matches inside
- * "75720". A plain substring search reported the wrong recipe mark as a hit.
- */
-export function containsWholeToken(candidate: string, key: string): boolean {
-  const digit = /\d/;
-  for (let from = 0; ; from += 1) {
-    const at = candidate.indexOf(key, from);
-    if (at < 0) return false;
-    const before = at > 0 ? candidate[at - 1] : '';
-    const after = candidate[at + key.length] ?? '';
-    const cuts = (digit.test(key[0]) && digit.test(before)) || (digit.test(key[key.length - 1]) && digit.test(after));
-    if (!cuts) return true;
-    from = at;
-  }
-}
+/** The Wisdom Base's own matching rule, applied to the browser's find field: "dahongpao" and "Da Hong Pao" are one key. */
+export { containsWholeToken, matchKey as wisdomKey } from '../../../wisdom/matchKey';
 
 /** A query split into keys. Every one of them must be found: find is an AND. */
 export const wisdomQueryTokens = (query: string): string[] =>
@@ -1140,32 +1113,7 @@ export function recogniseQuery(
 
 /* ─────────────────────────────── the near miss ────────────────────────────── */
 
-/**
- * Edit distance, abandoned the moment it is certain to exceed `max`.
- *
- * Bounded because this runs over every name the base holds, and because a
- * distance of nine is not a near miss and there is nothing to learn from
- * computing it exactly. The band check on the outer loop is the usual one: a row
- * whose best remaining cell already exceeds the budget cannot recover.
- */
-export function editDistance(left: string, right: string, max: number): number {
-  if (Math.abs(left.length - right.length) > max) return max + 1;
-  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
-  for (let row = 1; row <= left.length; row += 1) {
-    const current = [row];
-    let best = row;
-    for (let column = 1; column <= right.length; column += 1) {
-      const cost = left[row - 1] === right[column - 1] ? 0 : 1;
-      const value = Math.min(previous[column] + 1, current[column - 1] + 1, previous[column - 1] + cost);
-      current.push(value);
-      if (value < best) best = value;
-    }
-    if (best > max) return max + 1;
-    previous = current;
-  }
-  const distance = previous[right.length];
-  return distance > max ? max + 1 : distance;
-}
+export { editDistance };
 
 /** The closest held entry to a query that found nothing, and where it is kept. */
 export interface WisdomNearMiss {

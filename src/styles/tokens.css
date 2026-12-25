@@ -54,7 +54,7 @@
   /* Cormorant's own italic, for headlines only (36px and up). Below that, italics
      named Cormorant are drawn in Lora's italic: see the note at the top of
      public/fonts/fonts.css (Adrian, 2026-12-20). */
-  --font-display-italic: 'Cormorant Garamond Italic', 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-display-italic: 'Cormorant Garamond Italic', 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Noto Serif SC', Georgia, serif;
   /* Display text set small (under 20px) reads in Lora at this share of its size,
      since Lora's small letters are taller than Cormorant's. */
   --display-small-scale: 0.88;
@@ -119,6 +119,15 @@
   --fs-article-aside: clamp(17px, 2.1vw, 20px);    /* magazine italic asides and captions */
   --fs-article-heading: clamp(28px, 4.8vw, 54px);  /* magazine chapter headings */
   --fs-article-subheading: clamp(28px, 4.2vw, 42px);
+  /* The parts the Read articles share (src/pages/read/articleParts.tsx). */
+  --fs-read-plate-label: 9px;
+  --fs-read-caption: 13px;
+  --fs-read-question: clamp(21px, 2.6vw, 26px);
+  --fs-read-fact-key: 11px;                     /* "In brief": the fact's name */
+  --fs-read-fact: 15px;
+  --fs-read-kicker: 10px;
+  --read-question-indent: 20px;
+  --fs-read-numeral: 30px;                      /* a movement's italic numeral */
   /* Fixed-canvas sizes scale with the Magazine Carousel card. */
   --fs-carousel-quote-credit: 20px;
   --fs-carousel-continued-quote-credit: 37px;
@@ -149,6 +158,8 @@
   --band-action-h: clamp(540px, 62vw, 720px);
   --band-door-h: clamp(200px, 22vw, 260px);     /* a door card's picture */
   --fs-band-door: clamp(22px, 2vw, 27px);       /* a door card's name */
+  --fs-letter-lead: clamp(27px, 2.7vw, 38px);   /* the letter's own sentences (src/components/letter/) */
+  --fs-letter-body: clamp(17px, 1.35vw, 19px);  /* and the words under them */
   --fs-wisdom-brush: 120px;                       /* a Wisdom plate's brush characters */
   --fs-wisdom-brush-long: 64px;
   --fs-wisdom-brush-phone: 84px;

@@ -2,6 +2,7 @@ import { MARKS } from './generated/marks';
 import { PRODUCERS } from './generated/producers';
 import { STYLES } from './generated/styles';
 import type { Mark, Producer, Style } from './types';
+import { containsWholeToken, matchKey } from './matchKey';
 
 export { PRODUCERS, STYLES, MARKS };
 
@@ -14,23 +15,8 @@ export { PRODUCERS, STYLES, MARKS };
  * a third of Adrian's own shelf resolved to nothing.
  */
 
-const matchKey = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9㐀-鿿]+/g, '');
 /** Latin names need real length before containment is trustworthy; CJK does not. */
 const longEnough = (value: string) => (/[㐀-鿿]/.test(value) ? value.length >= 2 : value.length >= 4);
-
-/** Containment that will not cut a number in half, so 7572 never matches inside 75720. */
-function containsWholeToken(candidate: string, key: string): boolean {
-  const digit = /\d/;
-  for (let from = 0; ; from += 1) {
-    const at = candidate.indexOf(key, from);
-    if (at < 0) return false;
-    const before = at > 0 ? candidate[at - 1] : '';
-    const after = candidate[at + key.length] ?? '';
-    const cuts = (digit.test(key[0]) && digit.test(before)) || (digit.test(key[key.length - 1]) && digit.test(after));
-    if (!cuts) return true;
-    from = at;
-  }
-}
 
 interface Named { name: string; chineseName?: string; altNames: string[] }
 

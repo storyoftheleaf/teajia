@@ -100,8 +100,9 @@ export const SectionHead: React.FC<{
   return (
     <div className={SPACE.head}>
       <Heading id={id} className="flex items-baseline gap-2.5">
-        <span className={`${LABEL} whitespace-nowrap`}>{label}</span>
-        {count != null && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
+        <span className={`${LABEL} min-w-0 break-words text-balance`}>{label}</span>
+        {/* A 1 beside a heading reads as a stray mark, so a count shows from two. */}
+        {count != null && count > 1 && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
       </Heading>
       <span aria-hidden className={`${RULE_SHORT} mt-2`} />
     </div>
@@ -139,8 +140,9 @@ export const PageHead: React.FC<{
   /** Its place in the Wisdom web. Given, the head is the plate (WisdomPlate.tsx). */
   at?: string;
 }> = ({ kind, title, chineseName, note, aka, at }) => {
-  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
-  if (!at) return plain;
+  if (!at) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
+  // The note and alternative names follow the plate in either state.
+  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} />;
   return (
     <>
       <WisdomPlate at={at} kind={kind === 'Holding' ? 'Reference section' : kind} title={title} chineseName={chineseName} fallback={plain} />
@@ -345,7 +347,7 @@ export const WisdomToolbar: React.FC<{
   noun: string;
   children?: React.ReactNode;
 }> = ({ query, onQueryChange, placeholder, searchLabel, visible, total, noun, children }) => (
-  <div className={`pb-2 flex flex-wrap items-center gap-x-6 gap-y-1 ${RULE_UNDER}`}>
+  <div className={`pb-2 flex flex-wrap items-center gap-x-6 gap-y-3 ${RULE_UNDER}`}>
     {children}
     <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-x-4 min-w-0">
       <div className="relative flex-1 sm:flex-none sm:w-[188px] min-w-0">
@@ -452,10 +454,8 @@ export const GroupJump: React.FC<{
 /**
  * A group inside an index, marked the way a dictionary marks a break.
  *
- * The guide mark half-hangs into the label margin: it starts halfway across the
- * 7.5rem column, so it sits neither on the label axis nor on the value axis and
- * cannot be mistaken for either. That is what a guide letter does on a printed
- * page, and it is why it can be large and dim rather than small and loud.
+ * The guide mark starts on the same left edge as the rows it heads, and it is
+ * large and dim rather than small and loud, so it cannot be mistaken for one.
  *
  * This is the one deliberate exception to the three-size rule, and it is worth
  * stating why it is not the noise that rule exists to remove. The noise was 17
@@ -464,7 +464,7 @@ export const GroupJump: React.FC<{
  * page. A group label at body size with no other signal was tried and vanished
  * into the rows it was meant to break.
  *
- * `sub` is a group inside a group: the same mark, at body size and indented, so
+ * `sub` is a group inside a group: the same mark at body size, so
  * a province reads as belonging to the country above it.
  *
  * It no longer sticks. What sticks is one thin running head at the top of the
@@ -483,7 +483,7 @@ export const GroupHead: React.FC<{ label: string; count: number; id?: string; su
     /* scroll-mt clears the running head, which is 33px of line plus its rule.
        Without it the jump control lands a group underneath the very bar that
        is meant to name it. */
-    className={`scroll-mt-12 ${sub ? 'pt-6 sm:pl-[5.25rem]' : 'pt-10 sm:pl-[3.75rem]'} ${SPACE.label} flex items-baseline gap-3`}
+    className={`scroll-mt-12 ${sub ? 'pt-6' : 'pt-10'} ${SPACE.label} flex items-baseline gap-3`}
   >
     <h2
       className={
@@ -612,6 +612,9 @@ const isLink = (cell: RowCell): cell is CellLink => typeof cell === 'object' && 
 const isAbsent = (cell: RowCell): cell is CellAbsent => typeof cell === 'object' && cell !== null && 'absent' in cell;
 
 const cellText = (cell: RowCell): string => (typeof cell === 'string' ? cell : '');
+/** "1953-" is a year the record knows no end to: said as a start, never a hanging dash. */
+export const eraLabel = (era: string | undefined): string | undefined => era?.replace(/^(\S+?)[-\u2013]$/, 'from $1');
+
 const hasContent = (cell: RowCell): boolean => isLink(cell) || isAbsent(cell) || Boolean(cellText(cell));
 
 /**
@@ -660,7 +663,8 @@ export const HoldingRow: React.FC<{
   cells?: RowCell[];
   note?: string;
 }> = ({ to, name, chineseName, cells = [], note }) => {
-  const runIn = cells.filter(hasContent);
+  // A fact that only repeats the name (Guangdong, in Guangdong) says nothing, nor does 7572 beside 7572.
+  const runIn = cells.filter(cell => hasContent(cell) && cell !== name);
   return (
     /* The rule and the hover field are the same width, and both bleed 12px past
        the text on each side. Getting that wrong is what makes a ruled list look
@@ -680,7 +684,7 @@ export const HoldingRow: React.FC<{
             >
               {name}
             </Link>
-            {chineseName && <span className={`${NAME_CLASS} text-tea-text-dim break-words`}>{chineseName}</span>}
+            {chineseName && chineseName !== name && <span className={`${NAME_CLASS} text-tea-text-dim break-words`}>{chineseName}</span>}
           </span>
           {note && <span className={`${FACT} ${MEASURE} block mt-1.5`}>{note}</span>}
         </span>
@@ -693,20 +697,24 @@ export const HoldingRow: React.FC<{
             {runIn.map((cell, index) => (
               <React.Fragment key={index}>
                 {index > 0 && (
-                  <span aria-hidden className="px-1.5">
-                    ·
-                  </span>
+                  <>
+                    <span aria-hidden className="px-1.5">
+                      ·
+                    </span>
+                    <wbr />
+                  </>
                 )}
                 {isLink(cell) ? (
                   /* The metadata link sits above the stretched name link.
                      Use the row's lower padding for part of its tap target. */
-                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-middle lg:-my-1 ${QUIET_LINK}`}>
+                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-baseline lg:-my-1 ${QUIET_LINK}`}>
                     {cell.text}
                   </Link>
                 ) : isAbsent(cell) ? (
                   cell.absent
                 ) : (
-                  <span className="figures-tab">{cellText(cell)}</span>
+                  /* A short fact never breaks across two lines; a long place name may. */
+                  <span className={`figures-tab ${cellText(cell).length <= 36 ? 'whitespace-nowrap' : ''}`}>{cellText(cell)}</span>
                 )}
               </React.Fragment>
             ))}
@@ -983,7 +991,7 @@ export function searchHoldings(query: string, limit = 40, states: readonly Publi
       mark.chineseName,
       mark.altNames,
       [mark.era, producer?.name, producer?.chineseName, ...mark.appliesToTypes],
-      mark.era || producer?.name,
+      eraLabel(mark.era) || producer?.name,
     );
   }
   for (const style of filterPublicWisdomEntries('style', STYLES, states)) {

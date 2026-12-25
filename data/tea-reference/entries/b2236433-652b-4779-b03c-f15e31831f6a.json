@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Forty-six years have passed since 1980. Dark tea is [made to be kept](dark:ageing), and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, and others warmer and more humid for a faster, deeper one."
+        "text": "{Age 1980} years have passed since 1980. Dark tea is [made to be kept](dark:ageing), and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, and others warmer and more humid for a faster, deeper one."
       }
     ],
     "notice": {

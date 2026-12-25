@@ -27,6 +27,7 @@
   font-size: var(--fs-band-numeral);
   line-height: 0.78;
   color: var(--tsb-gold);
+  min-width: 0.66em; /* one width for every numeral, so the steps' words share an edge */
   padding-right: 0.12em;
 }
 .tsb-media { position: relative; overflow: hidden; }

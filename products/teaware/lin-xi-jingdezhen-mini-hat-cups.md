@@ -6,8 +6,6 @@ material: "Jingdezhen porcelain"
 teawareCategory: cup
 grams: 10
 stock: 10
-cost: "10 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

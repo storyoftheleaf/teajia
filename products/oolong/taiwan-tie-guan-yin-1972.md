@@ -7,8 +7,6 @@ year: 1972
 origin: "Muzha, Taipei, Taiwan"
 grams: 130
 stock: 130
-cost: "2000 NT"
-vendor: "Edward"
 tastingNotes:
   - "dark roast"
   - "dried cherry"

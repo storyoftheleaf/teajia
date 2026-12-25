@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -29,15 +28,15 @@ vi.mock('../../lib/store', async importOriginal => {
 
 const { PublicCart } = await import('./PublicCart');
 
-const item = { id: 'tea', name: 'Spring oolong', category: 'tea', storeSlug: 'shop', storeName: 'Shop', quantityGrams: 50, pricePerGram: 0.5, totalPrice: 25 } as never;
+const item = { id: 'tea', name: 'Spring oolong', category: 'tea', variant: '', storeName: 'Shop', quantityGrams: 50, pricePerGram: 0.5, totalPrice: 25 } as const;
 const credit = { balances: [], lines: [], requests: [], orders: [], store_available: 12 };
 
-function render(cached: boolean) {
+function render(cached: boolean, storeSlug = 'shop') {
   const client = new QueryClient();
-  if (cached) client.setQueryData(['me', 'tea-credit', 'host', 'shop'], credit);
+  if (cached) client.setQueryData(['me', 'tea-credit', 'host', storeSlug], credit);
   return renderToStaticMarkup(
     <QueryClientProvider client={client}><MemoryRouter>
-      <PublicCart storeSlug="shop" storeName="Shop" cart={[item]} isOpen whatsappNumber="+6281339712339"
+      <PublicCart storeSlug={storeSlug} storeName="Shop" cart={[{ ...item, storeSlug }]} isOpen whatsappNumber="+6281339712339"
         onRemoveItem={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} onAddItem={() => {}} />
     </MemoryRouter></QueryClientProvider>,
   );
@@ -64,5 +63,20 @@ describe('checkout with tea credit closed', () => {
     expect(open).toContain('You have $12.00. The shop approves it by hand.');
     state.open = false;
     expect(render(true)).not.toContain('Use my tea credit');
+  });
+
+  it('defers tea credit until acceptance for a flagship US request, while pickup keeps the choice', () => {
+    state.open = true;
+    const request = render(true, 'teajia-bali');
+    expect(request).toContain('quoted before payment');
+    expect(request).toContain('nothing due now');
+    expect(request).toContain('24 hours');
+    expect(request).toContain('Your Table under Tea credit');
+    expect(request).not.toMatch(/use-tea-credit|charged separately|tea first/i);
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ delivery: 'bali-pickup' }) });
+    const pickup = render(true, 'teajia-bali');
+    expect(pickup).toContain('Use my tea credit on this order');
+    expect(pickup).toContain('Free pickup');
+    expect(pickup).not.toContain('24 hours');
   });
 });

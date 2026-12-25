@@ -1,3 +1,4 @@
+import { openLine } from './hostTableLines';
 import { expect, test } from './fixtures';
 
 test.skip(process.env.VITE_FEW_HOSTS_OPEN !== 'true' || process.env.VITE_ANYONE_HOSTS_OPEN !== 'true',
@@ -65,6 +66,7 @@ test('a private host hides and restores guest book notes and photographs', async
   });
 
   await page.goto('/account/host/ana-table?part=after');
+  await openLine(page, 'came');
   const review = page.getByRole('region', { name: 'Guest Book contributions' });
   await expect(review.getByText(note.note)).toBeVisible();
   await expect(review.getByRole('button', { name: 'Open Photo by Lin' })).toBeVisible();

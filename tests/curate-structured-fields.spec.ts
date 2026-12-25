@@ -4,7 +4,7 @@ import { openFilesAndHistory, openPart } from './helpers/teaRecord';
 
 for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
   test(`${tree} stores sourcing facts in fields and keeps incomplete route prices local`, async ({ page }, testInfo) => {
-    await installCompassHarness(page, { compassEntries: [{ id: 'structured-tea', account_id: 'acct-bali', name: 'LKY sample', type: 'Shou', category: 'tea', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' }] });
+    await installCompassHarness(page, { compassEntries: [{ id: 'structured-tea', account_id: 'acct-bali', name: 'HTH sample', type: 'Shou', category: 'tea', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' }] });
     for (const [endpoint, body] of [['suggestions', { suggestions: [] }], ['todos', { todos: [] }], ['receipt-proposals', { proposals: [] }], ['drive', { files: [], folders: [] }]] as const) {
       await page.route(`**/api/curate/${endpoint}*`, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) }));
     }

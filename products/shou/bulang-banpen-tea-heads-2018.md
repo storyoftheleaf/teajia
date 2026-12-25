@@ -7,8 +7,6 @@ year: 2018
 origin: "Bulang Mountain, Yunnan, China"
 grams: 24
 stock: 24
-cost: "31 Yuan"
-vendor: "Lao Tong Zhi"
 personal: true
 sample: true
 tastingNotes: []

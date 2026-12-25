@@ -8,8 +8,6 @@ year: 1980
 origin: "Northern Vietnam wild tea trees, on the Yunnan border"
 grams: 600
 stock: 550
-cost: "9000 NT"
-vendor: "Lidia"
 tastingNotes:
   - "deep aged wood"
   - "camphor"

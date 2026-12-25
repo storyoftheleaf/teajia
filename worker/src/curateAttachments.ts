@@ -2,6 +2,7 @@
 import type { ToolAuth, ToolEnv } from './mcpTools/registry';
 import { issueTicket, consumeTicket, INVALID_TICKET, previewEnvelope } from './mcpTools/tickets';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
+import { digestOf } from './secretText';
 
 const TARGETS = { tea: 'tea_compass_entries', vendor: 'customers', arrival: 'curate_receipt_proposals', quote: 'curate_quotes' } as const;
 const ROLES = ['leaf','liquor','wrapper','label','pricelist','businesscard','source_document'] as const;
@@ -37,7 +38,6 @@ export function decodeAttachment(input: Pick<Input, 'data_base64'|'mime_type'|'f
   if (['leaf','liquor','wrapper','label'].includes(input.role) && !mime.startsWith('image/')) throw new Error('Tea photo roles require an image');
   return { bytes, mime, filename: input.filename.trim() };
 }
-const digestOf = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2,'0')).join('');
 
 export async function uploadCurateAttachment(env: ToolEnv & { ATLAS_BUCKET?: R2Bucket }, auth: ToolAuth, input: Input) {
   await requireCurateManager(env.DB, auth);

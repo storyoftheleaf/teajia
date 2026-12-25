@@ -141,7 +141,7 @@ describe('client proposals', () => {
     const { proposal } = await response.json() as any;
     expect(proposal).toMatchObject({ client_name: 'Mara', title: 'The fig courtyard', price: null, like: null });
     expect(Object.keys(proposal).sort()).toEqual(
-      ['after', 'brings', 'client_name', 'cover', 'heard', 'kept', 'like', 'price', 'purpose', 'steps', 'talked_on', 'title']);
+      ['after', 'brings', 'client_name', 'cover', 'heard', 'kept', 'like', 'price', 'purpose', 'steps', 'talked_on', 'title', 'whatsapp']);
 
     await confirmed(db, 'share_space_proposal', { proposal_id: id, close: true });
     expect((await read(db, url)).status).toBe(404);

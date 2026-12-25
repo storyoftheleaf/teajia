@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const XWT_IDS = [
+const MYT_IDS = [
   '9fde5545-58f8-4c1f-9182-9e4d0b804d85',
   'fe43957f-4d24-4794-9eae-03f725f43925',
   '28244585-7f44-497e-bfec-46748b1e2831',
@@ -110,7 +110,7 @@ export function reviewCurateInventory(data, { account, user } = {}) {
     const owner = row.user_id ?? '__missing_owner__';
     ownerCounts[owner] = (ownerCounts[owner] ?? 0) + 1;
   }
-  const xwtReceived = entries.filter((row) => XWT_IDS.includes(row.id)).map((row) => ({
+  const mytReceived = entries.filter((row) => MYT_IDS.includes(row.id)).map((row) => ({
     entry_id: row.id, name: row.name, user_id: row.user_id ?? null,
     current_state: row.sample_state ?? null, proposed_state: 'received',
     assertion: 'The handoff says this tea was received; this is unverified evidence pending owner review.',
@@ -129,8 +129,8 @@ export function reviewCurateInventory(data, { account, user } = {}) {
       'A same-name match is a review candidate, not proof that two records refer to the same vendor.',
     ],
     sampled_curate_missing_active_samples: missingSamples,
-    xwt_received_assertions_pending_review: xwtReceived,
-    xwt_ids_absent_from_selected_scope: XWT_IDS.filter((id) => !entryIds.has(id)),
+    myt_received_assertions_pending_review: mytReceived,
+    myt_ids_absent_from_selected_scope: MYT_IDS.filter((id) => !entryIds.has(id)),
     empty_unnamed_sets: emptyUnnamedSets,
     repeated_sample_identities: repeats,
     vendor_link_reviews: linkReviews,

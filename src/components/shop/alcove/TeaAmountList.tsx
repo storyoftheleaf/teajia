@@ -1,4 +1,3 @@
-import React from 'react';
 import type { InventoryItem } from '../../../types';
 import { fmtShopPrice } from '../../../utils/formatNumber';
 import { offeredSizes, quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
@@ -152,7 +151,7 @@ export function buildTeaAmountCells({
         caption: sellerCaption
           ? (sellerLabel ? `${q.grams}g, ${sellerCaption}` : sellerCaption)
           : sellUnit
-          ? `${q.grams}g, sealed${units === 1 ? ', the smallest amount there is' : ''}`
+          ? `${q.grams}g${units === 1 ? ', sealed' : ''}`
           : isWhole
             ? `${q.grams}g, unbroken, keeps ageing`
             : SIZE_CAPTION[q.grams],
@@ -173,7 +172,7 @@ export function buildTeaAmountCells({
       sub: customActive ? plainPriceFor(grams!) : '',
       subFull: customActive ? priceFor(grams!) : '',
       caption: sellUnit
-        ? `more than four, in whole ${pluralUnit(sellUnit.label)}`
+        ? `in whole ${pluralUnit(sellUnit.label)}`
         : 'any weight, same curve',
       active: customActive,
       ariaLabel: sellUnit ? 'A larger number of units' : 'Custom amount, including sample sizes',

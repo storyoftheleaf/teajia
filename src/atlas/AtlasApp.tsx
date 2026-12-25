@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { EmblemLoader } from '../components/shared/EmblemLoader';

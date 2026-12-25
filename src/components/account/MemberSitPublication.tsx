@@ -85,7 +85,7 @@ function PublicationControls({ sit, scope }: Props) {
       )}
       {feedback && <p role="status" className="text-ui-13 text-tea-text-sec">{feedback}</p>}
       {editing && status?.profile && (
-        <Modal isOpen onClose={close} title={publication ? 'Edit public recap' : 'Write a public recap'}>
+        <Modal isOpen clearBottomNav={false} onClose={close} title={publication ? 'Edit public recap' : 'Write a public recap'}>
           <PublicationForm sit={sit} scope={scope} status={status} sitPath={sitPath} busy={change.isPending}
             error={change.error} onClose={close} onSubmit={draft => change.mutate(draft)} />
         </Modal>

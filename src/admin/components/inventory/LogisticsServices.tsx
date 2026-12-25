@@ -1,5 +1,5 @@
 import '../../../styles/manage-rooms.css';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useProducts } from '../../hooks/useAdminData';
 import { serviceJourney } from './serviceJourney';
@@ -20,7 +20,6 @@ export function serviceRateLabel(service: Pick<LogisticsService, 'rate' | 'curre
   return `${logisticsNumber(service.rate)} ${service.currency}${service.basis === 'fixed' ? ' fixed' : service.basis === 'm3' ? '/m³' : '/kg'}`;
 }
 type CompanyContact = { id: string; name: string };
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export function LogisticsServices({ services, tracking, accountId, busy, mutate: save }: { services: LogisticsService[]; tracking?: LogisticsTracking | null; accountId: string | null; busy: boolean; mutate: LogisticsMutation }) {
   const { mutate, error } = useLogisticsAction(save);

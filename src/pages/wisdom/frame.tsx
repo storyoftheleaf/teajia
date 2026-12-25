@@ -223,7 +223,7 @@ export const AXIS_INDENT = 'sm:ml-[9rem]';
  * is capped here and never allowed to follow the viewport out to a dashboard
  * width.
  */
-export const MEASURE = 'max-w-[66ch]';
+export const MEASURE = 'max-w-[60ch]';
 
 /**
  * The page shell every wisdom route uses.
@@ -510,5 +510,3 @@ export const WisdomFallback: React.FC = () => {
     </article>
   );
 };
-
-export default WisdomFallback;

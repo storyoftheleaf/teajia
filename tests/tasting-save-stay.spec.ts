@@ -5,7 +5,7 @@ test('Save keeps tasting open even after the tea leaves To taste', async ({ page
   await page.setViewportSize({ width: 390, height: 844 });
   await installCompassHarness(page, { compassEntries: [{
     id: 'save-stay', category: 'tea', name: 'Save in place tea', type: 'Dark',
-    vendor_name: 'Huang Wei', status: 'incoming', created_at: new Date().toISOString(),
+    vendor_name: 'Hazel Wen', status: 'incoming', created_at: new Date().toISOString(),
   }] });
   await page.goto('/admin/compass?tab=library');
   await page.getByRole('button', { name: /^To taste/ }).click();

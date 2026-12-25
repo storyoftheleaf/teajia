@@ -10,6 +10,8 @@ import { PayInvoiceDiscount } from '../components/profile/PayInvoiceDiscount';
 import { Button } from '../components/shared/Button';
 import { MarkPaidButton } from '../components/shared/MarkPaidButton';
 import { sentInvoicePath } from '../lib/sentPaths';
+import { stampDay } from '../lib/serverStamp';
+import { useStepParam } from '../hooks/useStepParam';
 import { useReturnPlace } from '../hooks/useReturnPlace';
 import type { InventoryItem } from '../types';
 import { CurrencySelect } from '../components/shop/CurrencySelect';
@@ -52,6 +54,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const queryClient = useQueryClient();
   const accountSlug = search.get('account') || search.get('store');
   const shareToken = search.get(SHARE_TOKEN_PARAM);
+  // The receipt behind a sent order's page is a step, so Back returns to the teas.
+  const [receiptStep, setReceiptStep] = useStepParam('receipt');
   const askOnArrival = search.get('ask') === '1';
   const context = parsePaymentContext(search);
 
@@ -82,7 +86,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
-  const { keep: keepInvoice, notKept } = useInvoiceKeep({
+  const { keep: keepInvoice, returning, notKept, retryKeep } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
   });
@@ -93,14 +97,16 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // amount to send and the reference agree with the sheet.
   const owedUsd = access?.invoice?.outstanding_usd;
   useEffect(() => {
-    if (owedUsd === undefined || owedUsd <= 0) return;
+    // Let the sign-in return remove its one-use Keep parameters first.
+    // Replacing from the same URL twice would restore them on refresh.
+    if (returning || owedUsd === undefined || owedUsd <= 0) return;
     if ((search.get('currency') ?? 'USD').toUpperCase() !== 'USD') return;
     const sent = Number(search.get('amount'));
     if (!search.get('amount') || Math.abs(sent - owedUsd) < 0.005) return;
     const next = new URLSearchParams(search);
     next.set('amount', owedUsd.toFixed(2));
     setSearch(next, { replace: true }); // history: refine
-  }, [owedUsd, search, setSearch]);
+  }, [returning, owedUsd, search, setSearch]);
 
   // The amount and the customer's currency travel with the request, because the
   // conversion is the worker's to make: it holds the live rate table and the
@@ -275,7 +281,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const heading = access.contributor.business_name
     ? <>For tea bought <span className="italic text-tea-readgold">at {access.contributor.business_name}</span></>
     : <>Pay <span className="italic text-tea-readgold">{access.contributor.display_name}</span></>;
-  const accountLinks = associationRows.length > 0 && (
+  // An invoice is owed to one account, so its link offers no other while that
+  // account has a way to pay: the other ones can be empty, a dead end.
+  const settledAccount = Boolean(access.invoice) && visibleCount > 0;
+  const accountLinks = !settledAccount && associationRows.length > 0 && (
     <nav aria-label="Payment account" className="mt-4 flex flex-wrap gap-2">
       <a href={(() => { const url = new URL(buildPaymentPageUrl(slug, null, 'https://teajia.com', context)); return `${url.pathname}${withToken(url.search, shareToken)}`; })()} className={`btn-chip tap-target${!accountSlug ? ' is-active' : ''}`}>Personal default</a>
       {associationRows.map(association => {
@@ -286,7 +295,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   );
   const chooser = (
     <PaymentChooser contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={context} local={normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={summary}
-      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend /> : undefined} />
+      amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend invoiceNumber={access.invoice.invoice_number} /> : undefined} />
   );
   // The same quiet offer the collection link makes: an account is never
   // needed to read or pay, and joining brings them back to this page.
@@ -308,17 +317,34 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     const joinTeaser = { from: access.contributor.display_name, teas: invoiceKeepTeas(invoiceLines) };
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
-    const invoiceDate = invoiceDay(access.invoice?.date);
-    const sentDay = invoiceDay(access.invoice?.sent?.at);
+    const invoiceDate = stampDay(access.invoice?.date);
+    const sentDay = stampDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
+    const joinPath = (mode: 'signup' | 'signin', productId?: string) => navigate(invoiceJoinPath(joinTeaser, mode, productId));
+    // Paid and sent, the link is the buyer's own page for the teas (Adrian,
+    // 2026-12-24): say it arrived, tell the shop what they found, have it again.
+    const parcel = receipt && shareToken && access.invoice?.sent ? access.invoice : null;
+    const addForSeller = sellerSlug && onAddToCart
+      ? (item: InventoryItem, grams: number, total: number) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined;
+    if (parcel && !receiptStep) {
+      return (
+        <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-4 text-tea-text md:px-6 md:pt-8 lg:px-10" data-testid="pay-sheet">
+          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={parcel.invoice_number} sellerSlug={sellerSlug} onAddToCart={addForSeller}
+            signedIn={access.viewer.signed_in} onJoin={mode => joinPath(mode)}
+            parcel={{ slug, token: shareToken!, invoice: parcel, buyer: invoiceTo, seller: first, onReceipt: () => setReceiptStep('1'),
+              onChanged: () => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] }) }} />
+          {notKept && <PayInvoiceAfter kept={false} notKept={notKept} retryKeep={retryKeep} />}
+        </div>
+      );
+    }
     return (
       <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <nav aria-label="Where you are" className="flex flex-wrap items-center gap-x-2 gap-y-1 label-caps text-tea-text-sec">
             <a href={profileHref} className="tap-target hover:text-tea-text transition-colors">{access.contributor.display_name}</a>
             <span aria-hidden="true" className="text-tea-text-dim">/</span>
-            <span>Your invoice</span>
+            {parcel ? <button type="button" onClick={() => setReceiptStep(null)} className="tap-target hover:text-tea-text transition-colors" data-testid="pay-receipt-back">Your teas</button> : <span>Your invoice</span>}
           </nav>
           <CurrencySelect />
         </div>
@@ -328,7 +354,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
-              <p className="label-caps text-tea-gold" data-testid="pay-sheet-invoice">
+              <p className="label-caps min-w-0 text-balance break-words text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
             )}
@@ -346,12 +372,12 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+            <h1 className="min-w-0 text-balance break-words font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
               {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
             </h1>
             {!access.viewer.signed_in && (
               <Button variant="secondary" type="button" className="tap-target shrink-0" data-testid="pay-log-in-to-save"
-                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
+                onClick={() => joinPath('signin')}>
                 Log in to keep
               </Button>
             )}
@@ -367,21 +393,21 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         </header>
         <div className="mt-2">
           <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
-            onAddToCart={sellerSlug && onAddToCart ? (item, grams, total) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined}
+            onAddToCart={addForSeller}
             onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in
-              ? keepInvoice : productId => navigate(invoiceJoinPath(joinTeaser, 'signin', productId))}
+              ? keepInvoice : productId => joinPath('signin', productId)}
             signedIn={access.viewer.signed_in}
-            onJoin={mode => navigate(invoiceJoinPath(joinTeaser, mode))}
+            onJoin={mode => joinPath(mode)}
             discountEditor={access.invoice?.yours_to_send && access.invoice.discount_editable && shareToken ? (
               <PayInvoiceDiscount slug={slug} token={shareToken} percent={access.invoice.discount?.percent ?? null}
                 onChanged={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
             ) : undefined}
             discount={access.invoice?.discount ?? null}
             sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
-          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
+          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} retryKeep={retryKeep} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
-            <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
+            <div className={accountLinks ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
                 amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}
@@ -405,13 +431,6 @@ export default function ProfilePaymentPage({ onAddToCart }: {
       {accountOffer}
     </Sheet>
   );
-}
-
-/** "Nov 26, 2026" from the worker's UTC stamp; nothing when there is none. */
-function invoiceDay(stamp: string | null | undefined): string | null {
-  if (!stamp) return null;
-  const day = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(stamp) ? stamp : `${stamp.replace(' ', 'T')}Z`);
-  return Number.isNaN(day.getTime()) ? null : day.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // Keep the share token on the account-switch links, or switching stores would

@@ -7,8 +7,6 @@ year: 1997
 origin: "Yunnan, China"
 grams: 24
 stock: 24
-cost: "53 Yuan"
-vendor: "Lao Tong Zhi"
 personal: true
 sample: true
 tastingNotes: []

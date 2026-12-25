@@ -164,6 +164,8 @@ export const WisdomHomeContent: React.FC<{
       <WisdomSubNav active="overview" />
 
       <div className={SPACE.section}>
+        {/* The five chip kinds, each to every section of its kind (Adrian, 2026-12-15). */}
+        <div className="mb-6"><ChipKindRow /></div>
         <WisdomToolbar
           query={query}
           onQueryChange={setQuery}
@@ -172,10 +174,7 @@ export const WisdomHomeContent: React.FC<{
           visible={searching && searchReady ? hits.length : totalEntries}
           total={totalEntries}
           noun="entries"
-        >
-          {/* The five chip kinds, each to every section of its kind (Adrian, 2026-12-15). */}
-          <ChipKindRow />
-        </WisdomToolbar>
+        />
 
         {!searching && (
           <IndexList>
@@ -229,15 +228,14 @@ export const WisdomHomeContent: React.FC<{
         <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
           {previewDataset
             ? 'The published Wisdom holdings are exported as a downloadable public good. Local cited preview entries are additional to the published open dataset and are not included in its static page count. '
-            : 'Everything above is also exported as a downloadable public good: '}
-          A single{' '}
+            : 'Everything above is free to download and use. '}
+          One file,{' '}
           <a href="/wisdom/tea-wisdom.json" className={QUIET_LINK}>
             tea-wisdom.json
-          </a>{' '}
-          {previewDataset ? 'carrying every published holding' : 'carrying every holding'}, flat CSVs per entity, a
-          README and a licence, all served from the{' '}
-          <code className="text-tea-text-sec">/wisdom/</code> folder. CC BY 4.0, minus Teajia&rsquo;s own tea write-ups
-          and tasting notes, which remain his.
+          </a>
+          {previewDataset ? ', holds every published entry' : ', holds every entry'}, with spreadsheets, a guide and the
+          licence beside it. Share it with credit to Teajia (CC BY 4.0). Teajia&rsquo;s own tea write-ups and tasting
+          notes are not part of it.
         </p>
       </section>
 
@@ -248,8 +246,9 @@ export const WisdomHomeContent: React.FC<{
 
 /**
  * Tea Types (families, then the types they hold) opens the list, because it is
- * the top of the hierarchy a tea sits in. Its rows come from the live shop, so
- * it is counted apart from the static dataset's total below.
+ * the top of the hierarchy a tea sits in. Its rows come from the live catalogue
+ * (the written pages joined to the shop's teas), so it is counted apart from the
+ * static dataset's total below.
  */
 export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown[] } | null): Holding {
   return {

@@ -80,6 +80,9 @@ export async function wisdomGraph() {
           ...(page.classOf && !['any', 'own'].includes(page.classOf) ? [`page:${page.classOf}`] : []),
           // "made in": the place a type or named tea calls its home.
           ...(page.madeIn ?? []).map(placeId => `page:${placeId}`),
+          // "grows in" and "comes from": a plant's home and the plants it was bred from.
+          ...(page.growsIn ? [`page:${page.growsIn}`] : []),
+          ...(page.bredFrom ?? []).map(plantId => `page:${plantId}`),
         ],
       },
     });
@@ -147,11 +150,14 @@ export async function wisdomGraph() {
       id: page.id, label: page.label, kind: page.kind,
       ...(page.nativeName ? { cn: page.nativeName } : {}),
       ...(page.photo ? { photo: page.photo } : {}),
+      ...(page.leaf ? { leaf: page.leaf } : {}),
       ...(upEdge ? { [prefixOf(upEdge.target) === 'country' ? 'country' : 'parent']: upEdge.target.slice(upEdge.target.indexOf(':') + 1) } : {}),
       ...(kindOf ? { kindOf } : {}),
       ...(page.classOf === 'any' || page.classOf === 'own' ? { open: page.classOf } : {}),
       ...(found.length ? { foundOn: found } : {}),
       ...(page.madeIn?.some(placeId => isPublic(`page:${placeId}`)) ? { madeIn: page.madeIn.filter(placeId => isPublic(`page:${placeId}`)) } : {}),
+      ...(page.growsIn && isPublic(`page:${page.growsIn}`) ? { growsIn: page.growsIn } : {}),
+      ...(page.bredFrom?.some(plantId => isPublic(`page:${plantId}`)) ? { bredFrom: page.bredFrom.filter(plantId => isPublic(`page:${plantId}`)) } : {}),
     };
   });
   const countryList = [...countries].filter(([id]) => isPublic(id)).map(([id, name]) => ({ id: id.slice('country:'.length), name }))

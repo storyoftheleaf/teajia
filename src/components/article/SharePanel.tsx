@@ -38,7 +38,7 @@ const T = {
 } as const;
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: T.ui, fontSize: 10.5, fontWeight: 400,
+  fontFamily: T.ui, fontSize: 'var(--fs-ui-10)', fontWeight: 400,
   letterSpacing: '0.22em', textTransform: 'uppercase', color: T.textSec,
 };
 
@@ -600,7 +600,7 @@ function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: str
       }}
     >
       <span style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', color: T.text }}>{icon}</span>
-      <span style={{ ...labelStyle, fontSize: 9, letterSpacing: '0.16em', color: T.textSec, whiteSpace: 'nowrap' }}>{label}</span>
+      <span style={{ ...labelStyle, fontSize: 'var(--fs-ui-9)', letterSpacing: '0.16em', color: T.textSec, whiteSpace: 'nowrap' }}>{label}</span>
     </button>
   );
 }
@@ -876,7 +876,7 @@ export function SharePanel({ page, article, onClose, returnFocusTo, url, notAPie
             )}
             {!posterReady && (
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end', padding: 10, pointerEvents: 'none' }}>
-                <span style={{ fontFamily: T.mono, fontSize: 8, color: T.gold, letterSpacing: '0.12em', opacity: 0.7 }}>{currentPoster ? 'Image unavailable' : 'Preparing…'}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 'var(--fs-ui-8)', color: T.gold, letterSpacing: '0.12em', opacity: 0.7 }}>{currentPoster ? 'Image unavailable' : 'Preparing…'}</span>
               </div>
             )}
           </div>
@@ -893,13 +893,13 @@ export function SharePanel({ page, article, onClose, returnFocusTo, url, notAPie
         </div>
 
         <div style={{ padding: '8px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, borderTop: `1px solid ${T.border}`, marginTop: 6, paddingBottom: 'calc(18px + env(safe-area-inset-bottom, 0px))' }}>
-          <div style={{ fontFamily: T.mono, fontSize: 9.5, color: status ? T.gold : T.textDim, transition: 'color 0.2s', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ fontFamily: T.mono, fontSize: 'var(--fs-ui-9)', color: status ? T.gold : T.textDim, transition: 'color 0.2s', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             <span role="status">{status}</span>
             {!status && <span aria-hidden="true">{`TEAJIA · ${article.title.toUpperCase()}`}</span>}
           </div>
           <button
             onClick={handleMore}
-            style={{ fontFamily: T.mono, fontSize: 9.5, color: T.gold, background: 'none', border: 0, cursor: 'pointer', letterSpacing: '0.1em', textTransform: 'uppercase' as const, flexShrink: 0 }}
+            style={{ fontFamily: T.mono, fontSize: 'var(--fs-ui-9)', color: T.gold, background: 'none', border: 0, cursor: 'pointer', letterSpacing: '0.1em', textTransform: 'uppercase' as const, flexShrink: 0 }}
           >
             Share ↗
           </button>

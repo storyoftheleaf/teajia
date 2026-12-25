@@ -1,3 +1,4 @@
+import { restoreLegacyShipping } from './helpers/legacyShipping';
 import { refreshShippingWhatsAppApproval } from '../src/shippingWhatsAppApproval';
 import { processPendingShippingQuoteNotifications } from '../src/shippingQuoteNotifications';
 import {afterEach,describe,expect,it,vi} from 'vitest';
@@ -5,7 +6,7 @@ import worker from '../src/index';
 import {SqliteD1,seedIdentity,signedToken} from './helpers/sqliteD1';
 const databases:SqliteD1[]=[];
 afterEach(()=>{vi.unstubAllGlobals();for(const db of databases.splice(0))db.close();});
-async function fixture(contact='customer@example.test',consent=false,extra:Record<string,unknown>={}){
+async function fixture(contact='customer@example.test',consent=false,extra:Record<string,unknown>={},legacy=true){
  const db=new SqliteD1('migrations');databases.push(db);seedIdentity(db,{userId:'owner',accountId:'shop',accountSlug:'teajia-bali',bundles:['sell']});seedIdentity(db,{userId:'foreign-owner',accountId:'foreign',bundles:['sell']});
  db.exec(`UPDATE accounts SET owner_user_id='owner',default_shipping_rate_per_kg=0,default_shipping_rate_currency='USD',whatsapp_number='+6281339712339',order_whatsapp_notifications_enabled=1 WHERE id='shop';INSERT INTO exchange_rates(currency,rate_to_usd) VALUES('USD',1);INSERT INTO products(id,account_id,type,product_name,form,cost_amount,cost_currency,quantity_purchased,stock_grams,is_public,shown_in_shop,status,stock_known_at) VALUES('tea','shop','Red','Test tea','Loose',20,'USD',300,1000,1,1,'Active',datetime('now'));`);
  const env:any={DB:db,JWT_SECRET:'notification-test',KEY_ENCRYPTION_SECRET:'test-only-sealing-key',APP_URL:'https://www.teajia.com',SHIPPING_PAYMENT_NOTIFICATIONS_ENABLED:'true',SHIPPING_PAYMENT_NOTIFICATIONS_ACCOUNT_ID:'shop',RESEND_API_KEY:'test-resend-key',SENDER_EMAIL:'orders@example.test',PAYPAL_LIVE_WEBHOOK_ID:'test-webhook',PAYPAL_LIVE_ENABLED:'true',PAYPAL_LIVE_ACCOUNT_ID:'shop',PAYPAL_LIVE_CLIENT_ID:'test-client',PAYPAL_LIVE_CLIENT_SECRET:'test-secret',PAYPAL_LIVE_MERCHANT_ID:'TESTMERCHANT',INQUIRY_LIMITER:{limit:async()=>({success:true})}};
@@ -15,11 +16,102 @@ async function fixture(contact='customer@example.test',consent=false,extra:Recor
  const token='shippingnotice'+crypto.randomUUID().replaceAll('-','');
  const response=await request('/api/inquiries',{source:'website',store_slug:'teajia-bali',tracking_token:token,ref_number:'TEST-'+crypto.randomUUID().slice(0,8),customer_name:'Customer',customer_contact:contact,whatsapp_confirmation_consent:consent,...extra,customer_location:'Austin, TX 78701, United States',delivery_address:'123 Test St',delivery_city:'Austin',delivery_state:'TX',delivery_country:'US',us_shipping_postcode:'78701',delivery_method:'international',currency:'USD',total_estimate_usd:14,items:[{id:'tea',name:'Test tea',category:'tea',storeSlug:'teajia-bali',quantityGrams:50,packGrams:25,packs:2,pricePerGram:.28,totalPrice:14}]});expect(response.status).toBe(201);const created=await response.json()as any;
  const quote=(usd:number)=>request('/api/invoices/'+created.invoice_id,{shipping_cost_usd:usd},true,'PUT');
- return{db,env,request,token,id:created.invoice_id,quote,messages};
+ // Separate the existing request acknowledgements from subsequent payment requests.
+ const acknowledgements=messages.splice(0);
+ const accept=(revision:number,shipping=0)=>request('/api/invoices/'+created.invoice_id,{status:'Pending',expected_shipping_quote_revision:revision,expected_order_total_usd:14+shipping},true,'PUT');
+ if(legacy){
+  expect((await quote(0)).status).toBe(200);
+  expect((await accept(1)).status).toBe(200);
+  restoreLegacyShipping(db,created.invoice_id);
+ }
+ return{db,env,request,token,id:created.invoice_id,quote,messages,acknowledgements,accept};
 }
 describe('shipping quote save notifications',()=>{
- it('saves a protected customer target and sends the same private order link after quote save',async()=>{
+ it('rejects a private save after another operator accepts the same revision without sending a second charge', async () => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  const save = (amount: number, revision: number) => f.request('/api/invoices/' + f.id, {
+   shipping_cost_usd: amount, expected_shipping_quote_revision: revision, expected_quote_draft: true,
+  }, true, 'PUT');
+  expect((await save(6.25, 0)).status).toBe(200);
+  expect((await f.accept(1, 6.25)).status).toBe(200);
+  expect(f.messages).toHaveLength(1);
+  const late = await save(13, 1);
+  expect(late.status).toBe(409);
+  expect(await late.json()).toMatchObject({ code: 'shipping_quote_changed' });
+  expect(f.messages).toHaveLength(1);
+  expect(f.db.sqlite.prepare('SELECT shipping_cost_usd,shipping_quote_revision FROM invoices').get())
+   .toEqual({ shipping_cost_usd: 6.25, shipping_quote_revision: 1 });
+  // Existing clients may still revise an accepted order through Shipping.
+  expect((await f.quote(7)).status).toBe(200);
+  expect(f.messages).toHaveLength(2);
+ });
+ it.each([0,6.25])('sends no payment request for a private draft and only the accepted balance for $%s shipping',async amount=>{
+  const f=await fixture('customer@example.test',false,{},false);
+  const receipt = f.acknowledgements.find(m => m.body.subject.includes('we have your order')).body.html;
+  expect(receipt).toContain('Estimated subtotal');
+  expect(receipt).toContain('Nothing is due yet.');
+  expect(receipt).toContain('reserve it for 24 hours');
+  expect(receipt).toContain('/order/' + f.token);
+  expect(receipt).not.toContain('>Total</td>');
+  expect(f.acknowledgements.some(m=>m.body.subject.includes('Shipping payment'))).toBe(false);
+  expect((await f.quote(9)).status).toBe(200);
+  // The earlier private quote must not consume the single immediate delivery slot.
+  f.db.exec("UPDATE shipping_payment_notifications SET created_at=datetime('now','-1 hour')");
+  expect((await f.quote(amount)).status).toBe(200);
+  expect(f.messages).toHaveLength(0);
+  expect((await f.accept(1)).status).toBe(409);
+  expect(f.messages).toHaveLength(0);
+  expect((await f.accept(2,amount)).status).toBe(200);
+  expect(f.messages).toHaveLength(amount===0?0:1);
+  expect((await f.accept(2,amount)).status).toBe(200);
+  expect(f.messages).toHaveLength(amount===0?0:1);
+  if(amount>0){
+   const deadline = f.db.sqlite.prepare('SELECT order_payment_deadline FROM invoices WHERE id=?').get(f.id)!.order_payment_deadline;
+   expect(f.messages[0].body.text).toContain('USD 20.25');
+   expect(f.messages[0].body.text).toContain('Your reservation ends ' + new Date(String(deadline)).toUTCString());
+   expect(f.messages[0].body.text).not.toContain('Pay with PayPal');
+   expect(f.messages[0].body.text).toContain('/order/'+f.token);
+  }
+ });
+ it.each([
+  ['the original deadline passes', "UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')"],
+  ['the hold expires first', "UPDATE stock_holds SET expires_at=datetime('now','-1 second')"],
+  ['stock is released', 'DELETE FROM stock_holds'],
+  ['only part of the tea is held', 'UPDATE stock_holds SET held_grams=49'],
+ ])('suppresses a delayed payment request when %s', async (_reason, invalidate) => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  delete f.env.RESEND_API_KEY;
+  expect((await f.quote(8)).status).toBe(200);
+  expect((await f.accept(1,8)).status).toBe(200);
+  const notice = () => f.db.sqlite.prepare(
+   'SELECT state, code, attempts FROM shipping_payment_notifications WHERE invoice_id=?'
+  ).get(f.id);
+  expect(notice()).toMatchObject({ state: 'config_required', code: 'email_setup_required', attempts: 0 });
+  f.db.exec(invalidate);
+  f.env.RESEND_API_KEY = 'test-resend-key';
+  const tick = () => processPendingShippingQuoteNotifications(f.db as any, f.env);
+  expect(await tick()).toMatchObject({ suppressed: 1, accepted: 0 });
+  expect(notice()).toMatchObject({ state: 'suppressed', code: 'invoice_hold_expired', attempts: 0 });
+  expect(await tick()).toMatchObject({ examined: 0 });
+  expect(f.messages).toHaveLength(0);
+ });
+ it('stops scheduled retries when a previously valid reservation expires', async () => {
+  const f = await fixture('customer@example.test', false, {}, false);
+  const fetcher = vi.fn(async () => new Response(null, { status: 429 }));
+  vi.stubGlobal('fetch', fetcher);
+  expect((await f.quote(8)).status).toBe(200);
+  expect((await f.accept(1,8)).status).toBe(200);
+  const notice = () => f.db.sqlite.prepare('SELECT state, attempts FROM shipping_payment_notifications').get();
+  expect(notice()).toEqual({ state: 'retry_scheduled', attempts: 1 });
+  f.db.exec(`UPDATE shipping_payment_notifications SET next_attempt_at=NULL;
+   UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')`);
+  expect(await processPendingShippingQuoteNotifications(f.db as any, f.env)).toMatchObject({ suppressed: 1 });
+  expect(notice()).toEqual({ state: 'suppressed', attempts: 1 });
+  expect(fetcher).toHaveBeenCalledTimes(1);
+ });
+ it('saves a protected customer target and sends the same private link for a legacy order with a valid stock hold',async()=>{
   const f=await fixture();const target=f.db.sqlite.prepare('SELECT channel,tracking_token_sealed FROM order_shipping_notification_targets').get()!;expect(target.channel).toBe('email');expect(target.tracking_token_sealed).not.toContain(f.token);
+  f.db.exec('UPDATE invoices SET order_payment_deadline=NULL');
   expect((await f.quote(8)).status).toBe(200);expect(f.messages).toHaveLength(1);expect(f.messages[0].body.to).toBe('customer@example.test');expect(f.messages[0].body.text).toContain('/order/'+f.token);expect(f.messages[0].body.text).toContain(encodeURIComponent(f.id));
   const status=await(await f.request('/api/invoices/'+f.id+'/shipping-notification',undefined,true)).json();expect(status).toMatchObject({state:'accepted',channel:'email'});expect(JSON.stringify(status)).not.toContain(f.token);expect(JSON.stringify(status)).not.toContain('customer@example.test');
  });
@@ -28,6 +120,8 @@ describe('shipping quote save notifications',()=>{
   const stock=f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams;
   // Recording the tea payment tells the buyer it arrived; the quote is the second mail.
   expect(f.messages).toHaveLength(1);expect(f.messages[0].body.subject).toContain('payment received');
+  // The original reservation no longer matters after the tea has been allocated.
+  f.db.exec("UPDATE invoices SET order_payment_deadline=datetime('now','-1 day')");
   await f.quote(8);expect(f.messages).toHaveLength(2);expect(f.messages[1].body.text).toContain('Total remaining balance: USD 8.00');
   expect(f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams).toBe(stock);
  });

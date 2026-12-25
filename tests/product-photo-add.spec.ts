@@ -6,20 +6,65 @@ const products = [
   { id: 'single-photo-tea', type: 'Green', images: ['/leaf.jpg'] },
   { id: 'single-photo-pot', type: 'Teaware', images: ['/pot.jpg'] },
   { id: 'photographed-tea', type: 'Green', images: ['/leaf.jpg', '/cake.jpg', '/leaves.jpg'] },
-  { id: 'pot', type: 'Teaware', images: ['/pot.jpg', '/base.jpg', '/side.jpg'] },
+  { id: 'pot', type: 'Teaware', images: ['/pot.jpg', '/base.jpg', '/side.jpg', '/lid.jpg'] },
 ].map(({ id, type, images }) => ({
   id, type, slug: id, product_name: id, status: 'Active', stock_grams: 100, quantity_units: 1,
   image_url: images[0], additional_images: images.slice(1), tasting_notes: [],
 }));
 
-async function mockCatalog(page: Page) {
+async function mockCatalog(page: Page, catalog = products) {
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
-    const match = products.find(product => path.endsWith('/products/' + product.id));
-    const json = path.endsWith('/products/public') || path.endsWith('/products') ? products : match ?? [];
+    const match = catalog.find(product => path.endsWith('/products/' + product.id));
+    const json = path.endsWith('/products/public') || path.endsWith('/products') ? catalog : match ?? [];
     return route.fulfill({ json });
   });
 }
+
+test('a full photo row keeps a readable action with visible keyboard focus', async ({ page, browserName }) => {
+  const tea = products.find(p => p.id === 'photographed-tea')!;
+  await mockCatalog(page, [{ ...tea, additional_images: ['/2.jpg', '/3.jpg', '/4.jpg', '/5.jpg'] }]);
+  await page.addInitScript(() => localStorage.setItem('teajia_theme', 'light'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 650 });
+  const href = '/shop/product/photographed-tea?store=the-test-shop#gallery';
+  await page.goto(href, { waitUntil: 'domcontentloaded' });
+  const add = page.getByRole('button', { name: 'Add your photo', exact: true });
+  await expect(add).toBeVisible({ timeout: 15_000 });
+  const contrast = () => add.evaluate(button => {
+    button.getAnimations().forEach(animation => animation.finish());
+    const luminance = (color: string) => {
+      const [r, g, b] = color.match(/\d+/g)!.slice(0, 3).map(channel => {
+        const c = Number(channel) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const paper = luminance(getComputedStyle(document.body).backgroundColor);
+    const ink = luminance(getComputedStyle(button.querySelector('.product-photo-add__words')!).color);
+    return (paper + 0.05) / (ink + 0.05);
+  });
+  await expect.poll(contrast).toBeGreaterThanOrEqual(4.5);
+  await expect(add).toHaveText('+ Add your photo', { useInnerText: true });
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('button', { name: 'Show photo 5 of 5' }).focus();
+  // Option-Tab includes buttons in WebKit's keyboard navigation.
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(add).toBeFocused();
+  await expect(add).not.toHaveCSS('box-shadow', 'none');
+  // Measure before hover. Playwright would otherwise scroll the focused
+  // button out from behind the order bar and hide a real keyboard failure.
+  await expect.poll(() => add.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    const fade = document.querySelector('.edge-fade')!.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= fade.top + 1
+      && button.contains(document.elementFromPoint(box.left + 3, box.bottom - 3));
+  })).toBe(true);
+  await add.hover();
+  expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === href);
+});
 
 for (const width of [320, 390, 1280]) {
   test(`photo placement and sign-in return at ${width}px`, async ({ page }) => {
@@ -36,6 +81,7 @@ for (const width of [320, 390, 1280]) {
       await expect(add).toBeVisible();
       if (product.image_url) {
         await expect(add).toHaveAccessibleName('Add your photo');
+        await page.evaluate(async () => { await document.fonts.ready; });
         const placement = await add.evaluate(button => ({
           strip: button.closest('.tea-product-strip__photos') ? 'folio' : button.closest('.alcove-gallery') ? 'gallery' : null,
           last: button.parentElement?.lastElementChild === button,
@@ -54,6 +100,43 @@ for (const width of [320, 390, 1280]) {
         if (placement.strip === 'folio') expect(placement.height).toBeGreaterThanOrEqual(placement.width);
         else expect(placement.width).toBe(placement.height);
         expect(placement.width).toBeGreaterThanOrEqual(44);
+        if (placement.strip !== 'folio') {
+          // A square can fit in its row while the words spill across its edges.
+          const caption = await add.evaluate(button => {
+            const box = button.getBoundingClientRect();
+            const tile = button.querySelector('.product-photo-add__tile') as HTMLElement;
+            const range = document.createRange();
+            range.selectNodeContents(tile);
+            const label = range.getBoundingClientRect();
+            return {
+              words: tile.innerText.trim(),
+              inset: Math.min(label.left - box.left, box.right - label.right, label.top - box.top, box.bottom - label.bottom),
+            };
+          });
+          expect(caption.words).toMatch(/^(Your photo|Photo)$/);
+          expect(caption.inset, product.id).toBeGreaterThanOrEqual(2);
+        }
+        if (width === 320 && product.id === 'pot') {
+          await add.locator('.product-photo-add__tile').evaluate(tile => {
+            (tile as HTMLElement).style.fontSize = `${2 * parseFloat(getComputedStyle(tile).fontSize)}px`;
+          });
+          await expect(add.locator('.product-photo-add__camera')).toBeVisible();
+          await expect(add.locator('.product-photo-add__short')).toBeHidden();
+          await expect(add).toHaveAccessibleName('Add your photo');
+        }
+        if (product.id === 'single-photo-tea' && width === 320) {
+          // WebKit could keep the previous grid row height and route a tap on
+          // the bottom edge of Add your photo to Taste after widening a phone.
+          for (const size of [{ width: 568, height: 320 }, { width: 767, height: 920 }, { width, height: 850 }]) {
+            await page.setViewportSize(size);
+            await add.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await expect.poll(() => add.evaluate(button => {
+              const box = button.getBoundingClientRect();
+              return box.bottom <= button.parentElement!.getBoundingClientRect().bottom + 1
+                && button.contains(document.elementFromPoint(box.left + 3, box.bottom - 3));
+            })).toBe(true);
+          }
+        }
         if (product.id === 'photographed-tea') {
           const lead = page.getByRole('group', { name: 'Product gallery' }).locator('img.alcove-thumb-img').first();
           const strip = page.getByRole('group', { name: 'Photo thumbnails' });

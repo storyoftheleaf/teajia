@@ -584,9 +584,10 @@ const sharedResearchBundle: PublicResearchBundle = {
 
 describe('entry research', () => {
   it('shows the qualified Yi Bang source without turning it into a commercial relationship', () => {
-    const html = render('/wisdom/region/yi-bang-village-yunnan');
+    const html = renderToString(
+      <MemoryRouter><EntryResearchSection entryKind="region" entryId="yi-bang-village-yunnan" /></MemoryRouter>,
+    );
 
-    expect(html).toContain('data-wisdom-region-page="true"');
     expect(html).toContain('Research sources');
     expect(html).toContain('Yunnan Sourcing');
     expect(html).toContain('2025 Yunnan Sourcing Yi Bang Wild Arbor Raw Pu-erh Tea Cake');
@@ -710,21 +711,22 @@ describe('wayfinding', () => {
       if (path === '/wisdom/region/menghai-county') {
         expect(html).toContain('id="mengsong-naka"');
         expect(html).toContain('href="https://teadb.org/menghai-county/"');
-      } else {
-        expect(html, path).not.toContain('TeaDB');
       }
+      // Every sourced statement links to what it rests on, but a shop only where a listing does.
+      if (path === '/wisdom/region/yunnan') expect(html).toContain('href="https://teadb.org/');
+      if (path !== '/wisdom/region/menghai-county') expect(html, path).not.toMatch(/Rishi Tea|white2tea/i);
       expect(html, path).not.toContain('>Cited origin<');
     }
   });
 
-  it.skipIf(TEA_REFERENCE_PREVIEW_ENABLED)('falls back to the established region entry when a canonical page has no active catalogue tea', async () => {
+  it.skipIf(TEA_REFERENCE_PREVIEW_ENABLED)('reads a researched place in full on the established region entry when the shop has no tea from it', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     client.setQueryData(['products', 'public'], []);
     const html = await renderRegionAsync('/wisdom/region/yunnan', client);
     expect(html).toContain('>Growing place<');
     expect(html).toContain('>Yunnan</h1>');
     expect(html).not.toContain('Place not found');
-    expect(html).not.toContain('The geographic frame');
+    expect(html).toContain('The geographic frame');
   });
 
   it('carries one control, not a back link above a lit nav item', () => {
@@ -849,13 +851,12 @@ describe('Tea Reference type preview', () => {
     expect(html.indexOf('>Exact lot source description<')).toBeLessThan(html.indexOf('A statement scoped only'));
   });
 
-  it('renders the family-to-type path in the Wisdom frame and omits an unmatched type', () => {
+  it('renders the family-to-type path in the Wisdom frame', () => {
     const index = renderPreview('/wisdom/types');
     expect(index).toContain('aria-label="The wisdom base"');
     expect(index).toContain('Tea families');
     expect(index).toContain('href="/wisdom/family/puer"');
     expect(index).toContain('href="/wisdom/type/sheng"');
-    expect(index).not.toContain('href="/wisdom/type/shou"');
     expect(index).toContain('href="/wisdom/types"');
     expect(index).toContain('>Types<');
     expect(index).toContain('9 sections');
@@ -901,26 +902,30 @@ describe('Tea Reference type preview', () => {
     expect(html).toContain('href="/wisdom/region/reference-manxiu"');
   });
 
-  it('uses the established not-found page for a type absent from the product-connected catalogue', () => {
-    const html = renderPreview('/wisdom/type/shou');
+  it('uses the established not-found page for a type nobody has written', () => {
+    const html = renderPreview('/wisdom/type/no-such-type');
     expect(html).toContain('Tea type not found');
     expect(html).toContain(`class="${PREVIEW_PAGE}"`);
     expect(html).not.toContain('Available teas');
   });
 
-  it('does not publish a type when every matching tea is sold out history', () => {
+  it('keeps a written type readable, with no shop rows, when every matching tea is sold out history', () => {
     const soldOutProduct = previewProducts.find(product => product.status === 'Sold Out');
     if (!soldOutProduct) throw new Error('sold-out fixture is required');
     const html = renderPreview('/wisdom/type/sheng', [soldOutProduct]);
-    expect(html).toContain('Tea type not found');
+    expect(html).not.toContain('Tea type not found');
+    expect(html).toContain('data-wisdom-grade-page="true"');
     expect(html).not.toContain('Available teas');
     expect(html).not.toContain('Previously offered');
     expect(html).not.toContain('href="/shop/product/sheng-sold-out-cake"');
   });
 
-  it('explains a valid catalogue with no product-connected tea types', () => {
+  it('lists every written family and type when the shop has no tea of them', () => {
     const html = renderPreview('/wisdom/types', []);
-    expect(html).toContain('No tea family or type is connected to the public catalogue right now.');
+    expect(html).toContain('href="/wisdom/family/yellow"');
+    expect(html).toContain('href="/wisdom/type/longjing"');
+    expect(html).not.toContain('0 teas');
+    expect(renderPreview('/wisdom/family/yellow', [])).not.toContain('Tea family not found');
   });
 });
 
@@ -1467,13 +1472,11 @@ describe('guide words at the top of a long list', () => {
     expect((html.match(/class="sticky /g) ?? []).length).toBe(1);
   });
 
-  it('marks each break with a guide mark that half-hangs into the label margin', () => {
+  it('starts each guide mark on the same left edge as the rows it heads', () => {
     const html = render('/wisdom/regions');
-    // Half of the 7.5rem label column, so the mark sits on neither axis and
-    // cannot be read as a label or as a value.
-    expect(html).toContain('sm:pl-[3.75rem]');
-    // A province inside a country hangs a step further in, at body size.
-    expect(html).toContain('sm:pl-[5.25rem]');
+    const heads = html.match(/class="scroll-mt-12 [^"]*"/g) ?? [];
+    expect(heads.length).toBeGreaterThan(10);
+    expect(heads.filter(head => /\bpl-/.test(head))).toEqual([]);
   });
 });
 
@@ -1518,7 +1521,7 @@ describe('what carries the grouping', () => {
   it('holds the measure and the one left axis', () => {
     for (const path of [...INDEX_PAGES, ...DETAIL_PAGES]) {
       const html = render(path);
-      expect(html).toContain('max-w-[66ch]');
+      expect(html).toContain('max-w-[60ch]');
       expect(html).toContain('sm:grid-cols-[7.5rem_minmax(0,1fr)]');
       // The shell takes the width now. What holds a paragraph to a readable
       // line is the measure, which is a property of the text, and it is
@@ -1575,7 +1578,7 @@ describe('what the extra width is for', () => {
   it('keeps a front-door note under its name rather than in the fact column', () => {
     // A sentence in a column of two-word facts is not a fact.
     const html = render('/wisdom');
-    expect(html).toMatch(/text-ui-17[^"]*text-tea-text-sec max-w-\[66ch\] block mt-1\.5/);
+    expect(html).toMatch(/text-ui-17[^"]*text-tea-text-sec max-w-\[60ch\] block mt-1\.5/);
   });
 });
 
@@ -1663,7 +1666,7 @@ describe('three type sizes, and nothing else', () => {
   it('sets one headword per page and nothing else at that scale', () => {
     for (const path of [...INDEX_PAGES, ...DETAIL_PAGES]) {
       const html = render(path);
-      const headwords = html.match(/type-page-title/g) ?? [];
+      const headwords = html.match(/type-page-title|<h1 class="plate-title"/g) ?? [];
       expect(headwords.length).toBe(1);
     }
   });
@@ -1721,15 +1724,15 @@ describe('the lineage rail at a narrow width', () => {
   });
 
   it('keeps two generations reachable without a second rail', () => {
-    // Chin Hsin's parent Cui Yu is itself a cross, so its parents are still on
-    // the page, folded onto Cui Yu's own line rather than opening a nested list
+    // Chin Hsin's parent Jin Xuan is itself a cross, so its parents are still on
+    // the page, folded onto Jin Xuan's own line rather than opening a nested list
     // with a spine and an indent of its own.
     const html = render('/wisdom/cultivar/chin-hsin').replace(/<!-- -->/g, '');
-    expect(html).toContain('/wisdom/cultivar/cui-yu');
-    expect(html).toContain('TRES-2022');
-    expect(html).toContain('Tainung #80');
+    expect(html).toContain('/wisdom/cultivar/jin-xuan');
+    expect(html).toContain('Tai Nong 8');
+    expect(html).toContain('Ying Zhi Hong Xin');
     // Said for a screen reader, so the folded line is not a bare "from".
-    expect(html).toContain('Parents of Cui Yu');
+    expect(html).toContain('Parents of Jin Xuan');
     // One spine. The nested list that carried the second one is gone.
     expect(html).not.toContain('m-0 mt-2 p-0');
   });

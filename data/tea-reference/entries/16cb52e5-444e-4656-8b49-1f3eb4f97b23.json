@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T14:42:15.728Z",
+  "composedAt": "2026-12-24T04:20:37.031Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -25,11 +25,13 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Hong cha is Chinese for [red tea](red:definition), the tea English calls black tea. The two names look at the same tea from different sides: the Chinese one goes by the red colour of the brewed cup, and the English one goes by the dark dry leaf. This one comes from Yunnan and is sold as loose leaf, and that is everything its name tells you."
+        "label": "The place",
+        "text": "This red tea is from Yunnan, one of the younger homes of the craft. The trade traces [the first red tea](red:history) to the Wuyi mountains of Fujian in the seventeenth century, while Yunnan’s own Dian Hong goes back only to the late 1930s."
       },
       {
         "layer": "type",
-        "text": "Red tea is the fully oxidised tea, and [every step of its making](red:making) has a reason. First the fresh leaf is withered, which means it is spread out until it loses water and goes soft enough to work. Then it is rolled and bruised so its juices and enzymes meet, and it is left in warm, damp air until it turns from green to reddish brown. The Chinese trade calls that change fermentation. At the end, hot air dries the leaf, which stops the change and keeps the tea stable."
+        "label": "The making",
+        "text": "[Hong cha](red:definition) simply means red tea, and the Chinese named it for the colour in your cup. English speakers went by the dark, dry leaf and called the same tea black. The colour comes from a few patient steps: [fresh leaf is spread out](red:making) until it loses water and goes limp, then it is twisted and bruised to get its juices moving. Left to rest in warm, damp air, it loses its grassy smell and turns reddish brown, and a final drying in hot air holds it there."
       }
     ],
     "notice": {
@@ -40,11 +42,17 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "red:history",
+      "rev": 2
+    },
     {
       "claimId": "red:definition",
       "rev": 1
@@ -60,5 +68,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-30T01:23:28.350Z"
+  "approvedAt": "2026-12-24T10:02:50.674Z"
 }

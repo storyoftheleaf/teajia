@@ -1,9 +1,8 @@
 import type { InventoryItem } from '../../types';
+import { writtenProse } from '../../../shared/writtenProse';
 
 // The plain parts of a tea on a private link: what it is, and the shop card's
-// item built from it. Kept apart from linkTea.tsx so a page that only needs the
-// item (the home page's Your teas row) does not pull the whole Wisdom Base
-// writing into the first download.
+// item built from it.
 
 export interface LinkTeaSource {
   productId?: string | null;
@@ -62,7 +61,7 @@ export function linkTeaInventoryItem(source: LinkTeaSource & LinkTeaDetailFields
     additionalImages: images.slice(1),
     chineseName: source.chineseName ?? undefined,
     cultivar: source.cultivar ?? null,
-    lore: source.lore ?? undefined,
+    lore: writtenProse(source.lore) || undefined,
     terroir: source.terroir ?? undefined,
     processingNotes: source.processing_notes ?? undefined,
     mood: source.mood ?? undefined,

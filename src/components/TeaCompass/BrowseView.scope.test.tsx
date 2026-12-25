@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -49,8 +48,8 @@ describe('Library supplier organization', () => {
     show = filter;
     fixture.state.browseSort = 'name';
     fixture.state.entries = [
-      { ...createEmptyEntry(), id: '1', name: 'Zebra tea', vendorName: ' Huang   Wei ', decision: 'selected', sampleState: 'received' },
-      { ...createEmptyEntry(), id: '2', name: 'Amber tea', vendorName: 'huang wei', decision: 'selected', sampleState: 'received' },
+      { ...createEmptyEntry(), id: '1', name: 'Zebra tea', vendorName: ' Hazel   Wen ', decision: 'selected', sampleState: 'received' },
+      { ...createEmptyEntry(), id: '2', name: 'Amber tea', vendorName: 'hazel wen', decision: 'selected', sampleState: 'received' },
       { ...createEmptyEntry(), id: '3', name: 'Missing supplier tea', vendorName: '', decision: 'selected', sampleState: 'received' },
       { ...createEmptyEntry(), id: '4', name: 'Other supplier tea', vendorName: 'An Tea', decision: 'selected', sampleState: 'received' },
     ];
@@ -64,13 +63,13 @@ describe('Library supplier organization', () => {
   });
 
   it('applies supplier filters before grouping', () => {
-    fixture.state.libraryFilters = { vendor: 'huang' };
+    fixture.state.libraryFilters = { vendor: 'hazel' };
     fixture.state.entries = [
-      { ...createEmptyEntry(), id: '1', name: 'Matching tea', vendorName: 'Huang Wei' },
+      { ...createEmptyEntry(), id: '1', name: 'Matching tea', vendorName: 'Hazel Wen' },
       { ...createEmptyEntry(), id: '2', name: 'Unrelated tea', vendorName: 'Other supplier' },
     ];
     const markup = render();
-    expect(markup).toContain('aria-label="Huang Wei"');
+    expect(markup).toContain('aria-label="Hazel Wen"');
     expect(markup).toContain('Matching tea');
     expect(markup).not.toContain('Unrelated tea');
   });

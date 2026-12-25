@@ -1,0 +1,1988 @@
+{
+  "anji-bai-cha": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "白叶一号",
+    "altNames": [
+      "Anji Bai Cha",
+      "Baiye 1",
+      "White Leaf No. 1",
+      "安吉白茶"
+    ],
+    "originCountry": "China",
+    "originRegion": "Anji, Zhejiang",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Anji White Tea",
+    "story": {
+      "description": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Green Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "asahi": {
+    "why": "Year 1950 corrected to 1954 and breeder added from the Kyoto Prefecture tea institute page; superlatives and shading figure dropped.",
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by Hirano Jinnojo.",
+    "story": {
+      "description": "'Morning Sun'. An Uji plant chosen from local seedlings by the grower Hirano Jinnojo and dated by Kyoto Prefecture to 1954. Its leaf is grown in shade and dried flat as tencha, the tea that is ground into matcha.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Tencha and matcha": "Shaded leaf, dried flat and ground."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Morning Sun"
+  },
+  "asatsuyu": {
+    "why": "Kyoto removed as breeding place: only the seed came from Uji and sources differ on the station; superlatives dropped.",
+    "originRegion": null,
+    "parentage": "Selected from Uji native seedlings.",
+    "story": {
+      "description": "'Morning Dew'. A Japanese green tea plant raised from Uji seed and registered in 1953. It is known as a natural gyokuro, because its leaf is rich in amino acids even without shade. It suffers in frost and yields less than Yabukita. It is a parent of Saemidori."
+    },
+    "meaning": "Morning Dew"
+  },
+  "assam": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "阿萨姆",
+    "altNames": [
+      "Camellia sinensis var. assamica"
+    ],
+    "originCountry": "India",
+    "originRegion": "Assam",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "ba-xian": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "八仙",
+    "altNames": [
+      "Eight Immortals Dan Cong",
+      "Ba Xian Guo Hai"
+    ],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountains (Guangdong)",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Eight Immortals",
+    "story": {
+      "description": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "bai-ji-guan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "白鸡冠",
+    "altNames": [
+      "White Cockscomb"
+    ],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
+    "meaning": "White Cockscomb",
+    "story": {
+      "description": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha - Light Style)": {}
+      },
+      "sensory": null
+    }
+  },
+  "bai-wen": {
+    "why": "Bai Wen is the name used for TTES 14; number 17 is Bai Lu. Parents from the published table in PMC5430312, year 1983 from secondary sources.",
+    "name": "Bai Lu",
+    "chineseName": "白鷺",
+    "altNames": [
+      "TTES No. 17",
+      "TRES #17"
+    ],
+    "originRegion": null,
+    "developedYear": 1983,
+    "parentage": "Tainung #355 x Tainung #1958",
+    "story": {
+      "description": "'Egret'. Number 17 from Taiwan's tea research station, released in 1983. It is a cross with both small leaf and Assam ancestry, listed for oolong and green tea. Its buds carry a clear white down, and some growers use it for Oriental Beauty.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea": {
+          "Taiwan oolong": "Also used for Oriental Beauty."
+        },
+        "Green Tea": {
+          "Taiwan green tea": "Listed for green tea as well."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Egret"
+  },
+  "ban-tian-yao": {
+    "why": "1644 is a dynasty start, not a date; accounts only place bushes there by the late Qing. Seed origin is legend, so parentage is blank.",
+    "altNames": [
+      "Half-way to Heaven",
+      "半天妖",
+      "半天夭"
+    ],
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Half-way to the Sky'. One of the old named bushes of the Wuyi Mountains, traced to a high cliff on Sanhua Peak. Legend has a bird dropping the seed there. The name is written several ways, all of them sounding alike.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {
+          "Ban Tian Yao Yancha": "A Wuyi rock oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Half-way to the Sky"
+  },
+  "bei-dou": {
+    "why": "Bei Dou is the Dipper, not the North Star. 1960 unsupported; descent from Da Hong Pao disputed by a reported 2009 comparison (secondary source).",
+    "altNames": [
+      "Northern Dipper",
+      "Bei Dou Yi Hao (Bei Dou No. 1)"
+    ],
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Northern Dipper'. A Wuyi plant grown for rock oolong. It has long been linked with Da Hong Pao, and the two were often spoken of together. A genetic comparison reported in 2009 found them to be different plants.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {
+          "Bei Dou Yancha": "A Wuyi rock oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Northern Dipper"
+  },
+  "ben-shan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "本山",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Xiping, Anxi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Original Mountain",
+    "story": {
+      "description": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea (Classic Expression)": {}
+      },
+      "sensory": null
+    }
+  },
+  "benifuki": {
+    "why": "Parents and 1965 cross from NARO papers; 1993 confirmed as naming year. Superlative and allergy claim dropped.",
+    "parentage": "Benihomare x Makura Cd86",
+    "story": {
+      "description": "'Red Riches'. A Japanese plant bred at Makurazaki in Kagoshima for black and partly oxidized tea. It was crossed in 1965 from Benihomare, an Assam type, and a plant of Darjeeling line, and named in 1993. Its green leaf is known for methylated catechins, which are lost when it is made into black tea."
+    },
+    "meaning": "Red Riches"
+  },
+  "benihikari": {
+    "why": "Darjeeling lineage was wrong; the 1970 breeding paper (search abstract) gives Benikaori x Cn1 and May 1969.",
+    "parentage": "Benikaori x Makura Cn1",
+    "story": {
+      "description": "'Red Light'. A Japanese black tea plant bred at Makurazaki in Kagoshima and registered in 1969. It is a cross of Benikaori, an Assam hybrid, with a plant of Chinese origin. It buds late, stands cold well and was bred for its aroma."
+    },
+    "meaning": "Red Light"
+  },
+  "bi-luo-chun-qunti": {
+    "why": "Year 0 was a placeholder; the tea's name removed as an alias of the plant; ranking and fruit scent claims dropped.",
+    "altNames": [],
+    "developedYear": null,
+    "parentage": "The local seed grown population of the Dongting mountains.",
+    "story": {
+      "description": "'Bi Luo Chun Population'. The seed grown local bushes of the Dongting hills by Lake Tai, each one a little different from the next. They stand among fruit trees. Their small, downy spring shoots are made into Bi Luo Chun, a green tea rolled into fine spirals.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Dongting Bi Luo Chun": "A green tea of small downy shoots, rolled into spirals."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Bi Luo Chun Population"
+  },
+  "chin-hsin": {
+    "why": "Chin Hsin is an old spelling of Qing Xin, a different plant; TTES 22 is Qin Yu. Parents and 2014 agree in two secondary sources; Cui Yu has no support.",
+    "name": "Qin Yu",
+    "chineseName": "沁玉",
+    "altNames": [
+      "TTES No. 22",
+      "TRES #22"
+    ],
+    "originRegion": null,
+    "developedYear": 2014,
+    "parentage": "Jin Xuan x Qing Xin",
+    "story": {
+      "description": "Number 22 from Taiwan's tea research station, released in 2014 after about 20 years of selection. Its parents are two of the island's main oolong plants, Jin Xuan on the mother's side and Qing Xin on the father's. It is grown for oolong.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea": {
+          "Taiwan oolong": "Grown for oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "cui-yu": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "翠玉",
+    "altNames": [
+      "TTES 13",
+      "Tai Cha 13"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Taiwan",
+    "developedYear": 1981,
+    "parentage": "Ying Zhi Hong Xin x Tai Nong 80",
+    "meaning": "Jade",
+    "story": {
+      "description": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea (Classic Expression)": {},
+        "Black Tea (Aromatic Expression)": {},
+        "Experimental & Boutique Styles": {}
+      },
+      "sensory": null
+    }
+  },
+  "da-hong-pao": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "大红袍",
+    "altNames": [
+      "Big Red Robe"
+    ],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Big Red Robe",
+    "story": {
+      "description": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "da-li-cha": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "大理茶",
+    "altNames": [
+      "Camellia taliensis",
+      "Ye Cha"
+    ],
+    "originCountry": "China",
+    "originRegion": "Western Yunnan",
+    "developedYear": null,
+    "parentage": "A wild species of its own, Camellia taliensis",
+    "story": {
+      "description": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "da-ye-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "云南大叶种",
+    "altNames": [
+      "Yunnan Da Ye Zhong",
+      "Yunnan Large Leaf"
+    ],
+    "originCountry": "China",
+    "originRegion": "Yunnan",
+    "developedYear": null,
+    "parentage": "A group of seed-grown populations of Camellia sinensis var. assamica, with some crossing with Camellia taliensis.",
+    "meaning": "Big Leaf Variety",
+    "story": {
+      "description": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Pu'er Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "da-yeh-oolong": {
+    "why": "Not assamica and not a parent of Hong Yu: PMC5430312 classes it as sinensis from Fukien or Guangdong. 1901 unsupported.",
+    "originRegion": "Northern and eastern Taiwan",
+    "developedYear": null,
+    "parentage": "Introduced from Fujian or Guangdong.",
+    "story": {
+      "description": "'Big Leaf Oolong'. An old Taiwanese plant that came from Fujian or Guangdong. Its leaf is large, yet it belongs to the Chinese small leaf type, var. sinensis, and not to Assam. It is a parent of the research station's numbers 2 and 11, and it stands further back in the line of number 20, Ying Xiang.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "taiwan": [
+          "Northern Taiwan",
+          "Eastern Taiwan"
+        ]
+      },
+      "expressions": {
+        "Oolong Tea": {
+          "Da Yeh Oolong": "One of the teas it is listed for."
+        },
+        "Green Tea": {
+          "Taiwan green tea": "Listed for green tea as well."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Big Leaf Oolong"
+  },
+  "fo-shou": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "佛手",
+    "altNames": [
+      "Buddha's Hand",
+      "Buddha's Palm",
+      "Xiang Yuan Zhong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Yongchun County, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": null,
+    "story": {
+      "description": "Fo Shou, Buddha's Hand, is an oolong cultivar whose home is Yongchun County in southern Fujian. Its name comes from the Buddha's hand citron, a fragrant fruit that splits into lobes like fingers. The leaf is very large, but large leaf here describes the look of the plant: botanically it belongs to the Chinese variety of tea, not to the Assam kind. It is also grown in the Wuyi mountains and in Taiwan.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Traditional Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "fuding-da-bai": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "福鼎大白茶",
+    "altNames": [
+      "Fuding Da Bai Cha",
+      "Fuding Big White"
+    ],
+    "originCountry": "China",
+    "originRegion": "Bailiu village, Diantou, Fuding, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Fuding Big White",
+    "story": {
+      "description": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "goko": {
+    "why": "1950 corrected to 1954 from the Kyoto Prefecture page (one blog says 1953); the gloss Enlightenment has no source.",
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute.",
+    "story": {
+      "description": "An Uji plant chosen from local seedlings by the Kyoto prefectural tea institute, which dates it to 1954. It is grown in shade, above all for gyokuro, and also for the leaf that becomes matcha."
+    },
+    "meaning": null
+  },
+  "gui-hua-xiang": {
+    "why": "1644 is a dynasty start; the ten types are a recent sorting; spilled CSV text with a Ju Duo Zai row removed.",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Osmanthus Fragrance'. A Phoenix Mountain Dan Cong named for an aroma like osmanthus blossom. It is counted among the ten fragrance types, a modern way of sorting Dan Cong by scent, so the name tells you about the aroma more than about one single plant.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Dan Cong Oolong": {
+          "Gui Hua Xiang Dan Cong": "A Phoenix Mountain oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Osmanthus Fragrance"
+  },
+  "hong-yu": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "红玉",
+    "altNames": [
+      "Ruby",
+      "Red Jade",
+      "TTES 18",
+      "Tai Cha 18"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Yuchi, Nantou",
+    "developedYear": 1999,
+    "parentage": "Burmese large-leaf tea (B-729) x Taiwanese Wild Tea (B-607)",
+    "meaning": "Ruby",
+    "story": {
+      "description": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "hong-yun": {
+    "why": "Parents and 2008 confirmed in PMC5430312; praise and precise tasting notes dropped.",
+    "altNames": [
+      "Red Rhyme",
+      "TTES No. 21",
+      "TRES #21"
+    ],
+    "parentage": "Kyang x Qi Men Zhong",
+    "story": {
+      "description": "'Red Rhyme'. Number 21 from Taiwan's tea research station, named in 2008 after about 40 years of selection. It joins Kyang, an Indian plant, with the small leaf plant of Keemun, and was chosen for black tea. People often find citrus and blossom in it.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Black Tea": {
+          "Hong Yun Black Tea": "The tea it was bred for."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Red Rhyme"
+  },
+  "huang-guan-yin": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "黄观音",
+    "altNames": [
+      "Ming Ke No. 2",
+      "Yellow Guanyin"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fujian",
+    "developedYear": 2002,
+    "parentage": "Tie Guan Yin x Huang Jin Gui",
+    "meaning": "Yellow Goddess",
+    "story": {
+      "description": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong (New Style)": {},
+        "Anxi Oolong (Green Style)": {}
+      },
+      "sensory": null
+    }
+  },
+  "huang-jin-gui": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "黄金桂",
+    "altNames": [
+      "Huang Dan",
+      "Golden Osmanthus"
+    ],
+    "originCountry": "China",
+    "originRegion": "Huqiu, Anxi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Golden Osmanthus",
+    "story": {
+      "description": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Anxi Oolong (Light & Aromatic)": {}
+      },
+      "sensory": null
+    }
+  },
+  "huangshan-qunti-zhong": {
+    "why": "Year 0 was a placeholder; the tea's name removed as an alias; exclusive use was wrong, other local plants are used too.",
+    "altNames": [],
+    "developedYear": null,
+    "parentage": "The local seed grown population of Huangshan.",
+    "story": {
+      "description": "'Huangshan Population'. The seed grown local bushes of Huangshan in Anhui, varied from plant to plant. Their spring shoots are one of the traditional materials for Huangshan Maofeng, a green tea that is also made from other local populations and from plants selected out of them.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "china": [
+          "Anhui Province (Huangshan)"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Huangshan Maofeng": "A green tea of spring buds and young leaves."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Huangshan Population"
+  },
+  "inzatsu-131": {
+    "why": "No source names a Shizuoka Zairai parent or 1960; a 2004 JARQ paper (abstract) gives the Assam seedling origin and the aroma compound.",
+    "altNames": [
+      "Shizu-Inzatsu 131"
+    ],
+    "developedYear": null,
+    "parentage": "A seedling of a plant introduced from Assam; father unknown.",
+    "story": {
+      "description": "A Shizuoka plant with Assam blood, chosen from the open pollinated seedlings of a plant brought from Assam. Its floral, unusual aroma comes partly from methyl anthranilate, a compound also found in grapes. It passed this on to Sofu, whose father it is.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "japan": [
+          "Shizuoka"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Sencha": "A green tea with a floral aroma."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "jilong-kan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "鸡笼刊",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "developedYear": null,
+    "parentage": "The strain was picked out of the Phoenix Shuixian population; its two parents are not known",
+    "meaning": "Chicken Coop",
+    "story": {
+      "description": "Jilong Kan is one Dancong strain of Phoenix Mountain, an oolong bush of the orchid scent group, Zhi Lan Xiang. Like the other named strains it was picked out of the Phoenix Shuixian population by generations of growers. Its tea is usually written with both names, the strain and then the scent. Research that sorts Dancong by scent puts it in the orchid group beside Ba Xian, so it is a second plant behind that scent and not another name for the better known one.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "jin-xuan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "金萱",
+    "altNames": [
+      "TTES 12",
+      "Tai Cha 12"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Taiwan",
+    "developedYear": 1981,
+    "parentage": "Tai Nong 8 x Ying Zhi Hong Xin",
+    "meaning": "Golden Lily",
+    "story": {
+      "description": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "ju-duo-zai": {
+    "why": "Year 0 was a placeholder; wild and herbal character unsupported, the Chaozhou group standard pairs it with almond fragrance.",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Saw-leaf'. A Phoenix Mountain plant grown for Dan Cong oolong, named for the small, deep teeth along the edge of its leaf, like a little saw. In the Chaozhou naming standard it is paired with the almond fragrance type.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Dan Cong Oolong": {
+          "Ju Duo Zai Dan Cong": "A Phoenix Mountain oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Saw-leaf"
+  },
+  "kanayamidori": {
+    "why": "1970 confirmed; parents from the 1971 journal paper; milky or vanilla aroma and popularity claims dropped as unsourced.",
+    "parentage": "Shizuoka Zairai S6 x Yabukita",
+    "story": {
+      "description": "A Japanese green tea plant bred at Kanaya in Shizuoka and registered in 1970. It is a cross of a Shizuoka native plant with Yabukita, is picked about four days later than Yabukita, and stands cold well. It is a parent of Koshun."
+    },
+    "meaning": null
+  },
+  "kirari-31": {
+    "why": "Sofu and Makura Cd86 are not parents. 2015 kept: a farm ministry paper gives March 2015, against the audit. Disease resistance claim was wrong.",
+    "parentage": "Sakimidori x Saemidori",
+    "story": {
+      "description": "A Miyazaki green tea plant, crossed in 1994 and registered in 2015. It is picked a few days before Yabukita, yields well and is rich in amino acids, which suits it to shaded teas as well as sencha. It is weak against some leaf diseases.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "japan": [
+          "Miyazaki",
+          "Mie"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Sencha and shaded green tea": "Leaf rich in amino acids."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "komakage": {
+    "why": "Aichi was wrong, Kyoto sources place it in Uji. 1970 unsupported; sources differ between 1953 and 1954 so the year is blank.",
+    "altNames": [],
+    "originRegion": "Kyoto (Uji)",
+    "developedYear": null,
+    "parentage": "Selected from Uji native seedlings.",
+    "story": {
+      "description": "'Horse Shadow'. An Uji plant chosen from local seedlings and grown for matcha. Kyoto Prefecture put it on its list of recommended plants in 1954, beside Asahi, Samidori, Goko and Ujihikari.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "japan": [
+          "Kyoto (Uji)"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Tencha and matcha": "Shaded leaf, dried flat and ground."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Horse Shadow"
+  },
+  "koshun": {
+    "why": "Kurizawa corrected to Kurasawa; parents confirmed by Shizuoka Prefecture and PMC8784347; loose name gloss dropped.",
+    "altNames": [],
+    "parentage": "Kurasawa x Kanayamidori",
+    "story": {
+      "description": "A Shizuoka green tea plant registered in 2000, a cross of Kurasawa and Kanayamidori. It was bred for sencha and is known for its aroma, which is fresh, cool and floral. It is picked at about the same time as Yabukita.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Sencha": "A green tea known for its aroma."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "liu-an-gua-pian": {
+    "why": "1644 is a dynasty start; the leaf is wok fired before baking, the old text denied it; no record names a Qishan population.",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Melon Seed'. A green tea of western Anhui, listed here with the local bushes it is made from. Only single leaves are used, with the buds and stems taken away. The leaves are fired in a wok and then dried over charcoal in several rounds.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "china": [
+          "Anhui Province (Lu'an, Jinzhai and Huoshan)"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Liu An Gua Pian": "A green tea of single leaves without buds or stems."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Melon Seed"
+  },
+  "long-jing-43": {
+    "why": "1970 replaced by 1987, the national recognition; 1960 is the selection. Most widespread claim dropped.",
+    "developedYear": 1987,
+    "story": {
+      "description": "'Long Jing No. 43'. A single plant picked out of the Long Jing population in 1960 by the national Tea Research Institute in Hangzhou, and recognised as a national variety in 1987. It buds about a week or more before the seed grown bushes, and its even shoots make a neat, flat leaf.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "china": [
+          "Zhejiang Province (Hangzhou)",
+          "Other green tea regions of China"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Long Jing": "A flat, pan fired green tea."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Long Jing No. 43"
+  },
+  "long-jing-qunti-zhong": {
+    "why": "Year 0 was a placeholder; taste ranking dropped and the Hangou typo corrected to Hangzhou.",
+    "developedYear": null,
+    "parentage": "The local seed grown population of West Lake.",
+    "story": {
+      "description": "'Long Jing Population'. The seed grown bushes of the West Lake hills, from which Long Jing No. 43 was later chosen. No two plants are quite alike, so they bud unevenly and later than No. 43, and the finished leaf is less uniform.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "china": [
+          "Zhejiang Province (Hangzhou, West Lake)"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Long Jing": "A flat, pan fired green tea."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Long Jing Population"
+  },
+  "mao-xie": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "毛蟹",
+    "altNames": [
+      "Hairy Crab"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fumei, Anxi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Hairy Crab",
+    "story": {
+      "description": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea (Classic Expression)": {}
+      },
+      "sensory": null
+    }
+  },
+  "mei-zhan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "梅占",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Anxi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": null,
+    "story": {
+      "description": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Black Tea": {},
+        "Oolong Tea": {},
+        "White Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "meiryoku": {
+    "why": "1979 corrected to 1986; it is not late budding. Father blank because DNA (PMC8784347) points to Z1, not the recorded Yamatomidori.",
+    "developedYear": 1986,
+    "parentage": "Yabukita seedling; father uncertain.",
+    "story": {
+      "description": "A Japanese green tea plant bred at Kanaya in Shizuoka and registered in 1986. It is picked a day or two before Yabukita, its parent. Yamatomidori is recorded as the other parent, but a later DNA study points to a different plant."
+    },
+    "meaning": null
+  },
+  "mengding-ganlu": {
+    "why": "Year 0 was a placeholder; oldest tribute tea claim dropped; plants confirmed by a food science study of competition teas.",
+    "developedYear": null,
+    "parentage": "Local seed grown population; today also Mengshan No. 9 and Mingshan Baihao.",
+    "story": {
+      "description": "'Mengding Sweet Dew'. A green tea of Mengding Mountain in Sichuan, listed here with the plants it is made from. The older material is the local seed grown bushes. Selected plants such as Mengshan No. 9 and Mingshan Baihao are used today as well. The leaf is rolled into small, downy curls.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Mengding Ganlu": "A rolled, downy green tea."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Mengding Sweet Dew"
+  },
+  "mengku-da-ye-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "勐库大叶种",
+    "altNames": [
+      "Mengku Da Ye Cha",
+      "Shuangjiang Mengku Zhong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Mengku, Shuangjiang County, Lincang, Yunnan",
+    "developedYear": null,
+    "parentage": "A seed-grown local population of Camellia sinensis var. assamica.",
+    "meaning": "Mengku Big Leaf Variety",
+    "story": {
+      "description": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Sheng (Raw) Pu'er": {}
+      },
+      "sensory": null
+    }
+  },
+  "mi-lan-xiang": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "蜜兰香",
+    "altNames": [
+      "Honey Orchid Dancong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Honey Orchid Fragrance",
+    "story": {
+      "description": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "oku-yutaka": {
+    "why": "1989 corrected to 1983 and Yabukita removed as a parent; two secondary cultivar references agree.",
+    "developedYear": 1983,
+    "parentage": "Yutakamidori x F1NN8",
+    "story": {
+      "description": "'Late Abundant'. A Japanese green tea plant crossed at Kanaya in 1958 and registered in 1983. Its mother is Yutakamidori and its father a breeding line known only by the number F1NN8. It buds later than Yabukita."
+    },
+    "meaning": "Late Abundant"
+  },
+  "okuhikari": {
+    "why": "1978 corrected to 1987; the father is Shizu Cy225, a line of Chinese origin, not a Shizuoka native plant.",
+    "developedYear": 1987,
+    "parentage": "Yabukita x Shizu Cy225",
+    "story": {
+      "description": "'Late Light'. A late budding green tea plant from the Shizuoka tea research station. It was crossed in 1964 from Yabukita and a plant grown from Chinese stock, and registered in 1987. Its late shoots help it miss the spring frosts.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "japan": [
+          "Shizuoka"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Sencha": "A steamed green tea."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Late Light"
+  },
+  "okumidori": {
+    "why": "1974 confirmed. Recorded father Shizuoka Zairai 16 is not supported by DNA (PMC8784347), so the father is left open.",
+    "parentage": "Yabukita seedling; father uncertain.",
+    "story": {
+      "description": "'Late Green'. A late Japanese green tea plant registered in 1974, picked about a week after Yabukita, its parent. It was bred for sencha and is now also shaded for gyokuro and matcha. The cup is mellow, with little astringency."
+    },
+    "meaning": "Late Green"
+  },
+  "qi-lan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "奇兰",
+    "altNames": [
+      "Qilan",
+      "Rare Orchid"
+    ],
+    "originCountry": "China",
+    "originRegion": "Southern Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Rare Orchid",
+    "story": {
+      "description": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {},
+        "Southern Fujian Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "qi-men-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "祁门种",
+    "altNames": [
+      "Qimen Zhuye Zhong",
+      "Zhuye Zhong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Qimen, Anhui",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": null,
+    "story": {
+      "description": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "qing-xin": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "青心乌龙",
+    "altNames": [
+      "Chin Shin Oolong",
+      "Ching Shin",
+      "Ruan Zhi"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fujian by origin; grown across Taiwan",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Green Heart",
+    "story": {
+      "description": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "High Mountain Oolong (Gao Shan Cha)": {},
+        "Baozhong Oolong": {},
+        "Green Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "qing-xin-da-mao": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "青心大冇",
+    "altNames": [
+      "Qing Xin Da Pang",
+      "Chin Shin Dapan"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Northwest Taiwan (Taoyuan, Hsinchu, Miaoli); stock from Fujian or Guangdong",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": null,
+    "story": {
+      "description": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oriental Beauty Oolong (Dong Fang Mei Ren)": {}
+      },
+      "sensory": null
+    }
+  },
+  "qing-xin-gan-zhi": {
+    "why": "It is a green tea plant, not a Baozhong one, and not a parent of Si Ji Chun (PMC5430312). 1850 unsupported.",
+    "altNames": [
+      "Green Heart Orange",
+      "Chin-Shin-Gantzy"
+    ],
+    "originRegion": "New Taipei (Sanxia)",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Green Heart Orange'. The green tea plant of Sanxia, in the hills outside Taipei. Local accounts say it has been grown there for some 200 years, though nobody knows where it first came from. Its tender, downy shoots are made into Taiwanese Bi Luo Chun and Long Jing.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "taiwan": [
+          "New Taipei City (Sanxia)"
+        ]
+      },
+      "expressions": {
+        "Green Tea": {
+          "Sanxia Bi Luo Chun": "A Taiwanese green tea of young shoots.",
+          "Sanxia Long Jing": "A Taiwanese flat green tea."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Green Heart Orange"
+  },
+  "que-she": {
+    "why": "1644 is a dynasty start; accounts citing Luo Shengcai give an early 1980s selection from Da Hong Pao seedlings. Exact year unknown.",
+    "developedYear": null,
+    "parentage": "Raised from seed of the first Da Hong Pao mother bush.",
+    "story": {
+      "description": "'Sparrow's Tongue'. A Wuyi plant with small, narrow leaves, grown for rock oolong. It is reported to have been chosen in the early 1980s from seedlings of the first Da Hong Pao mother bush at Jiulongke.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {
+          "Que She Yancha": "A Wuyi rock oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "rou-gui": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "肉桂",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Cassia/Cinnamon",
+    "story": {
+      "description": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "saemidori": {
+    "why": "Fukuoka corrected to Kagoshima, where it was crossed; parents agree with the DNA check in PMC8784347.",
+    "originRegion": "Kagoshima",
+    "parentage": "Yabukita x Asatsuyu",
+    "story": {
+      "description": "'Clear Green'. A Japanese green tea plant crossed in 1969 at Makurazaki in Kagoshima and registered in 1990. It buds a few days before Yabukita, its mother, and the leaf is bright green with little bitterness. Spring frost can hurt it."
+    },
+    "meaning": "Clear Green"
+  },
+  "samidori": {
+    "why": "1950 corrected to 1954 and breeder added from the Kyoto Prefecture tea institute page; sales words dropped.",
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by Koyama Masajiro.",
+    "story": {
+      "description": "An Uji plant chosen from local seedlings by the grower Koyama Masajiro and dated by Kyoto Prefecture to 1954. It is grown in shade, chiefly for the leaf that is ground into matcha."
+    },
+    "meaning": null
+  },
+  "shi-da-cha": {
+    "why": "1901 unsupported; studies describe a diverse seed population, not a mutation; hand sized leaves and exclusive use dropped.",
+    "altNames": [
+      "Persimmon Big Tea"
+    ],
+    "developedYear": null,
+    "parentage": "The local seed grown population of Taiping.",
+    "story": {
+      "description": "'Persimmon Big Tea'. The large leaved local bushes of the old Taiping county in Anhui. They are a seed grown population with several strains, not one single plant. Their thick, sturdy shoots are the main material for Tai Ping Hou Kui, a green tea pressed long and flat.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Tai Ping Hou Kui": "A green tea of long shoots pressed flat."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Persimmon Big Tea"
+  },
+  "shizu-7132": {
+    "why": "Not a Yabukita mutation: no source records its parents. 1971 unsupported and the native name corrected to its trial number.",
+    "chineseName": "静7132",
+    "altNames": [],
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "A Shizuoka plant that was never officially registered and still goes by its trial number. It is known for a scent of salted cherry leaf, which comes from coumarin, the same compound that scents the cherry leaf itself. It is the mother of Tsuyuhikari.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "expressions": {
+        "Green Tea": {
+          "Sencha": "A green tea with a cherry leaf aroma."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "shui-jin-gui": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "水金龟",
+    "altNames": [
+      "Golden Water Turtle"
+    ],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
+    "meaning": "Golden Water Turtle",
+    "story": {
+      "description": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "shui-xian": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "水仙",
+    "altNames": [
+      "Water Immortal",
+      "Water Sprite",
+      "Narcissus"
+    ],
+    "originCountry": "China",
+    "originRegion": "Northern Fujian (Jianyang and Jian'ou)",
+    "developedYear": null,
+    "parentage": "Natural triploid; parents unknown",
+    "meaning": null,
+    "story": {
+      "description": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "si-ji-chun": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "四季春",
+    "altNames": [
+      "Four Seasons Spring"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Muzha, Taipei",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Four Seasons Spring",
+    "story": {
+      "description": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea (Aromatic Style)": {}
+      },
+      "sensory": null
+    }
+  },
+  "sofu": {
+    "why": "Fuding Da Bai and Saitama were wrong; parents per the 2004 JARQ paper, September 2002 per the breeding paper abstract.",
+    "originRegion": "Shizuoka",
+    "developedYear": 2002,
+    "parentage": "Yabukita x Inzatsu 131",
+    "story": {
+      "description": "'Blue Wind'. A Japanese plant bred at the national tea institute for green and partly oxidized tea, and registered in 2002. It buds early. Its floral, fruity aroma owes much to methyl anthranilate, a compound that came down from Inzatsu 131, its father.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Green Tea": {
+          "Sencha": "A green tea with a floral aroma."
+        },
+        "Oolong Tea": {
+          "Japanese oolong": "Bred for partly oxidized tea as well."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Blue Wind"
+  },
+  "song-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "宋种",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": null,
+    "story": {
+      "description": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong (Grand Cru)": {}
+      },
+      "sensory": null
+    }
+  },
+  "taiwanese-wild-tea": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "台灣山茶",
+    "altNames": [
+      "Camellia formosensis",
+      "Taiwan Mountain Tea",
+      "Formosan Wild Tea"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Central, southern and eastern Taiwan",
+    "developedYear": null,
+    "parentage": "Native wild species, usually named Camellia formosensis",
+    "meaning": null,
+    "story": {
+      "description": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "takachiho": {
+    "why": "1960 corrected to 1953 (tea reference and trade pages agree, no primary record opened); spilled CSV text with a Benifuki row removed.",
+    "altNames": [],
+    "developedYear": 1953,
+    "parentage": "Selected from local native seedlings in Miyazaki.",
+    "story": {
+      "description": "A Miyazaki plant named after the town of Takachiho and registered in 1953. It was chosen from local seedlings for kamairicha, Japan's pan fired green tea. It is a parent of Unkai, a later plant bred for the same kind of tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "japan": [
+          "Miyazaki"
+        ]
+      },
+      "expressions": {
+        "Kamairicha (Pan-Fired Green Tea)": {
+          "Kamairicha": "The pan fired green tea it was chosen for."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": null
+  },
+  "tie-guan-yin": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "铁观音",
+    "altNames": [
+      "Iron Goddess of Mercy",
+      "Iron Guanyin",
+      "Ti Kuan Yin",
+      "Hong Xin Wai Wei Tao"
+    ],
+    "originCountry": "China",
+    "originRegion": "Xiping, Anxi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Iron Goddess of Mercy",
+    "story": {
+      "description": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Modern Green Style Oolong": {},
+        "Traditional Baked Style Oolong": {},
+        "Taiwanese Style Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "tie-luo-han": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "铁罗汉",
+    "altNames": [
+      "Iron Arhat"
+    ],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": "Selected from Wuyi Cai Cha; parents unknown",
+    "meaning": "Iron Arhat",
+    "story": {
+      "description": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong (Yancha)": {}
+      },
+      "sensory": null
+    }
+  },
+  "tong-tian-xiang": {
+    "why": "Year 0 was a placeholder; growing only on Wudong is unsupported; spilled CSV text with a Long Jing row removed.",
+    "altNames": [
+      "Heaven-Reaching Aroma",
+      "Jiang Hua Xiang (Ginger Flower Fragrance)"
+    ],
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "'Heaven-Reaching Aroma'. A Phoenix Mountain Dan Cong, also called Ginger Flower Fragrance. One name speaks of how far the scent carries. The other is linked to the ginger flower, and to a slight touch of ginger that some find in the cup.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": {
+        "china": [
+          "Guangdong Province (Chaozhou - Phoenix Mountains)"
+        ]
+      },
+      "expressions": {
+        "Dan Cong Oolong": {
+          "Tong Tian Xiang Dan Cong": "A Phoenix Mountain oolong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Heaven-Reaching Aroma"
+  },
+  "ujihikari": {
+    "why": "1950 corrected to 1954 from the Kyoto Prefecture page; competition and ranking claims dropped.",
+    "developedYear": 1954,
+    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute.",
+    "story": {
+      "description": "'Light of Uji'. An Uji plant chosen from local seedlings by the Kyoto prefectural tea institute, which dates it to 1954. It is grown in shade for matcha and gyokuro."
+    },
+    "meaning": "Light of Uji"
+  },
+  "wu-yi": {
+    "why": "Not a Shui Xian type: PMC5430312 lists them separately and groups Wuu-Yi with Chin-Shin-Oolong. 1801 and the Dong Ding role unsupported.",
+    "originRegion": null,
+    "developedYear": null,
+    "parentage": "Introduced from China.",
+    "story": {
+      "description": "'Wuyi'. An oolong plant that came to Taiwan from China and carries the name of the Wuyi Mountains. A DNA study of Taiwan's tea plants lists it apart from Shui Xian and found it close to Qing Xin. It is used for oolong and Baozhong.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea": {
+          "Taiwan oolong": "Listed for oolong and Baozhong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Wuyi"
+  },
+  "wuyi-cai-cha": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "武夷菜茶",
+    "altNames": [
+      "Wuyi Vegetable Tea"
+    ],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": "Seed-grown local population; no single parents",
+    "meaning": "Wuyi Vegetable Tea",
+    "story": {
+      "description": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "xiao-ye-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "小叶种",
+    "altNames": [
+      "Yunnan Small Leaf",
+      "Zhong Xiao Ye Zhong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Yunnan",
+    "developedYear": null,
+    "parentage": null,
+    "story": {
+      "description": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "xing-ren-xiang": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "杏仁香",
+    "altNames": [
+      "Almond Dan Cong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountains (Guangdong)",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Almond Fragrance",
+    "story": {
+      "description": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "ya-shi-xiang": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "鸭屎香",
+    "altNames": [
+      "Yin Hua Xiang",
+      "Duck Shit Dancong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "developedYear": null,
+    "parentage": "The strain was picked out of the Phoenix Shuixian population; its two parents are not known",
+    "meaning": "Duck Shit Fragrance",
+    "story": {
+      "description": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "yabukita": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "やぶきた",
+    "altNames": [
+      "薮北"
+    ],
+    "originCountry": "Japan",
+    "originRegion": "Shizuoka",
+    "developedYear": 1908,
+    "parentage": "A naturally crossed seedling from Shizuoka; both parents unknown",
+    "meaning": "North of the Bamboo Grove",
+    "story": {
+      "description": "Yabukita, north of the bamboo grove, is a Japanese green tea plant from Shizuoka and the yardstick the country measures its other tea plants by: a new cultivar is described as so many days earlier or later than Yabukita. It comes into leaf in the middle of the season itself. Every bush is a cutting of the same first plant. It was entered as number 6 in 1953, the year Japan began to register its tea cultivars.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Sencha": {},
+        "Fukamushi Sencha": {},
+        "Gyokuro & Matcha": {}
+      },
+      "sensory": null
+    }
+  },
+  "ying-xiang": {
+    "why": "2014 corrected to 2004 and Jin Xuan removed as a parent, both from PMC5430312.",
+    "altNames": [
+      "Welcome Fragrance",
+      "TTES No. 20",
+      "TRES #20"
+    ],
+    "originRegion": null,
+    "developedYear": 2004,
+    "parentage": "TRES-2022 x Qing Xin",
+    "story": {
+      "description": "'Welcome Fragrance'. Number 20 from Taiwan's tea research station, released in 2004 for oolong and Baozhong. Qing Xin is its father. Its mother is a breeding line, number 2022, that goes back to Da Yeh Oolong.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Oolong Tea": {
+          "Ying Xiang Oolong": "Bred for oolong and Baozhong."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Welcome Fragrance"
+  },
+  "yiwu-da-ye-zhong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "易武绿芽茶",
+    "altNames": [
+      "Yiwu green bud",
+      "Yiwu Da Ye Zhong",
+      "易武大叶茶",
+      "易武大叶种"
+    ],
+    "originCountry": "China",
+    "originRegion": "Yiwu, Mengla County, Xishuangbanna, Yunnan",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Yiwu Big Leaf Variety",
+    "story": {
+      "description": "Yiwu large leaf is the local tea tree of Yiwu, in Mengla County, Xishuangbanna. Its Chinese name is Yiwu green bud tea. It belongs to the Assam variety, the large leaf tea of southern Yunnan, and it is a population raised from seed, so it is a family of trees and not one plant copied many times. Green bud describes the shoot. It does not mean green tea: most of the leaf becomes raw pu'er.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Sheng (Raw) Pu'er": {}
+      },
+      "sensory": null
+    }
+  },
+  "yutakamidori": {
+    "why": "1966 kept as the Kagoshima naming; DNA in PMC8784347 supports an Asatsuyu seedling with another father.",
+    "parentage": "Asatsuyu seedling; father unknown.",
+    "story": {
+      "description": "'Abundant Green'. An early green tea plant, picked about five days before Yabukita and widely grown in warm Kagoshima, where it was named in 1966. It was raised from Asatsuyu seed. It does not stand cold well."
+    },
+    "meaning": "Abundant Green"
+  },
+  "zairai": {
+    "why": "Conventional and Native Species were wrong glosses; Zairai is seed grown tea, not a species or a cultivar.",
+    "altNames": [
+      "Native seedling tea"
+    ],
+    "developedYear": null,
+    "parentage": "Seed grown native population.",
+    "story": {
+      "description": "'Native'. The Japanese word for tea grown from seed and not from cuttings of one chosen plant. Every bush in a zairai garden differs a little from its neighbour. Most gardens were planted this way before cuttings of Yabukita and other selected plants took over.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Green Tea": {
+          "Zairai Sencha": "A green tea from seed grown bushes."
+        }
+      },
+      "sensory": null
+    },
+    "meaning": "Native"
+  },
+  "zhenghe-da-bai": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "政和大白茶",
+    "altNames": [
+      "Zhenghe Da Bai Cha",
+      "Zhenghe Big White"
+    ],
+    "originCountry": "China",
+    "originRegion": "Tieshan, Zhenghe, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Zhenghe Big White",
+    "story": {
+      "description": "Zhenghe Da Bai, the big white of Zhenghe, is a cultivar from Tieshan in Zhenghe, a mountain county in northern Fujian. It is a small tree with large leaves that buds late, and it is spread only from its own wood, by cuttings and layers, so the bushes are copies of one another. It was approved as a national cultivar in 1985. The leaf suits white tea, Silver Needle and White Peony among them, and it is also made into red and green.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "zhi-lan-xiang": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "芝兰香",
+    "altNames": [
+      "Orchid Dancong"
+    ],
+    "originCountry": "China",
+    "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Orchid Fragrance",
+    "story": {
+      "description": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Dan Cong Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "zhuangyuan-hong": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "状元红",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Wuyi, Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Zhuangyuan red",
+    "story": {
+      "description": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null
+    }
+  },
+  "zi-juan": {
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-24.",
+    "chineseName": "紫娟",
+    "altNames": [
+      "Purple Beauty"
+    ],
+    "originCountry": "China",
+    "originRegion": "Yunnan",
+    "developedYear": 1985,
+    "parentage": "A natural mutant selected from Yunnan large-leaf tea",
+    "meaning": "Purple Beauty",
+    "story": {
+      "description": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Green Tea": {},
+        "Black Tea": {},
+        "Pu'er Tea": {}
+      },
+      "sensory": null
+    }
+  }
+}

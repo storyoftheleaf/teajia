@@ -116,17 +116,11 @@ def build_markdown(product, is_teaware=False):
     if origin_parts:
         lines.append(f"origin: {yaml_multiword(', '.join(origin_parts))}")
 
-    # Inventory
+    # Inventory. Never the vendor or the cost: those stay in the shop records.
     if product.get("grams"):
         lines.append(f"grams: {yaml_safe(product['grams'])}")
     if product.get("stock"):
         lines.append(f"stock: {yaml_safe(product['stock'])}")
-    if product.get("costAmount"):
-        currency = product.get("currency", "")
-        cost_str = f"{product['costAmount']} {currency}".strip()
-        lines.append(f"cost: {yaml_multiword(cost_str)}")
-    if product.get("vendor"):
-        lines.append(f"vendor: {yaml_multiword(product['vendor'])}")
 
     # Flags
     if product.get("isPersonal"):
@@ -214,9 +208,6 @@ def parse_tea_row(row):
         "originRegion": get_safe_value(row, ["Origin Region", "Region"]),
         "grams": get_safe_value(row, ["Grams", "Quantity Purchased"]),
         "stock": get_safe_value(row, ["Stock"]),
-        "costAmount": get_safe_value(row, ["Cost Amount", "Cost"]),
-        "currency": get_safe_value(row, ["Currency", "Cost Currency"]),
-        "vendor": get_safe_value(row, ["Vendor"]),
         "isPersonal": get_safe_value(row, ["Personal Collection", "Personal"]).lower() in ("yes", "true", "1", "y"),
         "canReorder": get_safe_value(row, ["Restockable", "Restock"]).lower() in ("yes", "true", "1", "y"),
         "lore": row.get("Lore", "").strip(),
@@ -240,9 +231,6 @@ def parse_teaware_row(row):
         "teawareCategory": get_safe_value(row, ["Teaware Category", "Teaware Type"]),
         "grams": get_safe_value(row, ["Grams", "Stock"]),
         "stock": get_safe_value(row, ["Stock"]),
-        "costAmount": get_safe_value(row, ["Cost Amount", "Cost"]),
-        "currency": get_safe_value(row, ["Currency"]),
-        "vendor": get_safe_value(row, ["Vendor"]),
         "canReorder": get_safe_value(row, ["Restockable"]).lower() in ("yes", "true", "1", "y"),
         "lore": row.get("Lore", "").strip(),
         "processingNotes": row.get("Processing Notes", "").strip(),

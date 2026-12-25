@@ -18,6 +18,7 @@ function seed() {
   db.sqlite.exec(`
     INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES ('daniel', 'daniel@test.dev', 'Daniel', 'x', 'user', 0);
     INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES ('tia', 'tia@test.dev', 'Tia', 'x', 'user', 0);
+    UPDATE users SET first_name_shown = 1 WHERE id IN ('daniel', 'tia');
     INSERT INTO products (id, account_id, type, product_name, form, cost_amount, cost_currency, stock_grams, status)
       VALUES ('liu-bao', 'shop', 'Dark', 'San He Liu Bao', 'Loose', 20, 'USD', 500, 'Active'),
              ('y562', 'shop', 'Shou', 'Y562', 'Loose', 20, 'USD', 500, 'Active');
@@ -137,5 +138,72 @@ describe('an invoice is recorded', () => {
     }), env(db), {} as never);
     expect((await get('owner')).status).toBe(200);
     expect((await get('daniel')).status).not.toBe(200);
+  });
+});
+
+describe('news for the shop’s owner', () => {
+  const kept = async (db: SqliteD1, userId: string) => worker.fetch(new Request('https://app.test/api/admin/kept-lately', {
+    headers: { Authorization: `Bearer ${await signedToken(SECRET, { sub: userId, email: `${userId}@test.dev`, role: 'user' })}`, 'X-Teajia-Account': 'shop' },
+  }), env(db), {} as never);
+
+  it('says which tea was kept lately, who only by their choice, and leaves out the shop’s own and old ones', async () => {
+    const db = seed();
+    db.sqlite.exec(`INSERT INTO user_favorites (user_id, account_id, item_id, created_at) VALUES ('owner', 'shop', 'liu-bao', datetime('now')), ('tia', 'shop', 'liu-bao', datetime('now', '-9 days'))`);
+    const answer = await kept(db, 'owner');
+    expect(answer.status).toBe(200);
+    expect(await answer.json()).toEqual({ teas: [{ product_id: 'y562', name: 'Y562', kept_at: expect.any(String), by: ['Daniel'] }] });
+    db.sqlite.exec("UPDATE users SET first_name_shown = NULL WHERE id = 'daniel'");
+    expect((await (await kept(db, 'owner')).json() as { teas: unknown[] }).teas).toEqual([expect.objectContaining({ name: 'Y562', by: [] })]);
+    expect((await kept(db, 'daniel')).status).not.toBe(200);
+  });
+
+  it('carries the moment the buyer said the parcel arrived', async () => {
+    const db = seed();
+    db.sqlite.exec(`UPDATE invoices SET buyer_received_at = '2026-12-24T07:00:00.000Z' WHERE id = 'inv'`);
+    const [summary] = await listSends({ DB: db } as never, 'shop', { kind: 'invoice' });
+    expect(summary.received_at).toBe('2026-12-24T07:00:00.000Z');
+  });
+});
+
+describe('a person’s name is theirs to show', () => {
+  it('says someone for opens, keeps and tastings until they choose, then their first name only', async () => {
+    const db = seed();
+    db.sqlite.exec(`UPDATE users SET first_name_shown = NULL, name = 'Daniel Berg' WHERE id = 'daniel';
+      INSERT INTO customer_tasting_journal (id, account_id, user_id, product_id) VALUES ('j2', 'shop', 'daniel', 'liu-bao')`);
+    await post(db, '/api/public/c/daniels-samples-ab12/view', {}, 'daniel');
+    const read = async () => {
+      const record = (await collectionSendRecord({ DB: db } as never, 'shop', 'pub'))!;
+      return [record.opens.signed_in, record.teas.find(t => t.product_id === 'y562')!.saved_by, record.teas.find(t => t.product_id === 'liu-bao')!.tasted_by.map(t => t.name)];
+    };
+    expect(await read()).toEqual([['someone'], ['someone'], ['someone']]);
+    db.sqlite.exec("UPDATE users SET first_name_shown = 1 WHERE id = 'daniel'");
+    expect(await read()).toEqual([['Daniel'], ['Daniel'], ['Daniel']]);
+    // An account with no name but an email address is still someone.
+    db.sqlite.exec("UPDATE users SET name = 'daniel@test.dev' WHERE id = 'daniel'");
+    expect((await read())[0]).toEqual(['someone']);
+  });
+
+  it('never gives the name or email of someone who saved an invoice and has not chosen to show it', async () => {
+    const db = seed();
+    db.sqlite.exec(`INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES ('noah', 'noah@test.dev', '', 'x', 'user', 0);
+      INSERT INTO invoices (id, account_id, customer_name, invoice_number, status, sold_by_user_id) VALUES ('inv-kept', 'shop', 'Mei', 'TJB-00099', 'Draft', 'owner');
+      INSERT INTO pay_invoice_keeps (id, account_id, invoice_id, user_id) VALUES ('k1', 'shop', 'inv-kept', 'noah')`);
+    const record = (await invoiceSendRecord({ DB: db } as never, 'shop', 'inv-kept'))!;
+    expect(record.kept_by.map(k => k.name)).toEqual(['someone']);
+  });
+
+  it('is saved by the person alone, and the sign-up box never replaces an answer', async () => {
+    const db = seed();
+    const call = async (method: string, path: string, body?: unknown, userId = 'daniel') => (await worker.fetch(new Request(`https://app.test${path}`, {
+      method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await signedToken(SECRET, { sub: userId, email: `${userId}@test.dev`, role: 'user' })}` },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }), env(db), {} as never)).json() as Promise<Record<string, unknown>>;
+    db.sqlite.exec("UPDATE users SET first_name_shown = NULL WHERE id = 'daniel'");
+    expect(await call('GET', '/api/me/shown-name')).toEqual({ shown: false });
+    await call('POST', '/api/me/email-consent/signup', { consent: false, first_name_shown: true });
+    expect(await call('GET', '/api/me/shown-name')).toEqual({ shown: true });
+    expect(await call('PUT', '/api/me/shown-name', { shown: false })).toEqual({ shown: false });
+    await call('POST', '/api/me/email-consent/signup', { consent: false, first_name_shown: true });
+    expect(await call('GET', '/api/me/shown-name')).toEqual({ shown: false });
   });
 });

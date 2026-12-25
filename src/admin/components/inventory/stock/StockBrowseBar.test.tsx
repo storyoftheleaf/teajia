@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { StockBrowseBar, activeStockChoices } from './StockBrowseBar';
@@ -7,7 +6,7 @@ const views = [
   { value: 'default-all', label: 'All', filter: 'All' },
   { value: 'default-samples', label: 'Samples', filter: 'Samples' },
 ];
-const base = { tea: true, type: '', types: ['Oolong'], supplier: '', suppliers: ['HangJia'], view: 'default-all', views, tasting: '' };
+const base = { tea: true, type: '', types: ['Oolong'], supplier: '', suppliers: ['SongYun'], view: 'default-all', views, tasting: '' };
 const noop = () => {};
 const render = (overrides: Partial<typeof base> & { placeSwitch?: boolean }, onClearAll?: () => void) => renderToStaticMarkup(
   <StockBrowseBar {...base} {...overrides} onType={noop} onSupplier={noop} onView={noop} onTasting={noop} onClearAll={onClearAll} />,
@@ -25,8 +24,8 @@ describe('stock filters say what they are hiding', () => {
   });
 
   it('names every narrowing choice in plain words', () => {
-    expect(activeStockChoices({ ...base, view: 'default-samples', supplier: 'HangJia', type: 'Oolong', tasting: 'Untasted' }))
-      .toEqual(['Stock: Samples', 'Type: Oolong', 'Supplier: HangJia', 'Tasting: To taste']);
+    expect(activeStockChoices({ ...base, view: 'default-samples', supplier: 'SongYun', type: 'Oolong', tasting: 'Untasted' }))
+      .toEqual(['Stock: Samples', 'Type: Oolong', 'Supplier: SongYun', 'Tasting: To taste']);
     expect(activeStockChoices(base)).toEqual([]);
   });
 

@@ -7,8 +7,6 @@ year: 2005
 origin: "Dali, Yunnan, China"
 grams: 357
 stock: 0
-cost: "5000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "sharp bitterness"

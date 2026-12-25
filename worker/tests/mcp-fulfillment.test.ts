@@ -364,9 +364,9 @@ function runStatement(state: FakeDbState, statement: FakeStatement) {
     return { success: true, meta: { changes: 1 } };
   }
 
-  if (sql.startsWith('update product_listings set stock_grams = stock_grams - ?')) {
+  if (sql.startsWith('update product_listings set stock_grams = max(0, coalesce(stock_grams, 0) - ?)')) {
     const grams = Number(values[0]);
-    const listingId = String(values[1]);
+    const listingId = `list_${String(values[1])}`;
     const listing = state.listings.get(listingId);
     if (!listing) return { success: true, meta: { changes: 0 } };
     listing.stock_grams -= grams;

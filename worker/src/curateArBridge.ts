@@ -1,5 +1,7 @@
 /** Outbound archive connector. Public pairing grants only a dedicated token,
  * never a shop JWT. Temporary reads expire; only reviewed excerpts are durable. */
+import { sha256Hex } from './inquiryDomain';
+
 export interface ArBridgeScope { accountId: string; userId: string }
 export interface ArSourceSummary { id: string; title: string; hash?: string; snippet?: string }
 export interface ArSource { id: string; title: string; hash: string; text: string }
@@ -18,8 +20,7 @@ export class BridgeError extends Error {
 }
 function fail(status: number, code: string, message: string): never { throw new BridgeError(status, code, message); }
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-const hash = async (value: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))].map(byte => byte.toString(16).padStart(2, '0')).join('');
-const tokenFor = async (secret: string) => `ar1_${await hash(`teajia-archive-device-token:v1:${secret}`)}`;
+const tokenFor = async (secret: string) => `ar1_${await sha256Hex(`teajia-archive-device-token:v1:${secret}`)}`;
 const iso = (time: number | null) => time == null ? null : new Date(time).toISOString();
 const opaqueId = (value: unknown): value is string => typeof value === 'string' && /^[A-Za-z0-9_-]{1,160}$/.test(value);
 const plain = (value: unknown, max: number): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value);
@@ -65,7 +66,7 @@ async function deviceFor(request: Request, db: D1Database): Promise<Row> {
   const authorization = request.headers.get('Authorization') ?? '';
   const token = /^Bearer (ar1_[a-f0-9]{64})$/.exec(authorization)?.[1];
   if (!token) fail(401, 'ar_device_unauthorized', 'This connector is not paired. Pair it again from the shop.');
-  const device = await db.prepare(`SELECT * FROM curate_ar_devices WHERE token_hash=? AND account_id IS NOT NULL AND paired_at IS NOT NULL AND revoked_at IS NULL`).bind(await hash(token)).first<Row>();
+  const device = await db.prepare(`SELECT * FROM curate_ar_devices WHERE token_hash=? AND account_id IS NOT NULL AND paired_at IS NOT NULL AND revoked_at IS NULL`).bind(await sha256Hex(token)).first<Row>();
   if (!device) fail(401, 'ar_device_unauthorized', 'This connector is no longer paired. Pair it again from the shop.');
   return device;
 }
@@ -145,13 +146,13 @@ export async function handleArBridge(request: Request, env: { DB: D1Database }, 
       const deviceSecret = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       const codeRaw = [...crypto.getRandomValues(new Uint8Array(8))].map(byte => alphabet[byte % alphabet.length]).join('');
       const expires = now + PAIR_MS;
-      await db.prepare(`INSERT INTO curate_ar_devices (id,secret_hash,code_hash,token_hash,created_at,pair_expires_at) VALUES (?,?,?,?,?,?)`).bind(deviceId, await hash(deviceSecret), await hash(codeRaw), await hash(await tokenFor(deviceSecret)), now, expires).run();
+      await db.prepare(`INSERT INTO curate_ar_devices (id,secret_hash,code_hash,token_hash,created_at,pair_expires_at) VALUES (?,?,?,?,?,?)`).bind(deviceId, await sha256Hex(deviceSecret), await sha256Hex(codeRaw), await sha256Hex(await tokenFor(deviceSecret)), now, expires).run();
       return json({ deviceId, deviceSecret, code: `${codeRaw.slice(0, 4)}-${codeRaw.slice(4)}`, expiresAt: iso(expires) }, 201);
     }
     if (action === 'pair/status' && request.method === 'GET') {
       const secret = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(request.headers.get('Authorization') ?? '')?.[1] ?? '';
       if (!opaqueId(id) || !/^[A-Za-z0-9_-]{43}$/.test(secret)) fail(401, 'ar_pair_unauthorized', 'This pairing request could not be verified.');
-      const row = await db.prepare('SELECT * FROM curate_ar_devices WHERE id=? AND secret_hash=?').bind(id, await hash(secret)).first<Row>();
+      const row = await db.prepare('SELECT * FROM curate_ar_devices WHERE id=? AND secret_hash=?').bind(id, await sha256Hex(secret)).first<Row>();
       if (!row) fail(401, 'ar_pair_unauthorized', 'This pairing request could not be verified.');
       if (row.pair_expires_at <= now) fail(410, 'ar_pair_expired', 'The pairing code expired. Start pairing again.');
       if (row.revoked_at != null) fail(409, 'ar_pair_replaced', 'This connector was replaced. Start pairing again.');
@@ -193,7 +194,7 @@ export async function handleArBridge(request: Request, env: { DB: D1Database }, 
       if (normalized && 'source' in normalized && normalized.source.id !== job.source_id) fail(400, 'ar_source_mismatch', 'The returned source does not match this read request.');
       const error = failed ? (job.kind === 'read' ? 'The connector could not read this source. Try a new request.' : 'The connector could not search the archive. Try a new request.') : null;
       const resultJson = normalized ? JSON.stringify(normalized) : null;
-      const resultHash = await hash(JSON.stringify({ result: normalized, error }));
+      const resultHash = await sha256Hex(JSON.stringify({ result: normalized, error }));
       if (job.status === 'completed' || job.status === 'failed') {
         if (job.result_hash !== resultHash) fail(409, 'ar_result_conflict', 'This request already has a different result.');
         return json({ recorded: true });
@@ -210,7 +211,7 @@ export async function handleArBridge(request: Request, env: { DB: D1Database }, 
       const body = await bodyOf(request);
       const code = typeof body.code === 'string' ? body.code.toUpperCase().replace(/[\s-]/g, '') : '';
       if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) fail(400, 'ar_pair_invalid', 'Enter the eight-character pairing code.');
-      const row = await db.prepare('SELECT * FROM curate_ar_devices WHERE code_hash=?').bind(await hash(code)).first<Row>();
+      const row = await db.prepare('SELECT * FROM curate_ar_devices WHERE code_hash=?').bind(await sha256Hex(code)).first<Row>();
       if (!row) fail(404, 'ar_pair_not_found', 'That pairing code was not found. Check the code or start again.');
       if (row.pair_expires_at <= now) fail(410, 'ar_pair_expired', 'The pairing code expired. Start pairing again.');
       if (row.account_id != null) {

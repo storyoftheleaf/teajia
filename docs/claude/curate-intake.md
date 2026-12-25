@@ -1,3 +1,12 @@
+---
+title: "Rules for Curate import, analysis and arrivals"
+kg:
+  id: teajia:curate-intake
+  type: document
+  status: active
+  audience: private
+---
+
 # Curate import, analysis and arrivals
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

@@ -14,7 +14,7 @@ for (const schema of ['migrations', true] as const) {
     const db = new SqliteD1(schema); opened.push(db);
     seedIdentity(db, { userId: 'owner', accountId: 'shop' });
     db.sqlite.prepare(`INSERT INTO customers (id, account_id, name, tags, type, storefront_photo)
-      VALUES ('bo', 'shop', 'Master Bo', '["vendor"]', 'customer', 'https://img.test/shop.jpg')`).run();
+      VALUES ('bo', 'shop', 'Maple Bay', '["vendor"]', 'customer', 'https://img.test/shop.jpg')`).run();
     const token = await signedToken('secret', { sub: 'owner', email: 'owner@test.dev', active_account_id: 'shop', platform_role: null });
     const call = (path: string, init: RequestInit = {}) => worker.fetch(new Request(`https://test${path}`, {
       ...init,

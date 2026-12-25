@@ -28,7 +28,7 @@
       },
       {
         "layer": "age",
-        "text": "Red tea has [no tradition of ageing](red:ageing). It is made to drink within a few years of sealing, and this one is now forty-five years past its making, far beyond the life the style plans for."
+        "text": "Red tea has [no tradition of ageing](red:ageing). It is made to drink within a few years of sealing, and this one is now {age 1981} years past its making, far beyond the life the style plans for."
       }
     ],
     "notice": {

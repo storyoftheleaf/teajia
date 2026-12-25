@@ -32,7 +32,6 @@
 }
 /* Over a photograph the plain gold sinks into the picture, so it is the lighter
    gold with the ground's own shadow behind it. */
-.tsb-cover-words > .tsb-kicker,
 .tsb-action-head > .tsb-kicker {
   color: var(--tsb-gold-lt);
   text-shadow: 0 0 2px rgb(var(--tj-read-bg-rgb) / 0.9), 0 0 14px rgb(var(--tj-read-bg-rgb) / 0.85);
@@ -103,7 +102,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: var(--band-cover-h);
+  min-height: min(var(--band-cover-h), max(var(--band-cover-short-h), 100svh));
   overflow: hidden;
 }
 .tsb-cover-under-bar { margin-top: -64px; }
@@ -115,15 +114,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Light enough that the room's detail shows (Adrian, 2026-12-16: "you
-     can't see the details"); the ground gathers only where the words sit. */
+  /* Keep the room clear between the back link and the caption. */
   background: linear-gradient(180deg,
-    rgb(var(--tj-read-bg-rgb) / 0.38) 0%,
-    rgb(var(--tj-read-bg-rgb) / 0) 22%,
-    rgb(var(--tj-read-bg-rgb) / 0.14) 52%,
-    rgb(var(--tj-read-bg-rgb) / 0.7) 80%,
-    var(--tj-read-bg) 100%);
+    var(--tsb-cover-top, rgb(var(--tj-read-bg-rgb) / 0.38)), transparent 24%,
+    rgb(var(--tj-read-bg-rgb) / 0.14) 52%, var(--tj-read-bg) 100%);
 }
+.tsb-cover:has(.tsb-cover-back) { --tsb-cover-top: rgb(var(--tj-read-bg-rgb) / 0.78) var(--tap-min); }
 .tsb-cover-back {
   position: absolute;
   z-index: 2;
@@ -135,6 +131,26 @@
 .tsb-cover-words {
   position: relative;
   z-index: 1;
-  padding-bottom: calc(var(--band-pad) * 0.62);
+  text-wrap: pretty;
 }
-
+.tsb-cover-short .tsb-cover-words { padding-bottom: calc(var(--band-pad) * 0.62); }
+@media (min-width: 1024px) {
+  .tsb-cover .tsb-cover-words { padding-bottom: calc(var(--band-pad) * 0.62); }
+}
+/* Shade from the first line, wherever the line breaks put it on the photo. */
+.tsb-cover-words::before {
+  --fade: calc(1.5 * var(--band-pad));
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-inline: calc(50% - 50vw);
+  top: calc(-1 * var(--fade));
+  bottom: 0;
+  background: linear-gradient(180deg,
+    transparent, rgb(var(--tj-read-bg-rgb) / 0.92) var(--fade),
+    rgb(var(--tj-read-bg-rgb) / 0.54) 75%, transparent);
+}
+@media (min-width: 1024px) {
+  .tsb-cover-words::before { mask-image: linear-gradient(to right, var(--tj-read-bg) 60%, transparent); }
+}

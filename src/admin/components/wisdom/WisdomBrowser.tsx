@@ -1236,7 +1236,7 @@ export const WisdomBrowser: React.FC<Props> = ({
         {/* Leave room to type. The tools wrap as a group when the search would be squeezed. */}
         <div className="flex min-h-[40px] flex-wrap items-center gap-x-3 gap-y-1 px-3 md:gap-x-4 md:px-4">
           {condensed && <div className="shrink-0">{tabs(true)}</div>}
-          <SearchBox value={query} onChange={changeQuery} placeholder={holding.placeholder} />
+          <SearchBox value={query} onChange={changeQuery} placeholder={`Search ${holding.noun}`} label={holding.placeholder} />
           <p
             className={`${WISDOM_SEAT.wide} min-w-0 shrink truncate text-ui-11 text-tea-text-dim`}
             data-testid="wisdom-seat-wide"
@@ -1467,11 +1467,11 @@ export const WisdomBrowser: React.FC<Props> = ({
           {holdingUsage !== null && (
             <span data-testid="wisdom-holding-usage">
               {holdingUsage === 0
-                ? `None of the ${usage!.total} products in this account resolve through it today.`
-                : `${holdingUsage} of the ${usage!.total} products in this account resolve through it today.`}{' '}
+                ? `None of your ${usage!.total} products uses it today.`
+                : `${holdingUsage} of your ${usage!.total} products ${holdingUsage === 1 ? 'uses' : 'use'} it today.`}{' '}
             </span>
           )}
-          Read only. Entries change by re-running the build from the source data.
+          This list is for reading.
         </p>
       </div>
 

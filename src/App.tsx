@@ -9,7 +9,7 @@ import { Routes, Route, Navigate, useLocation, useNavigate, type Location } from
 import { useRouteScroll } from './hooks/useRouteScroll';
 import { useFrontKey } from './lib/barFront';
 import { FollowRenamedPerson } from './pages/renamedPeople';
-import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
 import { PublicationCheck } from './pages/read/PublicationCheck';
@@ -63,6 +63,7 @@ const EventLanding = lazyWithRetry(() => import('./components/events/EventLandin
 const CasualSitRecapPage = lazyWithRetry(() => import('./pages/CasualSitRecapPage'));
 const AfterSitPage = lazyWithRetry(() => import('./pages/AfterSitPage'));
 const SitLinkPage = lazyWithRetry(() => import('./pages/SitLinkPage'));
+const TableThanksPage = lazyWithRetry(() => import('./pages/TableThanksPage'));
 const PrivateSubjectPhotos = lazyWithRetry(() => import('./components/events/PrivateKeptSetupPhotos').then(m => ({ default: m.PrivateSubjectPhotos })));
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
@@ -115,6 +116,7 @@ const SiteFixesPage = lazyWithRetry(() => import('./pages/SiteFixesPage'));
 const HostTablePage = lazyWithRetry(() => import('./pages/HostTablePage'));
 const ConnectAssistantPage = lazyWithRetry(() => import('./pages/ConnectAssistantPage'));
 const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
+const ProposalPage = lazyWithRetry(() => import('./pages/ProposalPage'));
 const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
@@ -181,7 +183,6 @@ const TeaTypePage = lazyWithRetry(() => import('./pages/wisdom/TeaTypePage'));
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchStore } from './lib/storefrontApi';
-import { LEARN_STORIES } from './constants';
 import { Story, ContentType, ViewState, Person, InventoryItem, Section } from './types';
 import type { Account } from './types';
 import { useAppStore } from './lib/store';
@@ -201,7 +202,7 @@ import { useTastingJournalSync } from './hooks/useTastingJournalSync';
 import { useTeaDiscoverySync } from './hooks/useTeaDiscoverySync';
 const CompassSync = lazyPreload(() => import('./hooks/CompassSync'));
 import { useNotesSync } from './hooks/useNotesSync';
-import { OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
+import { hasSiteFooter, OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
 import { useShortcutList } from './lib/shortcuts';
 import { ShortcutSheet } from './components/shared/ShortcutSheet';
@@ -260,9 +261,6 @@ import { hostCreditOpen } from './lib/hostCredit';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from './lib/siteMeta';
 import { tabTitle } from './lib/tabTitle';
 import { MovedTo } from './components/shared/MovedTo';
-
-// View Transitions API feature detection (#46)
-const supportsViewTransitions = typeof document !== 'undefined' && 'startViewTransition' in document;
 
 const AccountRouteBridge: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   const openedRef = useRef(false);
@@ -932,7 +930,7 @@ const AppContent = () => {
   // (/store-launch-playbook?v=steps) keep the shell's padding.
   // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' ||
-    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
+    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname.startsWith('/proposal/') || location.pathname === '/tea-table' ||
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
@@ -979,7 +977,7 @@ const AppContent = () => {
         isFocusedShareRoute
           ? 'lg:ml-0 lg:max-w-none'
           : 'lg:ml-[var(--teajia-sidebar-w)] lg:max-w-[calc(100vw-var(--teajia-sidebar-w))]'
-      } transition-[margin,max-width] duration-300`}>
+      } lg:transition-[margin,max-width] lg:duration-300`}>
 
       {isAdminRoute ? (
         <Suspense fallback={<PageOutline />}>
@@ -1184,7 +1182,7 @@ const AppContent = () => {
                 <Route path="/collection" element={
                   <ErrorBoundary>
                     <Suspense fallback={<PageOutline />}>
-                      <SharedCollection />
+                      <SharedCollection onAddToCart={handleAddToCart} />
                     </Suspense>
                   </ErrorBoundary>
                 } />
@@ -1289,6 +1287,7 @@ const AppContent = () => {
                 {/* A host connects ChatGPT or Claude by signing in (OAuth), outside Manage. */}
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
+                <Route path="/proposal/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ProposalPage /></Suspense></ErrorBoundary>} />
                 <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PourInvitePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<PageOutline />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
@@ -1305,6 +1304,7 @@ const AppContent = () => {
                 <Route path="/event/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventLanding onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/sits/casual/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CasualSitRecapPage /></Suspense></ErrorBoundary>} />
                 <Route path="/sit/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SitLinkPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/thanks/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TableThanksPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/after-sit" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><AfterSitPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/event/:slug/recap" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventRecapPage /></Suspense></ErrorBoundary>} />
                 <Route path="/m/:magicToken" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestManagement onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
@@ -1373,7 +1373,7 @@ const AppContent = () => {
       </main>
 
       {/* Global Footer, hidden on Home. Full-bleed; clearance lives inside Footer. */}
-      {viewState === 'BROWSE' && activeSection !== 'HOME' && (
+      {viewState === 'BROWSE' && hasSiteFooter(location.pathname) && (
         <Footer />
       )}
       </>

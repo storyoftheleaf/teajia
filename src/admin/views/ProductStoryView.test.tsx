@@ -1,10 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import React from 'react';
 
 const detail = vi.hoisted(() => ({ price: 0.25 as number | null }));
 
-vi.mock('react-router-dom', () => ({ useParams: () => ({ id: 'tea-1' }), useNavigate: () => vi.fn(), useSearchParams: () => [new URLSearchParams(), vi.fn()] }));
+vi.mock('react-router-dom', () => ({ useParams: () => ({ id: 'tea-1' }), useLocation: () => ({ pathname: '/admin/products/tea-1' }), useNavigate: () => vi.fn(), useSearchParams: () => [new URLSearchParams(), vi.fn()] }));
 vi.mock('@tanstack/react-query', () => ({
   useQuery: ({ queryKey }: { queryKey: string[] }) => ({
     data: queryKey[0] === 'products' && queryKey[1] === 'detail'

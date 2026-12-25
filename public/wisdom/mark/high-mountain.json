@@ -1,0 +1,19 @@
+{
+  "id": "high-mountain",
+  "name": "High mountain (gao shan)",
+  "chineseName": "高山",
+  "altNames": [
+    "High Mountain",
+    "High-Mountain",
+    "Gao Shan Cha",
+    "Gaoshan Cha",
+    "高山茶",
+    "高山乌龙",
+    "高山烏龍"
+  ],
+  "appliesToTypes": [],
+  "description": "A word for where tea grew: 1,000 metres and higher in Taiwan, with no fixed height elsewhere.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

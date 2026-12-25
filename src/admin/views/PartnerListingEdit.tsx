@@ -12,6 +12,7 @@ import { useRates } from '../hooks/useAdminData';
 import { canonicalCurrency, rateToUsd } from '../../lib/currency';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { ProfileSuggestableField, ProfileSuggestionFieldDraft } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── Partner listing edit: Surface 2 + Surface 5 per docs/NETWORK_UI_BRIEF.md ──
 //
@@ -697,7 +698,7 @@ const NetworkAdoptionBlock: React.FC<NetworkAdoptionBlockProps> = ({
       <div className="mb-8">
         <p className="font-body italic text-ui-14 text-tea-text-sec leading-[1.7]">
           Suggested for the Teajia network on{' '}
-          {suggestedAt ? new Date(suggestedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long' }) : 'recently'}.
+          {suggestedAt ? stampDayMonth(suggestedAt) : 'recently'}.
           Awaiting Teajia's review.
         </p>
       </div>

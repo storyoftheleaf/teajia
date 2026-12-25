@@ -19,9 +19,6 @@
  */
 import type { ClaimRevision, DraftClaim, DraftReferencePage, PublicTeaReferenceSource } from '../../wisdom/reference/claims';
 
-/** The place the standard was issued: the grade page links here. */
-export const STANDARD_PLACE_PAGE_ID = 'menghai-county';
-
 const GONG_TING_REV_1: ClaimRevision = {
   rev: 1,
   origin: 'legacy_import',

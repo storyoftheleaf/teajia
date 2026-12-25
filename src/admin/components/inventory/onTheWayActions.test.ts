@@ -46,7 +46,7 @@ it('marks a parcel shipped when it gets a number, and not when the number is tak
 describe('how much to order, typed on the tea', () => {
   const lines = () => useLedgerStore.getState().transactions.flatMap(tx => tx.items);
   const wanted = (id: string, extra: Partial<TeaCompassEntry>) => {
-    const entry = { id, name: id, category: 'tea', status: 'want', decision: 'selected', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000, vendorName: 'Huang Wei', vendorId: 'v1', ...extra } as TeaCompassEntry;
+    const entry = { id, name: id, category: 'tea', status: 'want', decision: 'selected', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000, vendorName: 'Hazel Wen', vendorId: 'v1', ...extra } as TeaCompassEntry;
     useTeaCompassStore.setState({ entries: [entry], pendingEntries: [] });
     return part(id, { kind: 'want', entryId: id, step: 'next', quantity: null, unit: extra.category === 'teaware' ? 'unit' : 'g' });
   };
@@ -76,11 +76,11 @@ describe('how much to order, typed on the tea', () => {
 
 describe('put on the way, and taken off', () => {
   const known = (status: string, transactions: unknown[] = []) => {
-    useTeaCompassStore.setState({ entries: [{ id: 'e', name: 'Yiwu', category: 'tea', status, decision: 'selected', vendorName: 'Huang Wei', vendorId: 'v1', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000 } as TeaCompassEntry], pendingEntries: [] });
+    useTeaCompassStore.setState({ entries: [{ id: 'e', name: 'Yiwu', category: 'tea', status, decision: 'selected', vendorName: 'Hazel Wen', vendorId: 'v1', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000 } as TeaCompassEntry], pendingEntries: [] });
     useLedgerStore.setState({ transactions: transactions as never, activeTransactionId: null });
   };
   const status = () => useTeaCompassStore.getState().getEntry('e')?.status;
-  const choice = { id: 'e', name: 'Yiwu', vendor: 'Huang Wei', ware: false, product: null, entryId: 'e' };
+  const choice = { id: 'e', name: 'Yiwu', vendor: 'Hazel Wen', ware: false, product: null, entryId: 'e' };
 
   it('a tea bought now leaves Next order, so it is never ordered twice', async () => {
     known('want');

@@ -6,8 +6,6 @@ material: "Jianshui purple clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "108 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Jianshui purple pottery (建水紫陶) is one of China's four famous ceramics, alongside Yixing zisha, Qinzhou nixing, and Rongchang pottery.

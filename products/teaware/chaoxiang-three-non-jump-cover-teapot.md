@@ -6,8 +6,6 @@ material: "Clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "238 Yuan"
-vendor: "Bali Cargo"
 ---
 
 The 'three non-jump' (三不跳) refers to a lid that stays perfectly seated during pouring from three different angles.

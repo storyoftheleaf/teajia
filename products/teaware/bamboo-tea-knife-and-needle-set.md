@@ -6,8 +6,6 @@ material: "Bamboo"
 teawareCategory: accessory
 grams: 8
 stock: 8
-cost: "8.9 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

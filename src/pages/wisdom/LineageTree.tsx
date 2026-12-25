@@ -285,11 +285,6 @@ export const LineageTree: React.FC<{ cultivar: Cultivar }> = ({ cultivar }) => {
             <p className={`${FACT} ${MEASURE}`}>{lineage.raw}</p>
           </div>
         )}
-
-        <p className={`${CELL_CLASS} text-tea-text-dim leading-relaxed mt-6 ${MEASURE}`}>
-          A name you can open is a plant held in this reference. A name in plain type was written into the record but is
-          not held yet.
-        </p>
       </div>
     </section>
   );

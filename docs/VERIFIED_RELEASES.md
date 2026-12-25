@@ -1,3 +1,12 @@
+---
+title: "How a release is published and proven"
+kg:
+  id: teajia:releases
+  type: document
+  status: active
+  audience: private
+---
+
 # Worker-first releases
 
 A coordinated release deploys one immutable Git tag through `Deploy worker`, proves

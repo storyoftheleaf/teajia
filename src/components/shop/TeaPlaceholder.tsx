@@ -239,5 +239,3 @@ export const TeaPlaceholder: React.FC<TeaPlaceholderProps> = ({ type, style, cla
     </div>
   );
 };
-
-export default TeaPlaceholder;

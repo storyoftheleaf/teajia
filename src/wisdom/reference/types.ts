@@ -36,7 +36,7 @@ export interface PublicTeaReferenceSource {
   url: string;
 }
 
-export type PublicTeaReferencePageKind = 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade';
+export type PublicTeaReferencePageKind = 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar' | 'producer';
 
 export interface PublicTeaReferencePageSection {
   key: string;
@@ -57,6 +57,11 @@ export interface PublicTeaReferencePage {
   /** Place pages a type or named tea calls its home (front matter `made_in`). */
   madeIn?: string[];
   photo?: string;
+  /** A plant's home (a place page) and the plants it was bred from. */
+  growsIn?: string;
+  bredFrom?: string[];
+  /** The stand-in picture of its tea: public/photos/pour-leaves/<leaf>.jpg. */
+  leaf?: string;
   sourceIds: readonly string[];
   sections: readonly PublicTeaReferencePageSection[];
 }

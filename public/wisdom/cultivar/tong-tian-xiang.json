@@ -3,27 +3,28 @@
   "name": "Tong Tian Xiang",
   "chineseName": "通天香",
   "altNames": [
-    "Heaven-Reaching Aroma"
+    "Heaven-Reaching Aroma",
+    "Jiang Hua Xiang (Ginger Flower Fragrance)"
   ],
   "originCountry": "China",
   "originRegion": "Phoenix Mountains (Guangdong)",
-  "developedYear": 0,
-  "parentage": "An old, native Phoenix Mountain varietal from Wudong Mountain.",
-  "description": "'Heavenly Aroma' or 'Heaven-Reaching Aroma'. An old and highly revered Dan Cong cultivar from Wudong Mountain, the highest peak of the Phoenix range. It is known for its exceptionally powerful, penetrating, and complex aroma, often with notes of ginger and exotic spices, and a very strong 'cha qi' (tea energy).",
-  "plantType": "Old Dan Cong arbor, often with a tall, upright growth habit (Camellia sinensis var. sinensis).",
-  "environment": "Grows exclusively on the high slopes of Wudong Mountain, where the unique terroir is responsible for its incredible power and aromatic complexity.",
-  "processing": "from spicy to fruity to floral.,Receives a masterful charcoal roast. The roast must be precise and deep enough to integrate the tea's powerful flavors and create a smooth texture",
-  "oxidation": "without damaging the prized aromatic compounds.,The ultimate specialist. Tong Tian Xiang is a rare",
-  "roasting": "high-end Dan Cong oolong that represents the pinnacle of the style.\nLong Jing #43,龙井43号,The most widespread and commercially important modern cultivar for West Lake Long Jing tea. Developed in the 1970s",
-  "versatility": "it is prized by farmers for its early budding (allowing for a prized pre-Qingming harvest)",
+  "developedYear": null,
+  "parentage": null,
+  "description": "'Heaven-Reaching Aroma'. A Phoenix Mountain Dan Cong, also called Ginger Flower Fragrance. One name speaks of how far the scent carries. The other is linked to the ginger flower, and to a slight touch of ginger that some find in the cup.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
   "distribution": {
     "china": [
-      "Guangdong Province (Chaozhou - Wudong Mountain)"
+      "Guangdong Province (Chaozhou - Phoenix Mountains)"
     ]
   },
   "expressions": {
     "Dan Cong Oolong": {
-      "Tong Tian Xiang Dan Cong": "A 'grand cru' Dan Cong oolong, processed with masterful skill to showcase its potent and multi-layered aromatic profile."
+      "Tong Tian Xiang Dan Cong": "A Phoenix Mountain oolong."
     }
   },
   "sensory": null,

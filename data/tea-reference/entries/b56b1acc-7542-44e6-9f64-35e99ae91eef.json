@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:44:03.644Z",
+  "composedAt": "2026-12-24T04:20:36.984Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Cake",
     "year": 1976,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Ginseng (人参) in the name is ginseng itself: this cake was infused with it."
+    ],
     "stockGrams": 270,
-    "pricePerGramUsd": 2.01,
+    "pricePerGramUsd": null,
     "tags": [
       "ginseng warmth",
       "aged sweetness",
@@ -25,11 +28,13 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, dated 1976 and infused with ginseng. Raw pu’er is the undarkened branch of the style, never given the quick fermentation that makes shou, so whatever this cake is now, it became through time."
+        "label": "The making",
+        "text": "Ginseng is in this tea, and not only in its name. The cake was infused with it, and the Chinese name says so just as plainly: 人参 is ginseng, and 生茶 is raw tea. The tea itself is a [raw pu’er](sheng:aging), one that never had the fast fermentation shou gets and was left to change in its own time. The pressing has a say in the pace too. A [tight, large cake](sheng:pressing) takes longer to change than a small or loose one."
       },
       {
         "layer": "age",
-        "text": "At fifty years it sits far past both the ten years some count as [aged raw pu’er](sheng:ageing) and the twenty or more that many wait for. Over that span a well-kept raw cake moves in the cup from pale gold toward amber and then red. Because the change happens [slowly in storage](sheng:aging), affecting leaf and liquor alike, the places this cake was kept belong to its history."
+        "label": "The years",
+        "text": "The cake was made in 1976, which makes it {age 1976} years old. A well kept raw pu’er shows its age [in the colour of the cup](sheng:ageing), going from pale gold to amber and later to red. Chinese medicine tells the same story as a change of temperature: it calls the [young tea cold](sheng:ageing-tcm) and says that years of slow change turn the cold into a soft warmth."
       }
     ],
     "notice": {
@@ -39,13 +44,19 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:identity",
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
@@ -53,8 +64,8 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
-      "rev": 1
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -63,5 +74,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:53.367Z"
+  "approvedAt": "2026-12-24T10:03:11.187Z"
 }

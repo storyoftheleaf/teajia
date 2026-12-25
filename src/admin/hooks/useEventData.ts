@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import { usePrivateQueryScope } from './usePrivateQueryScope';
-import { TeaEvent, EventAttendee, EventNotification, TeaMenuItem, TastingNote, GuestInvite, JourneyData, Venue } from '../../types/events';
+import { TeaEvent, EventAttendee, EventNotification, TeaMenuItem, TastingNote, Venue } from '../../types/events';
 
 export interface PendingAttendee extends EventAttendee {
   eventTitle: string;
@@ -302,26 +302,6 @@ export const useTastingNotes = (eventId: string) => {
   return { ...query, data: scope.ready ? query.data : undefined };
 };
 
-// V2: Fetch guest invites for an event (admin).
-// TODO: A dedicated admin endpoint (e.g. GET /api/events/:id/guest-invites) is needed.
-// The attendees endpoint does NOT return guest_invite_tokens, so this hook returns
-// an empty array until that endpoint is available.
-export const useGuestInvites = (eventId: string) => {
-  const scope = usePrivateQueryScope();
-  const query = useQuery({
-    queryKey: ['event-guest-invites', eventId, ...scope.key],
-    staleTime: STALE_TIME,
-    refetchOnWindowFocus: false,
-    enabled: !!eventId && scope.ready,
-    queryFn: async (): Promise<GuestInvite[]> => {
-      // Backend does not yet expose guest invites on the attendees endpoint.
-      // Return empty array to avoid crashes until a dedicated endpoint is added.
-      return [];
-    },
-  });
-  return { ...query, data: scope.ready ? query.data : undefined };
-};
-
 // Fetch all venues (admin). Single shared cache: EventForm, EventDetail and
 // VenueManager should all consume this rather than calling api.venues.list()
 // independently. Invalidate the ['venues'] prefix after a mutation to refresh.
@@ -335,31 +315,6 @@ export const useVenues = () => {
     queryFn: async (): Promise<Venue[]> => {
       const data = await api.venues.list();
       return (data || []) as Venue[];
-    },
-  });
-  return { ...query, data: scope.ready ? query.data : undefined };
-};
-
-// V2: Fetch admin view of a customer's journey summary
-export const useCustomerJourney = (customerId: string) => {
-  const scope = usePrivateQueryScope();
-  const query = useQuery({
-    queryKey: ['customer-journey', customerId, ...scope.key],
-    staleTime: STALE_TIME,
-    refetchOnWindowFocus: false,
-    enabled: !!customerId && scope.ready,
-    queryFn: async () => {
-      const data = await api.events.getCustomerJourney(customerId);
-      return {
-        sessionsAttended: Number(data.sessions_attended) || 0,
-        totalTeas: Number(data.total_teas) || 0,
-        teaTypeMap: safeParse(data.tea_type_map, {}),
-        favorites: safeParse(data.favorites, []),
-        impressions: safeParse(data.impressions, []),
-        milestones: safeParse(data.milestones, []),
-        seals: safeParse(data.seals, []),
-        memberSince: data.member_since || undefined,
-      } as JourneyData;
     },
   });
   return { ...query, data: scope.ready ? query.data : undefined };

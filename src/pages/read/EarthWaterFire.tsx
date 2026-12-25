@@ -14,6 +14,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { pAnswer, qa, Movement, cap, plateLabel, briefK, briefV } from './articleParts';
 
 const moreLinks = [
   { to: '/read/rock-remembers', kicker: 'Conversation', title: 'The Rock Remembers', blurb: 'A Wuyi rock-tea roaster on fire, patience & lineage.' },
@@ -21,76 +22,50 @@ const moreLinks = [
   { to: '/read/leaf-to-liquor', kicker: 'The Art of Tea', title: 'From Leaf to Liquor', blurb: 'How a single leaf becomes the six colours of tea.' },
 ];
 
-const pBody: React.CSSProperties = { fontFamily: F.body, fontSize: S.body, lineHeight: 1.8, color: C.taupe, margin: '0 0 16px' };
-const qStyle: React.CSSProperties = { fontFamily: F.display, fontStyle: 'italic', fontWeight: 500, fontSize: 'clamp(21px,2.6vw,26px)', lineHeight: 1.34, color: C.warm, margin: '0 0 18px', paddingLeft: 20, borderLeft: `2px solid ${C.gold}` };
-
-const qa = (q: string, body: React.ReactNode) => ({ q, body });
-
 const movementI = [
   qa('This clay, where does it come from?', (
     <>
-      <p style={pBody}>The same hills that have fed these kilns for a thousand years. Gaoling, the white earth. Foreigners took the word and called it kaolin. The mountain is lower now than when my grandmother dug it; we have been borrowing from it for forty generations.</p>
-      <p style={{ ...pBody, margin: 0 }}>I think about that every time I open a bag.</p>
+      <p style={pAnswer}>The same hills that have fed these kilns for a thousand years. Gaoling, the white earth. Foreigners took the word and called it kaolin. The mountain is lower now than when my grandmother dug it; we have been borrowing from it for forty generations.</p>
+      <p style={{ ...pAnswer, margin: 0 }}>I think about that every time I open a bag.</p>
     </>
   )),
   qa('Does the material have a will of its own?', (
-    <p style={{ ...pBody, margin: 0 }}>Always. Clay remembers how it was handled. Rush it, and it will crack in the fire to spite you. Centre it patiently, and it gives you everything. People think the potter shapes the clay. Mostly the clay is teaching the potter what it is willing to become.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Always. Clay remembers how it was handled. Rush it, and it will crack in the fire to spite you. Centre it patiently, and it gives you everything. People think the potter shapes the clay. Mostly the clay is teaching the potter what it is willing to become.</p>
   )),
   qa('You could buy clay ready-mixed.', (
-    <p style={{ ...pBody, margin: 0 }}>I could. But then the bowl would be anyone’s. I want the bowl to be from here, this water, this earth, this pair of hands. A vessel should carry its origin the way a tea carries its mountain.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>I could. But then the bowl would be anyone’s. I want the bowl to be from here, this water, this earth, this pair of hands. A vessel should carry its origin the way a tea carries its mountain.</p>
   )),
 ];
 
 const movementII = [
   qa('The glaze on your cups, that pale blue-green, is famous. What is it?', (
     <>
-      <p style={pBody}>Qingbai. “Blue-white.” It is mostly an accident we have spent a thousand years perfecting. The colour is not painted on; it is what the iron in the glaze does when the fire starves it of oxygen.</p>
-      <p style={{ ...pBody, margin: 0 }}>We do not make the colour. We make the conditions, and the fire decides.</p>
+      <p style={pAnswer}>Qingbai. “Blue-white.” It is mostly an accident we have spent a thousand years perfecting. The colour is not painted on; it is what the iron in the glaze does when the fire starves it of oxygen.</p>
+      <p style={{ ...pAnswer, margin: 0 }}>We do not make the colour. We make the conditions, and the fire decides.</p>
     </>
   )),
   qa('That sounds like a loss of control.', (
-    <p style={{ ...pBody, margin: 0 }}>It is. The kiln is the last and most important member of the workshop, and it does not take instruction. I load three hundred pieces and I lose some every firing. You learn to give the fire its share without resentment, what survives is better for the danger.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>It is. The kiln is the last and most important member of the workshop, and it does not take instruction. I load three hundred pieces and I lose some every firing. You learn to give the fire its share without resentment, what survives is better for the danger.</p>
   )),
   qa('Do you remember your first good piece?', (
-    <p style={{ ...pBody, margin: 0 }}>I remember my first hundred bad ones. The good piece only came because of them. There is no shortcut through the bad bowls, every one is teaching your hands a sentence they will need later.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>I remember my first hundred bad ones. The good piece only came because of them. There is no shortcut through the bad bowls, every one is teaching your hands a sentence they will need later.</p>
   )),
   qa('How long until a potter is truly skilled?', (
-    <p style={{ ...pBody, margin: 0 }}><span style={{ color: C.dim, fontStyle: 'italic' }}>(she smiles)</span> Ask me when I get there. My grandmother worked sixty years and called herself a student. I am only forty-three. I have barely been introduced to the clay.</p>
+    <p style={{ ...pAnswer, margin: 0 }}><span style={{ color: C.dim, fontStyle: 'italic' }}>(she smiles)</span> Ask me when I get there. My grandmother worked sixty years and called herself a student. I am only forty-three. I have barely been introduced to the clay.</p>
   )),
 ];
 
 const movementIII = [
   qa('Does the cup really change the tea?', (
-    <p style={{ ...pBody, margin: 0 }}>Of course. A thick cup holds heat and rounds a tea; a thin one lets it sing and fade quickly. Porcelain is honest, it adds nothing, hides nothing. That is why it suits green and oolong. The vessel is not a container. It is part of the brewing.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Of course. A thick cup holds heat and rounds a tea; a thin one lets it sing and fade quickly. Porcelain is honest, it adds nothing, hides nothing. That is why it suits green and oolong. The vessel is not a container. It is part of the brewing.</p>
   )),
   qa('What do you want someone to feel, holding your gaiwan?', (
-    <p style={{ ...pBody, margin: 0 }}>That it was made by a person, for a person. The slight unevenness of the rim where my thumb passed. The weight that settles into the palm. A cup should disappear in use, and only be noticed in gratitude. If they forget it is mine, I have done well.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>That it was made by a person, for a person. The slight unevenness of the rim where my thumb passed. The weight that settles into the palm. A cup should disappear in use, and only be noticed in gratitude. If they forget it is mine, I have done well.</p>
   )),
   qa('After a thousand years, what is left to discover?', (
-    <p style={{ ...pBody, margin: 0 }}>Everything. The clay is the same; I am not. Each generation meets the same earth with new hands and finds something the last one missed. That is not a burden, that is the gift. The mountain keeps its secrets long enough for all of us to have a turn.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Everything. The clay is the same; I am not. Each generation meets the same earth with new hands and finds something the last one missed. That is not a burden, that is the gift. The mountain keeps its secrets long enough for all of us to have a turn.</p>
   )),
 ];
-
-const Movement: React.FC<{ numeral: string; label: string; items: { q: string; body: React.ReactNode }[] }> = ({ numeral, label, items }) => (
-  <section style={{ maxWidth: 680, margin: '0 auto', padding: '0 24px' }}>
-    <div data-reveal style={{ display: 'flex', alignItems: 'center', gap: 18, margin: 'clamp(34px,5vw,56px) 0 clamp(30px,4vw,44px)' }}>
-      <span style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 30, color: C.gold, lineHeight: 1 }}>{numeral}</span>
-      <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.22)' }} />
-      <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.dim }}>{label}</span>
-    </div>
-    {items.map((it, i) => (
-      <div key={i} data-reveal style={{ marginBottom: 'clamp(32px,5vw,50px)' }}>
-        <p style={qStyle}>{it.q}</p>
-        {it.body}
-      </div>
-    ))}
-  </section>
-);
-
-const cap: React.CSSProperties = { fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 1.5, color: C.dim, marginTop: 12 };
-const plateLabel: React.CSSProperties = { position: 'absolute', left: 14, bottom: 12, fontFamily: F.mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.gold };
-const briefK: React.CSSProperties = { fontFamily: F.ui, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.dim };
-const briefV: React.CSSProperties = { fontFamily: F.body, fontSize: 15, color: C.ink, textAlign: 'right' };
 
 const EarthWaterFire: React.FC = () => {
   const [accent, setAccent] = useState<string>(ACCENTS[0]);

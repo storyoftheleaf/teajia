@@ -35,6 +35,9 @@
   font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.36em; text-transform: uppercase;
   color: var(--htc-gold-lt);
 }
+/* Nothing beside it: the area has the whole line. */
+.htc-area-wide { width: auto; right: 16px; letter-spacing: 0.24em; }
+input.htc-area-wide { width: calc(100% - 32px); }
 .htc-area::placeholder { color: var(--htc-gold-lt); opacity: 0.75; }
 input.htc-area:focus { outline: none; border-bottom: 1px solid var(--htc-keyline); }
 .htc-other {

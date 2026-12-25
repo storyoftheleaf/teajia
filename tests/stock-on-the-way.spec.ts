@@ -7,11 +7,11 @@ import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventory
 const shelf = MOCK_PRODUCTS.slice(0, 8);
 const noted = (id: string, name: string, quantity: number, state: string) => ({
   id: `proposal:${id}`, purchase: null, receipt: null, attention: [], history: [], source_document: null,
-  arrival_proposal: { id, compass_entry_id: `entry-${id}`, vendor_name: 'Huang Wei', tea_name: name, product_type: 'White', quantity, unit: 'g', purpose: 'working', acquisition_state: state },
+  arrival_proposal: { id, compass_entry_id: `entry-${id}`, vendor_name: 'Hazel Wen', tea_name: name, product_type: 'White', quantity, unit: 'g', purpose: 'working', acquisition_state: state },
 });
 const order = {
   id: 'po', attention: [], history: [], source_document: null,
-  purchase: { id: 'po', vendor_name: 'Lao Zhang', vendor_id: null, status: 'ordered', created_at: '2026-12-01T00:00:00Z', items_json: '[]' },
+  purchase: { id: 'po', vendor_name: 'Lao Cheng', vendor_id: null, status: 'ordered', created_at: '2026-12-01T00:00:00Z', items_json: '[]' },
   receipt: { id: 'po_po', state: 'ordered', source_kind: 'purchase_order', lines: [{ id: 'line', product_id: shelf[1].id, product_name: shelf[1].product_name, expected_quantity: 1071, received_quantity: 0, cancelled_quantity: 0, unit: 'g', intended_purpose: 'working', original_cost_amount: 1140, original_cost_currency: 'Yuan' }] },
 };
 
@@ -68,7 +68,7 @@ test('a supplier\'s head sticks flush under the steps, with no slice of the teas
 });
 
 test('how much to order is typed on the tea itself', async ({ page }) => {
-  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei', priceAmount: 1200, pricePerUnitGrams: 1000, priceCurrency: 'Yuan' }]);
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Hazel Wen', priceAmount: 1200, pricePerUnitGrams: 1000, priceCurrency: 'Yuan' }]);
   const amount = page.getByLabel('How much Silver Tips to order').filter({ visible: true });
   await amount.fill('500');
   await amount.press('Enter');
@@ -81,7 +81,7 @@ test('how much to order is typed on the tea itself', async ({ page }) => {
 });
 
 test('a tea sold by the cake turns grams into cakes and stays with the teas', async ({ page }) => {
-  await openWay(page, [{ id: 'cake', name: 'Old Cake', category: 'tea', form: 'Cake', status: 'want', decision: 'selected', vendorName: 'Huang Wei', priceAmount: 380, pricePerUnitGrams: 357, priceCurrency: 'Yuan' }]);
+  await openWay(page, [{ id: 'cake', name: 'Old Cake', category: 'tea', form: 'Cake', status: 'want', decision: 'selected', vendorName: 'Hazel Wen', priceAmount: 380, pricePerUnitGrams: 357, priceCurrency: 'Yuan' }]);
   const amount = page.getByLabel('How much Old Cake to order').filter({ visible: true });
   await amount.fill('714');
   await amount.press('Enter');
@@ -112,7 +112,7 @@ test('it arrived: fix a weight, untick what did not come, one tap', async ({ pag
 
 test('teas still to order leave All arrived in reach, and cards elsewhere leave this tab a sheet', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('teajia-stock-layout', 'cards'));
-  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei' }]);
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Hazel Wen' }]);
   await expect(page.locator('.tea-wide-grid')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Place the order', exact: true }).filter({ visible: true })).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'All arrived', exact: true }).filter({ visible: true })).toHaveCount(2);
@@ -146,7 +146,7 @@ test('one tap on a tea says it arrived', async ({ page }) => {
 
 test('a tea comes off: what was ordered asks first, what was not does not', async ({ page }) => {
   const turnedDown: string[] = [];
-  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei' }]);
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Hazel Wen' }]);
   await page.route('**/api/curate/receipt-proposals/*/reject', route => { turnedDown.push(route.request().url()); return route.fulfill({ json: {} }); });
   await page.getByRole('button', { name: 'Take Silver Tips off' }).filter({ visible: true }).click();
   await expect(page.getByText('Silver Tips', { exact: true }).filter({ visible: true })).toHaveCount(0);

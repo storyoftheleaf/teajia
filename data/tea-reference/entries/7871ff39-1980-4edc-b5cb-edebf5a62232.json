@@ -44,7 +44,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 2004, the tea has now kept twenty-two years. Taiwan has a long habit of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. There is no agreed number of years that makes an oolong old, but those who name one say ten to thirty, and this tea falls within it."
+        "text": "Made in 2004, the tea has now kept {age 2004} years. Taiwan has a long habit of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. There is no agreed number of years that makes an oolong old, but those who name one say ten to thirty, and this tea has passed the shorter of those."
       }
     ],
     "notice": {
@@ -74,7 +74,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:notice-aged",

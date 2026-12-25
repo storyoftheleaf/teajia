@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:17.591Z",
+  "composedAt": "2026-12-24T04:20:37.056Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,18 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This oolong was grown in [Nantou](nantou:where-it-is), the county in the middle of Taiwan and the only one that does not touch the sea. It holds more than half of the island's tea plantings, and its tea country is [divided by height](nantou:altitude-bands), from low hills to cool, misty gardens above about a thousand metres. The county name alone does not say which of those belts a tea grew in."
+        "label": "The place",
+        "text": "This GABA oolong comes from the mountains of [Nantou](nantou:where-it-is), the one county in Taiwan with no coastline, where about four fifths of the land is hills and peaks. More than half of the island’s tea is [grown here](nantou:why-people-value-it), and height decides a lot about it. Low hills supply the volume, the middle belt is home to roasted oolong, and [high mountain](nantou:altitude-bands) gardens begin at about a thousand metres, where the air turns cool and misty."
       },
       {
         "layer": "type",
-        "text": "The leaf was made as [GABA oolong](gaba:definition), which names a way of making tea, not a plant or a place. The fresh leaf is held for some hours [without oxygen](gaba:making), and Taiwan's method alternates those rounds with rounds in air. With no oxygen, the leaf turns its glutamic acid into GABA and cannot break it down again, so the GABA builds up. After that it is made like any [oolong](oolong:definition): withered and tossed, fixed, rolled and dried. The method was [found in Japan](gaba:history) in 1987, and Taiwan's tea research station adapted it to oolong."
+        "label": "The making",
+        "text": "What makes this tea unusual happens before the ordinary oolong work begins. [GABA](gaba:definition) is short for gamma-aminobutyric acid, an amino acid that tea leaf already holds, and the aim is to finish with much more of it. The fresh leaf is shut away for some hours [without oxygen](gaba:making), under nitrogen or in a vacuum, and in there it turns its glutamic acid into GABA and has no way to break it down again. Taiwan’s makers go back and forth, a round without air and then a round in it, before the leaf is tossed, heated and rolled like any other oolong. Dr Tsushida’s team at Japan’s tea research institute [found the method](gaba:history) in 1987, and Taiwan’s own research station later reworked it to suit oolong."
       },
       {
         "layer": "age",
-        "text": "At two years it is a young tea. In Taiwan's tradition of keeping [old tea](taiwan-oolong:ageing), those who give a figure for when an oolong becomes old put it between ten and thirty years."
+        "label": "The years",
+        "text": "The leaf is from 2024, {age 2024} years ago. Taiwan has a long habit of putting oolong away to become [lao cha, old tea](taiwan-oolong:ageing), and the people who give that a number say somewhere from ten to thirty years, so this one is still young."
       }
     ],
     "notice": {
@@ -37,6 +40,8 @@
       "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -44,6 +49,10 @@
   "claimUses": [
     {
       "claimId": "nantou:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "nantou:why-people-value-it",
       "rev": 1
     },
     {
@@ -59,16 +68,12 @@
       "rev": 2
     },
     {
-      "claimId": "oolong:definition",
-      "rev": 1
-    },
-    {
       "claimId": "gaba:history",
       "rev": 1
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "gaba:common-impressions",
@@ -77,5 +82,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:50.142Z"
+  "approvedAt": "2026-12-24T10:03:27.488Z"
 }

@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
  * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
@@ -49,6 +50,7 @@ import { formalSessionCardColumns, publishedSitRecap, sessionCards, type Session
 import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph } from '../../src/lib/familyContract';
 import { recapPath } from '../../src/lib/publicSitConnections';
 import { teaTableOpen } from '../../src/lib/teaTable';
+import { firstName } from './sitTablePhotos';
 import { withdrawTastingShare } from './tastingWithdrawal';
 import { ownQuestionKeys, questionsOpen, tableQuestionsRead } from './knowThisTea';
 import {
@@ -56,6 +58,8 @@ import {
   type TeaTableItem, type TeaTableKind, type TeaTableManageItem, type TeaTableMine, type TeaTablePage,
   type TeaTableRecap, type TeaTableRecapState, type TeaTableShow, type TeaTableStreamItem, type TeaTableTasting,
 } from '../../src/lib/teaTableContract';
+import { privateJson } from './privateJson';
+import { isPlatformOwner } from './platformOwner';
 
 export type TeaTableEnv = { DB: D1Database; TEA_TABLE_OPEN?: string; KNOW_THIS_TEA_OPEN?: string };
 type Person = { userId: string };
@@ -73,7 +77,6 @@ const MEDIA_PREFIX = 'https://media.teajia.co/';
 const KINDS: readonly TeaTableKind[] = ['recap', 'tasting'];
 
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
-const privateJson = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
 const refuse = (status: number, error: string, code: string) => privateJson({ error, code }, status);
 const notFound = () => refuse(404, 'Not found', 'not_found');
 export const isTeaTableKind = (value: unknown): value is TeaTableKind => typeof value === 'string' && (KINDS as readonly string[]).includes(value);
@@ -95,7 +98,7 @@ const TASTING_ON_TABLE = `
   AND a.status = 'active' AND a.public_enabled = 1`;
 
 /** A recap on the table. Needs e (events) and a (accounts). */
-const RECAP_ELIGIBLE = `e.network_discovery = 1 AND ${publishedSitRecap}`;
+const RECAP_ELIGIBLE = `(e.network_discovery = 1 OR e.recap_posted_at IS NOT NULL) AND ${publishedSitRecap}`;
 const RECAP_ON_TABLE = `
   ${RECAP_ELIGIBLE}
   AND e.tea_table_at IS NOT NULL AND e.tea_table_hidden_at IS NULL`;
@@ -142,7 +145,7 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
         AND (poured.reveal_date IS NULL OR datetime(poured.reveal_date) <= datetime('now')))`);
     binds.push(filter.tea);
   }
-  if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
+  if (filter.ids) { parts.push(`${id} IN ${ID_LIST}`); binds.push(idList(filter.ids)); }
   return parts.map(part => ` AND ${part}`).join('');
 }
 
@@ -266,7 +269,7 @@ function tastingsRead(db: D1Database, filter: Filter): TableRead<TeaTableTasting
   })) };
 }
 
-type RecapRow = SessionCardRow & { id: string; at: string; timezone: string | null };
+type RecapRow = SessionCardRow & { id: string; at: string; timezone: string | null; poster?: string | null };
 
 /** The printed day belongs to the sit. Keep the zone and venue out of the public card. */
 function recapDay(value: string, zone: string | null): string {
@@ -287,12 +290,13 @@ function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
   const binds: unknown[] = [];
   const conditions = where('recap', 'e.tea_table_at', 'e.id', filter, binds);
   const statement = db.prepare(
-    `SELECT e.id, e.tea_table_at AS at, e.timezone, ${formalSessionCardColumns}, a.name AS host
+    `SELECT e.id, e.tea_table_at AS at, e.timezone, ${formalSessionCardColumns}, a.name AS host,
+            CASE WHEN e.recap_posted_at IS NOT NULL THEN (SELECT u.name FROM users u WHERE u.id = e.host_user_id) END AS poster
        FROM events e JOIN accounts a ON a.id = e.account_id
       WHERE ${RECAP_ON_TABLE}${conditions}
       ORDER BY datetime(e.tea_table_at) DESC, e.id DESC LIMIT ?`,
   ).bind(...binds, filter.limit);
-  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & Pick<RecapRow, 'id' | 'at' | 'timezone'>>).map(card => ({
+  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & Pick<RecapRow, 'id' | 'at' | 'timezone' | 'poster'>>).map(card => ({
     kind: 'recap' as const,
     id: card.id,
     at: card.at,
@@ -300,7 +304,8 @@ function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
     title: card.title,
     session_date: card.event_date,
     session_day: recapDay(card.event_date, card.timezone),
-    host: card.host ?? null,
+    // A person's own table is signed by first name, as their thank-you is.
+    host: firstName(card.poster) || card.host || null,
     writing: card.writing,
     teas: card.teas.map(tea => tea.name),
     tea_type: card.teas[0]?.type ?? null,
@@ -400,12 +405,6 @@ export async function teaTablePiece(db: D1Database, kind: TeaTableKind, id: stri
   return (await readByIds(db, [{ kind, id }]))[0];
 }
 
-/** Whether this person is the platform owner, read from the database, never from the token. */
-export async function isTeaTablePlatformOwner(db: D1Database, userId: string): Promise<boolean> {
-  const row = await db.prepare('SELECT platform_role FROM users WHERE id = ?').bind(userId).first<{ platform_role: string | null }>();
-  return row?.platform_role === 'platform_owner';
-}
-
 /**
  * Whether this person hosted this session: credited as its lead host, co-host
  * or guest host through their page, or named as its host directly where the
@@ -501,7 +500,8 @@ export async function setTeaTableRecap(db: D1Database, accountId: string, userId
     ).bind(userId, eventId, accountId, eventId).run();
   } else if (onTable === false) {
     await db.batch([
-      db.prepare('UPDATE events SET tea_table_at = NULL, tea_table_by = NULL WHERE id = ? AND account_id = ?').bind(eventId, accountId),
+      // An evening posted from a table that goes by its link was public for the Tea table alone.
+      db.prepare('UPDATE events SET tea_table_at = NULL, tea_table_by = NULL, recap_posted_at = NULL WHERE id = ? AND account_id = ?').bind(eventId, accountId),
       db.prepare(`DELETE FROM tea_table_holds WHERE item_kind = 'recap' AND item_id = ?
         AND EXISTS (SELECT 1 FROM events WHERE id = ? AND account_id = ?)`).bind(eventId, eventId, accountId),
     ]);
@@ -574,7 +574,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
   const platformOwner = async (request: Request, env: E): Promise<Person | { error: Response }> => {
     const person = await signedIn(request, env);
     if ('error' in person) return person;
-    if (!(await isTeaTablePlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
+    if (!(await isPlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
     return person;
   };
 
@@ -588,7 +588,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     if ('error' in person) return person;
     const event = await env.DB.prepare('SELECT id, account_id FROM events WHERE id = ?').bind(eventId).first<{ id: string; account_id: string }>();
     if (!event) return { error: notFound() };
-    if (await isTeaTablePlatformOwner(env.DB, person.userId)) return { userId: person.userId, accountId: event.account_id };
+    if (await isPlatformOwner(env.DB, person.userId)) return { userId: person.userId, accountId: event.account_id };
     const shop = await deps.requireBundle(request, env, 'gather');
     if ('error' in shop) return shop;
     // A host acts only for sessions of their own shop.

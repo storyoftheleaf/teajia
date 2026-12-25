@@ -52,7 +52,7 @@ export function ratioOf(aspect: string): number {
 }
 /** The editor's three shapes; a filling frame opens on the nearest. */
 const SHAPES = [1, 2 / 3, 3 / 2];
-const QUIET_BUTTON: React.CSSProperties = { fontFamily: 'var(--font-sans)', fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', background: 'transparent', border: 'none', cursor: 'pointer', minHeight: 44 };
+const QUIET_BUTTON: React.CSSProperties = { fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-ui-10)', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'transparent', border: 'none', cursor: 'pointer', minHeight: 44 };
 
 interface Props {
   slot: string;
@@ -79,12 +79,14 @@ interface Props {
   readOnly?: boolean;
   /** Extra classes on the picture itself, such as a hover zoom. */
   imgClassName?: string;
+  /** On the first screen: fetched at once, not when scrolled near. */
+  eager?: boolean;
 }
 
 const EditablePhoto: React.FC<Props> = ({
   slot, alt, label, caption, captionField, aspect = '4/5', fill = false,
   placeholderBg = 'linear-gradient(160deg,var(--tj-read-empty-from),var(--tj-read-plate-to))', placeholder,
-  defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName,
+  defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName, eager = false,
 }) => {
   const { isOwner, editing, previewVisitor, restoring, photos, setPhoto, text, setText, registerFrame, usedImages, setPhotoOpen } = useStoryEditOptional() ?? SHOW_ONLY;
   const liveEdit = !readOnly && isOwner && editing && !previewVisitor && !restoring;
@@ -204,7 +206,7 @@ const EditablePhoto: React.FC<Props> = ({
           <img
             src={photo.url}
             alt={alt}
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
             draggable={false}
             className={imgClassName}
             style={{
@@ -219,7 +221,7 @@ const EditablePhoto: React.FC<Props> = ({
         ) : (placeholder ?? null)}
 
         {label && !liveEdit && (
-          <div style={{ position: 'absolute', left: 14, bottom: 12, fontFamily: 'var(--font-sans)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>
+          <div style={{ position: 'absolute', left: 14, bottom: 12, fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-ui-9)', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>
             {label}
           </div>
         )}
@@ -241,7 +243,7 @@ const EditablePhoto: React.FC<Props> = ({
 
         {/* Owner hint / dropzone label */}
         {liveEdit && !compact && !busy && !uploadError && (
-          <div style={{ position: 'absolute', top: 8, right: 8, fontFamily: 'var(--font-sans)', fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', padding: '4px 8px', borderRadius: 2, pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', top: 8, right: 8, fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-ui-9)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', padding: '4px 8px', borderRadius: 2, pointerEvents: 'none' }}>
             {photo ? (TOUCH ? 'edit below' : 'drop or paste to replace') : (TOUCH ? 'add a photo' : 'drop / paste / pick')}
           </div>
         )}
@@ -267,7 +269,7 @@ const EditablePhoto: React.FC<Props> = ({
         {/* Reuse a photo already used elsewhere on this story */}
         {liveEdit && !photo && usedImages.length > 0 && (
           <button type="button" onClick={() => setShowLibrary((s) => !s)}
-            style={{ position: 'absolute', bottom: 8, left: 8, zIndex: 3, fontFamily: 'var(--font-sans)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)', background: 'rgb(var(--tj-read-bg-rgb) / 0.8)', border: 'none', borderRadius: 2, padding: '4px 8px', cursor: 'pointer' }}>
+            style={{ position: 'absolute', bottom: 8, left: 8, zIndex: 3, fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-ui-9)', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)', background: 'rgb(var(--tj-read-bg-rgb) / 0.8)', border: 'none', borderRadius: 2, padding: '4px 8px', cursor: 'pointer' }}>
             {showLibrary ? 'close' : 'reuse a photo'}
           </button>
         )}

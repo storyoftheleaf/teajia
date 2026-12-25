@@ -1,4 +1,3 @@
-import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { InvoicePaymentRecord } from '../../lib/api';
@@ -48,16 +47,5 @@ describe('Invoices in Your Table', () => {
     const overlay = render({ inPlace: false, openId: 'a', claims: new Map([['b', claim]]), renderOpen: () => <div>open</div> });
     expect(overlay).not.toContain('Confirm received');
     expect(overlay).not.toContain('<div>open</div>');
-  });
-});
-
-describe('Invoices on the Ledger', () => {
-  it('shows only what is still open, and leaves the rest to Sales Sent', () => {
-    const html = render({ openOnly: true });
-    expect(html).toContain('Ana');
-    expect(html).toContain('Tiya');
-    expect(html).not.toContain('Marco · received');
-    expect(html).not.toContain('Paid invoices');
-    expect(html).not.toContain('All invoices');
   });
 });

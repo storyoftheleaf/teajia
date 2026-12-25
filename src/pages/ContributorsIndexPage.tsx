@@ -6,6 +6,7 @@ import { Cover, Dek, GroupHead, PeopleNav, PeopleRoot, SplitName, useReadingProg
 import { coverKicker } from '../components/people/profileFormat';
 import { servesAtPath } from '../components/people/ServesAt';
 import { useContributors } from '../hooks/useContributor';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { PEOPLE_LIST_FAMILY_SHOWN, type PeopleListGroup } from '../lib/familyContract';
 import { mediaUrl } from '../lib/mediaUrl';
 import type { ContributorListItem } from '../types';
@@ -123,7 +124,7 @@ function FamilyRow({ person }: { person: ContributorListItem }) {
 
 export default function ContributorsIndexPage() {
   useHeldTitle('The People of Tea · Teajia');
-  const { data, isLoading } = useContributors();
+  const { data, isLoading, isError, refetch } = useContributors();
   const [everyone, setEveryone] = useState(false);
   const rootRef = useReveals([data?.length, everyone]);
   const progress = useReadingProgress();
@@ -143,7 +144,7 @@ export default function ContributorsIndexPage() {
   return (
     <PeopleRoot rootRef={rootRef} testId="people-directory">
       <PeopleNav eyebrow="People" progress={progress} backTo="/" chevron={false} />
-      <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
+      <article className="relative z-[1] mx-auto w-full max-w-2xl lg:pb-8">
         <header className="px-6 pt-10">
           <h1 className="font-display text-[44px] leading-none text-tea-text md:text-[56px]">
             The People <span className="font-display-italic italic text-tea-readgold">of Tea</span>
@@ -152,7 +153,9 @@ export default function ContributorsIndexPage() {
         </header>
 
         <div className="px-6">
-          {count === 0 ? (
+          {isError && !data ? (
+            <LoadFailed className="mt-10" sentence="The people could not be loaded." onRetry={() => void refetch()} />
+          ) : count === 0 ? (
             <p className="subtitle mt-10 py-16 text-center text-tea-text-sec">The first pages are being set in type. Come back soon.</p>
           ) : (
             <>
@@ -175,7 +178,7 @@ export default function ContributorsIndexPage() {
           )}
         </div>
 
-        <footer data-reveal className="px-6 pb-16 pt-12 text-center">
+        <footer data-reveal className="px-6 pt-12 text-center lg:pb-16">
           <Dek className="text-ui-15">More are invited each season.</Dek>
         </footer>
       </article>

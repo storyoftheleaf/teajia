@@ -1,4 +1,5 @@
 import { useWisdomData } from '../wisdom/reference/wisdomData';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -9,7 +10,7 @@ import { useAppStore } from '../lib/store';
 import type { PublicCollectionResponse, PublicCollectionItem, InventoryItem } from '../types';
 import { authPagePath } from '../lib/authNavigation';
 import {
-  LinkTeaEntry, linkTeaInventoryItem, useLinkTeaWriting,
+  linkTeaInventoryItem,
   type LinkTeaDetailFields, type LinkTeaSource,
 } from '../components/shop/linkTea';
 import { LinkTeaPage } from '../components/shop/LinkTeaPage';
@@ -66,12 +67,6 @@ function getPickerMode(item: PublicCollectionItem): PickerMode {
   return 'loose-leaf';
 }
 
-// Collection prices are quoted in USD; the tag keeps the amount unambiguous.
-const fmtUsd = (n: number) => {
-  const cents = Math.round(n * 100);
-  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
-};
-
 // ── Page shell ───────────────────────────────────────────────────────────────
 
 interface CartHooks {
@@ -83,6 +78,8 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   const { slug = '' } = useParams();
   const [data, setData] = useState<PublicCollectionResponse | null>(null);
   const [status, setStatus] = useState<'loading' | 'ok' | 'notfound' | 'gone' | 'error'>('loading');
+
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,7 +98,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
         else setStatus('error');
       });
     return () => { cancelled = true; };
-  }, [slug]);
+  }, [slug, attempt]);
 
   // View-count: one ping per session per slug.
   useEffect(() => {
@@ -152,7 +149,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   if (status === 'error' || !data) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-6">
-        <p className="text-sm text-tea-error">Something went wrong loading this page.</p>
+        <LoadFailed centred sentence="Could not open this collection just now." onRetry={() => setAttempt(n => n + 1)} />
       </div>
     );
   }

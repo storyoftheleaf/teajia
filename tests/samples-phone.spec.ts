@@ -27,12 +27,12 @@ async function openSamples(page: Page) {
 
 const HOLDINGS = [
   {
-    entry: { id: 'tea-a', name: '1958 Aged Raw', type: 'Sheng Puer', year: 1958, vendor_name: 'Boyuan Tea Shop', vendor_id: 'v1', price_amount: 900, price_currency: 'Yuan', price_per_unit_grams: 357, origin_region: 'Yunnan', form: 'Cake' },
+    entry: { id: 'tea-a', name: '1958 Aged Raw', type: 'Sheng Puer', year: 1958, vendor_name: 'Pinewood Tea Shop', vendor_id: 'v1', price_amount: 900, price_currency: 'Yuan', price_per_unit_grams: 357, origin_region: 'Yunnan', form: 'Cake' },
     stock_grams: 0, sample_grams: 25,
     samples: [{ id: 'portion-a', name: '', grams: 25, status: 'received', compass_entry_id: 'tea-a' }],
   },
   {
-    entry: { id: 'tea-b', name: 'Wild Moonlight', type: 'White', year: 2019, vendor_name: 'Boyuan Tea Shop', vendor_id: 'v1', price_amount: null, price_currency: null },
+    entry: { id: 'tea-b', name: 'Wild Moonlight', type: 'White', year: 2019, vendor_name: 'Pinewood Tea Shop', vendor_id: 'v1', price_amount: null, price_currency: null },
     stock_grams: 0, sample_grams: null,
     samples: [{ id: 'portion-b', name: '', grams: null, status: 'received', compass_entry_id: 'tea-b' }],
   },
@@ -52,7 +52,7 @@ test.describe('Samples on the phone', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await openSamples(page);
     const list = page.getByTestId('samples-phone');
-    await expect(list.getByRole('region', { name: 'Boyuan Tea Shop' })).toContainText('2 samples');
+    await expect(list.getByRole('region', { name: 'Pinewood Tea Shop' })).toContainText('2 samples');
     await expect(list.getByTestId('sample-decide-row').filter({ hasText: '1958 Aged Raw' })).toContainText('900');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     expect(overflow).toBe(false);
@@ -109,7 +109,7 @@ test.describe('Samples on the phone', () => {
     await expect(quote).toHaveAccessibleName(/, (ascending|descending)$/);
     await expect(page.getByTestId('sample-decide-row')).toHaveCount(2);
     const list = page.getByTestId('samples-phone');
-    await expect(list.getByRole('region', { name: 'Boyuan Tea Shop' })).toBeVisible();
+    await expect(list.getByRole('region', { name: 'Pinewood Tea Shop' })).toBeVisible();
     // Grouping lives in View options, the same place it lives for the rest of Stock.
     const groupBy = async (label: string) => {
       await page.getByRole('button', { name: 'View options' }).click();
@@ -217,7 +217,7 @@ test.describe('Samples on the laptop', () => {
     await page.getByTestId('stock-path-words').getByRole('button', { name: /^Samples( \d+)?$/ }).click();
     // One list: no separate "Curate samples" block, and the columns say what a sample holds.
     await expect(page.getByText('Curate samples')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Expand Boyuan Tea Shop', exact: true }).click();
+    await page.getByRole('button', { name: 'Expand Pinewood Tea Shop', exact: true }).click();
     await expect(page.getByRole('columnheader', { name: /Quote/ })).toBeVisible();
     await expect(page.getByRole('columnheader', { name: /Cost\/g/ })).toBeVisible();
     const rows = page.locator('tr[data-sample]');
@@ -254,8 +254,8 @@ test.describe('Deciding on a sample, phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'phone layout only');
 
   const COMPASS = [
-    { id: 'tea-a', name: '1958 Aged Raw', type: 'Sheng Puer', form: 'Cake', year: 1958, vendor_name: 'Boyuan Tea Shop', vendor_id: 'v1', price_amount: 900, price_currency: 'Yuan', price_per_unit_grams: 357, decision: null, tasting: null, status: 'considering', category: 'tea', updated_at: '2026-10-01T00:00:00Z', created_at: '2026-10-01T00:00:00Z' },
-    { id: 'tea-b', name: 'Wild Moonlight', type: 'White', form: 'Loose', year: 2019, vendor_name: 'Boyuan Tea Shop', vendor_id: 'v1', price_amount: 320, price_currency: 'Yuan', price_per_unit_grams: 100, decision: null, tasting: null, status: 'considering', category: 'tea', updated_at: '2026-10-01T00:00:00Z', created_at: '2026-10-01T00:00:00Z' },
+    { id: 'tea-a', name: '1958 Aged Raw', type: 'Sheng Puer', form: 'Cake', year: 1958, vendor_name: 'Pinewood Tea Shop', vendor_id: 'v1', price_amount: 900, price_currency: 'Yuan', price_per_unit_grams: 357, decision: null, tasting: null, status: 'considering', category: 'tea', updated_at: '2026-10-01T00:00:00Z', created_at: '2026-10-01T00:00:00Z' },
+    { id: 'tea-b', name: 'Wild Moonlight', type: 'White', form: 'Loose', year: 2019, vendor_name: 'Pinewood Tea Shop', vendor_id: 'v1', price_amount: 320, price_currency: 'Yuan', price_per_unit_grams: 100, decision: null, tasting: null, status: 'considering', category: 'tea', updated_at: '2026-10-01T00:00:00Z', created_at: '2026-10-01T00:00:00Z' },
   ];
 
   async function setup(page: Page) {
@@ -403,7 +403,7 @@ test.describe('Deciding on a sample, phone', () => {
     await shot(page, 'buying-basket');
     await line.getByRole('radio', { name: 'Boat' }).click();
     await page.getByRole('button', { name: 'Place order' }).click();
-    await expect(page.getByRole('status', { name: 'Orders placed' })).toContainText('Boyuan Tea Shop');
+    await expect(page.getByRole('status', { name: 'Orders placed' })).toContainText('Pinewood Tea Shop');
     expect(created).toHaveLength(1);
     const items = JSON.parse(String(created[0].items_json)) as Array<Record<string, unknown>>;
     // Buying displays seven cakes; Purchase Tracking receives their weight and cost.
@@ -425,7 +425,7 @@ test.describe('Deciding on a sample, phone', () => {
     await setup(page);
     const line = (n: string) => ({ name: n, quantity: 1, pricePerUnit: 900, priceIsPerGram: false, currency: 'Yuan', form: 'Cake', compass_entry_id: 'tea-a' });
     const orders: Array<Record<string, unknown>> = [
-      { id: 'po-1', account_id: 'a', vendor_name: 'Boyuan Tea Shop', items_json: JSON.stringify([line('1958 Aged Raw')]), total_usd: 125, display_currency: 'Yuan', status: 'confirmed', ship_mode: 'air', tracking_number: null, created_at: '2026-10-10', updated_at: '2026-10-10' },
+      { id: 'po-1', account_id: 'a', vendor_name: 'Pinewood Tea Shop', items_json: JSON.stringify([line('1958 Aged Raw')]), total_usd: 125, display_currency: 'Yuan', status: 'confirmed', ship_mode: 'air', tracking_number: null, created_at: '2026-10-10', updated_at: '2026-10-10' },
     ];
     const puts: Array<Record<string, unknown>> = [];
     const accepted: string[] = [];
@@ -442,13 +442,13 @@ test.describe('Deciding on a sample, phone', () => {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(orders) });
     });
     let proposalStatus = 'pending';
-    await page.route('**/api/curate/receipt-proposals*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ pending: [{ id: 'rp-1', compass_entry_id: 'tea-a', product_id: null, product_name: '1958 Aged Raw', purpose: 'working', quantity: 357, unit: 'g', acquisition_kind: 'purchase', created_at: '', tea_name: '1958 Aged Raw', vendor_name: 'Boyuan Tea Shop', status: proposalStatus, idempotency_key: 'k', ledger_id: null }].filter(r => new URL(route.request().url()).searchParams.has('include_closed') || r.status === 'pending') }) }));
+    await page.route('**/api/curate/receipt-proposals*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ pending: [{ id: 'rp-1', compass_entry_id: 'tea-a', product_id: null, product_name: '1958 Aged Raw', purpose: 'working', quantity: 357, unit: 'g', acquisition_kind: 'purchase', created_at: '', tea_name: '1958 Aged Raw', vendor_name: 'Pinewood Tea Shop', status: proposalStatus, idempotency_key: 'k', ledger_id: null }].filter(r => new URL(route.request().url()).searchParams.has('include_closed') || r.status === 'pending') }) }));
     await page.route('**/api/curate/receipt-proposals/*/accept', async route => { accepted.push(route.request().url()); proposalStatus = 'accepted'; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ proposal: { id: 'rp-1' }, product_id: 'p1', ledger_id: 'l1', alreadyAccepted: false }) }); });
 
     await page.reload();
     await openSamples(page);
     await page.getByTestId('in-process-entry').click();
-    const row = page.getByTestId('in-process-order').filter({ hasText: 'Boyuan Tea Shop' });
+    const row = page.getByTestId('in-process-order').filter({ hasText: 'Pinewood Tea Shop' });
     await expect(row).toContainText('air');
     await expect(row).toContainText('1958 Aged Raw · 1 cake');
     await expect(row.locator('[aria-current="step"]')).toHaveText('Placed');
@@ -461,8 +461,8 @@ test.describe('Deciding on a sample, phone', () => {
     await expect(row.locator('[aria-current="step"]')).toHaveText('Sent to supplier');
 
     await row.getByRole('button', { name: 'Paste a tracking number' }).click();
-    await row.getByRole('textbox', { name: 'Tracking number for Boyuan Tea Shop' }).fill('SF 1234 5678 90');
-    await row.getByRole('textbox', { name: 'Tracking number for Boyuan Tea Shop' }).press('Enter');
+    await row.getByRole('textbox', { name: 'Tracking number for Pinewood Tea Shop' }).fill('SF 1234 5678 90');
+    await row.getByRole('textbox', { name: 'Tracking number for Pinewood Tea Shop' }).press('Enter');
     await expect(row).toContainText('SF 1234 5678 90');
     await expect(row.locator('[aria-current="step"]')).toHaveText('Shipped');
     await shot(page, 'in-process-shipped');
@@ -472,7 +472,7 @@ test.describe('Deciding on a sample, phone', () => {
     await expect(page).toHaveURL(/arrival=order/);
     const sheet = page.getByTestId('arrival-review');
     await expect(sheet.getByTestId('arrival-line')).toContainText('1958 Aged Raw');
-    await expect(sheet.getByTestId('arrival-line')).toContainText('Boyuan Tea Shop · 357 g');
+    await expect(sheet.getByTestId('arrival-line')).toContainText('Pinewood Tea Shop · 357 g');
     expect(accepted).toHaveLength(0);
     await sheet.getByRole('button', { name: 'Approve' }).click();
     await expect.poll(() => accepted.length).toBe(1);
@@ -482,14 +482,14 @@ test.describe('Deciding on a sample, phone', () => {
     await shot(page, 'in-process-received');
     await page.getByRole('dialog', { name: 'What came in this order' }).getByRole('button', { name: 'Close' }).click();
     await expect(sheet).toHaveCount(0);
-    await expect(page.getByText('Boyuan Tea Shop: received, each tea on it approved or rejected.')).toBeVisible();
+    await expect(page.getByText('Pinewood Tea Shop: received, each tea on it approved or rejected.')).toBeVisible();
     expect(puts.map(p => p.status ?? p.tracking_number)).toEqual(['sent', 'SF 1234 5678 90', 'shipped', 'received']);
   });
 
   test('In process: overlapping decisions finish once and a failed order update retries only the order', async ({ page }) => {
     await setup(page);
     const order = {
-      id: 'po-1', vendor_name: 'Boyuan Tea Shop', status: 'shipped',
+      id: 'po-1', vendor_name: 'Pinewood Tea Shop', status: 'shipped',
       items_json: JSON.stringify(COMPASS.map(tea => ({ name: tea.name, compass_entry_id: tea.id }))),
     };
     const receipts = COMPASS.map(tea => ({
@@ -539,7 +539,7 @@ test.describe('Deciding on a sample, phone', () => {
     releaseFirst();
     await expect(first).toContainText('In Stock');
     await expect(sheet.getByRole('alert')).toContainText('Receive the matched purchase receipt first');
-    await expect(page.getByText(/Boyuan Tea Shop: received/)).toHaveCount(0);
+    await expect(page.getByText(/Pinewood Tea Shop: received/)).toHaveCount(0);
     await expect(row).toHaveCount(1);
     await shot(page, 'in-process-retry');
     await sheet.getByRole('button', { name: 'Retry order update' }).click();

@@ -25,7 +25,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "New Rainbow is a [raw pu’er](sheng:identity) from Yunnan, kept as loose leaf rather than pressed. It begins as leaf from the province’s large-leaf trees, picked and withered, then fried in a wok to [kill the green](sheng:making) and dried in the sun. The leaf is never hot-air dried, and that is the point: some of its own activity survives the wok, which is what lets the tea go on changing. What comes out is [maocha](sheng:processing), the rough tea that is either sold loose, as this one is, or pressed."
+        "text": "New Rainbow is a [raw pu’er](sheng:identity) from Yunnan, kept as loose leaf rather than pressed. It begins as leaf from the province’s large-leaf trees, picked and withered, then fried in a wok to [kill the green](sheng:making) and dried in the sun. The leaf is never hot-air dried, and that is the point: some of its own activity survives the wok, which is part of what lets the tea go on changing. What comes out is [maocha](sheng:processing), the rough tea that is either sold loose, as this one is, or pressed."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

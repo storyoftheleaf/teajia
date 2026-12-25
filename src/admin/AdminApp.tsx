@@ -62,6 +62,7 @@ import { UndoKey } from '../components/shared/UndoKey';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
+const ShelfWalkView = lazyPreload(() => import('./components/inventory/walk/ShelfWalkView').then((m) => ({ default: m.ShelfWalkView })), ViewFallback);
 const YourWordsView = lazyPreload(() => import('./components/words/YourWordsView').then((m) => ({ default: m.YourWordsView })), ViewFallback);
 const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })), ViewFallback);
 const PlatformAdminView = lazyPreload(() => import('./views/PlatformAdminView').then((m) => ({ default: m.PlatformAdminView })));
@@ -75,7 +76,6 @@ const CustomerNotesView = lazyPreload(() => import('./views/CustomerNotesView'))
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../wisdom/reference/previewMode';
 const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })), ViewFallback);
 const EventDetail = lazyPreload(() => import('./components/EventDetail').then((m) => ({ default: m.EventDetail })));
-const TastingEventsList = lazyPreload(() => import('./components/tasting/TastingEventsList').then((m) => ({ default: m.TastingEventsList })));
 const TastingEventForm = lazyPreload(() => import('./components/tasting/TastingEventForm').then((m) => ({ default: m.TastingEventForm })));
 const TastingControlRoom = lazyPreload(() => import('./components/tasting/TastingControlRoom').then((m) => ({ default: m.TastingControlRoom })));
 const VenueManager = lazyPreload(() => import('./components/VenueManager').then((m) => ({ default: m.VenueManager })));
@@ -192,10 +192,10 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 // Start loading a room when someone reaches for its link (routePreload.ts).
 // An idle browser can still have a busy connection loading the current room.
 const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
-  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/capture', DraftsView],
+  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/stock/walk', ShelfWalkView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
   ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
-  ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
+  ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
   ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
   ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
   ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView],
@@ -566,7 +566,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventsManager /></AdminPage></ProtectedRoute>} />
               <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventDetail /></AdminPage></ProtectedRoute>} />
               {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><SessionCardPage /></AdminPage></ProtectedRoute>} />}
-              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventsList /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events" element={<Navigate to={carryQuery("/admin/events", location.search)} replace />} />
               <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventForm /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
@@ -611,6 +611,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                 </ProtectedRoute>
               } />
               <Route path="stock/words" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><YourWordsView key={JSON.stringify([scopeAccount, scopeUser])} /></AdminPage></ProtectedRoute>} />
+              {/* The shelf walk: say how much there is of each tea and take its photo in one go. */}
+              <Route path="stock/walk" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><ShelfWalkView key={JSON.stringify([scopeAccount, scopeUser])} /></AdminPage></ProtectedRoute>} />
               <Route path="inventory" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
               <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></AdminPage></ProtectedRoute>} />
               {/* Today folded into Your Table (Adrian, 2026-12-02). */}

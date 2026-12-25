@@ -15,6 +15,7 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { LoadFailed } from '../../components/shared/LoadFailed';
+import { ReadContentsOutline } from '../../components/shared/sectionOutlines';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
@@ -22,7 +23,7 @@ import { api } from '../../lib/api';
 import { hostArticlesOpen } from '../../lib/hostArticles';
 import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
-  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH, ProgressTrack,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH,
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
@@ -144,7 +145,7 @@ const IndexRow: React.FC<{ item: IndexItem; draft?: boolean }> = ({ item, draft 
           {item.rubric}
         </span>
         {draft && (
-          <span style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '1px 5px', whiteSpace: 'nowrap' }}>
+          <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-8)', letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '1px 5px', whiteSpace: 'nowrap' }}>
             Draft
           </span>
         )}
@@ -210,7 +211,7 @@ const LeadCover: React.FC = () => {
         <img
           src="/read/porcelain-and-tea/gold-mended-bowl.jpg"
           alt="A dark tea bowl mended with gold, alone on a pale ground"
-          loading="lazy"
+          loading="eager"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 88%', transform: hovered ? 'scale(1.02)' : 'none', transition: 'transform 600ms cubic-bezier(0.22,0.61,0.36,1)' }}
         />
       </div>
@@ -265,7 +266,7 @@ const SecondaryCover: React.FC<{
       </svg>
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.86), transparent 64%)' }} />
       <div style={{ position: 'relative', padding: '16px 18px' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 7 }}>
+        <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-8)', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 7 }}>
           {kicker}
         </div>
         <div style={{ fontFamily: F.display, fontSize: 25, lineHeight: 1, color: 'var(--tj-read-cream)' }}>
@@ -281,7 +282,7 @@ const DraftCard: React.FC<{ label: string; title: string; dek: string }> = ({ la
   <div style={{ position: 'relative', border: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.35)', padding: 22, opacity: 0.78, overflow: 'hidden' }}>
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(135deg, rgb(var(--tj-read-gold-rgb) / 0.05) 0 7px, transparent 7px 14px)' }} />
     <div style={{ position: 'relative' }}>
-      <div style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
+      <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-8)', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
         {label}
       </div>
       <div style={{ fontFamily: F.display, fontSize: 23, lineHeight: 1.05, color: 'var(--tj-read-taupe)', marginBottom: 8 }}>
@@ -402,6 +403,11 @@ const ReadIndex: React.FC = () => {
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
             ))}
+            {!ready && !settled && !checking && (
+              <div className="outline-in" role="status" aria-busy="true" aria-label="Loading stories">
+                <ReadContentsOutline />
+              </div>
+            )}
             {!isAdmin && !checking && settled && !verified && (
               retrying ? <p role="status" className="text-ui-14 text-tea-text-sec">Loading stories…</p>
                 : <LoadFailed sentence="The stories could not be loaded." onRetry={retryContents} />

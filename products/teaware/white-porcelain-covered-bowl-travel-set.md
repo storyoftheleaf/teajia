@@ -6,8 +6,6 @@ material: "White porcelain"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "136 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A gaiwan-based travel set.

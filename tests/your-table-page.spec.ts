@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { primaryNav } from './helpers/navigation';
 
@@ -25,20 +25,19 @@ const MEMBERSHIPS = [
   { account_id: 'acct-second', account_name: 'Second Table', role: 'member', slug: 'second-table', bundles: [] },
 ];
 
-const token = fakeJWT({
-  sub: 'reader', email: 'reader@example.test', name: 'Mei Reader', role: 'member',
-  exp: Math.floor(Date.now() / 1000) + 86_400,
-  active_account_id: 'acct-home',
-  memberships: MEMBERSHIPS,
-});
-
 type State = {
   shares: Record<string, 'private' | 'page' | 'offered'>;
   shareWrites: Array<{ productId: string; share_state: string }>;
   shareReads: number;
 };
 
-async function prepare(page: Page, size: { width: number; height: number }, { signedIn = true } = {}) {
+async function prepare(page: Page, size: { width: number; height: number }, { signedIn = true, name = 'Mei Reader', memberships = MEMBERSHIPS } = {}) {
+  const token = fakeJWT({
+    sub: 'reader', email: 'reader@example.test', name, role: 'member',
+    exp: Math.floor(Date.now() / 1000) + 86_400,
+    active_account_id: 'acct-home',
+    memberships,
+  });
   await page.setViewportSize({ width: size.width, height: size.height });
   const state: State = { shares: { 'tea-shared': 'page' }, shareWrites: [], shareReads: 0 };
   if (signedIn) {
@@ -58,14 +57,14 @@ async function prepare(page: Page, size: { width: number; height: number }, { si
         } }));
         sessionStorage.setItem('your-table-seeded', '1');
       }
-    }, { value: token, memberships: MEMBERSHIPS });
+    }, { value: token, memberships });
   }
   await page.route('**/api/**', async route => {
     const request = route.request();
     const { pathname } = new URL(request.url());
     const method = request.method();
     if (pathname === '/api/auth/refresh') return route.fulfill({ json: { token } });
-    if (pathname === '/api/auth/me') return route.fulfill({ json: { id: 'reader', email: 'reader@example.test', name: 'Mei Reader', role: 'member' } });
+    if (pathname === '/api/auth/me') return route.fulfill({ json: { id: 'reader', email: 'reader@example.test', name, role: 'member' } });
     if (pathname === '/api/family/tasting-shares') {
       state.shareReads += 1;
       if (!pageOpen) return route.fulfill({ status: 404, json: { error: 'Not found' } });
@@ -191,6 +190,232 @@ test.describe('Your Table as a page, open', () => {
       await noSideScroll(page);
     });
   }
+
+  test('Your Table keeps the member and orders identifiable on a small phone and on desktop', async ({ page }) => {
+    const name = 'Mei Reader with a very long family name';
+    await prepare(page, { width: 320, height: 640 }, { name });
+    await page.route('**/api/me/hosting', route => route.fulfill({ json: { doors: ['request'] } }));
+    const numbers = ['TJ-00011', 'L5-GUEST-2', 'L5-GUEST-3', 'L5-GUEST-4'];
+    const orders = ['TJ-00012', 'HOLD-ENDED', ...numbers, 'REPORTED'].map((invoice_number, i) => ({
+      id: String(i), invoice_number, created_at: '2026-12-18', line_items_count: 1, currency: 'USD', total_amount_usd: 50,
+      payment: invoice_number === 'HOLD-ENDED' ? { hold_expired: true } : invoice_number === 'REPORTED' ? { claims_pending: 1 }
+        : invoice_number === 'TJ-00011' ? { outstanding_usd: 30 } : null,
+      journey: invoice_number === 'TJ-00011' ? { stage: 'part_paid', label: 'Part paid' }
+        : i ? { stage: 'awaiting_payment', label: 'Awaiting payment' } : { stage: 'paid', label: 'Paid in full' },
+    }));
+    await page.route('**/api/me/orders', route => route.fulfill({ json: { orders } }));
+    await page.goto('/account');
+    const ledger = page.getByTestId('your-table-ledger');
+    await expect(ledger.getByTestId('ledger-lead')).toHaveText('four orders are waiting for your payment.');
+    const asks = ledger.getByTestId('ledger-ask-pay');
+    await expect(asks).toHaveCount(numbers.length);
+    await expect(ledger.getByText('Stock hold expired', { exact: true })).toBeVisible();
+    await expect(asks.first()).toContainText('Part paid');
+    await expect(asks.first()).toContainText('Total $50.00');
+    const doors = ledger.getByRole('navigation', { name: 'Add to your table' }).locator('a, button');
+    await expect(doors).toHaveCount(4);
+
+    for (const size of [{ width: 320, height: 640 }, ...SIZES]) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.evaluate(() => document.fonts.ready);
+      const avatar = (await ledger.getByRole('button', { name: 'Edit your photo' }).boundingBox())!;
+      const label = (await ledger.getByText(name).boundingBox())!;
+      expect(avatar.x + avatar.width).toBeLessThan(label.x);
+      expect(Math.abs(avatar.y + avatar.height / 2 - label.y - label.height / 2)).toBeLessThan(1);
+      const tops = await doors.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+      expect(tops[0]).toBe(tops[1]);
+      expect(tops[2]).toBe(tops[3]);
+      if (size.width >= 390) expect(tops[0]).toBe(tops[3]);
+      const total = asks.first().getByText('Total $50.00', { exact: true });
+      await expect(total).toBeVisible();
+      expect(await total.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      for (const [i, number] of numbers.entries()) {
+        const title = asks.nth(i).getByText(number, { exact: false });
+        await expect(title).toBeVisible();
+        expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+      await noSideScroll(page);
+    }
+  });
+
+  test('a question about a tea is answered in place, by a tap or in the owner\'s own words', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.route('**/api/me/questions/q1/answer', route => {
+      asked.answer = (route.request().postDataJSON() as { answer: string }).answer;
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: 'Answer: Xiniu Tang Gushu' }).click();
+    await row.getByRole('button', { name: '帕沙 Pasha' }).click();
+    await expect(row).toContainText('You said: 帕沙 Pasha');
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    const own = row.getByRole('textbox');
+    await expect(own).toHaveValue('');
+    await own.fill('The wrapper is gone');
+    await row.getByRole('button', { name: 'Save' }).click();
+    await expect(row).toContainText('You said: The wrapper is gone');
+
+    // Change should let the owner correct a saved sentence without retyping it.
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.reload();
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue('The wrapper is gone');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
+    const sentence = 'The wrapper is gone. The date on the paper inside the cake is 2008.';
+    await own.fill(sentence);
+    await own.press('Enter');
+    await expect(row).toContainText(sentence);
+    await row.getByRole('button', { name: 'Change: Xiniu Tang Gushu' }).click();
+    await expect(own).toHaveValue(sentence);
+    expect(await own.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await own.clear();
+    await expect(own).toHaveValue('');
+    await expect(row.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('a late answer keeps the other draft open and a failed answer can be retried after Back', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    const first = {
+      id: 'q1', about: 'Xiniu Tang Gushu', question: 'Does the wrapper say Pasha or Yiwu?', why: null,
+      options: ['帕沙 Pasha', '易武 Yiwu'], answer: null as string | null, photo: null,
+    };
+    const second = { ...first, id: 'q2', about: 'Quiet Oolong', question: 'Is the wrapper still there?', options: [] };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [first, second] } }));
+    const saves: Route[] = [];
+    await page.route('**/api/me/questions/q1/answer', route => { saves.push(route); });
+    await page.goto('/account');
+    const rows = page.getByTestId('ledger-ask-question');
+    const one = rows.filter({ hasText: first.about });
+    const two = rows.filter({ hasText: second.about });
+    await one.getByRole('button', { name: /^Answer:/ }).click();
+    await one.getByRole('textbox').fill('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(1);
+    await two.getByRole('button', { name: /^Answer:/ }).click();
+    await two.getByRole('textbox').fill('Still on the cake');
+    await saves[0].fulfill({ status: 503, json: { error: 'Unavailable' } });
+
+    await page.goBack();
+    await expect(one.getByRole('alert')).toBeVisible();
+    await expect(one.getByRole('textbox')).toHaveValue('The wrapper is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(2);
+    await page.goForward();
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    first.answer = saves[1].request().postDataJSON().answer;
+    await saves[1].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The wrapper is gone');
+    await expect(page).toHaveURL(/question=q2$/);
+    await expect(two.getByRole('textbox')).toHaveValue('Still on the cake');
+    await page.goBack();
+    await one.getByRole('textbox').fill('The label is gone');
+    await one.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => saves.length).toBe(3);
+    await one.getByRole('textbox').fill('Only the label is gone');
+    first.answer = saves[2].request().postDataJSON().answer;
+    await saves[2].fulfill({ json: { ok: true } });
+    await expect(one).toContainText('You said: The label is gone');
+    await expect(one.getByRole('textbox')).toHaveValue('Only the label is gone');
+    await expect(one.getByRole('button', { name: 'Save' })).toBeEnabled();
+  });
+
+  test('long wrapper codes and full-length options stay inside a narrow question', async ({ page }) => {
+    await prepare(page, { width: 320, height: 780 });
+    const asked = {
+      id: 'q1', about: 'Xiniu Tang Gushu · Spring 2008', question: 'Does the wrapper say ' + 'XiniuTangGushu'.repeat(3) + '?',
+      why: 'Compare the label with ' + 'XiniuTangGushu'.repeat(4), options: ['帕沙易武'.repeat(6)], answer: null, photo: null,
+    };
+    await page.route('**/api/me/needs-you', route => route.fulfill({ json: { waiting: 0, questions: [asked] } }));
+    await page.goto('/account');
+    const row = page.getByTestId('ledger-ask-question');
+    await row.getByRole('button', { name: /^Answer:/ }).click();
+    await expect(row.getByRole('button', { name: asked.options[0] })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // The year distinguishes two lots. An owner must see it before choosing an answer.
+    const name = row.getByText(asked.about, { exact: true });
+    await expect(name).toBeVisible();
+    expect(await name.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await row.locator('form, form p, form button').evaluateAll(elements =>
+      elements.every(element => element.scrollWidth <= element.clientWidth))).toBe(true);
+    await noSideScroll(page);
+  });
+
+  test('the table switcher keeps every typed character and restores locations on clear', async ({ page }) => {
+    await prepare(page, SIZES[0]);
+    await page.goto('/account/tea-houses');
+    const search = page.getByPlaceholder(/search locations/i);
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    await expect(second).toBeVisible();
+    const history = await page.evaluate(() => window.history.length);
+    await search.pressSequentially('Second Table');
+    await expect(search).toHaveValue('Second Table');
+    await expect(page).toHaveURL(url => url.searchParams.get('q') === 'Second Table');
+    await expect(second).toBeVisible();
+
+    await search.pressSequentially(' missing');
+    await expect(page.getByText('No locations match "Second Table missing"')).toBeVisible();
+    await expect(second).toHaveCount(0);
+    await search.clear();
+    await expect(page).toHaveURL(url => !url.searchParams.has('q'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await expect(second).toBeVisible();
+    expect(await page.evaluate(() => window.history.length)).toBe(history);
+    await noSideScroll(page);
+  });
+
+  test('the table switcher shows each location once and keeps long names inside the button', async ({ page, browserName }) => {
+    const longName = 'SnowMountain'.repeat(6);
+    const longPlace = 'Highlands'.repeat(7).toLowerCase();
+    const memberships = [
+      ...MEMBERSHIPS,
+      { ...MEMBERSHIPS[1], account_id: 'third', account_name: longName, role: 'staff', slug: 'tokyo' },
+      { ...MEMBERSHIPS[1], account_id: 'fourth', account_name: 'Hilltop', role: 'viewer', slug: longPlace },
+    ];
+    await prepare(page, SIZES[0], { memberships });
+    await page.goto('/account/tea-houses');
+    const second = page.getByRole('button', { name: /^Second Table/ });
+    const third = page.getByRole('button', { name: new RegExp('^' + longName) });
+    const fourth = page.getByRole('button', { name: /^Hilltop/ });
+    await expect(second).toHaveAccessibleName(/^Second Table member USD$/i);
+    await expect(third).toHaveAccessibleName(new RegExp('^' + longName + ' staff Japan · JPY$', 'i'));
+    await expect(fourth).toHaveAccessibleName(new RegExp('^Hilltop ' + longPlace + ' · USD$', 'i'));
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const narrow = { width: 320, height: 640 };
+    for (const size of [narrow, ...SIZES, { ...narrow, fallback: true }]) {
+      // Check a wide system font as well. Even the site font has different widths on Linux.
+      if ('fallback' in size) {
+        await page.addStyleTag({ content: '[data-testid="your-table-page"] button span { font-family: Verdana, system-ui, sans-serif !important; }' });
+      }
+      await page.setViewportSize(size);
+      await page.getByPlaceholder(/search locations/i).press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect(second).toBeFocused();
+      const name = (await second.getByText('Second Table', { exact: true }).boundingBox())!;
+      const role = (await second.getByText('member', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - role.y - role.height / 2)).toBeLessThan(1);
+      const currency = (await second.getByText('USD', { exact: true }).boundingBox())!;
+      expect(Math.abs(name.y + name.height / 2 - currency.y - currency.height / 2)).toBeLessThan(1);
+      for (const button of [second, third, fourth]) {
+        expect(await button.evaluate(row => row.scrollWidth <= row.clientWidth)).toBe(true);
+      }
+      await noSideScroll(page);
+    }
+  });
+
+  test('the switcher does not report a failed search before a member has more tables', async ({ page }) => {
+    await prepare(page, SIZES[0], { memberships: [] });
+    await page.goto('/account/tea-houses');
+    await expect(page.getByText('Current', { exact: true })).toBeVisible();
+    await expect(page.getByText(/No locations match|All Locations \(0\)/)).toHaveCount(0);
+    await expect(page.getByPlaceholder(/search locations/i)).toHaveCount(0);
+  });
 
   test('signed out, /account is the reader view as a page', async ({ page }) => {
     await prepare(page, SIZES[0], { signedIn: false });

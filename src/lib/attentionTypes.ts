@@ -37,6 +37,8 @@ export interface AttentionItem {
   teas?: string[];
   /** Unpriced only: a line has no price (else it is a converted request still a draft). */
   no_price?: boolean;
+  /** Unpriced only: shipping is quoted before payment, so the order is accepted beside its quote, on the order itself. */
+  needs_quote?: boolean;
   /** Unsent only: the order's stock has been taken, so it can be marked sent. */
   stock_taken?: boolean;
   /** Request only: what they wrote with it. */

@@ -6,8 +6,6 @@ material: "Stainless steel"
 teawareCategory: pot
 grams: 2
 stock: 2
-cost: "98 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

@@ -6,8 +6,6 @@ material: "Red clay"
 teawareCategory: accessory
 grams: 1
 stock: 1
-cost: "127.9 Yuan"
-vendor: "Bali Cargo"
 ---
 
 A traditional Chaozhou red clay charcoal stove (炭炉).

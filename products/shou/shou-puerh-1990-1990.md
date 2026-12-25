@@ -7,8 +7,6 @@ year: 1990
 origin: "Yunnan, China"
 grams: Unknown
 stock: Unknown
-cost: "3000 NT"
-vendor: "Taiwan Direct"
 tastingNotes:
   - "clean aged earth"
   - "dried fruit"

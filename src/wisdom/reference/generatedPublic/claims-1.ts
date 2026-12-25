@@ -81,6 +81,303 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "aged-oolong:definition",
+    "pageId": "aged-oolong",
+    "sectionKey": "definition",
+    "label": "Two kinds of old oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶",
+        "pinyin": "lao cha",
+        "gloss": "old tea"
+      },
+      {
+        "original": "陈年",
+        "pinyin": "chen nian",
+        "gloss": "of many years"
+      }
+    ],
+    "rev": 1,
+    "scope": "oolong kept for years",
+    "text": "Old oolong covers two quite different things: tea laid down with care for decades, and tea that was simply forgotten in a cupboard. A thorough first roast leaves only about 2% water in the leaf, against 5% or more in a green, lightly roasted one, and that dryness is what lets the leaf change slowly and evenly. Traders may call an oolong aged after six years, while some drinkers keep the word for tea of about thirty.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:re-roast",
+    "pageId": "aged-oolong",
+    "sectionKey": "re-roast",
+    "label": "The argument over roasting again",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "practice",
+    "text": "People who age oolong divide on one point. Many roast the tea again every so often to drive out the moisture it has taken in, some every few years and some several times a year. Others never do. They find that repeated roasts, often by different hands, leave old tea tasting more of roast than of age.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:smell-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "smell-why",
+    "label": "Why it smells different",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "five old oolong preparations",
+    "text": "In 2011 chemists compared the scent compounds of fresh and old oolong. Long chain alcohols and acids seemed to break apart, while shorter acids, their amides and many compounds containing nitrogen appeared. Four of these turned up in every one of five old oolongs, among them N-ethylsuccinimide and two pyrroles, and the five teas shared one overall pattern. Oolong stored for more than ten years without drying did not match it, and neither did tea given a short, cooler bake. So this scent belongs to old oolong that was dried again as it aged. Years alone did not produce it.",
+    "sourceIds": [
+      "kuo-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:taste-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "taste-why",
+    "label": "What the years take and leave",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "unbaked storage study and a review",
+    "text": "A 2021 study compared Shui Xian oolongs from one garden, stored for 1, 3, 7, 14 and 25 years and never baked again. Most of the simple catechins, the flavonols and the amino acids declined, while most organic and fatty acids rose. The gallated catechins, gallic acid and caffeine barely moved. The authors single out about seven years as a turning point and say that keeping a tea longer does not go on improving it for ever. A 2026 review of aged teas, heavily baked oolong among them, comes to much the same view: flavour does not climb in a straight line with the years, but has a window.",
+    "sourceIds": [
+      "liu-2026",
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ailao-mountain:forest-why",
+    "pageId": "ailao-mountain",
+    "sectionKey": "forest-why",
+    "label": "What the wild trees carry",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two studies of the Qianjiazhai forest.",
+    "text": "A 2023 study read DNA markers in 86 wild trees at four heights from 2,050 to 2,500 metres. It found high diversity for the species, with 87 percent of the variation inside each group of trees and little between heights, a sign that pollen and seed still move freely up and down the slope. A 2025 laser survey of seven forest plots found that the tea trees made up at least a fifth of the trees in each plot and in one plot half. Thin trunks far outnumbered thick ones, the pattern of a forest that keeps renewing itself. So this is a living, breeding population and not a few survivors.",
+    "sourceIds": [
+      "qianjiazhai-laser-scan-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ailao-mountain:history",
+    "pageId": "ailao-mountain",
+    "sectionKey": "history",
+    "label": "Yinsheng, an old tea name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蛮书",
+        "pinyin": "Mán Shū",
+        "gloss": "Book on Barbarians, by Fan Chuo"
+      },
+      {
+        "original": "银生城",
+        "pinyin": "Yínshēng chéng",
+        "gloss": "Yinsheng city"
+      },
+      {
+        "original": "南诏",
+        "pinyin": "Nánzhào",
+        "gloss": "Nanzhao kingdom"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Tang account of tea near Yinsheng.",
+    "text": "A Tang account of 862, the Book on Barbarians, says that tea came from the mountains beyond Yinsheng city, was picked from scattered trees without processing, and was cooked with pepper, ginger and cassia. Yinsheng is placed at today's Jingdong County. It is one of the early written traces of tea in Yunnan, and it speaks of the mountains beyond the city, not of any one garden.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ailao-mountain:people",
+    "pageId": "ailao-mountain",
+    "sectionKey": "people",
+    "label": "Terraces and new shade",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彝族",
+        "pinyin": "Yízú",
+        "gloss": "Yi people"
+      },
+      {
+        "original": "哈尼族",
+        "pinyin": "Hānízú",
+        "gloss": "Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "People and tea gardens of Jingdong and Qianjia Village.",
+    "text": "Yi people make up nearly half of Jingdong's population, and mountain customs there include sacred mountains and closing hills to cutting. Around Qianjia Village the lower slopes were once covered with the terraced fields of the Yi and Hani, many later given over to maize, tobacco and walnuts. Tea terraces there are now winning back their variety, with shade trees, wider spacing and crops on the forest floor.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p81",
+      "jingdong-market-plants-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ailao-mountain:where",
+    "pageId": "ailao-mountain",
+    "sectionKey": "where",
+    "label": "Where the Ailao range lies",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "哀牢山",
+        "pinyin": "Āiláo Shān",
+        "gloss": "Ailao Mountains"
+      },
+      {
+        "original": "景东",
+        "pinyin": "Jǐngdōng",
+        "gloss": "Jingdong County"
+      },
+      {
+        "original": "镇沅",
+        "pinyin": "Zhènyuán",
+        "gloss": "Zhenyuan County"
+      },
+      {
+        "original": "千家寨",
+        "pinyin": "Qiānjiāzhài",
+        "gloss": "Qianjiazhai, Thousand Families Stockade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The range and its tea counties.",
+    "text": "The Ailao Mountains run north-west to south-east across central Yunnan for about 500 kilometres, with a main peak of 3,166 metres. Pu'er lies to their west, Chuxiong and Yuxi to their east. Jingdong County sits between this range and the Wuliang Mountains. The old wild tea forest of Qianjiazhai is on the Ailao side, in Zhenyuan County.",
+    "sourceIds": [
+      "enwiki-ailao-mountains-2026",
+      "jingdong-market-plants-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ailao-mountain:wild-forest",
+    "pageId": "ailao-mountain",
+    "sectionKey": "wild-forest",
+    "label": "The wild tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "Dàlǐ chá",
+        "gloss": "Dali tea, Camellia taliensis"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Qianjiazhai forest and its wild tea species.",
+    "text": "The old trees at Qianjiazhai are Camellia taliensis, a wild relative of the tea plant and not the Camellia sinensis of ordinary tea. They are the dominant plants of the reserve, growing mainly between 2,000 and 2,500 metres, and are put at mostly about 1,000 years old. The forest is cool and wet, 10 to 12 degrees Celsius on average, with more than 1,500 millimetres of rain.",
+    "sourceIds": [
+      "qianjiazhai-laser-scan-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "alishan:cultivars",
     "pageId": "alishan",
     "sectionKey": "cultivars",
@@ -143,7 +440,7 @@ export const PART: readonly PublicClaim[] = [
     "sectionKey": "sub-areas",
     "label": "Townships and sub-areas",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
@@ -172,10 +469,12 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Shizhuo, a sub-area"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-    "text": "The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-    "sourceIds": [],
+    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
     "reviewState": "approved"
   },
   {
@@ -519,9 +818,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Tangjiaguan, old tea trading town"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
-    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went north and north-west by road and river to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
+    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went by river and road to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -635,328 +934,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
     "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:known-for",
-    "pageId": "anhui",
-    "sectionKey": "known-for",
-    "label": "What Anhui is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山毛峰",
-        "pinyin": "Huángshān Máofēng",
-        "gloss": "Huangshan Maofeng"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "Tàipíng Hóukuí",
-        "gloss": "Taiping Houkui"
-      },
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lù'ān Guāpiàn",
-        "gloss": "Lu'an Guapian, melon seed"
-      },
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén Hóngchá",
-        "gloss": "Keemun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhui's best-known teas by type; not a ranking",
-    "text": "Anhui is one of the great tea provinces of China, and it is best known for green tea. Three green teas carry most of its name: Huangshan Maofeng from the Huangshan area, Taiping Houkui from the Taiping area, and Lu'an Guapian from the Lu'an area in the west. Its one world-famous red tea is Keemun, from Qimen County. Several of these are on the lists of China's famous teas and the trade often names Anhui among the provinces with many famous teas. Besides these, Anhui makes smaller teas such as Huoshan Huangya, a rare yellow tea, and Liu An basket tea, a dark tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:land-and-climate",
-    "pageId": "anhui",
-    "sectionKey": "land-and-climate",
-    "label": "Why the hills suit tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and land of Anhui's tea hills in general; differences between south and west",
-    "text": "The tea hills have a humid, subtropical climate with four clear seasons, plenty of rain, and mist and cloud that lie on the mountains for much of the year. People in the trade link that cover, together with acidic, well-drained mountain soil, to slow-growing leaf with a clean fragrance and a sweet aftertaste. The cold winters let the bushes rest, so spring leaf comes on strong. The west is cooler and drier than the south, which is why its tea grows on hardier bushes.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:lu-an-names",
-    "pageId": "anhui",
-    "sectionKey": "lu-an-names",
-    "label": "Lu'an, Liu An and Lu'an Guapian",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an, the city"
-      },
-      {
-        "original": "六安篮茶",
-        "pinyin": "Liù'ān lánchá",
-        "gloss": "Liu An basket tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The difference between Lu'an Guapian and Liu An basket tea",
-    "text": "The names Lu'an and Liu An look alike and are easy to mix up. Lu'an Guapian is a green tea from the city of Lu'an in western Anhui. Liu An basket tea is a dark tea made in Qimen County, in the south. It takes its name from the old Liu An way of making and trading, not from the city, and it is not green tea. A label that says Liu An or Lu'an needs the rest of the name to tell which tea is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:places-inside",
-    "pageId": "anhui",
-    "sectionKey": "places-inside",
-    "label": "The places inside Anhui",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山",
-        "pinyin": "Huángshān",
-        "gloss": "Yellow Mountain"
-      },
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Four main tea areas of Anhui and the tea each gives",
-    "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:where-it-is",
-    "pageId": "anhui",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhui is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安徽",
-        "pinyin": "Ānhuī",
-        "gloss": "Anhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Anhui lies and which parts grow tea",
-    "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:history",
-    "pageId": "anxi",
-    "sectionKey": "history",
-    "label": "A tea county with a long trading past",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
-    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:inner-outer",
-    "pageId": "anxi",
-    "sectionKey": "inner-outer",
-    "label": "Inner and outer Anxi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内安溪",
-        "pinyin": "nèi Ānxī",
-        "gloss": "inner Anxi, the high mountain areas"
-      },
-      {
-        "original": "外安溪",
-        "pinyin": "wài Ānxī",
-        "gloss": "outer Anxi, the lower land"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
-    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:known-for",
-    "pageId": "anxi",
-    "sectionKey": "known-for",
-    "label": "What Anxi is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄金桂",
-        "pinyin": "Huángjīnguì",
-        "gloss": "Golden Osmanthus, an Anxi cultivar"
-      },
-      {
-        "original": "本山",
-        "pinyin": "Běnshān",
-        "gloss": "Benshan, an Anxi cultivar"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "Máoxiè",
-        "gloss": "Hairy Crab, an Anxi cultivar"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "Méizhàn",
-        "gloss": "Meizhan, an Anxi cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
-    "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:on-a-label",
-    "pageId": "anxi",
-    "sectionKey": "on-a-label",
-    "label": "Anxi on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What Anxi means on a label; place only, not style or grade",
-    "text": "Anxi Tieguanyin is a protected name, and Anxi on a label is a statement about where the leaf grew. It says nothing about the style, which can be light and green or roasted, and nothing about the grade. Not every tea sold as Tieguanyin comes from Anxi: some is grown elsewhere, and some is made from other cultivars under the name. A township on a label, such as Xiping or Xianghua, is a narrower claim than Anxi, and a label rarely proves it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:townships",
-    "pageId": "anxi",
-    "sectionKey": "townships",
-    "label": "Xiping, Xianghua, Gande and the others",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西坪",
-        "pinyin": "Xīpíng",
-        "gloss": "Xiping, the township where Tieguanyin is said to have begun"
-      },
-      {
-        "original": "祥华",
-        "pinyin": "Xiánghuá",
-        "gloss": "Xianghua township"
-      },
-      {
-        "original": "感德",
-        "pinyin": "Gǎndé",
-        "gloss": "Gande township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named Anxi townships and the styles trade writing links them with; a pointer, not a grade or a guarantee",
-    "text": "Trade writing treats a few Anxi townships as names in their own right. Xiping, in the west, is where Tieguanyin is said to have begun, and its teas are usually described as the traditional kind, more oxidised and often roasted. Xianghua is high and often in cloud, and its tea is known for a strong, lasting taste. Gande is the newest of the three, lower, with younger bushes, and is tied to the lighter, greener style. Changkeng is often named as a fourth. Away from Tieguanyin, Daping is linked to Maoxie, Huqiu to Huangjingui and Lutian to Meizhan. A township is a pointer to the style of tea you may meet and is not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:where-it-is",
-    "pageId": "anxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Anxi is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County as a place: location and landscape",
-    "text": "Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.",
     "sourceIds": [],
     "reviewState": "approved"
   }

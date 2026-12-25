@@ -1,6 +1,33 @@
+## 2026-12-25: Teaware pages no longer print a placeholder
+
+Forty pieces of teaware showed `<!-- No lore yet -->` to buyers under About this piece. `writtenProse` (`shared/writtenProse.ts`) reads that import comment as nothing written, on shop pages, private links and link previews. No record changed.
+
+## 2026-12-25: A quick second tap in Manage is no longer ignored
+
+Tapping two things in quick succession on a busy phone (All, then Waiting in the Library; closing Samples, then To taste) could ignore the second tap or bring back the panel just closed. `useStepParam` worked from the address as last drawn, and the router draws it a moment after writing it. It now reads the address as it is. Found through three browser tests that passed only on a second try. The full browser suite also runs in six parts instead of four, clear of its time limit. Checks: `tests/compass-library.spec.ts`, `tests/compass-samples-parity.spec.ts`.
+## 2026-12-25: People choose whether a shop sees their first name
+
+Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales, Since yesterday and unshared notes in Guest notes follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
+
+## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
+
+Adrian: "Yes, let's do this." When a buyer taps It arrived, their parcel shows in Since yesterday on the shop's Your Table. When someone keeps a tea, its owner sees which tea, never who, because the page of kept teas says "Only you can see these". Both were already saved; nothing new is stored.
+
+## 2026-12-24: Your Table takes a day with sixty things in it
+
+Adrian, on the first three looks: "once we get a massive amount of orders, it just looks like a huge list of things to do", then chose A, one pile at a time, and asked "to be able to click any of the things to find out more". What waits is now sorted into piles (Money in, Parcels, Replies, Tables, To settle, For you). A busy day shows one pile at a time with the longest wait first; a light day shows them all. Every row opens to say what it is and what its button does, with the teas, the sum, the message and the invoice for an order. Payments and parcels can be settled several at once. News that needs no answer sits apart in Since yesterday, the stock backlog is a quiet line, and six quick starts (invoice, tea, table, sale, thought, invite) are one tap away on laptop and phone. New: Record a sale makes an invoice already paid. Guests, hosts and sellers get the same rows with only their own piles. Names are placeholders for Adrian. The counts behind the page now reach 100 of a kind instead of stopping sooner.
+
+## 2026-12-24: Small questions about teas wait on Your Table
+
+Adrian, asked in a chat what a wrapper says: "There should be a spot inside of the your table that has me handle these rather than here." Your Table's Needs you now holds these questions for the shop's owner: the tea, the question, ready answers to tap or their own words, and a few minutes to change it. A question waits there until answered. Agents ask, read the answers and close them on the connector (`ask_owner_question`, `list_owner_questions`, `close_owner_question`). The label "To settle" is a placeholder for Adrian to name.
+
 ## 2026-12-23: Home opens as one quiet day of tea
 
 Adrian, choosing from three: "You can build number three I like. Obvious links inside of each one though and on the last one I should pause before you continue down." Home's cover and its four rows of doors are now one opening: a still picture at a time coming up out of the dark, dawn to night, with the door's name, its words and its links under it. The night holds for a screen before the page goes on. Parts: `HomeDay`, `usePinnedProgress`; `HomeFourDoors` is gone.
+
+## 2026-12-24: Safety check: a backup that proves it restores, and who may read what
+
+Adrian: "Number fifteen, yes, let's do it" (payments, private data, supplier secrecy, backups). A nightly copy of the live database is now restored and compared before it is kept ([Backups](claude/deploy-and-secrets.md#backups)). A viewer reads stock and prices, not costs; contacts, newsletter addresses, sourcing trips and imports open to the people whose permission covers them (guard: `worker/tests/staff-reads-stay-in-their-work.test.ts`). Files in the repo use invented supplier names, and `products/` holds the writing about a tea, not its buying (guard: `worker/tests/source-lock.test.ts`).
 
 ## 2026-12-04: A tea space is written on its own page
 
@@ -25,7 +52,7 @@ Placeholders, for Adrian to name: the tile words (`TILE_ORDER`, `TILE_RSVP`, `TI
 
 ## 2026-11-29: Stock's supplier list from iPad width, and the phone rail in his order
 
-Adrian: "if I want Hangjia to be lower and Lydia to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
+Adrian: "if I want [one] to be lower and [another] to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
 
 ## 2026-11-29: Objects are numbered apart from teas
 
@@ -41,11 +68,11 @@ Adrian: "Your look and your contrast is a bit too much across everything and act
 
 ## 2026-11-29: A merged vendor gives its number back
 
-Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
+Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 into V36; V35 a second card into V17, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
 
-## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+## 2026-11-29: Two suppliers shared V1; one now holds V27
 
-"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+"V1" named two vendors: a private collection held V1 underneath, and a merchant showed V1 only because it was typed by hand over his own V27. Adrian chose that the merchant keeps V1 (his teas stay V1T1 to V1T8) and the collection takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears the merchant's typed V1, each step guarded by the current value.
 
 ## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
 
@@ -356,7 +383,7 @@ Every place a photo is added now opens it in the site's one photo editor before 
 
 ## 2026-11-25: Placing vendor faces by drag and drop
 
-People > Suppliers > Faces takes a whole batch of face photos at once: drop them on the page or press "Add photos to place", and they wait in a tray that stays above the vendors while you scroll. Drag a face onto its vendor, or tap the face and then the vendor (for the phone and iPad), and it is saved as that vendor's face; "Undo" puts the last one back the way it was. A photo whose file name names a vendor ("huang-wei.jpg") rings that vendor while it is picked up. The photos are squared with the face in the middle before they are dropped in; the page saves them as they come.
+People > Suppliers > Faces takes a whole batch of face photos at once: drop them on the page or press "Add photos to place", and they wait in a tray that stays above the vendors while you scroll. Drag a face onto its vendor, or tap the face and then the vendor (for the phone and iPad), and it is saved as that vendor's face; "Undo" puts the last one back the way it was. A photo whose file name names a vendor ("v1-merchant.jpg") rings that vendor while it is picked up. The photos are squared with the face in the middle before they are dropped in; the page saves them as they come.
 
 ## 2026-11-23: The Curate package scanner reads with ChatGPT
 
@@ -536,7 +563,7 @@ Added `/tasting-v2/` as a separate browser-local tasting preview, preserving its
 
 - 2026-10-17: **One sign-in process and account settings.** Google, password and email code use `/signin` and a shared session boundary. Removed separate account-panel, RSVP and admin forms; only the validated return destination varies. Direct sign-in and verified signup open Your Table, event sign-in restores the unfinished reservation, and admin preserves filters, anchors and pending consent. Google cancellation and temporary profile failures retain the correct context. The shared sign-in UI groups recovery controls and names contextual returns; Account Settings groups Profile, Sign-in & security and Appearance, with factual method status and collapsed password/deletion forms.
 
-- 2026-10-09: **Curate conditional discounts and contact currency.** Quote headers and the shared quote editor record known or unknown discount thresholds without applying them to stock pricing (migration 0041). Agents can explicitly correct a vendor contact's preferred currency independently of its quoting currency. Tea reads include recent history; ordinary lookup falls back to authorized Curate IDs, and low-stock reads can include separate samples at an explicit gram threshold. Optional photo unlink plus Drive Trash uses one preview with separate recorded outcomes. Current schemas advertise every option in MCP 0.9.0. The designated LKY test backup was independently confirmed in Google Trash through the existing live tool.
+- 2026-10-09: **Curate conditional discounts and contact currency.** Quote headers and the shared quote editor record known or unknown discount thresholds without applying them to stock pricing (migration 0041). Agents can explicitly correct a vendor contact's preferred currency independently of its quoting currency. Tea reads include recent history; ordinary lookup falls back to authorized Curate IDs, and low-stock reads can include separate samples at an explicit gram threshold. Optional photo unlink plus Drive Trash uses one preview with separate recorded outcomes. Current schemas advertise every option in MCP 0.9.0. The designated V31 test backup was independently confirmed in Google Trash through the existing live tool.
 
 - 2026-10-09: **Selected undo and explicit Drive cleanup.** Agents and app history controls can preview undo of a chosen change, retaining guards against later edits and duplicate reversals. Vendor soft-delete/archive previews show the tea/sample dependencies that remain attached. An explicit Drive photo tool previews trash/restore, retains local bytes, and records/reconciles external outcomes with safe same-action retries. Migration 0038 adds its operation audit. Prior release `3b7309c1` is verified live as `mv04eo7d`; this follow-up uses its own release proof.
 
@@ -546,11 +573,11 @@ Added `/tasting-v2/` as a separate browser-local tasting preview, preserving its
 
 - 2026-10-09: **Curate editor saves hydrated teas correctly.** Sync sends only editable fields, retaining import provenance and archive metadata for reading. Country names and structured route prices now use the Worker’s accepted wire format. This fixes the live PE1 “Not saved” error without weakening field validation or changing its recorded sample weight. The prior workspace release was independently verified live as build `muzqjfkv`; the i64 agent bridge reads the same Curate sample balances as Inventory.
 
-- 2026-10-08: **Curate acceptance fixes.** Ordinary inventory search now discovers private sample holdings separately from sale stock; explicit `said` clearing previews exact transcripts and supports guarded undo. Default agent write scopes include Curate correction/deletion/merge/undo while retaining active shop-management checks. MCP discovery and agent instructions describe the new fields and tools. Legacy “Loose Leaf” records open safely in both tea editors. Authorized LKY/XWT samples and structured data were confirmed live, retaining original transcripts.
+- 2026-10-08: **Curate acceptance fixes.** Ordinary inventory search now discovers private sample holdings separately from sale stock; explicit `said` clearing previews exact transcripts and supports guarded undo. Default agent write scopes include Curate correction/deletion/merge/undo while retaining active shop-management checks. MCP discovery and agent instructions describe the new fields and tools. Legacy “Loose Leaf” records open safely in both tea editors. Authorized V31/V30 samples and structured data were confirmed live, retaining original transcripts.
 
 - 2026-10-08: **Curate agent workspace and Samples only, implemented for release review.** Structured tea, vendor and quote fields replace note fallbacks. Private role-labelled uploads attach source files with preview/confirm; corrections cover transcripts, todos, individual photos, soft deletion and duplicate redirects. Actor history and guarded undo include linked sample creation and explicit tasting consumption. Inventory lists received/tasted Curate teas without full stock and starts supplier orders from their identities. Managers see their entire selected account while original authorship and account boundaries remain intact. Schema-only migrations 0035–0037. [Behavior and operational limits](CURATE_WORKSPACE.md).
 
-- 2026-10-08: **Curate and the samples shelf connected, implemented for release review.** App and agent sample writes share an account-scoped server bridge with vendor batches, retry-safe sample identity, explicit received grams/state and photo propagation. Shelf status and tasting writes update Curate in the same batch; the browser immediately refreshes canonical identities while retaining its offline outbox, and both Browse screens share tasting counts. Reviewed arrivals preserve private tea details and use the exact supplier order line total as batch cost; mismatched quantities are refused. Agent arrival list/approval uses the same acceptance service and durable preview/confirm. The cleanup report is read-only; live account verification, XWT backfill, duplicate/empty-set decisions and freight allocation remain pending. The [Worker-first release runner](VERIFIED_RELEASES.md) pins API and frontend proof to one revision; production status lives in its release artifacts.
+- 2026-10-08: **Curate and the samples shelf connected, implemented for release review.** App and agent sample writes share an account-scoped server bridge with vendor batches, retry-safe sample identity, explicit received grams/state and photo propagation. Shelf status and tasting writes update Curate in the same batch; the browser immediately refreshes canonical identities while retaining its offline outbox, and both Browse screens share tasting counts. Reviewed arrivals preserve private tea details and use the exact supplier order line total as batch cost; mismatched quantities are refused. Agent arrival list/approval uses the same acceptance service and durable preview/confirm. The cleanup report is read-only; live account verification, V30 backfill, duplicate/empty-set decisions and freight allocation remain pending. The [Worker-first release runner](VERIFIED_RELEASES.md) pins API and frontend proof to one revision; production status lives in its release artifacts.
 
 ## 2026-10
 

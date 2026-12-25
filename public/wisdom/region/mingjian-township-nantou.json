@@ -3,8 +3,9 @@
   "name": "Mingjian Township, Nantou",
   "country": "Taiwan",
   "province": "Nantou",
-  "altitude": "200-800m",
-  "climate": "Lower altitude area for commercial tea production",
+  "altitude": null,
+  "climate": "Low and sunny, with up to six flushes of leaf a year.",
+  "description": "A low township in the west of Nantou, Taiwan, that grows oolong at scale around Songboling.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

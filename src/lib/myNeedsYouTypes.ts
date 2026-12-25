@@ -1,5 +1,7 @@
 // What waits on a person that nothing else tells them about, read by Your
 // Table's Needs you (worker/src/myNeedsYou.ts).
+import type { RecordQuestion } from './recordQuestionTypes';
+
 export interface MyNeedsYou {
   /** How many things wait on the person, every kind together: it lights the dot on the person icon. */
   waiting: number;
@@ -21,6 +23,10 @@ export interface MyNeedsYou {
   article_offers: Array<{ id: string; title: string; by: string | null; since: string }>;
   /** Someone asking to connect with the person, still unanswered. */
   connect_asks: Array<{ id: string; name: string; since: string }>;
+  /** What a buyer wrote about teas on an invoice of a shop the person owns, until they look; one row per invoice. */
+  buyer_words: Array<{ invoice_id: string; invoice_number: string | null; name: string | null; count: number; since: string }>;
+  /** Small questions about the records of a shop the person owns; they are not counted in `waiting`. */
+  questions: RecordQuestion[];
 }
 
 export const MY_NEEDS_YOU_KEY = ['me', 'needs-you'] as const;

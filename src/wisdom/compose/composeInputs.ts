@@ -22,6 +22,8 @@ import { ABOUT_WORDS, wordCount } from '../reference/depths';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
+import { ageProblems } from '../../../shared/teaAge';
+import { matchCultivar } from '../cultivars';
 import { PLANT_KINDS, type FactSource, type PlantKind } from '../../lib/curateStructuredFields';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../reference/wisdomDataEager';
@@ -117,7 +119,7 @@ export interface ComposeInputs {
   valuable: ValuableFact[];
   /** Claims the writer may use, by layer. */
   /** `named`: the sourced history of this exact tea, when its lot is a confirmed named tea. It leads. */
-  layers: Partial<Record<'named' | 'grade' | 'place' | 'age' | 'type', PublicClaim[]>>;
+  layers: Partial<Record<'named' | 'strain' | 'grade' | 'place' | 'age' | 'type', PublicClaim[]>>;
   /**
    * The style line comes straight from the kit (or a tea's own page), worded once in
    * Wisdom and fitted only to the tea's age. The writer never rewords it.
@@ -218,6 +220,13 @@ export function composeInputs(
     ? live.filter(claim => claim.pageId === facts.namedTeaId && claim.axis === 'named_tea_history')
     : [];
   if (named.length) layers.named = named;
+  // The plant its names carry (Fo Shou, Mi Lan Xiang) brings that plant's own sourced page. What people
+  // notice in the plant stays on that page: the notice below comes from the tea's kind.
+  const cultivar = matchCultivar(...teaNames(product))?.id;
+  const strain = cultivar
+    ? live.filter(claim => claim.axis === 'plant' && claim.sectionKey !== 'notice' && appliesTo(claim.appliesWhen, { ...facts, cultivar }))
+    : [];
+  if (strain.length) layers.strain = strain;
   const place = live.filter(claim => claim.axis === 'place' && appliesTo(claim.appliesWhen, facts));
   if (place.length) layers.place = place;
   else missing.push('A Wisdom entry for its place, or a more specific origin');
@@ -347,6 +356,7 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     for (const segment of entrySegments(part.text)) {
       if (segment.claimId && !allowed.has(segment.claimId)) problems.push({ where: part.where, problem: `links ${segment.claimId}, which was not supplied` });
     }
+    if (part.story) for (const problem of ageProblems(part.text, inputs.record.year?.replace(/^the /, ''))) problems.push({ where: part.where, problem });
     if (/[—–]/.test(plain)) problems.push({ where: part.where, problem: 'uses a dash; the house style has none' });
     const superlative = SUPERLATIVE.exec(plain);
     if (superlative) problems.push({ where: part.where, problem: `superlative "${superlative[0]}"` });

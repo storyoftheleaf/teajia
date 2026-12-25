@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
@@ -6,6 +7,7 @@ import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
+import { LetterCover, LetterEnd, LetterParts, LetterWords } from '../../components/letter/Letter';
 import { TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import {
   SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
@@ -17,7 +19,7 @@ import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { isTeajiaWork, keeperLinkLabel, photosByPart, useSitsAtSpace, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, photosByPart, useSitsAtSpace, useTeaSpace, type LetterPart, type PublicTeaSpace } from '../../lib/teaHousesApi';
 import { SitPiece } from '../../components/teaTable/TablePieces';
 
 /**
@@ -100,12 +102,34 @@ export default function TeaSpacePage() {
   const work = isTeajiaWork(space);
   const hostHere = !owner.owned && !work && yourTablePlaceOpen();
 
+  const head = (
+    <Helmet>
+      <title>{`${space.name} · ${TEA_SPACES_TITLE} · Teajia`}</title>
+      {space.line && <meta name="description" content={space.line} />}
+    </Helmet>
+  );
+
+  // A space Teajia set up reads as its letter once it has one. Its owner sees
+  // the same letter, with the photographs to arrange under it.
+  if (work && space.letter?.length) {
+    return (
+      <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
+        {head}
+        {editing && <SpaceOwnerBar owner={owner} placeId={id} />}
+        <SpaceLetter space={space} letter={space.letter} back={back} />
+        {editing && (
+          <Band kicker="Photographs" heading="The first is the cover" testId="tea-space-edit-photos">
+            <SpacePhotos owner={owner} name={space.name} editor={photoEdit} />
+          </Band>
+        )}
+        {photoEdit.photoEditor}
+      </TeaSpaceRoot>
+    );
+  }
+
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
-      <Helmet>
-        <title>{`${space.name} · ${TEA_SPACES_TITLE} · Teajia`}</title>
-        {space.line && <meta name="description" content={space.line} />}
-      </Helmet>
+      {head}
 
       {editing && <SpaceOwnerBar owner={owner} placeId={id} />}
 
@@ -263,6 +287,42 @@ export default function TeaSpacePage() {
       )}
       {photoEdit.photoEditor}
     </TeaSpaceRoot>
+  );
+}
+
+/** The letter of a space Teajia set up: its parts, whose space it is, and the way to one of your own. */
+function SpaceLetter({ space, letter, back }: { space: PublicTeaSpace; letter: LetterPart[]; back: ReactNode }) {
+  const cover = letter[0].kind === 'photo' && letter[0].shape === 'cover' ? letter[0].photo : space.photos[0];
+  // "Intaaya Tea Temple" is set as the house's name, then the room's in italic.
+  const house = space.keeper && space.name.startsWith(`${space.keeper} `) ? space.keeper : null;
+  return (
+    <>
+      <LetterCover
+        src={cover ? mediaUrl(cover) : '/photos/tea-houses/cover.webp'}
+        kicker={['Set up by Teajia', space.area].filter(Boolean).join(' · ')}
+        title={house ?? space.name}
+        italic={house ? space.name.slice(house.length + 1) : undefined}
+        lede={space.line}
+        back={back}
+      />
+      <LetterParts parts={letter} />
+      <LetterWords kicker="Whose space it is" text={space.keeper} close={letter[letter.length - 1].kind === 'words'} testId="tea-space-owner">
+        <div className="ltr-links">
+          {(space.keeper_links ?? []).map(url => (
+            <a key={url} className="ltr-link" href={url} target="_blank" rel="noopener noreferrer">{keeperLinkLabel(url)}</a>
+          ))}
+        </div>
+      </LetterWords>
+      <LetterEnd
+        kicker={BAR_WORDS.offerings}
+        title="Open a"
+        italic="tea space"
+        line="A tea space of your own, set up the same way."
+        first={{ label: 'Start a conversation', to: '/advise' }}
+        second={{ label: 'Every tea space', to: '/tea-houses' }}
+        testId="tea-space-work"
+      />
+    </>
   );
 }
 

@@ -74,7 +74,7 @@ export async function readServesAt(db: D1Database, slug: string): Promise<Serves
        LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
       WHERE ec.contributor_id = ? AND ec.is_public = 1 AND ec.role IN ${HOST_ROLES}
         AND e.lifecycle_status IN ('completed', 'archived')
-        AND e.event_date <= datetime('now')`,
+        AND datetime(e.event_date) <= datetime('now')`,
   ).bind(person.id).all<{ house_name: string | null; house_slug: string | null; area: string | null }>()).results
     .map(row => clean(row.house_name)
       ? { label: clean(row.house_name), ...(clean(row.house_slug) ? { house_slug: clean(row.house_slug) } : {}) }

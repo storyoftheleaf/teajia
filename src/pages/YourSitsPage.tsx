@@ -90,7 +90,7 @@ export default function YourSitsPage() {
   return (
     <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="page-column pb-nav-gap">
-        <PageTop back title="Your tables" className="!mb-0" />
+        <PageTop back title="Your tables" line={nothingYet ? 'A table you host or sit at is kept here afterwards, with its teas and your words.' : undefined} className="!mb-0" />
 
         {seats.isError && <LoadFailed className="mt-6" sentence="We could not open your tables just now." onRetry={() => void seats.refetch()} />}
         {past.length > 0 && (

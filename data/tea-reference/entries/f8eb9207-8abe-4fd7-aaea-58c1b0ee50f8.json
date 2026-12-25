@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T07:25:55.428Z",
+  "composedAt": "2026-12-24T06:13:05.748Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,24 +11,25 @@
     "form": "Loose",
     "year": "1970s",
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Small Yellow Mark (小黄印) is a collectors’ name for raw cakes of the state factory years, after the yellow print on the wrapper. This tea is broken pieces from such cakes."
+    ],
     "stockGrams": 150,
-    "pricePerGramUsd": 2.73,
+    "pricePerGramUsd": null,
     "tags": []
   },
   "entry": {
     "productId": "f8eb9207-8abe-4fd7-aaea-58c1b0ee50f8",
     "paragraphs": [
       {
-        "layer": "named",
-        "text": "Small Yellow Mark is a label from the late 1960s and 1970s, when China’s large [state factories](sheng:history) pressed pu’er cakes with coloured characters stamped on the wrapper. Collectors call this the mark grade era (Yin Ji Cha), and Yellow Mark is one of the last names from it and one of the widely recognized ones."
-      },
-      {
         "layer": "lot",
-        "text": "This lot is broken pieces from such cakes, which is how a drinker can try a name usually only read about."
+        "label": "The making",
+        "text": "Small Yellow Mark, 小黄印, is a [collectors’ name](small-yellow-mark:definition) for raw pu’er cakes from the years of the state factories, after the yellow print they carried. What you have here is broken pieces from cakes like that, made in the 1970s. Collectors [split the state years in two](small-yellow-mark:history), and the Yellow Mark cakes belong to the second part, which opened in 1972 when a new export company took charge. This is the [raw kind of pu’er](sheng:identity), so it was never put through the quick fermentation that makes shou."
       },
       {
         "layer": "age",
-        "text": "The leaf is Yunnan [raw pu’er](sheng:identity), made in the 1970s. The trade does not agree where [aged](sheng:ageing) begins, some saying ten years and many waiting for twenty, so this tea is well past either line. Sheng is never given shou’s rapid fermentation, so its change has come slowly, year by year, and the [storage](sheng:aging) it passed through is part of its history."
+        "label": "The years",
+        "text": "This tea is around {age 1970s} years old. [Collectors came looking](sheng:history-modern) for aged raw pu’er through the 1980s and 1990s, with Taiwan leading the way, and this tea has been ageing since before they began. The change in a raw pu’er comes from [slow oxidation and from microbes](sheng:storage), working together a little more each year."
       }
     ],
     "notice": {
@@ -38,13 +39,19 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:history",
+      "claimId": "small-yellow-mark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "small-yellow-mark:history",
       "rev": 1
     },
     {
@@ -52,12 +59,12 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:ageing",
+      "claimId": "sheng:history-modern",
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
-      "rev": 1
+      "claimId": "sheng:storage",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -66,5 +73,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T07:48:33.092Z"
+  "approvedAt": "2026-12-24T10:03:26.523Z"
 }

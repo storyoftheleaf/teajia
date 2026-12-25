@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 200
 stock: Unknown
-cost: "320 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "wild berries"

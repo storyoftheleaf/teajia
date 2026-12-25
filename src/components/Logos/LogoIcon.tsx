@@ -37,5 +37,3 @@ export const LogoIcon: React.FC<LogoIconProps> = ({
     <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
   </svg>
 );
-
-export default LogoIcon;

@@ -7,8 +7,6 @@ year: 1985
 origin: "Qimen, Anhui, China"
 grams: 300
 stock: 0
-cost: "6000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "bamboo"

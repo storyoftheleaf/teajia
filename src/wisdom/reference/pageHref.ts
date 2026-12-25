@@ -7,6 +7,8 @@ export function wisdomPageHref(pageId: string, kind: DraftReferencePage['kind'])
     case 'named_tea': return `/wisdom/named/${pageId}`;
     case 'tea_type': return `/wisdom/type/${pageId}`;
     case 'tea_family': return `/wisdom/family/${pageId}`;
+    case 'cultivar': return `/wisdom/cultivar/${pageId}`;
+    case 'producer': return `/wisdom/producer/${pageId}`;
     case 'major_region':
     case 'tea_area': return `/wisdom/region/${pageId}`;
     default: return null;

@@ -42,7 +42,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The leaf dates to 2008, which gives it eighteen years. That is well past the ten after which a ripe pu’er counts as [aged](shou:age-aged), and the leaf keeps changing slowly with the air and moisture around it. Where a cake spends those years shapes it as much as their number."
+        "text": "The leaf dates to 2008, which gives it {age 2008} years. That is well past the ten after which a ripe pu’er counts as [aged](shou:age-aged), and the leaf keeps changing slowly with the air and moisture around it. Where a cake spends those years shapes it as much as their number."
       }
     ],
     "notice": {

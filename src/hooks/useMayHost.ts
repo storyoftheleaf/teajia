@@ -8,7 +8,8 @@ import { useAppStore } from '../lib/store';
 export const HOST_TABLE_PATH = '/account/host';
 export const hostedTablesOpen = () => fewHostsOpen() && anyoneHostsOpen();
 
-function subscribeToToken(listener: () => void): () => void {
+/** Calls back whenever this browser signs in or out. */
+export function subscribeToToken(listener: () => void): () => void {
   window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
   return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
 }

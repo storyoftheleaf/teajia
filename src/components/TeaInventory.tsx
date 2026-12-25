@@ -3,7 +3,6 @@ import React, { useState, useMemo, useCallback, useEffect, useRef, useContext } 
 import { useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
 import { Icons } from './Icons';
 import { X } from 'lucide-react';
-import { AddToSampleButton } from './samples/AddToSampleButton';
 import { resolveTermLabel, resolveTermIcon, TASTING_TAXONOMY, TERM_MAP, type TastingCategoryId } from '../data/tastingTaxonomy';
 import { getCommonTastingForType } from '../data/commonTastingByStyle';
 import { PageHeader } from './shared/PageHeader';

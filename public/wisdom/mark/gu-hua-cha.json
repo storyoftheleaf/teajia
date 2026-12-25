@@ -1,0 +1,21 @@
+{
+  "id": "gu-hua-cha",
+  "name": "Gu hua, autumn pu'er",
+  "chineseName": "谷花茶",
+  "altNames": [
+    "Gu Hua",
+    "Guhua",
+    "谷花",
+    "穀花",
+    "Gu Hua Cha",
+    "Grain Flower Tea"
+  ],
+  "appliesToTypes": [
+    "Sheng",
+    "Shou"
+  ],
+  "description": "The Yunnan name for pu'er leaf picked in autumn.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

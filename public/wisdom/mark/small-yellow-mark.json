@@ -1,0 +1,19 @@
+{
+  "id": "small-yellow-mark",
+  "name": "Small Yellow Mark",
+  "chineseName": "小黄印",
+  "altNames": [
+    "Little Yellow Mark",
+    "Xiao Huang Yin",
+    "Xiaohuangyin",
+    "Small Yellow Seal",
+    "小黃印"
+  ],
+  "appliesToTypes": [
+    "Sheng"
+  ],
+  "description": "A collectors' wrapper name for raw pu'er cakes of the 1970s with a yellow print.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

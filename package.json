@@ -37,7 +37,7 @@
     "audit:china": "node scripts/check-china-dependencies.mjs .",
     "test:recovery": "playwright test --config=playwright.recovery.config.ts",
     "test:mobile": "playwright test tests/account-panel-mobile.spec.ts tests/customer-money-mobile.spec.ts --project='Mobile Chrome' --reporter=list",
-    "test:platform-hardening": "node --test scripts/platform-hardening.test.mjs",
+    "test:platform-hardening": "node --test scripts/platform-hardening.test.mjs scripts/database-backup.test.mjs",
     "test:mcp-token": "node --test scripts/check-mcp-token.test.mjs",
     "test:tea-reference-capture": "node --test scripts/tea-reference-capture/tests/*.test.mjs",
     "test:tea-reference-pages": "node --test scripts/tea-reference-markdown/tests/*.test.mjs",

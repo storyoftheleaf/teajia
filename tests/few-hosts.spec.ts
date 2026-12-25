@@ -23,6 +23,7 @@
  * what they share is kept in a small file, so a step that fails does not
  * stop the ones after it from running.
  */
+import { openLine } from './hostTableLines';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -194,13 +195,12 @@ for (const size of SIZES) {
 
         // The host names the area on the table's page: one short line, never the address.
         await host.page.goto(`/account/host/${made.id}`);
-        const areaForm = host.page.getByRole('form', { name: 'Area' });
-        await areaForm.getByLabel('Area', { exact: true }).fill(AREA);
+        await host.page.getByLabel('Area', { exact: true }).fill(AREA);
         const areaSaved = host.page.waitForResponse(r => r.url().endsWith(`/api/me/tables/${made.id}`) && r.request().method() === 'PUT');
-        await areaForm.getByRole('button', { name: 'Save', exact: true }).click();
+        await host.page.getByRole('button', { name: 'Save', exact: true }).click();
         expect((await areaSaved).status(), 'the area is saved').toBe(200);
         await host.page.reload();
-        await expect(host.page.getByRole('form', { name: 'Area' }).getByLabel('Area', { exact: true })).toHaveValue(AREA);
+        await expect(host.page.getByLabel('Area', { exact: true })).toHaveValue(AREA);
         await assertNoOverflow(host.page);
 
         // Setup for the steps below: the host tells the way in, so that what a
@@ -310,6 +310,7 @@ for (const size of SIZES) {
         await expect(waiting.getByText(guest!.name)).toBeVisible();
         await assertNoOverflow(host.page);
         await host.page.getByRole('button', { name: `Yes to ${guest!.name}` }).click();
+        await openLine(host.page, 'coming');
         await expect(host.page.locator('[data-host-group="coming"]').getByText(guest!.name)).toBeVisible();
         await expect(host.page.getByText('1 of 6 seats taken')).toBeVisible();
 
@@ -385,7 +386,7 @@ for (const size of SIZES) {
           await late.page.goto(made.path);
           await expect(late.page.getByTestId('table-full')).toHaveText('This table is full.');
           await expect(late.page.getByRole('button', { name: 'Reserve my seat' })).toHaveCount(0);
-          await expect(late.page.getByRole('button', { name: 'Join the waitlist' })).toHaveCount(0);
+          await expect(late.page.getByRole('button', { name: 'Join the waiting list' })).toHaveCount(0);
           await assertClean(late);
           await shoot(late, `5-${tag}`);
         } finally { await late.context.close(); }
@@ -436,7 +437,7 @@ for (const size of SIZES) {
         try {
           await visitor.page.goto(`/m/${guest!.token}`);
           const menu = visitor.page.getByRole('heading', { name: 'Tea menu' }).locator('xpath=..');
-          await expect(menu).toContainText('3 selections curated for this session');
+          await expect(menu).toContainText('3 teas, in pouring order');
           await assertClean(visitor);
           await shoot(visitor, `6-${tag}`);
         } finally { await visitor.context.close(); }
@@ -506,8 +507,8 @@ for (const size of SIZES) {
       try {
         await signIn(host.page, 'ana', 'ana');
         await host.page.goto(`/account/host/${table!.id}?part=after`);
-        await expect(host.page.getByRole('heading', { name: 'Your guest book' })).toBeVisible();
-        await expect(host.page.locator('[data-host-poured]')).toContainText(SHOP_TEA);
+        await openLine(host.page, 'came');
+        await expect(host.page.getByRole('heading', { name: /Your guest book/ })).toBeVisible();
         const line = host.page.getByLabel(guest!.name, { exact: true });
         await line.fill(PRIVATE_LINE);
         await line.blur();

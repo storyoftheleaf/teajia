@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import type { Locator } from '@playwright/test';
 
 const profileFixture = {
   id: 'publishing-fixture', account_id: 'acct', display_name: 'Publishing Fixture', role: 'Writer', is_published: 1,
@@ -114,6 +115,39 @@ test('contributors directory page renders the list', async ({ page }) => {
   expect(filtered, 'Console errors on /people').toHaveLength(0);
 
   await page.screenshot({ path: 'test-results/people-index.png', fullPage: true });
+});
+
+test('the profile footer and final directory card stay reachable at the end in landscape', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const person = { ...profileFixture, pull_quotes: [] };
+  await page.route('**/api/people/publishing-fixture', route => route.fulfill({ json: person }));
+  await page.route('**/api/people', route => route.fulfill({ json: { contributors: [person] } }));
+  // The page's own end is no longer the document's: the site footer follows it.
+  const settleOn = (target: Locator) => target.evaluate(async el => {
+    await document.fonts.ready;
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
+
+  await page.goto('/people/publishing-fixture');
+  const footer = page.getByTestId('creator-profile').locator('footer');
+  const allPeople = footer.getByRole('link', { name: 'All people', exact: true });
+  await expect(allPeople).toHaveAttribute('href', '/people');
+  await settleOn(footer);
+  // Check every rendered action before a click can scroll it clear of the sticky header.
+  await expect.poll(() => footer.evaluate(el => Array.from(el.querySelectorAll('a, button')).every(action => {
+    const { left, width, top, bottom } = action.getBoundingClientRect();
+    return [top + 2, bottom - 2].every(y => action.contains(document.elementFromPoint(left + width / 2, y)));
+  }))).toBe(true);
+
+  await allPeople.click();
+  const card = page.getByTestId('people-card');
+  await expect(card).toHaveAttribute('href', '/people/publishing-fixture');
+  await settleOn(card);
+  await expect(card).toBeInViewport({ ratio: 0.5 });
+  const directoryFoot = page.getByTestId('people-directory').locator('footer');
+  await settleOn(directoryFoot);
+  await expect(directoryFoot).toBeInViewport({ ratio: 1 });
 });
 
 // A Read story features whoever it links on /people, with no tagging by hand

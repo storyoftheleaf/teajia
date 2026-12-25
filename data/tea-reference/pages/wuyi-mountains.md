@@ -8,6 +8,7 @@ parent: fujian
 photo: /photos/wisdom/wuyi-mountains.webp
 visibility: public
 source_ids:
+  - rougui-origin-2023
 ---
 
 ## Where the Wuyi Mountains are {#where-it-is}
@@ -28,4 +29,4 @@ Wuyi is known for two very different teas, and they come from different ground. 
 
 ## Wuyi on a label {#on-a-label}
 
-Wuyi is a famous name, and it is used on a wide range of tea. The strict meaning of Wuyi rock tea is tea grown inside the Wuyi scenic area from the local cultivars and made by the Wuyi method. Tea from the outer mountain, the river banks or other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.
+Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. [cite:rougui-origin-2023] The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.

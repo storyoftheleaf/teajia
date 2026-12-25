@@ -44,7 +44,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The tea is twenty-two years old. Taiwan has a tradition of keeping oolong for years, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old; those who give a figure put it between ten and thirty years, and twenty-two sits well inside that range."
+        "text": "The tea is {age 2004} years old. Taiwan has a tradition of keeping oolong for years, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old; those who give a figure put it between ten and thirty years, and this tea has passed the shorter of those."
       }
     ],
     "notice": {
@@ -74,7 +74,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:notice-aged",

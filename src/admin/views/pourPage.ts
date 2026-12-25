@@ -3,6 +3,7 @@
 
 import { NO_SUPPLIER, supplierLabel } from '../components/inventory/phone/groupStock';
 import { normalizeTeaType, TEA_TYPES, type TeaType } from '../../wisdom/vocabulary';
+import { typeLeafPhoto } from '../../lib/photoPlaces';
 
 export type PourTea = {
   id: string; name: string; product_name: string | null; chinese_name: string | null; type: string | null; classification: string | null;
@@ -83,7 +84,7 @@ const supplierOf = (tea: PourTea) => supplierLabel(tea.vendor);
 
 /** The dry-leaf picture behind a type's tile (public/photos/pour-leaves, porcelain grade); none for No type. */
 export function leafPhotoOf(kind: string): string | null {
-  return (TEA_TYPES as readonly string[]).includes(kind) ? `/photos/pour-leaves/${kind.toLowerCase()}.jpg` : null;
+  return (TEA_TYPES as readonly string[]).includes(kind) ? typeLeafPhoto(kind) : null;
 }
 
 /** The group a tea sits in under one grouping. */

@@ -25,6 +25,9 @@ import {
   SPACE,
   WisdomSubNav,
 } from './wisdomShared';
+import { ReferenceFacts } from './ReferenceFactSections';
+import { usePageStatements } from './pageStatements';
+import { publicWisdomData } from './wisdomPilotData';
 import { EntryResearchSection } from './EntryResearchSection';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 
@@ -43,6 +46,11 @@ const ProducerPage: React.FC = () => {
   const heldMarks = useMemo(() => (producer ? marksOf(producer) : []), [producer]);
   const heldByName = useMemo(() => new Map(heldMarks.map(mark => [mark.name, mark])), [heldMarks]);
   const markNames = useMemo(() => (producer ? markNamesOf(producer) : []), [producer]);
+
+  // A factory researched as a written page reads in full, in the page's own section order.
+  const data = publicWisdomData();
+  const sourced = data.pages.find(page => page.kind === 'producer' && page.id === producer?.id);
+  const { statements, factDetail } = usePageStatements(sourced, data);
 
   const structuredData = useMemo(() => {
     if (!producer) return null;
@@ -116,7 +124,9 @@ const ProducerPage: React.FC = () => {
         </Fact>
       </div>
 
-      {producer.description && (
+      {sourced && <ReferenceFacts facts={statements} factDetail={factDetail} />}
+
+      {!sourced && producer.description && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="Record" />
           <p className={`${FACT_CLASS} text-tea-text ${MEASURE} ${AXIS_INDENT}`}>{producer.description}</p>

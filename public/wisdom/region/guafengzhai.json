@@ -1,0 +1,12 @@
+{
+  "id": "guafengzhai",
+  "name": "Guafengzhai",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": "Old forest in a windy mountain pass near the border with Laos.",
+  "description": "A Yao village in the Yiwu mountains whose old tea grows in several forests far from the houses.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

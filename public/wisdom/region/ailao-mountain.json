@@ -2,9 +2,10 @@
   "id": "ailao-mountain",
   "name": "Ailao Mountain",
   "country": "China",
-  "province": null,
-  "altitude": null,
-  "climate": null,
+  "province": "Yunnan",
+  "altitude": "wild tea about 2000 to 2500 m",
+  "climate": "The Qianjiazhai reserve averages 10 to 12 degrees Celsius with more than 1,500 millimetres of rain a year.",
+  "description": "The Ailao Mountains are a long range in central Yunnan, with the wild tea forest of Qianjiazhai in Zhenyuan County.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

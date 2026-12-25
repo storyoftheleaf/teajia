@@ -125,10 +125,9 @@ export function useArticleReturnLink<T extends HTMLElement = HTMLDivElement>(
       if (maximum < offset - 2) {
         if (!allowAvailableHeight) return false;
         if (link) {
-          const bounds = link.getBoundingClientRect();
-          if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-            link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-          }
+          // An unreachable offset after rotation can leave the nearest edge
+          // behind the reader's fixed heading or phone navigation.
+          link.scrollIntoView({ block: 'center', behavior: 'instant' });
           return true;
         }
       }

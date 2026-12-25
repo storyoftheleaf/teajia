@@ -7,8 +7,6 @@ year: Unknown
 origin: "Lincang, Yunnan, China"
 grams: 200
 stock: Unknown
-cost: "72 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "sweet earth"

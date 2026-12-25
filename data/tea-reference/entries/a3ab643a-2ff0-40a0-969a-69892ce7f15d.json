@@ -29,7 +29,7 @@
       },
       {
         "layer": "type",
-        "text": "It is made as [raw pu’er](sheng:identity): picked, withered and fried in a wok to [kill the green](sheng:making), then rolled and dried in the sun. The leaf is never dried with hot air afterwards, so some of its own activity survives, and that is what lets it keep [changing through storage](sheng:aging) for years. Left unpressed, it reaches the drinker much as the [rough tea, or maocha](sheng:processing), that other raw pu’er begins from."
+        "text": "It is made as [raw pu’er](sheng:identity): picked, withered and fried in a wok to [kill the green](sheng:making), then rolled and dried in the sun. The leaf is never dried with hot air afterwards, so some of its own activity survives, and that is part of what lets it keep [changing through storage](sheng:aging) for years. Left unpressed, it reaches the drinker much as the [rough tea, or maocha](sheng:processing), that other raw pu’er begins from."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:aging",

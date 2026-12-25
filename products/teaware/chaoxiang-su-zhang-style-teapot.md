@@ -6,8 +6,6 @@ material: "Clay"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "228 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Chaozhou clay teapots are the other great Chinese teapot tradition alongside Yixing.

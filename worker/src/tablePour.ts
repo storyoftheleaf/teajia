@@ -22,6 +22,7 @@ import { chestTeaSql } from './hostTableTeas';
 import { canMovePourStock, POUR_NAME_MAX, pouredGrams, readStockAuthority, shelfTeas } from './pourSit';
 import { insertServing, pourConflict, pourStockGuard, preparePourStock, readPourStock, runPourAction } from './pourWrites';
 import { sessionInstant } from '../../shared/sessionEnd';
+import { privateJson } from './privateJson';
 
 type Env = { DB: D1Database };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -38,12 +39,7 @@ type Deps<E> = {
   requireShopOwner: (request: Request, env: E) => Promise<{ accountId: string; userId?: string | null } | { error: Response }>;
 };
 
-function reply(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-}
-const refuse = (error: string, code: string, status = 400) => reply({ error, code }, status);
+const refuse = (error: string, code: string, status = 400) => privateJson({ error, code }, status);
 const stockRefusal = () => refuse('Only the stock owner, staff with Stock permission or a named pourer can change these grams.', 'pour_stock_permission', 403);
 
 /** Whether this person is one the shop's owner named to pour its tea. */
@@ -109,7 +105,7 @@ export function tablePourRoutes<E extends Env>(deps: Deps<E>): [string, string, 
       })) : Promise.resolve([]),
       shelfTeas(env, own.table.account_id, false, row => ({ shelf: 'chest', can_deduct: canMove(own.table.account_id, owner(row)) })),
     ]);
-    return reply({ teas: [...shopTeas, ...chestTeas], sit: await tableSit(env.DB, own.table, own.host, shop) });
+    return privateJson({ teas: [...shopTeas, ...chestTeas], sit: await tableSit(env.DB, own.table, own.host, shop) });
   };
 
   // POST /api/me/tables/:id/pour { product_id? | name?, grams? }: one tea poured at this table.
@@ -172,7 +168,7 @@ export function tablePourRoutes<E extends Env>(deps: Deps<E>): [string, string, 
       });
     if (result instanceof Response) return result;
     await deps.stockChanged?.(request, env, result.stock_account_id);
-    return reply({ poured: result.menu_id, sit: await tableSit(db, table, host, await deps.shopShelf(env, host.userId)) }, 201);
+    return privateJson({ poured: result.menu_id, sit: await tableSit(db, table, host, await deps.shopShelf(env, host.userId)) }, 201);
   };
 
   // DELETE /api/me/tables/:id/pour/:menuId: take back this serving. Planned
@@ -233,14 +229,14 @@ export function tablePourRoutes<E extends Env>(deps: Deps<E>): [string, string, 
       });
     if (result instanceof Response) return result;
     await deps.stockChanged?.(request, env, result.stock_account_id);
-    return reply({ sit: await tableSit(db, table, host, await deps.shopShelf(env, host.userId)) });
+    return privateJson({ sit: await tableSit(db, table, host, await deps.shopShelf(env, host.userId)) });
   };
 
   // GET /api/admin/pour/pourers: the people this shop's owner has named to pour its tea.
   const pourers: Handler<E> = async (request, env) => {
     const owner = await deps.requireShopOwner(request, env);
     if ('error' in owner) return owner.error;
-    return reply({ pourers: await namedPourers(env.DB, owner.accountId) });
+    return privateJson({ pourers: await namedPourers(env.DB, owner.accountId) });
   };
 
   // POST /api/admin/pour/pourers { email }: name a person who already has an account.
@@ -254,7 +250,7 @@ export function tablePourRoutes<E extends Env>(deps: Deps<E>): [string, string, 
     if (!user) return refuse('Nobody has signed up with that email yet.', 'pourer_unknown', 404);
     await env.DB.prepare('INSERT OR IGNORE INTO shop_pourers (account_id, user_id, named_by_user_id) VALUES (?, ?, ?)')
       .bind(owner.accountId, user.id, owner.userId ?? null).run();
-    return reply({ pourers: await namedPourers(env.DB, owner.accountId) }, 201);
+    return privateJson({ pourers: await namedPourers(env.DB, owner.accountId) }, 201);
   };
 
   // DELETE /api/admin/pour/pourers/:userId: they no longer pour this shop's tea.
@@ -262,7 +258,7 @@ export function tablePourRoutes<E extends Env>(deps: Deps<E>): [string, string, 
     const owner = await deps.requireShopOwner(request, env);
     if ('error' in owner) return owner.error;
     await env.DB.prepare('DELETE FROM shop_pourers WHERE account_id = ? AND user_id = ?').bind(owner.accountId, userId).run();
-    return reply({ pourers: await namedPourers(env.DB, owner.accountId) });
+    return privateJson({ pourers: await namedPourers(env.DB, owner.accountId) });
   };
 
   return [

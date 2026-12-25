@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:54:11.642Z",
+  "composedAt": "2026-12-24T04:20:37.044Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": null,
     "origin": "Taiwan",
+    "leftOutNameWords": [
+      "Huakang"
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -20,11 +23,13 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "Huakang Oolong is an oolong grown in [Taiwan](taiwan:where-it-is), the island off the coast of Fujian. The record names only the island. That says where the leaf grew and nothing more: not the mountain, the height, the cultivar or the style. Where a seller names a mountain or township, that is the fuller claim."
+        "label": "The place",
+        "text": "This is an oolong from Taiwan, an island whose tea began across the water. Settlers from [Fujian](taiwan:where-it-is) carried over both the plants and the know-how, and in the 1860s a Scottish merchant, John Dodd, worked with Li Chunsheng of Taipei to sell the island’s tea abroad as [Formosa Oolong](taiwan-oolong:history). It became one of Taiwan’s leading exports. Today the island makes black and green tea too, but oolong is still what people think of when you say [Taiwan](taiwan:known-for)."
       },
       {
         "layer": "type",
-        "text": "Oolong is the [partly oxidised tea](oolong:definition), standing between green tea and red. On the island most of it is lightly to moderately oxidised and rolled into balls, with [Qingxin oolong](taiwan-oolong:definition) the main cultivar and Jinxuan the other common one. The plants and the craft came with settlers from that coast. In the 1860s the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold the island's tea abroad as [Formosa Oolong](taiwan-oolong:history)."
+        "label": "The making",
+        "text": "An [oolong](oolong:definition) can stop almost anywhere between green tea and red tea. Most of Taiwan’s stop early or around the middle, with a [light to moderate oxidation](taiwan-oolong:definition), and are rolled into balls."
       }
     ],
     "notice": {
@@ -34,6 +39,8 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -41,6 +48,14 @@
   "claimUses": [
     {
       "claimId": "taiwan:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan-oolong:history",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
@@ -52,15 +67,11 @@
       "rev": 1
     },
     {
-      "claimId": "taiwan-oolong:history",
-      "rev": 1
-    },
-    {
       "claimId": "taiwan-oolong:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:54.874Z"
+  "approvedAt": "2026-12-24T10:03:14.259Z"
 }

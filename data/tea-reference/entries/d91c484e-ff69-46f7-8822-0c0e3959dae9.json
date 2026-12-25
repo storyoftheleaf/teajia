@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:41:48.333Z",
+  "composedAt": "2026-12-24T04:20:37.015Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": 1930,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Powder in the name is 茶末, the fine broken leaf, here loose and never pressed."
+    ],
     "stockGrams": 70,
-    "pricePerGramUsd": 8.06,
+    "pricePerGramUsd": null,
     "tags": [
       "ancient sweetness",
       "faint wood",
@@ -24,12 +27,14 @@
     "productId": "d91c484e-ff69-46f7-8822-0c0e3959dae9",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [raw pu’er](sheng:identity) from Yunnan, dated 1930 and now in powdered form. How it was first made is not recorded. It predates the [state factories](sheng:history): the private tea houses were folded into them only after 1949, when pu’er began to be made to standard recipes."
+        "layer": "type",
+        "label": "The making",
+        "text": "Powder in this name means 茶末, the fine broken leaf. It is loose and it was never pressed, so it stands apart from the [cakes, bricks and tuo](sheng:pressing) that other pu’er is pressed into. Those shapes began as a way to load tea neatly onto pack animals, and this leaf never took one. In every other way it is raw pu’er from Yunnan, [dried in the sun](sheng:making) and then left to [change slowly](sheng:aging) without the quick fermentation that shou is given."
       },
       {
         "layer": "age",
-        "text": "At ninety-six years it is far past both the ten years some count as [aged raw pu’er](sheng:ageing) and the twenty or more that many wait for. Its form matters to how a tea changes. A tight cake ages slowly and loose leaf faster, because [pressing](sheng:pressing) sets the pace of ageing."
+        "label": "The years",
+        "text": "The tea was made in 1930, which makes it {age 1930} years old. Pu’er still belonged to the [private tea houses](sheng:history) then. They were folded into state factories after 1949, when this leaf was already nineteen years old. When [collectors](sheng:history-modern) went looking for aged raw pu’er in the 1980s, it had passed fifty."
       }
     ],
     "notice": {
@@ -39,13 +44,23 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:identity",
+      "claimId": "sheng:pressing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:making",
+      "rev": 2
+    },
+    {
+      "claimId": "sheng:aging",
       "rev": 1
     },
     {
@@ -53,11 +68,7 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:pressing",
+      "claimId": "sheng:history-modern",
       "rev": 1
     },
     {
@@ -67,5 +78,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.920Z"
+  "approvedAt": "2026-12-24T10:03:15.199Z"
 }

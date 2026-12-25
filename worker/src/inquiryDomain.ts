@@ -1,5 +1,8 @@
+import { inquiryPacking } from '../../src/lib/orderTrackingDomain';
+export { inquiryPacking, inquiryPackingLabel } from '../../src/lib/orderTrackingDomain';
 import { quoteGrams, sellUnitOf, warePieceUsd, wholePieceOf } from '../../src/lib/teaPricing';
 import { canonicalCurrency, isoCurrencyCode } from '../../src/lib/currency';
+import { digestOf } from './secretText';
 
 const TRACKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
 
@@ -10,22 +13,6 @@ export function inquiryEmail(value: string): boolean {
 export function inquiryPhone(value: unknown): string | null {
   if (typeof value !== 'string' || !/^[+\d\s().-]+$/.test(value.trim())) return null;
   return value.replace(/\D/g, '').length >= 7 ? value.trim() : null;
-}
-
-export function inquiryPacking(item: Record<string, any>): { packGrams: number; packs: number } | null {
-  const packGrams = item.packGrams ?? item.quantityGrams ?? item.qty;
-  const packs = item.packs ?? 1;
-  if (!Number.isInteger(packGrams) || packGrams <= 0 || packGrams > 9999
-    || !Number.isInteger(packs) || packs < 1 || packs > 99
-    || (item.quantityGrams != null && packGrams * packs !== item.quantityGrams)) return null;
-  return { packGrams, packs };
-}
-
-export function inquiryPackingLabel(item: Record<string, any>): string {
-  const packing = inquiryPacking(item);
-  if (!packing) return '';
-  const amount = item.category === 'ware' ? `${packing.packGrams} pcs` : `${packing.packGrams} g`;
-  return packing.packs > 1 ? `${packing.packs} × ${amount}` : amount;
 }
 
 /** Use the shop's current catalogue and its shared pack arithmetic, never a client price. */
@@ -122,8 +109,7 @@ export function isValidTrackingToken(value: unknown): value is string {
 }
 
 export async function sha256Hex(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return digestOf(new TextEncoder().encode(value));
 }
 
 function stableValue(value: unknown): unknown {

@@ -8,7 +8,7 @@ import type { SampleHolding } from './phone/PhoneSamplesList';
 // Sampling is a state of a tea, not a second kind of record (Adrian,
 // 2026-10-11): "It's just an earlier state of that product inventory." So the
 // Samples view draws every sample the same way, whether it is a shelf product
-// bought to sample (100 g from Lao Tong Zhi) or a Curate tea with only a
+// bought to sample (100 g from Luo Shan) or a Curate tea with only a
 // portion in a bag. One row, the same as any Stock row, with the sampling
 // controls folded out beneath it.
 //
@@ -28,7 +28,7 @@ export const notesKeyOfRow = (id: string) => (isCurateRow(id) ? curateIdOfRow(id
 export const isSampleRow = (p: Product) => isCurateRow(p.id) || effectivePurpose(p) === 'sample';
 
 /**
- * Item codes ("LKY-PE1") are Adrian's internal identifiers, imported at the
+ * Item codes ("HTH-PE1") are Adrian's internal identifiers, imported at the
  * front of a vendor's name. They are shown small beside the name, never as
  * part of it, and kept when the name is edited.
  */

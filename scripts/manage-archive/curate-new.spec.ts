@@ -5,7 +5,7 @@ import { warm, SIZES } from './lib';
 import { click, room } from './steps';
 
 const V2 = '/admin/compass/v2';
-const PO = [{ id: 'po-1', vendor_name: 'Huang Wei', vendor_id: 'vendor-huang', display_currency: 'Yuan', status: 'pending', total_usd: 194.37,
+const PO = [{ id: 'po-1', vendor_name: 'Hazel Wen', vendor_id: 'vendor-huang', display_currency: 'Yuan', status: 'pending', total_usd: 194.37,
   items_json: JSON.stringify([{ name: 'Oil-Paper Tea Brick', quantity: 500, priceIsPerGram: false, pricePerUnit: 500, currency: 'Yuan', compassEntryId: 'e1' }]) }];
 
 for (const s of SIZES) {
@@ -26,8 +26,8 @@ for (const s of SIZES) {
     await at(`${V2}?tab=teas`, 'filters', 'Teas tab with filters open.', () => click(page, page.getByRole('button', { name: /Filters/ })));
     await at(`${V2}?tab=teas`, 'add-tea', 'Add a tea (the plus / new entry control).', () => click(page, page.getByText(/^\+ ?Tea$/), 1200), true);
     await at(`${V2}?tab=teas`, 'search', 'Teas search with a query typed.', async () => { await page.getByPlaceholder('Search teas').filter({ visible: true }).first().fill('oolong'); await page.waitForTimeout(600); });
-    await at(V2, 'vendor-opened', 'A vendor opened in Vendors.', async () => { await vendorsTab(); return click(page, page.getByText('Huang Wei'), 1500); }, true);
-    await at(`${V2}?tab=orders`, 'order-opened', 'An order opened in Orders.', () => click(page, page.getByText('Huang Wei'), 1500), true);
+    await at(V2, 'vendor-opened', 'A vendor opened in Vendors.', async () => { await vendorsTab(); return click(page, page.getByText('Hazel Wen'), 1500); }, true);
+    await at(`${V2}?tab=orders`, 'order-opened', 'An order opened in Orders.', () => click(page, page.getByText('Hazel Wen'), 1500), true);
     await at(`${V2}?tab=table`, 'table-start', 'Table tab, Start a table (whose?).', () => click(page, page.getByText('whose?'), 1500), true);
     await at(`${V2}?tab=teas`, 'tea-row-tapped', 'A tea row tapped in the Teas tab.', () => click(page, page.getByText('Yiwu Gushu Spring'), 1500), true);
   });

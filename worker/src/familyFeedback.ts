@@ -16,6 +16,7 @@
  * Reports are described here too, so the shop can read what was reported
  * without a second lookup.
  */
+import { SOMEONE, shownName } from './shownName';
 import { journalRowToNotes } from './tastingNoteCuration';
 import { wordsFromSittings } from './familyPersonTastings';
 import { signedFamilyMediaUrl } from './familyMedia';
@@ -121,6 +122,16 @@ export function feedbackFromRow(
   return out;
 }
 
+/**
+ * A note its writer shared, or one by the shop's own people, carries their name
+ * and page. A private one carries what they chose to show (shownName.ts).
+ */
+function asTheyAreShown(row: Record<string, any>): Record<string, any> {
+  if (Number(row.shared) === 1 || Number(row.of_the_shop) === 1) return row;
+  const name = shownName(row.own_name, row.first_name_shown);
+  return { ...row, author_name: name === SOMEONE ? 'Someone' : name, page_id: null, page_hidden: 0 };
+}
+
 /** All notes written about this shop's teas, newest first, optionally only those written in [from, to). */
 export async function feedbackNotes(
   db: D1Database,
@@ -131,9 +142,11 @@ export async function feedbackNotes(
     db.prepare(
       `SELECT j.id, j.product_id, j.user_id, j.note, j.tasting, j.tastings, j.personal_note, j.created_at,
               COALESCE(NULLIF(p.given_name, ''), p.product_name) AS product_name,
-              u.id AS author_user_id,
+              u.id AS author_user_id, u.name AS own_name, u.first_name_shown,
+              (u.platform_role IN ('platform_owner', 'platform_admin') OR EXISTS (SELECT 1 FROM account_members m
+                WHERE m.account_id = ?1 AND m.user_id = u.id AND m.status = 'active' AND m.role IN ('owner', 'staff'))) AS of_the_shop,
               COALESCE((SELECT NULLIF(c.display_name, '') FROM contributors c WHERE c.user_id = u.id AND c.is_published = 1 ORDER BY c.created_at LIMIT 1),
-                       NULLIF(u.name, ''), u.username, j.user_id) AS author_name,
+                       NULLIF(u.name, ''), u.username) AS author_name,
               (SELECT c.id FROM contributors c WHERE c.user_id = u.id AND c.is_published = 1 ORDER BY c.created_at LIMIT 1) AS page_id,
               EXISTS (SELECT 1 FROM member_tasting_shares s WHERE s.journal_entry_id = j.id AND s.share_state IN ('page', 'offered')) AS shared,
               EXISTS (SELECT 1 FROM family_hides h WHERE h.account_id = p.account_id AND h.target_kind = 'tasting' AND h.target_id = j.id) AS tasting_hidden,
@@ -156,7 +169,7 @@ export async function feedbackNotes(
 
   const from = range ? new Date(range.from).getTime() : null;
   const to = range ? new Date(range.to).getTime() : null;
-  const notes = (journals.results ?? []).flatMap(row => feedbackFromRow(row, resolved)).filter(note => {
+  const notes = (journals.results ?? []).flatMap(row => feedbackFromRow(asTheyAreShown(row), resolved)).filter(note => {
     if (from === null || to === null) return true;
     if (!note.written_at) return false;
     const at = new Date(note.written_at).getTime();

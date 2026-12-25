@@ -1,5 +1,4 @@
 import { PageTop } from '../components/shared/PageTop';
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export const PHOTOGRAPH_SECTIONS: Array<{ title: string; body: string[] }> = [
@@ -44,7 +43,7 @@ export default function PhotographsPage() {
         {PHOTOGRAPH_SECTIONS.map((s) => (
           <section key={s.title} className="space-y-4 border-t border-tea-border pt-8">
             <h2 className="h3">{s.title}</h2>
-            {s.body.map((p) => <p key={p.slice(0, 32)} className="body-light">{p}</p>)}
+            {s.body.map((p) => <p key={p.slice(0, 32)} className="max-w-[60ch] body-light">{p}</p>)}
           </section>
         ))}
       </div>

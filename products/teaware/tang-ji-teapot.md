@@ -6,8 +6,6 @@ material: "Clay"
 teawareCategory: pot
 grams: 3
 stock: 3
-cost: "700 NT"
-vendor: "Taiwan Direct"
 ---
 
 Tang Ji is a Taiwanese pottery name with roots in traditional Chinese teapot craft.

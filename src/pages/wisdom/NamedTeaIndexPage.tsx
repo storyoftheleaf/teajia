@@ -72,7 +72,7 @@ export function traditionLabel(tradition: string): string {
     .join(', ');
   if (!cleaned) return tradition;
   const words = cleaned.split(/\s+/);
-  const label = words.length > 3 ? words.slice(-3).join(' ') : cleaned;
+  const label = words.length > 3 ? words.slice(-3).join(' ').replace(/^(and|or) /i, '') : cleaned;
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 

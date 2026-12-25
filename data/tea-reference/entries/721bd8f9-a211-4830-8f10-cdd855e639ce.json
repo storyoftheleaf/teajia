@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "It began as [maocha](sheng:making), the rough tea of Yunnan’s large-leaf trees: wok-fried to kill the green and dried in the sun, but never hot-air dried, so the enzymes that survived could keep the leaf changing over time. Made in the 1980s, it is well past the point where the trade starts to call raw pu’er [aged](sheng:ageing). Some count from ten years, and many wait for twenty or more."
+        "text": "It began as [maocha](sheng:making), the rough tea of Yunnan’s large-leaf trees: wok-fried to kill the green and dried in the sun, but never hot-air dried, so the enzymes that survived could help keep the leaf changing over time. Made in the 1980s, it is well past the point where the trade starts to call raw pu’er [aged](sheng:ageing). Some count from ten years, and many wait for twenty or more."
       }
     ],
     "notice": {
@@ -45,11 +45,11 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Seven years have passed since this cake was pressed, which puts it in the stretch between five and ten years when the [smell of the pile](shou:age-settling) has usually aired away."
+        "text": "{Age 2019} years have passed since this cake was pressed, and the [smell of the pile](shou:age-settling) has usually aired away somewhere between five and ten."
       }
     ],
     "notice": {
@@ -70,7 +70,7 @@
     },
     {
       "claimId": "sticky-rice:definition",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sticky-rice:the-herb",

@@ -12,6 +12,9 @@ export interface TrackedOrder {
         invoice_number: string;
         status: string;
         fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
+        /** An unaccepted US request, including a cancellation before the shop confirmed it. */
+        quote_before_payment?: boolean;
+        order_payment_deadline?: string | null;
         shipping_cost_usd?: number | null;
         shipping_quote_status?: 'requested' | 'confirmed' | null;
         shipping_status?: string | null;
@@ -82,6 +85,7 @@ export interface CustomerOrderDetail {
     can_keep?: boolean;
   }>;
   subtotal_amount_usd: number;
+  quote_before_payment?: boolean;
   shipping_amount_usd: number;
   shipping_quote_status?: 'requested' | 'confirmed' | null;
   total_amount_usd: number;

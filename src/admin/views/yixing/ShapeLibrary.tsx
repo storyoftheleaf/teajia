@@ -2,6 +2,7 @@ import { Button } from '../../../components/shared/Button';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useInputParam } from '../../../hooks/useStepParam';
 import { ImageOverlayModal } from '../../../components/shop/alcove/AlcoveModals';
 import { TYPOGRAPHY_CLASSES as TYPE } from '../../../designTokens';
 import { QUIET_LINK } from '../../../pages/wisdom/frame';
@@ -191,8 +192,9 @@ export function ShapeLibrary({ board, auth, revision, onShape, onReload }: {
   const selectedAsset = params.get('ref');
   const missingSelection = child && !editing && (!chosen ||
     (selectedAsset && !shapeExemplars(chosen).some(example => example.asset === selectedAsset)));
-  const search = params.get('q') ?? '';
-  const silhouette = SHAPE_SILHOUETTES.find(item => item === params.get('silhouette')) ?? '';
+  const [search, setSearch] = useInputParam('q', ['page']);
+  const [outline, setOutline] = useInputParam('silhouette', ['page']);
+  const silhouette = SHAPE_SILHOUETTES.find(item => item === outline) ?? '';
   const filtered = matchingShapes(library?.forms ?? [], search, silhouette);
   const lastPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(lastPage, Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1));
@@ -205,13 +207,6 @@ export function ShapeLibrary({ board, auth, revision, onShape, onReload }: {
     }
     if (asset) next.set('ref', asset);
     return SHAPE_LIBRARY_PATH + (childPath ? '/' + encodeURIComponent(childPath) : '') + (next.size ? '?' + next : '');
-  }
-
-  function filter(key: 'q' | 'silhouette', value: string) {
-    const next = new URLSearchParams(params);
-    next.delete('page');
-    if (value) next.set(key, value); else next.delete(key);
-    setParams(next, { replace: true });
   }
 
   function goToPage(nextPage: number) {
@@ -248,12 +243,12 @@ export function ShapeLibrary({ board, auth, revision, onShape, onReload }: {
         <div className="my-3 grid gap-2 sm:grid-cols-2">
           <label className="min-w-0">
             <span className={TYPE.label}>Search shapes</span>
-            <input type="search" className={field} value={search} onChange={event => filter('q', event.target.value)}
+            <input type="search" className={field} value={search} onChange={event => setSearch(event.target.value)}
               placeholder="Chinese name, pinyin or maker" />
           </label>
           <label className="min-w-0">
             <span className={TYPE.label}>Silhouette</span>
-            <select className={field} value={silhouette} onChange={event => filter('silhouette', event.target.value)}>
+            <select className={field} value={silhouette} onChange={event => setOutline(event.target.value)}>
               <option value="">All silhouettes</option>
               {SHAPE_SILHOUETTES.map(item => <option key={item}>{item}</option>)}
             </select>

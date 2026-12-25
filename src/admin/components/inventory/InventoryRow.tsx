@@ -1,6 +1,5 @@
 import '../../../styles/manage-rooms.css';
 import { stampDay } from '../../../lib/serverStamp';
-import { mediaUrl } from '../../../lib/mediaUrl';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { NotesWaitingMark } from '../../../components/tea/TeaNotes';
 import { WrittenMark } from './WrittenMark';
@@ -153,7 +152,7 @@ function InventoryRowBase(props: InventoryRowProps) {
     void saveSampleRowQuote(product.id, entryId, field, text, onProductUpdate)
       .catch(e => showToast(e instanceof Error ? e.message : 'Could not save the quote.', 'error'));
   };
-  // The item code ("LKY-PE1") is Adrian's identifier, shown small beside the
+  // The item code ("HTH-PE1") is Adrian's identifier, shown small beside the
   // name and kept when the name is edited, never as the start of the name.
   const coded = splitItemCode(product.productName);
   // The tea's code (V1T12) by its name; tapping it opens the tea (Adrian, 2026-11-28).

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:40:14.399Z",
+  "composedAt": "2026-12-24T06:13:05.755Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": null,
     "origin": "Yunnan, China",
+    "nameNotes": [
+      "Purple Bud (紫芽) means the young buds come out purple instead of green, and 嫩 in the Chinese name means tender: they were picked young."
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 0.76,
+    "pricePerGramUsd": null,
     "tags": [
       "wild berries",
       "light grape",
@@ -24,12 +27,19 @@
     "productId": "3a49cede-89ad-45fd-8c7b-afe80c883e98",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Purple buds from wild tea trees in Yunnan, made as [white tea](white:definition): the leaf is only withered and dried, never heated to stop its change and never rolled, so each bud keeps its natural shape and the white down that gives the style its name."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "Wild tea trees gave the leaf for this one. The Chinese name has the word [ye sheng](wild:ye-fang), 野生, which is used for trees that came up on their own in the forest. There is a similar word, ye fang, for trees that people planted and then left untended until the grass grew up between them. English calls both of them wild, so it helps to know which word is in the name."
+      },
+      {
+        "layer": "grade",
+        "label": "The grade",
+        "text": "Purple Bud, 紫芽, is about colour. The young buds on these trees come out [purple](purple-bud:definition) where you would expect green. On old trees grown from seed only some do this, and one tree may show as few as three purple shoots, so a batch is [gathered shoot by shoot](purple-bud:picking). The Chinese name also starts with 嫩, tender, which tells you they were picked young. Yunnan white tea is mostly [a spring picking](yunnan-white:definition) of buds, or of a bud with one to three leaves."
       },
       {
         "layer": "type",
-        "text": "This lot was air dried, which is the [Yunnan way](yunnan-white:making) of finishing white tea, without the low final bake that Fujian white usually gets. It is sold loose, as leaf rather than a pressed cake. White tea from Yunnan is [new to the market](yunnan-white:history), and its trade has grown only in recent years."
+        "label": "The making",
+        "text": "From there the leaf is mostly left in peace. It withers in the shade or indoors, away from the hot midday sun, and then [the air dries it](yunnan-white:making). Nobody rolls it or presses it, so the buds [keep the shape](white:definition) they grew in."
       }
     ],
     "notice": {
@@ -40,13 +50,26 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "white:definition",
+      "claimId": "wild:ye-fang",
+      "rev": 1
+    },
+    {
+      "claimId": "purple-bud:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "purple-bud:picking",
+      "rev": 1
+    },
+    {
+      "claimId": "yunnan-white:definition",
       "rev": 1
     },
     {
@@ -54,7 +77,7 @@
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:history",
+      "claimId": "white:definition",
       "rev": 1
     },
     {
@@ -64,5 +87,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:50.855Z"
+  "approvedAt": "2026-12-24T10:02:53.752Z"
 }

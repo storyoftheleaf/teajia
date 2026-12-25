@@ -31,12 +31,12 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "The leaf comes from Yunnan’s large-leaf tea trees. It is withered, then fried in a wok to [kill the green](sheng:making), and that heat stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled and dried in the sun into maocha, the rough tea that is then [pressed into a cake](sheng:pressing). Pressing began so the tea could travel on pack animals, and it still decides how a tea ages: a tight, large cake changes slowly and a loose or small one faster."
+        "text": "The leaf comes from Yunnan’s large-leaf tea trees. It is withered, then fried in a wok to [kill the green](sheng:making), and that heat stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. It is rolled and dried in the sun into maocha, the rough tea that is then [pressed into a cake](sheng:pressing). Pressing began so the tea could travel on pack animals, and it still decides how a tea ages: a tight, large cake changes slowly and a loose or small one faster."
       },
       {
         "layer": "age",
         "label": "The years",
-        "text": "Twenty years have passed since this cake was made. Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide [how fast it changes](sheng:storage). That is why the years a cake has spent, and where, belong to [its own history](sheng:aging) rather than to a promise of quality. The trade does not agree where [aged begins](sheng:ageing): some say ten years, and many wait for twenty or more, which is where this cake now stands. Chinese medicine counts young raw pu’er as cold, and tells of years of slow change [turning that cold](sheng:ageing-tcm) into a soft warmth."
+        "text": "{Age 2006} years have passed since this cake was made. Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide [how fast it changes](sheng:storage). That is why the years a cake has spent, and where, belong to [its own history](sheng:aging) rather than to a promise of quality. The trade does not agree where [aged begins](sheng:ageing): some say ten years, and many wait for twenty or more, which is where this cake now stands. Chinese medicine counts young raw pu’er as cold, and tells of years of slow change [turning that cold](sheng:ageing-tcm) into a soft warmth."
       }
     ],
     "notice": {
@@ -59,7 +59,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -67,7 +67,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:aging",

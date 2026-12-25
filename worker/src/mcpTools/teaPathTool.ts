@@ -1,10 +1,12 @@
+import { holdsText } from '../textSearch';
 import type { ToolModule, ToolHandler } from './registry';
 import { parseShortCode, teaShortCode } from '../../../src/lib/shortCodes';
-import { teaPath, type TeaPathStepId, type TeaPurchaseStatus } from '../../../shared/needsYou/teaPath';
+import { teaPath, type TeaPathStepId } from '../../../shared/needsYou/teaPath';
 import { curateManagerAccess, str, TEA_VENDOR_CODE } from './curateIntake';
 import { hasWisdomEntry } from '../wisdomEntryPrompt';
 import { shelfPricesFor } from '../productPricing';
 import { readStockSplit } from '../stockPlaces';
+import { purchaseStatusOf } from '../needsYouRead';
 
 // One tea from the moment it comes in to the moment someone can buy it, in one
 // read (Adrian, 2026-12-15: "I can know how to move through the process of
@@ -44,12 +46,6 @@ const STOP_OF: Record<TeaPathStepId, number> = {
 };
 const stopOf = (id: TeaPathStepId) => ({ stop: STOP_OF[id], stop_name: STOPS[STOP_OF[id] - 1] });
 
-function purchaseStatusOf(status: string | null | undefined): TeaPurchaseStatus {
-  if (status === 'in_stock') return 'received';
-  if (status === 'incoming') return 'ordered';
-  return 'none';
-}
-
 const fill = (path: string, teaId: string | null, productId: string | null) =>
   path.replace('{tea}', encodeURIComponent(teaId ?? '')).replace('{product}', encodeURIComponent(productId ?? ''));
 
@@ -71,14 +67,14 @@ async function findEntry(env: { DB: D1Database }, accountId: string, query: stri
   // A name: one matching word is a candidate (Adrian, 2026-12-04), Library first, then Stock.
   const words = query.toLowerCase().split(/\s+/).filter(word => word.length > 2).slice(0, 8); // D1 binds 100 values a statement: 8 words x 3 + 1
   if (!words.length) return { entry: null, product: null };
-  const like = words.map(() => `(LOWER(COALESCE(name,'')) LIKE ? OR LOWER(COALESCE(shop_name,'')) LIKE ? OR LOWER(COALESCE(chinese_name,'')) LIKE ?)`).join(' OR ');
+  const like = words.map(() => `(${holdsText('name')} OR ${holdsText('shop_name')} OR ${holdsText('chinese_name')})`).join(' OR ');
   const entries = (await env.DB.prepare(
     `SELECT *, ${TEA_VENDOR_CODE} AS vendor_code FROM tea_compass_entries WHERE account_id = ? AND ${ACTIVE} AND (${like}) ORDER BY updated_at DESC LIMIT 20`
-  ).bind(accountId, ...words.flatMap(word => [`%${word}%`, `%${word}%`, `%${word}%`])).all<Row>()).results ?? [];
-  const productLike = words.map(() => `(LOWER(COALESCE(product_name,'')) LIKE ? OR LOWER(COALESCE(given_name,'')) LIKE ? OR LOWER(COALESCE(chinese_name,'')) LIKE ?)`).join(' OR ');
+  ).bind(accountId, ...words.flatMap(word => [word, word, word])).all<Row>()).results ?? [];
+  const productLike = words.map(() => `(${holdsText('product_name')} OR ${holdsText('given_name')} OR ${holdsText('chinese_name')})`).join(' OR ');
   const products = (await env.DB.prepare(
     `SELECT * FROM products WHERE account_id = ? AND status != 'Archived' AND (${productLike}) ORDER BY updated_at DESC LIMIT 20`
-  ).bind(accountId, ...words.flatMap(word => [`%${word}%`, `%${word}%`, `%${word}%`])).all<Row>()).results ?? [];
+  ).bind(accountId, ...words.flatMap(word => [word, word, word])).all<Row>()).results ?? [];
   const score = (names: unknown[]) => words.filter(word => names.some(name => String(name ?? '').toLowerCase().includes(word))).length;
   const ranked = [
     ...entries.map(row => ({ kind: 'tea' as const, row, score: score([row.name, row.shop_name, row.chinese_name]) })),
@@ -150,6 +146,9 @@ const handler: ToolHandler = async (env, auth, args) => {
       shownInShop: product.shown_in_shop == null ? true : !!product.shown_in_shop,
       quantityPurchased: product.quantity_purchased == null ? null : Number(product.quantity_purchased),
       type: product.type ?? null,
+      inventoryPurpose: product.inventory_purpose ?? null,
+      isSample: !!product.is_sample,
+      isPersonal: !!product.is_personal,
     } : null,
     wisdomEntry: productId && !teaware ? hasWisdomEntry(productId) : undefined,
   });
@@ -209,7 +208,7 @@ const handler: ToolHandler = async (env, auth, args) => {
       ? { said: 'Rejected. Nothing more to do unless he changes his mind.' }
       : next
         ? { ...stopOf(next.id), step: next.id, said: HOW[next.id].say, tools: HOW[next.id].tools, open: `https://www.teajia.com${fill(HOW[next.id].screen, teaId, productId)}` }
-        : { said: 'All the way through: on the shop and buyable.' },
+        : { said: path.private ? 'All the way through: a private tea, never written up, priced or put on the shop.' : 'All the way through: on the shop and buyable.' },
     rules: 'Every write previews first; confirm only after Adrian says yes to the read-back. Freight is the boat rate unless he quotes air. Repeat back the code, total and place for any stock number he gives.',
   };
 };
@@ -219,7 +218,7 @@ export const teaPathTools: ToolModule = {
   defs: [{
     name: 'tea_path',
     scope: 'inventory:read',
-    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, the five stops Adrian knows (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; a bought tea or teaware skips Taste and pick) and every step inside them done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
+    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, the five stops Adrian knows (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; a bought tea or teaware skips Taste and pick) and every step inside them done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. A private tea stops at its cost: it has no write-up, price, photo, shop or entry step. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
     inputSchema: { type: 'object', properties: { tea: { type: 'string', description: 'V1T12, a Curate or Stock id, or the tea\'s name.' } }, required: ['tea'], additionalProperties: false },
   }],
   handlers: { tea_path: handler },

@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yiwu, Yunnan, China"
 grams: 250
 stock: Unknown
-cost: "2300 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "aged sweetness"

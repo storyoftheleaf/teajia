@@ -8,8 +8,6 @@ year: 1988
 origin: "Anxi, Fujian, China"
 grams: 300
 stock: 250
-cost: "3000 NT"
-vendor: "Dong Tai"
 tastingNotes:
   - "roasted chestnut"
   - "dried apricot"

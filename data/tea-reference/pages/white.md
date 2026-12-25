@@ -7,6 +7,8 @@ native_name: 白茶
 parent: none
 visibility: public
 source_ids:
+  - wikipedia-fuding-dabai-2026
+  - wikipedia-zhenghe-dabai-2026
 ---
 
 ## What white tea is {#definition}
@@ -19,11 +21,11 @@ Withering is the step that makes white tea. The leaf is spread out and left to l
 
 ## The kinds of white tea {#grades}
 
-White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.
+White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. The national standard uses Gong Mei in a second sense, for leaf from bushes grown from seed. A grade name says how the leaf was picked; it says nothing about where it grew.
 
 ## Fuding and Zhenghe {#fuding-and-zhenghe}
 
-The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, with large, plump, downy buds, and Zhenghe Da Bai, a taller bush with smaller buds. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.
+The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. [cite:wikipedia-fuding-dabai-2026] [cite:wikipedia-zhenghe-dabai-2026] Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.
 
 ## Pressed white tea {#pressing}
 

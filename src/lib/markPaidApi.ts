@@ -5,7 +5,7 @@ type MarkPaidOutcome = InvoicePaymentOutcome & { success: true; changed: boolean
 /**
  * Mark paid, the seller's one tap: settles what an invoice still owes (the
  * buyer's fitting reports confirmed, the rest recorded). The same request id
- * sent again changes nothing. Used only by `MarkPaidButton`.
+ * sent again changes nothing. Used by `MarkPaidButton` and Record a sale (`QuickInvoiceModal`).
  */
 export function markInvoicePaid(invoiceId: string, requestId: string): Promise<MarkPaidOutcome> {
   return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(invoiceId)}/mark-paid`, {

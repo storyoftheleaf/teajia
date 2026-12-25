@@ -1,13 +1,13 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T00:14:47.568Z",
+  "composedAt": "2026-12-24T05:30:03.766Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "55606539-3eef-4b33-a52b-df3c87e38523",
     "name": "1990 Pre-Qingming Tea",
     "chineseName": "1990年清明前茶",
-    "type": "Green",
+    "type": "Shou Puer",
     "form": "Loose Leaf",
     "year": 1990,
     "origin": "China",
@@ -19,44 +19,61 @@
     "productId": "55606539-3eef-4b33-a52b-df3c87e38523",
     "paragraphs": [
       {
-        "layer": "age",
-        "text": "A loose leaf [green tea](green:definition) from China, dated 1990. Green tea is meant to be drunk within a year or two of picking, and no tradition of [keeping it for age](green:ageing) is recorded, so a leaf thirty-six years old is outside what the type was made for. With a green tea this old, the type itself promises nothing. What counts is how it was kept."
+        "layer": "grade",
+        "label": "The grade",
+        "text": "The leaf for this tea was picked before Qingming, the spring festival in the first days of April. [Pre-Qingming](pre-qingming:definition) is ming qian in Chinese, and it began as a word for the first green teas of the year in the Yangtze valley. [Pu’er borrowed it](pre-qingming:on-puer). In Yunnan old trees on high ground often don’t bud until late March or later, so leaf picked this early is scarce there."
       },
       {
         "layer": "type",
-        "text": "Like every green tea, the leaf was [fixed](green:making) by heat soon after picking. The heat stops the leaf's own enzymes before they can turn it brown. The leaf was then rolled to give it shape and dried until little water was left, so it would keep."
+        "label": "The making",
+        "text": "This is [ripe pu’er](shou:definition), so after the picking the leaf was fermented in a warm, damp pile. Most traditional factories do that on [cement floors or in tiled pits](shou:piling-today) that have been seasoned over years of use. This tea was then left loose."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "The leaf is from the spring of 1990, so it is {age 1990} years old. People begin to call a ripe pu’er [aged](shou:age-aged) at around ten years, and this one is well past that. The leaf goes on changing slowly, with the air and the moisture around it."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "green tea",
-      "text": "A fresh, clean cup that many call crisp, with a sweet, soft finish, and a pale green to yellow-green liquor. The smell runs from fresh leaf to flowers, and steamed teas lean grassy or seaweed-like. Too much heat or too long a steep turns the cup bitter and drying."
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "green:definition",
+      "claimId": "pre-qingming:definition",
       "rev": 1
     },
     {
-      "claimId": "green:ageing",
+      "claimId": "pre-qingming:on-puer",
       "rev": 1
     },
     {
-      "claimId": "green:making",
+      "claimId": "shou:definition",
       "rev": 1
     },
     {
-      "claimId": "green:common-impressions",
+      "claimId": "shou:piling-today",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T00:36:12.271Z"
+  "approvedAt": "2026-12-24T10:02:58.384Z"
 }

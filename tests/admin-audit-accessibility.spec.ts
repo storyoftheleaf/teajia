@@ -22,8 +22,8 @@ test('People audit identifies each contributor’s own contact selector under it
     { id: 'a', name: 'Ana Lee, tea room and community events organiser' },
   ] }));
   await page.goto('/admin/audit');
-  await expect(page.getByRole('heading', { level: 2, name: 'Suggested relationship updates' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Contributor contact bridge' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'People to mark' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Hosts and their contacts' })).toBeVisible();
   const ana = page.getByRole('combobox', { name: 'Linked contact for Ana Lee' });
   const mei = page.getByRole('combobox', { name: 'Linked contact for Mei Lau' });
   await expect(ana).toHaveValue('a');

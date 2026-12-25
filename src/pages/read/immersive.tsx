@@ -70,7 +70,7 @@
  * ║  swapped for real photography later.                              ║
  * ╚══════════════════════════════════════════════════════════════════╝
  */
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';

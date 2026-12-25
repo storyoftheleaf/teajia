@@ -13,6 +13,7 @@ import { decodeInventoryReceipt, effectiveInventoryPurpose, inventoryPurposeConf
 import { acquisitionStateSaid, ACQUISITION_STATES, isAcquisitionPurpose, isAcquisitionState, readAcquiredQuantity } from './curateAcquisition';
 import { nameProductColumns } from './productDefaults';
 import { linkImportReceiptPurchase } from './purchaseContinuity';
+import { digestOf } from './secretText';
 
 export interface CurateImportContext {
   accountId: string;
@@ -2007,7 +2008,7 @@ export async function uploadCurateImportEvidence(request: Request, env: ImportEn
     'application/vnd.ms-excel': 'xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
     'application/vnd.oasis.opendocument.spreadsheet': 'ods', 'application/vnd.oasis.opendocument.text': 'odt',
   };
-  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const digest = await digestOf(bytes);
   const key = `curate/${ctx.accountId}/${params.id}/${clientEvidenceId}-${digest}.${extensionByType[contentType]}`;
   const sourceId = crypto.randomUUID();
   const kind = contentType.startsWith('image/') ? 'photo' : contentType === 'application/pdf' ? 'invoice' : 'file';

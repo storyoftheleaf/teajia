@@ -1,4 +1,5 @@
 import { inspectJpeg } from './familyJpeg';
+import { digestOf } from './secretText';
 
 const FEATURES = ['profile', 'foot', 'lid', 'knob', 'spout', 'handle'] as const;
 const SOURCE_TYPES = ['Museum or exhibition', 'Maker catalogue', 'Specialist shop', 'Auction archive', 'Illustrated guide'];
@@ -111,8 +112,7 @@ async function readDraft(request: Request): Promise<Draft> {
   const sourceType = text(input, 'sourceType');
   if (!SOURCE_TYPES.includes(sourceType)) throw new ShapeInputError('Choose a source type.');
   const photo = jpegBytes(input.photo);
-  const photoSha256 = [...new Uint8Array(await crypto.subtle.digest('SHA-256', photo))]
-    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const photoSha256 = await digestOf(photo);
   const id = 'owner-' + photoSha256.slice(0, 24);
   const exemplar: OwnerExemplar = {
     id, asset: `assets/${id}.jpg`, imageUrl, recordUrl, sourceType,

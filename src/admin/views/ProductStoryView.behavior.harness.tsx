@@ -1,7 +1,6 @@
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { ProductStoryView } from './ProductStoryView';
 import { api, ApiError, getTokenClaims, setToken } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
@@ -42,7 +41,7 @@ api.compass.list = (async () => {
 }) as any;
 api.events.getTastingNotes = (async (id: string) => {
   const scope = identity(); requests.push({ kind: 'tasting', id, ...scope });
-  return [{ id: `${scope.account}-note`, impression: `${scope.account} floral peaches`, attendeeName: 'Guest' }];
+  return [{ id: `${scope.account}-note`, impression: `${scope.account} floral peaches`, attendeeName: 'Guest', teaName: `${scope.account}-${scope.user}-Tea` }];
 }) as any;
 confirm('account-a');
 function Harness() {
@@ -63,4 +62,6 @@ function Harness() {
   };
   return <Routes><Route path="/admin/products/:id/story" element={<ProductStoryView />} /><Route path="*" element={<div>Stock route</div>} /></Routes>;
 }
-createRoot(document.getElementById('root')!).render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/admin/stock', '/admin/products/tea-shared/story']} initialIndex={1}><Harness /></MemoryRouter></QueryClientProvider>);
+// The app's own router: Back counts its steps in the browser's history.
+window.history.replaceState(null, '', '/admin/products/tea-shared/story');
+createRoot(document.getElementById('root')!).render(<QueryClientProvider client={client}><BrowserRouter><Harness /></BrowserRouter></QueryClientProvider>);

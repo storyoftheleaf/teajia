@@ -20,11 +20,11 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Loose [raw pu’er](sheng:identity) made in 1976 from leaf grown in Menghai County, Yunnan. The county named on a label is a different claim from [Menghai Tea Factory](menghai-county:county-and-factory), which blends leaf from several of the county’s mountains. The leaf was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun into maocha, then [left loose](sheng:processing) rather than pressed. It is never dried with hot air afterwards, so some of the leaf’s own activity survives, and that is what lets it keep changing for years."
+        "text": "Loose [raw pu’er](sheng:identity) made in 1976 from leaf grown in Menghai County, Yunnan. The county named on a label is a different claim from [Menghai Tea Factory](menghai-county:county-and-factory), which blends leaf from several of the county’s mountains. The leaf was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun into maocha, then [left loose](sheng:processing) rather than pressed. It is never dried with hot air afterwards, so some of the leaf’s own activity survives, and that is part of what lets it keep changing for years."
       },
       {
         "layer": "age",
-        "text": "At fifty years it sits well past the point where the trade starts calling raw pu’er [aged](sheng:ageing): some set that at ten years, and many wait for twenty or more. Raw pu’er does not get shou’s quick fermentation, so it changes only [through storage](sheng:aging), and [heat and humidity](sheng:storage) decide how fast. Its five decades of keeping are part of its history as much as its age."
+        "text": "At {age 1976} years it sits well past the point where the trade starts calling raw pu’er [aged](sheng:ageing): some set that at ten years, and many wait for twenty or more. Raw pu’er does not get shou’s quick fermentation, so it changes only [through storage](sheng:aging), and [heat and humidity](sheng:storage) decide how fast. Its decades of keeping are part of its history as much as its age."
       }
     ],
     "notice": {
@@ -48,7 +48,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",
@@ -64,7 +64,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",

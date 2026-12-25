@@ -24,8 +24,8 @@ export function hasTasting(t: TastingData | undefined): boolean {
 }
 
 /**
- * A vendor's stock code at the front of a tea's name ("LKY-PE8 Top Aged
- * Yunnan Pu Erh", "XWT-LB1 Organic Liu Bao") is bookkeeping, not the tea's
+ * A vendor's stock code at the front of a tea's name ("HTH-PE8 Top Aged
+ * Yunnan Pu Erh", "MYT-LB1 Organic Liu Bao") is bookkeeping, not the tea's
  * name. Lists show the name alone; the code lives inside, on the tea's own
  * screen. The stored name is never changed, so search still finds "PE8".
  * A code is letters, a hyphen, then letters and at least one digit, so a

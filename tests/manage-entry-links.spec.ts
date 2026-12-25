@@ -1,4 +1,4 @@
-import { expect as playwrightExpect, test, type Page, type Route } from './fixtures';
+import { expect as playwrightExpect, tapFloor, test, type Page, type Route } from './fixtures';
 import { FAKE_TOKEN, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 const expect = playwrightExpect.configure({ timeout: 15_000 });
@@ -46,27 +46,120 @@ async function seedRecords(page: Page, role: 'owner' | 'staff' = 'owner', accoun
     { id: 'old', product_id: 'outside-current-stock', product_name: 'Unavailable tea', delta: -30, balance_after: 0 },
   ] } }));
   await page.route('**/api/sales/grants?**', route => route.fulfill({ json: [] }));
+  await page.route('**/api/admin/inquiries**', route => route.fulfill({ json: { inquiries: [] } }));
   await page.route('**/api/admin/events/pending-attendees', route => route.fulfill({ json: [] }));
 }
 
-test('the sessions toolbar keeps New session alongside the other actions on a narrow phone', async ({ page }) => {
+test('the sessions toolbar keeps New alongside the other actions on a narrow phone', async ({ page }) => {
   await seedRecords(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/admin/events');
   await expect(page.getByText('Unrelated tea', { exact: true })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  const actions = ['Pour', 'Tastings', 'Venues', 'New session'].map(name => page.getByRole('button', { name, exact: true }));
+  const actions = ['Places', 'Pour', 'New'].map(name => page.getByRole('button', { name, exact: true }));
   for (const action of actions) await expect(action).toBeInViewport({ ratio: 1 });
   const boxes = await Promise.all(actions.map(action => action.boundingBox()));
   expect(Math.max(...boxes.map(box => box!.y)) - Math.min(...boxes.map(box => box!.y))).toBeLessThan(10);
-  await actions[3].click({ trial: true });
+  await actions[2].click({ trial: true });
+});
+
+test('narrow sales rows keep the order status and wholesale quantities legible', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route('**/api/admin/inquiries**', route => route.fulfill({ json: { inquiries: [{
+    id: 'one', account_id: 'acct-bali', status: 'replied', name: 'Mei Guest', source: 'cart',
+    converted_invoice_id: 'prior-sale', created_at: '2024-12-24', items: [],
+  }] } }));
+  await page.route('**/api/wholesale/orders**', route => route.fulfill({ json: { orders: [{
+    id: 'shipment', buyer_name: 'Sandbox Australia', buyer_account_id: 'another-shop',
+    item_count: 1, status: 'confirmed', total_amount: 20, currency: 'USD', created_at: '2024-12-24',
+  }] } }));
+  await page.goto('/admin/activity?tab=waiting');
+  const inquiry = page.getByRole('button', { name: /Mei Guest/ }).getByText('Turned into an order');
+  await expect(inquiry).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await inquiry.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  for (const name of ['Sales', 'Inquiries by status']) {
+    const choices = page.getByRole('group', { name, exact: true }).getByRole('button');
+    const positions = await choices.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+    expect(new Set(positions).size, name).toBe(1);
+  }
+  await page.getByRole('button', { name: 'Open order', exact: true }).first().click({ trial: true });
+  await page.getByRole('group', { name: 'Sales' }).getByRole('button', { name: 'Wholesale' }).click();
+  const order = page.getByRole('button', { name: /Sandbox Australia/ });
+  await expect(order).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const label of ['Sandbox Australia', '1 tea', 'USD 20.00 total']) {
+    expect(await order.getByText(label, { exact: true }).evaluate(node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getClientRects().length;
+    }), label).toBe(1);
+  }
+});
+
+test('the Sales retry stays beside the tabs on a narrow phone and restores the count', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  let unavailable = true;
+  await page.route('**/api/admin/inquiries?status=new', route => unavailable
+    ? route.fulfill({ status: 503, json: { error: 'Temporarily unavailable' } })
+    : route.fulfill({ json: { inquiries: [{ id: 'new', account_id: 'acct-bali', status: 'new' }] } }));
+  await page.goto('/admin/activity?tab=orders');
+  const retry = page.getByRole('button', { name: 'Retry inquiry count' });
+  const sales = page.getByRole('group', { name: 'Sales', exact: true });
+  await expect(retry).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const heading = (await page.getByRole('heading', { name: 'Sales', exact: true }).boundingBox())!;
+  const invoice = (await page.getByRole('button', { name: 'Invoice', exact: true }).boundingBox())!;
+  expect(Math.abs(heading.y + heading.height / 2 - invoice.y - invoice.height / 2)).toBeLessThan(2);
+  // A system fallback can be wider than the site's webfont.
+  for (const family of ['', 'sans-serif']) {
+    await sales.evaluate((group, font) => { group.style.fontFamily = font; }, family);
+    await expect(retry).toBeInViewport({ ratio: 1 });
+    const tops = await sales.getByRole('button').evaluateAll(buttons => buttons.map(b => Math.round(b.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    const groupBox = (await sales.boundingBox())!;
+    const retryBox = (await retry.boundingBox())!;
+    expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(retryBox.x + 1);
+    expect(Math.abs(groupBox.y + groupBox.height / 2 - retryBox.y - retryBox.height / 2)).toBeLessThan(2);
+    expect(Math.min(retryBox.width, retryBox.height)).toBeGreaterThanOrEqual(tapFloor());
+  }
+  unavailable = false;
+  await retry.click();
+  await expect(sales.getByLabel('Waiting count 1')).toBeVisible();
+  await expect(retry).toHaveCount(0);
+});
+
+test('Sales keeps every typed character when searching orders and clears a missing match', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/admin/activity?tab=orders');
+  const sale = page.getByTestId('sales-row').filter({ hasText: 'SALE-101' });
+  await expect(sale).toBeVisible();
+  await page.getByRole('button', { name: 'Search orders', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Search orders' });
+  const history = await page.evaluate(() => window.history.length);
+  await search.pressSequentially('Tea guest');
+  await expect(search).toHaveValue('Tea guest');
+  await expect(page).toHaveURL(url => url.searchParams.get('search') === 'Tea guest' && url.searchParams.get('tab') === 'orders');
+  await expect(sale).toBeVisible();
+
+  await search.pressSequentially(' missing');
+  await expect(search).toHaveValue('Tea guest missing');
+  await expect(sale).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show every order' }).click();
+  await expect(search).toHaveValue('');
+  await expect(page).toHaveURL(url => !url.searchParams.has('search') && url.searchParams.get('tab') === 'orders');
+  await expect(sale).toBeVisible();
+  expect(await page.evaluate(() => window.history.length)).toBe(history);
 });
 
 test('a saved sale finds a past session by title on click and fresh entry', async ({ page }) => {
   await seedRecords(page);
   await page.goto('/admin/activity?tab=orders');
   await page.getByTitle('Attributed to: ' + title).filter({ visible: true }).first().click();
-  await expect(page.getByRole('textbox', { name: 'Search events' })).toHaveValue(title);
+  await expect(page.getByRole('textbox', { name: 'Search sessions' })).toHaveValue(title);
   await expect(page.getByText(title, { exact: true })).toBeVisible();
   await expect(page.getByText('Unrelated tea', { exact: true })).toHaveCount(0);
 
@@ -124,7 +217,7 @@ test('a sales-only member cannot open linked Stock or Sessions records', async (
 test('a second shop opening the addresses only sees its own records', async ({ page }) => {
   await seedRecords(page, 'owner', 'acct-other');
   await page.goto(sessionPath);
-  await expect(page.getByRole('textbox', { name: 'Search events' })).toHaveValue(title);
+  await expect(page.getByRole('textbox', { name: 'Search sessions' })).toHaveValue(title);
   await expect(page.getByText('Nothing matched. Try different words.')).toBeVisible();
   await expect(page.getByText(title, { exact: true })).toHaveCount(0);
 

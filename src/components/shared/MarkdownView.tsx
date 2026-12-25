@@ -289,5 +289,3 @@ export const MarkdownView: React.FC<{ source: string }> = ({ source }) => {
     </div>
   );
 };
-
-export default MarkdownView;

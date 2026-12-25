@@ -86,6 +86,19 @@ describe('whats_waiting hears the teas', () => {
     expect(answer.spoken.indexOf('No orders')).toBeLessThan(answer.spoken.indexOf('In Curate'));
   });
 
+  it('a tea the shelf prices from its cost is not asked for a price; one with no price is', async () => {
+    const db = await seed();
+    db.sqlite.prepare(`INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd) VALUES ('Yuan', 0.14)`).run();
+    const waitsIn = async (group: string) =>
+      ((await ask(db, TOKEN, { kind: 'teas' })).teas.groups.find((g: any) => g.id === group)?.items ?? []).map((item: any) => item.name);
+    expect(await waitsIn('priced')).not.toContain('Shuixian Dancong');
+    expect(await waitsIn('photo')).toContain('Shuixian Dancong');
+
+    // A cost in a currency with no rate prints a dash on the shelf, so it still needs a price.
+    db.sqlite.prepare(`UPDATE products SET cost_currency = 'XXX' WHERE id = ?`).run(WITH_ENTRY);
+    expect(await waitsIn('priced')).toContain('Shuixian Dancong');
+  });
+
   it('kind teas reads the Curate half alone; a sales-only key never hears the teas', async () => {
     const db = await seed();
     expect((await ask(db, TOKEN, { kind: 'teas' })).spoken).toMatch(/^In Curate:/);

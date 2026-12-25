@@ -8,6 +8,7 @@ import { teaReferencePreviewPlugin } from './scripts/tea-reference-website-previ
 import { pdfjsAssetsPlugin } from './scripts/pdfjs-assets-plugin.mjs';
 import { readDeliveryPlugin } from './scripts/read-delivery-plugin.mjs';
 import { routeFilesPlugin } from './scripts/route-files-plugin.mjs';
+import { searchOpenPlugin } from './scripts/search-open-plugin.mjs';
 
 const TEA_REFERENCE_PREVIEW_ONLY_MODULES = [
   '/src/pages/wisdom/PreviewWisdomHomePage.tsx',
@@ -38,6 +39,8 @@ export function teaReferenceProductionLeakGuard({
   };
 }
 
+const YOUR_TABLE_ICONS = /@phosphor-icons\/react\/dist\/(?:csr|defs)\/(?:Bell|BoxArrowUp|CaretLeft|CaretRight|ChatCircleDots|Coins|EnvelopeSimple|HandCoins|Invoice|Microphone|Question|TrayArrowDown|UserPlus|WhatsappLogo)\.es\.js/;
+
 export default defineConfig(({ command, mode }) => {
   const releaseRevision = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
   // The Pages Git build and the independent CI build must produce byte-identical
@@ -59,7 +62,11 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: '/',
     // Wisdom data loads after a tea page draws; unit tests start with it here.
-    test: { setupFiles: ['./tests/helpers/wisdomDataReady.ts'] },
+    // The worker suite shares one built database per run (worker/tests/helpers/databaseTemplate.ts).
+    test: {
+      setupFiles: ['./tests/helpers/wisdomDataReady.ts'],
+      globalSetup: ['./tests/helpers/databaseTemplateRun.ts'],
+    },
     define: {
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },
@@ -100,6 +107,7 @@ export default defineConfig(({ command, mode }) => {
       react(),
       pdfjsAssetsPlugin(),
       routeFilesPlugin(),
+      searchOpenPlugin(),
       teaReferencePreviewPlugin({
         command,
         mode,
@@ -253,6 +261,9 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('node_modules/@tanstack/')) {
               return 'query';
             }
+            // Each Phosphor icon carries its six weights (about 1 kB gzipped), and
+            // these are drawn on Your Table alone, so no other page pays for them.
+            if (YOUR_TABLE_ICONS.test(id)) return 'your-table-icons';
             // Icons and motion are shared by the first page and by pages that
             // load later. Left to Rollup, a single icon could land in its own
             // chunk that imports the entry while the entry imports it, and the

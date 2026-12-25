@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:57:45.708Z",
+  "composedAt": "2026-12-24T04:20:37.005Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": 2023,
     "origin": "Taiwan",
+    "nameNotes": [
+      "Gaoshan (高山) means high mountain, and in Taiwan the word is used for tea grown above about 1,000 metres."
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -20,15 +23,13 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This [red tea](red:definition) was grown in Taiwan, the island off the coast of Fujian whose tea came across the strait with settlers. The label names [only the island](taiwan:on-a-label), with no mountain or township within it. Taiwan is known above all for oolong, but it [turned to red tea under Japanese rule](taiwan:history), and its first red tea was made at Yuchi, near Sun Moon Lake."
-      },
-      {
-        "layer": "age",
-        "text": "The leaf was made in 2023, so it is now three years old. [Red tea has no tradition of ageing](red:ageing). It is meant to be drunk fresh, and kept sealed it holds for about a year and a half to three years, so this tea is at the far end of that span."
+        "label": "The place",
+        "text": "Gaoshan, 高山, means high mountain, and in Taiwan people use it for tea grown above about 1,000 metres. Up there the air is cool, fog comes in, and the sun reaches the leaf directly for only a few hours, so [the leaf grows slowly](taiwan:known-for). The island is known above all for oolong, and its high mountain oolong is part of the reason. This tea, from 2023, starts at that same height and was made into a red."
       },
       {
         "layer": "type",
-        "text": "English calls it black tea after the dark dry leaf, and Chinese calls it red after the colour of the cup. It is the fully oxidised tea. The fresh leaf is [withered](red:making) until it is soft enough to work, then rolled to break its cells, so that its juices and enzymes meet. It is left in warm, damp air until it turns from green to reddish brown, a step the Chinese trade calls fermentation. Hot air then dries it, which stops the change and keeps the tea stable."
+        "label": "The making",
+        "text": "Red tea has its own past on the island. It dates from the Japanese period, at [Yuchi, near Sun Moon Lake](red:history), while oolong had come earlier with settlers from Fujian. To make red tea, the leaf is withered until it goes soft, and then [rolled and bruised](red:making) so that its juices and enzymes meet. It rests in warm, damp air until the maker can see and smell that it has turned, and hot air brings the change to an end. In Chinese the tea is named for [the red of the cup](red:definition), and in English, black tea is named for the dark dry leaf."
       }
     ],
     "notice": {
@@ -37,29 +38,27 @@
       "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "red:definition",
+      "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
-      "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:history",
-      "rev": 1
-    },
-    {
-      "claimId": "red:ageing",
-      "rev": 1
+      "claimId": "red:history",
+      "rev": 2
     },
     {
       "claimId": "red:making",
+      "rev": 1
+    },
+    {
+      "claimId": "red:definition",
       "rev": 1
     },
     {
@@ -69,5 +68,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:10.484Z"
+  "approvedAt": "2026-12-24T10:03:00.993Z"
 }

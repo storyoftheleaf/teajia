@@ -6,8 +6,6 @@ material: "Glass"
 teawareCategory: cup
 grams: 1
 stock: 1
-cost: "5.51 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

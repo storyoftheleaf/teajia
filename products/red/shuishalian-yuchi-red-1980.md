@@ -7,8 +7,6 @@ year: 1980
 origin: "Yuchi, Nantou, Taiwan"
 grams: 300
 stock: 0
-cost: "6000 NT"
-vendor: "Master Bo"
 personal: true
 tastingNotes:
   - "dried longan"
@@ -20,7 +18,7 @@ tastingNotes:
 
 A 1980 red tea from Shuishalian, sitting between the 1979 and 1981 vintages in the collection.
 
-Three consecutive years of Shuishalian Yuchi red from Master Bo — 1979, 1980, and 1981. The 1980 and 1981 are priced equally at 6,000 NT, double the 1979. Whether the price reflects a different picking standard, a different cultivar selection, or simply a recognized quality jump between the two price tiers, having all three allows direct comparison of year-to-year variation from the same area.
+Three consecutive years of Shuishalian Yuchi red from one collection — 1979, 1980, and 1981. The 1980 and 1981 are priced equally, double the 1979. Whether the price reflects a different picking standard, a different cultivar selection, or simply a recognized quality jump between the two price tiers, having all three allows direct comparison of year-to-year variation from the same area.
 
 ## Terroir
 

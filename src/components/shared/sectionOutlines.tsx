@@ -56,6 +56,23 @@ const Outline: React.FC<{ label: string; children: React.ReactNode; testId: stri
   );
 };
 
+/** Read's contents list on its way: two groups of rows. */
+export const ReadContentsOutline: React.FC = () => (
+  <>
+    {[0, 1].map(group => (
+      <div key={group} style={{ marginTop: 38 }}>
+        <Shape className="h-3 w-32 mb-5" />
+        {[0, 1, 2].map(row => (
+          <div key={row} className="py-4" style={{ borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.1)' }}>
+            <Shape className="h-5 w-3/5 mb-3" />
+            <Shape className="h-3 w-4/5" />
+          </div>
+        ))}
+      </div>
+    ))}
+  </>
+);
+
 const wayFromAddress = () => {
   if (typeof window === 'undefined') return null;
   const id = new URLSearchParams(window.location.search).get('way');
@@ -157,17 +174,7 @@ export const ReadRoomOutline: React.FC<{ room: ReadRoomId }> = ({ room }) => {
                 <span style={READ_ROOM_LABEL}>Contents</span>
                 <span className="h-px flex-1" style={{ background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
               </div>
-              {[0, 1].map(group => (
-                <div key={group} style={{ marginTop: 38 }}>
-                  <Shape className="h-3 w-32 mb-5" />
-                  {[0, 1, 2].map(row => (
-                    <div key={row} className="py-4" style={{ borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.1)' }}>
-                      <Shape className="h-5 w-3/5 mb-3" />
-                      <Shape className="h-3 w-4/5" />
-                    </div>
-                  ))}
-                </div>
-              ))}
+              <ReadContentsOutline />
             </section>
             <aside className="tj-rail-outline">
               <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>{words.rail}</div>

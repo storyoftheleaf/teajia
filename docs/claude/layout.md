@@ -1,3 +1,12 @@
+---
+title: "Rules for page layout on phone and desktop"
+kg:
+  id: teajia:layout-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # Layout: bottom nav, InventoryView height chain, desktop/mobile, buttons
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

@@ -19,8 +19,9 @@ import { TeaMessageModal } from './TeaMessageModal';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { ContactTagEditor } from './contactTags/ContactTagEditor';
 import { OrderPayRecipientLine } from './OrderPayLink';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import { THREADS, threadsFromStored } from '../../components/TeaDiscovery/threads';
+import { StatusPill } from './StatusPill';
 
 interface CustomerTea {
   id: string;
@@ -83,13 +84,6 @@ const initialsFromName = (name: string) =>
     .slice(0, 2)
     .map(part => part[0]?.toUpperCase() ?? '')
     .join('') || '·';
-
-const StatusPill: React.FC<{ variant?: StatusPillVariant; children: React.ReactNode }> = ({
-  variant = 'draft',
-  children,
-}) => (
-  <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[variant]}`}>{children}</span>
-);
 
 const OwnerPrivateNote: React.FC<{
   customerId: string;

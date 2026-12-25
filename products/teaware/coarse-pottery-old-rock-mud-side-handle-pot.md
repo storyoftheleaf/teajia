@@ -6,8 +6,6 @@ material: "Coarse pottery"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "68 Yuan"
-vendor: "Bali Cargo"
 ---
 
 Old rock mud (老岩泥) is a rustic clay style that embraces imperfection.

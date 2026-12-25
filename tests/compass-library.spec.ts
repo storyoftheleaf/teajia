@@ -493,6 +493,25 @@ test.describe('Curate Library decisions and retrieval', () => {
     }
   });
 
+  test('a second tap lands even before the first one has been drawn', async ({ page }) => {
+    const controls = page.getByTestId('library-controls').filter({ visible: true });
+    const waiting = controls.getByRole('button', { name: /^Waiting/ });
+    const all = controls.getByRole('button', { name: /^All/ });
+    await waiting.click();
+    await expect(waiting).toHaveAttribute('aria-pressed', 'true');
+    // Both taps in one go, so the screen cannot catch up in between.
+    const [first, second] = [await all.elementHandle(), await waiting.elementHandle()];
+    await page.evaluate(([one, two]) => {
+      (one as HTMLElement).click();
+      (two as HTMLElement).click();
+    }, [first, second]);
+    await expect(waiting).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/show=waiting/);
+    // Each tap is its own step back.
+    await page.goBack();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('keeps dimensional filters, sorting, and List/Photos as separate controls', async ({ page }) => {
     await showTransferred(page, true);
     await openLibraryFilters(page);

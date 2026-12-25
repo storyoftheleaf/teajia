@@ -302,13 +302,25 @@ test('shape library compares protected references with the current pot and prese
   await expect(page.getByRole('img', { name: pot.name + ' · Main view' })).toHaveAttribute('src', /^blob:/);
   expect([...images].some(path => path.endsWith('/media/round-13.jpg'))).toBeFalsy();
 
-  await page.getByRole('searchbox', { name: 'Search shapes' }).fill('shi piao');
+  const search = page.getByRole('searchbox', { name: 'Search shapes' });
+  const depth = await page.evaluate(() => history.length);
+  await search.pressSequentially('shi piao');
+  await expect(search).toHaveValue('shi piao');
+  await expect(page).toHaveURL(url => url.searchParams.get('q') === 'shi piao');
   await expect(page.getByRole('status').filter({ hasText: '1 form' })).toBeVisible();
   await page.getByRole('combobox', { name: 'Silhouette' }).selectOption('Round');
   await expect(page.getByText('No forms match these filters.')).toBeVisible();
   await page.getByRole('combobox', { name: 'Silhouette' }).selectOption('');
-  await page.getByRole('searchbox', { name: 'Search shapes' }).fill('徐汉棠');
+  await search.fill('徐汉棠');
+  await expect(page).toHaveURL(url => url.searchParams.get('q') === '徐汉棠' && !url.searchParams.has('silhouette'));
+  await expect(search).toHaveValue('徐汉棠');
+  expect(await page.evaluate(() => history.length)).toBe(depth);
   await page.getByRole('link', { name: /石瓢壶/ }).click();
+  await expect(page).toHaveURL(url => url.pathname === libraryPath + '/shipiao' && url.searchParams.get('q') === '徐汉棠');
+  await page.goBack();
+  await expect(search).toHaveValue('徐汉棠');
+  await expect(page.getByRole('combobox', { name: 'Silhouette' })).toHaveValue('');
+  await page.goForward();
   await expect(page.getByRole('heading', { name: '石瓢壶', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Source record' })).toHaveAttribute('href', shapeForm.exemplar.recordUrl);
   await page.getByRole('button', { name: 'Underside', exact: true }).click();

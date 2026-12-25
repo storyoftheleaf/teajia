@@ -21,8 +21,8 @@ import { tastingReturnPath } from '../lib/authNavigation';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam } from '../lib/publicProductNavigation';
 import { fetchStore, fetchStoreProduct } from '../lib/storefrontApi';
 import { resolveContactChannels } from '../lib/contact';
-import { teawareOrderSizes, teawareUnitPrice } from '../lib/teawareOrder';
-import { quoteGrams, sellUnitOf, wholePieceOf } from '../lib/teaPricing';
+import { teawareUnitPrice } from '../lib/teawareOrder';
+import { productOffers } from '../lib/productOffers';
 import { useProducts } from '../admin/hooks/useAdminData';
 import { isUnpublished, unpublishedTeaItem } from '../admin/utils';
 import { shopPublicationRefusal } from '../admin/components/inventory/domain';
@@ -398,42 +398,27 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
    * serving nobody could buy. Now: one offer per quantity the page will
    * actually sell, each carrying the grams it is priced for, wrapped in an
    * aggregate so a crawler that wants a single number gets an honest range
-   * instead of an invented midpoint. The presets mirror AlcoveCard's, which is
-   * what the reader is given controls for.
-   *
-   * A tea sold in sealed units quotes those units instead. Publishing a 25 g
-   * offer for a tea that only exists as a 100 g box would put an amount nobody
-   * can buy into the structured data, where a crawler repeats it.
+   * instead of an invented midpoint. The amounts mirror AlcoveCard's, which is
+   * what the reader is given controls for, and live in `productOffers`, shared
+   * with the edge.
    */
-  const sliderMax = Math.max(5, Math.floor(item.stock_g || 0));
-  const sellUnit = item.category === 'tea'
-    ? sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits)
-    : undefined;
-  const presets = isWare
-    ? teawareOrderSizes(Math.max(1, Math.floor(item.stock_g || 0)))
-    : sellUnit
-      ? [1, 2, 3, 4].map(n => n * sellUnit.grams).filter(p => p <= sliderMax)
-      : [25, 50, 100, 250].filter(p => p <= sliderMax);
-  // A sealed unit is a whole piece from the curve's own side; a pressed cake,
-  // brick or tuo that is not sold in units is the same fact by weight. Either
-  // way this is the figure `quoteGrams` needs to know when a preset carries no
-  // handling fee.
-  const wholePiece = item.category === 'tea'
-    ? (sellUnit ?? wholePieceOf(item.form, item.pieceWeightG))
-    : undefined;
+  const { offers: quotedOffers, totalFor: quotedTotal } = productOffers({
+    isWare,
+    pricePerGram,
+    unitPrice,
+    stock: item.stock_g || 0,
+    form: item.form,
+    pieceWeightG: item.pieceWeightG,
+    soldInWholeUnits: item.soldInWholeUnits,
+    exactPackPriceUsd: item.exactPackPriceUsd,
+  });
   const offerCurrency = PUBLISHED_CURRENCY;
   const offerPrice = (usd: number) => usd.toFixed(2);
-  // The same curve the ladder, the cart and the order total read. This graph
-  // used to state cost times grams with no handling fee, so a crawler quoted
-  // a price the page itself does not charge, which is the mismatch schema.org
-  // rich results are built to flag.
-  const quotedTotal = (quantity: number) => unitPrice != null ? unitPrice * quantity :
-    (item.exactPackPriceUsd ?? quoteGrams(pricePerGram, quantity, { wholePieceGrams: wholePiece?.grams }).totalUsd);
   const availability = isSoldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
-  const quantityOffers = (priceKnown ? presets : []).map(quantity => ({
+  const quantityOffers = quotedOffers.map(({ quantity, totalUsd }) => ({
     '@type': 'Offer',
     '@id': `${productUrl}#offer-${quantity}${isWare ? '-piece' : 'g'}`,
-    price: offerPrice(quotedTotal(quantity)),
+    price: offerPrice(totalUsd),
     priceCurrency: offerCurrency,
     eligibleQuantity: { '@type': 'QuantitativeValue', value: quantity, unitCode: isWare ? 'H87' : 'GRM' },
     availability,
@@ -444,7 +429,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   }));
   // Sold out or stocked under the smallest preset, there is no quantity to
   // quote, so the page states a price for one gram rather than for nothing.
-  const smallestOfferPrice = priceKnown ? offerPrice(quotedTotal(presets[0] ?? 1)) : undefined;
+  const smallestOfferPrice = priceKnown ? offerPrice(quotedOffers[0]?.totalUsd ?? quotedTotal(1)) : undefined;
 
   // JSON-LD structured data for SEO. A graph, not a single node: the product,
   // and the plant it is made from, addressed so the plant can be followed.
@@ -493,7 +478,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
               '@type': 'AggregateOffer',
               priceCurrency: offerCurrency,
               lowPrice: smallestOfferPrice,
-              highPrice: offerPrice(quotedTotal(presets[presets.length - 1])),
+              highPrice: offerPrice(quotedOffers[quotedOffers.length - 1].totalUsd),
               offerCount: quantityOffers.length,
               availability,
               offers: quantityOffers,

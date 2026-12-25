@@ -7,8 +7,6 @@ year: 2019
 origin: "Li Shan, Taiwan"
 grams: 150
 stock: 150
-cost: "1000 NT"
-vendor: "Edward"
 tastingNotes:
   - "crisp floral"
   - "alpine mineral"

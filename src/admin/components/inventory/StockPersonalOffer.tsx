@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '../../../components/shared/Modal';
 import { Button } from '../../../components/shared/Button';
@@ -28,6 +28,14 @@ export function StockPersonalOffer({ product, account }: { product: Product; acc
     retry: false,
   });
   const offer = data?.offer;
+  const viewOffer = useRef<HTMLAnchorElement>(null);
+  const justPublished = useRef<string | null>(null);
+  useEffect(() => {
+    if (!open && offer && justPublished.current === offer.product_id) {
+      justPublished.current = null;
+      viewOffer.current?.focus();
+    }
+  }, [open, offer]);
   const refresh = async (changedProductId: string) => {
     await Promise.all([
       client.invalidateQueries({ queryKey: ['contributor'] }),
@@ -38,6 +46,7 @@ export function StockPersonalOffer({ product, account }: { product: Product; acc
   const publish = useMutation({
     mutationFn: ({ draft, price }: { draft: ShelfOfferInput; price: number }) => personalStockOfferApi.publish(product.id, draft, price),
     onSuccess: async ({ offer: published }) => {
+      justPublished.current = published.product_id;
       client.setQueryData(key, { offer: published });
       setOpen(false);
       await refresh(published.product_id);
@@ -65,11 +74,12 @@ export function StockPersonalOffer({ product, account }: { product: Product; acc
         meta={<TeaCardMeta primary={status} trailing={offer && formatPersonalTeaMoney(offer.price_usd, 'USD')} />}
         actions={<>
           {error && <Button type="button" variant="quiet" onClick={() => void refetch()}>Retry</Button>}
-          {!error && !isPending && !offer && account.seller_approved === 1 && <Button type="button" disabled={waiting} onClick={() => {
+          {!error && !isPending && !offer && account.seller_approved === 1 && <Button type="button" disabled={waiting} onClick={event => {
+            event.currentTarget.focus({ preventScroll: true });
             preview.reset(); publish.reset(); setOpen(true);
           }}>Offer for sale</Button>}
           {offer && <>
-            <Link className="btn-secondary" to={buildPublicProductHref({ id: offer.product_id }, account.slug)}>View offer</Link>
+            <Link ref={viewOffer} className="btn-secondary" to={buildPublicProductHref({ id: offer.product_id }, account.slug)}>View offer</Link>
             <Button type="button" variant="quiet" disabled={waiting} onClick={() => withdraw.mutate(offer.product_id)}>{withdraw.isPending ? 'Withdrawing…' : 'Withdraw offer'}</Button>
           </>}
         </>} />
@@ -78,7 +88,8 @@ export function StockPersonalOffer({ product, account }: { product: Product; acc
         <p className="mt-2 text-ui-13 text-tea-text-sec" data-testid="seller-waiting">{PERSONAL_SELLER_WAITING}</p>
       )}
       {withdraw.error && <p role="alert" className="text-ui-13 text-tea-text-sec">{withdraw.error.message}</p>}
-      <Modal isOpen={open} onClose={() => { if (!waiting) setOpen(false); }} title={preview.data ? 'Review your offer' : 'Offer for sale'}>
+      <Modal isOpen={open} onClose={() => { if (!waiting) setOpen(false); }}
+        initialFocus={preview.data ? 'container' : 'first'} title={preview.data ? 'Review your offer' : 'Offer for sale'}>
         {open && <div className="px-4 pb-4">
           <OfferForm type={product.type} availableGrams={product.stockGrams} waiting={waiting}
             draft={preview.variables} priceUsd={preview.data?.price_usd}
@@ -137,8 +148,8 @@ function OfferForm({ type, availableGrams, waiting, draft, priceUsd, error, onPr
       <p className="text-ui-13 text-tea-text-sec">Buyers order this pack through your shop and pay you directly.</p>
       {errorLine}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button type="button" variant="secondary" disabled={waiting} onClick={onBack}>Back to details</Button>
-        <Button type="button" disabled={waiting} onClick={() => onPublish(draft, priceUsd)}>{waiting ? 'Publishing…' : 'Publish offer'}</Button>
+        <Button type="button" variant="quiet" disabled={waiting} onClick={onBack}>Back to details</Button>
+        <Button type="button" size="sm" className="ml-auto" disabled={waiting} onClick={() => onPublish(draft, priceUsd)}>{waiting ? 'Publishing…' : 'Publish offer'}</Button>
       </div>
     </div>
   );
@@ -164,8 +175,8 @@ function OfferForm({ type, availableGrams, waiting, draft, priceUsd, error, onPr
       <label className={label}>Broad origin (optional)<input className={field} maxLength={100} value={origin} onChange={event => setOrigin(event.target.value)} /></label>
       {errorLine}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button type="button" variant="secondary" onClick={onCancel} disabled={waiting}>Cancel</Button>
-        <Button type="submit" disabled={!valid || waiting}>{waiting ? 'Checking price…' : 'Preview offer'}</Button>
+        <Button type="button" variant="quiet" onClick={onCancel} disabled={waiting}>Cancel</Button>
+        <Button type="submit" size="sm" className="ml-auto" disabled={!valid || waiting}>{waiting ? 'Checking price…' : 'Preview offer'}</Button>
       </div>
     </form>
   );

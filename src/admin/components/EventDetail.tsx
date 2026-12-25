@@ -24,24 +24,13 @@ import { ApprovalCard } from './ApprovalCard';
 import { BriefingCardsEditor } from './BriefingCardsEditor';
 import { ReminderTimeline } from './ReminderTimeline';
 import { ShareSheet } from './ShareSheet';
-import { EventStatus, BriefingCard, TastingNote, Venue } from '../../types/events';
+import { BriefingCard, TastingNote, Venue } from '../../types/events';
 import { VenueManager } from './VenueManager';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import { SESSION_STATUS_PILL, STATUS_PILL_BASE, STATUS_PILL_VARIANTS } from '../constants';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { ArticleEditorModal } from './ArticleEditorModal';
 import type { ReviewedDbArticle } from '../../types';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-
-const statusToVariant = (status: EventStatus): StatusPillVariant => {
-  switch (status) {
-    case 'active': return 'active';
-    case 'archived': return 'archived';
-    case 'completed': return 'success';
-    case 'closed': return 'archived';
-    case 'draft':
-    default: return 'draft';
-  }
-};
 
 type TabKey = 'requests' | 'attendees' | 'briefing' | 'tea-menu' | 'tasting-notes' | 'reminders' | 'notifications' | 'post-session' | 'venue' | 'interest';
 
@@ -279,57 +268,66 @@ function formatEventDate(dateStr: string): string {
   }
 }
 
-function FinishSessionAction({ eventId, refreshEvent }: {
+function SessionAction({ action, eventId, refreshEvent, buttonRef }: {
+  buttonRef?: React.Ref<HTMLButtonElement>;
+  action: 'close' | 'finish';
   eventId: string;
   refreshEvent: () => Promise<unknown>;
 }) {
   const { showToast } = useToast();
   const [confirming, setConfirming] = useState(false);
-  const [finishing, setFinishing] = useState(false);
-  const close = () => { if (!finishing) setConfirming(false); };
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const finish = action === 'finish';
+  const Icon = finish ? Check : Lock;
+  const close = () => { if (!saving) setConfirming(false); };
 
-  const finish = async () => {
-    setFinishing(true);
+  const confirm = async () => {
+    setSaving(true);
+    setError('');
     try {
-      await api.events.update(eventId, { lifecycle_status: 'completed' });
+      await api.events.update(eventId, finish ? { lifecycle_status: 'completed' } : { status: 'closed' });
       await refreshEvent();
       setConfirming(false);
-      showToast('Session finished', 'success');
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : 'Could not finish session', 'error');
+      // The status pill announces closed RSVPs without obscuring the next action.
+      if (finish) showToast('Session finished', 'success');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : finish ? 'Could not finish session' : 'Could not close RSVPs');
     } finally {
-      setFinishing(false);
+      setSaving(false);
     }
   };
 
   return (
-    <>
+    <div className="flex flex-wrap gap-4 pt-1">
       <Button variant="plain"
         type="button"
-        onClick={() => setConfirming(true)}
+        ref={buttonRef}
+        onClick={event => {
+          event.currentTarget.focus({ preventScroll: true });
+          setError('');
+          setConfirming(true);
+        }}
         className="tap-target flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
       >
-        <Check size={11} aria-hidden="true" />
-        Finish session
+        <Icon size={11} aria-hidden="true" />
+        {finish ? 'Finish session' : 'Close RSVP'}
       </Button>
-      <Modal isOpen={confirming} onClose={close} title="Finish session?" initialFocus="container">
-        <p className="px-6 pt-4 text-ui-13 text-tea-text-sec">Mark this session as completed.</p>
+      <Modal isOpen={confirming} onClose={close} title={finish ? 'Finish session?' : 'Close RSVPs?'}
+        initialFocus="container" hideClose={saving} disableBackdropClose={saving}>
+        <p className="px-6 pt-4 text-ui-13 text-tea-text-sec">
+          {finish ? 'Mark this session as completed.' : 'Guests will no longer be able to register. Existing requests are unaffected.'}
+        </p>
+        {error && <p role="alert" className="px-6 pt-2 text-ui-13 text-tea-text">{error}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-4">
-          <Button variant="plain" type="button" onClick={close} disabled={finishing} className="tap-target px-2 text-ui-13 text-tea-text-sec">
-            Cancel
-          </Button>
-          <Button variant="plain"
-            type="button"
-            onClick={finish}
-            disabled={finishing}
-            className="btn-primary"
-          >
-            {finishing && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
-            Finish session
+          <Button variant="quiet" type="button" onClick={close} disabled={saving}>Cancel</Button>
+          <Button type="button" size="sm" className="ml-auto" onClick={confirm} disabled={saving}>
+            {saving && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
+            {finish ? 'Finish session' : 'Confirm'}
           </Button>
         </div>
       </Modal>
-    </>
+    </div>
   );
 }
 
@@ -342,6 +340,16 @@ export const EventDetail: React.FC = () => {
   const { showToast } = useToast();
   const { data: event, isLoading, isPending, isFetching, isError, refetch: refetchEvent } = useEvent(id!);
   const { data: attendees = [], refetch: refetchAttendees } = useAttendees(id!);
+
+  const sessionStatus = useRef<HTMLSpanElement>(null);
+  const finishButton = useRef<HTMLButtonElement>(null);
+  const changedSession = useRef<string | null>(null);
+  // The action just used no longer exists once the new status arrives.
+  useEffect(() => {
+    if (!event || changedSession.current !== event.id) return;
+    changedSession.current = null;
+    (finishButton.current ?? sessionStatus.current)?.focus();
+  }, [event?.id, event?.lifecycleStatus]);
 
   const [convertingInterest, setConvertingInterest] = useState(false);
   const { data: interestData, refetch: refetchInterest } = useQuery<{ signups: any[] }>({
@@ -375,8 +383,6 @@ export const EventDetail: React.FC = () => {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const [closingRsvp, setClosingRsvp] = useState(false);
-  const [confirmClose, setConfirmClose] = useState(false);
   const [savingBriefing, setSavingBriefing] = useState(false);
   const [briefingCards, setBriefingCards] = useState<BriefingCard[] | null>(null);
   const [draftArticle, setDraftArticle] = useState<ReviewedDbArticle | null>(null);
@@ -413,7 +419,7 @@ export const EventDetail: React.FC = () => {
   const [selectedSpaceIds, setSelectedSpaceIds] = useState<string[]>([]);
   const [savingVenue, setSavingVenue] = useState(false);
   const [isVenueManagerOpen, setIsVenueManagerOpen] = useState(false);
-  const loadVenues = () => { api.venues.list().then(setVenues).catch(() => { showToast('Could not load venues', 'error'); }); };
+  const loadVenues = () => { api.venues.list().then(setVenues).catch(() => { showToast('Could not load places', 'error'); }); };
 
   const { data: tastingNotes = [] } = useTastingNotes(id!);
 
@@ -480,13 +486,18 @@ export const EventDetail: React.FC = () => {
         map_link: selectedVenueObj?.mapLink || null,
         area_hint: selectedVenueObj?.areaHint || null,
       });
-      showToast('Venue saved', 'success');
+      showToast('Place saved', 'success');
       refetchEvent();
     } catch (err: any) {
-      showToast(err.message || 'Failed to save venue', 'error');
+      showToast(err.message || 'Failed to save the place', 'error');
     } finally {
       setSavingVenue(false);
     }
+  };
+
+  const refreshSessionStatus = () => {
+    changedSession.current = event.id;
+    return refetchEvent();
   };
 
   const handleSaveBriefing = async () => {
@@ -526,7 +537,7 @@ export const EventDetail: React.FC = () => {
 
   const OVERFLOW_TABS: { key: TabKey; label: string; badge?: number }[] = [
     { key: 'interest', label: 'Interest', badge: interestSignups.filter(s => !s.converted_at).length || undefined },
-    { key: 'venue', label: 'Venue' },
+    { key: 'venue', label: 'Place' },
     { key: 'tea-menu', label: 'Tea menu' },
     { key: 'reminders', label: 'Reminders' },
     { key: 'notifications', label: 'Notifications' },
@@ -577,8 +588,8 @@ export const EventDetail: React.FC = () => {
           </div>
 
           <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-            <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[statusToVariant(event.status)]}`}>
-              {event.status}
+            <span role="status" tabIndex={-1} ref={sessionStatus} className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[SESSION_STATUS_PILL[event.status] ?? 'draft']}`}>
+              {event.lifecycleStatus === 'registration_closed' ? 'RSVPs closed' : event.status}
             </span>
             <div className="flex items-center gap-3 flex-wrap justify-end">
               {event.lifecycleStatus !== 'cancelled' && event.lifecycleStatus !== 'archived' && (
@@ -680,21 +691,10 @@ export const EventDetail: React.FC = () => {
 
         {/* Quick Actions */}
         {event.status === 'active' && (
-          <div className="flex flex-wrap gap-4 pt-1">
-            <button
-              onClick={() => setConfirmClose(true)}
-              disabled={closingRsvp}
-              className="tap-target flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
-            >
-              {closingRsvp ? <Loader2 size={11} className="animate-spin" /> : <Lock size={11} />}
-              Close RSVP
-            </button>
-          </div>
+          <SessionAction key={`close-${event.id}`} action="close" eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
         {event.lifecycleStatus === 'registration_closed' && (
-          <div className="flex flex-wrap gap-4 pt-1">
-            <FinishSessionAction key={event.id} eventId={event.id} refreshEvent={refetchEvent} />
-          </div>
+          <SessionAction key={`finish-${event.id}`} action="finish" buttonRef={finishButton} eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
       </div>
 
@@ -985,20 +985,20 @@ export const EventDetail: React.FC = () => {
             {/* Venue picker */}
             {venues.length === 0 ? (
               <div className="flex items-center justify-between py-2">
-                <p className="text-xs text-tea-text-dim">No venues configured yet.</p>
+                <p className="text-xs text-tea-text-dim">No places yet.</p>
                 <button
                   type="button"
                   onClick={() => setIsVenueManagerOpen(true)}
                   className="flex items-center gap-1.5 text-xs text-tea-gold hover:text-tea-gold-lt transition-colors"
                 >
                   <MapPin size={11} />
-                  Add venue
+                  Add place
                 </button>
               </div>
             ) : (
               <>
                 <div>
-                  <label className="label-caps text-tea-text-sec block mb-1.5">Venue</label>
+                  <label className="label-caps text-tea-text-sec block mb-1.5">Place</label>
                   <div className="relative">
                     <MapPin size={12} className="absolute left-0 top-1/2 -translate-y-1/2 text-tea-text-sec" />
                     <select
@@ -1006,7 +1006,7 @@ export const EventDetail: React.FC = () => {
                       onChange={(e) => { setSelectedVenueId(e.target.value); setSelectedSpaceIds([]); }}
                       className="w-full border-b border-tea-border bg-transparent focus:border-tea-gold outline-none text-sm text-tea-text py-2 pl-5 appearance-none cursor-pointer [color-scheme:dark]"
                     >
-                      <option value="">No venue assigned…</option>
+                      <option value="">No place chosen…</option>
                       {venues.map(v => (
                         <option key={v.id} value={v.id}>{v.name}</option>
                       ))}
@@ -1072,7 +1072,7 @@ export const EventDetail: React.FC = () => {
 
                 {selectedVenueObj && selectedVenueObj.spaces.length === 0 && (
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-tea-text-dim">This venue has no spaces yet.</p>
+                    <p className="text-xs text-tea-text-dim">This place has no spaces yet.</p>
                     <button
                       type="button"
                       onClick={() => setIsVenueManagerOpen(true)}
@@ -1086,10 +1086,10 @@ export const EventDetail: React.FC = () => {
               </>
             )}
 
-            {/* Venue profile: photos + links */}
+            {/* About the place: photos + links */}
             {selectedVenueObj && (selectedVenueObj.photos.length > 0 || selectedVenueObj.website || selectedVenueObj.instagram) && (
               <div className="space-y-3 pt-2">
-                <p className="label-caps text-tea-text-sec">Venue profile</p>
+                <p className="label-caps text-tea-text-sec">About the place</p>
                 {/* Profile links */}
                 {(selectedVenueObj.website || selectedVenueObj.instagram) && (
                   <div className="flex items-center gap-4 flex-wrap">
@@ -1134,7 +1134,7 @@ export const EventDetail: React.FC = () => {
                 onClick={() => setIsVenueManagerOpen(true)}
                 className="text-xs text-tea-text-sec hover:text-tea-text transition-colors"
               >
-                Manage venues
+                Places
               </button>
               <button
                 type="button"
@@ -1143,7 +1143,7 @@ export const EventDetail: React.FC = () => {
                 className="btn-primary"
               >
                 {savingVenue ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-                Save venue
+                Save place
               </button>
             </div>
 
@@ -1151,78 +1151,16 @@ export const EventDetail: React.FC = () => {
             <Modal
               isOpen={isVenueManagerOpen}
               onClose={() => { setIsVenueManagerOpen(false); loadVenues(); }}
-              title="Manage venues"
+              title="Places"
               variant="panel"
             >
               <div className="flex-1 overflow-y-auto">
-                <VenueManager />
+                <VenueManager embedded />
               </div>
             </Modal>
           </div>
         )}
       </motion.div>
-
-      {/* Close RSVP confirmation modal */}
-      <AnimatePresence>
-        {confirmClose && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-modal flex items-center justify-center p-4"
-          >
-            <button type="button" aria-hidden onClick={() => setConfirmClose(false)} className="absolute inset-0 bg-tea-bg/70 backdrop-blur-[2px]" />
-            <motion.div
-              initial={{ scale: 0.95, y: 8 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 8 }}
-              className="relative bg-tea-surface border border-tea-border rounded-xl shadow-2xl w-full max-w-sm"
-            >
-              <button
-                onClick={() => setConfirmClose(false)}
-                aria-label="Close"
-                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
-              >
-                <X size={16} />
-              </button>
-              <div className="px-6 pt-6 pb-3">
-                <h3 className="h3 text-tea-text">Close RSVPs?</h3>
-                <p className="text-ui-13 text-tea-text-sec mt-1">Guests will no longer be able to register. Existing requests are unaffected.</p>
-              </div>
-              <div className="flex justify-between gap-2 px-6 py-4 border-t border-tea-border">
-                <button
-                  type="button"
-                  onClick={() => setConfirmClose(false)}
-                  className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setConfirmClose(false);
-                    setClosingRsvp(true);
-                    try {
-                      await api.events.update(event.id, { status: 'closed' });
-                      refetchEvent();
-                      showToast('RSVPs closed', 'success');
-                    } catch (err: any) {
-                      showToast(err.message || 'Failed to close', 'error');
-                    } finally {
-                      setClosingRsvp(false);
-                    }
-                  }}
-                  disabled={closingRsvp}
-                  className="btn-primary"
-                >
-                  {closingRsvp ? <Loader2 size={13} className="animate-spin" /> : <Lock size={13} />}
-                  Confirm
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Edit Event Modal */}
       <EventForm

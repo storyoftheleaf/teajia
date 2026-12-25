@@ -1,8 +1,9 @@
 import { test, expect, type Page } from './fixtures';
 
+const member = { id: 'user-a', email: 'member@example.com', name: 'Member', role: 'member', active_account_id: 'acct-a', memberships: [] };
 const token = [
   btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' })),
-  btoa(JSON.stringify({ sub: 'user-a', email: 'member@example.com', name: 'Member', role: 'member', active_account_id: 'acct-a', memberships: [] })),
+  btoa(JSON.stringify({ ...member, sub: member.id })),
   'signature',
 ].join('.');
 
@@ -26,6 +27,10 @@ const detail = {
 
 test.beforeEach(async ({ page }, testInfo) => {
   if (!testInfo.title.includes('unauthenticated')) {
+    // Keep the synthetic member out of real authentication and background sync.
+    // Order responses are installed per test below and take precedence.
+    await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.route('**/api/auth/me', route => route.fulfill({ json: member }));
     await page.addInitScript(value => localStorage.setItem('teajia_token', value), token);
   }
 });
@@ -93,7 +98,7 @@ test('retryable detail error can recover', async ({ page }) => {
     });
   });
   await page.goto('/account/orders/inv-a');
-  await expect(page.getByRole('alert')).toContainText('Order service unavailable');
+  await expect(page.getByRole('alert')).toContainText('We could not load this order.');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading', { name: 'Order A-001' })).toBeVisible();
   expect(attempts).toBe(2);
@@ -117,4 +122,66 @@ test('zero shipping is displayed explicitly and email is the inquiry fallback', 
   await page.goto('/account/orders/inv-a');
   await expect(page.getByTestId('shipping-total')).toContainText('$0.00');
   await expect(page.getByRole('link', { name: 'Ask about this order by email' })).toHaveAttribute('href', /mailto:orders@store\.test/);
+});
+
+test('a cancelled US request shows one status and no balance or future shipping charge', async ({ page }) => {
+  const cancelled = {
+    status: 'Void', quote_before_payment: true, payment: null, shipping_quote_status: 'requested',
+    journey: { stage: 'closed', label: 'Order cancelled', detail: 'Nothing is due. Write to us if this was a mistake.' },
+  };
+  await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [{ ...history.orders[0], ...cancelled }] } }));
+  await page.route('**/api/me/orders/inv-a', route => route.fulfill({ json: {
+    ...detail, ...cancelled, payment_date: null, fulfilled_at: null, shipping_amount_usd: 0, total_amount_usd: 13,
+  } }));
+  await page.goto('/account/orders');
+  const row = page.getByRole('button', { name: /A-001, Order cancelled/ });
+  await expect(row).toBeVisible();
+  await expect(row.getByText(/cancelled/i)).toHaveCount(1);
+  await row.click();
+  await expect(page.getByTestId('order-journey-label')).toHaveText('Order cancelled');
+  await expect(page.getByTestId('order-journey-detail')).toContainText('Nothing is due');
+  await expect(page.getByText(/cancelled/i)).toHaveCount(1);
+  await expect(page.getByText(/charged separately|balance|awaiting payment/i)).toHaveCount(0);
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+});
+
+test('a US request in order history shows only an estimate until the shop accepts the quote', async ({ page }) => {
+  let accepted = false;
+  await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [{
+    ...history.orders[0], status: 'Draft', invoice_number: 'TJB-000123', quote_before_payment: true,
+    total_amount_usd: 13, journey: { stage: 'received', label: 'Request received' },
+  }] } }));
+  await page.route('**/api/me/orders/inv-a', route => route.fulfill({ json: {
+    ...detail, status: accepted ? 'Pending' : 'Draft', shop_slug: 'teajia-bali', payment_date: null, fulfilled_at: null,
+    shipping_quote_status: 'confirmed', quote_before_payment: !accepted,
+    journey: accepted ? { stage: 'awaiting_payment', label: 'Awaiting payment' } :
+      { stage: 'received', label: 'Request received', detail: 'Nothing is due until we accept your order.' },
+    payment: { total_usd: 16, paid_usd: 0, credit_usd: 4, outstanding_usd: 12, has_methods: true,
+      pay_url: '/people/test/pay?amount=12', payment_deadline: '2099-01-02T08:30:00Z' },
+  } }));
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/account/orders');
+  const request = page.getByRole('button', { name: 'TJB-000123, Request received, Estimate $13.00' });
+  await expect(request.getByText('Estimate', { exact: true })).toBeVisible();
+  expect(await request.evaluate(row => row.scrollWidth <= row.clientWidth && row.getBoundingClientRect().right <= innerWidth)).toBe(true);
+  await request.click();
+  if (viewport) await page.setViewportSize(viewport);
+  const totals = page.getByRole('region', { name: 'Order totals' });
+  await expect(totals).toContainText('Estimated subtotal');
+  await expect(totals).toContainText('$13.00');
+  await expect(totals).not.toContainText(/shipping|\$16|balance|credit/i);
+  await expect(page.getByTestId('order-journey-detail')).toContainText('Nothing is due');
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+  await expect(page.getByTestId('order-payment-claim-open')).toHaveCount(0);
+  accepted = true;
+  await page.reload();
+  await expect(page.getByTestId('shipping-total')).toContainText('$3.00');
+  await expect(totals).toContainText('Total$16.00');
+  await expect(totals).toContainText('Tea credit$4.00');
+  await expect(totals).toContainText('Balance$12.00');
+  await expect(page.getByTestId('order-pay-link')).toHaveAttribute('href', '/people/test/pay?amount=12');
+  await expect(page.getByTestId('order-payment-claim-open')).toBeVisible();
+  await expect(page.getByText(/Pay by/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

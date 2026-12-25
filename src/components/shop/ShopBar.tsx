@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { Icons } from '../Icons';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
@@ -160,6 +160,22 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   const { code: currency, currencyCodes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
   const saved = head?.activeTab === 'collection' ? head.saved : undefined;
+  // The four-shelf preview or larger type can put the tools on a second line.
+  // Keep sticky tea headings and jump targets below the actual bar in that list.
+  const bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = bar.current;
+    const list = row?.parentElement;
+    if (!row || !list || typeof ResizeObserver === 'undefined') return;
+    const measure = () => list.style.setProperty('--shop-bar-h', `${row.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => {
+      observer.disconnect();
+      list.style.removeProperty('--shop-bar-h');
+    };
+  }, []);
   const [drawer, setDrawer] = useState<DrawerId | null>(saved ? 'saved' : null);
   // What the drawer last held, so it keeps its content while it closes.
   const [shown, setShown] = useState<DrawerId>(drawer ?? 'filter');
@@ -304,15 +320,16 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
        the status strip always: the strip is the page's own colour, fixed, so
        nothing shows through above the bar on an iPhone. */
     <div
+      ref={bar}
       data-testid="shop-bar"
       className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} shop-bar-bleed border-b border-tea-border bg-tea-bg`}
       style={{ top: 'calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px))' }}
     >
-      <div className="flex h-12 items-center gap-x-1">
+      <div className="flex min-h-12 flex-wrap items-center gap-x-1">
         {head && (
           /* Plain words with a gold line under the open shelf, not a boxed button group (Adrian, 2026-12-19).
              The first word stands on the list's own left edge (2026-12-23); each tab's tap reaches past its word. */
-          <div role="tablist" aria-label="Shop shelves" className="-ml-1.5 flex h-11 min-w-0 gap-1 overflow-hidden pl-1.5 min-[360px]:gap-3 sm:gap-7 md:ml-0 md:pl-4 lg:gap-9">
+          <div role="tablist" aria-label="Shop shelves" className="-ml-1.5 flex h-11 shrink-0 gap-2 pl-1.5 min-[390px]:gap-3 sm:gap-7 md:ml-0 md:pl-4 lg:gap-9">
             {head.tabs.map(tab => {
               const on = tab.id === head.activeTab;
               return (
@@ -322,7 +339,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                   role="tab"
                   aria-selected={on}
                   onClick={() => head.onTab(tab.id)}
-                  className={`relative min-w-0 shrink-0 border-b text-ui-11 uppercase tracking-[0.02em] transition-colors before:absolute before:-inset-x-1.5 before:inset-y-0 before:content-[''] min-[390px]:tracking-[0.08em] sm:before:-inset-x-3.5 ${
+                  className={`relative min-w-0 shrink-0 border-b text-ui-11 uppercase tracking-[0.02em] transition-colors before:absolute before:-inset-x-1 min-[390px]:before:-inset-x-1.5 before:inset-y-0 before:content-[''] min-[420px]:tracking-[0.08em] sm:before:-inset-x-3.5 ${
                     on ? 'border-tea-gold text-tea-gold' : 'border-transparent text-tea-text-sec hover:text-tea-text'
                   }`}
                 >
@@ -332,44 +349,45 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
             })}
           </div>
         )}
-        <span className="flex-1" />
-        {filters && (
-          <DrawerMark label="Search teas" closeLabel="Close tea search" open={drawer === 'search'} lit={searchText !== ''} onClick={() => (drawer === 'search' ? closeSearch() : toggle('search'))}>
-            <Icons.Search className="h-4 w-4" aria-hidden="true" />
-          </DrawerMark>
-        )}
-        {saved ? (
-          <DrawerMark label="Collections" closeLabel="Close collections" open={drawer === 'saved'} lit={saved.active !== ''} onClick={() => toggle('saved')}>
-            <Icons.Bookmark className="h-4 w-4" aria-hidden="true" />
-          </DrawerMark>
-        ) : hasCells && (
-          <DrawerMark label="Filters" closeLabel="Close filters" open={drawer === 'filter'} lit={narrowed > 0} marked={narrowed} onClick={() => toggle('filter')}>
-            <Icons.Filter className="h-4 w-4" aria-hidden="true" />
-          </DrawerMark>
-        )}
-        {/* Plain words with a chevron, so it reads as something to press without a second box beside the tabs. */}
-        <button
-          type="button"
-          aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
-          aria-expanded={drawer === 'price'}
-          onClick={() => toggle('price')}
-          className="group ml-0.5 inline-flex h-11 shrink-0 items-center lg:mr-1.5"
-        >
-          <span
-            className={`num inline-flex h-8 items-center gap-1 px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
-              drawer === 'price' ? 'text-tea-gold' : 'text-tea-text group-hover:text-tea-gold-lt'
-            }`}
+        <div className="ml-auto flex shrink-0 items-center min-[420px]:gap-x-1">
+          {filters && (
+            <DrawerMark label="Search teas" closeLabel="Close tea search" open={drawer === 'search'} lit={searchText !== ''} onClick={() => (drawer === 'search' ? closeSearch() : toggle('search'))}>
+              <Icons.Search className="h-4 w-4" aria-hidden="true" />
+            </DrawerMark>
+          )}
+          {saved ? (
+            <DrawerMark label="Collections" closeLabel="Close collections" open={drawer === 'saved'} lit={saved.active !== ''} onClick={() => toggle('saved')}>
+              <Icons.Bookmark className="h-4 w-4" aria-hidden="true" />
+            </DrawerMark>
+          ) : hasCells && (
+            <DrawerMark label="Filters" closeLabel="Close filters" open={drawer === 'filter'} lit={narrowed > 0} marked={narrowed} onClick={() => toggle('filter')}>
+              <Icons.Filter className="h-4 w-4" aria-hidden="true" />
+            </DrawerMark>
+          )}
+          {/* Plain words with a chevron, so it reads as something to press without a second box beside the tabs. */}
+          <button
+            type="button"
+            aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
+            aria-expanded={drawer === 'price'}
+            onClick={() => toggle('price')}
+            className="group inline-flex h-11 min-w-11 shrink-0 items-center justify-center min-[390px]:ml-0.5 lg:mr-1.5"
           >
-            <span>{currency}{filters ? <span className="hidden min-[375px]:inline">{` · ${filters.weight.value}g`}</span> : null}</span>
-            <Icons.ChevronDown className={`h-3 w-3 transition-transform duration-200 motion-reduce:transition-none ${drawer === 'price' ? 'rotate-180' : ''}`} aria-hidden="true" />
-          </span>
-        </button>
-        {head?.cart && (
-          <button type="button" onClick={head.cart.open} aria-label="Open shopping cart" className="relative -mr-2 flex h-12 w-9 shrink-0 items-center justify-center text-tea-text-sec transition-colors hover:text-tea-text lg:hidden">
-            <Icons.Bag className="h-5 w-5" aria-hidden="true" />
-            {head.cart.count > 0 && count(head.cart.count)}
+            <span
+              className={`num inline-flex h-8 items-center gap-1 px-1 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
+                drawer === 'price' ? 'text-tea-gold' : 'text-tea-text group-hover:text-tea-gold-lt'
+              }`}
+            >
+              <span>{currency}{filters ? <span className={head && head.tabs.length > 3 ? 'hidden min-[440px]:inline' : 'hidden min-[375px]:inline'}>{` · ${filters.weight.value}g`}</span> : null}</span>
+              <Icons.ChevronDown className={`hidden h-3 w-3 transition-transform duration-200 motion-reduce:transition-none min-[390px]:block ${drawer === 'price' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </span>
           </button>
-        )}
+          {head?.cart && (
+            <button type="button" onClick={head.cart.open} aria-label="Open shopping cart" className="relative -mr-2 flex h-12 w-9 shrink-0 items-center justify-center text-tea-text-sec transition-colors hover:text-tea-text lg:hidden">
+              <Icons.Bag className="h-5 w-5" aria-hidden="true" />
+              {head.cart.count > 0 && count(head.cart.count)}
+            </button>
+          )}
+        </div>
       </div>
       <div
         data-testid="shop-bar-drawer"

@@ -32,12 +32,12 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "[Raw pu’er](sheng:making) starts as leaf from Yunnan’s large-leaf trees. It is picked, withered and fried in a wok to kill the green, a heat that stops most of the leaf’s own enzymes but not all, and because the leaf is rolled and then dried in the sun rather than with hot air, the activity that survives is what lets it keep changing for years. That rough tea, maocha, is then [pressed](sheng:pressing) into cakes like this one, a shape first made so tea could travel packed on animals along the old trade routes."
+        "text": "[Raw pu’er](sheng:making) starts as leaf from Yunnan’s large-leaf trees. It is picked, withered and fried in a wok to kill the green, a heat that stops most of the leaf’s own enzymes but not all, and because the leaf is rolled and then dried in the sun rather than with hot air, the activity that survives is part of what lets it keep changing for years. That rough tea, maocha, is then [pressed](sheng:pressing) into cakes like this one, a shape first made so tea could travel packed on animals along the old trade routes."
       },
       {
         "layer": "age",
         "label": "The years",
-        "text": "At three years old, this cake is a [young raw pu’er](sheng:age-young), under the three to five years the trade puts on that stage. Raw pu’er is never given the quick fermentation of ripe, so its [change comes slowly](sheng:aging) over the years, and this cake’s years are only beginning."
+        "text": "This cake is {age 2023} years old, and the trade calls a raw pu’er [young](sheng:age-young) for its first three to five years. Raw pu’er is never given the quick fermentation of ripe, so its [change comes slowly](sheng:aging) over the years, and this cake’s years are only beginning."
       }
     ],
     "notice": {
@@ -76,7 +76,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",

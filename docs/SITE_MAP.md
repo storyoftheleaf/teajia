@@ -142,7 +142,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/pour` | PourView (pick a tea, type its weight, send the sit) | gather |
 | `/admin/events` | EventsManager | gather |
 | `/admin/events/:id` | EventDetail | gather |
-| `/admin/tasting-events` | TastingEventsList | gather |
+| `/admin/tasting-events` | opens Sessions, where tastings are listed with the tables | gather |
 | `/admin/tasting-events/new` | TastingEventForm | gather |
 | `/admin/tasting-events/:sessionId` | TastingControlRoom | gather |
 | `/admin/tasting-events/:sessionId/live` | TastingControlRoom | gather |

@@ -10,7 +10,6 @@ import { PageHeader } from './shared/PageHeader';
 import { PageHeaderActions } from './shared/PageHeaderActions';
 import { ShopGridLayout } from './shared/ShopGridLayout';
 import { TeaItem } from './TeaInventory';
-import { TeaPlaceholder } from './shop/TeaPlaceholder';
 import { splitOrigin, TeaLedgerRow } from './shop/TeaLedger';
 import { TeawareCartControl } from './shop/TeawareCartControl';
 import { TeawareGlyph, teawareVesselFor } from './shop/TeawareGlyph';

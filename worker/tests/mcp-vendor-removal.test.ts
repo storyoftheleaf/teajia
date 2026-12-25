@@ -15,7 +15,7 @@ async function setup() {
   db.sqlite.prepare(`INSERT INTO mcp_tokens (id,account_id,user_id,user_email,label,token_hash,token_prefix,scopes,creator_tier,expires_at)
     VALUES ('token',?,'user-one','user-one@test.dev','test',?,'tjmcp_',?,'operator',?)`)
     .run(ACCOUNT, hash, JSON.stringify(['stock:write']), Math.floor(Date.now() / 1000) + 3600);
-  db.sqlite.prepare("INSERT INTO customers(id,account_id,name,tags) VALUES ('vendor',?,'XWT','[\"vendor\"]')").run(ACCOUNT);
+  db.sqlite.prepare("INSERT INTO customers(id,account_id,name,tags) VALUES ('vendor',?,'MYT','[\"vendor\"]')").run(ACCOUNT);
   return db;
 }
 async function call(db: SqliteD1, args: Record<string, unknown>, beforeDelete?: () => void) {
@@ -73,7 +73,7 @@ describe('vendor removal preserves durable sourcing references', () => {
   it('previews and refuses Curate teas and physical samples even when archived', async () => {
     const db = await setup();
     addTea(db);
-    db.sqlite.prepare("INSERT INTO tea_sample_sets(id,account_id,name,source_id,archived) VALUES ('set',?,'XWT','vendor',1)").run(ACCOUNT);
+    db.sqlite.prepare("INSERT INTO tea_sample_sets(id,account_id,name,source_id,archived) VALUES ('set',?,'MYT','vendor',1)").run(ACCOUNT);
     db.sqlite.prepare("INSERT INTO tea_samples(id,account_id,name,set_id,source_id,grams,archived_at) VALUES ('sample',?,'LB1','set','vendor',5,'2026-01-01')").run(ACCOUNT);
     const preview = await call(db, { customer_id: 'vendor' });
     expect(preview.preview).toMatchObject({ will_refuse: true, references: { products: 0, invoices: 0, vendor_groups: 0, curate_teas: 1, samples: 1, sample_sets: 1 } });

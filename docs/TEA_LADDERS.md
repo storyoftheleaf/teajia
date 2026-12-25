@@ -1,3 +1,12 @@
+---
+title: "The six ladders and three depths a tea is told in"
+kg:
+  id: teajia:tea-ladders
+  type: document
+  status: active
+  audience: private
+---
+
 # How a tea is told: six ladders, three depths
 
 The one structure behind every tea page's reading (About this tea). It decides
@@ -235,7 +244,10 @@ promise about this lot.
   trees, more than coordinates. Altitude only when it tells the story.
 - **Picking and making.** What the word or step means for the leaf, and why it
   matters. Never what it will taste like in this cup.
-- **Time.** Years in words ("nineteen years"). How the kind changes with years, from
+- **Time.** Years in words ("nineteen years"), and this lot's own age never typed:
+  the entry marks it `{age 2007} years` (`{Age 2007}` opening a sentence, `about
+  {age 1990s} years` for a decade) and the page works it out each time
+  (`shared/teaAge.ts`), so the sentence has to stay true as the tea grows older. How the kind changes with years, from
   its age band. The lot's keeping only when the record says it.
 - **Flavor.** Name the note and where it comes from (a compound, a step, age, the
   plant), with sources. Always "in teas like this"; this lot's taste is Adrian's

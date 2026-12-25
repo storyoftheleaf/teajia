@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { checkoutLocation, emptyCheckoutDetails, readCheckoutDetails, validateCheckoutDetails } from './checkoutDetails';
-import { formatUsShippingAddress, validateUsShippingAddress } from './usShippingAddress';
+import { formatUsShippingAddress, usStateCode, validateUsShippingAddress } from './usShippingAddress';
 
 afterEach(() => vi.unstubAllGlobals());
 const customer = { ...emptyCheckoutDetails(true), name: 'Ayu', contact: 'ayu@example.com', address: '12 Test Lane Apt 3', location: 'Los Angeles', state: 'CA', postcode: '90012' };
@@ -41,6 +41,17 @@ describe('guest delivery and reply details', () => {
     expect(readCheckoutDetails(true)).toEqual(emptyCheckoutDetails(true));
     vi.stubGlobal('localStorage', { getItem: () => { throw new Error('blocked'); } });
     expect(readCheckoutDetails(true)).toEqual(emptyCheckoutDetails(true));
+  });
+  it('reads a state by its whole name or its code, and never cuts a name to two letters', () => {
+    // Autofill gives the whole name; the first two letters of each of these is another state.
+    for (const [name, code] of [['Maine', 'ME'], ['alaska', 'AK'], ['Arizona', 'AZ'], ['Missouri', 'MO'], ['Nevada', 'NV'], ['Virginia ', 'VA'], ['New  York', 'NY'], ['Washington, D.C.', 'DC'], ['tx', 'TX']]) {
+      expect(usStateCode(name), name).toBe(code);
+    }
+    expect(usStateCode('Main')).toBeNull();
+    const maine = { ...customer, location: 'Portland', state: 'Maine', postcode: '04101' };
+    expect(validateCheckoutDetails(maine, 'website', true)).toEqual({});
+    expect(checkoutLocation(maine)).toBe('Portland, ME 04101, United States');
+    expect(formatUsShippingAddress({ street: maine.address, city: maine.location, state: maine.state, postcode: maine.postcode })).toContain('Portland, ME 04101');
   });
   it('stores unambiguous postal lines and rejects invalid states and ZIPs', () => {
     expect(formatUsShippingAddress({ street: customer.address, city: customer.location, state: 'ca', postcode: '90012-1234' })).toBe('12 Test Lane Apt 3\nLos Angeles, CA 90012-1234\nUnited States');

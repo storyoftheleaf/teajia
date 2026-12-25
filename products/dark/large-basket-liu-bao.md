@@ -7,8 +7,6 @@ year: "1990s"
 origin: "Guangxi, China"
 grams: 550
 stock: 550
-cost: "385 CNY"
-vendor: "广易茶文化"
 tastingNotes: []
 ---
 A liu bao (六堡) dark tea from Guangxi, kept the old way in a large bamboo basket.

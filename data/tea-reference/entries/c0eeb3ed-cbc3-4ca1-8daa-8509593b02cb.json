@@ -20,11 +20,11 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, made in 2005 and now twenty-one years old. That puts it past both lines the trade draws for [aged raw pu’er](sheng:ageing): some count from ten years, many wait for twenty or more."
+        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, made in 2005 and now {age 2005} years old. That puts it past both lines the trade draws for [aged raw pu’er](sheng:ageing): some count from ten years, many wait for twenty or more."
       },
       {
         "layer": "type",
-        "text": "Raw pu’er is never given shou’s rapid fermentation. The leaf is [fried in a wok to kill the green](sheng:making) but never hot-air dried afterwards, so some of its own activity survives, and that is what lets the tea keep changing for years. How tightly a [cake is pressed](sheng:pressing) and how warm and damp it is kept decide how fast that change runs, so [storage](sheng:storage) belongs to this cake’s history as much as its years do."
+        "text": "Raw pu’er is never given shou’s rapid fermentation. The leaf is [fried in a wok to kill the green](sheng:making) but never hot-air dried afterwards, so some of its own activity survives, and that is part of what lets the tea keep changing for years. How tightly a [cake is pressed](sheng:pressing) and how warm and damp it is kept decide how fast that change runs, so [storage](sheng:storage) belongs to this cake’s history as much as its years do."
       }
     ],
     "notice": {
@@ -49,7 +49,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -57,7 +57,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",

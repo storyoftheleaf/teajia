@@ -41,6 +41,7 @@
  * right. Changing a currency changes the shelf price by whatever the exchange
  * rate is; that is his call, not a migration's, and certainly not a join's.
  */
+import { ID_LIST, idList } from '../idList';
 import { isRefreshedCurrency, refreshedCurrencyName, REFRESHED_CURRENCIES } from '../exchangeRateFeed';
 import { sameCurrency } from '../../../src/lib/currency';
 import { CURRENCY_SOURCE_STATED } from '../costCurrency';
@@ -94,8 +95,6 @@ function readProductIds(raw: unknown): string[] {
   if (ids.length === 0) throw new Error('product_ids was empty');
   return [...new Set(ids)];
 }
-
-const placeholders = (n: number) => new Array(n).fill('?').join(', ');
 
 /* ── the backlog ──────────────────────────────────────────────────────────── */
 
@@ -248,8 +247,8 @@ async function selectTargets(env: ToolEnv, accountId: string, args: any) {
   const rows = await env.DB.prepare(
     `SELECT id, product_name, given_name, cost_amount, cost_currency, cost_currency_source
        FROM products
-      WHERE account_id = ? AND id IN (${placeholders(ids.length)})`
-  ).bind(accountId, ...ids).all<Record<string, any>>();
+      WHERE account_id = ? AND id IN ${ID_LIST}`
+  ).bind(accountId, idList(ids)).all<Record<string, any>>();
   const found = rows.results ?? [];
   const missing = ids.filter(id => !found.some(r => String(r.id) === id));
   if (missing.length > 0) {
@@ -323,13 +322,12 @@ const setCostCurrency: ToolHandler = async (env, auth, args) => {
   const ids = ticket.productIds;
   if (ids.length === 0) return { error: 'nothing_to_change' };
 
-  const marks = placeholders(ids.length);
   await env.DB.batch([
     env.DB.prepare(
       `UPDATE products
           SET cost_currency = ?, cost_currency_source = ?, updated_at = datetime('now')
-        WHERE account_id = ? AND id IN (${marks})`
-    ).bind(currency, CURRENCY_SOURCE_STATED, auth.accountId, ...ids),
+        WHERE account_id = ? AND id IN ${ID_LIST}`
+    ).bind(currency, CURRENCY_SOURCE_STATED, auth.accountId, idList(ids)),
     /* The listing mirror carries its own cost and its own currency, so a
        correction that stops at `products` leaves partner catalog browse quoting
        the old one. Keyed by `legacy_product_id`, the same anchor the REST mirror
@@ -337,8 +335,8 @@ const setCostCurrency: ToolHandler = async (env, auth, args) => {
     env.DB.prepare(
       `UPDATE product_listings
           SET cost_currency = ?, cost_currency_source = ?, updated_at = datetime('now')
-        WHERE account_id = ? AND legacy_product_id IN (${marks})`
-    ).bind(currency, CURRENCY_SOURCE_STATED, auth.accountId, ...ids),
+        WHERE account_id = ? AND legacy_product_id IN ${ID_LIST}`
+    ).bind(currency, CURRENCY_SOURCE_STATED, auth.accountId, idList(ids)),
     /* `entity_id` is left null on purpose: this is one act over many teas, and
        naming one of them would make the log read as a single-product edit. The
        count and the selection are in `details`, which is what someone reading

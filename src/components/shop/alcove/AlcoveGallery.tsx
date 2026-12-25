@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { mediaUrl } from '../../../lib/mediaUrl';
-import { smallShopPhoto } from '../../../lib/smallShopPhoto';
+import { smallShopPhoto, tinyPhoto } from '../../../lib/smallShopPhoto';
+
+/** A shop photo's little square: 240 px on a phone, 640 px where the wide screen draws it large. */
+const thumbSet = (url: string) => (tinyPhoto(url) === url ? undefined : `${tinyPhoto(url)} 240w, ${smallShopPhoto(url)} 640w`);
 
 interface AlcoveGalleryProps {
   allImages: string[];
@@ -96,7 +99,7 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
             aria-pressed={index === leadIndex}
             onClick={() => setSelectedImage(url)}
           >
-            <img src={smallShopPhoto(url)} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
+            <img src={smallShopPhoto(url)} srcSet={thumbSet(url)} sizes="(min-width: 48rem) 160px, 64px" alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
           </button>
         ))}
         {trailing}

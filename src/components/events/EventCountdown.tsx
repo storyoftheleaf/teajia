@@ -67,7 +67,7 @@ const EventCountdown: React.FC<EventCountdownProps> = ({ eventDate, className = 
     return (
       <div className={`text-center ${className}`}>
         <p className="text-ui-14 uppercase tracking-[0.2em] text-tea-text-sec">
-          Session has begun
+          The table has begun
         </p>
       </div>
     );

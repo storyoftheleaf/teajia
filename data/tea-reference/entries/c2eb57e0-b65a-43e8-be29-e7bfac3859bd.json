@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:59:02.888Z",
+  "composedAt": "2026-12-24T06:13:05.734Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,28 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This is [An tea](liu-an:definition), one of the names for Liu An basket tea, and its leaf is [wild](wild:definition): it grew on bushes left to grow on their own, never planted in rows or tended."
-      },
-      {
-        "layer": "place",
-        "text": "The leaf grew in Qimen County, in the south of Anhui, on the same small leaf Qimen bush that gives [Keemun](anhui:keemun) red tea. Despite its name, this basket tea is made here and not in the city of Lu'an. The name is said to come from the old Liu An way of making and trading the tea, and it has nothing to do with [Lu'an Guapian](anhui:lu-an-names), a green tea from the west of the province. Mist and cloud lie on these hills for much of the year over acidic, well drained mountain soil, and [the trade ties that cover](anhui:land-and-climate) to leaf that grows slowly."
+        "label": "The tree",
+        "text": "Wild is 野生, ye sheng, in the Chinese name of this 2024 tea, and it is the word for [trees of the forest](wild:definition) that nobody planted. Don’t look for it among the grades of An Cha, because [it isn’t one](liu-an:an-cha-wild). The grades go by how tender the leaf is."
       },
       {
         "layer": "type",
-        "text": "As a [dark tea](dark:definition), it is made to keep changing after the leaf is finished, darkening slowly in warmth and moisture. The spring leaf is first made much like a green tea and rests through the summer. In autumn it is fired over charcoal, then spread outdoors on bamboo mats for one night to [take the dew](liu-an:making) and gathered before sunrise. After that it is steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired over charcoal one last time. This basket was made in 2024, so it is two years into its keeping, and Liu An is [said to improve](liu-an:ageing) the longer it stays in its basket, as long as it is kept dry and in wrapping that breathes."
+        "label": "The strain",
+        "text": "An Cha is a dark tea packed in baskets, and you will also see it sold as [Liu An](liu-an:definition). That catches people out, because [Lu’an](anhui:lu-an-names) is a city in western Anhui with a well known green tea of its own. An Cha comes from Qimen, in the south, and it got the Liu An name from an old way of making and trading tea."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "You may already have drunk something from Qimen in an English blend, because [Keemun](anhui:keemun), the county’s red tea, went abroad early and became a base for them. An Cha is the dark tea from the same county, made from the same small leaf bush."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "An Cha is picked in spring, around Grain Rain, but it is not finished until autumn. In between, the dried leaf is simply [left to rest](liu-an:making) for the summer. Only in early autumn is it sorted, blended and fired over charcoal, and it still has a night outdoors, a steaming and a second firing to go before the basket is done."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "{Age 2024} years is early days for a basket tea. The [charcoal](liu-an:ageing) it was fired over shows most while An Cha is young, and it settles as the years go by."
       }
     ],
     "notice": {
@@ -37,21 +50,22 @@
       "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "liu-an:definition",
-      "rev": 1
-    },
-    {
       "claimId": "wild:definition",
       "rev": 1
     },
     {
-      "claimId": "anhui:keemun",
+      "claimId": "liu-an:an-cha-wild",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:definition",
       "rev": 1
     },
     {
@@ -59,11 +73,7 @@
       "rev": 1
     },
     {
-      "claimId": "anhui:land-and-climate",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:definition",
+      "claimId": "anhui:keemun",
       "rev": 1
     },
     {
@@ -71,15 +81,15 @@
       "rev": 1
     },
     {
-      "claimId": "liu-an:basket",
+      "claimId": "liu-an:ageing",
       "rev": 1
     },
     {
-      "claimId": "liu-an:ageing",
+      "claimId": "liu-an:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-15T10:25:02.597Z"
+  "approvedAt": "2026-12-24T10:03:13.126Z"
 }

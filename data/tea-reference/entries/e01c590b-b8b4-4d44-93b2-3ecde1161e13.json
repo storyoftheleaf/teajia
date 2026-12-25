@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T00:15:20.838Z",
+  "composedAt": "2026-12-24T06:13:05.751Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose Leaf",
     "year": 1990,
     "origin": "China",
+    "nameNotes": [
+      "The Chinese name, 老茶梗, means old tea stems: this tea is the stems rather than the leaf."
+    ],
     "stockGrams": null,
     "pricePerGramUsd": null,
     "tags": []
@@ -19,12 +22,19 @@
     "productId": "e01c590b-b8b4-4d44-93b2-3ecde1161e13",
     "paragraphs": [
       {
+        "layer": "lot",
+        "label": "The grade",
+        "text": "This tea is made of stems. The Chinese name, lao cha geng, means [old tea stems](old-tea-stems:definition), and a stem here is the stalk that carries the bud and the leaves. Tea is often plucked as a whole shoot, and the stalk can make up [about 35 percent](old-tea-stems:sorting) of what is picked. Makers may leave it in or sort it out at the end."
+      },
+      {
         "layer": "type",
-        "text": "A [dark tea](dark:definition) from China, made in 1990 and kept loose rather than pressed. After the leaf was heated and rolled, it was left to change in warmth and moisture, where microbes and the leaf's own chemistry slowly darkened it. Most dark tea was pressed into bricks, cakes and logs so it could survive months on the road as [border tea](dark:why) to Tibet, Mongolia and the north west, but some is still sold loose, as this one is."
+        "label": "The making",
+        "text": "The stems are a [dark tea](dark:definition), so the change that matters comes late, after the heating and rolling, when microbes go to work in warmth and moisture and slowly darken the tea. Makers do this [in a pile](dark:making), and they turn the heap to keep its heat in range before drying brings the change to a stop. Dark tea was made [for people far from any tea garden](dark:why), in Tibet, Mongolia and China’s north-west, and much of it was pressed into bricks and logs to survive months on the road. These stems stayed loose."
       },
       {
         "layer": "age",
-        "text": "Dark tea is made to be kept, and the trade [values it more with age](dark:ageing). This one is thirty-six years old. How far it has changed depends on how it was stored. The trade does not agree on one way: some keep dark tea cool and dry for a slow, clean change, others warmer and more humid for a faster one."
+        "label": "The years",
+        "text": "They go back to 1990, which makes them {age 1990} years old. Dark tea is [made to be kept](dark:ageing): over the years it brews darker and redder, it grows mellower, and the trade values it more."
       }
     ],
     "notice": {
@@ -34,13 +44,27 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "old-tea-stems:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "old-tea-stems:sorting",
+      "rev": 1
+    },
+    {
       "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:making",
       "rev": 1
     },
     {
@@ -58,5 +82,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T00:36:12.441Z"
+  "approvedAt": "2026-12-24T10:03:19.245Z"
 }

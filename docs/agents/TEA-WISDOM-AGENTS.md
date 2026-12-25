@@ -1,3 +1,14 @@
+---
+title: "How a new tea gets its Tea Wisdom entry"
+kg:
+  id: teajia:wisdom-steps
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:tea-ladders", "teajia:wisdom-base", "teajia:wisdom-style", "teajia:tea-writing-style"]
+---
+
 # Tea Wisdom for agents: from a new tea to its entry on the shop
 
 > Before you start: read [the handoff](TEA-WISDOM-HANDOFF.md) for what is open right now. This chain is step 7 of [the tea system map](TEA-SYSTEM-MAP.md).
@@ -49,12 +60,13 @@ Subagents are dispatched with these models named explicitly (`model: "sonnet"` /
 | style | `tea_type` (or `tea_family` for a whole family) | the style's canonical id (`liu-bao`, `yancha`) | its family or type page | `type` | `{type}`, plus `origin_includes` or `name_any` for a style within a type |
 | place | `tea_area` (a village or mountain) or `major_region` (a county or province) | the region row's id in `data/tea-wisdom-source/origins.csv` | the row's parent region | `place` | `{origin_includes: [<place words>]}` |
 | grade | `leaf_grade` | the mark row's id in `marks.csv` | the `tea_type` page it grades, or `none` for a picking word used across types (Pre-Qingming, Tender bud) | `grade` | `{grade: <id>}` |
+| plant | `cultivar` | the plant record's id in `src/wisdom/generated/cultivars.ts` | none | `plant` (never a sale listing; feeds the entry's "The strain" step) | `{cultivar: <id>}` |
 | name | decided by the research: one of the rows above | | | | |
 | process | a section in the style's `tea_type` page, or a `reference_topic` page if it spans types | `<process-id>` | the style page | `process` | `{type}` plus the process words |
-| producer | `reference_topic` | the producer row's id in `producers.csv` | none | `maker_history` | the producer's own match words |
+| producer | `producer` once sourced and public, `reference_topic` while a draft | the producer row's id in `producers.csv` | none | `maker_history` | the producer's own match words |
 | named | `named_tea` | the row's id in `named-teas.csv` | none | `named_tea_history` | `{named_tea: <id>}` |
 
-A page's id is always the id of its record. If the record row does not exist (state `missing`), add it to the right CSV in `data/tea-wisdom-source/` with that id and every fact you can support, then run `node scripts/build-wisdom.mjs`. Never delete a row. A place page shows publicly only once a public tea links it.
+A page's id is always the id of its record. If the record row does not exist (state `missing`), add it to the right CSV in `data/tea-wisdom-source/` with that id and every fact you can support, then run `node scripts/build-wisdom.mjs`, and add the id to the matching list in `worker/src/wisdomRelations.ts` (without it the live page says it cannot be checked). Never delete a row. A wrong fact on a plant record is corrected in `cultivar-corrections.json`, with why.
 
 ## Step 2. Research and draft each missing page (Sonnet, one agent per page)
 
@@ -67,9 +79,13 @@ A page's id is always the id of its record. If the record row does not exist (st
 - Everything on a Wisdom page is common knowledge in the tea trade: what a tea master, a farmer in the growing area or an experienced seller would tell anyone who asked. Find what that shared knowledge is by reading many places, and show where they agree and where they don't.
 - Read at least 5 independent places, in Chinese and English, mixing kinds: producers' own history pages, sellers describing their own teas, tea educators and specialist blogs, Chinese trade and industry sites, county or provincial government pages, standards documents, tea forums and Q&A sites, academic abstracts. Two pages that copy each other count as one.
 - Zhihu and Baidu Baike refuse plain reads, and Xiaohongshu, Taobao and JD hide their content behind sign-in. Read them through Adrian's signed-in Chrome (Claude in Chrome), read only, or skip them and list them as "not reachable". Never complete a login, an app prompt or a CAPTCHA.
+- What a cloud session can read (2026-12-25): web search in Chinese and English, Global Tea Hut through `atlas_search` and `atlas_read`, PubMed Central, PubMed, MDPI, Frontiers, PLOS, DOAJ, and Wikipedia in both languages. The study indexes answer too: OpenAlex, Crossref, Wikidata, and Europe PMC through `www.ebi.ac.uk` (not `europepmc.org`). Refused there: Baidu Baike, the Chinese standards sites and Taiwan's tea station.
+- Correcting an approved statement: change its page, add the next revision in `claims.json`, then read every tea entry that `npm run tea-reference:pages` names as written against the old one, fix its wording, and move its `claimUses` to the new revision.
+- Check every quoted line word for word against its source before a page is judged. A line that is not there is replaced or its sentence cut.
 - A statement is "commonly agreed" only when 3 or more independent places support it. Anything weaker goes under "Not established", including founding dates and "first used" claims.
 - **Settle where the tea sits before anything else (Adrian, 2026-11-30).** For a word in a tea's name (a grade, a picking word, a named tea), the first question the research answers is which family or type a tea it names truly belongs to, from 3 or more places: under one family (Gong Ting is a ripe pu’er grade), across every type (Gushu, Pre-Qingming), or a tea of its own that sits under no family (Ya Bao, sour citrus tea). Never take it from the shelf the record puts the tea on, from how simply it is dried, or from a seller who files it somewhere for convenience. The note says it under "Where it sits", and the page carries it as `class:` in its front matter (`<family or type id>`, `any`, or `own`). A tea of its own gets its own "What people often notice" section, researched like any other, because no family's will be used for it.
 - **Say where a type is made (Adrian, 2026-12-23).** When a type or named tea page's own words name its home (Tieguanyin and Anxi, Yancha and the Wuyi Mountains), the page carries it as `made_in:` in its front matter, a list of place page ids, so the Wisdom map draws the place and the type together. Only a home the page's sources name; a place it is merely also made in is left out.
+- **Say where a plant grows and what it came from (Adrian, 2026-12-24).** A tea plant's page carries `grows_in:` (one place page id, the home its sources name) and, where its parents have pages, `bred_from:` (a list of plant page ids, the same parents as its record). Any page without a real photo carries `leaf:`, its tea type, whose one shared dry leaf shows faded in its place.
 - Keep type, grade, place and maker apart. A grade name says nothing about where a tea grew. A village name says nothing about tree age. A factory's history is not a fact about every tea from its county. Never describe one product as if it were the whole category.
 - Taste notes are counted across places ("smooth, 4 of 6"), never quoted. Copy no source's wording: every statement is in your own plain English.
 

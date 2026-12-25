@@ -6,8 +6,6 @@ material: "Red clay"
 teawareCategory: pot
 grams: 2
 stock: 2
-cost: "7 Yuan"
-vendor: "Bali Cargo"
 restockable: true
 ---
 

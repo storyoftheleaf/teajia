@@ -5,8 +5,7 @@
 //   3. headings printed much larger than the body.
 //
 // Whatever it proposes, the person checks and fixes it before anything is
-// published. For magazines too messy for all three there is an optional AI
-// step (./suggestSplits.ts), OFF by default and not built.
+// published.
 
 import { bodySize, pageOffset, runningLines } from './text.ts';
 import type { PdfDoc, PdfLine, PdfOutlineEntry, ProposedSection, SplitProposal } from './types.ts';

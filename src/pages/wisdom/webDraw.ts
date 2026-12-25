@@ -11,6 +11,7 @@
  * is a kind of a double line, found on a dotted line, tastes of a dashed line
  * (wisdomWeb.css).
  */
+import { tinyPhoto } from '../../lib/smallShopPhoto';
 import { brushName, noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
 
 /** How tall a name's tap area is in the columns. */
@@ -56,7 +57,7 @@ function tiePath(parent: Element, d: string, kind: TieKind): Element {
     el('path', { d, class: 'i', fill: 'none' }, g);
     return g;
   }
-  return el('path', { d, class: `tie t-${kind === 'made' ? 'sits' : kind}` }, parent);
+  return el('path', { d, class: `tie t-${kind === 'made' || kind === 'grown' || kind === 'plant' || kind === 'bred' ? 'sits' : kind}` }, parent);
 }
 function curve(x1: number, y1: number, x2: number, y2: number): string {
   const m = (x1 + x2) / 2;
@@ -89,14 +90,22 @@ export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTe
   const push = (cap: string, kind: TieKind, ids: string[]) => { if (ids.length) groups.push({ cap, kind, ids }); };
   push('sits in', 'sits', outE('sits').map(tie => tie.b));
   push('made in', 'made', outE('made').map(tie => tie.b));
+  push('grows in', 'grown', outE('grown').map(tie => tie.b));
+  push('comes from', 'bred', outE('bred').map(tie => tie.b));
+  push('its plant', 'plant', outE('plant').map(tie => tie.b));
   push('is a kind of', 'kind', outE('kind').map(tie => tie.b));
   push('found on', 'found', outE('found').map(tie => tie.b).filter(other => !isTea(other)));
   push(node.kind === 'tea' ? 'found on it' : 'carries', 'found', inE('found').map(tie => tie.a));
   push('holds', 'sits', inE('sits').map(tie => tie.a).filter(other => !isTea(other)).sort(sort));
+  push('parent of', 'bred', inE('bred').map(tie => tie.a).sort(sort));
+  push('plants from here', 'grown', inE('grown').map(tie => tie.a).sort(sort));
   push('made here', 'made', inE('made').map(tie => tie.a).sort(sort));
   // A place also shows the places beside it, so a quiet one still opens onto its neighbours.
   if (node.kind === 'place' && node.parent) {
     push('beside it', 'sits', [...web.N.values()].filter(other => other.kind === 'place' && other.parent === node.parent && other.id !== id).map(other => other.id).sort(sort).slice(0, 6));
+  }
+  if (node.kind === 'plant' && node.parent) {
+    push('plants beside it', 'grown', [...web.N.values()].filter(other => other.kind === 'plant' && other.parent === node.parent && other.id !== id).map(other => other.id).sort(sort).slice(0, 6));
   }
   push('kinds of it', 'kind', inE('kind').map(tie => tie.a).filter(other => !isTea(other)).sort(sort));
   let notes: string[] = [];
@@ -112,6 +121,7 @@ export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTe
   let cap = 'teas from here';
   if (node.kind === 'place') teas = teasUnder(web, id);
   else if (node.kind === 'type' || node.kind === 'family' || node.kind === 'named') { teas = teasUnder(web, id); kind = 'kind'; cap = 'teas'; }
+  else if (node.kind === 'plant') { teas = teasUnder(web, id); kind = 'plant'; cap = 'teas from this plant'; }
   else if (node.kind === 'grade') { teas = outE('found').map(tie => tie.b).filter(isTea); kind = 'found'; cap = 'teas that carry it'; }
   else if (node.kind === 'note') { teas = inE('tastes').map(tie => tie.a); kind = 'tastes'; cap = 'tasted in'; }
   teas.sort(sort);
@@ -267,6 +277,15 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       else el('circle', { r: 3 * k, class: 'night-dot' }, g);
       if ((close || zoomed) && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
       else el('title', {}, g, node.short);
+    } else if (node.kind === 'plant') {
+      const brush = brushName(node);
+      const fs = 15 * Math.max(1, k * 0.8);
+      const r = fs * 1.25 * (here ? 1.35 : 1);
+      if (here) el('circle', { r: r + 12 * k, class: 'night-halo' }, g);
+      el('circle', { r, class: 'night-disc night-plant' }, g);
+      if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, [...brush].slice(0, 2).join(''));
+      if ((close || zoomed) && free(p.x, p.y + r + 13 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: r + 13 * k, class: 'night-sub' }, g, node.short);
+      else el('title', {}, g, node.short);
     } else if (node.kind === 'note') {
       el('circle', { r: 2.5 * k, class: 'night-dot' }, g);
       if (close) el('text', { x: 6 * k, y: 3 * k, class: 'night-note' }, g, node.label);
@@ -274,8 +293,9 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       const r = ({ family: 24, type: 16, named: 13, grade: 8, tea: 12 } as Record<string, number>)[node.kind] * (here ? 1.5 : 1) * Math.max(1, k * 0.7);
       if (here) el('circle', { r: r + 14 * k, class: 'night-halo' }, g);
       let fill = '';
-      if (node.photo) {
-        fill = photoFill(defs, `night-p${patterns += 1}`, node.photo);
+      const face = node.photo ?? node.leaf;
+      if (face) {
+        fill = photoFill(defs, `night-p${patterns += 1}`, tinyPhoto(face));
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
       const family = node.kind === 'family';
@@ -442,8 +462,12 @@ export function sayTies(web: Web, id: string): string {
   if ((words = out('made')).length) parts.push(`is made in ${listWords(words)}`);
   if ((words = out('kind')).length) parts.push(`is a kind of ${listWords(words)}`);
   if ((words = out('found')).length) parts.push(`is found on ${listWords(words)}`);
+  if ((words = out('grown')).length) parts.push(`grows in ${listWords(words)}`);
+  if ((words = out('bred')).length) parts.push(`comes from ${listWords(words)}`);
   if ((words = inc('sits')).length) parts.push(`holds ${listWords(words)}`);
   if ((words = inc('made')).length) parts.push(`is home to ${listWords(words)}`);
+  if ((words = inc('grown')).length) parts.push(`grows the plants ${listWords(words)}`);
+  if ((words = inc('bred')).length) parts.push(`is parent of ${listWords(words)}`);
   if ((words = inc('kind')).length) parts.push(`has the kinds ${listWords(words)}`);
   if ((words = inc('found')).length) parts.push(`carries ${listWords(words)}`);
   if ((words = out('tastes')).length) parts.push(`tastes of ${listWords(words)}`);
@@ -483,6 +507,7 @@ export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
   const gsort = (a: string, b: string) => rank(a) - rank(b) || sort(a, b);
   const rowsGrade = [...web.N.values()].filter(node => node.kind === 'grade').map(node => node.id).sort(gsort).map(id => ({ id, d: 0 }));
   const rowsNamed = [...web.N.values()].filter(node => node.kind === 'named').map(node => node.id).sort(gsort).map(id => ({ id, d: 0 }));
+  const rowsPlant = [...web.N.values()].filter(node => node.kind === 'plant').map(node => node.id).sort(sort).map(id => ({ id, d: 0 }));
   const rowsNote = web.shared.slice(0, 30).map(word => ({ id: `n:${word}`, d: 0 }));
   interface Pos { id: string; x: number; y: number; label: string; L: number; R: number; d: number; col: number }
   const pos = new Map<string, Pos>();
@@ -505,7 +530,8 @@ export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
     const body = Math.max(rowsPlace.length, rowsType.length) * RH + 26;
     const xN = W * 0.335; const xT = W * 0.53; const xG = W * 0.795;
     band(rowsPlace, 0, 0, body, 'Places', RH, xN - 70);
-    band(rowsNote, xN, body * 0.2, body * 0.6, 'Notes from the cup', 44, xT - xN - 80);
+    const nEnd = band(rowsNote, xN, 0, body * 0.42, 'Notes from the cup', 44, xT - xN - 80);
+    band(rowsPlant, xN, nEnd + 18, body - nEnd - 18, 'Tea plants', 40, xT - xN - 80);
     band(rowsType, xT, 0, body, 'Families and types', 40, xG - xT - 60);
     const gEnd = band(rowsGrade, xG, 0, body * 0.74, 'Grades, marks and aromas', 40, W - xG);
     band(rowsNamed, xG, gEnd + 18, body - gEnd - 18, 'Named teas', 40, W - xG);
@@ -516,7 +542,8 @@ export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
     const gEnd = band(rowsGrade, xR, 0, tEnd * 0.76, 'Grades and aromas', 40, W - xR);
     band(rowsNamed, xR, gEnd + 14, tEnd - gEnd - 14, 'Named teas', 40, W - xR);
     const pEnd = band(rowsPlace, 0, tEnd + 26, rowsPlace.length * RH + 26, 'Places', RH, lw);
-    band(rowsNote, xR, tEnd + 26 + 90, pEnd - tEnd - 26 - 180, 'Notes from the cup', 52, W - xR);
+    const nEnd = band(rowsNote, xR, tEnd + 26, (pEnd - tEnd - 26) * 0.42, 'Notes from the cup', 52, W - xR);
+    band(rowsPlant, xR, nEnd + 14, pEnd - nEnd - 14, 'Tea plants', 40, W - xR);
     H = pEnd + 6;
   }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);

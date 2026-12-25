@@ -2,6 +2,7 @@ import { needsYou, stockOnlyTea, type NeedsYouGroup, type NeedsYouTea } from '..
 import { suppliersToReach, type SupplierReach } from '../../shared/needsYou/suppliersToReach';
 import type { StockFacts, TeaPurchaseStatus } from '../../shared/needsYou/teaPath';
 import { hasWisdomEntry } from './wisdomEntryPrompt';
+import { shelfPricesFor } from './productPricing';
 import { OTHER_GROUP_TITLES, type WaitingSummaryRow } from '../../shared/needsYou/kinds';
 
 // The tea half of "what needs you", read from the shop's own rows and put
@@ -25,10 +26,11 @@ export interface TeaNeeds {
 const num = (value: unknown): number | null => value == null || value === '' ? null : Number(value);
 const parse = (raw: unknown): unknown => { try { return typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return null; } };
 
-function stockFacts(row: Record<string, any>): StockFacts {
+function stockFacts(row: Record<string, any>, prices: ReadonlyMap<string, number | null>): StockFacts {
   return {
     costAmount: num(row.cost_amount),
     stockGrams: Number(row.stock_grams) || 0,
+    pricePerGramUSD: prices.get(row.id) ?? null,
     stockVerifiedAt: row.stock_verified_at ?? null,
     quantityUnits: num(row.quantity_units),
     description: row.description ?? null,
@@ -38,10 +40,14 @@ function stockFacts(row: Record<string, any>): StockFacts {
     shownInShop: row.shown_in_shop == null ? true : !!row.shown_in_shop,
     quantityPurchased: num(row.quantity_purchased),
     type: row.type ?? null,
+    inventoryPurpose: row.inventory_purpose ?? null,
+    isSample: !!row.is_sample,
+    isPersonal: !!row.is_personal,
   };
 }
 
-function purchaseStatus(status: string | null): TeaPurchaseStatus {
+/** What Stock's own status says about buying: in stock is received, incoming is ordered. */
+export function purchaseStatusOf(status: string | null): TeaPurchaseStatus {
   if (status === 'in_stock') return 'received';
   if (status === 'incoming') return 'ordered';
   return 'none';
@@ -62,7 +68,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
     ).bind(accountId).all<Record<string, any>>(),
     env.DB.prepare(
       `SELECT id, given_name, product_name, type, status, stock_grams, stock_verified_at, quantity_units, cost_amount, quantity_purchased,
-              description, image_url, is_public, shown_in_shop, inventory_purpose, source_compass_entry_id
+              description, image_url, is_public, shown_in_shop, inventory_purpose, is_sample, is_personal, source_compass_entry_id
          FROM products
         WHERE account_id = ?`
     ).bind(accountId).all<Record<string, any>>(),
@@ -94,6 +100,9 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
     sourced.set(row.source_compass_entry_id, list);
   }
 
+  // The shelf's own price, so a tea priced from its cost is not asked for one.
+  const prices = await shelfPricesFor(env, accountId, products.filter(row => row.status !== 'Archived').map(row => row.id as string));
+
   const teas: NeedsYouTea<NeedsYouTeaRow>[] = [];
   for (const entry of entries) {
     if (entry.status === 'pass' || entry.decision === 'passed_on') continue;
@@ -103,8 +112,8 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
     teas.push({
       item: { id: entry.id, name: entry.name || 'Unnamed tea' },
       entry: { category: entry.category, status: entry.status, decision: entry.decision, sampleState: entry.sample_state, tasting: parse(entry.tasting) as object | null },
-      stock: stock ? stockFacts(stock) : null,
-      purchaseStatus: purchaseStatus(entry.status),
+      stock: stock ? stockFacts(stock, prices) : null,
+      purchaseStatus: purchaseStatusOf(entry.status),
       arrivalWaiting: arrivals.has(entry.id),
       wisdomEntry: stock ? hasWisdomEntry(stock.id) : undefined,
     });
@@ -112,7 +121,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
   for (const row of products) {
     if (row.status === 'Archived' || row.inventory_purpose === 'sample') continue;
     if (linked.has(row.id) || (row.source_compass_entry_id && cardIds.has(row.source_compass_entry_id))) continue;
-    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row), hasWisdomEntry(row.id)));
+    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row, prices), hasWisdomEntry(row.id)));
   }
 
   const supplierFacts: SupplierReach[] = (supplierRows.results ?? []).map(row => ({

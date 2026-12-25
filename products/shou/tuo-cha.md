@@ -7,8 +7,6 @@ year: Unknown
 origin: "Menghai, Yunnan, China"
 grams: 250
 stock: Unknown
-cost: "2200 NT"
-vendor: "Unknown"
 tastingNotes:
   - "earth"
   - "walnut"

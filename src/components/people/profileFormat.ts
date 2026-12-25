@@ -2,50 +2,6 @@
 // the page files so they can be unit tested and shared without importing a
 // screen.
 
-
-/** Map an ISO date to "Season YYYY". December rolls forward into winter. */
-export function formatSeason(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const m = d.getMonth();
-  const y = d.getFullYear();
-  if (m === 11) return `Winter ${y + 1}`;
-  if (m <= 1) return `Winter ${y}`;
-  if (m <= 4) return `Spring ${y}`;
-  if (m <= 7) return `Summer ${y}`;
-  return `Autumn ${y}`;
-}
-
-/** "Sat 10 Oct · 19:00". The time is dropped when the date carries none. */
-export function formatEventMoment(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const day = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-  const hasTime = /T\d{2}:\d{2}/.test(iso) || / \d{2}:\d{2}/.test(iso);
-  if (!hasTime) return day;
-  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  return `${day} · ${time}`;
-}
-
-export function formatReadTime(mins: number | null | undefined): string | null {
-  if (!mins || !Number.isFinite(mins) || mins <= 0) return null;
-  return `${Math.round(mins)} min read`;
-}
-
-/**
- * The words the page uses for the person, from their own pronouns line.
- * "his way with tea" for he/him, "her way" for she/her, and "their way" for
- * anyone else or for a profile that never said. The design boards were drawn
- * for Kenji; the rule is what generalises them.
- */
-export function personWords(pronouns: string | null | undefined): { possessive: string; Possessive: string; object: string; subject: string } {
-  const p = (pronouns ?? '').toLowerCase();
-  if (/\bhe\b|\bhim\b|\bhis\b/.test(p)) return { possessive: 'his', Possessive: 'His', object: 'him', subject: 'he' };
-  if (/\bshe\b|\bher\b|\bhers\b/.test(p)) return { possessive: 'her', Possessive: 'Her', object: 'her', subject: 'she' };
-  return { possessive: 'their', Possessive: 'Their', object: 'them', subject: 'they' };
-}
-
 /** "Kenji" from "Kenji Tanaka". */
 export function firstName(displayName: string): string {
   return displayName.trim().split(/\s+/)[0] || displayName;
@@ -139,15 +95,6 @@ export function coverKicker(role: string | null | undefined, locationLine: strin
     .map(part => part.replace(/^tea master$/, 'Tea master'));
   const city = (locationLine ?? '').split(',')[0]?.trim();
   return [...roleParts, city].filter(Boolean).join(' · ');
-}
-
-/** "Saturday 10 October, 19:00" for a hosting row's dek; the time only when the date carries one. */
-export function formatEventLong(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-  const time = formatEventTime(iso);
-  return time ? `${day}, ${time}` : day;
 }
 
 /** "10 Oct" for the number column of a hosting row. */

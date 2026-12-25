@@ -8,15 +8,17 @@
  * from the cup `n:<word>` (a word two or more teas share). Ties, each named:
  * sits (a place in the one above, a tea in its place), kind (a type in its family, a
  * grade or tea in its type), found (an open word on a tea, and on the types of the
- * teas that carry it, worked out), made (a type in the place it calls home) and
+ * teas that carry it, worked out), made (a type in the place it calls home), grown (a
+ * plant in its home), bred (a plant from its parents), plant (a tea from its plant) and
  * tastes (a tea and the notes it tastes of).
  */
 import web from './generated/wisdomGraph.json';
+import { typeLeafPhoto } from '../lib/photoPlaces';
 import { wisdomPageHref } from './reference/pageHref';
 import type { DraftReferencePage } from './reference/claims';
 
-export type NodeKind = 'place' | 'family' | 'type' | 'grade' | 'named' | 'tea' | 'note';
-export type TieKind = 'sits' | 'kind' | 'found' | 'made' | 'tastes';
+export type NodeKind = 'place' | 'family' | 'type' | 'grade' | 'named' | 'plant' | 'tea' | 'note';
+export type TieKind = 'sits' | 'kind' | 'found' | 'made' | 'tastes' | 'grown' | 'plant' | 'bred';
 
 export interface WebNode {
   id: string;
@@ -27,8 +29,10 @@ export interface WebNode {
   parent?: string;
   /** Its name in characters, as the page or the tea carries it. */
   cn?: string;
-  /** Its picture: a place's own trip photograph, a type's dry leaf, a tea's first shop photograph. */
+  /** Its picture: a place's own trip photograph, a family's own dry leaf, a tea's first shop photograph. */
   photo?: string;
+  /** Its tea type's dry leaf (public/photos/pour-leaves), shown faded only while it has no picture of its own. */
+  leaf?: string;
 }
 export interface Tie { a: string; b: string; k: TieKind; derived?: boolean }
 export interface ShopTeaInput {
@@ -40,13 +44,15 @@ export interface ShopTeaInput {
   notes: string[];
   chineseName?: string;
   image?: string;
+  /** The tea plants its record names. */
+  plants?: string[];
 }
-export interface TeaFacts { placeIds: string[]; typeIds: string[]; grades: string[]; named: string[]; words: Record<string, string[]> }
+export interface TeaFacts { placeIds: string[]; typeIds: string[]; grades: string[]; named: string[]; plants: string[]; words: Record<string, string[]> }
 
-interface RawPage { id: string; label: string; kind: string; cn?: string; photo?: string; parent?: string; country?: string; kindOf?: string; open?: string; foundOn?: string[]; madeIn?: string[] }
+interface RawPage { id: string; label: string; kind: string; cn?: string; photo?: string; parent?: string; country?: string; kindOf?: string; open?: string; foundOn?: string[]; madeIn?: string[]; growsIn?: string; bredFrom?: string[]; leaf?: string }
 const DATA = web as unknown as { countries: Array<{ id: string; name: string }>; pages: RawPage[]; teas: Array<{ id: string; pages: string[] }> };
 
-const KIND: Record<string, NodeKind> = { major_region: 'place', tea_area: 'place', mountain: 'place', village: 'place', locality: 'place', tea_family: 'family', tea_type: 'type', leaf_grade: 'grade', named_tea: 'named' };
+const KIND: Record<string, NodeKind> = { major_region: 'place', tea_area: 'place', mountain: 'place', village: 'place', locality: 'place', tea_family: 'family', tea_type: 'type', leaf_grade: 'grade', named_tea: 'named', cultivar: 'plant' };
 const TYPE_FALL: Record<string, string> = { 'Shou Puer': 'shou', 'Sheng Puer': 'sheng', Oolong: 'oolong', White: 'white', Red: 'red', Dark: 'dark', Green: 'green' };
 const COUNTRY_CN: Record<string, string> = { china: '中國', taiwan: '臺灣', vietnam: '越南' };
 /** The dry leaf a family's types and grades are shown with (public/photos/pour-leaves). */
@@ -72,16 +78,18 @@ export interface Web {
 const shortOf = (label: string) => label.replace(/\s*\([^)]*\)\s*$/, '');
 
 /** Builds the web from the checked graph and the shop's teas. */
-export function buildWeb(shop: ShopTeaInput[]): Web {
+export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string> = {}): Web {
   const N = new Map<string, WebNode>();
   const E: Tie[] = [];
   const raw = new Map(DATA.pages.map(page => [page.id, page]));
   for (const page of DATA.pages) {
     const kind = KIND[page.kind];
     if (!kind) continue;
+    const photo = ownPhotos[page.id] ?? page.photo;
     N.set(page.id, {
-      id: page.id, label: page.label, short: shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
-      ...(page.cn ? { cn: page.cn } : {}), ...(page.photo ? { photo: page.photo } : {}),
+      id: page.id, label: page.label, short: kind === 'plant' ? shortOf(page.label).split(',')[0] : shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
+      ...(page.cn ? { cn: page.cn } : {}), ...(photo ? { photo } : {}),
+      ...(page.leaf ? { leaf: typeLeafPhoto(page.leaf) } : {}),
     });
   }
   for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
@@ -93,13 +101,16 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
       : page.country && N.has(`c:${page.country}`) ? `c:${page.country}`
       : page.kindOf && N.has(page.kindOf) ? page.kindOf : undefined;
     if (parent) { node.parent = parent; E.push({ a: node.id, b: parent, k: node.kind === 'place' ? 'sits' : 'kind' }); }
+    // A plant sits under the place it grows in, so its line reads China, Fujian, Wuyi, Rou Gui.
+    if (page.growsIn && N.has(page.growsIn)) { node.parent = page.growsIn; E.push({ a: node.id, b: page.growsIn, k: 'grown' }); }
+    for (const plantId of page.bredFrom ?? []) if (N.has(plantId)) E.push({ a: node.id, b: plantId, k: 'bred' });
     for (const placeId of page.madeIn ?? []) if (N.has(placeId)) E.push({ a: node.id, b: placeId, k: 'made' });
   }
-  // A type, grade or named tea without its own photograph shows its family's dry leaf.
+  // A family (and Sheng, Shou) is shown by its own dry leaf; a type, grade or named tea under it only borrows that leaf.
   for (const node of N.values()) {
-    if (node.photo || node.kind === 'place') continue;
+    if (node.photo || node.leaf || node.kind === 'place' || node.kind === 'plant') continue;
     const leaf = [node.id, ...chainOf({ N }, node.id)].map(id => LEAF[id]).find(Boolean);
-    if (leaf) node.photo = `/photos/pour-leaves/${leaf}.jpg`;
+    if (leaf) node[LEAF[node.id] ? 'photo' : 'leaf'] = typeLeafPhoto(leaf);
   }
   const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chainOf({ N }, other).includes(id)));
   const placeByLabel = new Map([...N.values()].filter(node => node.kind === 'place').map(node => [node.short.toLowerCase(), node.id]));
@@ -121,7 +132,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     if (!typeIds.length && TYPE_FALL[tea.type] && N.has(TYPE_FALL[tea.type])) typeIds = [TYPE_FALL[tea.type]];
     const words: Record<string, string[]> = {};
     for (const note of tea.notes) for (const word of noteWords(note)) (words[word] ??= []).push(note);
-    const facts: TeaFacts = { placeIds: narrowest(of(['place'])), typeIds, grades: of(['grade']), named: of(['named']), words };
+    const facts: TeaFacts = { placeIds: narrowest(of(['place'])), typeIds, grades: of(['grade']), named: of(['named']), plants: (tea.plants ?? []).filter(p => N.get(p)?.kind === 'plant'), words };
     teas.set(id, facts);
     N.set(id, { id, label: tea.name, short: tea.name, kind: 'tea', href: tea.href, ...(tea.chineseName ? { cn: tea.chineseName } : {}), ...(tea.image ? { photo: tea.image } : {}) });
     for (const word of Object.keys(words)) wordTeas.set(word, [...(wordTeas.get(word) ?? []), id]);
@@ -133,6 +144,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     for (const placeId of facts.placeIds) E.push({ a: id, b: placeId, k: 'sits' });
     for (const typeId of facts.typeIds) E.push({ a: id, b: typeId, k: 'kind' });
     for (const namedId of facts.named) E.push({ a: id, b: namedId, k: 'kind' });
+    for (const plant of facts.plants) E.push({ a: id, b: plant, k: 'plant' });
     for (const grade of facts.grades) E.push({ a: grade, b: id, k: 'found' });
     for (const word of Object.keys(facts.words)) if (N.has(`n:${word}`)) E.push({ a: id, b: `n:${word}`, k: 'tastes' });
   }
@@ -170,6 +182,7 @@ export function teasUnder(webData: Web, id: string): string[] {
     if ((node.kind === 'place' && within(facts.placeIds))
       || ((node.kind === 'type' || node.kind === 'family') && within(facts.typeIds))
       || (node.kind === 'grade' && facts.grades.includes(id))
+      || (node.kind === 'plant' && facts.plants.includes(id))
       || (node.kind === 'named' && facts.named.includes(id))
       || (node.kind === 'note' && facts.words[node.label])) out.push(teaId);
   }

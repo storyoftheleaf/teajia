@@ -100,6 +100,7 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
         showType
         saved={Boolean(saveId && favorites.includes(saveId))}
         onToggleSave={saveId ? () => toggleFavorite(saveId) : undefined}
+        collectId={saveId ?? undefined}
         onOpen={onOpen ?? (href ? () => navigate(href) : undefined)}
         openLabel={`Open ${identity.name}`}
         photoLook={photoLook}
@@ -227,13 +228,13 @@ export function SessionTeaCard({ tea, onOpen, onTaste }: { tea: PublicSessionTea
         {onOpen ? <button type="button" onClick={onOpen} className="block min-h-tap min-w-0 flex-1 text-left hover:text-tea-gold">{title}</button>
           : tea.kind === 'name' && tea.wisdom ? <Link to={tea.wisdom} className="min-w-0 flex-1">{title}</Link>
           : <span className="min-w-0 flex-1">{title}</span>}
-        <span data-save-slot="" />
       </div>
       {actions.length > 0 && (
         <div className={`grid border-t border-tea-border ${actions.length === 3 ? 'grid-cols-3' : actions.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} [&>*+*]:border-l [&>*+*]:border-tea-border`}>
           {actions}
         </div>
       )}
+      <div data-save-slot="" className="px-3" />
     </div>
   );
 }

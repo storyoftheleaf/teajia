@@ -36,9 +36,9 @@ const CancelledView: React.FC<CancelledViewProps> = ({ attendee, event, tableCan
   return (
     <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6 animate-[fadeIn_0.5s_ease-out]">
       <div className="text-center max-w-md">
-        <h1 className="h1 mb-4">Reservation cancelled</h1>
+        <h1 className="h1 mb-4">Your seat is given back</h1>
         <p className="body-light mb-8">
-          Your reservation for <span className="text-tea-text">{event.title}</span> has been cancelled.
+          You are no longer coming to <span className="text-tea-text">{event.title}</span>.
           {attendee.cancellationNote && (
             <span className="block mt-2">{attendee.cancellationNote}</span>
           )}
@@ -47,7 +47,7 @@ const CancelledView: React.FC<CancelledViewProps> = ({ attendee, event, tableCan
           onClick={() => navigate(`/event/${event.slug}`)}
           className="btn-primary btn-primary-lg"
         >
-          View event
+          See the table
         </button>
       </div>
     </div>

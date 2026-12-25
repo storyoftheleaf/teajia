@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T04:43:35.609Z",
+  "composedAt": "2026-12-24T06:13:05.762Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Rolled",
     "year": null,
     "origin": "Taiwan",
+    "nameNotes": [
+      "Buddha Palm is Fo Shou (佛手, Buddha’s hand), an oolong cultivar from Yongchun in Fujian with large leaves, named because they look like the leaves of the Buddha’s hand citron. This one was oxidised to a medium degree and given a moderate roast."
+    ],
     "stockGrams": 0,
-    "pricePerGramUsd": 1.01,
+    "pricePerGramUsd": null,
     "tags": [
       "warm citrus",
       "toasted grain",
@@ -24,12 +27,19 @@
     "productId": "00ae378f-9474-4b71-8091-e7f41b75b4c0",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "A rolled [oolong](oolong:definition) from Taiwan, made medium oxidised and given a moderate roast. That sets it near the middle of the type. Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way."
+        "layer": "lot",
+        "label": "The strain",
+        "text": "Buddha Palm is Fo Shou, 佛手, Buddha’s hand, and that is the name of the [tea plant](fo-shou:definition) this oolong is made from. Its leaves are large, and [some come close to the size of a palm](fo-shou:plant). The name was borrowed from the Buddha’s hand citron, which splits into lobes like fingers. In Yongchun, in Fujian, where the plant is at home, they tell of [a monk who grafted](fo-shou:history) a tea shoot onto a citron tree. It is a legend, and a good one."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "This one was grown across the strait in Taiwan, where the [tea plants and the craft](taiwan-oolong:definition) both came from Fujian to begin with. Qingxin is the island’s main oolong plant, and Jinxuan is the other common one. Buddha Palm gives you a different leaf from either of them."
       },
       {
         "layer": "type",
-        "text": "Like the rest of [Taiwan oolong](taiwan-oolong:definition), its plants and craft came over from Fujian, and the leaves are rolled tight, as most of the island's oolong is. [Oolong reached Taiwan](taiwan-oolong:history) with settlers from Fujian, and from the 1860s it was sold abroad as Formosa Oolong."
+        "label": "The making",
+        "text": "The leaf was oxidised to a medium degree and then given a moderate roast. [Oolong covers a wide range](oolong:definition), with some teas sitting close to green tea and others close to red, and this one was taken to the middle. It is rolled as well, the shape [Taiwan’s oolong trade](taiwan:known-for) is built on."
       }
     ],
     "notice": {
@@ -38,15 +48,24 @@
       "text": "In light high mountain tea: a sweet, floral cup, often creamy or buttery, with little bitterness and a long sweet aftertaste. In roasted Dong Ding: caramel, ripe fruit, nuts and a toasted aroma. In Baozhong: floral notes and a clear, bright liquor. In Oriental Beauty: ripe fruit and honey, with little bitterness."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "oolong:definition",
+      "claimId": "fo-shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "fo-shou:plant",
+      "rev": 1
+    },
+    {
+      "claimId": "fo-shou:history",
       "rev": 1
     },
     {
@@ -54,7 +73,11 @@
       "rev": 1
     },
     {
-      "claimId": "taiwan-oolong:history",
+      "claimId": "oolong:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
@@ -64,5 +87,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T04:48:24.304Z"
+  "approvedAt": "2026-12-24T10:02:48.007Z"
 }

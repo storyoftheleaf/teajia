@@ -471,8 +471,8 @@ const LaunchReadinessPanel: React.FC<{
       label: 'Account',
       done: profileReady,
       detail: profileReady
-        ? 'Store identity, contact, currency, and public state are ready.'
-        : 'Finish public profile, contact path, currency, and location before sharing the store.',
+        ? 'Your shop is public, with a description, a way to reach you, its currency and where you are.'
+        : 'Before you share the shop: make it public and add a tagline, a description, how people reach you, your currency and where you are.',
       action: 'Finish profile',
       href: '#account-profile-form',
       checks: [
@@ -508,7 +508,7 @@ const LaunchReadinessPanel: React.FC<{
       href: '/admin/stock',
       checks: [
         { label: 'Opening stock exists', done: audit.products.total > 0 },
-        { label: 'At least one public, priced, stocked item', done: audit.products.readyPublic > 0 },
+        { label: 'One tea that is public, priced and in stock', done: audit.products.readyPublic > 0 },
         { label: 'Products have images', done: audit.products.total === 0 ? false : audit.products.withImages === audit.products.total },
         { label: 'Products have tea or ware type', done: audit.products.total === 0 ? false : audit.products.withType === audit.products.total },
       ],
@@ -518,9 +518,9 @@ const LaunchReadinessPanel: React.FC<{
       label: 'Storefront',
       done: storefrontReady,
       detail: storefrontReady
-        ? 'The public page has products, a contact path, and somewhere for money to go.'
+        ? 'The public page has teas, a way to reach you and a way to pay.'
         : canBePaid
-          ? 'Preview the public page and fix missing stock or contact before sharing.'
+          ? 'Preview the public page and add any missing stock or contact before you share it.'
           : 'The shop cannot open until customers have somewhere to send payment.',
       action: canBePaid ? 'Open storefront' : 'Set up payment',
       href: canBePaid ? storefrontUrl : '/account/settings#your-page',
@@ -556,7 +556,7 @@ const LaunchReadinessPanel: React.FC<{
       done: eventReady,
       detail: audit.events.upcoming > 0
         ? `${audit.events.upcoming} upcoming event${audit.events.upcoming === 1 ? '' : 's'} ready.`
-        : 'Optional for commerce launch, useful for testing RSVP and guest flow.',
+        : 'Not needed to sell. A good way to try inviting a guest and seeing them say yes.',
       action: audit.events.upcoming > 0 ? 'Review events' : 'Create event',
       href: '/admin/events',
       checks: [
@@ -626,8 +626,8 @@ const LaunchReadinessPanel: React.FC<{
       <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2 lg:grid-cols-[1fr_auto]">
         <div className="min-w-0">
           <p className="label-caps text-tea-text-dim mb-2">Storefront</p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <code className="flex-1 min-w-0 border-b border-tea-border py-1.5 text-ui-12 text-tea-text-sec font-mono truncate">
+          <div className="flex flex-col gap-2">
+            <code className="min-w-0 border-b border-tea-border py-1.5 text-ui-12 text-tea-text-sec font-mono break-all">
               {storefrontUrl}
             </code>
             <div className="flex gap-2 shrink-0">

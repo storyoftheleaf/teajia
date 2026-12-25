@@ -30,7 +30,7 @@
       },
       {
         "layer": "age",
-        "text": "At forty-six years old, this is the kind of older brick the trade values more than a young one. Its liquor turns redder as the years pass, and how fast a [brick's ageing](sichuan-dark:ageing) goes depends on how it is stored."
+        "text": "At {age 1980} years old, this is the kind of older brick the trade values more than a young one. Its liquor turns redder as the years pass, and how fast a [brick's ageing](sichuan-dark:ageing) goes depends on how it is stored."
       }
     ],
     "notice": {

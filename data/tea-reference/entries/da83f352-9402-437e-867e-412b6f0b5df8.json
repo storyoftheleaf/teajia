@@ -1,17 +1,20 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:59:44.877Z",
+  "composedAt": "2026-12-24T05:30:03.751Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "da83f352-9402-437e-867e-412b6f0b5df8",
-    "name": "Wild Ancha",
-    "chineseName": "荒野安化茶",
+    "name": "Wild An Cha",
+    "chineseName": "荒野安茶",
     "type": "Dark",
     "form": "Loose",
     "year": 2024,
-    "origin": "Anhua, Hunan, China",
-    "stockGrams": null,
+    "origin": "Qimen County, Anhui, China",
+    "nameNotes": [
+      "Wild here is 荒野 (huang ye), open, untended land. On tea it names gardens that were planted and then left alone for years, not trees that came up by themselves in the forest."
+    ],
+    "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": []
   },
@@ -19,59 +22,61 @@
     "productId": "da83f352-9402-437e-867e-412b6f0b5df8",
     "paragraphs": [
       {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "People planted the garden this leaf comes from, and then they stopped tending it. That is what 荒野, huang ye, says in the Chinese name. You may see the words [ye fang](wild:ye-fang), let go wild, on other teas, and they tell much the same story: planted trees left for years, with grasses growing up between them."
+      },
+      {
         "layer": "place",
-        "text": "This is [Anhua dark tea](anhua-dark:definition), a protected origin name, from the mountain county of [Anhua](anhua:where-it-is) on the Zi river in north-central Hunan. The county sits at the northern foot of the Xuefeng mountains. Most of it is hills and steep valleys, ground where rice is hard to grow and tea does well. The leaf grows in warm, wet air, and the tea is piled and kept in that same air. That is why the trade ties [the finished tea to the place](anhua:why-people-value-it) and not only to the method."
+        "label": "The place",
+        "text": "Qimen is in the south of Anhui’s tea country. The [west is cooler and drier](anhui:land-and-climate), and tea there has to grow on hardier bushes. The south is warmer and wetter, with four clear seasons and plenty of rain."
       },
       {
         "layer": "type",
-        "text": "Every Anhua tea begins as [heimaocha](anhua-dark:making). Large Anhua leaf is fixed, rolled, piled, rolled again and dried. Like any [dark tea](dark:definition), it keeps changing after it is made, as warmth, moisture and microbes slowly darken and mellow the leaf."
+        "label": "The making",
+        "text": "The step to know in An Cha is ye lu, [the night dew](liu-an:making). The tea has already been fired over charcoal when it is carried outdoors and spread on bamboo mats. It lies there for one night and is gathered up again before the sun rises, and only then is it steamed and packed."
       },
       {
         "layer": "age",
-        "text": "Made in 2024, this tea is two years into that change. Anhua tea is [kept for years](anhua-dark:ageing) and is said to improve, though no agreed number of years marks it as aged."
+        "label": "The years",
+        "text": "This one is from 2024, so it is {age 2024} years old. A young An Cha still has something of the [charcoal](liu-an:ageing) about it, and the years take that edge off."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "Anhua dark tea",
-      "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on."
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "anhua-dark:definition",
+      "claimId": "wild:ye-fang",
       "rev": 1
     },
     {
-      "claimId": "anhua:where-it-is",
+      "claimId": "anhui:land-and-climate",
       "rev": 1
     },
     {
-      "claimId": "anhua:why-people-value-it",
+      "claimId": "liu-an:making",
       "rev": 1
     },
     {
-      "claimId": "anhua-dark:making",
+      "claimId": "liu-an:ageing",
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:common-impressions",
+      "claimId": "liu-an:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:19.574Z"
+  "approvedAt": "2026-12-24T10:03:16.263Z"
 }

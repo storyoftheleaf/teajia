@@ -252,7 +252,7 @@ const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
         </div>
       )}
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 64% 56% at 60% 28%, rgb(var(--tj-read-gold-rgb) / 0.10), transparent 64%)' }} />
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.92), transparent 52%)' }} />
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.94), rgb(var(--tj-read-bg-rgb) / 0.8) 42%, transparent 78%)' }} />
       <div style={{ position: 'relative', padding: 'clamp(1.5rem,3vw,2rem)' }}>
         <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
           {cover.kicker}

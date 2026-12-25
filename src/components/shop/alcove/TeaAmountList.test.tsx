@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../../types';
@@ -60,8 +59,8 @@ describe('shared tea amount list', () => {
   it('retains one to four sealed units and the larger whole-unit option', () => {
     const cells = buildTeaAmountCells({ ...props, item: { ...props.item, form: 'Box', pieceWeightG: 100, soldInWholeUnits: true } });
     expect(cells.map(cell => cell.label)).toEqual(['One box', 'Two boxes', 'Three boxes', 'Four boxes', 'Other amount']);
-    expect(cells[0]).toMatchObject({ sub: '15.00', caption: '100g, sealed, the smallest amount there is' });
-    expect(cells[1]).toMatchObject({ sub: '30.00', caption: '200g, sealed' });
-    expect(cells.at(-1)?.caption).toBe('more than four, in whole boxes');
+    expect(cells[0]).toMatchObject({ sub: '15.00', caption: '100g, sealed' });
+    expect(cells[1]).toMatchObject({ sub: '30.00', caption: '200g' });
+    expect(cells.at(-1)?.caption).toBe('in whole boxes');
   });
 });

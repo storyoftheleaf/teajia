@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At ten years old, this cake has passed every mark in the trade’s old [saying about white tea](fujian-white:ageing): tea in its first year, medicine at three and a treasure at seven. It is a saying rather than a tested claim, and no agreed number of years makes a white tea aged."
+        "text": "At {age 2016} years old, this cake has passed every mark in the trade’s old [saying about white tea](fujian-white:ageing): tea in its first year, medicine at three and a treasure at seven. It is a saying rather than a tested claim, and no agreed number of years makes a white tea aged."
       }
     ],
     "notice": {

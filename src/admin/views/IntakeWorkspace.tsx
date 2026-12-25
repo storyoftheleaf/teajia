@@ -1241,5 +1241,3 @@ const ResumePicker: React.FC<{
     </div>
   );
 };
-
-export default IntakeWorkspace;

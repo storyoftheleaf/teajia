@@ -68,7 +68,7 @@ describe('the kept inbox', () => {
     const db = await makeDb();
     const words = 'The Bulang tastes like walking into a forest after rain.';
     const first = await call(db, ADRIAN, 'keep_this', {
-      words, about: [{ type: 'tea', name: 'Bulang', id: 'T13' }, { type: 'person', name: 'Lao Zhang' }], said_where: 'Make Teajia a joyful content machine',
+      words, about: [{ type: 'tea', name: 'Bulang', id: 'T13' }, { type: 'person', name: 'Lao Cheng' }], said_where: 'Make Teajia a joyful content machine',
     });
     expect(first).toMatchObject({ kept: true, entry: { kind: 'words', words, said_where: 'Make Teajia a joyful content machine' } });
     await call(db, ADRIAN, 'keep_this', { kind: 'photo', media_url: 'https://media.teajia.co/a.jpg', words: 'The courtyard at Enki' });

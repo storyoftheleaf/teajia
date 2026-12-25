@@ -17,7 +17,7 @@ describe('one order of suppliers for every Stock tab', () => {
   });
 
   it('knows one supplier however a tab spells it, or says there is none', () => {
-    expect([' Lao  Zhang', 'lao zhang'].map(supplierKey)).toEqual(['lao zhang', 'lao zhang']);
+    expect([' Lao  Cheng', 'lao cheng'].map(supplierKey)).toEqual(['lao cheng', 'lao cheng']);
     expect(['', null, 'No supplier', 'Unknown', 'Unknown supplier'].map(supplierKey)).toEqual(Array(5).fill('unknown'));
   });
 

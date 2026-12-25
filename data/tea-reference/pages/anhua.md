@@ -5,8 +5,8 @@ kind: major_region
 label: Anhua
 native_name: 安化
 parent: none
+leaf: dark
 visibility: public
-source_ids:
 ---
 
 ## Where Anhua is {#where-it-is}
@@ -19,7 +19,7 @@ People value Anhua first as the home of Chinese dark tea, and then for the groun
 
 ## How Anhua became a tea county {#history}
 
-Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went north and north-west by road and river to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.
+Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went by river and road to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.
 
 ## Tea in the county today {#tea-today}
 

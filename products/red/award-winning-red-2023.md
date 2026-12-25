@@ -7,8 +7,6 @@ year: 2023
 origin: "Taiwan"
 grams: 50
 stock: 75
-cost: "500 NT"
-vendor: "Ivan"
 tastingNotes:
   - "muscatel"
   - "honey"

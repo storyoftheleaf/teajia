@@ -22,11 +22,10 @@ import { ConfirmModal } from './ConfirmModal';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import { StockPickDialog } from './StockPickDialog';
 import { resolveTermLabel, flattenTastingNotes, LIQUOR_COLORS } from '../../data/tastingTaxonomy';
-import { useLedgerStore, type LedgerTransaction, type LedgerLineItem } from '../../lib/ledgerStore';
+import { useLedgerStore, type LedgerLineItem } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { useSampleStore } from '../../samples/sampleStore';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
-import type { Currency } from '../types';
+import type { StatusPillVariant } from '../constants';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { Button } from '../../components/shared/Button';
 import { VendorFaceGallery } from '../../components/vendors/VendorFaceGallery';
@@ -35,6 +34,8 @@ import { useSupplierListTabs } from '../../components/vendors/SupplierListTabs';
 
 import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
+import { StatusPill } from './StatusPill';
+import { initialsOf } from '../../lib/initials';
 
 /** List or faces: the same vendors, read as rows or picked out by sight. */
 const LayoutToggle: React.FC<{ layout: SourcesLayout; onChange: (next: SourcesLayout) => void }> = ({ layout, onChange }) => (
@@ -53,24 +54,6 @@ const LayoutToggle: React.FC<{ layout: SourcesLayout; onChange: (next: SourcesLa
     ))}
   </div>
 );
-
-/** Canonical status pill, see DesignSystemShowcase §8 */
-const StatusPill: React.FC<{ variant?: StatusPillVariant; className?: string; children: React.ReactNode }> = ({
-  variant = 'draft',
-  className = '',
-  children,
-}) => (
-  <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[variant]} ${className}`}>{children}</span>
-);
-
-/** Two-letter initials for the identity-card avatar (matches §19) */
-function vendorInitials(name: string | undefined): string {
-  if (!name) return '·';
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '·';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 /**
  * Vendor avatar fallback: the initials disc shown when a source has no photo.
@@ -111,7 +94,7 @@ const VendorAvatar: React.FC<{ name: string; size?: number; className?: string; 
           className="absolute inset-0 flex items-center justify-center font-display text-tea-bg"
           style={{ fontSize: Math.max(10, Math.round(size * 0.32)), letterSpacing: '0.04em' }}
         >
-          {vendorInitials(name)}
+          {initialsOf(name)}
         </div>
       </>
     )}

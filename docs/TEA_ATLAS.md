@@ -1,3 +1,12 @@
+---
+title: "The private reading library"
+kg:
+  id: teajia:tea-atlas
+  type: document
+  status: active
+  audience: private
+---
+
 # Tea Atlas
 
 A private reading library inside teajia.com: the Global Tea Hut archive (and any
@@ -259,11 +268,6 @@ write those from the package; an admin-added source exists only in the
 bucket). Replacing or removing an added source is not built: publish under a
 new name. Adding one issue to an existing source (a new Global Tea Hut issue)
 goes through `tea-atlas`, not this tool.
-
-**Optional AI step, OFF.** `src/atlas/add/suggestSplits.ts` holds a clearly
-marked hook, `SUGGEST_SPLITS_WITH_AI = false`, for messy magazines: it would
-send only each page's first lines (about 2k tokens a document, never article
-text) and return page numbers and titles. It is not built and nothing calls it.
 
 ## Tests
 

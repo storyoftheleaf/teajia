@@ -15,9 +15,13 @@
 //    host saves who came (afterSitAccess.ts), so it waits on the host;
 //  - for a shop they own: members asking for a tea back (restock_requests,
 //    familyRoutes.ts) and article offers from hosts (hostArticleOffers.ts);
+//  - what a buyer wrote about a tea on their invoice's link, until the shop's
+//    owner looks (buyerWords.ts);
 //  - someone asking to connect with them (connection_invites);
 //  - a table they hold a seat at whose host changed its day or hour, until
-//    they look at it (tableMoved.ts).
+//    they look at it (tableMoved.ts);
+//  - small questions about a shop's records only its owner can answer
+//    (recordQuestions.ts). These wait quietly: they do not light the dot.
 //
 // Asks to host at one of their tea spaces have their own read already
 // (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
@@ -28,17 +32,15 @@
 import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
 import { MOVED_UNSEEN } from './tableMoved';
+import { readMyRecordQuestions } from './recordQuestions';
+import { markBuyerWordsSeen, readMyBuyerWords } from './buyerWords';
+import { shopOwners } from './shopOwners';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
+import { privateJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
-
-const privateJson = (value: unknown) => {
-  const response = Response.json(value);
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-};
 
 /** A table the person hosts, that has not been called off. */
 const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
@@ -61,17 +63,13 @@ export const TAGGED_SHOWN = `FROM sit_photo_tags t
           AND a.status = 'confirmed' AND a.attended = 1
           AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})`;
 
-/** Owners (`m.user_id`) of an open shop (`o`): restock asks and article offers wait on them. */
-const SHOP_OWNERS = `JOIN accounts o ON o.id = %s AND o.status = 'active'
-        JOIN account_members m ON m.account_id = o.id AND m.role = 'owner' AND m.status = 'active'`;
-
 /** Open restock asks (`r`) at a shop the person owns; the email reads the same words. */
-export const RESTOCK_OPEN = `FROM restock_requests r ${SHOP_OWNERS.replace('%s', 'r.account_id')}
+export const RESTOCK_OPEN = `FROM restock_requests r ${shopOwners('r.account_id')}
         JOIN products p ON p.id = r.product_id AND p.account_id = r.account_id
        WHERE r.status = 'open'`;
 
 /** Article offers (`h`) to a shop the person owns, not yet published or declined. */
-export const ARTICLE_OFFERED = `FROM host_article_offers h ${SHOP_OWNERS.replace('%s', 'h.account_id')}
+export const ARTICLE_OFFERED = `FROM host_article_offers h ${shopOwners('h.account_id')}
        WHERE h.status = 'offered'`;
 
 /** Connection asks (`c`) still pending, from someone who still has an account. */
@@ -86,7 +84,7 @@ export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves, questions, words] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -126,7 +124,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
             JOIN accounts o ON o.id = s.space_account_id
             JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
            WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
-             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
+             AND s.status = 'asked' AND datetime(se.event_date) >= datetime('now', '-1 day')) AS space_asks`,
     ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
     // Ended within the last month: an older table no longer asks.
     db.prepare(
@@ -173,6 +171,8 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY e.event_date
         LIMIT 6`,
     ).bind(at, userId, userId).all<MyNeedsYou['table_moves'][number]>(),
+    readMyRecordQuestions(db, userId),
+    readMyBuyerWords(db, userId),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
@@ -180,7 +180,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
   const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
   return {
     waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + whoCame.length + (tagged.results?.length ?? 0)
-      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + (moves.results?.length ?? 0) + others,
+      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + (moves.results?.length ?? 0) + words.length + others,
     seat_offers: offers.results ?? [],
     table_moves: moves.results ?? [],
     guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
@@ -190,6 +190,8 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
     restock: (restock.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     article_offers: articles.results ?? [],
     connect_asks: connects.results ?? [],
+    questions,
+    buyer_words: words,
   };
 }
 
@@ -224,5 +226,11 @@ export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
     ).bind((deps.now?.() ?? new Date()).toISOString(), params.attendeeId, user.userId, user.userId).run();
     return privateJson({ ok: true });
   };
-  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen], ['POST', '/api/me/moved/:attendeeId/seen', movedSeen]];
+  const wordsSeen: Handler<E> = async (request, env, params) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    await markBuyerWordsSeen(env.DB, user.userId, params.invoiceId, deps.now?.() ?? new Date());
+    return privateJson({ ok: true });
+  };
+  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen], ['POST', '/api/me/moved/:attendeeId/seen', movedSeen], ['POST', '/api/me/buyer-words/:invoiceId/seen', wordsSeen]];
 }

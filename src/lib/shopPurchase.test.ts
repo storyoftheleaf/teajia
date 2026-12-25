@@ -19,6 +19,13 @@ describe('a purchasable catalogue pack', () => {
     expect(teaPurchaseQuote(boxed, 50)).toMatchObject({ grams: 100, totalUsd: 21, unitGrams: 100 });
     expect(teaPurchaseQuote(boxed, 250)?.grams).toBe(200);
   });
+  it('quotes the same largest pack that the cart accepts', () => {
+    const loose = tea({ stock_g: 12000 });
+    expect(teaPurchaseQuote(loose, 12000)?.grams).toBe(9999);
+    const box = tea({ stock_g: 12000, form: 'Box', pieceWeightG: 100, soldInWholeUnits: true });
+    expect(teaPurchaseQuote(box, 9999)?.grams).toBe(9900);
+    expect(teaPurchaseQuote(box, 9899)?.grams).toBe(9900);
+  });
   it('declines stock below the smallest order and unknown prices', () => {
     expect(teaPurchaseQuote(tea({ stock_g: 5 }))).toBeNull();
     expect(teaPurchaseQuote(tea({ stock_g: 0 }))).toBeNull();

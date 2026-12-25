@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "The leaf is from 2024, so it is two years old. Taiwan has a tradition of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea. No standard says when an oolong becomes old, but those who give a figure put it between ten and thirty years, so this is a young tea."
+        "text": "The leaf is from 2024, so it is {age 2024} years old. Taiwan has a tradition of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea. No standard says when an oolong becomes old, but those who give a figure put it between ten and thirty years, so this is a young tea."
       },
       {
         "layer": "type",
@@ -56,7 +56,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "oolong:definition",

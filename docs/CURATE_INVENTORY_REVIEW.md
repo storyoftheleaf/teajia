@@ -1,3 +1,14 @@
+---
+title: "The read-only check of older Curate records"
+kg:
+  id: teajia:curate-review
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:curate"]
+---
+
 # Curate inventory review
 
 The local bridge build includes a read-only report for reviewing legacy data.
@@ -20,7 +31,7 @@ samples, empty unnamed sets, repeated identities, missing vendor links, exact
 single-name vendor candidates, and unmatched/ambiguous names. Name-only repeats
 are ambiguous, never automatic merge candidates. Missing grams are unknown.
 
-The three XWT IDs from the handoff are flagged as proposed received overrides
+The three V30 IDs from the handoff are flagged as proposed received overrides
 only if found within the selected scope. Their received status comes from the
 handoff and requires review; the script does not claim it measured live stock.
 
@@ -31,8 +42,8 @@ active linked portion, so rerunning an approved update does not duplicate it.
 Deleting empty batches or merging repeats remains a separate decision.
 
 Live follow-up on 2026-10-08 verified shop-wide access and confirmed the
-authorized LKY/XWT sample and structured-field cleanup. See
-[Curate workspace](CURATE_WORKSPACE.md#existing-lkyxwt-data) for the exact scope.
+authorized V31/V30 sample and structured-field cleanup. See
+[Curate workspace](CURATE_WORKSPACE.md#existing-v31v30-data) for the exact scope.
 The separate empty-set and ambiguous-duplicate report remains a review, not
 a claim that those unrelated records were changed.
 Freight allocation and richer cross-surface tasting summaries remain separate

@@ -1,0 +1,12 @@
+{
+  "id": "manzhuan",
+  "name": "Manzhuan",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": null,
+  "description": "One of the old Six Great Tea Mountains, in Xiangming township of Mengla County, known for strong tea.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

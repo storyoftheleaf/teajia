@@ -1,26 +1,25 @@
 import { SIT_CREDIT_ROLES, type SitCreditRole } from '../../src/lib/sitCreditContract';
-import { FAMILY_PAGE_NOT_HIDDEN_SQL } from './familyPersonTastings';
+import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
 
 type Env = { DB: D1Database };
 type Auth<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
-
-export const publicSitProfile = `(c.is_published = 1 OR (c.unpublished_at IS NULL AND EXISTS (
-  SELECT 1 FROM articles ar WHERE ar.author_id = c.id AND ar.status = 'published'
-))) AND ${FAMILY_PAGE_NOT_HIDDEN_SQL}`;
 
 /**
  * The one test of a public recap: every place a recap is shown asks it (the
  * recap pages, recent sessions, a person's sit links, the Tea Table). A recap
  * the platform owner hid is gone from all of them (A4 review, finding 2);
  * its host taking it off the Tea Table alone leaves it on its own page.
+ * An evening its host put on the Tea table (recap_posted_at, tablePost.ts) is
+ * public by that tap alone, though the table goes by its link.
  */
 export const RECAP_NOT_HIDDEN = 'e.tea_table_hidden_at IS NULL';
 
 export const publishedSitRecap = `
   e.lifecycle_status IN ('completed','archived')
-  AND e.recap_status = 'published' AND e.public_visibility = 'public'
-  AND a.status = 'active' AND a.public_enabled = 1 AND ${RECAP_NOT_HIDDEN}
+  AND ((e.recap_status = 'published' AND e.public_visibility = 'public' AND a.public_enabled = 1)
+    OR e.recap_posted_at IS NOT NULL)
+  AND a.status = 'active' AND ${RECAP_NOT_HIDDEN}
   AND EXISTS (SELECT 1 FROM event_post_session ps WHERE ps.account_id = e.account_id AND ps.event_id = e.id)`;
 
 const exactPublicCredit = `
@@ -30,9 +29,10 @@ const exactPublicCredit = `
   JOIN accounts a ON a.id = e.account_id
   LEFT JOIN sit_profile_placements p ON p.account_id = e.account_id AND p.event_id = e.id
     AND p.contributor_id = c.id AND p.role = ec.role
-  WHERE ec.is_public = 1 AND ${publicSitProfile} AND ${publishedSitRecap}`;
+  WHERE ec.is_public = 1 AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} AND ${publishedSitRecap}`;
 
-const roleOrder = `CASE ec.role WHEN 'lead_host' THEN 0 WHEN 'co_host' THEN 1
+/** Who comes first when a table's people are listed. Needs ec (event_contributors). */
+export const roleOrder = `CASE ec.role WHEN 'lead_host' THEN 0 WHEN 'co_host' THEN 1
   WHEN 'guest_host' THEN 2 WHEN 'photographer' THEN 3 ELSE 4 END`;
 const listCredits = `SELECT e.slug, e.title, e.event_date, ec.role ${exactPublicCredit}`;
 const json = (value: unknown, status = 200) => Response.json(value, {
@@ -153,7 +153,7 @@ export function publicSitRoutes<E extends Env>(deps: {
       const [people, credits] = await DB.batch([
         DB.prepare(
           `SELECT c.id, c.display_name FROM contributor_accounts ca JOIN contributors c ON c.id = ca.contributor_id
-           WHERE ca.account_id = ? AND ${publicSitProfile} ORDER BY c.display_name, c.id`,
+           WHERE ca.account_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} ORDER BY c.display_name, c.id`,
         ).bind(editor.accountId),
         DB.prepare(
           `SELECT ec.id, c.display_name, ec.role
@@ -186,7 +186,7 @@ export function publicSitRoutes<E extends Env>(deps: {
        SELECT ?, ca.account_id, e.id, c.id, ?, 1
        FROM contributor_accounts ca JOIN contributors c ON c.id = ca.contributor_id
        JOIN events e ON e.account_id = ca.account_id AND e.id = ? AND e.lifecycle_status IN ('completed','archived')
-       WHERE ca.account_id = ? AND c.id = ? AND ${publicSitProfile}
+       WHERE ca.account_id = ? AND c.id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
        ON CONFLICT(event_id, contributor_id, role) DO UPDATE SET is_public = 1`,
     ).bind(crypto.randomUUID(), body.role, eventId, editor.accountId, body.contributor).run();
     return name.meta?.changes ? json({ credited: true }) : json({ error: 'This published profile is unavailable in the sit’s shop.' }, 404);

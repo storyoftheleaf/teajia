@@ -22,7 +22,7 @@ import ReferenceFactSections from './ReferenceFactSections';
 import WisdomCitedIn from './WisdomCitedIn';
 import { previewPlaceLevel } from './previewOriginMetadata';
 import { ClaimPage } from './GradePage';
-import { WISDOM_PILOT_PREVIEW, useWisdomPilotData } from './wisdomPilotData';
+import { publicWisdomData, WISDOM_PILOT_PREVIEW, useWisdomPilotData } from './wisdomPilotData';
 
 const TeaTypePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -35,8 +35,9 @@ const TeaTypePage: React.FC = () => {
     const target = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (target && type) document.getElementById(target)?.scrollIntoView({ block: 'start' });
   }, [location.hash, type]);
-  const draftTypePage = WISDOM_PILOT_PREVIEW
-    && pilotData?.pages.some(page => page.id === id && page.kind === 'tea_type' && page.visibility === 'draft');
+  const isType = (page: { id: string; kind: string }) => page.id === id && page.kind === 'tea_type';
+  const writtenTypePage = publicWisdomData().pages.some(isType)
+    || (WISDOM_PILOT_PREVIEW && pilotData?.pages.some(page => isType(page) && page.visibility === 'draft'));
   const family = type ? catalogue?.families.find(entry => entry.id === type.familyId) : undefined;
   const connectedOrigins = type && catalogue
     ? catalogue.origins.filter(origin => origin.productIds.some(productId => type.productIds.includes(productId)))
@@ -45,8 +46,9 @@ const TeaTypePage: React.FC = () => {
     !connectedOrigins.some(candidate => candidate.parentId === origin.id)
   ));
 
-  // Preview only: a type whose Wisdom page is still a draft is shown from its claims.
-  if (catalogue && !type && draftTypePage) return <ClaimPage kind="tea_type" />;
+  // A type with a written page reads in full from its claims when the shop has no tea of it (in
+  // preview, a draft page too).
+  if (catalogue && !type?.productIds.length && writtenTypePage) return <ClaimPage kind="tea_type" />;
 
   if (catalogue && !type) {
     return (

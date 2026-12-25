@@ -26,7 +26,7 @@ import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from '
 import { createServiceAvailabilityGuard, shouldReportServiceIncident } from './serviceAvailability';
 import type { ShippingRoute } from '../components/shared/routeFreight';
 import type { SupplierFreightBill, SupplierRenamePreview } from '../components/shared/supplierSheetTypes';
-import type { Account, AccountApplication, AccountKind, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, DbArticle, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
+import type { Account, AccountApplication, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
 import type {
   FavoriteWrite,
   PaymentMethod,
@@ -200,6 +200,8 @@ export interface InvoicePayment {
   total_usd: number;
   /** Sum of CONFIRMED payments only. A customer's report is never counted here. */
   paid_usd: number;
+  /** Approved Tea Credit already applied to the balance. */
+  credit_usd?: number;
   /**
    * Total minus paid, never below zero, and what `pay_url` now asks for. After
    * a confirmed part payment the link asks for the balance, not the total.
@@ -569,8 +571,19 @@ let latestAccountSwitch = 0;
 type RejectedAccess = { token: string; accountId: string; bundles: Bundle[] | null };
 let rejectedAccess: RejectedAccess | null = null;
 
-export function observeExternalAuthChange() {
+// Replacing a token clears private queries and starts their reads again. If a
+// route still refuses the renewed session, do not let that read renew it in a
+// loop. Store no credentials, query strings, or responses.
+const renewedReads = new Map<string, { reason: string | undefined; until: number }>();
+const READ_RENEWAL_WINDOW_MS = 30_000;
+
+function advanceAuthSession() {
   authSessionRevision++;
+  renewedReads.clear();
+}
+
+export function observeExternalAuthChange() {
+  advanceAuthSession();
 }
 
 function announceTokenChange() {
@@ -579,7 +592,7 @@ function announceTokenChange() {
 
 export function setToken(token: string, refreshing = false) {
   rejectedAccess = null;
-  if (!refreshing) authSessionRevision++;
+  if (!refreshing) advanceAuthSession();
   // Persist to localStorage so sessions survive browser restarts and deploys.
   // iOS Safari private mode / strict ITP can throw on localStorage.setItem, so
   // fall back to sessionStorage so the session at least survives the tab.
@@ -597,7 +610,7 @@ export function setToken(token: string, refreshing = false) {
 
 export function clearToken() {
   rejectedAccess = null;
-  authSessionRevision++;
+  advanceAuthSession();
   try { localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
   try { sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
   decodedClaims = undefined;
@@ -1257,7 +1270,7 @@ export async function handleResponse(res: Response, initialToken?: string | null
  *   2. On 401 (+ token present + not a 'no_token' bug): trigger
  *      ensureTokenRefreshed().
  *      - 'refreshed' → retry once with the new token. If the retry also
- *        401s, give up and surface SESSION_EXPIRED.
+ *        401s, surface the refusal and keep the session.
  *      - 'rejected'  → token is dead; clear it, fire SESSION_EXPIRED, throw.
  *      - 'network_error' → transient; keep token, throw the original error.
  *   3. On retry success → return result transparently.
@@ -1284,6 +1297,9 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
   const headers = authHeadersFor(init.body, init.headers);
   const opts: ApiRequestInit = { ...init, headers };
   const res = await fetchWithTimeout(url, opts);
+  const { method, route } = responseContext(res);
+  const readKey = method === 'GET' || method === 'HEAD' ? `${method} ${route}` : null;
+  if (readKey && res.ok && requestToken === getToken()) renewedReads.delete(readKey);
 
   if (res.status === 401 && hasToken()) {
     // Read the body once here, the Response body stream can only be consumed
@@ -1293,7 +1309,10 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
       // A malformed 401 may still need refresh. A cancelled read must stop here.
       if (!(error instanceof ApiError)) throw error;
     }
-    const reason = bodyData?.code as string | undefined;
+    const reason = typeof bodyData?.code === 'string' ? bodyData.code : undefined;
+    const message = typeof bodyData?.error === 'string' && bodyData.error.length < 200
+      ? bodyData.error
+      : `Request failed (${res.status})`;
 
     // 'no_token' means the server got no Authorization header, a client-side
     // bug, not an expired session. Refreshing would be pointless and could
@@ -1301,6 +1320,12 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
     if (reason !== 'auth_no_token') {
       if (getToken() !== requestToken || (init.expectedAuth && !matchesExpectedAuth(init.expectedAuth))) {
         throw new Error('The signed-in person changed before this request could be retried.');
+      }
+      if (readKey) {
+        const now = Date.now();
+        for (const [key, entry] of renewedReads) if (entry.until <= now) renewedReads.delete(key);
+        const last = renewedReads.get(readKey);
+        if (last && last.reason === reason) throw new ApiError(message, res.status, bodyData);
       }
       const refreshResult = await ensureTokenRefreshed();
       if (refreshResult === 'refreshed') {
@@ -1315,7 +1340,11 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
             headers['x-teajia-account'] !== retryHeaders['x-teajia-account']) {
           throw new DOMException('The active session changed before this request could be retried.', 'AbortError');
         }
+        // Set this before awaiting the retry. The token change can already
+        // have triggered another read of this route in a mounted screen.
+        if (readKey) renewedReads.set(readKey, { reason, until: Date.now() + READ_RENEWAL_WINDOW_MS });
         const retryRes = await fetchWithTimeout(url, { ...init, headers: retryHeaders });
+        if (readKey && retryRes.ok && retryToken === getToken()) renewedReads.delete(readKey);
         if (retryRes.status === 401) {
           if (getToken() !== retryToken) throw new DOMException('The active session changed.', 'AbortError');
           const refusal = await retryRes.json().catch(() => null);
@@ -1333,9 +1362,6 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
 
     // Reconstruct a typed error from the already-consumed body so
     // handleResponse does not try to re-read the drained response stream.
-    const message = typeof bodyData?.error === 'string' && bodyData.error.length < 200
-      ? bodyData.error
-      : `Request failed (${res.status})`;
     throw new ApiError(message, res.status, bodyData);
   }
 
@@ -1755,11 +1781,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean): Promise<PendingSignup> => {
+    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean, firstNameShown?: boolean): Promise<PendingSignup> => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates }),
+        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates, first_name_shown: firstNameShown }),
       });
       const result = await handleResponse(res) as { verification_required?: boolean; signup_token?: string };
       if (!result.verification_required || !result.signup_token) {
@@ -1833,11 +1859,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    resetPassword: async (token: string, newPassword: string) => {
+    resetPassword: async (token: string, newPassword: string, emailCode?: string) => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, newPassword }),
+        body: JSON.stringify({ token, newPassword, ...(emailCode ? { email_code: emailCode } : {}) }),
       });
       return handleResponse(res);
     },
@@ -2218,12 +2244,6 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId, line_item_ids: lineItemIds }),
       });
     },
-    incrementStock: async (productId: string, amount: number, batchId?: string) => {
-      return authedFetch(`${API_URL}/api/rpc/increment-stock`, {
-        method: 'POST',
-        body: JSON.stringify({ product_id: productId, amount, batch_id: batchId }),
-      });
-    },
     truncateAll: async () => {
       if (!window.confirm('DANGER: This will permanently delete ALL data. This action cannot be undone. Are you sure?')) {
         throw new Error('Operation cancelled by user');
@@ -2263,12 +2283,6 @@ export const api = {
       return authedFetch(`${API_URL}/api/rpc/release-stock`, {
         method: 'POST',
         body: JSON.stringify({ invoice_id: invoiceId }),
-      });
-    },
-    giftSample: async (data: { customer_user_id: string; entry_ids: string[]; note?: string }) => {
-      return authedFetch(`${API_URL}/api/rpc/gift-sample`, {
-        method: 'POST',
-        body: JSON.stringify(data),
       });
     },
   },
@@ -3355,7 +3369,7 @@ export const api = {
       source: 'whatsapp' | 'email' | 'copy' | 'website';
       /** Launch 1: the session thank-you this order began from (src/lib/orderVia.ts). */
       via?: string;
-    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
+    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number | null; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
       const token = getToken();
       if (expectedUserId !== undefined && (getTokenClaims(token)?.sub ?? null) !== expectedUserId) {
         throw new Error('The signed-in person changed before this order could be sent.');
@@ -3576,8 +3590,6 @@ export const api = {
       authedFetch(`${API_URL}/api/admin/tasting-impressions/${encodeURIComponent(impressionId)}/words`, {
         method: 'PUT', body: JSON.stringify(data),
       }),
-    update: (id: string, data: { edited_text?: string; attribution_name?: string; attribution_detail?: string }) =>
-      authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     promote: (id: string, data: { edited_text: string; attribution_name: string; attribution_detail?: string }) =>
       authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/promote`, { method: 'POST', body: JSON.stringify(data) }),
     dismiss: (id: string) => authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/dismiss`, { method: 'POST' }),
@@ -4630,6 +4642,7 @@ export const api = {
         invoice_number: string;
         status: string;
         total_amount_usd: number;
+        quote_before_payment?: boolean;
         currency: string;
         created_at: string;
         line_items_count: number;
@@ -5142,7 +5155,7 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, shop_slug: typeof data.invoice.shop_slug === 'string' ? data.invoice.shop_slug : null, shop_name: typeof data.invoice.shop_name === 'string' ? data.invoice.shop_name : null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, shop_slug: typeof data.invoice.shop_slug === 'string' ? data.invoice.shop_slug : null, shop_name: typeof data.invoice.shop_name === 'string' ? data.invoice.shop_name : null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, received_at: data.invoice.received_at ?? null, paid_at: data.invoice.paid_at ?? null, words: data.invoice.words ?? {}, contact: { whatsapp: data.invoice.contact?.whatsapp ?? null, email: data.invoice.contact?.email ?? null }, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
     // "I've paid" on an invoice's pay link: a report the shop then confirms.
@@ -5152,6 +5165,19 @@ export const api = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
+      });
+      if (!res.ok) {
+        const error = await res.json().catch(() => null) as { error?: string } | null;
+        throw new Error(error?.error || 'That could not be sent. Please try again.');
+      }
+      return res.json();
+    },
+    // What the buyer says on a sent invoice's own link: it arrived, or what they found in one tea. No account; the link's token is the permission.
+    sayOnPayLink: async <T>(slug: string, say: 'received' | 'words', body: { token: string; tea?: string; words?: string }): Promise<T> => {
+      const res = await fetchWithTimeout(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/${say}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;

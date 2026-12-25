@@ -1,6 +1,5 @@
 import type { TastingData } from '../types';
 import type { SampleSetApiWrite } from '../lib/api';
-import type { Currency } from '../admin/types';
 import type { TeaType, TeaForm, VendorDetails } from '../components/TeaCompass/types';
 
 export type SampleStatus = 'requested' | 'received' | 'untasted' | 'tasted' | 'favorite' | 'ordering' | 'ordered' | 'passed';

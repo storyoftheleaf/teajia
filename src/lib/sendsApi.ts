@@ -21,6 +21,10 @@ export const sendsApi = {
     if (params.limit) search.set('limit', String(params.limit));
     return authedFetch(`${API_URL}/api/admin/sends${search.size ? `?${search}` : ''}`);
   },
+  /** The shop's teas people kept lately, owner only: the tea, when, and the first names of those who show theirs. */
+  keptLately(): Promise<{ teas: Array<{ product_id: string; name: string; kept_at: string; by?: string[] }> }> {
+    return authedFetch(`${API_URL}/api/admin/kept-lately`);
+  },
   get(kind: 'invoice' | 'collection', id: string): Promise<SendRecord> {
     return authedFetch(`${API_URL}/api/admin/sends/${kind}/${encodeURIComponent(id)}`);
   },

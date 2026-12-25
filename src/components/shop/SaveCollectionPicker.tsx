@@ -8,7 +8,7 @@ import { authPagePath } from '../../lib/authNavigation';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { useAppStore } from '../../lib/store';
 import { addToMadeCollection, makeCollection, removeFromMadeCollection } from '../../lib/madeCollectionsApi';
-import { MY_COLLECTIONS_KEY, useCollectionOwner, useMyCollections } from '../../hooks/useMyCollections';
+import { MY_COLLECTIONS_KEY, useCollectionOwner, useCollectionShelf } from '../../hooks/useMyCollections';
 import type { SavedCollectionRow } from '../../types';
 import { createHold } from './holdPress';
 import { afterSaveTap, clearSaveNote, useSaveNote } from './saveNote';
@@ -16,6 +16,7 @@ import { BottomSheet } from '../shared/BottomSheet';
 import { useIsWide } from '../../hooks/useIsWide';
 import { ShareCollectionButton } from './ShareCollection';
 import { ToastContainer } from '../shared/Toast';
+import { Button } from '../shared/Button';
 
 /**
  * Save and collections in one place (Adrian, 2026-12-04: "when you hit save,
@@ -46,7 +47,7 @@ const CAPS = 'text-ui-10 uppercase tracking-[0.18em]';
 export const SaveCollectionPicker: React.FC<{ productId?: string; name?: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name = '', children }) => {
   const owner = useCollectionOwner();
   if (!productId || !owner) return <>{children(NO_HOLD)}</>;
-  return <Picker productId={productId} name={name}>{children}</Picker>;
+  return <Picker key={JSON.stringify([owner, productId])} productId={productId} name={name}>{children}</Picker>;
 };
 
 const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name, children }) => {
@@ -63,13 +64,13 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
 
   const button = useRef<HTMLButtonElement | null>(null);
   const wide = useIsWide();
-  const row = () => button.current?.closest('[data-tea-ledger-row]') ?? null;
+  const row = () => button.current?.closest('[data-tea-ledger-row], [data-save-card]') ?? null;
   // The "Saved" line opens inside the tea's own row; a Save button outside a row gets the short message instead.
   const [slot, setSlot] = useState<Element | null>(null);
   useLayoutEffect(() => { setSlot(noted ? row()?.querySelector('[data-save-slot]') ?? null : null); }, [noted]);
   // On a phone the collections rise as a sheet: bring the tea up into the space above it first, so it stays in view.
   useLayoutEffect(() => {
-    if (!open || wide) return;
+    if (!open || wide || row()?.hasAttribute('data-save-card')) return;
     const top = row()?.getBoundingClientRect().top;
     if (top !== undefined && top > window.innerHeight * 0.25) window.scrollBy({ top: top - 72 });
   }, [open, wide]);
@@ -118,15 +119,16 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
       {noted && !open && (slot ? createPortal(
         <div
           role="status"
-          className="-mt-2 flex animate-[fadeIn_0.2s_ease-out] cursor-default items-center gap-3 pb-1.5 pl-16 motion-reduce:animate-none"
+          className="flex flex-wrap animate-[fadeIn_0.2s_ease-out] cursor-default items-center justify-between gap-x-2 border-t border-tea-border motion-reduce:animate-none sm:justify-start sm:gap-x-4"
           onClick={event => event.stopPropagation()}
         >
-          <span aria-hidden="true" className="h-px w-5 bg-tea-gold" />
-          <span className={`${CAPS} text-tea-gold`}>Kept for you</span>
-          <button type="button" onClick={() => setOpen(true)} className={`inline-flex min-h-tap items-center gap-1 ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap py-1 font-sans text-ui-13 text-tea-text-sec">
+            <Icons.Check className="h-4 w-4 text-tea-gold" aria-hidden="true" />
+            Kept for you
+          </span>
+          <Button type="button" variant="quiet" className="underline decoration-tea-gold underline-offset-4" onClick={() => setOpen(true)}>
             Add to a collection
-            <Icons.Next className="h-3 w-3" aria-hidden="true" />
-          </button>
+          </Button>
         </div>,
         slot,
       ) : (
@@ -138,12 +140,12 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
       <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={wide && open} onOpenChange={setOpen} trigger={menu => trigger(menu.ref)}>
         {() => (
           <>
-            <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+            <p className="shrink-0 truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
             {list}
           </>
         )}
       </AnchoredMenu>
-      <BottomSheet quiet open={!wide && open} onOpenChange={setOpen} title={name || 'Collections'} className="save-sheet">
+      <BottomSheet quiet abovePanel open={!wide && open} onOpenChange={setOpen} title={name || 'Collections'} className="save-sheet !bg-tea-bg">
         <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
       </BottomSheet>
     </>
@@ -160,10 +162,11 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
 export const CollectButton: React.FC<{ productId: string; name: string; kept: boolean; onShare: () => void; shareCopied: boolean; className: string; children: React.ReactNode }> = ({ productId, name, kept, onShare, shareCopied, className, children }) => {
   const [open, setOpen] = useState(false);
   const wide = useIsWide();
-  const signedIn = useCollectionOwner() !== null;
+  const owner = useCollectionOwner();
+  const signedIn = owner !== null;
   // Drawn once first asked for: nothing of the list is on the page (or in a server render) before.
   const [asked, setAsked] = useState(false);
-  const list = <PickerRows productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
+  const list = <PickerRows key={JSON.stringify([owner, productId])} productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
   const toggle = () => { setAsked(true); setOpen(value => !value); };
   if (wide) return (
     <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={open} onOpenChange={setOpen} trigger={menu => (
@@ -173,7 +176,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
     )}>
       {() => (
         <>
-          <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+          <p className="shrink-0 truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
           {list}
         </>
       )}
@@ -185,7 +188,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
         {children}
       </button>
       {asked && (
-        <BottomSheet quiet open={open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet">
+        <BottomSheet quiet abovePanel open={open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet !bg-tea-bg">
           <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
         </BottomSheet>
       )}
@@ -193,48 +196,72 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   );
 };
 
+// A long list can hide both a failed action and the new collection at the top.
+const revealResult = (node: HTMLElement | null) => node?.scrollIntoView({ block: 'nearest' });
+
 /** The list itself: Likes, the person's own collections, a new one, and where they live. */
 const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: boolean; share?: { onShare: () => void; copied: boolean } }> = ({ productId, close, signedIn = true, share }) => {
   const queryClient = useQueryClient();
-  const made = useMyCollections().filter(row => row.source === 'made');
+  const wide = useIsWide();
+  const shelf = useCollectionShelf();
+  const made = shelf.rows.filter(row => row.source === 'made');
   const liked = useAppStore(state => state.favoriteTeas.includes(productId));
   const toggleLike = useAppStore(state => state.toggleFavoriteTea);
   const [busy, setBusy] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);
   const [title, setTitle] = useState('');
-  const [error, setError] = useState('');
+  const [feedback, setFeedback] = useState<{ id: string; error?: string; confirmed?: string; included?: boolean } | null>(null);
+  // A successful write and the following read have separate outcomes. If the
+  // shelf still looks unchanged, offer only a read for the confirmed action.
+  const changed = made.find(row => row.id === feedback?.id);
+  const awaitingUpdate = Boolean(feedback?.confirmed && (!changed || Boolean(changed.product_ids?.includes(productId)) !== feedback.included));
+  useEffect(() => {
+    if (feedback?.confirmed && !awaitingUpdate) setFeedback(null);
+  }, [feedback, awaitingUpdate]);
 
   const keep = () => {
     const state = useAppStore.getState();
     if (!state.favoriteTeas.includes(productId)) state.toggleFavoriteTea(productId);
   };
-  const run = async (id: string, work: () => Promise<unknown>, slug?: string | null) => {
+  const run = async <T,>(id: string, work: () => Promise<T>, slug?: string | null) => {
     setBusy(id);
-    setError('');
+    setFeedback(null);
     try {
-      await work();
+      const result = await work();
       await queryClient.invalidateQueries({ queryKey: MY_COLLECTIONS_KEY });
       if (slug) void queryClient.invalidateQueries({ queryKey: ['public-collection', slug] });
-      return true;
+      return result;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'That did not work. Try again.');
-      return false;
+      setFeedback({ id, error: err instanceof Error ? err.message : 'That did not work. Try again.' });
+      return null;
     } finally {
       setBusy(null);
     }
   };
-  const toggle = (row: SavedCollectionRow) => {
-    const inIt = row.product_ids?.includes(productId) ?? false;
+  const toggle = async (row: SavedCollectionRow, inIt: boolean) => {
     if (!inIt) keep();
-    void run(row.id, () => (inIt ? removeFromMadeCollection(row.id, productId) : addToMadeCollection(row.id, productId)), row.slug);
+    const updated = await run(row.id, () => (inIt ? removeFromMadeCollection(row.id, productId) : addToMadeCollection(row.id, productId)), row.slug);
+    if (updated) setFeedback({
+      id: row.id, included: !inIt,
+      confirmed: inIt ? `Removed from “${row.title}”.` : `Added to “${row.title}”.`,
+    });
   };
   const makeNew = async (event: React.FormEvent) => {
     event.preventDefault();
     const name = title.trim();
-    if (!name) return;
+    if (!name || busy !== null) return;
     keep();
-    if (await run('new', () => makeCollection({ title: name, product_ids: [productId] }))) { setNaming(false); setTitle(''); }
+    const created = await run('new', () => makeCollection({ title: name, product_ids: [productId] }));
+    if (created) {
+      setNaming(false);
+      setTitle('');
+      setFeedback({ id: created.id, included: true, confirmed: `“${name}” was created.` });
+    }
   };
+
+  const failure = (id: string) => feedback?.id === id && feedback.error && (
+    <p ref={revealResult} role="alert" className="w-full py-2 text-ui-12 text-tea-error">{feedback.error}</p>
+  );
 
   const line = 'flex min-h-12 items-center gap-2 border-t border-tea-border';
   const pick = 'flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 text-left disabled:opacity-60';
@@ -246,20 +273,22 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
   return (
     <div data-testid="save-picker" className="flex w-full flex-col">
       <div className={line}>
-        <button type="button" role="menuitemcheckbox" aria-checked={liked} onClick={() => toggleLike(productId)} className={pick}>
+        <button type="button" autoFocus={wide} role="menuitemcheckbox" aria-checked={liked} onClick={() => toggleLike(productId)} className={pick}>
           <span className={name(liked)}>Kept</span>
           {mark(liked)}
         </button>
       </div>
       {made.map(row => {
-        const inIt = row.product_ids?.includes(productId) ?? false;
+        const inIt = awaitingUpdate && feedback?.id === row.id
+          ? Boolean(feedback.included) : row.product_ids?.includes(productId) ?? false;
         return (
-          <div key={row.id} className={`${line} flex-wrap`}>
-            <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={pick}>
+          <div key={row.id} ref={feedback?.id === row.id && !feedback.error ? revealResult : undefined} className={`${line} flex-wrap`}>
+            <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => void toggle(row, inIt)} className={pick}>
               <span className={name(inIt)}>{row.title}</span>
               {mark(inIt)}
             </button>
             {row.slug && <ShareCollectionButton slug={row.slug} title={row.title} className="border-l border-tea-border pl-3" />}
+            {failure(row.id)}
           </div>
         );
       })}
@@ -293,7 +322,17 @@ const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: bo
           <Icons.Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       )}
-      {error && <p role="alert" className="py-2 text-ui-12 text-tea-error">{error}</p>}
+      {failure('new')}
+      {signedIn && !busy && (shelf.isError || awaitingUpdate) && (
+        <div ref={revealResult} className={`${line} justify-between py-1`}>
+          <span role="status" className="min-w-0 break-words text-balance text-ui-13 text-tea-text-sec">
+            {awaitingUpdate ? feedback?.confirmed : 'Collections couldn’t be refreshed.'}
+          </span>
+          <Button type="button" variant="quiet" disabled={shelf.isFetching} className="shrink-0" onClick={() => void shelf.refetch()}>
+            Refresh list
+          </Button>
+        </div>
+      )}
       {signedIn && <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
         Your collections
         <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />

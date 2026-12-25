@@ -18,15 +18,17 @@ import { PeoplePiece, SitPiece, SpacePiece } from './TablePieces';
 // door onward. Newest first and the shown spaces in their own order; nothing
 // is picked or counted. With nothing at all to show it draws nothing.
 
+const useSitsQuery = (wanted: boolean) => useQuery({
+  queryKey: ['tea-table', 'page', 'sessions', null],
+  queryFn: ({ signal }) => teaTableApi.page('sessions', null, signal),
+  enabled: wanted && teaTableOpen(),
+  staleTime: 5 * 60_000,
+  retry: false,
+});
+
 /** The sits on the Tea table, newest first, held ones leading. One list for every page that shows them. */
 export function useSitsOnTheTable(wanted = true): TeaTableRecap[] {
-  const { data } = useQuery({
-    queryKey: ['tea-table', 'page', 'sessions', null],
-    queryFn: ({ signal }) => teaTableApi.page('sessions', null, signal),
-    enabled: wanted && teaTableOpen(),
-    staleTime: 5 * 60_000,
-    retry: false,
-  });
+  const { data } = useSitsQuery(wanted);
   return useMemo(() => {
     const seen = new Set<string>();
     return [...(data?.held ?? []), ...(data?.items ?? [])].flatMap(item => {
@@ -35,6 +37,23 @@ export function useSitsOnTheTable(wanted = true): TeaTableRecap[] {
       return [item];
     });
   }, [data]);
+}
+
+/**
+ * True while anything `WhatThereIs` can draw is on its first read. A page that
+ * opens on it holds its outline until then, so its pieces land together and
+ * push nothing down. A piece whose first try fails is not waited for, then or
+ * on a later try: `WhatThereIs` mounting reads a failed piece again, and
+ * waiting on that would unmount it and start over without end. `wanted` false
+ * reads nothing, for a view that will not draw the pieces.
+ */
+export function useWhatThereIsLoading(wanted: boolean): boolean {
+  const sits = useSitsQuery(wanted);
+  const rooms = useTeaSpaceRooms(wanted).loading;
+  const people = useContributors(wanted);
+  const firstRead = (q: { isLoading: boolean; isFetched: boolean; failureCount: number }) =>
+    q.isLoading && !q.isFetched && q.failureCount === 0;
+  return wanted && (firstRead(sits) || rooms || firstRead(people));
 }
 
 /** A door at the foot of the filler: where it leads, and its words. */
@@ -74,8 +93,8 @@ export function WhatThereIs({ sits = 0, rooms = 3, people = true, doors = [], te
       ))}
       {shown.length === 0 && <PeoplePiece people={pourers} />}
       {doors.length > 0 && (
-        <nav aria-label="Onward" className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-tea-border pt-8">
-          {doors.map(([to, words]) => <Link key={to} to={to} className="tap-target font-display text-ui-24 text-tea-text hover:text-tea-gold">{words}</Link>)}
+        <nav aria-label="Onward" className="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-3 border-t border-tea-border pt-8 sm:gap-x-6">
+          {doors.map(([to, words]) => <Link key={to} to={to} className="tap-target font-display text-ui-20 text-tea-text hover:text-tea-gold sm:text-ui-24">{words}</Link>)}
         </nav>
       )}
     </section>

@@ -7,8 +7,6 @@ year: 1998
 origin: "Menghai, Yunnan, China"
 grams: 100
 stock: 180
-cost: "1300 NT"
-vendor: "Edward"
 tastingNotes:
   - "aged sweetness"
   - "camphor"

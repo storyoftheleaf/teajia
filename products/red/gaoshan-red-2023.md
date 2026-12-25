@@ -7,8 +7,6 @@ year: 2023
 origin: "Taiwan"
 grams: 150
 stock: 150
-cost: "1200 NT"
-vendor: "Yingge Puer"
 tastingNotes:
   - "honey"
   - "sweet potato"

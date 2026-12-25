@@ -131,6 +131,444 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "aged-oolong:definition",
+    "pageId": "aged-oolong",
+    "sectionKey": "definition",
+    "label": "Two kinds of old oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶",
+        "pinyin": "lao cha",
+        "gloss": "old tea"
+      },
+      {
+        "original": "陈年",
+        "pinyin": "chen nian",
+        "gloss": "of many years"
+      }
+    ],
+    "rev": 1,
+    "scope": "oolong kept for years",
+    "text": "Old oolong covers two quite different things: tea laid down with care for decades, and tea that was simply forgotten in a cupboard. A thorough first roast leaves only about 2% water in the leaf, against 5% or more in a green, lightly roasted one, and that dryness is what lets the leaf change slowly and evenly. Traders may call an oolong aged after six years, while some drinkers keep the word for tea of about thirty.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "oolong kept for years",
+        "text": "Old oolong covers two quite different things: tea laid down with care for decades, and tea that was simply forgotten in a cupboard. A thorough first roast leaves only about 2% water in the leaf, against 5% or more in a green, lightly roasted one, and that dryness is what lets the leaf change slowly and evenly. Traders may call an oolong aged after six years, while some drinkers keep the word for tea of about thirty.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; moisture figures and both year counts are in it",
+        "evidenceIds": [
+          "EVIDENCE-BAE8D962F3FC7850D63CFCB9",
+          "EVIDENCE-DD61E60A63489C0094335C6B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-oolong:re-roast",
+    "pageId": "aged-oolong",
+    "sectionKey": "re-roast",
+    "label": "The argument over roasting again",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "practice",
+    "text": "People who age oolong divide on one point. Many roast the tea again every so often to drive out the moisture it has taken in, some every few years and some several times a year. Others never do. They find that repeated roasts, often by different hands, leave old tea tasting more of roast than of age.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "practice",
+        "text": "People who age oolong divide on one point. Many roast the tea again every so often to drive out the moisture it has taken in, some every few years and some several times a year. Others never do. They find that repeated roasts, often by different hands, leave old tea tasting more of roast than of age.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; both schools described; pre-drinking roast advice cut",
+        "evidenceIds": [
+          "EVIDENCE-A549150283AFA7A60D40D427",
+          "EVIDENCE-A7513491AE316B38E12447A0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-oolong:smell-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "smell-why",
+    "label": "Why it smells different",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "five old oolong preparations",
+    "text": "In 2011 chemists compared the scent compounds of fresh and old oolong. Long chain alcohols and acids seemed to break apart, while shorter acids, their amides and many compounds containing nitrogen appeared. Four of these turned up in every one of five old oolongs, among them N-ethylsuccinimide and two pyrroles, and the five teas shared one overall pattern. Oolong stored for more than ten years without drying did not match it, and neither did tea given a short, cooler bake. So this scent belongs to old oolong that was dried again as it aged. Years alone did not produce it.",
+    "sourceIds": [
+      "kuo-2011"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "five old oolong preparations",
+        "text": "In 2011 chemists compared the scent compounds of fresh and old oolong. Long chain alcohols and acids seemed to break apart, while shorter acids, their amides and many compounds containing nitrogen appeared. Four of these turned up in every one of five old oolongs, among them N-ethylsuccinimide and two pyrroles, and the five teas shared one overall pattern. Oolong stored for more than ten years without drying did not match it, and neither did tea given a short, cooler bake. So this scent belongs to old oolong that was dried again as it aged. Years alone did not produce it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; all claims match",
+        "evidenceIds": [
+          "EVIDENCE-418032B91FA76A8B9C92B082",
+          "EVIDENCE-8DB45F9F3D717D3860BBC911"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-oolong:taste-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "taste-why",
+    "label": "What the years take and leave",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "unbaked storage study and a review",
+    "text": "A 2021 study compared Shui Xian oolongs from one garden, stored for 1, 3, 7, 14 and 25 years and never baked again. Most of the simple catechins, the flavonols and the amino acids declined, while most organic and fatty acids rose. The gallated catechins, gallic acid and caffeine barely moved. The authors single out about seven years as a turning point and say that keeping a tea longer does not go on improving it for ever. A 2026 review of aged teas, heavily baked oolong among them, comes to much the same view: flavour does not climb in a straight line with the years, but has a window.",
+    "sourceIds": [
+      "liu-2026",
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "unbaked storage study and a review",
+        "text": "A 2021 study compared Shui Xian oolongs from one garden, stored for 1, 3, 7, 14 and 25 years and never baked again. Most of the simple catechins, the flavonols and the amino acids declined, while most organic and fatty acids rose. The gallated catechins, gallic acid and caffeine barely moved. The authors single out about seven years as a turning point and say that keeping a tea longer does not go on improving it for ever. A 2026 review of aged teas, heavily baked oolong among them, comes to much the same view: flavour does not climb in a straight line with the years, but has a window.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; single cultivar now stated; health part of review left out",
+        "evidenceIds": [
+          "EVIDENCE-5AD2ED99D4544AB0BB1A0AAD",
+          "EVIDENCE-73535148F67AA161023EEE30",
+          "EVIDENCE-693EF71B70C254BA68157792"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ailao-mountain:forest-why",
+    "pageId": "ailao-mountain",
+    "sectionKey": "forest-why",
+    "label": "What the wild trees carry",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two studies of the Qianjiazhai forest.",
+    "text": "A 2023 study read DNA markers in 86 wild trees at four heights from 2,050 to 2,500 metres. It found high diversity for the species, with 87 percent of the variation inside each group of trees and little between heights, a sign that pollen and seed still move freely up and down the slope. A 2025 laser survey of seven forest plots found that the tea trees made up at least a fifth of the trees in each plot and in one plot half. Thin trunks far outnumbered thick ones, the pattern of a forest that keeps renewing itself. So this is a living, breeding population and not a few survivors.",
+    "sourceIds": [
+      "qianjiazhai-laser-scan-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two studies of the Qianjiazhai forest.",
+        "text": "A 2023 study read DNA markers in 86 wild trees at four heights from 2,050 to 2,500 metres. It found high diversity for the species, with 87 percent of the variation inside each group of trees and little between heights, a sign that pollen and seed still move freely up and down the slope. A 2025 laser survey of seven forest plots found that the tea trees made up at least a fifth of the trees in each plot and in one plot half. Thin trunks far outnumbered thick ones, the pattern of a forest that keeps renewing itself. So this is a living, breeding population and not a few survivors.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All figures checked in both papers; young trees beneath reworded to the size pattern reported.",
+        "evidenceIds": [
+          "EVIDENCE-4585BFDF7BD5BF38E89FF018",
+          "EVIDENCE-F46392F98190237A53927FC0",
+          "EVIDENCE-403E415C88DB7E625B2ED491"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ailao-mountain:history",
+    "pageId": "ailao-mountain",
+    "sectionKey": "history",
+    "label": "Yinsheng, an old tea name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蛮书",
+        "pinyin": "Mán Shū",
+        "gloss": "Book on Barbarians, by Fan Chuo"
+      },
+      {
+        "original": "银生城",
+        "pinyin": "Yínshēng chéng",
+        "gloss": "Yinsheng city"
+      },
+      {
+        "original": "南诏",
+        "pinyin": "Nánzhào",
+        "gloss": "Nanzhao kingdom"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Tang account of tea near Yinsheng.",
+    "text": "A Tang account of 862, the Book on Barbarians, says that tea came from the mountains beyond Yinsheng city, was picked from scattered trees without processing, and was cooked with pepper, ginger and cassia. Yinsheng is placed at today's Jingdong County. It is one of the early written traces of tea in Yunnan, and it speaks of the mountains beyond the city, not of any one garden.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A Tang account of tea near Yinsheng.",
+        "text": "A Tang account of 862, the Book on Barbarians, says that tea came from the mountains beyond Yinsheng city, was picked from scattered trees without processing, and was cooked with pepper, ginger and cassia. Yinsheng is placed at today's Jingdong County. It is one of the early written traces of tea in Yunnan, and it speaks of the mountains beyond the city, not of any one garden.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote and Jingdong placing checked; the uncited Xishuangbanna view removed.",
+        "evidenceIds": [
+          "EVIDENCE-B26547DC4D886728B3FE9F7B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ailao-mountain:people",
+    "pageId": "ailao-mountain",
+    "sectionKey": "people",
+    "label": "Terraces and new shade",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彝族",
+        "pinyin": "Yízú",
+        "gloss": "Yi people"
+      },
+      {
+        "original": "哈尼族",
+        "pinyin": "Hānízú",
+        "gloss": "Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "People and tea gardens of Jingdong and Qianjia Village.",
+    "text": "Yi people make up nearly half of Jingdong's population, and mountain customs there include sacred mountains and closing hills to cutting. Around Qianjia Village the lower slopes were once covered with the terraced fields of the Yi and Hani, many later given over to maize, tobacco and walnuts. Tea terraces there are now winning back their variety, with shade trees, wider spacing and crops on the forest floor.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p81",
+      "jingdong-market-plants-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "People and tea gardens of Jingdong and Qianjia Village.",
+        "text": "Yi people make up nearly half of Jingdong's population, and mountain customs there include sacred mountains and closing hills to cutting. Around Qianjia Village the lower slopes were once covered with the terraced fields of the Yi and Hani, many later given over to maize, tobacco and walnuts. Tea terraces there are now winning back their variety, with shade trees, wider spacing and crops on the forest floor.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources checked; the line about the writer own childhood removed.",
+        "evidenceIds": [
+          "EVIDENCE-6DE65FCEC6E24B331890084B",
+          "EVIDENCE-CA9B6243BF0ADD9894356670",
+          "EVIDENCE-D1C51F36CC9B60A25A7DF3C3",
+          "EVIDENCE-417FA4B53E3816724DC661E0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ailao-mountain:where",
+    "pageId": "ailao-mountain",
+    "sectionKey": "where",
+    "label": "Where the Ailao range lies",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "哀牢山",
+        "pinyin": "Āiláo Shān",
+        "gloss": "Ailao Mountains"
+      },
+      {
+        "original": "景东",
+        "pinyin": "Jǐngdōng",
+        "gloss": "Jingdong County"
+      },
+      {
+        "original": "镇沅",
+        "pinyin": "Zhènyuán",
+        "gloss": "Zhenyuan County"
+      },
+      {
+        "original": "千家寨",
+        "pinyin": "Qiānjiāzhài",
+        "gloss": "Qianjiazhai, Thousand Families Stockade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The range and its tea counties.",
+    "text": "The Ailao Mountains run north-west to south-east across central Yunnan for about 500 kilometres, with a main peak of 3,166 metres. Pu'er lies to their west, Chuxiong and Yuxi to their east. Jingdong County sits between this range and the Wuliang Mountains. The old wild tea forest of Qianjiazhai is on the Ailao side, in Zhenyuan County.",
+    "sourceIds": [
+      "enwiki-ailao-mountains-2026",
+      "jingdong-market-plants-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The range and its tea counties.",
+        "text": "The Ailao Mountains run north-west to south-east across central Yunnan for about 500 kilometres, with a main peak of 3,166 metres. Pu'er lies to their west, Chuxiong and Yuxi to their east. Jingdong County sits between this range and the Wuliang Mountains. The old wild tea forest of Qianjiazhai is on the Ailao side, in Zhenyuan County.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Length, peak and county position checked.",
+        "evidenceIds": [
+          "EVIDENCE-E661B7070073BA6CF3ADC783",
+          "EVIDENCE-815E9F33F643D9FC768278E5",
+          "EVIDENCE-2CB8C5084DC09A48FBD28506",
+          "EVIDENCE-45BEEB51711C96E0205D920E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ailao-mountain:wild-forest",
+    "pageId": "ailao-mountain",
+    "sectionKey": "wild-forest",
+    "label": "The wild tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "Dàlǐ chá",
+        "gloss": "Dali tea, Camellia taliensis"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Qianjiazhai forest and its wild tea species.",
+    "text": "The old trees at Qianjiazhai are Camellia taliensis, a wild relative of the tea plant and not the Camellia sinensis of ordinary tea. They are the dominant plants of the reserve, growing mainly between 2,000 and 2,500 metres, and are put at mostly about 1,000 years old. The forest is cool and wet, 10 to 12 degrees Celsius on average, with more than 1,500 millimetres of rain.",
+    "sourceIds": [
+      "qianjiazhai-laser-scan-2025",
+      "wang-qianjiazhai-genes-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Qianjiazhai forest and its wild tea species.",
+        "text": "The old trees at Qianjiazhai are Camellia taliensis, a wild relative of the tea plant and not the Camellia sinensis of ordinary tea. They are the dominant plants of the reserve, growing mainly between 2,000 and 2,500 metres, and are put at mostly about 1,000 years old. The forest is cool and wet, 10 to 12 degrees Celsius on average, with more than 1,500 millimetres of rain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in both studies; the general age moved here from the cut section.",
+        "evidenceIds": [
+          "EVIDENCE-8BD29ED8CA00B1BABBFC68EF",
+          "EVIDENCE-8859E109A601DC0A6DF1FF7B",
+          "EVIDENCE-232452ED3A9CB8082E0D533D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "alishan:cultivars",
     "pageId": "alishan",
     "sectionKey": "cultivars",
@@ -217,7 +655,7 @@ export const PART: readonly DraftClaim[] = [
     "sectionKey": "sub-areas",
     "label": "Townships and sub-areas",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
@@ -246,10 +684,12 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "Shizhuo, a sub-area"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-    "text": "The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-    "sourceIds": [],
+    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
@@ -260,6 +700,17 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
+        "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-28C35F2D9EC359ACDC8DD789"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -482,456 +933,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:family",
-    "pageId": "anhua-dark",
-    "sectionKey": "family",
-    "label": "The family of Anhua teas",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip"
-      },
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "raw tip"
-      },
-      {
-        "original": "茯砖",
-        "pinyin": "fúzhuān",
-        "gloss": "Fu brick"
-      },
-      {
-        "original": "千两茶",
-        "pinyin": "qiānliǎng chá",
-        "gloss": "thousand-liang tea"
-      },
-      {
-        "original": "百两茶",
-        "pinyin": "bǎiliǎng chá",
-        "gloss": "hundred-liang tea"
-      },
-      {
-        "original": "花卷茶",
-        "pinyin": "huājuǎn chá",
-        "gloss": "flower roll tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua teas come in three shapes. The three tips are loose teas, lightly pressed into bamboo baskets: Tianjian from the most tender leaf, Gongjian in the middle, and Shengjian, the coarsest, with the most stalk. The pressed bricks are Fu, Hei and Hua brick; Fu brick is the one grown on purpose with golden flower, in a warm, humid room for some weeks before it is dried hard. The flower rolls are tall columns pressed by hand inside a woven bamboo basket lined with leaf, named by their old weight in liang: Qianliang, a thousand, Bailiang, a hundred, and Shiliang, ten. Huajuan, flower roll, names the whole family and is also a nickname of Qianliang.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua teas come in three shapes. The three tips are loose teas, lightly pressed into bamboo baskets: Tianjian from the most tender leaf, Gongjian in the middle, and Shengjian, the coarsest, with the most stalk. The pressed bricks are Fu, Hei and Hua brick; Fu brick is the one grown on purpose with golden flower, in a warm, humid room for some weeks before it is dried hard. The flower rolls are tall columns pressed by hand inside a woven bamboo basket lined with leaf, named by their old weight in liang: Qianliang, a thousand, Bailiang, a hundred, and Shiliang, ten. Huajuan, flower roll, names the whole family and is also a nickname of Qianliang.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:grades",
-    "pageId": "anhua-dark",
-    "sectionKey": "grades",
-    "label": "Grades",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "一级",
-        "pinyin": "yījí",
-        "gloss": "first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "The raw leaf is sorted into numbered grades, and each finished tea is made from the grade that suits it, the most tender leaf going into the finest loose tips.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "The raw leaf is sorted into numbered grades, and each finished tea is made from the grade that suits it, the most tender leaf going into the finest loose tips.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:history",
-    "pageId": "anhua-dark",
-    "sectionKey": "history",
-    "label": "How the Anhua trade grew",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:making",
-    "pageId": "anhua-dark",
-    "sectionKey": "making",
-    "label": "How Anhua tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑毛茶",
-        "pinyin": "hēi máochá",
-        "gloss": "dark raw tea"
-      },
-      {
-        "original": "松烟香",
-        "pinyin": "sōngyān xiāng",
-        "gloss": "pine-smoke aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:notice-aged",
-    "pageId": "anhua-dark",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Anhua tea kept for years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:rolls",
-    "pageId": "anhua-dark",
-    "sectionKey": "rolls",
-    "label": "The rolls",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "A roll is packed into its basket and pressed tight by treading and twisting with long bars, then left to dry slowly in sun and night air for weeks rather than in a dryer. Rolls are usually kept whole to age, and reach drinkers later as slices, discs or small cut pieces, since a whole roll is far too big to buy or brew.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "A roll is packed into its basket and pressed tight by treading and twisting with long bars, then left to dry slowly in sun and night air for weeks rather than in a dryer. Rolls are usually kept whole to age, and reach drinkers later as slices, discs or small cut pieces, since a whole roll is far too big to buy or brew.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua:history",
-    "pageId": "anhua",
-    "sectionKey": "history",
-    "label": "How Anhua became a tea county",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "唐家观",
-        "pinyin": "Tángjiāguān",
-        "gloss": "Tangjiaguan, old tea trading town"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
-    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went north and north-west by road and river to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
-        "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went north and north-west by road and river to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua:tea-today",
-    "pageId": "anhua",
-    "sectionKey": "tea-today",
-    "label": "Tea in the county today",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea as the main industry of Anhua County today, in general terms",
-    "text": "Tea is the main industry of Anhua. Tea gardens cover a large part of the hills, more than two hundred firms process the leaf, and hundreds of thousands of people in and around the county make a living from tea in some way. Visitors come to the tea museum, the old tea roads and the tea farms on Yuntai Mountain, so the place is also a destination in its own right.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea as the main industry of Anhua County today, in general terms",
-        "text": "Tea is the main industry of Anhua. Tea gardens cover a large part of the hills, more than two hundred firms process the leaf, and hundreds of thousands of people in and around the county make a living from tea in some way. Visitors come to the tea museum, the old tea roads and the tea farms on Yuntai Mountain, so the place is also a destination in its own right.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua:where-it-is",
-    "pageId": "anhua",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhua is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安化",
-        "pinyin": "Ānhuà",
-        "gloss": "Anhua"
-      },
-      {
-        "original": "益阳",
-        "pinyin": "Yìyáng",
-        "gloss": "Yiyang"
-      },
-      {
-        "original": "资江",
-        "pinyin": "Zījiāng",
-        "gloss": "Zi river"
-      },
-      {
-        "original": "雪峰山",
-        "pinyin": "Xuěfēng Shān",
-        "gloss": "Xuefeng mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua County as a place: province, city, river, mountains, terrain",
-    "text": "Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua County as a place: province, city, river, mountains, terrain",
-        "text": "Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua:why-people-value-it",
-    "pageId": "anhua",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Anhua",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "云台山",
-        "pinyin": "Yúntái Shān",
-        "gloss": "Yuntai Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua County's climate, soil, forest and local large-leaf tea, and why the trade ties dark tea character to the place",
-    "text": "People value Anhua first as the home of Chinese dark tea, and then for the ground the tea grows in. The county is warm and very wet, with four clear seasons, a short cold spell, and cloud and mist on the high mountains such as Yuntai. The slopes on both sides of the river are deep, loose, slightly acidic soil weathered from shale, which drains well. A large share of the county is forest, and the tea sits among it, not on cleared plains. The local large-leaf tea, best known from Yuntai Mountain, has thick, soft leaf that suits dark tea making. In Anhua the same wet, warm air that helps the tea grow is also the air the tea is piled, pressed and aged in, which is why the trade ties the character of the finished tea to the place and not only to the method.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua County's climate, soil, forest and local large-leaf tea, and why the trade ties dark tea character to the place",
-        "text": "People value Anhua first as the home of Chinese dark tea, and then for the ground the tea grows in. The county is warm and very wet, with four clear seasons, a short cold spell, and cloud and mist on the high mountains such as Yuntai. The slopes on both sides of the river are deep, loose, slightly acidic soil weathered from shale, which drains well. A large share of the county is forest, and the tea sits among it, not on cleared plains. The local large-leaf tea, best known from Yuntai Mountain, has thick, soft leaf that suits dark tea making. In Anhua the same wet, warm air that helps the tea grow is also the air the tea is piled, pressed and aged in, which is why the trade ties the character of the finished tea to the place and not only to the method.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:keemun",
-    "pageId": "anhui",
-    "sectionKey": "keemun",
-    "label": "Keemun and the red tea of Qimen",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén Hóngchá",
-        "gloss": "Qimen red tea, Keemun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
-    "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
-        "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],

@@ -72,7 +72,7 @@ The demo panel on `/preview/wisdom-pilot` is an in-memory preview override, not 
 ```jsonc
 {
   "claim_id": "gong-ting:definition",
-  "axis": "grade",            // named_tea_history | grade | place | type | process | maker_history | sensory_observation | terminology
+  "axis": "grade",            // named_tea_history | grade | place | type | process | plant | maker_history | sensory_observation | terminology
   "listing_eligible": true,
   "applies_when": { "grade": "gong-ting" },
   "attribution": null,        // required for sensory_observation
@@ -92,11 +92,11 @@ The demo panel on `/preview/wisdom-pilot` is an in-memory preview override, not 
 ```
 
 Rules the builder enforces:
-- **Evidence:** each `evidence_ids` entry exists in `translations.json`, and that evidence's `uses` includes this claim (`{page_id, section_key}`). Empty `evidence_ids` is allowed only for `origin: legacy_import`. The render thread must tolerate empty `sourceIds`.
+- **Evidence:** each `evidence_ids` entry exists in `translations.json`, and that evidence's `uses` includes this claim (`{page_id, section_key}`). On a `sourced` claim, empty `evidence_ids` is allowed only for `origin: legacy_import` and for an earlier revision than `current_rev` (that wording may date from before the statement had a source). The render thread must tolerate empty `sourceIds`.
 - **Text:** English prose rules, with no Han script. Chinese goes only in `terms[].original` (which must contain Han) and in a page's `native_name`.
 - **Sensory observations:** `axis: sensory_observation` requires `listing_eligible: false`. `attribution` is optional; when present, its `source_id` must exist in sources.
 - **Basis:** `basis: "trade_knowledge"` claims need no evidence or citation. `basis: "sourced"` claims (the default) do.
-- **Never listing-eligible:** `axis: maker_history` and `axis: terminology`.
+- **Never listing-eligible:** `axis: maker_history`, `axis: terminology` and `axis: plant`.
 - **Scope:** belongs to the revision and is shown with the passage wherever it is projected.
 
 ## Adrian's decisions, 2026-11-23 (these override anything below)
@@ -127,13 +127,14 @@ On a listing they appear only in the last block, labelled "Style reference", wit
 | `namedTeaId` | Stable Wisdom entry ID, e.g. `y562` | Confirmed Stock lot identity in `namedTeaLots.ts` | Product name or alias match |
 | `type` | `normalizeTeaType(product.type)`, e.g. `'Shou'` | type field | name |
 | `grade` | a `leaf_grade` page id, e.g. `'gong-ting'` | explicit grade field (fixtures only today) | name, description |
-| `originParts` | `originRegion` split on `,`, each part run through `normalizedWords` (`catalogue.ts:75`): Naka is `['mengsong', 'menghai', 'yunnan']` | origin field | name |
+| `cultivar` | a plant record id, e.g. `'fo-shou'` | the plant matched in the tea's names (`matchCultivar`), set by the composer only | a listing |
+| `originParts` | `originRegion` split on `,`, each part and its short form (`placeAliases`: "Qimen County" also gives `qimen`) run through `normalizedWords` (`catalogue.ts`), repeats dropped: Naka is `['mengsong', 'menghai', 'yunnan']` | origin field | name |
 | `nameTokens` | `normalizedWords(name).split(' ')`, e.g. `['naka', 'gushu']` | name | used only to corroborate a place |
 | `form` | `normalizeTeaForm(product.form)` | form field | name |
 
 `applies_when` matching:
 - Keys are ANDed. An empty `applies_when` never matches.
-- `type`, `grade` and `form` use exact equality.
+- `type`, `grade`, `cultivar` and `form` use exact equality. `cultivar` belongs to the `plant` axis, on `cultivar` pages only, and is never listing eligible.
 - `origin_includes` uses whole-part equality: every listed value must equal one `originParts` entry.
 - `name_includes` means every value is in `nameTokens`. It is valid only together with `origin_includes`.
 - `name_any` means at least one value is in `nameTokens`, for a tea sold under two names (Lapsang Souchong, Zhengshan Xiaozhong). It is also valid only together with `origin_includes`.

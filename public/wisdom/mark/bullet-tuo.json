@@ -1,0 +1,20 @@
+{
+  "id": "bullet-tuo",
+  "name": "Bullet tuo and dragon pearls",
+  "chineseName": "子弹沱",
+  "altNames": [
+    "Bullet Tuo",
+    "子彈沱",
+    "Dragon Pearl",
+    "Dragon Pearls",
+    "Dragon Ball",
+    "Dragon Balls",
+    "龙珠",
+    "龍珠"
+  ],
+  "appliesToTypes": [],
+  "description": "Very small pressed or hand rolled pieces of tea, most often pu'er.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

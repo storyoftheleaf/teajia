@@ -3,6 +3,7 @@
 // 404 until src/lib/fewHosts.ts opens, and the table routes answer 404 to
 // anyone who may not host yet (in Launch 2, anyone Adrian has not approved).
 import type { VenueGuide } from '../types/events';
+import type { LetterPart } from './teaHousesApi';
 
 /**
  * 'open' (Launch 3, J10) is offered in `doors` only to a host Teajia chose to
@@ -151,6 +152,8 @@ export interface HostedTableSummary {
   space_ask?: SpaceAskState | null;
   space_ask_name?: string | null;
   guests: { confirmed: number; requested: number; waitlist: number };
+  /** Seats held, a guest's own guest included; `guests` counts the people who asked. */
+  seats_taken?: number;
   link: string;
 }
 export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
@@ -226,6 +229,8 @@ export interface HostedTableDetail {
     event_end_date?: string | null;
     session_flow?: string | null;
     pourers_by?: string | null;
+    /** 0 while the host has not written the address a confirmed guest is shown. */
+    has_address?: number;
   };
   guests: HostedTableGuest[];
   /** What happened to the seats, newest first (J9). */
@@ -426,6 +431,6 @@ export function createPlatformHostingApi({ apiUrl, authedFetch }: { apiUrl: stri
 /** The words of a tea space's public page. */
 export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null; before?: string | null };
 export type TeaSpacePageAnswer = {
-  page: TeaSpacePageWords & { photos: string[]; keeper?: string | null; keeper_links?: string[]; teajia?: string | null };
+  page: TeaSpacePageWords & { photos: string[]; keeper?: string | null; keeper_links?: string[]; teajia?: string | null; letter?: LetterPart[] };
   shown: boolean; name: string; area: string | null;
 };

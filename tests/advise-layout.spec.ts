@@ -29,6 +29,24 @@ test('stays within mobile width and leaves the locked bottom bar unchanged', asy
   await expect(bottomBar.getByRole('button', { name: 'Shop' })).toBeVisible();
 });
 
+test('on a short phone the business cover clears navigation and returns to Your tea space', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/for-your-space');
+  const cover = page.locator('.tsb-cover');
+  const intro = cover.locator('.tsb-lede');
+  await expect(intro).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const back = cover.getByRole('button', { name: 'Your tea space' });
+  await expect(back).toBeInViewport({ ratio: 1 });
+  await expect.poll(async () => {
+    const text = await intro.boundingBox();
+    const bar = await page.getByTestId('bottom-tab-bar').boundingBox();
+    return Boolean(text && bar && text.y + text.height <= bar.y);
+  }).toBe(true);
+  await back.click();
+  await expect(page).toHaveURL('/offerings?way=open-a-space');
+});
+
 test('the lead cover opens the inquiry form', async ({ page }) => {
   await openAdvise(page);
   await page.getByRole('button', { name: 'Start a conversation', exact: true }).click();

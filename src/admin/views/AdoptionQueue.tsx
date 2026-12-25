@@ -13,6 +13,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import type { AdoptionQueueEntry, AdoptionDecision } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 const FILTERS: Array<{ key: AdoptionDecision; label: string }> = [
   { key: 'pending', label: 'Pending' },
@@ -103,7 +104,7 @@ export const AdoptionQueue: React.FC<AdoptionQueueProps> = ({ embedded = false }
             ? 'Nothing is waiting. Hosts will appear here when they offer a profile up for the network.'
             : filter === 'adopted'
             ? 'No profiles have been adopted yet. Adopted teas appear in every partner\'s catalog.'
-            : 'No profiles have been declined. Declined originators can revise and re-suggest.'}
+            : 'No profiles have been declined. A host whose profile was declined can change it and offer it again.'}
         </p>
       )}
 
@@ -165,11 +166,7 @@ const AdoptionRow: React.FC<AdoptionRowProps> = ({ entry, onChange }) => {
   if (entry.harvest_year) originParts.push(String(entry.harvest_year));
   const originLine = originParts.join(' · ');
 
-  const suggestedDate = entry.suggested_for_network_at
-    ? new Date(entry.suggested_for_network_at).toLocaleDateString(undefined, {
-        day: 'numeric', month: 'long',
-      })
-    : null;
+  const suggestedDate = stampDayMonth(entry.suggested_for_network_at);
 
   return (
     <article className="border-b border-tea-border pb-8 last:border-b-0">
@@ -209,10 +206,10 @@ const AdoptionRow: React.FC<AdoptionRowProps> = ({ entry, onChange }) => {
       {!isPending && (
         <div className="text-ui-13 text-tea-text-sec">
           {entry.adoption_decision === 'adopted' ? (
-            <span>Adopted{entry.adoption_decided_at ? ` on ${new Date(entry.adoption_decided_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}` : ''}.</span>
+            <span>Adopted{entry.adoption_decided_at ? ` on ${stampDayMonth(entry.adoption_decided_at)}` : ''}.</span>
           ) : (
             <>
-              <span>Declined{entry.adoption_decided_at ? ` on ${new Date(entry.adoption_decided_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}` : ''}.</span>
+              <span>Declined{entry.adoption_decided_at ? ` on ${stampDayMonth(entry.adoption_decided_at)}` : ''}.</span>
               {entry.adoption_decline_note && (
                 <p className="italic mt-1">"{entry.adoption_decline_note}"</p>
               )}

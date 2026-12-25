@@ -2,36 +2,23 @@
   "id": "song-zhong",
   "name": "Song Zhong",
   "chineseName": "宋种",
-  "altNames": [
-    "Song Dynasty Cultivar",
-    "Song Species"
-  ],
+  "altNames": [],
   "originCountry": "China",
-  "originRegion": "Phoenix Mountains (Guangdong)",
-  "developedYear": 960,
-  "parentage": "The original mother tree of all Dan Congs, said to have been growing since the Song Dynasty.",
-  "description": "'Song Dynasty Cultivar'. The apex predator of Phoenix Dan Cong oolongs, Song Zhong refers to teas made from the direct descendants of the oldest known tea tree on Wudong Mountain (reputed to be over 600 years old). It is an incredibly powerful, deep, and complex tea, known for its profound 'cha qi' (tea energy) and a layered flavor profile that can only be achieved through great age and perfect terroir.",
-  "plantType": "Old, gnarled, and often moss-covered arbor trees with highly variable leaf shapes (Camellia sinensis var. sinensis).",
-  "environment": "Grows exclusively on Wudong Mountain, the highest peak in the Phoenix range, in mineral-rich, yellowish-brown soil at very high altitudes (>1100m).",
-  "processing": "Processing tea from such old trees is an immense responsibility. The tea master must use all their skill to translate the raw potential of the leaves into a finished tea that is worthy of its lineage. The process is slow, careful, and traditional.",
-  "oxidation": "Undergoes a deep and complex oxidation process (can be 40-60% or more) that is carefully monitored to develop its multi-layered aromatic profile.",
-  "roasting": "The roasting is deep, slow, and done in multiple stages over charcoal. This complex roasting process is essential for integrating the tea's powerful flavors, smoothing its texture, and creating a tea that will continue to age and improve for years.",
-  "versatility": "The ultimate specialist. Song Zhong represents the highest achievement of the Dan Cong oolong style and is never made in any other way.",
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - only from Wudong Mountain)"
-    ]
-  },
+  "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong (Grand Cru)": {
-      "Song Zhong Dan Cong": "The pinnacle of Dan Cong. A deeply oxidized and carefully roasted tea that expresses immense complexity, depth, and power. It is not about a single fragrance, but a symphony of aromas."
-    }
+    "Dan Cong Oolong (Grand Cru)": {}
   },
-  "sensory": {
-    "aroma": "Deep and complex; layers of tropical fruit, honey, wild flowers, incense, and wet stone",
-    "flavor": "Profoundly complex, with a powerful mineral backbone, incredible sweetness, and an endless, evolving finish.",
-    "mouthfeel_liquor": "Extremely thick, viscous, and soupy with a powerful warming and energetic sensation ('cha qi'). The liquor is a deep, radiant orange-amber."
-  },
+  "sensory": null,
   "authorshipRung": "drafted",
   "holding": "cultivars",
   "license": "CC BY 4.0, see LICENSE.txt",

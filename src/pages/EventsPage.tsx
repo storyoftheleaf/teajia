@@ -11,7 +11,7 @@ import { useStepParam } from '../hooks/useStepParam';
 import { recapPath } from '../lib/publicSitConnections';
 import { sessionClock } from '../../shared/sessionClock';
 import { SitPiece } from '../components/teaTable/TablePieces';
-import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
+import { WhatThereIs, tableDoors, useSitsOnTheTable, useWhatThereIsLoading } from '../components/teaTable/WhatThereIs';
 
 /** With no table ahead, this many of the newest sits lead as whole pieces. */
 const LEAD_SITS = 3;
@@ -67,7 +67,7 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
   return (
     <button
       onClick={() => navigate(to ?? `/event/${event.slug}`)}
-      className="group w-full flex items-center gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 transition-colors"
+      className="group w-full flex items-center gap-3 sm:gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 transition-colors"
     >
       {/* Date column */}
       <div className="shrink-0 w-14 flex flex-col items-center justify-center">
@@ -82,36 +82,35 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
         {zone && <span className="text-ui-10 text-tea-text-dim whitespace-nowrap">{zone}</span>}
       </div>
 
-      {/* Body column */}
-      <div className="flex-1 min-w-0">
-        <span
-          className="block text-ui-17 text-tea-text leading-snug truncate"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {event.title}
-        </span>
-        {detail && (
-          <p className="text-ui-13 text-tea-text-sec truncate mt-0.5">
-            {detail}
-          </p>
-        )}
-      </div>
-
-      {/* Status pill */}
-      <div className="shrink-0">
-        {isPast ? (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
-            Past
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 max-w-full sm:flex-1">
+          <span
+            className="block text-ui-17 text-tea-text leading-snug text-pretty break-words"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {event.title}
           </span>
-        ) : isFull ? (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
-            Full
-          </span>
-        ) : (
-          <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-gold/10 text-tea-readgold">
-            Upcoming
-          </span>
-        )}
+          {detail && (
+            <p className="text-ui-13 text-tea-text-sec text-pretty break-words mt-0.5">
+              {detail}
+            </p>
+          )}
+        </div>
+        <div className="shrink-0">
+          {isPast ? (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
+              Past
+            </span>
+          ) : isFull ? (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-dim">
+              Full
+            </span>
+          ) : (
+            <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-gold/10 text-tea-readgold">
+              Upcoming
+            </span>
+          )}
+        </div>
       </div>
 
       <ChevronRight className="shrink-0 w-4 h-4 text-tea-text-dim group-hover:text-tea-text-sec transition-colors" />
@@ -204,7 +203,11 @@ const EventsPage: React.FC = () => {
   // empty sentence go, and the page opens on what happened: the newest sits
   // as they stand on the Tea table, the rest of the past tables as rows, then
   // the rooms and the people. `?show=past` still opens, on the same page.
-  const settled = !isPending && !isError;
+  // With no table ahead the page is what there is instead, held until it is all
+  // here so nothing lands above what a reader has started on.
+  const fillerLoading = useWhatThereIsLoading(!isPending && !isError && upcoming.length === 0);
+  const opening = isPending || fillerLoading;
+  const settled = !opening && !isError;
   const quiet = settled && upcoming.length === 0;
   const isPastView = filter === 'past' || quiet;
   const led = quiet ? recaps.slice(0, LEAD_SITS) : [];
@@ -241,7 +244,7 @@ const EventsPage: React.FC = () => {
 
         {/* List */}
         <div className={`divide-y divide-tea-border ${led.length > 0 && visible.length > 0 ? 'mt-10' : ''}`}>
-          {isPending ? (
+          {opening ? (
             <div role="status">
               <span className="sr-only">Loading sessions</span>
               <EventRowSkeleton />
@@ -273,13 +276,13 @@ const EventsPage: React.FC = () => {
             tables that happened and the doors above. */}
 
         {/* The join screen takes the six-digit code a host reads out at a
-            session. It had no door; this is it. */}
-        <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
+            session. It had no door; this is it. It waits for the list, so it never jumps. */}
+        {!opening && <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
           At a table?{' '}
           <Link to="/join" className="inline-block py-3 -my-3 text-tea-gold hover:text-tea-gold-lt transition-colors">
             Enter its code
           </Link>
-        </p>
+        </p>}
       </div>
     </div>
   );

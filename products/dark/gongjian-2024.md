@@ -7,8 +7,6 @@ year: 2024
 origin: "Anhua, Hunan, China"
 grams: Unknown
 stock: Unknown
-cost: "75 RMB"
-vendor: "Luxi Master"
 restockable: true
 tastingNotes:
   - "delicate wood"

@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Story, ContentType } from '../types';
+import React, { useState, useEffect } from 'react';
+import { Story } from '../types';
 import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { useFocusTrap } from '../hooks/useFocusTrap';

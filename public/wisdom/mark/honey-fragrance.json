@@ -1,0 +1,18 @@
+{
+  "id": "honey-fragrance",
+  "name": "Honey fragrance, mi xiang",
+  "chineseName": "蜜香",
+  "altNames": [
+    "Mi Xiang",
+    "Mixiang",
+    "Honey Fragrance",
+    "Honey Aroma",
+    "Bug Bitten",
+    "Bug-Bitten"
+  ],
+  "appliesToTypes": [],
+  "description": "Tea that smells of honey with nothing added, often because leafhoppers fed on the shoots.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

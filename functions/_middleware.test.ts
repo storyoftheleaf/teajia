@@ -359,6 +359,7 @@ describe('links people send one another preview as themselves', () => {
     expect(sharedLinkMeta('/people/tiya-abc/pay')?.title).toBe('Pay by link');
     expect(sharedLinkMeta('/sit/AB12')?.title).toBe('A tea sit · Teajia');
     expect(sharedLinkMeta('/sits/casual/a-sit')?.title).toBe('A tea sit · Teajia');
+    expect(sharedLinkMeta('/thanks/0a1b')?.title).toBe('Thank you for coming to tea');
     for (const path of ['/people/tiya-abc', '/people/tiya-abc/favorites', '/sit', '/']) {
       expect(sharedLinkMeta(path), path).toBeNull();
     }
@@ -664,6 +665,14 @@ describe("a tea's link preview says what its own page opens on", () => {
     const { product: { description } } = await previewOf({ id: WILD_BULANG, product_name: 'Wild Bulang Mountain 1990', type: 'Sheng Puer', origin_region: 'Bulang Mountain', origin_country: 'China', description: null });
     expect(description).toBe('This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain.');
     expect(description).not.toContain('curated by Teajia');
+  });
+
+  it('gives the tea its age as it is on the day the link is opened', async () => {
+    const tea = { id: '163dd7e7-68f8-4440-b9d8-dc0682df2fbf', product_name: 'Aged Oolong', type: 'Oolong', description: null };
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 1) });
+    try {
+      expect((await previewOf(tea)).product.description).toBe('An oolong from China, made in 2012 and now fifteen years old.');
+    } finally { vi.useRealTimers(); }
   });
 
   it('falls back to the shop’s own words, then to a plain line with no dash', async () => {

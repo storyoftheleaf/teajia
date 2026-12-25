@@ -52,6 +52,10 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   await expect(page.locator('#vite-plugin-pwa\\:register-sw')).toHaveCount(0);
 
   await expect(page.getByRole('heading', { name: 'Something went wrong' })).toBeVisible({ timeout: 30_000 });
+  const notice = page.getByTestId('page-load-error');
+  await expect(notice).toHaveAttribute('role', 'alert');
+  await expect(notice).toContainText('Check your connection');
+  await expect(page.locator('body')).not.toContainText(/dynamically imported module|module script failed|AdminApp[-.]|\/assets\//i, { useInnerText: true });
   await page.waitForTimeout(2_000);
 
   expect(adminNavigations).toBe(settledNavigations);
@@ -88,7 +92,18 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   // failing for the same reason the first load did.
   await page.unroute('**/assets/AdminApp-*.js');
   await page.unroute('**/src/admin/AdminApp.tsx*');
-  await page.getByRole('button', { name: 'Reload application' }).click();
+  const retry = page.getByRole('button', { name: 'Reload page' });
+  try {
+    await page.context().setOffline(true);
+    await expect(notice).toContainText('offline');
+    await expect(retry).toBeDisabled();
+  } finally {
+    await page.context().setOffline(false);
+  }
+  await expect(retry).toBeEnabled();
+  expect(adminNavigations).toBe(settledNavigations);
+  await retry.focus();
+  await retry.press('Enter');
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
   expect(moduleRequests.slice(1)).toEqual(['fetch']);
   await page.waitForTimeout(2_000);

@@ -25,11 +25,11 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Elephant Village is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2010. It began as [maocha](sheng:making): large-leaf tea fried in a wok, rolled, then dried in the sun rather than by hot air, which leaves enough of the leaf’s own activity alive for the tea to keep changing for years. That leaf was then [pressed into a cake](sheng:pressing), the compact shape that first let pu’er travel the old trade routes on pack animals."
+        "text": "Elephant Village is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2010. It began as [maocha](sheng:making): large-leaf tea fried in a wok, rolled, then dried in the sun rather than by hot air, which leaves some of the leaf’s own activity alive and helps the tea keep changing for years. That leaf was then [pressed into a cake](sheng:pressing), the compact shape that first let pu’er travel the old trade routes on pack animals."
       },
       {
         "layer": "age",
-        "text": "At sixteen years it is past the ten that some in the trade count as [aged](sheng:ageing), and short of the twenty or more that many others wait for. How far a cake has come depends on how it was pressed and where it was kept, since [heat and humidity](sheng:storage) set the pace of that slow change."
+        "text": "At {age 2010} years it is past the ten that some in the trade count as [aged](sheng:ageing), while many others wait for twenty or more. How far a cake has come depends on how it was pressed and where it was kept, since [heat and humidity](sheng:storage) set the pace of that slow change."
       }
     ],
     "notice": {
@@ -50,7 +50,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -62,7 +62,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",

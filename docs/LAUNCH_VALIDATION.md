@@ -1,3 +1,14 @@
+---
+title: "What has been proven with real people, and what is still open"
+kg:
+  id: teajia:launch-evidence
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:direction"]
+---
+
 # Launch Validation
 
 > **This is the evidence record for human, operator, editorial and deployed-environment checks.** Direction sets the order and the conditions for exercising the checks below.
@@ -27,6 +38,8 @@ Record dated results here as people complete the journeys in [Direction](CONSOLI
 
 Select the checks that support the release or operating claim being made. The second-shop checks belong to that rollout. Fixtures, local mocks, and code inspection cannot complete them.
 
+- [ ] **A real table's one link.** After the next table, the host opens its thank-you link, sends it in the guests' WhatsApp group, and records what guests did: a tea ordered, someone who would come again, a photograph added, an account made. Code and tests: `worker/src/tableThanks.ts`, `worker/tests/table-thanks.test.ts`.
+- [ ] **An evening on the Tea table.** After a real table, its host chooses photographs, puts the evening up, and it reads right on the Tea table signed out; taking it off removes it. Code and tests: `worker/src/tablePost.ts`, `worker/tests/table-thanks.test.ts`.
 - [ ] **See a real send's record.** After the next real invoice or collection link goes out, open it in Sales › Orders, a collection link under Links: the person's opening, the teas they looked at, and any save, tasting, order or payment show under their name, and the sender's own previews count only as "yours". Tia's TJB-00007 and Daniel's samples show their earlier open counts. Code and tests: `worker/src/sendRecords.ts`, `worker/tests/every-send-is-recorded.test.ts`.
 - [ ] **Deploy and verify the production boundary.** Publish the implementation branch through the normal `teajiafinal` path. On the deployed site, verify same-origin browser API access, CSP behavior, service-worker registration/update behavior, and absence of retired stock-media or prohibited hardcoded-origin requests.
 - [ ] **Receive a real Resend OTP.** Request a sign-in code in the deployed environment, receive it in a real inbox, complete verification, and confirm failures/retries remain explicit without exposing the code in logs. Check the guest/event verification path through the same delivery abstraction. Include an address with no account, starting from Save on an invoice: the code makes the account and lands back on the invoice with the tea saved and the invoice in the buyer's Orders.
@@ -43,7 +56,7 @@ Select the checks that support the release or operating claim being made. The se
 
 ## Curate inventory data review
 
-- [ ] **Verify the live Curate owner and backfill preview.** Confirm the MCP user/account matches Adrian's app; run the [read-only review](CURATE_INVENTORY_REVIEW.md) and approve missing shelf samples, including the three handoff XWT received assertions, before confirming writes. Review empty unnamed sets and repeated portions separately; do not delete them automatically.
+- [ ] **Verify the live Curate owner and backfill preview.** Confirm the MCP user/account matches Adrian's app; run the [read-only review](CURATE_INVENTORY_REVIEW.md) and approve missing shelf samples, including the three handoff V30 received assertions, before confirming writes. Review empty unnamed sets and repeated portions separately; do not delete them automatically.
 - [ ] **Decide freight allocation.** Choose weight or purchase-value allocation, how air/sea costs apply, and whether a proposed per-tea rate replaces the shop freight setting. Recorded shipment costs do not change shelf pricing until this decision is implemented and reviewed.
 
 ## Curate release and integration evidence — 2026-10-09
@@ -94,10 +107,14 @@ PR 665 live on www.teajia.com, read with a WhatsApp user agent: the home shell c
 - [ ] Paste teajia.com, a collection link and a session link into WhatsApp after the cache clears and confirm each card. _(band: you-required)_
 - [ ] On or after 2026-01-09, read Search Console's queries and click rate for the homepage title and description set on 2026-11-28, and change one phrase at a time. [Homepage search text](HOMEPAGE_SEARCH_TEXT.md)
 
+## US checkout update · 24 December 2026
+
+For a new flagship [US request](US_SHIPPING.md), confirm availability and shipping before accepting. The 24-hour hold starts on acceptance. The buyer then sees one total. Local tests cover drafts, revised quotes, free shipping, payment and credit eligibility, old tea-first orders, and the original deadline on retries. These tests use synthetic orders. The earlier PayPal evidence below predates this change.
+
 ## US checkout and PayPal acceptance: 2026-11-19
 
 Adrian authorized US-only shipping and live PayPal activation after an actual USD14 Sandbox capture was automatically confirmed against a disposable order. The separate live app authenticated successfully, its receiving merchant ID was read from the existing PayPal Business account, and the three payment webhooks were registered. The owner completed PayPal’s contact-information confirmation personally. Credentials are held in Infisical and must be installed securely on the Worker before activation. No real customer payment was created or charged during acceptance.
 
-Local tests cover US address collection, immediate tea payment for confirmed stock, review holds, separate shipping balances, duplicate receipts, signed webhook confirmation without a browser return, and refusal to dispatch before shipping is confirmed and paid. Customer screenshots marked TEST-PREVIEW use mocked production payment responses. Sandbox acceptance is real provider evidence; mocked live checkout is not evidence of a real-money capture. Production publication is tracked by the immutable release runner, not this checklist.
+At that release, local tests covered US address collection, immediate tea payment for confirmed stock, review holds, separate shipping balances, duplicate receipts, signed webhook confirmation without a browser return, and refusal to dispatch before shipping is confirmed and paid. Customer screenshots marked TEST-PREVIEW use mocked production payment responses. Sandbox acceptance is real provider evidence; mocked live checkout is not evidence of a real-money capture. Production publication is tracked by the immutable release runner, not this checklist.
 
-The outbound per-kilo rate remains an owner input. Until then, shipping is manually quoted in Orders and charged later through the existing customer link. Current notification eligibility and recovery are documented in [Shipping payment notifications](SHIPPING_PAYMENT_NOTIFICATIONS.md). Refunds must be performed in PayPal and recorded in Teajia.
+The outbound rate remains unconfirmed. Continue quoting shipping manually in Orders. Current notification eligibility and recovery are documented in [Shipping payment notifications](SHIPPING_PAYMENT_NOTIFICATIONS.md). Refunds must be performed in PayPal and recorded in Teajia.

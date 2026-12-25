@@ -23,7 +23,7 @@ const TeaTypeIndexPage: React.FC = () => {
     <article className={PREVIEW_PAGE}>
       <Helmet>
         <title>Tea Types · The Wisdom Base · Teajia</title>
-        <meta name="description" content="Tea families and the sellable tea types they contain, connected to Teajia's public catalogue." />
+        <meta name="description" content="Tea families and the tea types they contain, connected to Teajia's public catalogue." />
       </Helmet>
       <WisdomSubNav active="types" />
       <div className="mt-7">
@@ -39,11 +39,6 @@ const TeaTypeIndexPage: React.FC = () => {
 
       {catalogue && (
         <>
-          {catalogue.families.length === 0 && catalogue.types.length === 0 && (
-            <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} ${SPACE.section}`}>
-              No tea family or type is connected to the public catalogue right now.
-            </p>
-          )}
           <section className={SPACE.section}>
             <SectionHead label="Tea families" count={catalogue.families.length || undefined} />
             <IndexList>
@@ -70,7 +65,7 @@ const TeaTypeIndexPage: React.FC = () => {
                     key={type.id}
                     to={`/wisdom/type/${type.id}`}
                     name={type.name}
-                    cells={[family?.name, `${type.productIds.length} ${type.productIds.length === 1 ? 'tea' : 'teas'}`]}
+                    cells={[family?.name, type.productIds.length ? `${type.productIds.length} ${type.productIds.length === 1 ? 'tea' : 'teas'}` : undefined]}
                   />
                 );
               })}

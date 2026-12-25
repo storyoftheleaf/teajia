@@ -8,8 +8,6 @@ year: 2006
 origin: "Lincang, Yunnan, China"
 grams: 357
 stock: 650
-cost: "3000 NT"
-vendor: "Edward"
 tastingNotes:
   - "distinct bitterness"
   - "wild berry"

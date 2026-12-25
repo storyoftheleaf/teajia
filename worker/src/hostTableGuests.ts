@@ -9,12 +9,14 @@
 // and the guarded allocator reservePartySeats), so capacity is checked in the
 // same transaction as the seat is taken.
 
+import { ID_LIST, idList } from './idList';
 import { sessionMoment } from './sessionWalkthrough';
 import { approvedSeatSourceSql } from './seatRequest';
 import { serveGuestBookReview } from './sessionGuestBook';
 import { reviewGuestBookPhotos } from './sessionGuestBookPhotos';
 import { isAreaRefusal, readTableArea } from './hostTableArea';
 import { tableInstant } from './hostTable';
+import { toHex } from './secretText';
 
 export type HostedTableDoor = 'request' | 'link' | 'open';
 
@@ -139,7 +141,7 @@ const PHONE_KEPT_FOR = new Set(['confirmed', 'requested', 'waitlist']);
 /** The guests of one of the host's tables, for the host only. Never the guest's private link. */
 export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable, 'id' | 'account_id'>): Promise<HostTableGuest[]> {
   const { results } = await db.prepare(`
-    SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent,
+    SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent, source,
            CASE WHEN status = 'waitlist' AND claim_expires_at IS NOT NULL AND datetime(claim_expires_at) > datetime('now')
                 THEN claim_expires_at END AS offer_until,
            offer_lapsed_at, asked_again_at, asked_again_note
@@ -161,8 +163,9 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     // The seat form's "Please, no photographs of me" (H10) sends photo_consent
     // false, stored as 0; a guest who said nothing is stored NULL since H5
     // (seatRequest.photoConsentValue), so only a real no reads as one. Seats
-    // taken before H5 kept 0 for silence and were not rewritten.
-    no_photographs: row.photo_consent === 0,
+    // taken before H5 kept 0 for silence and were not rewritten. A
+    // guest the host added by hand was never asked: the column's own 0 is not a no.
+    no_photographs: row.photo_consent === 0 && row.source !== 'host_added',
     offer_until: typeof row.offer_until === 'string' ? row.offer_until : null,
     offer_lapsed: row.status === 'waitlist' && typeof row.offer_lapsed_at === 'string',
     asked_again: typeof row.asked_again_at === 'string',
@@ -327,16 +330,34 @@ export async function markWhoCame(db: D1Database, table: OwnHostedTable, attende
     return refuse(409, 'hosted_table_closed', 'This table can no longer be marked.');
   }
   const ids = [...new Set(attendeeIds.filter(id => typeof id === 'string' && id))];
-  const came = ids.length ? `id IN (${ids.map(() => '?').join(', ')})` : '0';
   await db.batch([
-    db.prepare(`UPDATE event_attendees SET attended = CASE WHEN ${came} THEN 1 ELSE 0 END
-      WHERE event_id = ? AND account_id = ? AND status = 'confirmed'`).bind(...ids, table.id, table.account_id),
+    db.prepare(`UPDATE event_attendees SET attended = CASE WHEN id IN ${ID_LIST} THEN 1 ELSE 0 END
+      WHERE event_id = ? AND account_id = ? AND status = 'confirmed'`).bind(idList(ids), table.id, table.account_id),
     db.prepare(`UPDATE events SET lifecycle_status = 'registration_closed', status = 'closed', updated_at = datetime('now')
       WHERE id = ? AND account_id = ? AND lifecycle_status = 'published'`).bind(table.id, table.account_id),
     db.prepare(`UPDATE events SET lifecycle_status = 'completed', status = 'closed', updated_at = datetime('now')
       WHERE id = ? AND account_id = ? AND lifecycle_status = 'registration_closed'`).bind(table.id, table.account_id),
   ]);
   return { ok: true } as const;
+}
+
+/**
+ * A phone number a host typed for a guest, in the one form that is stored and
+ * compared (spaces and dashes are not a different number). Null when left out,
+ * false when it is not a number.
+ */
+export function readGuestPhone(value: unknown): string | null | false {
+  const typed = typeof value === 'string' ? value.trim().slice(0, 32) : '';
+  if (!typed) return null;
+  if (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6) return false;
+  return typed.replace(/[ ()-]/g, '');
+}
+
+/** Whether anyone on this table's list, whatever their seat, already has the number. */
+export async function guestNumberHeld(db: D1Database, eventId: string, phone: string): Promise<boolean> {
+  return Boolean(await db.prepare(
+    `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
+  ).bind(eventId, phone).first());
 }
 
 /**
@@ -356,20 +377,13 @@ export async function addGuestWhoCame(db: D1Database, table: OwnHostedTable, inp
   }
   const name = typeof input.name === 'string' ? input.name.trim().slice(0, 80) : '';
   if (!name) return refuse(400, 'hosted_table_guest_name', 'Write their name.');
-  const typed = typeof input.phone === 'string' ? input.phone.trim().slice(0, 32) : '';
-  if (typed && (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6)) {
-    return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
-  }
-  // Spaces and dashes are not a different number: one form is stored and compared.
-  const phone = typed ? typed.replace(/[ ()-]/g, '') : null;
-  if (phone) {
-    const held = await db.prepare(
-      `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
-    ).bind(table.id, phone).first();
-    if (held) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
+  const phone = readGuestPhone(input.phone);
+  if (phone === false) return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
+  if (phone && await guestNumberHeld(db, table.id, phone)) {
+    return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
   }
   const id = crypto.randomUUID();
-  const token = [...crypto.getRandomValues(new Uint8Array(24))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const token = toHex(crypto.getRandomValues(new Uint8Array(24)));
   // INSERT OR IGNORE: a second tap with the same number lands on the unique
   // (event, number) and is told so, never a failure.
   const inserted = await db.prepare(

@@ -7,8 +7,6 @@ year: Unknown
 origin: "Hsinchu, Taiwan"
 grams: 250
 stock: Unknown
-cost: "950 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "muscatel"

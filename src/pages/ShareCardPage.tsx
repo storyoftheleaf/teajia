@@ -7,6 +7,8 @@
  * Unauthenticated users are nudged to sign up.
  */
 
+import { couldNotLoad } from '../lib/keepTrying';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useState } from 'react';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -23,9 +25,11 @@ const ShareCardPage: React.FC = () => {
   const [saved, setSaved] = useState<{ accountId: string; userId: string; id: string } | null>(null);
   const claimed = saved?.accountId === accountId && saved?.userId === userId ? saved : null;
 
-  const { data: invite, isLoading, isError } = useQuery({
+  const { data: invite, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['compass-invite', token],
     queryFn: () => api.compass.getInvite(token!),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: !!token,
     retry: false,
   });
@@ -52,7 +56,16 @@ const ShareCardPage: React.FC = () => {
     );
   }
 
-  if (isError || !invite) {
+  if (isError && !invite && couldNotLoad(error)) {
+    return (
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
+        <LoadFailed centred sentence="Could not open this card just now." onRetry={() => void refetch()} />
+      </div>
+    );
+  }
+
+  // A missed check on a weak connection keeps the card already on screen.
+  if (!invite || (isError && !couldNotLoad(error))) {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-sm">

@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "A [Tieguanyin](tieguanyin:definition) made in 1970 and kept for the fifty-six years since. That puts its making about two decades before the light green style took over in Anxi in the 1990s. Its years place it in the third kind the trade sorts Tieguanyin into, [old Tie](tieguanyin:styles) or chenxiang, which is Tieguanyin kept for years."
+        "text": "A [Tieguanyin](tieguanyin:definition) made in 1970 and kept for the {age 1970} years since. That puts its making about two decades before the light green style took over in Anxi in the 1990s. Its years place it in the third kind the trade sorts Tieguanyin into, [old Tie](tieguanyin:styles) or chenxiang, which is Tieguanyin kept for years."
       },
       {
         "layer": "place",

@@ -13,6 +13,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { pBody, plateLabel, cap, FactRow } from './articleParts';
 
 const moreLinks = [
   { to: '/read/craft', kicker: 'The Craft', title: 'The Pot That Remembers', blurb: 'Yixing purple clay, and pots that age with you.' },
@@ -21,32 +22,6 @@ const moreLinks = [
 ];
 
 // ─── Shared sub-styles ───────────────────────────────────────────────────────
-const pBody: React.CSSProperties = {
-  fontFamily: F.body,
-  fontSize: S.body,
-  lineHeight: 1.8,
-  color: C.taupe,
-  margin: '0 0 18px',
-};
-const plateLabel: React.CSSProperties = {
-  position: 'absolute',
-  left: 14,
-  bottom: 12,
-  fontFamily: F.mono,
-  fontSize: 9,
-  letterSpacing: '0.18em',
-  textTransform: 'uppercase',
-  color: C.gold,
-};
-const cap: React.CSSProperties = {
-  fontFamily: F.body,
-  fontStyle: 'italic',
-  fontSize: 13,
-  lineHeight: 1.5,
-  color: C.dim,
-  marginTop: 12,
-};
-
 // ─── Section divider ─────────────────────────────────────────────────────────
 const SectionDivider: React.FC<{ numeral: string; label: string; wideContainer?: boolean }> = ({ numeral, label, wideContainer }) => (
   <div
@@ -66,13 +41,6 @@ const SectionDivider: React.FC<{ numeral: string; label: string; wideContainer?:
 );
 
 // ─── Fact row ────────────────────────────────────────────────────────────────
-const FactRow: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div>
-    <div style={{ fontFamily: F.ui, fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: C.dim, marginBottom: 8 }}>{label}</div>
-    <div style={{ fontFamily: F.body, fontSize: 15, color: C.ink }}>{value}</div>
-  </div>
-);
-
 // ─── Component ───────────────────────────────────────────────────────────────
 const LegendImmortalsCliff: React.FC = () => {
   const [accent, setAccent] = useState<string>(ACCENTS[0]);

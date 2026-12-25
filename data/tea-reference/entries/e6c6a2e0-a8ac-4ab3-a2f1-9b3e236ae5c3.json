@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "A loose [ripe pu’er](shou:definition) from Yunnan, made in 2009. At seventeen years it is well past the ten the trade counts as [aged ripe pu’er](shou:age-aged). The leaf goes on changing slowly with the air and moisture around it, which is why storage matters as much as the years."
+        "text": "A loose [ripe pu’er](shou:definition) from Yunnan, made in 2009. At {age 2009} years it is well past the ten the trade counts as [aged ripe pu’er](shou:age-aged). The leaf goes on changing slowly with the air and moisture around it, which is why storage matters as much as the years."
       },
       {
         "layer": "type",

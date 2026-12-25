@@ -104,11 +104,6 @@ export function buildCustomerOrderNotificationInsert(
   );
 }
 
-/** For a non-batched caller; use buildCustomerOrderNotificationInsert for atomic order creation. */
-export async function queueCustomerOrderNotification(db: D1Database, input: CustomerOrderNotificationInput): Promise<void> {
-  await buildCustomerOrderNotificationInsert(db, input).run();
-}
-
 export async function getCustomerOrderNotificationSetupStatus(
   db: D1Database,
   env: WhatsAppOrderEnv,

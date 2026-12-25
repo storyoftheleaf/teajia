@@ -1,4 +1,3 @@
-import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Users } from 'lucide-react';
 import { API_URL, authedFetch } from '../../lib/api';

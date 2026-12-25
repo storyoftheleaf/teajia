@@ -18,7 +18,8 @@ export default function ProfileFavoritesPage() {
   if (query.isLoading) return <PublicPageLoading />;
   if (query.isError || !query.data) return <Unavailable message={query.error instanceof Error ? query.error.message : 'The collection could not be loaded.'} onRetry={() => query.refetch()} />;
   const { contributor, favorites } = query.data;
-  const shareUrl = typeof window === 'undefined' ? `https://teajia.com/people/${encodeURIComponent(slug)}/favorites` : window.location.href;
+  const origin = typeof window === 'undefined' ? 'https://teajia.com' : window.location.origin;
+  const shareUrl = `${origin}/people/${encodeURIComponent(slug)}/favorites`;
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-8 pb-nav-gap-lg md:px-6 md:pt-14">
       <a href={`/people/${encodeURIComponent(slug)}`} className="tap-target inline-flex items-center gap-2 text-ui-12 text-tea-text-sec hover:text-tea-text"><ArrowLeft size={16} /> {contributor.display_name}</a>

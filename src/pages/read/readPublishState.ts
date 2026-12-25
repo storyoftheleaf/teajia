@@ -13,7 +13,7 @@
  * needs refreshing is refreshed exactly as every other admin write is.
  */
 import type { ReadPublishOverrides, ReadPublishState } from './articleLive';
-import { API_URL, setReadPublishStateRequest } from '../../lib/api';
+import { API_URL, ApiError, fetchWithTimeout, handleResponse, setReadPublishStateRequest } from '../../lib/api';
 import { editorialRequestUrl } from '../../lib/articlesApi';
 
 export type ReadPublishSnapshot = {
@@ -24,7 +24,7 @@ export type ReadPublishSnapshot = {
   verified: boolean;
 };
 
-const READ_TIMEOUT_MS = 2500;
+const FAULT_RETRY_MS = 1200;
 
 let snapshot: ReadPublishSnapshot = { states: {}, settled: false, verified: false };
 let inFlight: Promise<void> | null = null;
@@ -59,28 +59,34 @@ function asStates(body: unknown): ReadPublishOverrides | null {
   return out;
 }
 
+async function askForStates(): Promise<ReadPublishOverrides> {
+  const response = await fetchWithTimeout(editorialRequestUrl(`${API_URL}/api/public/read/publish-state`), { cache: 'no-store' });
+  const states = asStates(await handleResponse(response));
+  if (!states) throw new Error('shape');
+  return states;
+}
+
 /** Read again on a curated route entry, sharing any request already in flight. */
 export function loadReadPublishState(refresh = false): Promise<void> {
   if (inFlight) return inFlight;
   if (snapshot.settled && !refresh) return Promise.resolve();
   const startedAfter = latestWrite;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), READ_TIMEOUT_MS);
-  inFlight = fetch(editorialRequestUrl(`${API_URL}/api/public/read/publish-state`), {
-    signal: controller.signal,
-    cache: 'no-store',
-  })
-    .then(async (res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      const states = asStates(await res.json());
-      if (!states) throw new Error('shape');
+  // A slow line is not a withdrawn story: the site's shared read waits for a
+  // slow answer and asks again for a dropped one, within its own time limit.
+  // A server fault (the API restarting mid-deploy) is asked once more here.
+  inFlight = askForStates()
+    .catch(async (error) => {
+      if (!(error instanceof ApiError && error.status >= 500) || startedAfter !== latestWrite) throw error;
+      await new Promise((resolve) => setTimeout(resolve, FAULT_RETRY_MS));
+      return askForStates();
+    })
+    .then((states) => {
       if (startedAfter === latestWrite) emit({ states, settled: true, verified: true });
     })
     .catch(() => {
       if (startedAfter === latestWrite) emit({ states: snapshot.states, settled: true, verified: false });
     })
     .finally(() => {
-      clearTimeout(timer);
       inFlight = null;
     });
   return inFlight;

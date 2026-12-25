@@ -7,8 +7,6 @@ year: 2016
 origin: "Fujian, China"
 grams: 357
 stock: 292
-cost: "400 NT"
-vendor: "Edward"
 tastingNotes:
   - "hay"
   - "dried rose"

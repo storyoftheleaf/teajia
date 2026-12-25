@@ -7,8 +7,6 @@ year: 1970
 origin: "Beipu, Hsinchu, Taiwan"
 grams: 290
 stock: 290
-cost: "4500 NT"
-vendor: "Lidia"
 tastingNotes:
   - "aged roast"
   - "dried fruit"

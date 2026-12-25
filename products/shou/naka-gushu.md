@@ -7,8 +7,6 @@ year: Unknown
 origin: "Mengsong, Menghai, Yunnan, China"
 grams: 714
 stock: 714
-cost: "270 Yuan"
-vendor: "Kunming Xiongda"
 restockable: true
 tastingNotes:
   - "dark floral"

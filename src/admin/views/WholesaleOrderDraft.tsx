@@ -22,6 +22,7 @@ import type {
   WholesaleOrderDetail,
   WholesaleOrderStatus,
 } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── Wholesale order draft: Surface 8 per docs/NETWORK_UI_BRIEF.md ──────────
 //
@@ -57,13 +58,6 @@ interface DraftItem {
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-}
 
 function formatTime(iso: string | null | undefined): string {
   if (!iso) return '';
@@ -675,7 +669,7 @@ function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountI
         {/* Temporal metadata */}
         <p className="font-body text-ui-12 text-tea-text-sec leading-[1.5] mb-4">
           {orderDetail?.order.created_at
-            ? `Started ${formatDate(orderDetail.order.created_at)}`
+            ? `Started ${stampDayMonth(orderDetail.order.created_at)}`
             : 'New'}
           {orderDetail?.order.updated_at &&
             orderDetail.order.updated_at !== orderDetail.order.created_at

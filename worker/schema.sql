@@ -4848,7 +4848,44 @@ CREATE TABLE IF NOT EXISTS word_highlights (
   PRIMARY KEY (account_id, user_id, piece_id)
 );
 
--- 0202_client_proposals.sql: a proposal for one client's tea space, read by its private link.
+-- 0203_record_questions.sql: small questions about a shop's records, for its owner to answer on Your Table.
+CREATE TABLE IF NOT EXISTS record_questions (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  product_id TEXT,
+  about TEXT NOT NULL,
+  question TEXT NOT NULL,
+  why TEXT,
+  options TEXT NOT NULL DEFAULT '[]',
+  when_answered TEXT,
+  asked_at TEXT NOT NULL DEFAULT (datetime('now')),
+  answer TEXT,
+  answered_by TEXT,
+  answered_at TEXT,
+  closed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_record_questions_open ON record_questions(account_id, closed_at, answered_at);
+
+-- 0204_buyer_words.sql: what a buyer found in a tea, written on their invoice's link for the shop alone.
+CREATE TABLE IF NOT EXISTS buyer_words (
+  invoice_id TEXT NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+  tea        TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  words      TEXT NOT NULL,
+  said_at    TEXT NOT NULL,
+  seen_at    TEXT,
+  PRIMARY KEY (invoice_id, tea)
+);
+CREATE INDEX IF NOT EXISTS idx_buyer_words_unseen ON buyer_words(account_id) WHERE seen_at IS NULL;
+
+-- 0206_table_posts.sql: the host put the evening on the Tea table.
+ALTER TABLE events ADD COLUMN recap_posted_at TEXT;
+
+-- 0207_first_name_shown.sql: whether a shop sees this person's first name; NULL reads as no.
+ALTER TABLE users ADD COLUMN first_name_shown INTEGER CHECK (first_name_shown IN (0, 1));
+ALTER TABLE users ADD COLUMN first_name_shown_at TEXT;
+
+-- 0208_client_proposals.sql: a proposal for one client's tea space, read by its private link.
 CREATE TABLE IF NOT EXISTS client_proposals (
   id                 TEXT PRIMARY KEY,
   account_id         TEXT NOT NULL,
@@ -4863,3 +4900,6 @@ CREATE TABLE IF NOT EXISTS client_proposals (
   updated_at         TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_client_proposals_account ON client_proposals(account_id, updated_at);
+
+-- 0209_tea_space_letter.sql: a space Teajia set up, told as a letter (worker/src/spaceLetter.ts).
+ALTER TABLE tea_space_pages ADD COLUMN letter TEXT;

@@ -30,14 +30,14 @@ import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import {
-  Loader2, Plus, Download,
-  AlertTriangle, Mic, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
+  Plus, Download,
+  AlertTriangle, Mic, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, X as XIcon, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, History, SlidersHorizontal,
   Receipt, Trash2,
 } from 'lucide-react';
 import { AdminHistoryArrows } from './AdminHistoryBar';
 import { useStepParam } from '../../hooks/useStepParam';
 import { SourceSuggestions } from './inventory/stock/SourceSuggestions';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
 import { api } from '../../lib/api';
 import { useQuery } from '@tanstack/react-query';
@@ -72,16 +72,8 @@ import { useSampleStore } from '../../samples/sampleStore';
 import { createEmptySampleSet, createEmptySample } from '../../samples/types';
 import type { TeaType } from '../../components/TeaCompass/types';
 import {
-  flattenTastingNotes,
   resolveTermLabel,
-  resolveTermIcon,
-  LIQUOR_COLORS,
-  TERM_MAP,
-  TASTING_CATEGORY_ORDER,
-  SECTION_ICONS,
-  type TastingCategoryId,
 } from '../../data/tastingTaxonomy';
-import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { CollectionShareSheet } from './collections/CollectionShareSheet';
 import { AddToCollectionModal } from './collections/AddToCollectionModal';
@@ -98,7 +90,7 @@ import {
 } from './inventory/config';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import type { InventoryCategory, ColDef } from './inventory/types';
-import { isFeaturedButHidden, readInventoryFold, withInventoryFold, withParam } from './inventory/helpers';
+import { readInventoryFold, withInventoryFold, withParam } from './inventory/helpers';
 import { usePanelInAddress } from './inventory/usePanelInAddress';
 import { InventoryRow } from './inventory/InventoryRow';
 import { inventoryExportRows } from './inventory/exportRows';
@@ -157,7 +149,7 @@ function isInventoryToastType(type: string): type is 'success' | 'error' | 'info
 }
 
 // Shared inline-edit components + ProductEditPanel (extracted for reuse)
-import { GhostInput, GhostTextarea, GhostAutocompleteInput, GhostSelect, VendorPicker, ImageManager, ProductEditPanel, CollapsibleSection, buildProductUpdatePayload } from './ProductEditPanel';
+import { ProductEditPanel, buildProductUpdatePayload } from './ProductEditPanel';
 
 export const InventoryView: React.FC<InventoryViewProps> = ({
   products, isLoading, isError, error, onAddClick, onRefresh, onProductsChanged, onProductDeleted,
@@ -1884,7 +1876,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // Hooks above every early return below (Incoming, loading, error), or React
   // crashes with "Rendered more hooks" when the view switches.
   // On the phone, previous / next on the tea page step through the tea's own
-  // group ("1 / 20 from Lidia"), so walking one supplier's shelf stays in it.
+  // group ("1 / 20 from Linda"), so walking one supplier's shelf stays in it.
   const panelGroup = useMemo(() => {
     if (!phoneList || !panelProduct || phoneGroupBy === 'none') return null;
     return groupStock(processedProducts, phoneGroupBy, effectiveIncomingByProductId).find(g => g.products.some(p => p.id === panelProduct.id)) ?? null;

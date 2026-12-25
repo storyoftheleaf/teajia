@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { readVendorDependencies, VENDOR_DEPENDENCIES } from './vendorDependencies';
 /** Allowlisted, account-scoped corrections. The history insert is the atomic gate
  * for every write; a stale row makes the whole batch a no-op. Physical holdings,
@@ -185,10 +186,10 @@ async function vendorMergeChanges(env:ToolEnv,auth:ToolAuth,source:Row,target:Ro
   }
   if(entity==='tea' && rows.length) {
    const ids=JSON.stringify(rows.map(row=>row.id));const products=JSON.stringify([...new Set(rows.map(row=>row.draft_product_id).filter(Boolean))]);
-   guards.push(...await snapshotQuery(env,'tea_samples','account_id = ? AND compass_entry_id IN (SELECT value FROM json_each(?))',[auth.accountId,ids]));
-   guards.push(...await snapshotQuery(env,'tea_sample_tastings','account_id = ? AND sample_id IN (SELECT id FROM tea_samples WHERE account_id = ? AND compass_entry_id IN (SELECT value FROM json_each(?)))',[auth.accountId,auth.accountId,ids]));
-   guards.push(...await snapshotQuery(env,'products','account_id = ? AND id IN (SELECT value FROM json_each(?))',[auth.accountId,products]));
-   for(const table of ['inventory_receipt_lines','stock_ledger']) guards.push(...await snapshotQuery(env,table,'account_id = ? AND product_id IN (SELECT value FROM json_each(?))',[auth.accountId,products]));
+   guards.push(...await snapshotQuery(env,'tea_samples',`account_id = ? AND compass_entry_id IN ${ID_LIST}`,[auth.accountId,ids]));
+   guards.push(...await snapshotQuery(env,'tea_sample_tastings',`account_id = ? AND sample_id IN (SELECT id FROM tea_samples WHERE account_id = ? AND compass_entry_id IN ${ID_LIST})`,[auth.accountId,auth.accountId,ids]));
+   guards.push(...await snapshotQuery(env,'products',`account_id = ? AND id IN ${ID_LIST}`,[auth.accountId,products]));
+   for(const table of ['inventory_receipt_lines','stock_ledger']) guards.push(...await snapshotQuery(env,table,`account_id = ? AND product_id IN ${ID_LIST}`,[auth.accountId,products]));
   }
  }
  return {target:next,changes,guards};
@@ -372,7 +373,7 @@ export function prepareCurateRecordedWrite(db:D1Database,auth:Pick<ToolAuth,'acc
    const comparison=`NOT EXISTS(SELECT 1 FROM json_each(snapshots.value) expected WHERE CASE expected.key ${keys.map(k=>`WHEN '${k}' THEN snap."${k}"`).join(' ')} END IS NOT expected.value)`;
    guards.push({sql:`NOT EXISTS(SELECT 1 FROM json_each(?) snapshots WHERE NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} snap WHERE snap.${keyColumn(entity)} = json_extract(snapshots.value,'$.${keyColumn(entity)}') AND snap.account_id = ? AND ${comparison}))`,values:[JSON.stringify(existing),auth.accountId]});
   }
-  if(added.length) guards.push({sql:`NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} WHERE ${keyColumn(entity)} IN (SELECT value FROM json_each(?)) AND account_id = ?)`,values:[JSON.stringify(added),auth.accountId]});
+  if(added.length) guards.push({sql:`NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} WHERE ${keyColumn(entity)} IN ${ID_LIST} AND account_id = ?)`,values:[JSON.stringify(added),auth.accountId]});
  }
  const memberGuard=`EXISTS(SELECT 1 FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active' AND (role = 'owner' OR (role IN ('staff','admin') AND json_valid(permissions) AND json_extract(permissions,'$.curate_manage') = 1)))`;
  const insert=db.prepare(`INSERT INTO curate_mutations(id,account_id,command_type,actor_user_id,actor_token_id,agent_name,confirmed_at,undo_of,idempotency_key,guards_json)
@@ -470,8 +471,8 @@ export async function readCurateHistory(env:ToolEnv,auth:ToolAuth,options:{entit
  // One read for the returned mutations: five recent changes must not add five
  // statements on top of MCP authentication and exhaust its 16-statement grant.
  const records=await env.DB.prepare(`SELECT mutation_id,entity_type,entity_id,before_json,after_json
-  FROM curate_mutation_records WHERE account_id=? AND mutation_id IN (${mutations.map(()=>'?').join(',')}) ORDER BY rowid`)
-  .bind(auth.accountId,...mutations.map(m=>m.id)).all<Row>();
+  FROM curate_mutation_records WHERE account_id=? AND mutation_id IN ${ID_LIST} ORDER BY rowid`)
+  .bind(auth.accountId,idList(mutations.map(m=>m.id))).all<Row>();
  const byMutation=new Map<string,Row[]>();
  // History keeps what was; a reader sees no one else's score in it.
  // Ownership is read only when a shop product's snapshot is in the answer.
@@ -544,8 +545,8 @@ export async function previewCurateUndo(env:ToolEnv,auth:ToolAuth,agent='an agen
   if(!after) {
    if(r.entity_type==='sample_set') {
     const createdIds=(records.results??[]).filter(x=>x.entity_type==='sample'&&JSON.parse(x.before_json)===null&&JSON.parse(x.after_json).set_id===r.entity_id).map(x=>x.entity_id);
-    const allowed=createdIds.length?` AND id NOT IN (${createdIds.map(()=>'?').join(',')})`:'';
-    const dependency:CurateGuard={sql:`NOT EXISTS(SELECT 1 FROM tea_samples WHERE account_id = ? AND set_id = ? AND archived_at IS NULL${allowed})`,values:[auth.accountId,r.entity_id,...createdIds]};
+    const allowed=createdIds.length?` AND id NOT IN ${ID_LIST}`:'';
+    const dependency:CurateGuard={sql:`NOT EXISTS(SELECT 1 FROM tea_samples WHERE account_id = ? AND set_id = ? AND archived_at IS NULL${allowed})`,values:[auth.accountId,r.entity_id,...(createdIds.length?[idList(createdIds)]:[])]};
     const present=await env.DB.prepare(`SELECT ${dependency.sql} AS safe`).bind(...dependency.values).first<{safe:number}>();
     if(!present?.safe) throw new Error('Other sample portions now use this set; undo would archive their batch');
     guards.push(dependency);

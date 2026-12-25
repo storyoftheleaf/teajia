@@ -1,4 +1,6 @@
+import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { clean, fitSplit, splitChanges, type StockPlace } from './stockPlaces';
+import { privateJson } from './privateJson';
 
 type Guard = { sql: string; binds: unknown[] };
 type Action = { id: string; accountId: string; eventId: string; menuId: string };
@@ -11,9 +13,8 @@ type Attempt = (commit: (input: {
   statements: (action: Action, guard: Guard, taken: number | null) => D1PreparedStatement[];
 }) => Promise<Receipt | null>) => Promise<Receipt | Response | null>;
 
-export const pourConflict = () => Response.json(
-  { error: 'The pour changed while it was saving. Try again.', code: 'pour_changed' },
-  { status: 409, headers: { 'Cache-Control': 'private, no-store' } },
+export const pourConflict = () => privateJson(
+  { error: 'The pour changed while it was saving. Try again.', code: 'pour_changed' }, 409,
 );
 
 /**
@@ -37,10 +38,9 @@ export async function runPourAction(
     'SELECT id, fingerprint, event_id, menu_id, stock_account_id FROM pour_actions WHERE account_id = ? AND actor_id = ? AND scope = ? AND request_key = ?',
   ).bind(...scope).first<Receipt>();
   const replay = (existing: Receipt) =>
-    existing.fingerprint === encoded ? existing : Response.json(
-        { error: 'That pour request key already belongs to a different action.', code: 'pour_key_reused' },
-        { status: 409, headers: { 'Cache-Control': 'private, no-store' } },
-      );
+    existing.fingerprint === encoded ? existing : privateJson(
+      { error: 'That pour request key already belongs to a different action.', code: 'pour_key_reused' }, 409,
+    );
   for (let count = 0; count < 3; count += 1) {
     const existing = await findReceipt();
     if (existing) return replay(existing);
@@ -164,8 +164,8 @@ export async function preparePourStock(
         db.prepare(`UPDATE product_listings SET stock_grams = ?, updated_at = datetime('now'),
                        sold_out_at = CASE WHEN ? = 'Sold Out' AND status = 'active' THEN datetime('now')
                                           WHEN ? = 'Active' AND status = 'active' THEN NULL ELSE sold_out_at END
-                     WHERE (legacy_product_id = ? OR (legacy_product_id IS NULL AND id = 'list_' || ?)) AND account_id = ? AND ${committed.sql}`)
-          .bind(next, status, status, ctx.productId, ...product, ...guards),
+                     WHERE ${LISTING_OF_PRODUCT} AND account_id = ? AND ${committed.sql}`)
+          .bind(next, status, status, ...product, ...guards),
         db.prepare(`INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, movement_type, user_email, note, account_id)
                     SELECT ?, ?, ?, ?, 'gram', ?, ?, ?, ?, ? WHERE ${committed.sql}`)
           .bind(action.id, ctx.productId, delta, next, returning ? 'MANUAL_ADJUST' : 'SAMPLE',

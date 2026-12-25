@@ -28,7 +28,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "This loose red tea was made in 2018 from leaf grown in Yunnan, so it has eight years behind it. That makes it unusual for its kind, because red tea has no [tradition of ageing](red:ageing) and the trade treats it as a tea to drink fresh."
+        "text": "This loose red tea was made in 2018 from leaf grown in Yunnan, so it has {age 2018} years behind it. That makes it unusual for its kind, because red tea has no [tradition of ageing](red:ageing) and the trade treats it as a tea to drink fresh."
       },
       {
         "layer": "type",

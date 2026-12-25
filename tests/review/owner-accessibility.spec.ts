@@ -46,24 +46,24 @@ test('the event menu and the arrow-key tabs work independently', async ({ page }
   await expect(attendees).toBeFocused();
   await expect(attendees).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('button', { name: 'More tabs' }).click();
-  await page.getByRole('menuitem', { name: 'Venue' }).click();
-  await expect(page.getByRole('tabpanel', { name: 'Venue' })).toBeVisible();
+  await page.getByRole('menuitem', { name: 'Place' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Place' })).toBeVisible();
   await expect(requests).toHaveAttribute('tabindex', '0');
   await requests.press('End');
   await expect(tabs.getByRole('tab', { name: /^Tasting notes/ })).toBeFocused();
   await noSideScroll(page, 'event sections');
 });
 
-test('tasting events distinguish an interrupted request from an empty list', async ({ page }) => {
+test('Sessions tells an interrupted tastings request from an empty list', async ({ page }) => {
   let reads = 0;
   await page.route('**/api/sessions?**', route => ++reads === 1
     ? route.fulfill({ status: 503, json: { error: 'Interrupted' } })
     : route.fulfill({ json: { sessions: [] } }));
   await page.goto('/admin/tasting-events');
-  await expect(page.getByText('Couldn’t load tasting events.')).toBeVisible();
-  await expect(page.getByText('No tasting events yet')).toHaveCount(0);
+  await expect(page.getByText('Couldn’t load the tastings.')).toBeVisible();
+  await expect(page.getByText('No gatherings yet.')).toHaveCount(0);
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByText('No tasting events yet')).toBeVisible();
+  await expect(page.getByText('No gatherings yet.')).toBeVisible();
   expect(reads).toBe(2);
 });
 

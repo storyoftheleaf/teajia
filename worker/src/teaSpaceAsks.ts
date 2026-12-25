@@ -53,7 +53,7 @@ export async function readOwnerAsks(db: D1Database, ownerAccountId: string): Pro
       JOIN saved_locations sl ON sl.id = a.space_id AND sl.account_id = a.space_account_id
       JOIN events e ON e.id = a.event_id AND e.account_id = a.event_account_id
       JOIN users u ON u.id = a.host_user_id
-     WHERE a.space_account_id = ? AND a.status = 'asked' AND e.event_date >= datetime('now', '-1 day')
+     WHERE a.space_account_id = ? AND a.status = 'asked' AND datetime(e.event_date) >= datetime('now', '-1 day')
      ORDER BY e.event_date ASC`).bind(ownerAccountId)
     .all<{ id: string; space: string; tbl: string; event_date: string; timezone: string | null; seats: number; host: string | null }>()).results;
   return rows.map(row => ({

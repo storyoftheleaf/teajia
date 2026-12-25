@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartItem as PublicCartItemType } from '../../types';
-import { minimumOrderGrams, offeredSizes } from '../../lib/teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, offeredSizes } from '../../lib/teaPricing';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
@@ -9,16 +9,20 @@ import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/pub
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { tileFill } from './tileFill';
 
+export type CartRowFocus = 'selected' | 'other' | 'firstStep' | 'lastStep';
+
 interface CartItemProps {
   item: PublicCartItemType;
-  onRemove: (lineKey: string) => void;
+  onRemove: (lineKey: string, byKeyboard: boolean) => void;
   /** Sets the PACK size. How many packs is its own control. */
-  onUpdateQuantity: (lineKey: string, grams: number) => void;
+  onUpdateQuantity: (lineKey: string, grams: number, focus?: CartRowFocus) => void;
   onUpdatePacks: (lineKey: string, packs: number) => void;
   /** Closes the cart panel when the row navigates to the product page. */
   onNavigate?: () => void;
   /** The shop's price for this tea moved after it was added; the line shows today's. */
   priceChanged?: boolean;
+  /** What the shop has of this tea now, once the catalogue is read; the order offers no more than that. */
+  stockGrams?: number;
 }
 
 /**
@@ -36,7 +40,7 @@ interface CartItemProps {
  * Every figure is set in the numeral face and every line that holds a figure
  * aligns on the baseline, so a price never sits lower than the name beside it.
  */
-export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged }) => {
+export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged, stockGrams }) => {
   const { total, plainTotal, symbol, perGramExact } = useShopPrice();
   const fixedPack = item.exactPackPriceUsd != null;
   const displayPrice = fixedPack ? (usd: number) => formatPersonalTeaMoney(usd, 'USD') : total;
@@ -50,6 +54,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
     const lead = /^[~-]/.test(plain) ? plain[0] : '';
     return lead + tileMark + plain.slice(lead.length);
   };
+  const moreRef = useRef<HTMLButtonElement>(null);
   const [showOther, setShowOther] = useState(false);
   const [photoFailed, setPhotoFailed] = useState(false);
 
@@ -59,6 +64,13 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const packGrams = item.packGrams ?? item.quantityGrams;
   const packs = item.packs ?? 1;
   const [customGrams, setCustomGrams] = useState(String(packGrams));
+  const packLimit = maximumCartPackGrams(isTea ? item.unitGrams : undefined);
+  /* A tea with less than its smallest amount left keeps the plain limit: the
+     line under its name says so, and the shop answers the request. */
+  const inStock = isTea && !fixedPack && stockGrams != null && stockGrams >= minimumOrderGrams(item.unitGrams)
+    ? Math.floor(stockGrams / (item.unitGrams ?? 1)) * (item.unitGrams ?? 1) : null;
+  const maximumGrams = inStock == null ? packLimit : Math.min(packLimit, inStock);
+  const tooMuch = inStock != null && packGrams * packs > inStock;
   const lineKey = lineKeyOf(item);
   const photo = photoFailed ? undefined : mediaUrl(item.image);
   const productPath = buildPublicProductHref({ id: item.id }, item.storeSlug === DEFAULT_PUBLIC_STORE_SLUG ? null : item.storeSlug);
@@ -83,31 +95,41 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
    *
    * `offeredSizes` is the same function the product page's buy footer calls,
    * so the rungs, the whole piece and the minimum-order rule stay in step by
-   * construction. Stock is the one input the cart does not carry, and passing
-   * Infinity is honest about that.
+   * construction. The cart knows the pack limit even without a stock count.
    */
   const quotes = useMemo(
     () =>
       isTea
-        ? offeredSizes(item.pricePerGram, Number.POSITIVE_INFINITY, {
+        ? offeredSizes(item.pricePerGram, maximumGrams, {
             wholePieceGrams: item.wholePieceGrams,
             unitGrams: item.unitGrams,
           })
         : [],
-    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams],
+    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams],
   );
 
   const onPresetList = quotes.some(q => q.grams === packGrams);
   const otherIsLive = showOther || (isTea && !onPresetList);
 
   const minimumGrams = isTea ? minimumOrderGrams(item.unitGrams) : 1;
-  const setGrams = (grams: number) => onUpdateQuantity(lineKey, Math.min(9999, Math.max(minimumGrams, grams)));
+  const entered = Number(customGrams);
+  const validWeight = Number.isInteger(entered) && entered >= minimumGrams && entered <= maximumGrams;
+  const setGrams = (grams: number, focus?: CartRowFocus) =>
+    onUpdateQuantity(lineKey, Math.min(maximumGrams, Math.max(minimumGrams, grams)), focus);
   const setPacks = (next: number) => onUpdatePacks(lineKey, Math.min(99, Math.max(1, next)));
+
+  // Confirm and blur must show the same normalized pack. Clearing the
+  // field or leaving a fractional value keeps the saved amount.
+  const nextWeight = validWeight ? normalizeCartPackGrams(item, entered) : packGrams;
+  const commitWeight = (focus?: CartRowFocus) => {
+    setCustomGrams(String(nextWeight));
+    if (nextWeight !== packGrams) setGrams(nextWeight, focus);
+  };
 
   const meta = showVariant ? item.variant : item.type;
 
   return (
-    <article className="flex flex-col gap-3" aria-label={item.name}>
+    <article className="flex flex-col gap-3" aria-label={item.name} data-cart-line={lineKey}>
       {/* The photo sits small beside the name, so the whole order reads at a glance (Adrian, 2026-12-23). */}
       <div className="flex items-center gap-3.5">
         {photo && (
@@ -141,6 +163,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
           </p>
           {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
+          {tooMuch && <p role="status" className="font-body text-ui-13 text-tea-text">{inStock} g left. Choose a smaller amount.</p>}
         </div>
       </div>
 
@@ -156,7 +179,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
               <button
                 type="button"
                 key={q.grams}
-                onClick={() => { setShowOther(false); setGrams(q.grams); }}
+                onClick={event => { setShowOther(false); setGrams(q.grams, event.detail === 0 ? 'selected' : undefined); }}
                 aria-pressed={on}
                 aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
                 className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(on)}`}
@@ -171,10 +194,9 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             onClick={() => { setCustomGrams(String(packGrams)); setShowOther(v => !v); }}
             aria-expanded={otherIsLive}
             aria-label="A different weight"
-            className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
+            className={`flex grow shrink-0 items-center justify-center min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
           >
-            <span className="font-body text-ui-13 leading-none">Other</span>
-            <span className="font-body text-ui-12 leading-none text-tea-text-sec">weight</span>
+            <span className="font-body text-ui-13 leading-none">Other weight</span>
           </button>
         </div>
       )}
@@ -189,19 +211,35 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 inputMode="numeric"
                 min={minimumGrams}
                 step={item.unitGrams ?? 1}
-                max={9999}
+                max={maximumGrams}
+                aria-invalid={!validWeight}
+                aria-describedby={!validWeight ? `weight-guide-${lineKey}` : undefined}
                 value={customGrams}
                 onChange={(e) => setCustomGrams(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
-                onBlur={() => {
-                  const value = Number.parseInt(customGrams, 10);
-                  const next = normalizeCartPackGrams(item, value);
-                  setCustomGrams(String(next));
-                  setGrams(next);
+                onKeyDown={e => {
+                  if (e.nativeEvent.isComposing) return;
+                  if (e.key === 'Escape' && customGrams !== String(packGrams)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setCustomGrams(String(packGrams));
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    commitWeight('selected');
+                  } else if (e.key === 'Tab' && nextWeight !== packGrams) {
+                    // Tab would land in the old row just as it is removed.
+                    e.preventDefault();
+                    commitWeight(e.shiftKey ? 'other' : 'firstStep');
+                  }
                 }}
+                onBlur={() => commitWeight()}
                 className="num w-[72px] bg-transparent border border-tea-border text-ui-15 text-tea-text text-center py-1.5 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             </span>
+            {!validWeight && (
+              <span role="status" id={`weight-guide-${lineKey}`} className="font-body text-ui-13 text-tea-text-sec">
+                Enter {minimumGrams}–{maximumGrams} g in whole grams
+              </span>
+            )}
         </div>
       )}
 
@@ -209,7 +247,12 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
         {!fixedPack && <div className="checkout-stepper">
           <button
             type="button"
-            onClick={() => (isTea ? setPacks(packs - 1) : setGrams(item.quantityGrams - 1))}
+            onClick={event => {
+              if (!isTea) return setGrams(item.quantityGrams - 1, event.detail === 0 ? 'firstStep' : undefined);
+              // The minus button becomes disabled at the last pack.
+              if (packs === 2 && event.detail === 0) moreRef.current?.focus();
+              setPacks(packs - 1);
+            }}
             disabled={isTea && packs <= 1}
             className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text disabled:text-tea-text-dim transition-colors"
             aria-label={isTea ? `One fewer pack of ${item.name}` : 'Decrease quantity'}
@@ -221,7 +264,8 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           </span>
           <button
             type="button"
-            onClick={() => (isTea ? setPacks(packs + 1) : setGrams(item.quantityGrams + 1))}
+            ref={moreRef}
+            onClick={event => (isTea ? setPacks(packs + 1) : setGrams(item.quantityGrams + 1, event.detail === 0 ? 'lastStep' : undefined))}
             className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text transition-colors"
             aria-label={isTea ? `One more pack of ${item.name}` : 'Increase quantity'}
           >
@@ -233,7 +277,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
         </span>
         <button
           type="button"
-          onClick={() => onRemove(lineKey)}
+          onClick={event => onRemove(lineKey, event.detail === 0)}
           className="checkout-text-action text-ui-13"
           aria-label={`Remove ${item.name} from cart`}
         >

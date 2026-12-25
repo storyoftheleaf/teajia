@@ -7,8 +7,6 @@ year: Unknown
 origin: "Yunnan, China"
 grams: 100
 stock: Unknown
-cost: "1000 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "dark honey"

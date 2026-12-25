@@ -1,14 +1,15 @@
-// The owner's Today, on Your Table (Adrian, 2026-12-02: Today folds into Your
-// Table). What used to be /admin/dashboard: the waiting list with the teas to
-// count and the ones running low, then the numbers, the people and the stock
-// value folded one line each. The Ledger draws it in "Your shop" for the owner
-// tier only, the gate the dashboard route used (selectIsOwnerTier).
+// The owner's shop on Your Table (Adrian, 2026-12-02: Today folds into Your
+// Table): the shelf (teas to count, running low, no cost yet, and Curate's
+// waiting groups, one quiet word each) and, folded one line each, the numbers,
+// the people and the stock value. What waits on the owner in person is in Your
+// Table's piles (src/components/AccountPanel/ledger/PileDesk.tsx).
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpRight } from 'lucide-react';
 import type { Product } from '../../types';
-import type { AttentionItem } from '../../../lib/attentionTypes';
+import type { WaitingSummaryRow } from '../../../../shared/needsYou/kinds';
+import { useNeedsCost } from '../../../components/AccountPanel/ledger/LedgerCostAsks';
 import { useProducts, useRates } from '../../hooks/useAdminData';
 import { inventoryMetrics, type NamedValue } from '../../lib/inventoryMetrics';
 import { dashboardStockSignals } from '../../lib/dashboardSignals';
@@ -53,27 +54,51 @@ function useScope() {
   return [activeAccountId ?? 'no-account', getTokenClaims()?.sub ?? 'anonymous'];
 }
 
-/**
- * What waits on the owner, longest first, each thing done on its own row
- * (TodayList), with the shop's teas to count and the ones running low. Says
- * once when nothing waits, and never after a failed read of the stock.
- */
-export function ShopWaiting({ items, open, setOpen }: { items: AttentionItem[]; open: string; setOpen: (value: string | null) => void }) {
-  const productsQuery = useProducts();
-  const products = productsQuery.data ?? [];
+/** The parts of the shelf worked through on Your Table itself; the rest open where they live. */
+export type ShelfPart = 'count' | 'low' | 'cost';
+
+/** Curate's Waiting groups as the shelf says them. `cost` is asked on Your Table and `decide` sits in To settle. */
+const SHELF_WORDS: Partial<Record<WaitingSummaryRow['id'], string>> = {
+  arrival: 'arrivals', taste: 'to taste', stock: 'to put in Stock', amount: 'with no amount', writeup: 'to write up', entry: 'pages to write', priced: 'to price',
+  photo: 'need photos', public: 'ready to publish', found: 'found for you', shared: 'shared with you', imports: 'imports to finish', todo: 'to-dos', reach: 'suppliers to reach',
+};
+
+function useStockSignals() {
+  const query = useProducts();
+  const products = query.data ?? [];
   const signals = useMemo(() => dashboardStockSignals(products), [products]);
+  return { products, signals, loaded: query.isSuccess };
+}
+
+function StockWords({ setPart }: { setPart: (part: ShelfPart) => void }) {
+  const { signals } = useStockSignals();
+  const needs = useNeedsCost();
+  const costless = Math.max(needs.data?.total ?? 0, needs.data?.teas?.length ?? 0);
+  const words: Array<[ShelfPart, number, string]> = [['count', signals.recheck.length, 'to count'], ['cost', costless, 'no cost yet'], ['low', signals.low.length, 'running low']];
+  return <>{words.filter(([, count]) => count > 0).map(([part, count, word]) => (
+    <button key={part} type="button" className="btn-quiet" data-testid={`shelf-${part}`} onClick={() => setPart(part)}>{count} {word}</button>
+  ))}</>;
+}
+
+/** The stock backlog, kept quiet: a word each, opening here or in Curate. Nothing on it is counted as waiting on the owner. */
+export function ShelfWords({ curate, ownsStock, setPart }: { curate: WaitingSummaryRow[]; ownsStock: boolean; setPart: (part: ShelfPart) => void }) {
+  return (
+    <div className="-mx-2 flex flex-wrap" data-testid="shelf-words">
+      {ownsStock && <StockWords setPart={setPart} />}
+      {curate.filter(row => SHELF_WORDS[row.id] && (row.count ?? row.names.length) > 0).map(row => (
+        <Link key={row.id} to={`/admin/compass?tab=library&show=waiting&group=${row.id}`} className="btn-quiet">{row.count != null ? `${row.count} ${SHELF_WORDS[row.id]}` : row.title}</Link>
+      ))}
+    </div>
+  );
+}
+
+/** One part of the shelf, worked through in place: the teas to count, or the ones running low. */
+export function ShelfList({ part, open, setOpen }: { part: 'count' | 'low'; open: string; setOpen: (value: string | null) => void }) {
+  const { products, signals, loaded } = useStockSignals();
   const stock = useMemo<StockRow[]>(() => signals.low.map(product => ({ product, word: 'Low', note: `${product.stockGrams} g on hand` })), [signals]);
-  const toCount = signals.recheck;
-  // Curate's Waiting rides on the same read as the panel's waiting list.
-  const activeAccountId = useAppStore(s => s.activeAccountId);
-  const attention = useQuery({ queryKey: ['panel-attention', activeAccountId], queryFn: () => api.attention.list(), staleTime: 60_000, retry: false });
-  const curate = attention.data?.teas ?? null;
-  const curateWaits = (curate ?? []).some(row => ['taste', 'arrival', 'decide'].includes(row.id) && (row.count ?? 0) > 0);
-  if (items.length === 0 && stock.length === 0 && toCount.length === 0 && !curateWaits) {
-    if (!productsQuery.isSuccess) return null;
-    return <p className={`${T.bodyLight} py-6 text-tea-text-sec`}>Nothing is waiting on you.</p>;
-  }
-  return <TodayList items={items} toCount={toCount} curate={curate} stock={stock} products={products} open={open} setOpen={setOpen} />;
+  if (!loaded) return <p className={`${T.bodyLight} py-6 text-tea-text-sec`}>Opening…</p>;
+  if ((part === 'count' ? signals.recheck : stock).length === 0) return <p className={`${T.bodyLight} py-6 text-tea-text-sec`}>Nothing left here.</p>;
+  return <TodayList part={part} toCount={signals.recheck} stock={stock} products={products} open={open} setOpen={setOpen} />;
 }
 
 /** The numbers, the people and the stock value, folded one line each. */

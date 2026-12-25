@@ -1,9 +1,9 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1319,
-    "sizes": 1334,
-    "fonts": 656
+    "colors": 1314,
+    "sizes": 1308,
+    "fonts": 625
   },
   "files": {
     "index.html": {
@@ -167,11 +167,6 @@
       "fonts": 0
     },
     "src/admin/views/CollectionEditView.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/admin/views/CollectionsView.tsx": {
       "colors": 0,
       "sizes": 1,
       "fonts": 0
@@ -361,11 +356,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/curate/PhotoCapture.tsx": {
-      "colors": 2,
-      "sizes": 4,
-      "fonts": 0
-    },
     "src/components/events/AvailabilityBadge.tsx": {
       "colors": 0,
       "sizes": 1,
@@ -469,11 +459,6 @@
     "src/components/shop/AlcoveCard.tsx": {
       "colors": 2,
       "sizes": 0,
-      "fonts": 0
-    },
-    "src/components/shop/AlcoveModal.tsx": {
-      "colors": 0,
-      "sizes": 5,
       "fonts": 0
     },
     "src/components/shop/CollectionTab.tsx": {
@@ -617,7 +602,7 @@
       "fonts": 0
     },
     "src/designTokens.ts": {
-      "colors": 132,
+      "colors": 129,
       "sizes": 6,
       "fonts": 8
     },
@@ -684,17 +669,17 @@
     "src/pages/read/BeforeTheMist.tsx": {
       "colors": 16,
       "sizes": 8,
-      "fonts": 6
+      "fonts": 4
     },
     "src/pages/read/CraftPotThatRemembers.tsx": {
       "colors": 16,
       "sizes": 18,
-      "fonts": 21
+      "fonts": 17
     },
     "src/pages/read/EarthWaterFire.tsx": {
       "colors": 11,
-      "sizes": 17,
-      "fonts": 14
+      "sizes": 14,
+      "fonts": 8
     },
     "src/pages/read/EditablePhoto.tsx": {
       "colors": 0,
@@ -704,12 +689,12 @@
     "src/pages/read/FieldNotesTwoRoomsBali.tsx": {
       "colors": 13,
       "sizes": 29,
-      "fonts": 29
+      "fonts": 27
     },
     "src/pages/read/FieldStudyWaterBeforeLeaf.tsx": {
       "colors": 23,
       "sizes": 26,
-      "fonts": 31
+      "fonts": 29
     },
     "src/pages/read/HistoryTenThousandMornings.tsx": {
       "colors": 1,
@@ -724,7 +709,7 @@
     "src/pages/read/LegendImmortalsCliff.tsx": {
       "colors": 12,
       "sizes": 13,
-      "fonts": 13
+      "fonts": 9
     },
     "src/pages/read/ReadIndex.tsx": {
       "colors": 6,
@@ -743,8 +728,8 @@
     },
     "src/pages/read/RockRemembers.tsx": {
       "colors": 4,
-      "sizes": 16,
-      "fonts": 14
+      "sizes": 13,
+      "fonts": 8
     },
     "src/pages/read/StoryEditorBar.tsx": {
       "colors": 0,
@@ -759,7 +744,7 @@
     "src/pages/read/TeaHouseQuietHours.tsx": {
       "colors": 5,
       "sizes": 13,
-      "fonts": 9
+      "fonts": 7
     },
     "src/pages/read/conversation/byline.css": {
       "colors": 0,
@@ -789,7 +774,7 @@
     "src/pages/read/readRoomFrame.tsx": {
       "colors": 0,
       "sizes": 3,
-      "fonts": 4
+      "fonts": 3
     },
     "src/pages/read/storyEdit.tsx": {
       "colors": 0,
@@ -811,16 +796,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/pages/wisdom/frame.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 1
-    },
-    "src/pages/wisdom/wisdomShared.tsx": {
-      "colors": 0,
-      "sizes": 2,
-      "fonts": 0
-    },
     "src/samples/SampleLabelSheet.tsx": {
       "colors": 17,
       "sizes": 4,
@@ -833,13 +808,13 @@
     },
     "src/styles/card-utilities.css": {
       "colors": 161,
-      "sizes": 196,
+      "sizes": 195,
       "fonts": 15
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 346,
-      "fonts": 3
+      "sizes": 340,
+      "fonts": 2
     },
     "src/styles/reader-animations.css": {
       "colors": 4,

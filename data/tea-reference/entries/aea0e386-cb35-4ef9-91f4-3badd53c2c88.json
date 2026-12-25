@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T00:14:38.821Z",
+  "composedAt": "2026-12-24T04:20:37.029Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,19 @@
     "productId": "aea0e386-cb35-4ef9-91f4-3badd53c2c88",
     "paragraphs": [
       {
-        "layer": "place",
-        "text": "The leaf is from [Banzhang](banzhang:where-it-is), a group of tea villages on Bulang Mountain in the south of Menghai County, Xishuangbanna. The name covers more than one settlement: [Lao Banzhang](banzhang:old-and-new), the old village, and Xin Banzhang, which grew out of it. As a [market name](banzhang:on-a-label), Banzhang rarely says which of the two is meant."
+        "layer": "type",
+        "label": "The grade",
+        "text": "When a pile of [ripe pu’er](shou:definition) has done its work, some of the leaf has knotted into hard little lumps, and those lumps are what you have here. Pectin from the leaf, heat and the sheer weight of the pile [glue them together](tea-heads:formation). Workers pick them out and loosen the ones they can, and whatever won’t open without crushing the leaf is set aside as [tea heads](tea-heads:definition). They come to only about 0.8 to 1.5 percent of a batch."
       },
       {
-        "layer": "type",
-        "text": "These are [tea heads](tea-heads:definition), the dense clumps of leaf that knot together while [ripe pu’er](shou:definition) ferments in its [damp pile](shou:wet-piling). They are sorted out once the pile is done and kept loose, apart from the numbered grades of loose ripe tea."
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf is from [Banzhang](banzhang:where-it-is), a group of tea villages inside Bulang Mountain, in the south of Menghai County. The villages sit mostly between about 1,600 and 1,900 metres. Lao Banzhang is the old village, and [Xin Banzhang](banzhang:old-and-new), New Banzhang, was founded by people who moved out of it."
       },
       {
         "layer": "age",
-        "text": "Made in 2000, these heads are now twenty-six years old, well into what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage shapes it as much as the years do."
+        "label": "The years",
+        "text": "The word [old](tea-heads:old) in the name describes the heads and not the raw leaf. Fresh tea heads smell strongly of the pile, so people usually leave them for some years until the smell fades, and that wait is what earns them the word. These were made in 2000, which gives them {age 2000} years, well into what the trade calls [aged](shou:age-aged)."
       }
     ],
     "notice": {
@@ -37,11 +40,25 @@
       "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "tea-heads:formation",
+      "rev": 1
+    },
+    {
+      "claimId": "tea-heads:definition",
+      "rev": 1
+    },
     {
       "claimId": "banzhang:where-it-is",
       "rev": 1
@@ -51,20 +68,8 @@
       "rev": 1
     },
     {
-      "claimId": "banzhang:on-a-label",
+      "claimId": "tea-heads:old",
       "rev": 1
-    },
-    {
-      "claimId": "tea-heads:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:wet-piling",
-      "rev": 2
     },
     {
       "claimId": "shou:age-aged",
@@ -77,5 +82,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T00:36:09.746Z"
+  "approvedAt": "2026-12-24T10:03:08.511Z"
 }

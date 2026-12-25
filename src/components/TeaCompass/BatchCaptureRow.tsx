@@ -95,5 +95,3 @@ export const BatchCaptureRow: React.FC<BatchCaptureRowProps> = ({ onAdded }) => 
     </div>
   );
 };
-
-export default BatchCaptureRow;

@@ -33,6 +33,7 @@ import {
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
+  eraLabel,
 } from './wisdomShared';
 import { buildWisdomCollectionData, usePublicWisdomEntries, WisdomIndexVisibilityNotice } from './publicIndexVisibility';
 
@@ -75,7 +76,7 @@ const MarkRows: React.FC<{ rows: Mark[] }> = ({ rows }) => (
           name={mark.name}
           chineseName={mark.chineseName}
           cells={[
-            mark.era,
+            eraLabel(mark.era),
             producer ? { text: producer.name, to: `/wisdom/producer/${producer.id}` } : undefined,
           ]}
         />
@@ -174,9 +175,8 @@ const MarkIndexPage: React.FC = () => {
       <div className={`${SPACE.section} pt-6 ${RULE_FULL}`}>
         <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
           A mark is a recipe number, seal or label rather than a plant or a place: 7572 is Menghai Tea Factory&rsquo;s
-          benchmark shou recipe, encoded in its own digits. Eight of these are tied to a producer we hold. The rest are
-          grading terms and labels used across the trade, or seen on a tea whose factory the record never named, which
-          is why their producer reads as not recorded rather than as nothing at all.
+          benchmark shou recipe, encoded in its own digits. A few belong to one producer and are listed under
+          its name. The rest are grades and labels used across the trade, or found on a tea whose factory is not known.
         </p>
         <HoldingAuthorship noun="marks" className={`${MEASURE} ${AXIS_INDENT} mt-5`} />
         <SearchEverywhere query={query} className={`${AXIS_INDENT} mt-2`} />

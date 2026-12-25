@@ -7,8 +7,6 @@ year: 1999
 origin: "Wuzhou, Guangxi, China"
 grams: 250
 stock: 200
-cost: "Unknown NT"
-vendor: "Lidia"
 tastingNotes:
   - "clean earth"
   - "aged betel nut"

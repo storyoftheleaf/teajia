@@ -19,8 +19,9 @@ import {
 //
 // "Reads" means the screen's own file or a file it imports (two levels down,
 // leaving out src/lib and tests) holds `.get('<param>')`, `.getAll('<param>')`
-// or `.has('<param>')`, calls `useStepParam('<param>')`, or AdminApp.tsx seeds it for that path (the Stock
-// search box). A parameter that arrives only through a variable name is not
+// or `.has('<param>')`, calls useStepParam or useInputParam with that literal,
+// or AdminApp.tsx seeds it for that path (the Stock search box).
+// A parameter that arrives only through a variable name is not
 // seen; add it to the list below with a note rather than loosening this.
 
 /** One address written in the source. */
@@ -105,7 +106,7 @@ const closureCache = new Map<string, string[]>();
 function readsParam(text: string, param: string): boolean {
   const q = param.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`\\.(?:get|getAll|has)\\(\\s*['"\`]${q}['"\`]\\s*\\)`).test(text)
-    || new RegExp(`\\buseStepParam\\(\\s*['"\`]${q}['"\`]\\s*[,)]`).test(text);
+    || new RegExp(`\\buse(?:Step|Input)Param\\(\\s*['"\`]${q}['"\`]\\s*[,)]`).test(text);
 }
 
 function filesOfScreen(name: string): string[] {
@@ -179,6 +180,12 @@ describe('every admin link with a query has a reader', () => {
     expect(pairs.has('/admin/stock?panel')).toBe(true);
     expect(pairs.has('/admin/activity?tab')).toBe(true);
     expect(pairs.has('/admin/events/x?tab')).toBe(true);
+  });
+
+  it('recognises only the named input parameter', () => {
+    expect(readsParam("useInputParam('search')", 'search')).toBe(true);
+    expect(readsParam("useInputParam('q', ['page'])", 'page')).toBe(false);
+    expect(readsParam("useInputParam('searching')", 'search')).toBe(false);
   });
 
   it('names no parameter through a variable', () => {

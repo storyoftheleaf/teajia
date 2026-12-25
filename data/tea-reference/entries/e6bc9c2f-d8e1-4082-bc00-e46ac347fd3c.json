@@ -24,11 +24,11 @@
       },
       {
         "layer": "type",
-        "text": "The leaf was fried in a wok to [kill the green](sheng:making) but never dried with hot air afterwards. That leaves some of the leaf’s own activity alive, and that activity is what lets the tea keep changing in the cake for years."
+        "text": "The leaf was fried in a wok to [kill the green](sheng:making) but never dried with hot air afterwards. That leaves some of the leaf’s own activity alive, and that activity is part of what lets the tea keep changing in the cake for years."
       },
       {
         "layer": "age",
-        "text": "At twenty-eight years it is past both points where the trade says [aged](sheng:ageing) raw pu’er begins: ten years for some, twenty or more for many. Raw pu’er is not given shou’s rapid fermentation, so this cake has changed slowly in [storage](sheng:aging). How it was kept is as much a part of its history as its age."
+        "text": "At {age 1998} years it is past both points where the trade says [aged](sheng:ageing) raw pu’er begins: ten years for some, twenty or more for many. Raw pu’er is not given shou’s rapid fermentation, so this cake has changed slowly in [storage](sheng:aging). How it was kept is as much a part of its history as its age."
       }
     ],
     "notice": {
@@ -52,7 +52,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

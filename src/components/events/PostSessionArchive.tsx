@@ -194,6 +194,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
         isOpen={!!lightboxImage}
         onClose={() => setLightboxImage(null)}
         ariaLabel="Photo viewer"
+        clearBottomNav={false}
         variant="center"
         hideClose
         className="!max-w-none !w-auto !bg-transparent !border-0 !shadow-none !overflow-visible"

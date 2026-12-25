@@ -4,6 +4,7 @@
  *
  * Hosting is open by default. Skip only when the test site explicitly closes it.
  */
+import { openLine } from './hostTableLines';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -84,7 +85,7 @@ test('a waiting guest becomes Coming on Yes, a No moves them, and the photograph
   await expect(page.locator('[data-host-door]')).toHaveText('I say yes to each guest');
   await expect(page.getByText('1 of 4 seats taken')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Send in WhatsApp' })).toHaveAttribute('href', /wa\.me\/\?text=.*ana-next/);
+  await expect(page.getByRole('link', { name: 'Send on WhatsApp' })).toHaveAttribute('href', /wa\.me\/\?text=.*ana-next/);
 
   const mei = waiting.locator('[data-host-guest="g-mei"]');
   await expect(mei.getByText('First time at a tea table.')).toBeVisible();
@@ -95,13 +96,17 @@ test('a waiting guest becomes Coming on Yes, a No moves them, and the photograph
   await noSideScroll(page);
 
   await mei.getByRole('button', { name: 'Yes to Mei Asks' }).click();
-  await expect(coming.locator('[data-host-guest="g-mei"]')).toBeVisible();
   await expect(waiting.locator('[data-host-guest="g-mei"]')).toHaveCount(0);
+  await openLine(page, 'coming');
+  await expect(coming.locator('[data-host-guest="g-mei"]')).toBeVisible();
   await expect(page.getByText('2 of 4 seats taken')).toBeVisible();
 
+  await openLine(page, 'asked');
   await waiting.getByRole('button', { name: 'No to Tao Asks' }).click();
+  // Nobody is left asking, so the line itself goes.
+  await expect(page.locator('[data-host-moment="asked"]')).toHaveCount(0);
+  await openLine(page, 'coming');
   await expect(notComing.locator('[data-host-guest="g-tao"]')).toBeVisible();
-  await expect(waiting.getByText('Nobody is waiting.')).toBeVisible();
   expect(calls).toEqual(['yes g-mei', 'no g-tao']);
   await noSideScroll(page);
 });
@@ -109,33 +114,40 @@ test('a waiting guest becomes Coming on Yes, a No moves them, and the photograph
 test('back and forward move between the parts, and seats never go below those taken', async ({ page }) => {
   const calls: string[] = [];
   await openTable(page, tableState(), calls);
-  const parts = page.getByRole('group', { name: 'Parts of the table' });
+  const teas = page.locator('[data-host-part="teas"]');
+  const way = page.locator('[data-host-part="way"]');
 
-  await parts.getByRole('button', { name: 'Teas' }).click();
+  await openLine(page, 'teas');
   await expect(page).toHaveURL(/part=teas/);
-  await expect(page.getByRole('heading', { name: 'Teas', level: 2 })).toBeVisible();
-  await parts.getByRole('button', { name: 'The way in' }).click();
-  await expect(page.getByRole('heading', { name: 'The way in', level: 2 })).toBeVisible();
-  await parts.getByRole('button', { name: 'After' }).click();
-  await expect(page.getByText('When the table has ended, mark who came here.')).toBeVisible();
+  await expect(teas).toBeVisible();
+  await openLine(page, 'way');
+  await expect(way).toBeVisible();
+  await expect(teas).toHaveCount(0);
+  await page.locator('[data-host-moment="way"]').click();
+  await expect(way).toHaveCount(0);
   await noSideScroll(page);
 
   await page.goBack();
-  await expect(page).toHaveURL(/part=way/);
+  await expect(way).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL(/part=teas/);
+  await expect(teas).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Guests', level: 2 })).toBeVisible();
+  await expect(page.locator('[data-host-group="waiting"]')).toBeVisible();
   await page.goForward();
-  await expect(page.getByRole('heading', { name: 'Teas', level: 2 })).toBeVisible();
+  await expect(teas).toBeVisible();
 
-  const seats = page.getByRole('spinbutton', { name: 'Seats' });
+  // The card's own lines open to change; the cups never go below the seats taken.
+  await page.locator('[data-host-line="seats"]').click();
+  const seats = page.getByLabel('Seats for guests');
   await seats.fill('0');
-  await expect(page.getByText('1 seat is already taken, so the table needs at least 1.')).toBeVisible();
-  await expect(page.getByRole('form', { name: 'Door and seats' }).getByRole('button', { name: 'Save' })).toBeDisabled();
+  await seats.press('Enter');
+  await expect(seats).toHaveValue('1');
+  await expect(page.getByRole('button', { name: 'One seat fewer, hold for more' })).toBeDisabled();
   await seats.fill('6');
-  await page.getByRole('form', { name: 'Door and seats' }).getByRole('button', { name: 'Save' }).click();
+  await seats.press('Enter');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('1 of 6 seats taken')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0);
   expect(calls).toEqual(['change {"seats":6}']);
   await noSideScroll(page);
 });
@@ -155,16 +167,16 @@ test('a reading outside the latest choices stays selected until the host changes
     }
     return route.fulfill({ json: { reading: selected, pieces: [recent] } });
   });
-  await page.getByRole('button', { name: 'Teas', exact: true }).click();
-  const selector = page.getByLabel('To read before coming');
-  await expect(selector).toHaveValue(earlier.id);
-  await expect(selector.locator('option:checked')).toHaveText(earlier.title);
+  await openLine(page, 'teas');
+  const choice = (title: string) => page.getByRole('radiogroup', { name: 'To read before coming' }).getByRole('radio', { name: title });
+  await expect(choice(earlier.title)).toBeChecked();
   expect(writes).toEqual([]);
-  await selector.selectOption(recent.id);
-  await expect(selector).toHaveValue(recent.id);
-  await expect(selector.getByRole('option', { name: recent.title })).toHaveCount(1);
-  await selector.selectOption('');
-  await expect(selector).toHaveValue('');
+  await choice(recent.title).click();
+  await expect(choice(recent.title)).toBeChecked();
+  await expect(choice(recent.title)).toHaveCount(1);
+  // A tap on the one chosen takes it off.
+  await choice(recent.title).click();
+  await expect(choice(recent.title)).not.toBeChecked();
   expect(writes).toEqual([recent.id, null]);
   await noSideScroll(page);
 });
@@ -176,12 +188,12 @@ test('an incomplete reading list can be retried without losing the teas or chang
     requests.push(route.request().method());
     return route.fulfill({ json: requests.length === 1 ? {} : { reading: null, pieces: [recent] } });
   });
-  await page.getByRole('button', { name: 'Teas', exact: true }).click();
+  await openLine(page, 'teas');
   const retry = page.getByRole('alert').filter({ hasText: 'reading choices' }).getByRole('button', { name: 'Try again' });
   await expect(retry).toBeVisible();
-  await expect(page.getByText('1. Spring green from a friend', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-host-tea]').getByText('1. Spring green from a friend')).toBeVisible();
   await retry.press('Enter');
-  await expect(page.getByLabel('To read before coming')).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'To read before coming' })).toBeVisible();
   await expect(retry).toHaveCount(0);
   expect(requests).toEqual(['GET', 'GET']);
   await noSideScroll(page);

@@ -2,7 +2,7 @@ import React from 'react';
 import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 import type { InvoicePayment } from '../../lib/api';
 import { rememberPayOrderToken, sameOriginPayUrl } from './payOrderHandoff';
-import { referenceFromPayUrl } from './paymentClaimDomain';
+import { pendingClaimCount, referenceFromPayUrl } from './paymentClaimDomain';
 
 /**
  * The payment block the worker attaches to every invoice-shaped response.
@@ -22,8 +22,10 @@ export type OrderPayment = InvoicePayment;
 export interface PayOrderActionProps {
   /** The `payment` object off the order. Null before an inquiry has been priced. */
   payment?: OrderPayment | null;
-  /** Order or invoice reference, shown beside the button so it can be quoted on a transfer. */
+  /** Quoted beside the button when the pay link carries no reference of its own. */
   reference?: string | null;
+  /** A confirmed reservation still has a deadline when the shop only offers PayPal. */
+  reservationDeadline?: string | null;
   /** Layout hook for the surface placing it. */
   className?: string;
   /**
@@ -56,11 +58,12 @@ function PayUntil({ deadlineMs, children }: { deadlineMs: number; children: Reac
  * an incoming bank transfer back to an order. A customer may need to read it,
  * and may need to type it into a banking app.
  */
-export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, className, trackingToken }) => {
+export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken }) => {
   const payUrl = sameOriginPayUrl(payment?.pay_url);
-  const deadline = payment?.payment_deadline;
+  const deadline = payment?.payment_deadline ?? reservationDeadline;
   const deadlineMs = deadline ? Date.parse(deadline) : NaN;
-  if (!payUrl) return null;
+  if (payment?.hold_expired) return null;
+  if (!payUrl && (!reservationDeadline || !Number.isFinite(deadlineMs) || !payment || payment.outstanding_usd <= 0)) return null;
   const recipient = payment?.recipient_name?.trim();
   const label = recipient ? `Pay ${recipient}` : 'Pay for this order';
   // Keyed on the reference the payment page will read out of its own address,
@@ -68,13 +71,16 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
   // number, and they are different strings. Keying on the wrong one would hand
   // a token to a page that then decides it belongs to a different order.
   const handoffReference = referenceFromPayUrl(payment?.pay_url);
+  // What the buyer types on a transfer is what the payment page prints, so
+  // the two screens never hand them two different references.
+  const transferReference = handoffReference || reference;
 
   const action = (
     <div
       data-testid="order-pay-action"
       className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className || ''}`.trim()}
     >
-      <a
+      {payUrl && <a
         href={payUrl}
         onClick={event => {
           // A background tab may deliver its timer after the next tap.
@@ -85,22 +91,22 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
           rememberPayOrderToken(handoffReference, trackingToken);
         }}
         data-testid="order-pay-link"
-        className="btn-primary btn-words"
+        // Once they have said they paid, paying again is no longer the page's main step.
+        className={`${pendingClaimCount(payment) > 0 ? 'btn-secondary' : 'btn-primary'} btn-words`}
       >
         {label}
-      </a>
-      {reference && (
-        <p className="text-ui-12 text-tea-text-sec min-w-0">
-          Quote{' '}
-          <span className="font-mono text-tea-text break-all">{reference}</span>{' '}
-          with your transfer so it can be matched to this order.
-        </p>
-      )}
+      </a>}
       {deadline && Number.isFinite(deadlineMs) && (
-        <p className="text-ui-12 text-tea-text-sec">
-          Pay by <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
+        <p className="text-ui-12 text-balance text-tea-text-sec">
+          {payUrl ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
             month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
           }).format(deadlineMs)}</time>.
+        </p>
+      )}
+      {payUrl && transferReference && (
+        <p className="text-ui-12 text-tea-text-sec min-w-0">
+          Transfer reference{' '}
+          <span className="inline-block max-w-full font-mono text-tea-text break-words">{transferReference}</span>
         </p>
       )}
     </div>

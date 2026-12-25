@@ -1,3 +1,4 @@
+import { holdsText } from '../textSearch';
 import { compassStateForSample } from '../curateSampleBridge';
 import { captureCurateSampleGuards, prepareCurateRecordedWrite, requireCurateManager, type CurateRecordedChange, type CurateGuard } from '../curateMutations';
 import { sha256Hex } from '../inquiryDomain';
@@ -334,8 +335,8 @@ const toolListArticles: ToolHandler = async (env, auth, args) => {
   if (status === 'active') where.push("a.status != 'archived'");
   else if (status !== 'all') { where.push('a.status = ?'); binds.push(status); }
   if (query) {
-    where.push('(lower(a.title) LIKE ? OR lower(a.slug) LIKE ? OR lower(COALESCE(a.subtitle, \'\')) LIKE ?)');
-    binds.push(`%${query}%`, `%${query}%`, `%${query}%`);
+    where.push(`(${holdsText('a.title')} OR ${holdsText('a.slug')} OR ${holdsText('a.subtitle')})`);
+    binds.push(query, query, query);
   }
 
   const rows = await env.DB.prepare(
@@ -919,8 +920,8 @@ const toolListSamples: ToolHandler = async (env, auth, args) => {
   if (setId) { where.push('set_id = ?'); binds.push(setId); }
   if (status) { where.push('status = ?'); binds.push(status); }
   if (query) {
-    where.push("(lower(name) LIKE ? OR lower(COALESCE(chinese_name, '')) LIKE ? OR lower(COALESCE(source_name, '')) LIKE ?)");
-    binds.push(`%${query}%`, `%${query}%`, `%${query}%`);
+    where.push(`(${holdsText('name')} OR ${holdsText('chinese_name')} OR ${holdsText('source_name')})`);
+    binds.push(query, query, query);
   }
 
   const rows = await env.DB.prepare(

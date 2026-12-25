@@ -153,7 +153,8 @@ describe('WisdomBrowser', () => {
     const reach = html.indexOf('data-testid="wisdom-reach"');
     expect(reach).toBeGreaterThan(html.indexOf('wisdom-column-row'));
     expect(reach).toBeLessThan(html.indexOf('data-testid="wisdom-rows"'));
-    expect(html.indexOf('Read only.')).toBeLessThan(html.indexOf('data-testid="wisdom-rows"'));
+    expect(html).toContain('This list is for reading.');
+    expect(html.indexOf('This list is for reading.')).toBeLessThan(html.indexOf('data-testid="wisdom-rows"'));
     // Every holding says where it is read, once.
     for (const holding of WISDOM_HOLDINGS) {
       expect(render(holding), holding.id).toContain(holding.reach.slice(0, 40));
@@ -374,7 +375,7 @@ describe('WisdomBrowser', () => {
     const regions = WISDOM_HOLDINGS.find(holding => holding.id === 'regions')!;
     const html = render(regions);
     expect(html).toContain('data-testid="wisdom-gap"');
-    expect(html).toContain('named by no cultivar, no variety and no product');
+    expect(html).toContain('not used by any cultivar, variety or tea of yours yet');
     // No holding is left without one now except those that genuinely have none.
     const silent = WISDOM_HOLDINGS.filter(holding => !holding.gap).map(holding => holding.id);
     expect(silent).toEqual(['producers', 'named-teas']);
@@ -421,7 +422,7 @@ describe('WisdomBrowser', () => {
       byHoldingTotal: new Map([['cultivars', 4]]),
     };
     const html = render(cultivars, { usage });
-    expect(html).toContain('4 of the 139 products in this account resolve through it today.');
+    expect(html).toContain('4 of your 139 products use it today.');
     // Silent until the products are actually loaded.
     expect(render(cultivars)).not.toContain('data-testid="wisdom-holding-usage"');
   });

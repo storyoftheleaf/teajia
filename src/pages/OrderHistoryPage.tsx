@@ -1,6 +1,7 @@
 import { PageTop } from '../components/shared/PageTop';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { refundProgress } from '../lib/orderTrackingDomain';
@@ -34,9 +35,11 @@ export default function OrderHistoryPage() {
     }
   }, [authed, navigate]);
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['me', 'orders'],
     queryFn: () => api.me.orders(),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: authed,
     ...REVOCABLE_QUERY,
   });
@@ -58,9 +61,8 @@ export default function OrderHistoryPage() {
       )}
 
       {isError && !isLoading && (
-        <div className="rounded border border-tea-border bg-tea-surface p-6 text-center">
-          <p className="text-ui-14 text-tea-text-sec">We couldn't load your orders right now. Please try again in a moment.</p>
-        </div>
+        <LoadFailed className="justify-center rounded border border-tea-border bg-tea-surface p-6 text-center"
+          sentence="We couldn’t load your orders just now." onRetry={() => void refetch()} />
       )}
 
       {!isLoading && !isError && orders.length === 0 && (
@@ -78,14 +80,17 @@ export default function OrderHistoryPage() {
             // Same derived stage the detail page reads, so a customer moving
             // between the two never sees the order described two ways.
             const journey = normalizeJourney(order.journey);
-            const offersPayment = offersOrderPayment(order.status, journey, order.payment);
+            const refundLabel = refundProgress(order, journey);
+            const estimate = order.quote_before_payment === true;
+            const amount = formatOrderAmount(order.total_amount_usd, order.currency, rates);
+            const offersPayment = !estimate && offersOrderPayment(order.status, journey, order.payment);
             return (
             <li key={order.id}>
               <button
                 type="button"
                 onClick={() => navigate(`/account/orders/${encodeURIComponent(order.id)}`)}
                 className="w-full min-h-tap border border-tea-border bg-tea-surface px-4 py-3 flex items-center justify-between gap-4 text-left hover:border-tea-gold/30 transition-colors"
-                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${formatOrderAmount(order.total_amount_usd, order.currency, rates)}`}
+                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${estimate ? 'Estimate ' : ''}${amount}`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -94,7 +99,7 @@ export default function OrderHistoryPage() {
                         filing. The row shows the customer's stage instead, and
                         shows nothing at all when there is no stage to show. */}
                     <OrderJourneyStatus journey={journey} variant="inline" />
-                    {refundProgress(order) && <span className="text-ui-12 text-tea-text-sec">{refundProgress(order)}</span>}
+                    {refundLabel && <span className="text-ui-12 text-tea-text-sec">{refundLabel}</span>}
                   </div>
                   <p className="text-ui-12 text-tea-text-sec mt-1">
                     {formatDate(order.created_at)}
@@ -105,7 +110,8 @@ export default function OrderHistoryPage() {
                 </div>
                 <div className="text-right flex items-center gap-2 shrink-0">
                   <p className="text-ui-14 text-tea-text font-medium">
-                    {formatOrderAmount(order.total_amount_usd, order.currency, rates)}
+                    {estimate && <span className="block text-ui-12 text-tea-text-sec">Estimate</span>}
+                    {amount}
                   </p>
                   <Icons.ChevronRight className="w-4 h-4 text-tea-text-sec" aria-hidden="true" />
                 </div>

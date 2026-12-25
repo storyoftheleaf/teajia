@@ -7,6 +7,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { wisdomDestinations } from './articleClaimUses';
+import { nameWordKind } from '../../wisdom/reference/nameWordKind';
 import { useWisdomPilotData } from './wisdomPilotData';
 
 export const ArticleWisdomLinks: React.FC<{ uses?: readonly { claim_id: string }[] | null }> = ({ uses }) => {
@@ -32,13 +33,11 @@ export const ArticleWisdomLinks: React.FC<{ uses?: readonly { claim_id: string }
   );
 };
 
-export default ArticleWisdomLinks;
-
 const DESTINATION_KIND: Array<[string, string]> = [
-  ['/wisdom/grade/', 'Leaf grade'],
   ['/wisdom/type/', 'Tea type'],
   ['/wisdom/family/', 'Tea family'],
   ['/wisdom/region/', 'Growing place'],
+  ['/wisdom/producer/', 'Producer'],
 ];
 
 /**
@@ -53,7 +52,9 @@ export function useArticleWisdomReferences(uses?: readonly { claim_id: string }[
       id: destination.pageId,
       name: destination.label,
       href: destination.href,
-      detail: DESTINATION_KIND.find(([prefix]) => destination.href.startsWith(prefix))?.[1] ?? 'Wisdom',
+      detail: destination.href.startsWith('/wisdom/grade/')
+        ? nameWordKind(destination.pageId)
+        : DESTINATION_KIND.find(([prefix]) => destination.href.startsWith(prefix))?.[1] ?? 'Wisdom',
     }));
   }, [data, uses]);
 }

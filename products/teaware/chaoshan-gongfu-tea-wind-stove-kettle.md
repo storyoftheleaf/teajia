@@ -6,8 +6,6 @@ material: "Stainless steel"
 teawareCategory: pot
 grams: 1
 stock: 1
-cost: "157.95 HKD"
-vendor: "HK Platform"
 ---
 
 The Chaoshan wind stove (风炉) is one of the essential tools of traditional Chaozhou gongfu tea.

@@ -24,6 +24,7 @@
 //
 // Guard: worker/tests/tea-space-pages.test.ts.
 
+import { readLetter, storedLetter, type LetterPart } from './spaceLetter';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
 
 export const SPACE_LINE_MAX = 160;
@@ -49,9 +50,12 @@ export type TeaSpacePage = TeaSpaceWords & {
   keeper_links: string[];
   /** What Teajia brought to this space; written and shown only on the site's own people's spaces. */
   teajia: string | null;
+  /** How Teajia set the space up, told as a letter (spaceLetter.ts); written by the site's own people. */
+  letter: LetterPart[];
 };
 export type TeaSpaceOwner = { name: string; slug: string };
-export type PublicTeaSpace = TeaSpacePage & { id: string; name: string; area: string | null; served_by: TeaSpaceOwner | null };
+/** `letter` rides only on a space's own page, and only when it has one. */
+export type PublicTeaSpace = Omit<TeaSpacePage, 'letter'> & { letter?: LetterPart[]; id: string; name: string; area: string | null; served_by: TeaSpaceOwner | null };
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string, status = 400): Refused => ({ refused: { status, code, error } });
@@ -95,7 +99,7 @@ function photosOf(value: unknown): string[] {
 
 type Row = {
   line: string | null; room: string | null; table_words: string | null; pour: string | null; before_words: string | null; photos: string | null;
-  keeper: string | null; keeper_links: string | null; teajia: string | null;
+  keeper: string | null; keeper_links: string | null; teajia: string | null; letter: string | null;
 };
 const pageOf = (row: Row | null | undefined): TeaSpacePage => ({
   line: clean(row?.line) || null,
@@ -107,8 +111,9 @@ const pageOf = (row: Row | null | undefined): TeaSpacePage => ({
   keeper: clean(row?.keeper) || null,
   keeper_links: photosOf(row?.keeper_links).map(keeperLink).filter((url): url is string => url !== null),
   teajia: clean(row?.teajia) || null,
+  letter: storedLetter(row?.letter),
 });
-const PAGE_COLUMNS = 'line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia';
+const PAGE_COLUMNS = 'line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia, letter';
 
 async function ownSpace(db: D1Database, accountId: string, placeId: string): Promise<boolean> {
   const row = await db.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1')
@@ -129,7 +134,7 @@ export function readSpacePageInput(
   body: Record<string, unknown> | null, accountId: string, current: TeaSpacePage, siteOwn = false,
 ): TeaSpacePage | Refused {
   const next: TeaSpacePage = { ...current };
-  if (body?.teajia !== undefined && !siteOwn) return refuse('tea_space_teajia', 'Only Teajia writes what Teajia brought.', 403);
+  if ((body?.teajia !== undefined || body?.letter !== undefined) && !siteOwn) return refuse('tea_space_teajia', 'Only Teajia writes what Teajia brought.', 403);
   const words: Array<[keyof TeaSpaceWords | 'keeper' | 'teajia', number]> = [
     ['line', SPACE_LINE_MAX], ['room', SPACE_ANSWER_MAX], ['table', SPACE_ANSWER_MAX], ['pour', SPACE_ANSWER_MAX], ['before', SPACE_BEFORE_MAX],
     ['keeper', SPACE_KEEPER_MAX], ['teajia', SPACE_ANSWER_MAX],
@@ -157,25 +162,31 @@ export function readSpacePageInput(
     if (links.some(url => url === null)) return refuse('tea_space_links', 'Each link starts with https://.');
     next.keeper_links = [...new Set(links as string[])];
   }
+  if (body?.letter !== undefined) {
+    const read = readLetter(body.letter, url => spacePhotoAllowed(url, accountId));
+    if ('error' in read) return refuse('tea_space_letter', read.error);
+    next.letter = read.letter;
+  }
   return next;
 }
 
 /** Save a space's page as given. */
 export async function saveSpacePage(db: D1Database, accountId: string, placeId: string, page: TeaSpacePage): Promise<TeaSpacePage> {
   await db.prepare(
-    `INSERT INTO tea_space_pages (place_id, account_id, line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    `INSERT INTO tea_space_pages (place_id, account_id, line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia, letter, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
      ON CONFLICT(place_id) DO UPDATE SET line = excluded.line, room = excluded.room, table_words = excluded.table_words,
        pour = excluded.pour, before_words = excluded.before_words, photos = excluded.photos, keeper = excluded.keeper, keeper_links = excluded.keeper_links,
-       teajia = excluded.teajia, updated_at = excluded.updated_at
+       teajia = excluded.teajia, letter = excluded.letter, updated_at = excluded.updated_at
      WHERE tea_space_pages.account_id = excluded.account_id`,
   ).bind(placeId, accountId, page.line, page.room, page.table, page.pour, page.before, JSON.stringify(page.photos),
-    page.keeper, JSON.stringify(page.keeper_links), page.teajia).run();
+    page.keeper, JSON.stringify(page.keeper_links), page.teajia,
+    page.letter.length ? JSON.stringify(page.letter) : null).run();
   return page;
 }
 
 const PUBLIC_SPACES_SQL = `
-  SELECT sl.id, sl.name, sl.area_hint, p.line, p.room, p.table_words, p.pour, p.before_words, p.photos, p.keeper, p.keeper_links, p.teajia,
+  SELECT sl.id, sl.name, sl.area_hint, p.line, p.room, p.table_words, p.pour, p.before_words, p.photos, p.keeper, p.keeper_links, p.teajia, p.letter,
          (SELECT u.platform_role FROM users u WHERE u.id = a.personal_inventory_user_id) AS owner_role,
          (SELECT c.display_name FROM contributors c WHERE c.user_id = a.personal_inventory_user_id
              AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} ORDER BY c.id LIMIT 1) AS host_name,
@@ -192,13 +203,15 @@ type PublicRow = Row & {
 function publicOf(row: PublicRow): PublicTeaSpace | null {
   const name = clean(row.name);
   if (!name) return null;
-  const page = pageOf(row);
+  const { letter, ...page } = pageOf(row);
+  const siteOwn = isSiteOwn(row.owner_role);
   return {
     id: String(row.id),
     name,
     area: clean(row.area_hint) || null,
     ...page,
-    teajia: isSiteOwn(row.owner_role) ? page.teajia : null,
+    teajia: siteOwn ? page.teajia : null,
+    ...(siteOwn && letter.length ? { letter } : {}),
     served_by: clean(row.host_name) && clean(row.host_slug) ? { name: clean(row.host_name), slug: clean(row.host_slug) } : null,
   };
 }
@@ -209,7 +222,7 @@ function publicOf(row: PublicRow): PublicTeaSpace | null {
  */
 export async function readShownSpaces(db: D1Database): Promise<PublicTeaSpace[]> {
   const rows = (await db.prepare(`${PUBLIC_SPACES_SQL} ORDER BY sl.name COLLATE NOCASE ASC, sl.id ASC`).all<PublicRow>()).results;
-  const spaces = rows.map(publicOf).filter((space): space is PublicTeaSpace => space !== null);
+  const spaces = rows.map(row => publicOf({ ...row, letter: null })).filter((space): space is PublicTeaSpace => space !== null);
   return [...spaces.filter(space => space.photos.length > 0), ...spaces.filter(space => space.photos.length === 0)];
 }
 

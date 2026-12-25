@@ -1,3 +1,7 @@
+import { privateLinkJson } from './privateJson';
+import { toHex } from './secretText';
+import { sha256Hex } from './inquiryDomain';
+
 interface PrivateSitEnv {
   DB: D1Database;
 }
@@ -16,15 +20,8 @@ type PrivateSitRow = {
   invite_pending: number;
 };
 
-function privateJson(data: unknown, status = 200): Response {
-  return Response.json(data, {
-    status,
-    headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' },
-  });
-}
-
 function missingSit(): Response {
-  return privateJson({ error: 'This private sit is unavailable.' }, 404);
+  return privateLinkJson({ error: 'This private sit is unavailable.' }, 404);
 }
 
 async function readObject(request: Request): Promise<Record<string, unknown> | null> {
@@ -50,14 +47,6 @@ function dateOnly(value: unknown): string | null {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(value);
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value ? value : null;
-}
-
-const toHex = (bytes: Uint8Array): string =>
-  Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-
-async function hashInvite(token: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-  return toHex(new Uint8Array(digest));
 }
 
 export function memberPrivateSitAccessPredicate(viewer: string) {
@@ -97,7 +86,7 @@ function asMemberSit(row: PrivateSitRow, userId: string) {
 async function listSits(db: D1Database, userId: string): Promise<Response> {
   const { results } = await db.prepare(`${visibleSits} ORDER BY sit.sit_date DESC, sit.created_at DESC, sit.id DESC`)
     .bind(userId).all<PrivateSitRow>();
-  return privateJson({ sits: results.map(row => asMemberSit(row, userId)) });
+  return privateLinkJson({ sits: results.map(row => asMemberSit(row, userId)) });
 }
 
 async function getSit(db: D1Database, userId: string, id: string) {
@@ -106,7 +95,7 @@ async function getSit(db: D1Database, userId: string, id: string) {
 
 async function createSit(request: Request, db: D1Database, userId: string): Promise<Response> {
   const body = await readObject(request);
-  if (!body) return privateJson({ error: 'Enter valid sit details.' }, 400);
+  if (!body) return privateLinkJson({ error: 'Enter valid sit details.' }, 400);
   const details = optionalDetails(body);
   const date = dateOnly(body.date);
   const requestId = body.requestId === undefined ? crypto.randomUUID() : optionalText(body.requestId, 64);
@@ -115,7 +104,7 @@ async function createSit(request: Request, db: D1Database, userId: string): Prom
   const teaId = optionalText(snapshot?.id, 180);
   const teaName = optionalText(snapshot?.name, 200);
   if (!details || !date || !requestId || (tea != null && (!teaName || teaId === undefined))) {
-    return privateJson({ error: 'Enter valid sit details.' }, 400);
+    return privateLinkJson({ error: 'Enter valid sit details.' }, 400);
   }
   // The supplied name is a snapshot. The reference is opaque here, so a sit cannot look up private teas.
   await db.prepare(`
@@ -125,14 +114,14 @@ async function createSit(request: Request, db: D1Database, userId: string): Prom
   `).bind(crypto.randomUUID(), userId, requestId, date, details.title, details.description, teaId, teaName).run();
   const row = await db.prepare('SELECT id FROM member_private_sits WHERE owner_user_id = ? AND request_id = ?')
     .bind(userId, requestId).first<{ id: string }>();
-  return row ? privateJson({ id: row.id }, 201) : missingSit();
+  return row ? privateLinkJson({ id: row.id }, 201) : missingSit();
 }
 
 async function acceptInvite(request: Request, db: D1Database, userId: string): Promise<Response> {
   const body = await readObject(request);
   const token = body?.token;
   if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return missingSit();
-  const hash = await hashInvite(token);
+  const hash = await sha256Hex(token);
   const now = Math.floor(Date.now() / 1000);
   await db.prepare(`
     UPDATE member_private_sit_invites AS invite SET accepted_by_user_id = ?1
@@ -146,7 +135,7 @@ async function acceptInvite(request: Request, db: D1Database, userId: string): P
   `).bind(userId, hash, now).run();
   const joined = await db.prepare(`SELECT sit_id FROM member_private_sit_invites
     WHERE token_hash = ? AND accepted_by_user_id = ?`).bind(hash, userId).first<{ sit_id: string }>();
-  return joined ? privateJson({ id: joined.sit_id }) : missingSit();
+  return joined ? privateLinkJson({ id: joined.sit_id }) : missingSit();
 }
 
 async function changeInvite(request: Request, db: D1Database, sitId: string): Promise<Response> {
@@ -155,30 +144,30 @@ async function changeInvite(request: Request, db: D1Database, sitId: string): Pr
     WHERE sit_id = ? AND accepted_by_user_id IS NULL AND revoked_at IS NULL`).bind(now, sitId);
   if (request.method === 'DELETE') {
     await revoke.run();
-    return privateJson({ revoked: true });
+    return privateLinkJson({ revoked: true });
   }
   const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
-  const hash = await hashInvite(token);
+  const hash = await sha256Hex(token);
   const expiresAt = now + 7 * 24 * 60 * 60;
   await db.batch([
     revoke,
     db.prepare('INSERT INTO member_private_sit_invites (token_hash, sit_id, expires_at) VALUES (?, ?, ?)')
       .bind(hash, sitId, expiresAt),
   ]);
-  return privateJson({ token }, 201);
+  return privateLinkJson({ token }, 201);
 }
 
 async function saveNote(request: Request, db: D1Database, userId: string, sitId: string): Promise<Response> {
   const body = await readObject(request);
   const note = optionalText(body?.note, 2000);
-  if (!body || !('note' in body) || note === undefined) return privateJson({ error: 'Enter a valid note.' }, 400);
+  if (!body || !('note' in body) || note === undefined) return privateLinkJson({ error: 'Enter a valid note.' }, 400);
   if (note === null) {
     await db.prepare('DELETE FROM member_private_sit_notes WHERE sit_id = ? AND user_id = ?').bind(sitId, userId).run();
   } else {
     await db.prepare(`INSERT INTO member_private_sit_notes (sit_id, user_id, note) VALUES (?, ?, ?)
       ON CONFLICT(sit_id, user_id) DO UPDATE SET note = excluded.note`).bind(sitId, userId, note).run();
   }
-  return privateJson({ note });
+  return privateLinkJson({ note });
 }
 
 export function createMemberPrivateSitsHandler<E extends PrivateSitEnv>(authenticate: Authenticate<E>) {
@@ -186,7 +175,7 @@ export function createMemberPrivateSitsHandler<E extends PrivateSitEnv>(authenti
     const identity = await authenticate(request, env);
     if ('error' in identity) return identity.error;
     const { userId } = identity;
-    if (userId === 'env-admin') return privateJson({ error: 'Sign in to your personal account.' }, 401);
+    if (userId === 'env-admin') return privateLinkJson({ error: 'Sign in to your personal account.' }, 401);
     const { DB: db } = env;
     const path = new URL(request.url).pathname;
     const { id } = params;
@@ -197,14 +186,14 @@ export function createMemberPrivateSitsHandler<E extends PrivateSitEnv>(authenti
     }
     const row = await getSit(db, userId, id);
     if (!row) return missingSit();
-    if (request.method === 'GET') return privateJson(asMemberSit(row, userId));
+    if (request.method === 'GET') return privateLinkJson(asMemberSit(row, userId));
     if (path.endsWith('/note')) return saveNote(request, db, userId, id);
     if (row.owner_user_id !== userId) return missingSit();
     if (path.endsWith('/invite')) return changeInvite(request, db, id);
     const body = await readObject(request);
     const details = body && optionalDetails(body);
     const teaName = optionalText(body?.teaName, 200);
-    if (!details || teaName === undefined) return privateJson({ error: 'Enter valid sit details.' }, 400);
+    if (!details || teaName === undefined) return privateLinkJson({ error: 'Enter valid sit details.' }, 400);
     const updated = await db.prepare(`
       UPDATE member_private_sits SET title = ?, description = ?, tea_name = COALESCE(tea_name, ?)
       WHERE id = ? AND owner_user_id = ?
@@ -212,6 +201,6 @@ export function createMemberPrivateSitsHandler<E extends PrivateSitEnv>(authenti
     `).bind(details.title, details.description, teaName, id, userId)
       .first<{ tea_id: string | null; tea_name: string | null }>();
     if (!updated) return missingSit();
-    return privateJson({ ...details, tea: updated.tea_name ? { id: updated.tea_id, name: updated.tea_name } : null });
+    return privateLinkJson({ ...details, tea: updated.tea_name ? { id: updated.tea_id, name: updated.tea_name } : null });
   };
 }

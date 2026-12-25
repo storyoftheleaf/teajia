@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The tea was made in 2015, eleven years ago. Yunnan white is [kept like Fujian white](yunnan-white:ageing), and some people keep it for years. There is no agreed view yet of how long it should be kept or how it compares with aged white tea from Fujian."
+        "text": "The tea was made in 2015, {age 2015} years ago. Yunnan white is [kept like Fujian white](yunnan-white:ageing), and some people keep it for years. There is no agreed view yet of how long it should be kept or how it compares with aged white tea from Fujian."
       }
     ],
     "notice": {

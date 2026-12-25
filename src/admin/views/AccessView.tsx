@@ -1,6 +1,7 @@
 import { PageTop } from '../../components/shared/PageTop';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
+import { useStepParam } from '../../hooks/useStepParam';
 import { api, getTokenClaims } from '../../lib/api';
 import { useAppStore, selectIsOwnerTier } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -345,7 +346,10 @@ export const AccessView: React.FC = () => {
   const [members, setMembers] = useState<AccountMember[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<AccountMember | null>(null);
-  const [adding, setAdding] = useState(false);
+  // A step, so Your Table's Invite opens it and Back closes it.
+  const [addParam, setAddParam] = useStepParam('add');
+  const adding = addParam === '1';
+  const setAdding = (open: boolean) => setAddParam(open ? '1' : null);
   const [addEmail, setAddEmail] = useState('');
   const [addPreset, setAddPreset] = useState<AccessPresetId>('sales');
   const [addBusy, setAddBusy] = useState(false);
@@ -549,7 +553,7 @@ export const AccessView: React.FC = () => {
 
       {/* Add member */}
       {isOwnerTier && (
-        <div className="mt-12">
+        <div className="mt-8">
           {!adding ? (
             <button
               type="button"

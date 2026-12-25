@@ -31,7 +31,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "[Li Shan](li-shan:where-it-is), Pear Mountain, is a high mountain area in the middle of Taiwan on the Central Cross-Island Highway, in Heping District of Taichung, and its gardens are the highest on the island, at roughly 1,800 to 2,500 metres. People [value it for cold](li-shan:why-people-value-it): the nights are cool, mist and cloud sit on the slopes, the sun reaches the leaf for only short spells, and frost or snow can come in winter, so the leaf grows slowly and the cold allows only a few harvests a year on steep, hard ground. The orchards came first, since [pear, peach and apple trees](li-shan:history) were planted after the highway opened, and tea went in among them in the last decades of the twentieth century. By the 1990s Li Shan counted as one of Taiwan’s main high mountain tea names."
+        "text": "[Li Shan](li-shan:where-it-is), Pear Mountain, is a high mountain area in the middle of Taiwan on the Central Cross-Island Highway, in Heping District of Taichung, and its gardens are among the highest on the island, at roughly 1,800 to 2,500 metres. People [value it for cold](li-shan:why-people-value-it): the nights are cool, mist and cloud sit on the slopes, the sun reaches the leaf for only short spells, and frost or snow can come in winter, so the leaf grows slowly and the cold allows only a few harvests a year on steep, hard ground. The orchards came first, since [pear, peach and apple trees](li-shan:history) were planted after the highway opened, and tea went in among them in the last decades of the twentieth century. By the 1990s Li Shan counted as one of Taiwan’s main high mountain tea names."
       },
       {
         "layer": "type",
@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At seven years old, this tea sits at the start of Taiwan’s tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old, and those who give a figure put it between ten and thirty. An oolong kept this way goes on changing slowly with the years."
+        "text": "At {age 2019} years old, this tea has set out on Taiwan’s tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old, and those who give a figure put it between ten and thirty. An oolong kept this way goes on changing slowly with the years."
       }
     ],
     "notice": {
@@ -71,7 +71,7 @@
     },
     {
       "claimId": "li-shan:where-it-is",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "li-shan:why-people-value-it",
@@ -87,7 +87,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:common-impressions",

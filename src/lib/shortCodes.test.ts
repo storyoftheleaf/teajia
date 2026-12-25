@@ -18,7 +18,7 @@ describe('short codes', () => {
   });
 
   it('leaves ordinary searches alone', () => {
-    for (const text of ['yiwu', 'Huang Wei', '2019', 'T12', '']) expect(parseShortCode(text)).toBeNull();
+    for (const text of ['yiwu', 'Hazel Wen', '2019', 'T12', '']) expect(parseShortCode(text)).toBeNull();
   });
 
   it('matches a vendor alone or one tea', () => {

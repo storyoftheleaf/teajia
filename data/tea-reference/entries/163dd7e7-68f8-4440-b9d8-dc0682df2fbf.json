@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "An [oolong](oolong:definition) from China, made in 2012 and now fourteen years old. Only oolong that was well made and well roasted is [kept to age](oolong:ageing). The lighter, green style teas are meant to be drunk young. Damp is the risk over that many years: leaf that was not dried enough takes up moisture, so oolong kept this long is usually roasted again at low heat from time to time. That is skilled work, and each round can cost the tea a little. The trade has no agreed age at which an oolong counts as aged."
+        "text": "An [oolong](oolong:definition) from China, made in 2012 and now {age 2012} years old. Only oolong that was well made and well roasted is [kept to age](oolong:ageing). The lighter, green style teas are meant to be drunk young. Damp is the risk over that many years: leaf that was not dried enough takes up moisture, so oolong kept this long is usually roasted again at low heat from time to time. That is skilled work, and each round can cost the tea a little. The trade has no agreed age at which an oolong counts as aged."
       },
       {
         "layer": "type",
@@ -45,7 +45,7 @@
     },
     {
       "claimId": "oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "oolong:making",
@@ -53,7 +53,7 @@
     },
     {
       "claimId": "oolong:oxidation-and-roast",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "oolong:notice-aged",

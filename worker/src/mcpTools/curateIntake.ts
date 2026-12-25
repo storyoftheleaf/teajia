@@ -1,3 +1,5 @@
+import { holdsText } from '../textSearch';
+import { ID_LIST, idList } from '../idList';
 import { parseShortCode, teaShortCode } from '../../../src/lib/shortCodes';
 import { ROUTE_QUOTES_SCHEMA, CONTACT_PEOPLE_SCHEMA, ADDRESSES_SCHEMA, CONTACTS_SCHEMA } from './curateSchemas';
 import { prepareCurateRecordedWrite, requireCurateManager, previewCurateMutation, confirmCurateMutation, readCurateHistory } from '../curateMutations';
@@ -761,10 +763,10 @@ const toolFind: ToolHandler = async (env, auth, args) => {
   const limit = Math.min(Math.max(Number(args?.limit) || 20, 1), 50);
   // "V1T12" is vendor V1's twelfth tea, "V1" the vendor (Adrian, 2026-11-27).
   const code = q && manager ? parseShortCode(q) : null;
-  const like = q && !code ? `%${q.toLowerCase()}%` : null;
+  const like = q && !code ? q : null;
   const teaFilter = code
     ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ` AND vendor_tea_number = ? AND COALESCE(category, 'tea') ${code.kind === 'O' ? "= 'teaware'" : "<> 'teaware'"}` : ''}`
-    : like ? 'AND (LOWER(COALESCE(name, \'\')) LIKE ? OR LOWER(COALESCE(chinese_name, \'\')) LIKE ? OR LOWER(COALESCE(vendor_name, \'\')) LIKE ?)' : '';
+    : like ? `AND (${holdsText('name')} OR ${holdsText('chinese_name')} OR ${holdsText('vendor_name')})` : '';
   const teaBinds = code ? [code.vendor, ...(code.tea != null ? [code.tea] : [])] : like ? [like, like, like] : [];
   const teas = await env.DB.prepare(
     `SELECT *, ${TEA_VENDOR_CODE} AS vendor_code FROM tea_compass_entries WHERE account_id = ? AND ${ACTIVE_TEAS} ${manager ? '' : 'AND user_id = ?'}
@@ -772,7 +774,7 @@ const toolFind: ToolHandler = async (env, auth, args) => {
      ORDER BY updated_at DESC LIMIT ?`
   ).bind(auth.accountId, ...(manager ? [] : [auth.userId]), ...teaBinds, limit).all<EntryRow>();
   const vendorFilter = code ? `AND ${VENDOR_CODES_MATCH}`
-    : like ? 'AND (LOWER(name) LIKE ? OR LOWER(COALESCE(company, \'\')) LIKE ?)' : '';
+    : like ? `AND (${holdsText('name')} OR ${holdsText('company')})` : '';
   const vendors = await env.DB.prepare(
     `SELECT ${VENDOR_COLUMNS}, ${VENDOR_CODE} AS vendor_code FROM customers WHERE account_id = ? AND deleted_at IS NULL AND archived_at IS NULL AND merged_into_id IS NULL
        AND (tags LIKE '%vendor%' OR type IN ('vendor', 'supplier'))
@@ -1252,8 +1254,8 @@ const toolPickSuggestions: ToolHandler = async (env, auth, args) => {
   const as = args?.as === 'considering' ? 'considering' : 'sample';
   const ids = [...pick, ...drop];
   const rows = await env.DB.prepare(
-    `SELECT * FROM curate_suggestions WHERE account_id = ? AND state = 'waiting' AND id IN (${ids.map(() => '?').join(', ')})`
-  ).bind(auth.accountId, ...ids).all<Record<string, any>>();
+    `SELECT * FROM curate_suggestions WHERE account_id = ? AND state = 'waiting' AND id IN ${ID_LIST}`
+  ).bind(auth.accountId, idList(ids)).all<Record<string, any>>();
   const found = new Map((rows.results ?? []).map(r => [r.id, r]));
   const missing = ids.filter(id => !found.has(id));
   if (missing.length) throw new Error(`Not waiting (already picked, dropped, or not this shop's): ${missing.join(', ')}`);
@@ -1350,8 +1352,8 @@ export async function markTodoOpen(env: ToolEnv, auth: Pick<ToolAuth, 'accountId
 async function commitPick(env: ToolEnv, auth: ToolAuth, t: PickTicket) {
   const ids = [...t.pick, ...t.drop];
   const rows = await env.DB.prepare(
-    `SELECT * FROM curate_suggestions WHERE account_id = ? AND state = 'waiting' AND id IN (${ids.map(() => '?').join(', ')})`
-  ).bind(auth.accountId, ...ids).all<Record<string, any>>();
+    `SELECT * FROM curate_suggestions WHERE account_id = ? AND state = 'waiting' AND id IN ${ID_LIST}`
+  ).bind(auth.accountId, idList(ids)).all<Record<string, any>>();
   const found = new Map((rows.results ?? []).map(r => [r.id, r]));
   const vendorIds = new Map<string, { id: string; name: string }>();
   const created: Array<{ suggestion_id: string; tea_id: string; name: string }> = [];
@@ -1405,8 +1407,8 @@ async function commitPick(env: ToolEnv, auth: ToolAuth, t: PickTicket) {
   if (t.drop.length) {
     await env.DB.prepare(
       `UPDATE curate_suggestions SET state = 'dropped', decided_at = datetime('now')
-        WHERE account_id = ? AND state = 'waiting' AND id IN (${t.drop.map(() => '?').join(', ')})`
-    ).bind(auth.accountId, ...t.drop).run();
+        WHERE account_id = ? AND state = 'waiting' AND id IN ${ID_LIST}`
+    ).bind(auth.accountId, idList(t.drop)).run();
   }
   return { committed: true, in_curate: created, dropped: t.drop.length, skipped, as: t.as };
 }
@@ -1477,8 +1479,8 @@ const toolTodo: ToolHandler = async (env, auth, args) => {
 
 // ── Definitions ───────────────────────────────────────────────────────────────
 
-const AGENT_PROP = { type: 'string', description: 'Who is calling, in one word: GrokBot, Hermes, ChatGPT, Claude. Shown to Adrian beside what you wrote.' };
-const CONFIRM_PROP = { type: 'string', description: 'The confirmation_token from the preview. Send it only after Adrian said yes to the read-back.' };
+export const AGENT_PROP = { type: 'string', description: 'Who is calling, in one word: GrokBot, Hermes, ChatGPT, Claude. Shown to Adrian beside what you wrote.' };
+export const CONFIRM_PROP = { type: 'string', description: 'The confirmation_token from the preview. Send it only after Adrian said yes to the read-back.' };
 const PRICE_PROP = {
   type: 'object',
   description: 'The price exactly as the vendor quoted it. Omit entirely if no price was given; never guess a currency.',
@@ -1634,9 +1636,9 @@ const defs: ToolDefinition[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Vendor name in English (romanised, e.g. Xi Wu Tang). Matches an existing vendor by name, or adds a new one. With vendor_id, renames. Chinese characters go in chinese_name, never here.' },
+        name: { type: 'string', description: 'Vendor name in English (romanised, e.g. Mu Yun Tang). Matches an existing vendor by name, or adds a new one. With vendor_id, renames. Chinese characters go in chinese_name, never here.' },
         vendor_id: { type: 'string', description: 'The vendor id from curate_find, to change an existing vendor.' },
-        chinese_name: { type: ['string', 'null'], description: 'Original Chinese vendor name, e.g. 惜物堂. Shown only as a secondary line.' },
+        chinese_name: { type: ['string', 'null'], description: 'Original Chinese vendor name, e.g. 沐云堂. Shown only as a secondary line.' },
         company: { type: ['string', 'null'] }, wechat: { type: ['string', 'null'] }, whatsapp: { type: ['string', 'null'] }, phone: { type: ['string', 'null'] },
         vendor_code: { type: ['string', 'null'] },
         contact_people: CONTACT_PEOPLE_SCHEMA,

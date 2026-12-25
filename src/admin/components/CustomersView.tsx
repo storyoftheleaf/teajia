@@ -13,29 +13,13 @@ import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../..
 import { Customer, CustomerTag, ContactType, ContactChannel, ContactEntry, ContactRelationshipKind, Product, Invoice } from '../types';
 import { useSampleStore } from '../../samples/sampleStore';
 import { SAMPLE_STATUS_CONFIG } from '../../samples/types';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import { ConfirmModal } from './ConfirmModal';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import { StockPickDialog } from './StockPickDialog';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
-
-/** Canonical status pill, see DesignSystemShowcase §8 */
-const StatusPill: React.FC<{ variant?: StatusPillVariant; className?: string; children: React.ReactNode }> = ({
-  variant = 'draft',
-  className = '',
-  children,
-}) => (
-  <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[variant]} ${className}`}>{children}</span>
-);
-
-/** Two-letter initials for the identity-card avatar */
-function customerInitials(name: string | undefined): string {
-  if (!name) return '·';
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '·';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
+import { StatusPill } from './StatusPill';
+import { initialsOf } from '../../lib/initials';
 
 /** Map a CustomerTag to a canonical StatusPill variant */
 function tagVariant(tag: CustomerTag | string): StatusPillVariant {
@@ -156,7 +140,7 @@ const relationshipLabel = (kind: ContactRelationshipKind) =>
 
 // ── Table column definitions ──
 const CUSTOMER_COLUMN_DEFS = [
-  { key: 'name',    label: 'Contact', defaultWidth: 'w-[22%]', alwaysVisible: true },
+  { key: 'name',    label: 'Name', defaultWidth: 'w-[22%]', alwaysVisible: true },
   { key: 'company', label: 'Company',  defaultWidth: 'w-[16%]' },
   { key: 'country', label: 'Country',  defaultWidth: 'w-[11%]' },
   { key: 'tags',    label: 'Tags',     defaultWidth: 'w-[15%]' },
@@ -673,7 +657,7 @@ export const CustomerDetail = ({
           {/* Identity card */}
           <div className="bg-tea-surface border border-tea-border rounded-xl p-5 flex items-start gap-4">
             <div className="w-12 h-12 rounded-full bg-tea-elevated text-tea-text-sec font-display text-ui-15 flex items-center justify-center flex-shrink-0">
-              {customerInitials(customer.name)}
+              {initialsOf(customer.name)}
             </div>
             <div className="min-w-0 flex-1">
               <h3 className="h3 text-tea-text truncate">{customer.name}</h3>

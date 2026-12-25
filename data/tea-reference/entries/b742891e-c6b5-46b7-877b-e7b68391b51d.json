@@ -42,7 +42,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1920, this tea is now one hundred and six years old. Lapsang has [no recognised tradition](lapsang:ageing) of long ageing, and the trade describes no category of decades old red tea, so a lot this old sits outside any of its usual bands. It comes from the long stretch when Tongmu's smoked tea was made for buyers abroad, after [Dutch and then British trade](lapsang:history) had carried it to Europe under names such as Bohea and Souchong."
+        "text": "Made in 1920, this tea is now {age 1920} years old. Lapsang has [no recognised tradition](lapsang:ageing) of long ageing, and the trade describes no category of decades old red tea, so a lot this old sits outside any of its usual bands. It comes from the long stretch when Tongmu's smoked tea was made for buyers abroad, after [Dutch and then British trade](lapsang:history) had carried it to Europe under names such as Bohea and Souchong."
       }
     ],
     "notice": {

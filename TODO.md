@@ -20,11 +20,12 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] Print one sheet of tea tags on the shop printer and scan five tags with an iPhone and an Android phone; then say whether a merged vendor's V number may be handed out again (retire it, keep a record of retired codes so old tags follow their tea, or reprint after a merge). _(band: you-required)_ _(effort: quick)_ [Tea tags system, section 6](/mnt/project-files/ux-upgrade/tea-tags/system.md)
 - [ ] Confirm the three placeholder lines for the email box: on joining "Teajia and the hosts I choose may email me about teas and tables.", in settings "Teajia may email me about new teas and tables." and "Hosts who may email me" (the order line is Adrian's). _(band: you-required)_ _(effort: quick)_ [The words](src/lib/emailConsent.ts)
 
-- [ ] Resume shipping routes from the pick-up list: ask the post office about EMS for tea, three test parcels from Bali (US, UK, EU), fill the grid's empty squares, then a checkout shipping price on Adrian's yes. _(band: you-required)_ _(effort: moderate)_ [Pick up here](todo/plans/shipping-routes.md)
+- [ ] Confirm a packed US sale from Bali with Pos Ekspor, including food paperwork, the minimum charge and any fees on arrival, before the first parcel. _(band: you-required)_ _(effort: moderate)_ [Pick up here](todo/plans/shipping-routes.md)
 - [ ] Build gatherings with several hosts: the pour invite (card stack, Adrian picked look A 2026-12-13), Your place on Your Table, selling through the pourer's own account. Timing on a gathering is built. _(band: agent-runnable)_ _(effort: large)_ [Plan](todo/plans/pour-invite-and-your-place.md)
 
 ## Requests with a trigger
 
+- [ ] When Adrian says to launch, turn on being found on Google and by AI: one switch, a live check, then the site maps handed to Google and Bing. _(band: you-required)_ _(effort: quick)_ [Turning it on](docs/claude/search.md#turning-it-on-when-adrian-says-so)
 - [ ] When any email other than an order email is built (Teajia letters or a host writing to guests), it sends only to people `mayEmailAboutTea` allows, for Teajia or for that host. _(band: agent-runnable)_ _(effort: quick)_ [Email answers](worker/src/emailConsent.ts)
 
 - [ ] When tea tags are picked on one device and printed on another, move Tags to print to the account (a new `curate_tag_list` table: account, tea, count; no rows rewritten) in place of the device copy in `src/components/curate/teaTagList.ts`. _(band: agent-runnable)_ _(effort: moderate)_
@@ -44,11 +45,9 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] When Adrian asks for a Running low group in Curate's Waiting, build it on one rule that also feeds Today's low-stock line, and ask him first. _(band: you-required)_ _(effort: moderate)_
 
 ## New observations
+- [ ] A few tea entries call a tea young or early (seven An Cha, red and oolong lots from 2022 to 2025, and the 2023 raw pu'er cake a488b5ae): their age counts itself, but re-read the words "young", "early" and "beginning" on each by 2029. _(band: agent-runnable)_ _(effort: quick)_
 
-- [ ] Build the two pages the client proposals wait for, in the look Adrian picks: the Intaaya project page (the building credited to Pablo Luna Studio) and `/proposal/:token`, kept out of search and off the menus. Until that page exists `share_space_proposal` must not go live, since its link would open nothing. _(band: agent-runnable)_ _(effort: moderate)_
 - [ ] The client quotes in `src/data/adviseTestimonials.ts` and the results in `src/data/adviseProjects.ts` have no source; the first quote shows on /advise. Keep only what Adrian says is real. _(band: you-required)_ _(effort: quick)_
-
-- [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
 
@@ -65,7 +64,7 @@ Each has its own board: [Home page, link by link](https://claude.ai/artifact/Nrh
 
 ### Walking an invoice as a newcomer (2026-11-28, sandbox, phone and desktop)
 
-- [ ] A second person who joins from the same invoice link (a partner, a friend it was forwarded to) gets their tea saved but the invoice is silently not kept, because the first keeper wins and the refusal is swallowed. Decide whether they should see a line saying it is already with someone. _(band: you-required)_ _(effort: quick)_
+- [x] Show “This invoice wasn’t added to your account.” on a forwarded invoice when the save is refused. Keep the tea saved separately and never name the first keeper. _(band: you-required)_ _(effort: quick)_
 - [ ] Google's consent screen for sign-in returns to `teajia-api.lightcodes.workers.dev`; check what name and domain Google shows a newcomer there, and whether the consent screen names Teajia. _(band: you-required)_ _(effort: quick)_
 - [ ] A contributor whose page tier is `family` has no pay sheet (`familyPageAllowsPay` allows only none or `master`), so an invoice sent with their name on it opens to "Payment page unavailable". Confirm that is intended before any family member sends an invoice. _(band: you-required)_ _(effort: quick)_
 

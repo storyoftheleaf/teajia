@@ -192,6 +192,71 @@ const markWhoCame = writeTool({
   result: () => ({ ok: true }),
 });
 
+// The evening after, in one go: who came, what was poured, and a word for them.
+const prepareTableThanks = writeTool({
+  name: 'prepare_table_thanks', scope: 'sales:write', available: hosting,
+  description: 'After your table has ended, save in one step who came, the teas you poured and a few words for your guests, from what the host says. Pass names and teas as said: guests already on the table are matched, new ones are added, and each tea is matched to the shop or the host\'s Tea Chest. The preview lists what to check with the host. The table is then finished. Nothing is sent and no link is opened.',
+  properties: {
+    table_id: tableId,
+    came: { type: 'array', items: { type: 'object', properties: { name: string, phone: string }, required: ['name'] } },
+    teas: {
+      type: 'array',
+      description: 'Teas as said. Give product_id to choose one of the teas offered in the preview, or as_typed to keep the name as it is.',
+      items: { type: 'object', properties: { name: string, product_id: string, as_typed: { type: 'boolean' } }, required: ['name'] },
+    },
+    words: { type: 'string', description: 'The host\'s own words to the guests. Never write them for the host.' },
+  },
+  required: ['table_id'],
+  plan: async (env, auth, args) => {
+    const table = await ownTable(env, auth, args.table_id);
+    if (isRefusal(table)) return table;
+    const path = `/api/me/tables/${seg(args.table_id)}/thanks`;
+    const said = { came: args.came ?? [], teas: args.teas ?? [], words: args.words };
+    const read = await run(env, auth, { method: 'POST', path: `${path}/plan`, body: said });
+    if (!read.ok) return refusalOf(read, 'table_not_found');
+    const plan = read.body;
+    // What was read over is what is saved: each tea is pinned to the one shown.
+    const teas = plan.teas.filter((tea: Body) => !tea.already)
+      .map((tea: Body) => ({ name: tea.said, ...(tea.product_id ? { product_id: tea.product_id } : { as_typed: true }) }));
+    return {
+      step: { method: 'PUT', path, body: { ...said, teas } },
+      preview: {
+        table_id: text(args.table_id), title: tableTitle(table), came: plan.guests, did_not_come: plan.absent,
+        teas: plan.teas.map((tea: Body) => ({ said: tea.said, saved_as: tea.name, from: tea.source, already_on_the_table: tea.already })),
+        words: plan.words, check_with_host: plan.check,
+        effect: `Save who came, the teas and the words, and finish the table.${plan.recap_public && plan.words_changed ? ' The words also show on the table\'s public page, which is already published.' : ''} Nothing is sent.`,
+      },
+    };
+  },
+  result: body => ({ table_page: body.page, note: 'Nothing was sent and no link is open. When the host has read the page over and says yes, open_table_thanks opens one link for the whole table.' }),
+});
+
+// The host's yes: one link for the whole table, or taking it back.
+const openTableThanks = writeTool({
+  name: 'open_table_thanks', scope: 'sales:write', available: hosting,
+  description: 'Open the one thank-you link for everyone at your finished table, or close it again with open: false. Anyone with the link sees the title, your words, the teas and the photographs; never who came. Only on the host\'s own yes, after they have read the page over. Nothing is sent: the host sends the link.',
+  properties: { table_id: tableId, open: { type: 'boolean' } },
+  required: ['table_id', 'open'],
+  plan: async (env, auth, args) => {
+    if (typeof args.open !== 'boolean') return { error: 'validation_failed', message: 'Say open: true or open: false.' };
+    const table = await ownTable(env, auth, args.table_id);
+    if (isRefusal(table)) return table;
+    const path = `/api/me/tables/${seg(args.table_id)}/thanks`;
+    const read = await run(env, auth, { method: 'GET', path });
+    if (!read.ok) return refusalOf(read, 'table_not_found');
+    const page = read.body.page ?? {};
+    return {
+      step: { method: 'PUT', path: `${path}/open`, body: { open: args.open } },
+      preview: {
+        table_id: text(args.table_id), title: tableTitle(table), words: page.note ?? null,
+        teas: (page.teas ?? []).map((tea: Body) => tea.name), photographs: (page.photos ?? []).length,
+        effect: args.open ? 'Open the link. Anyone it is sent to can open the page. Nothing is sent.' : 'Close the link. It opens nothing until you open it again.',
+      },
+    };
+  },
+  result: body => ({ open: body.open === true, link: body.link ?? null, note: 'Nothing was sent. The host sends the link to their guests.' }),
+});
+
 const guestThanksLink = writeTool({
   name: 'get_guest_thanks_link', scope: 'sales:write', available: hosting,
   description: 'Make the thank-you link for a guest who came to your table, to send them yourself. Nothing is sent by Teajia.',
@@ -347,7 +412,7 @@ function linksOf(given: string): unknown {
 // uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
 const setMyTeaSpacePage = writeTool({
   name: 'set_my_tea_space_page', scope: 'catalog:write', available: yourTable,
-  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, two short answers (the room, the table), one quiet line a guest should know before coming (before: shoes off, no scent), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. When the space is a house of its own (a retreat, a tea house), keeper names that house and keeper_links gives up to three https links to its own site or Instagram; they show as whose space it is. teajia says what Teajia brought to the space (set it up, chose the tea and teaware, trained the staff, hosted), accepted only from Teajia’s own people. Never an area or address. Fields left out stay as they are.',
+  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, two short answers (the room, the table), one quiet line a guest should know before coming (before: shoes off, no scent), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. When the space is a house of its own (a retreat, a tea house), keeper names that house and keeper_links gives up to three https links to its own site or Instagram; they show as whose space it is. teajia says what Teajia brought to the space (set it up, chose the tea and teaware, trained the staff, hosted), accepted only from Teajia’s own people. letter, also theirs alone, tells how Teajia set the space up, as parts in reading order: {kind: words, kicker, lead, text} and {kind: photo, shape, photo, heading, line}, shape being cover (first part only), band, beside or wide; a list replaces the whole letter. Never an area or address. Fields left out stay as they are.',
   properties: {
     place_id: string,
     line: { type: ['string', 'null'], maxLength: 160 },
@@ -359,6 +424,19 @@ const setMyTeaSpacePage = writeTool({
     keeper: { type: ['string', 'null'], maxLength: 80 },
     keeper_links: { type: 'array', items: { type: 'string' }, maxItems: 3 },
     teajia: { type: ['string', 'null'], maxLength: 600 },
+    letter: {
+      type: ['array', 'null'], maxItems: 24,
+      items: {
+        type: 'object',
+        properties: {
+          kind: { type: 'string', enum: ['words', 'photo'] },
+          kicker: { type: 'string', maxLength: 60 }, lead: { type: 'string', maxLength: 400 }, text: { type: 'string', maxLength: 900 },
+          shape: { type: 'string', enum: ['cover', 'band', 'beside', 'wide'] }, photo: { type: 'string' },
+          heading: { type: 'string', maxLength: 60 }, line: { type: 'string', maxLength: 240 },
+        },
+        required: ['kind'],
+      },
+    },
     shown: { type: 'boolean' },
   },
   required: ['place_id'],
@@ -367,7 +445,7 @@ const setMyTeaSpacePage = writeTool({
     const current = await run(env, auth, { method: 'GET', path: `/api/me/your-table/${seg(placeId)}/page` });
     if (!current.ok) return refusalOf(current, 'tea_space_place');
     const body: Body = {};
-    for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'shown']) if (args[field] !== undefined) body[field] = args[field];
+    for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'letter', 'shown']) if (args[field] !== undefined) body[field] = args[field];
     // A client holding an older copy of this tool's schema sends the links as one string: read it as the list it means.
     if (typeof body.keeper_links === 'string') body.keeper_links = linksOf(body.keeper_links);
     if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
@@ -539,7 +617,7 @@ const listTeaTable = readTool({
 });
 
 const tools = [
-  changeMyTable, markWhoCame, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
+  changeMyTable, markWhoCame, prepareTableThanks, openTableThanks, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
   listMyTeaSpaces, addMyTeaSpace, setMyTeaSpacePage, setTableTeaSpace,
   setHostReach, listReports, resolveReport, reviewArticleOffer, listTeaTable,
 ];

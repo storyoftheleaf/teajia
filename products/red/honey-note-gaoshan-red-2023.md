@@ -7,8 +7,6 @@ year: 2023
 origin: "Taiwan"
 grams: 150
 stock: 100
-cost: "600 NT"
-vendor: "Edward"
 tastingNotes:
   - "honey"
   - "ripe peach"

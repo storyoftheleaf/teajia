@@ -1,6 +1,7 @@
 import type { TeaEditorialPacket } from '../../shared/catalog/teaEditorial';
 import type { TeaConnection, TeaConnectionEdit, TeaIdentityFinding, TeaIntakePage, TeaReviewProgress, TeaStockRecord } from '../../shared/catalog/teaConnection';
 import { customerTagList } from './customerContactHandles';
+import { sha256Hex } from './inquiryDomain';
 
 type Scope = { accountId: string; userId: string };
 type IndexItem = { id: string; digest: string };
@@ -44,11 +45,6 @@ function listingLocator(address: string) {
   }
 }
 
-async function hashKey(value: string) {
-  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-}
-
 async function resolveTarget(request: Request, db: D1Database, bucket: R2Bucket, root: string, scope: Scope, items: IndexItem[]) {
   const params = new URL(request.url).searchParams;
   const view = params.get('view');
@@ -65,7 +61,7 @@ async function resolveTarget(request: Request, db: D1Database, bucket: R2Bucket,
     if (stockId && !stock) return null;
     return {
       view, stock, stockCandidateIds, sourceText: [title, evidence].filter(Boolean).join(' ').slice(0, 4096),
-      revision: entry.digest, stateId: await hashKey('intake:' + id), canAssignVendor: true,
+      revision: entry.digest, stateId: await sha256Hex('intake:' + id), canAssignVendor: true,
     };
   }
 
@@ -86,8 +82,8 @@ async function resolveTarget(request: Request, db: D1Database, bucket: R2Bucket,
   const locator = listingLocator(item.url);
   const stock = locator ? await readStock(db, scope.accountId, locator, true) : null;
   // Evidence and its finding are private to the hold, even when it refers to a Stock lot.
-  const stateId = view === 'holds' ? await hashKey('holds:' + id) : null;
-  const revision = await hashKey(JSON.stringify(item));
+  const stateId = view === 'holds' ? await sha256Hex('holds:' + id) : null;
+  const revision = await sha256Hex(JSON.stringify(item));
   return { view, stock, revision, stateId, canAssignVendor: Boolean(stock) };
 }
 
@@ -143,7 +139,7 @@ async function readReviewProgress(db: D1Database, bucket: R2Bucket, root: string
   const entries = items.map(item => ({ id: item.id, revision: item.digest, kind: 'intake' as const }));
   const holds = (packet?.holds ?? []).map(item => ({ id: item.url, revision: '', kind: 'holds' as const }));
   const progress = await Promise.all([...entries, ...holds].map(async entry => {
-    const suffix = await hashKey(entry.kind + ':' + entry.id);
+    const suffix = await sha256Hex(entry.kind + ':' + entry.id);
     const object = await bucket.get(root + 'connections/' + suffix + '.json');
     const state = object ? await object.json<PrivateState>() : undefined;
     if (entry.kind === 'holds') return state?.finding?.resolved ? entry : null;

@@ -39,7 +39,7 @@ import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { siteUrl, useCardShare } from '../shared/CardShare';
-import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
+import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { resolveTermLabel } from '../../data/tastingTaxonomy';
@@ -203,7 +203,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const tastingEntry = useTastingEntry(item.id);
   const [chosenGrams, setGrams] = useState(() => teaPurchaseQuote(item)?.grams ?? 50);
   const [customMode, setCustomMode] = useState(false);
-  const [customInput, setCustomInput] = useState('');
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [expandedImageUrl, setExpandedImageUrl] = useState<string | null>(null);
@@ -238,7 +237,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     : undefined;
   const unitGrams = sellUnit?.grams;
   const sliderMin = minimumOrderGrams(unitGrams);
-  const sliderMax = Math.max(sliderMin, Math.floor(item.stock_g || 0));
+  const availableGrams = Math.max(sliderMin, Math.floor(item.stock_g || 0));
+  const sliderMax = isAdmin ? availableGrams : Math.min(availableGrams, maximumCartPackGrams(unitGrams));
   // One whole pressed piece ships as it is, so it is the one amount that
   // carries no handling. A sealed unit is the same fact, so it reads the same
   // way. Everything priced below reads this.
@@ -416,18 +416,15 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         pricePerGram={pricePerGram}
         formatTotal={(usd) => resolvedFormatPrice(usd, 1)}
       />
-      <CustomAmountModal
-        open={customMode}
+      {customMode && <CustomAmountModal
         onClose={() => setCustomMode(false)}
         sliderMax={sliderMax}
-        customInput={customInput}
-        setCustomInput={setCustomInput}
-        setGrams={setGrams}
+        onConfirm={handleChooseAmount}
         pricePerGram={pricePerGram}
         formatTotal={(g) => resolvedFormatPrice(pricePerGram, g)}
         wholePiece={wholePiece}
         unitGrams={unitGrams}
-      />
+      />}
       {layout === 'card' && <ImageOverlayModal
         open={imageExpanded}
         expandedImageUrl={expandedImageUrl}
@@ -439,7 +436,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   // 1. Identity: centered serif header, hanzi as real text
   const identityHeader = (
-    <div className="relative lg:h-full">
+    <div className="relative">
       {isAdmin && onEditProductTasting && (
         <button
           type="button"

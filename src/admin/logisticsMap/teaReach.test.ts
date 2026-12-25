@@ -14,16 +14,28 @@ describe('where a tea can go', () => {
     const result = teaReach({ held: [{ name: 'The shop', amount: 300, region: 'bali' }], notPlaced: 0, seller: null, lanes: LANES });
     expect(reachTo(result, 'us').map(o => [o.kind, o.from, o.lanes.map(l => l.id)])).toEqual([['held', 'The shop (Bali)', ['bali-us']]]);
     expect(reachTo(result, 'pickup')[0].lanes[0].id).toBe('bali-pickup');
-    expect(optionLine(reachTo(result, 'us')[0])).toContain('Pos Indonesia EMS');
+    expect(optionLine(reachTo(result, 'us')[0])).toBe('Check Pos Ekspor');
+  });
+
+  it('keeps the unconfirmed Bali trials out of the cost and delivery estimates', () => {
+    const result = teaReach({ held: [{ name: 'The shop', amount: 100, region: 'bali' }], notPlaced: 0, seller: null, lanes: LANES });
+    for (const [dest, first] of [['us', 'Pos Ekspor'], ['uk', 'Pos Indonesia EMS'], ['eu', 'Pos Ekspor']]) {
+      const option = reachTo(result, dest)[0];
+      expect(optionLine(option)).toBe(`Check ${first}`);
+      const [lane] = option.lanes;
+      expect(lane).toMatchObject({ status: 'unknown', cost: null, days: null, minOrder: null });
+      expect(lane.ways.map(way => way.name)).toContain('Pos Indonesia EMS');
+      expect(lane.ways.every(way => !way.cost && !way.days)).toBe(true);
+    }
   });
 
   it('names the seller beside a held place, without the trip through Bali', () => {
-    const result = teaReach({ held: [{ name: 'The shop', amount: 300, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Zhang', region: 'china' }, lanes: LANES });
+    const result = teaReach({ held: [{ name: 'The shop', amount: 300, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Cheng', region: 'china' }, lanes: LANES });
     expect(reachTo(result, 'us').map(o => o.kind)).toEqual(['held', 'seller']);
   });
 
   it('adds the seller, straight and through Bali, when the shop holds none there', () => {
-    const result = teaReach({ held: [{ name: 'The shop', amount: 0, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Zhang', region: 'china' }, lanes: LANES });
+    const result = teaReach({ held: [{ name: 'The shop', amount: 0, region: 'bali' }], notPlaced: 0, seller: { name: 'Lao Cheng', region: 'china' }, lanes: LANES });
     const au = reachTo(result, 'australia');
     expect(au.map(o => [o.kind, o.lanes.map(l => l.id)])).toEqual([['seller', ['china-australia']], ['via', ['china-bali', 'bali-australia']]]);
     expect(optionLine(au[0])).toContain('smallest order A$100');

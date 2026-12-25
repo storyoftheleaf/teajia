@@ -9,9 +9,9 @@ const call = (db: SqliteD1, tea: string, who = auth) => teaPathTools.handlers.te
 function setup() {
   const db = new SqliteD1('migrations');
   seedIdentity(db, { accountId: 'a', userId: 'owner', role: 'owner' });
-  db.sqlite.prepare("INSERT INTO customers(id,account_id,name,type,tags,city) VALUES ('v','a','Huang Wei','vendor','[\"vendor\"]','Guangzhou')").run();
+  db.sqlite.prepare("INSERT INTO customers(id,account_id,name,type,tags,city) VALUES ('v','a','Hazel Wen','vendor','[\"vendor\"]','Guangzhou')").run();
   db.sqlite.prepare(`INSERT INTO tea_compass_entries(id,account_id,user_id,name,chinese_name,type,vendor_id,vendor_name,decision,status,shop_name)
-    VALUES ('tea','a','owner','Chen Nian Mu Shu Dancong','陳年母樹單丛','Oolong','v','Huang Wei','selected','in_stock','Jilong Kan Mother Tree Dancong')`).run();
+    VALUES ('tea','a','owner','Chen Nian Mu Shu Dancong','陳年母樹單丛','Oolong','v','Hazel Wen','selected','in_stock','Jilong Kan Mother Tree Dancong')`).run();
   return db;
 }
 
@@ -21,7 +21,7 @@ describe('tea_path', () => {
     const code = (db.sqlite.prepare("SELECT code FROM curate_vendor_short_codes WHERE vendor_id='v'").get() as any)?.code;
     const number = (db.sqlite.prepare("SELECT vendor_tea_number n FROM tea_compass_entries WHERE id='tea'").get() as any)?.n;
     const result = await call(db, `${code}T${number}`);
-    expect(result.tea).toMatchObject({ curate_tea_id: 'tea', code: `${code}T${number}`, name: 'Chen Nian Mu Shu Dancong', given_name: 'Jilong Kan Mother Tree Dancong', chinese_name: '陳年母樹單丛', vendor: { id: 'v', code, name: 'Huang Wei' } });
+    expect(result.tea).toMatchObject({ curate_tea_id: 'tea', code: `${code}T${number}`, name: 'Chen Nian Mu Shu Dancong', given_name: 'Jilong Kan Mother Tree Dancong', chinese_name: '陳年母樹單丛', vendor: { id: 'v', code, name: 'Hazel Wen' } });
     expect(result.stock).toBeNull();
     expect(result.next).toMatchObject({ step: 'taste', stop: 2, stop_name: 'Taste and pick' });
     expect(result.stops[0]).toMatchObject({ stop: 1, name: 'Bring it in', done: true });
@@ -54,6 +54,15 @@ describe('tea_path', () => {
     expect(result.before_anything[0]).toMatch(/Whose tea/);
   });
 
+  it('ends a private tea at its cost', async () => {
+    const db = setup();
+    db.sqlite.prepare(`INSERT INTO products(id,account_id,type,product_name,status,stock_grams,cost_amount,cost_currency,quantity_purchased,inventory_purpose,is_personal)
+      VALUES ('mine','a','Shou','Cabinet Brick','Active',100,10,'Yuan',100,'personal',1)`).run();
+    const result = await call(db, 'mine');
+    expect(result.steps.map((s: any) => s.step)).not.toContain('writeup');
+    expect(result.next.said).toMatch(/private tea/);
+  });
+
   it('answers a reader without Curate management with nothing', async () => {
     const db = setup();
     seedIdentity(db, { accountId: 'a', userId: 'viewer', role: 'viewer' });
@@ -64,13 +73,13 @@ describe('tea_path', () => {
 describe('the vendor picked on a Curate tea reaches its Stock record (0186)', () => {
   it('fills an empty vendor, follows a change, and leaves a vendor set by hand', async () => {
     const db = setup();
-    db.sqlite.prepare("INSERT INTO customers(id,account_id,name,type,tags) VALUES ('w','a','Lao Zhang','vendor','[\"vendor\"]'),('x','a','Someone else','vendor','[\"vendor\"]')").run();
+    db.sqlite.prepare("INSERT INTO customers(id,account_id,name,type,tags) VALUES ('w','a','Lao Cheng','vendor','[\"vendor\"]'),('x','a','Someone else','vendor','[\"vendor\"]')").run();
     db.sqlite.prepare(`INSERT INTO products(id,account_id,type,product_name,status,source_compass_entry_id) VALUES ('p','a','Oolong','Tea','Draft','tea')`).run();
     db.sqlite.exec("UPDATE tea_compass_entries SET vendor_id = 'v' WHERE id = 'tea'");
     db.sqlite.exec("UPDATE tea_compass_entries SET vendor_id = NULL WHERE id = 'tea'");
     db.sqlite.exec("UPDATE products SET vendor_id = NULL WHERE id = 'p'");
     db.sqlite.exec("UPDATE tea_compass_entries SET vendor_id = 'v' WHERE id = 'tea'");
-    expect(db.sqlite.prepare("SELECT vendor_id, vendor FROM products WHERE id='p'").get()).toMatchObject({ vendor_id: 'v', vendor: 'Huang Wei' });
+    expect(db.sqlite.prepare("SELECT vendor_id, vendor FROM products WHERE id='p'").get()).toMatchObject({ vendor_id: 'v', vendor: 'Hazel Wen' });
     db.sqlite.exec("UPDATE tea_compass_entries SET vendor_id = 'w' WHERE id = 'tea'");
     expect(db.sqlite.prepare("SELECT vendor_id FROM products WHERE id='p'").get()).toMatchObject({ vendor_id: 'w' });
     db.sqlite.exec("UPDATE products SET vendor_id = 'x' WHERE id = 'p'");

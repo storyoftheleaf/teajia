@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At thirty-three years, it is well past the ten after which a ripe pu’er counts as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so the way a tea spent its years shapes it as much as their number."
+        "text": "At {age 1993} years, it is well past the ten after which a ripe pu’er counts as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so the way a tea spent its years shapes it as much as their number."
       }
     ],
     "notice": {

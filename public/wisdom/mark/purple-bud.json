@@ -1,0 +1,17 @@
+{
+  "id": "purple-bud",
+  "name": "Purple bud (zi ya)",
+  "chineseName": "紫芽",
+  "altNames": [
+    "Purple Bud",
+    "Purple-Bud",
+    "Purple Buds",
+    "Zi Ya",
+    "Ziya"
+  ],
+  "appliesToTypes": [],
+  "description": "A word for tea made from young shoots that come up purple instead of green.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

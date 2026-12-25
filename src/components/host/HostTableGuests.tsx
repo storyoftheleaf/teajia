@@ -5,20 +5,22 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import type { HostedTableGuest } from '../../lib/hostingApi';
-import { guestWhatsApp, hostSmallText, hostTableQueryKey, hostText, type HostTablePartProps } from './hostTableParts';
-import { SeatNoticeList } from './SeatNoticeList';
+import { guestWhatsApp, hostHead, hostSubhead, tableQuiet, hostTableQueryKey, tableText, type HostTablePartProps } from './hostTableParts';
 
-const GROUPS: { key: string; heading: string; statuses: HostedTableGuest['status'][]; empty: string }[] = [
-  { key: 'waiting', heading: 'Asked, waiting for your yes', statuses: ['requested', 'waitlist'], empty: 'Nobody is waiting.' },
-  { key: 'coming', heading: 'Coming', statuses: ['confirmed'], empty: 'Nobody yet.' },
-  { key: 'not-coming', heading: 'Not coming', statuses: ['denied', 'cancelled'], empty: 'Nobody.' },
-];
+export const GUEST_GROUPS = [
+  { key: 'waiting', heading: 'Asked for a seat', statuses: ['requested', 'waitlist'] },
+  { key: 'coming', heading: 'Coming', statuses: ['confirmed'] },
+  { key: 'not-coming', heading: 'Not coming', statuses: ['denied', 'cancelled'] },
+] as const satisfies ReadonlyArray<{ key: string; heading: string; statuses: ReadonlyArray<HostedTableGuest['status']> }>;
+export type GuestGroup = typeof GUEST_GROUPS[number]['key'];
+export const guestsIn = (guests: HostedTableGuest[], key: GuestGroup): HostedTableGuest[] =>
+  guests.filter(guest => (GUEST_GROUPS.find(group => group.key === key)!.statuses as ReadonlyArray<string>).includes(guest.status));
 
-export function HostTableGuests({ tableId, detail }: HostTablePartProps) {
+/** A group with nobody in it is not drawn; `only` keeps the part to some groups (the looks set who has asked apart from who is coming). */
+export function HostTableGuests({ tableId, detail, only }: HostTablePartProps & { only?: ReadonlyArray<GuestGroup> }) {
   const queryClient = useQueryClient();
   const answer = useMutation({
     mutationFn: ({ guestId, yes }: { guestId: string; yes: boolean }): Promise<{ ok: true; status: string }> =>
@@ -35,18 +37,19 @@ export function HostTableGuests({ tableId, detail }: HostTablePartProps) {
   // Releasing a seat is Launch 3's (J9): offered only while its switch is on (A3).
   const mayRelease = anyoneHostsOpen();
 
+  const drawn = GUEST_GROUPS.filter(group => (!only || only.includes(group.key)) && guestsIn(detail.guests, group.key).length > 0);
   return (
-    <section aria-labelledby="host-part-guests" data-host-part="guests" className="space-y-5">
-      <h2 id="host-part-guests" className={TYPOGRAPHY_CLASSES.h2}>Guests</h2>
-      {answer.isError && <p className={hostText} role="alert">{answer.error.message}</p>}
-      {release.isError && <p className={hostText} role="alert">{release.error.message}</p>}
-      {GROUPS.map(group => {
-        const guests = detail.guests.filter(guest => group.statuses.includes(guest.status));
+    <section aria-labelledby="host-part-guests" data-host-part="guests" className="space-y-4">
+      <h2 id="host-part-guests" className={hostHead}>Guests</h2>
+      {answer.isError && <p className={tableText} role="alert">{answer.error.message}</p>}
+      {release.isError && <p className={tableText} role="alert">{release.error.message}</p>}
+      {drawn.map(group => {
+        const guests = guestsIn(detail.guests, group.key);
         return (
           <section key={group.key} aria-labelledby={`host-guests-${group.key}`} data-host-group={group.key} className="space-y-2">
-            <h3 id={`host-guests-${group.key}`} className={TYPOGRAPHY_CLASSES.h3}>{group.heading}</h3>
-            {guests.length === 0 && <p className={hostSmallText}>{group.empty}</p>}
-            <ul className="space-y-2">
+            {/* One group alone is named by what opened it. */}
+            <h3 id={`host-guests-${group.key}`} className={drawn.length === 1 && only ? 'sr-only' : hostSubhead}>{group.heading}</h3>
+            <ul>
               {guests.map(guest => (
                 <GuestRow key={guest.id} guest={guest} open={open} byLink={detail.table.door === 'link'}
                   busy={(answer.isPending && answer.variables?.guestId === guest.id) || (release.isPending && release.variables === guest.id)}
@@ -57,7 +60,6 @@ export function HostTableGuests({ tableId, detail }: HostTablePartProps) {
           </section>
         );
       })}
-      <SeatNoticeList notices={detail.notices ?? []} headingId="host-guests-notices" />
     </section>
   );
 }
@@ -82,17 +84,17 @@ function GuestRow({ guest, open, byLink, busy, onAnswer, onRelease }: {
   const waiting = open && (guest.status === 'requested' || (guest.status === 'waitlist' && !guest.offer_until));
   const releasable = Boolean(onRelease) && open && guest.status === 'confirmed';
   return (
-    <li className="space-y-1 rounded border border-tea-border bg-tea-surface p-3" data-host-guest={guest.id}>
-      <p className={`${TYPOGRAPHY_CLASSES.body} text-tea-text`}>
+    <li className="htp-row space-y-1" data-host-guest={guest.id}>
+      <p className="htp-name">
         {guest.full_name}{guest.plus_one ? ` and ${guest.plus_one} more` : ''}
       </p>
-      {guest.note && <p className={hostSmallText}>{guest.note}</p>}
+      {guest.note && <p className={tableQuiet}>“{guest.note}”</p>}
       {guest.asked_again && guest.status === 'requested' && (
-        <p className={`${hostSmallText} text-tea-text`} data-host-asked-again>{askedAgainLine(guest.asked_again_note)}</p>
+        <p className={`${tableQuiet} text-tea-text`} data-host-asked-again>{askedAgainLine(guest.asked_again_note)}</p>
       )}
-      {guest.no_photographs && <p className={hostSmallText}>Please, no photographs of me</p>}
+      {guest.no_photographs && <p className={tableQuiet}>Please, no photographs of me</p>}
       {guest.status === 'waitlist' && (
-        <p className={hostSmallText}>
+        <p className={tableQuiet}>
           {guest.offer_until
             ? `Offered a seat that opened, until ${offerTime(guest.offer_until)}`
             : guest.offer_lapsed ? 'Was offered a seat and did not take it in time' : 'Waiting for a seat to open'}
@@ -117,7 +119,7 @@ function GuestRow({ guest, open, byLink, busy, onAnswer, onRelease }: {
       </div>
       {releasable && asking && (
         <div className="flex flex-wrap items-center gap-2" data-host-release-ask={guest.id}>
-          <p className={hostSmallText}>
+          <p className={tableQuiet}>
             Give back {guest.full_name}’s seat? {byLink
               ? 'It goes to whoever has waited longest.'
               // By request, a freed seat is never given: the guest waiting longest asks again (J13 finding 1).

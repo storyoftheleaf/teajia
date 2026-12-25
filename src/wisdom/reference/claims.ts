@@ -9,6 +9,8 @@ export type ClaimAxis =
   | 'place'
   | 'type'
   | 'process'
+  /** A tea plant's own page (kind `cultivar`): read by the composer's strain step, never by a listing. */
+  | 'plant'
   | 'maker_history'
   | 'sensory_observation'
   | 'terminology';
@@ -47,6 +49,8 @@ export interface ClaimAppliesWhen {
   type?: string;
   /** A leaf_grade page id, e.g. 'gong-ting'. */
   grade?: string;
+  /** A cultivar record id, e.g. 'fo-shou': the plant the tea's names carry. */
+  cultivar?: string;
   /** Whole-part equality against ListingFacts.originParts. */
   origin_includes?: readonly string[];
   /** Only valid together with origin_includes: a name may corroborate a recorded place, never supply one. */
@@ -107,6 +111,8 @@ export interface ListingFacts {
   namedTeaId?: string;
   type?: string;
   grade?: string;
+  /** The cultivar record its names carry. Set by the composer only. */
+  cultivar?: string;
   /** originRegion split on ',' and passed through normalizedWords. */
   originParts: readonly string[];
   /** normalizedWords(name).split(' '). Used only to corroborate a recorded place. */
@@ -162,7 +168,7 @@ export interface DraftClaim extends PublicClaim {
 export interface DraftReferencePage {
   id: string;
   slug: string;
-  kind: 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'reference_topic';
+  kind: 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar' | 'producer' | 'reference_topic';
   label: string;
   visibility: 'public' | 'draft';
   nativeName?: string;
@@ -172,6 +178,11 @@ export interface DraftReferencePage {
   /** Place pages a type or named tea calls its home (front matter `made_in`). */
   madeIn?: string[];
   photo?: string;
+  /** A plant's home (a place page) and the plants it was bred from. */
+  growsIn?: string;
+  bredFrom?: string[];
+  /** The stand-in picture of its tea: public/photos/pour-leaves/<leaf>.jpg. */
+  leaf?: string;
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];
 }

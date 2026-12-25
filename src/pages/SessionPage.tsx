@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { couldNotLoad } from '../lib/keepTrying';
+import { ApiError } from '../lib/api';
+import { authPagePath } from '../lib/authNavigation';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, Check, Send } from 'lucide-react';
@@ -9,6 +13,7 @@ import { tastingNoteText } from '../components/tasting/tastingNoteText';
 import { buildTastingPicksMessage, buildWhatsAppUrl } from '../lib/whatsapp';
 import type { TastingData } from '../types';
 import { PageOutline } from '../components/shared/SectionSkeleton';
+import { romanShort } from '../lib/roman';
 
 interface TeaMetadata {
   name?: string;
@@ -80,9 +85,6 @@ function teaDisplayName(t: SessionTea): string {
   return t.tea_metadata?.name || t.tea_name || 'Tea';
 }
 
-const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function romanShort(i: number): string { return ROMAN[i] ?? String(i + 1); }
-
 export default function SessionPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -90,9 +92,11 @@ export default function SessionPage() {
   const queryClient = useQueryClient();
   const [activeTeaId, setActiveTeaId] = useState<string | null>(null);
 
-  const { data, isLoading, isError, error } = useQuery<SessionData>({
+  const { data, isLoading, isError, error, refetch } = useQuery<SessionData>({
     queryKey: ['session', id],
     queryFn: () => api.sessions.get(id!),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: !!id,
     staleTime: 5_000,
   });
@@ -123,11 +127,18 @@ export default function SessionPage() {
     return <PageOutline />;
   }
 
-  if (isError || !data) {
-    const msg = (error as any)?.message || 'Session not found';
+  // A missed check on a weak connection keeps the session already on screen.
+  // A 401 is a real answer here: the session is read signed in.
+  const status = error instanceof ApiError ? error.status : 0;
+  const passing = status !== 401 && couldNotLoad(error);
+  if (!data || (isError && !passing)) {
     return (
       <div className="min-h-dvh bg-tea-bg flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-tea-text mb-3">{msg}</p>
+        {isError && passing
+          ? <LoadFailed centred className="mb-3" sentence="Could not open this session just now." onRetry={() => void refetch()} />
+          : status === 401
+            ? <Link to={authPagePath('signin', `/session/${id}`)} className="btn-primary mb-3">Sign in to open this session</Link>
+            : <p className="text-tea-text mb-3">{status === 403 ? 'This session is open to the people at its table.' : 'Session not found'}</p>}
         <button
           type="button"
           onClick={() => navigate('/')}

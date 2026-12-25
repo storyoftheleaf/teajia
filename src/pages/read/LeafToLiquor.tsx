@@ -12,13 +12,14 @@
  *   V  Reverie    , cinematic full-screen sections that snap, one idea per screen
  * Ported pixel-faithfully from the tea-article-redesign mockup.
  */
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   S, C, F, ImmersiveRoot, ProgressTrack,
   useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { hexA } from './articleParts';
 
 type Direction = 'manuscript' | 'gallery' | 'folio' | 'thread' | 'reverie';
 const DIRECTIONS: { key: Direction; numeral: string; label: string }[] = [
@@ -650,14 +651,6 @@ const Reverie: React.FC = () => (
 );
 
 // ─── helper: hex → rgba ──────────────────────────────────────────────────────
-function hexA(hex: string, a: number): string {
-  const h = hex.replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-
 // ════════════════════════════════════════════════════════════════════════════
 //  SHELL, tab switcher + scroll behaviour
 // ════════════════════════════════════════════════════════════════════════════

@@ -25,7 +25,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Mercy is a [raw pu’er](sheng:identity) from Yunnan, sold loose. It began as leaf from the province’s large-leaf trees, withered, then fried in a wok to [kill the green](sheng:making), rolled and dried in the sun. That heat stops most of the leaf’s own enzymes but not all, and the activity that survives is why the tea keeps changing for years."
+        "text": "Mercy is a [raw pu’er](sheng:identity) from Yunnan, sold loose. It began as leaf from the province’s large-leaf trees, withered, then fried in a wok to [kill the green](sheng:making), rolled and dried in the sun. That heat stops most of the leaf’s own enzymes but not all, and the activity that survives is part of why the tea keeps changing for years."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

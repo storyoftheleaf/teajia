@@ -26,12 +26,12 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This cake of [raw pu'er](sheng:identity) comes from Lincang, in Yunnan, and was made in 2016. Raw means it was never given the fast fermentation that makes shou, so it changes slowly, year by year. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and because the wok heat leaves some of the leaf's own activity alive, the tea keeps changing after it is made. The maocha was then [pressed into a cake](sheng:pressing). How large and how tight a pressing is decides how fast a cake changes: a tight, large cake moves slowly, and a loose or small one faster."
+        "text": "This cake of [raw pu'er](sheng:identity) comes from Lincang, in Yunnan, and was made in 2016. Raw means it was never given the fast fermentation that makes shou, so it changes slowly, year by year. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and the wok heat leaves some of the leaf's own activity alive, which helps the tea keep changing after it is made. The maocha was then [pressed into a cake](sheng:pressing). How large and how tight a pressing is decides how fast a cake changes: a tight, large cake moves slowly, and a loose or small one faster."
       },
       {
         "layer": "age",
         "label": "The years",
-        "text": "At ten years, this cake sits right at the line where the trade starts to argue about [aged raw pu'er](sheng:ageing). Some count a sheng as aged from ten years, while many wait for twenty or more. Over those years a raw pu'er moves in the cup from pale gold toward amber and then red, and the [way it is kept](sheng:aging) becomes part of each cake's own history. Chinese medicine counts [young raw pu'er as cold](sheng:ageing-tcm), and slow change over the years is said to turn that cold into a soft warmth."
+        "text": "At {age 2016} years, this cake has reached the line where the trade starts to argue about [aged raw pu'er](sheng:ageing). Some count a sheng as aged from ten years, while many wait for twenty or more. Over those years a raw pu'er moves in the cup from pale gold toward amber and then red, and the [way it is kept](sheng:aging) becomes part of each cake's own history. Chinese medicine counts [young raw pu'er as cold](sheng:ageing-tcm), and slow change over the years is said to turn that cold into a soft warmth."
       }
     ],
     "notice": {
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",

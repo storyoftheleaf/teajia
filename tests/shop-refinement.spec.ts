@@ -81,6 +81,54 @@ async function mockPublicShop(page: Page, products = PRODUCTS, rates = [
   });
 }
 
+test('all shop shelves are distinct and reachable with a four-letter currency on a phone', async ({ page }) => {
+  const last_updated = new Date().toISOString();
+  const teas = Array.from({ length: 12 }, (_, i) => ({ ...PRODUCTS[0], id: 'shelf-' + i, product_name: 'Spring white ' + i }));
+  await mockPublicShop(page, teas, [{ currency: 'USD', rate_to_usd: 1, last_updated }, { currency: 'Yuan', rate_to_usd: 7, last_updated }]);
+  await page.addInitScript(() => localStorage.setItem('teajia-storage', JSON.stringify({
+    version: 6, state: { currency: 'Yuan', hasCurrencyPreference: true },
+  })));
+  await page.goto('/shop');
+  const shelves = page.getByRole('tablist', { name: 'Shop shelves' });
+  await expect(page.getByRole('button', { name: /Prices in Yuan/ })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width, height: 680 });
+    const placement = await shelves.evaluate(list => {
+      const bounds = list.getBoundingClientRect();
+      const words = [...list.querySelectorAll('button')].map(item => item.getBoundingClientRect());
+      return {
+        visible: words.every(word => word.left >= bounds.left && word.right <= bounds.right + 1),
+        distinct: words.every((word, i) => i === 0 || word.left - words[i - 1].right >= 8),
+      };
+    });
+    expect(placement, String(width)).toEqual({ visible: true, distinct: true });
+    const bar = page.getByTestId('shop-bar');
+    const heading = page.locator('.tea-ledger-shop .tea-ledger-head').first();
+    await expect.poll(async () => {
+      const gap = await heading.evaluate(node => parseFloat(getComputedStyle(node).top));
+      const bottom = await bar.evaluate(node => node.getBoundingClientRect().bottom);
+      return Math.abs(gap - bottom);
+    }).toBeLessThanOrEqual(1);
+    // The three live shelves fit together. The test preview also exposes Sets.
+    if (await shelves.getByRole('tab').count() === 3 || width >= 360) {
+      expect((await bar.boundingBox())!.height, `Shop at ${width}px`).toBeLessThanOrEqual(50);
+    }
+    // Place the heading just inside its sticky region after each resize.
+    // Its background needs to appear at the current toolbar edge.
+    await page.evaluate(() => {
+      const marker = document.querySelector('.tea-ledger-shop .tea-ledger-group')!;
+      const title = marker.querySelector('.tea-ledger-head')!;
+      const gap = parseFloat(getComputedStyle(title).top);
+      const y = marker.getBoundingClientRect().top + parseFloat(getComputedStyle(marker).paddingTop);
+      window.scrollBy({ top: y - gap + 4, behavior: 'instant' });
+    });
+    await expect(heading).toHaveAttribute('data-held', 'true');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(heading).not.toHaveAttribute('data-held');
+  }
+});
+
 test('keeps only Edit in the owner’s slim top row and the tea actions in the ribbon', async ({ page, isMobile }) => {
   await mockPublicShop(page);
   await injectAuth(page);
@@ -212,6 +260,203 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
   await expect(page).toHaveURL(/tab=collection/);
   // After the fact: the Likes drawer offers the same Share on each collection.
   await expect(page.getByTestId('shop-bar').getByRole('button', { name: 'Share Evening teas', exact: true })).toBeVisible();
+});
+
+test('keeping a tea leaves its confirmation and collection action on one clear line', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+
+  // A list row and the short message on a tea's own page share the same words.
+  for (const path of ['/shop', '/shop/product/tea-1']) {
+    await page.goto(path);
+    const fromRow = path === '/shop';
+    const keep = fromRow ? page.getByRole('button', { name: 'Keep Grounded Shou' })
+      : page.getByRole('group', { name: 'With this tea' }).getByRole('button', { name: 'Keep' });
+    await expect(keep).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await keep.click();
+    const note = page.getByRole('status').filter({ hasText: 'Add to a collection' });
+    await expect(note.getByText('Kept for you', { exact: true })).toBeVisible();
+    const fit = await note.evaluate(el => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const words = document.createRange();
+      const lines: DOMRect[] = [];
+      while (walker.nextNode()) {
+        if (!walker.currentNode.textContent?.trim()) continue;
+        words.selectNodeContents(walker.currentNode);
+        lines.push(...Array.from(words.getClientRects()));
+      }
+      const above = el.closest('[data-save-slot]')?.previousElementSibling;
+      return {
+        count: lines.length,
+        aligned: Math.max(...lines.map(r => r.top)) - Math.min(...lines.map(r => r.top)) <= 2,
+        fits: lines.every(r => r.left >= 0 && r.right <= innerWidth),
+        separate: !above || el.getBoundingClientRect().top >= above.getBoundingClientRect().bottom,
+      };
+    });
+    expect(fit).toEqual({ count: 2, aligned: true, fits: true, separate: true });
+    await note.getByRole('button', { name: 'Add to a collection' }).click();
+    await expect(page.getByTestId('save-picker')).toBeVisible();
+  }
+});
+
+test('a tea page keeps both save controls in reach with doubled text at 320 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  await page.goto('/shop/product/tea-1');
+  const keep = page.getByRole('group', { name: 'With this tea' }).getByRole('button', { name: 'Keep' });
+  await expect(keep).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await keep.press('Enter');
+  const note = page.getByRole('status').filter({ hasText: 'Kept for you' });
+  const action = note.getByRole('button', { name: 'Add to a collection' });
+  const dismiss = note.getByRole('button', { name: 'Dismiss notification' });
+  // Double just the text. A fixed notification can lose the end of a label
+  // without increasing the page's scroll width.
+  for (const label of [note.getByText('Kept for you', { exact: true }), action]) {
+    await label.evaluate(el => {
+      el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * 2 + 'px';
+      el.style.lineHeight = '1.35';
+    });
+  }
+  await expect(dismiss).toBeInViewport({ ratio: 0.99 });
+  const fits = await note.evaluate(el => {
+    const frame = el.getBoundingClientRect();
+    const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (nodes.nextNode()) {
+      if (!nodes.currentNode.textContent?.trim()) continue;
+      range.selectNodeContents(nodes.currentNode);
+      for (const r of Array.from(range.getClientRects())) {
+        if (r.left < Math.max(0, frame.left) - 1 || r.right > Math.min(innerWidth, frame.right) + 1) return false;
+      }
+    }
+    return true;
+  });
+  expect(fits).toBe(true);
+  await dismiss.click({ trial: true });
+  await action.press('Enter');
+  await expect(page.getByTestId('save-picker')).toBeVisible();
+});
+
+test('a long collection picker shows a failed add and the newly checked collection without searching', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const title = 'Winter teas to try with friends on an early morning walk';
+  const collections = Array.from({ length: 10 }, (_, i) => ({
+    id: 'col-' + i, slug: 'spring-' + i, title: 'Spring teas ' + i,
+    source: 'made', item_count: 1, product_ids: ['tea-2'], thumbnails: [],
+  }));
+  await page.route('**/api/me/collections**', route => {
+    const req = route.request();
+    if (req.method() === 'GET') return route.fulfill({ json: { collections } });
+    if (req.url().endsWith('/make')) {
+      const { title, product_ids } = req.postDataJSON();
+      collections.unshift({ ...collections[0], id: 'col-winter', slug: 'winter', title, product_ids });
+      return route.fulfill({ status: 201, json: { id: 'col-winter', slug: 'winter', item_count: 1, left_out: 0 } });
+    }
+    return route.fulfill({ status: 400, json: { error: 'Make a collection from one shop at a time' } });
+  });
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Keep Moonlight White', exact: true }).click();
+  await page.getByRole('status').getByRole('button', { name: 'Add to a collection' }).click();
+  const picker = page.getByTestId('save-picker');
+  const first = picker.getByRole('menuitemcheckbox', { name: 'Spring teas 0' });
+  await first.click();
+  await expect(picker.getByRole('alert')).toBeInViewport({ ratio: 0.99 });
+  await expect(first).toBeInViewport({ ratio: 0.99 });
+  await picker.getByRole('menuitem', { name: 'New collection' }).click();
+  await picker.getByRole('textbox', { name: 'Collection name' }).fill(title);
+  await picker.getByRole('button', { name: 'Make', exact: true }).click();
+  const created = picker.getByRole('menuitemcheckbox', { name: title });
+  await expect(created).toHaveAttribute('aria-checked', 'true');
+  await expect(created).toBeInViewport({ ratio: 0.99 });
+  await expect(picker.getByRole('alert')).toHaveCount(0);
+});
+
+test('a collection made during a failed list refresh stays confirmed without a second creation', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const title = 'Late spring teas';
+  let creates = 0;
+  let offline = true;
+  await page.route('**/api/me/collections**', route => {
+    if (route.request().method() === 'POST') {
+      creates++;
+      return route.fulfill({ status: 201, json: { id: 'made', slug: 'spring', item_count: 1, left_out: 0 } });
+    }
+    if (creates && offline) return route.fulfill({ status: 503, json: { error: 'Connection interrupted' } });
+    return route.fulfill({ json: { collections: creates ? [{
+      id: 'made', title, source: 'made', product_ids: ['tea-1'],
+    }] : [] } });
+  });
+  await page.goto('/shop');
+  await page.getByRole('button', { name: 'Keep Moonlight White', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to a collection' }).click();
+  const picker = page.getByTestId('save-picker');
+  await picker.getByRole('menuitem', { name: 'New collection' }).click();
+  await picker.getByRole('textbox', { name: 'Collection name' }).fill(title);
+  await picker.getByRole('button', { name: 'Make', exact: true }).click();
+  const refresh = picker.getByRole('button', { name: 'Refresh list' });
+  await expect(refresh).toBeInViewport({ ratio: 0.99 });
+  await expect(picker.getByRole('status')).toContainText('“Late spring teas” was created.');
+  offline = false;
+  await refresh.click();
+  await expect(picker.getByRole('menuitemcheckbox', { name: title })).toHaveAttribute('aria-checked', 'true');
+  await expect(refresh).toHaveCount(0);
+  expect(creates).toBe(1);
+});
+
+test('the desktop collection menu stays in reach when a long list loads after it opens', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1280, height: 768 });
+  const teas = Array.from({ length: 15 }, (_, i) => ({ ...PRODUCTS[0], id: 'tea-' + i, product_name: 'Moonlight White ' + i }));
+  await mockPublicShop(page, teas);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  const collections = Array.from({ length: 12 }, (_, i) => ({
+    id: 'col-' + i, slug: 'spring-' + i, title: 'Spring teas ' + i,
+    source: 'made', item_count: 1, product_ids: ['tea-2'], thumbnails: [],
+  }));
+  let release!: () => void;
+  const ready = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/me/collections**', async route => {
+    await ready;
+    await route.fulfill({ json: { collections } });
+  });
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+  const tile = page.getByRole('button', { name: 'Keep Moonlight White 7', exact: true });
+  await tile.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await tile.press('Shift+Enter');
+  const picker = page.getByTestId('save-picker');
+  const menu = page.getByRole('menu').filter({ has: picker });
+  // Let the short menu settle before returning the collection rows.
+  const create = picker.getByRole('menuitem', { name: 'New collection' });
+  await create.click({ trial: true });
+  release();
+  await expect(picker.getByRole('menuitemcheckbox')).toHaveCount(collections.length + 1);
+  await expect(menu).toBeInViewport({ ratio: 0.99 });
+  const title = menu.getByText('Moonlight White 7', { exact: true });
+  expect(await title.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+  await expect(picker.getByRole('menuitemcheckbox', { name: 'Kept' })).toBeFocused();
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(tab);
+  await expect(picker.getByRole('menuitemcheckbox', { name: 'Spring teas 0' })).toBeFocused();
+  await create.press(tab);
+  const last = picker.getByRole('link', { name: 'Your collections' });
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await page.setViewportSize({ width: 1280, height: 640 });
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press('Escape');
+  await expect(tile).toBeFocused();
 });
 
 test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {
@@ -424,7 +669,8 @@ test.describe('refined public shop', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
       for (const choice of [amount, purchase.getByRole('button', { name: 'Add to order', exact: true })]) {
-        await expect.poll(() => choice.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        // The box is drawn smaller than a fingertip needs; the tap reaches past it (Adrian, 2026-12-25).
+        await expect.poll(() => choice.evaluate(el => parseFloat(getComputedStyle(el, '::after').height))).toBeGreaterThanOrEqual(44);
       }
     }
     const rate = amount.locator('.alcove-dock-rate');
@@ -478,7 +724,16 @@ test.describe('refined public shop', () => {
     await expect(page.locator('.label-plate')).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Keep']);
+    // Below 1024px the order bar is the tea page's own, and its heart is Keep (Adrian, 2026-12-25).
+    const ribbon = page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button');
+    if (page.viewportSize()!.width < 1024) {
+      await expect(ribbon).toHaveCount(0);
+      const bar = page.locator('.commerce-dock');
+      await expect(bar.getByRole('button', { name: 'Collect' })).toBeVisible();
+      const [dock, add, nav] = await Promise.all([bar.boundingBox(), bar.getByRole('button', { name: 'Add to order' }).boundingBox(), page.getByTestId('bottom-tab-bar').boundingBox()]);
+      // As much room above the boxes as below them.
+      expect(Math.abs((add!.y - dock!.y) - (nav!.y - add!.y - add!.height))).toBeLessThanOrEqual(1.5);
+    } else await expect(ribbon).toHaveText(['Keep']);
 
     // Back is a real history step now rather than a modal dismissal, and it
     // still has to land on the shop with the right tab showing. The tab is in

@@ -9,14 +9,10 @@ import { useToast } from '../components/Toast';
 import { STATUS_PILL_VARIANTS, STATUS_PILL_BASE, type StatusPillVariant } from '../constants';
 import type { CollectionListRow, CollectionStatus, InboundCollectionRow } from '../../types';
 import { useStepParam } from '../../hooks/useStepParam';
+import { stampDay } from '../../lib/serverStamp';
 
 type ListMode = 'mine' | 'inbound';
 type TabFilter = 'all' | 'draft' | 'active' | 'archived';
-
-function formatDate(iso?: string | null): string {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
 
 const STATUS_LABEL: Record<CollectionStatus, string> = {
   draft: 'Draft',
@@ -184,7 +180,7 @@ export const CollectionsView: React.FC = () => {
                             {' · '}
                             {row.item_count} product{row.item_count !== 1 ? 's' : ''}
                             {row.imported_count > 0 && ` · ${row.imported_count} imported`}
-                            {' · shared '}{formatDate(row.published_at)}
+                            {' · shared '}{stampDay(row.published_at) || '—'}
                           </div>
                         </div>
                       </div>
@@ -224,7 +220,7 @@ export const CollectionsView: React.FC = () => {
                   </p>
                   <p className="text-ui-12 text-tea-text-dim mt-1">
                     {tab === 'all'
-                      ? 'Collections are curated sets of products. Start one from the inventory list or create an empty draft.'
+                      ? 'A collection is a set of teas you put together for someone, sent as one link. Start here, or pick the teas in Stock first.'
                       : 'Switch to "All" to see your other collections.'}
                   </p>
                 </div>
@@ -249,7 +245,7 @@ export const CollectionsView: React.FC = () => {
                     ? `${c.active_publication_count} active link${c.active_publication_count !== 1 ? 's' : ''}`
                     : 'no active links'
                 );
-                if (c.last_published_at) metaParts.push(`last shared ${formatDate(c.last_published_at)}`);
+                if (c.last_published_at) metaParts.push(`last shared ${stampDay(c.last_published_at) || '—'}`);
                 if ((c as any).curator_display_name) metaParts.push(`Curated by ${(c as any).curator_display_name}`);
                 return (
                   <li key={c.id}>

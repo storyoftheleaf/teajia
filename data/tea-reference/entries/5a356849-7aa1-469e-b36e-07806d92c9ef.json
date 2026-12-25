@@ -42,7 +42,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Pressed in 1999, this cake is twenty-seven years old, well into what the trade counts as [aged ripe pu’er](shou:age-aged) after ten years and more. Past that point the leaf keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
+        "text": "Pressed in 1999, this cake is {age 1999} years old, well into what the trade counts as [aged ripe pu’er](shou:age-aged) after ten years and more. Past that point the leaf keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
       }
     ],
     "notice": {

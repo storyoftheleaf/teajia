@@ -4,14 +4,16 @@
   "chineseName": "下关茶厂",
   "altNames": [
     "Xiaguan",
-    "下關茶廠"
+    "下關茶廠",
+    "Kangzang Tea Factory",
+    "康藏茶厂"
   ],
   "kind": "factory",
   "country": "China",
   "region": "Dali",
   "founded": 1941,
   "notableMarks": [],
-  "description": "One of Yunnan's oldest and most important tea factories, based in Dali. Known primarily for tuo cha and tightly compressed iron cakes, with a house style favoring firm compression and an assertive, smoke-tinged character that starts aggressive and opens up with age.",
+  "description": "A Dali factory founded in 1941 to press tight tea and cakes for Tibet and tuo cha for Sichuan.",
   "holding": "producers",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

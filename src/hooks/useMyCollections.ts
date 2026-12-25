@@ -1,14 +1,10 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims } from '../lib/api';
+import { api, getTokenClaims } from '../lib/api';
 import type { SavedCollectionRow } from '../types';
+import { subscribeToToken } from './useMayHost';
 
 export const MY_COLLECTIONS_KEY = ['my-collections'] as const;
-
-function subscribeToSession(onChange: () => void) {
-  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-}
 
 function getCollectionOwner() {
   return getTokenClaims()?.sub ?? null;
@@ -16,7 +12,7 @@ function getCollectionOwner() {
 
 /** Who the collection shelf belongs to: the signed-in person, or null for a guest. */
 export const useCollectionOwner = (): string | null =>
-  React.useSyncExternalStore(subscribeToSession, getCollectionOwner, () => null);
+  React.useSyncExternalStore(subscribeToToken, getCollectionOwner, () => null);
 
 /**
  * The one read of a person's collection shelf (made, saved and received),
@@ -35,11 +31,13 @@ export const myCollectionsQuery = (owner: string | null) => ({
 });
 
 /** The signed-in person's collections. A guest has none, and nothing is asked of the server for them. */
-export const useMyCollections = (): SavedCollectionRow[] => {
+export const useCollectionShelf = () => {
   const owner = useCollectionOwner();
-  const { data } = useQuery({ ...myCollectionsQuery(owner), staleTime: 1000 * 60 * 5, retry: 1 });
-  return owner ? data ?? [] : [];
+  const { data, isError, isFetching, refetch } = useQuery({ ...myCollectionsQuery(owner), staleTime: 1000 * 60 * 5, retry: 1 });
+  return { rows: owner ? data ?? [] : [], isError, isFetching, refetch };
 };
+
+export const useMyCollections = (): SavedCollectionRow[] => useCollectionShelf().rows;
 
 /** The product ids one collection holds, read through its public link. Null until known. */
 export const useCollectionProductIds = (slug: string | null): string[] | null => {

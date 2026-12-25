@@ -7,8 +7,6 @@ year: Unknown
 origin: "Wuyi Mountains, Fujian, China"
 grams: 150
 stock: Unknown
-cost: "700 RMB"
-vendor: "HangJia"
 personal: true
 tastingNotes:
   - "roasted mineral"

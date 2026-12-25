@@ -60,6 +60,10 @@ function publicData(): WisdomPilotData {
   };
 }
 
+let publicOnce: WisdomPilotData | null = null;
+/** The public pages, claims and sources, at once and never a draft: for a page that is always public (a plant, a place). */
+export const publicWisdomData = (): WisdomPilotData => (publicOnce ??= publicData());
+
 let pending: Promise<WisdomPilotData> | null = null;
 
 export function loadWisdomPilotData(): Promise<WisdomPilotData> {

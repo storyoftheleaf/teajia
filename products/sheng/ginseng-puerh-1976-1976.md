@@ -8,8 +8,6 @@ year: 1976
 origin: "Yunnan, China"
 grams: 300
 stock: 270
-cost: "6500 NT"
-vendor: "Yingge Puer"
 tastingNotes:
   - "ginseng warmth"
   - "aged sweetness"

@@ -110,6 +110,8 @@ interface AlcoveCommerceFooterProps {
    * the pricing curve folds in. Whatever the bar displayed is what gets added.
    */
   onAdd?: (grams: number, totalUsd: number) => void;
+  /** Said in place of the amount and Add when every piece in stock is already in the order. */
+  allOrderedNote?: string;
   /**
    * 'pinned' (default) is the modal card's bottom bar: top hairline + solid
    * card bg. 'rail' is the product page's desktop order module: the enclosing
@@ -173,16 +175,21 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   onChooseAmount,
   onOpenOrder,
   onAdd,
+  allOrderedNote,
   variant = 'pinned',
 }) => {
   const isTea = item.category === 'tea';
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const isLedger = variant === 'ledger';
-  const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
+  // No quote can also mean a missing price or less than one pack left.
+  // As on the shop list, only an empty tea stock is sold out.
+  const unavailable = isSoldOut && (isTea ? item.stock_g > 0 : !Number.isFinite(pricePerGram));
+  const closedLabel = unavailable ? 'Unavailable' : 'Sold out';
   /* The page's order bar (docked with onChooseAmount): on a phone, one line
      of type in the bottom bar's upper storey. */
   const orderBar = isDocked && !!onChooseAmount;
+  const dockedSoldOut = orderBar && isSoldOut && !unavailable;
   const reserveLow =
     item.sessionReserveGrams != null &&
     item.sessionReserveGrams > 0 &&
@@ -276,6 +283,9 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const orderedPacks = publicCart
     .filter(line => line.id === item.id)
     .map(line => ({ grams: line.packGrams ?? line.quantityGrams, packs: line.packs ?? 1 }));
+  // A personal offer is a single pack. The cart cannot take another copy.
+  const solePackInOrder = fixedPack && !isAdmin && !isSoldOut && orderedPacks.some(pack => pack.grams === grams);
+  const orderState = solePackInOrder || added ? 'added' : isSoldOut ? 'sold-out' : 'default';
   const inOrderGrams = orderedPacks.reduce((sum, p) => sum + p.grams * p.packs, 0);
   const inOrderLabel = !isTea ? `${inOrderGrams} ${inOrderGrams === 1 ? 'piece' : 'pieces'}` : orderedPacks
     .map(p => (p.packs > 1 ? `${p.packs} \u00d7 ${p.grams}g` : `${p.grams}g`))
@@ -303,7 +313,13 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       if (!rootRef.current?.contains(event.target as Node)) setAmountsOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setAmountsOpen(false);
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      // Dismiss the amount list first. The card behind it owns the next Escape.
+      event.preventDefault();
+      if (rootRef.current?.contains(document.activeElement)) {
+        rootRef.current.querySelector<HTMLButtonElement>('button[aria-controls][aria-expanded="true"]')?.focus({ preventScroll: true });
+      }
+      setAmountsOpen(false);
     };
     document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown);
@@ -317,6 +333,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const amountsShown = isRail || isLedger || amountsOpen;
   const amountsId = `alcove-amounts-${item.id}`;
   const activeCell = cells.find(c => c.active);
+  const amountLabel = activeCell?.label ?? (isTea ? `${grams} g` : `${grams} ${grams === 1 ? 'piece' : 'pieces'}`);
 
   if (item.ordersPaused) {
     return <p className="px-3 py-2 text-center text-ui-13 text-tea-text-sec">
@@ -371,7 +388,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       {isLedger && <p className="order-ledger__name">{item.name}</p>}
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {!orderBar && stockStatus.level !== 'ok' && (
+      {!orderBar && !isSoldOut && stockStatus.level !== 'ok' && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -411,6 +428,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             ) : (
               <AmountCellList
                 countedPieces
+                title={orderBar ? item.name : undefined}
                 cells={teawareCells}
                 variant={isLedger ? 'docked' : variant}
                 id={amountsId}
@@ -430,7 +448,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
         <>
           <div className="order-ledger__foot">
             <p className="order-ledger__total">
-              <span className="order-ledger__sum">{isSoldOut ? 'Sold out' : formatPrice ? total : `$${total}`}</span>
+              <span className="order-ledger__sum">{isSoldOut ? closedLabel : formatPrice ? total : `$${total}`}</span>
               {!isSoldOut && <span className="order-ledger__rate">{fixedPack ? `${grams} g pack` : completeRateLabel ? `${grams} g · ${completeRateLabel}` : `${grams} g`}</span>}
             </p>
             <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="order-ledger__icon tap-target">
@@ -440,28 +458,21 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <Share size={18} strokeWidth={1.2} />
             </button>
           </div>
-          <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={isSoldOut} data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}>
-            {isSoldOut ? (Number.isFinite(pricePerGram) ? 'Sold out' : 'Unavailable') : added ? 'Added ✓' : 'Add to order'}
-          </button>
+          {!isSoldOut && (
+            <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={solePackInOrder} data-state={orderState}>
+              {solePackInOrder ? 'In your order' : added ? 'Added ✓' : 'Add to order'}
+            </button>
+          )}
         </>
       ) : isDocked && onChooseAmount ? (
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={resolvedTotal(addTotalUsd).length > 6 || undefined}>
-          {/* Keep and share come first on a phone; the desk puts them last. */}
-          {/* A tea's bar has one Collect: keep it, put it in a collection or share it
-              (Adrian, 2026-12-17). Teaware keeps its heart and share. */}
-          {isTea && !dockedSoldOut && (
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined}>
+          {/* The bar has one Collect: keep it, put it in a collection or share it
+              (Adrian, 2026-12-17; teaware the same, 2026-12-25). */}
+          {!(isTea && dockedSoldOut) && (
             <CollectButton productId={item.id} name={item.name} kept={favorited} onShare={handleShare} shareCopied={shareCopied} className="alcove-dock-collect tap-target">
               <Heart size={18} strokeWidth={1.2} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
             </CollectButton>
           )}
-          {!isTea && <div className="alcove-dock-icons flex shrink-0 items-center">
-            <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-dock-icon tap-target">
-              <Heart size={17} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.4} />
-            </KeepHeart>
-            <button type="button" className="alcove-dock-icon tap-target" onClick={handleShare} aria-label="Share">
-              <Share size={17} strokeWidth={1.4} />
-            </button>
-          </div>}
           {dockedSoldOut && !isTea && (
             <div className="ml-auto flex shrink-0 items-center gap-3 pr-2.5 sm:pr-4">
               <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">Sold out</span>
@@ -492,18 +503,21 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <p>Tea comes in limited batches, and a sold-out tea may never return. On future sourcing trips, we can look for it again or find something similar.</p>
             </div>
           )}
-          {!dockedSoldOut && <div className="alcove-dock-decision" role="group" aria-label="Choose and add a tea amount">
-            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span></span> : <Button variant="plain"
+          {unavailable && <span className="ml-auto self-center text-ui-13 text-tea-text-sec">{closedLabel}</span>}
+          {!isSoldOut && allOrderedNote && <p role="status" className="m-0 self-center text-ui-13 text-tea-text-sec">{allOrderedNote}</p>}
+          {!isSoldOut && !allOrderedNote && <div className="alcove-dock-decision" role="group" aria-label={isTea ? 'Choose and add a tea amount' : 'Choose how many and add'}>
+            {/* One piece left is the whole choice, so there is nothing to open. */}
+            {fixedPack || cells.length === 0 && !isTea ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{amountLabel}</span></span> : <Button variant="plain"
               type="button"
               onClick={() => setAmountsOpen(open => !open)}
               aria-expanded={amountsOpen}
               aria-controls={amountsId}
-              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}`}
+              aria-label={`Change amount, currently ${amountLabel}`}
               className="alcove-dock-amount tap-target"
             >
               <span className="alcove-dock-amount-text">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
+                  <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{amountLabel}</span>
                   {isTea && activeCell?.rate && <span className="alcove-dock-rate">{activeCell.rate.value}<small> {activeCell.rate.unit.toLowerCase()}</small></span>}
                 </span>
               </span>
@@ -522,14 +536,13 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 window.setTimeout(() => setJustAdded(false), 1600);
                 onAdd?.(grams, addTotalUsd);
               }}
-              disabled={isSoldOut}
+              disabled={solePackInOrder}
               className="alcove-dock-add tap-target inline-flex items-center"
-              data-state={justAdded ? 'added' : 'default'}
-              aria-label={justAdded ? undefined : 'Add to order'}
+              data-state={justAdded || solePackInOrder ? 'added' : 'default'}
+              aria-label={solePackInOrder ? 'In your order' : justAdded ? undefined : 'Add to order'}
             >
-              {/* The narrowest phones show only "Add", so the total is never cut. */}
               {/* On a phone's tea ledge the total rides in the button: Add · $14 (Adrian, 2026-12-21). */}
-              {isTea ? <>{justAdded ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{resolvedTotal(addTotalUsd)}</span></> : justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
+              {justAdded || solePackInOrder ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{resolvedTotal(addTotalUsd)}</span>
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a
@@ -538,7 +551,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               belong there"). The page's top row carries the order once it holds a tea. */}
         </div>
       ) : (
-      <div className={isRail ? 'flex flex-col gap-2' : 'flex gap-2'}>
+      <div className={isRail ? 'flex flex-col gap-2' : 'flex flex-wrap gap-2'}>
         {isRail ? (
           /* Words, stacked. A heart is guessable and a conical flask is not:
              a first-time reader takes it for chemistry or for nothing. The
@@ -575,7 +588,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </button>
           </div>
         ) : (
-        <div className="flex min-h-tap shrink-0 items-center justify-center border border-tea-border px-1.5">
+        <div className="flex min-h-tap shrink-0 items-center justify-center border border-tea-border px-1">
           <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-icon-btn">
             <Heart
               size={13}
@@ -634,23 +647,23 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           type="button"
           className={`alcove-order-btn${isRail ? ' alcove-order-btn--rail' : ''}`}
           onClick={handleAdd}
-          disabled={isSoldOut}
-          data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}
+          disabled={isSoldOut || solePackInOrder}
+          data-state={orderState}
         >
           {isSoldOut ? (
-            <span className="alcove-order-verb">{Number.isFinite(pricePerGram) ? 'Sold Out' : 'Unavailable'}</span>
+            <span className="alcove-order-verb">{closedLabel}</span>
           ) : added ? (
             <span className="alcove-order-verb">Added ✓</span>
           ) : (
             <>
-              <span className="alcove-order-verb">{isRail ? 'Add' : 'Add to order'}</span>
+              <span className="alcove-order-verb">{solePackInOrder ? 'In your order' : isRail ? 'Add' : 'Add to order'}</span>
               {/* The total is what the reader is deciding about; the rate is a
                   footnote to it, not its equal. */}
               <span className="alcove-order-amt">
                 <span className="alcove-order-total">
                   {formatPrice ? total : `$${total}`}
                 </span>
-                {fixedPack ? <span className="alcove-order-rate">{grams} g pack</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
+                {fixedPack ? <span className="text-ui-12 text-tea-text-sec">{grams} g pack</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
                   <span className="alcove-order-rate">{completeRateLabel}</span>
                 )}
               </span>

@@ -8,8 +8,6 @@ year: 1980
 origin: "Yunnan, China"
 grams: 100
 stock: 800
-cost: "1000 NT"
-vendor: "Edward"
 tastingNotes:
   - "dark honey"
   - "smooth earth"

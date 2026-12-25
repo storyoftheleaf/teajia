@@ -13,12 +13,12 @@ import { LibraryGivenName } from './LibraryGivenName';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Droplets, Loader2, Minus, Plus, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronDown, Droplets, Loader2, Minus, Plus, Sparkles } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { useTeaCompassStore, entryHasContent } from '../../lib/teaCompassStore';
-import type { CaptureCardActions, CaptureCardProps } from '../curate/captureCardTypes';
+import type { CaptureCardProps } from '../curate/captureCardTypes';
 export type { CaptureCardActions } from '../curate/captureCardTypes';
-import { CURRENCIES, RetailPricePreview } from '../curate/CapturePricing';
+import { RetailPricePreview } from '../curate/CapturePricing';
 import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -27,12 +27,12 @@ import type { Currency } from '../../admin/types';
 import type { CurateReceiptProposal, InventoryPurposeValue, ReceiptAcquisitionKind, TastingData } from '../../types';
 import type { TastingCategoryId } from '../../data/tastingTaxonomy';
 import { buildVarietyDataMap, getTeaVarietyNames, getTeaVarietySuggestions } from '../../data/teaVarieties';
-import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES } from '../../wisdom';
-import type { TeaType, TeaForm, TeawareCategory, TeawareMaterial, TeawareEra, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
+import { TEA_TYPES, STORAGE_STYLES, REGION_NAMES } from '../../wisdom';
+import type { TeaType, TeaForm, TeawareCategory, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
 import { entryIsSample } from './types';
 import { acquisitionDraftLine, acquisitionUsesUnits, ledgerLineTotal, validAcquisitionQuantity } from './acquisitionPricing';
 import { clearSampleReceiptAttempt, keepSampleReceiptAttempt, readSampleReceiptAttempt, sampleScopeForEntry } from '../curate/sampleReceiptAttempt';
-import { DEFAULT_GRAMS, TEAWARE_CATEGORIES, TEAWARE_MATERIALS, TEAWARE_ERAS, YIXING_CLAY_TYPES, MATERIAL_ORIGIN_DEFAULT, generateTeaKey } from './types';
+import { DEFAULT_GRAMS, generateTeaKey } from './types';
 import { hasToken } from '../../lib/api';
 import { AutocompleteInput } from './AutocompleteInput';
 import { api } from '../../lib/api';
@@ -41,11 +41,11 @@ import { PricingRow } from './PricingRow';
 import { NoteThread } from '../shared/NoteThread';
 import { SourceNoteList, SourceNotes } from '../curate/SourceNotes';
 import { useLedgerStore } from '../../lib/ledgerStore';
-import { BottomSheet, SheetOption } from '../shared/BottomSheet';
+import { BottomSheet } from '../shared/BottomSheet';
 import { TastingSession } from '../tasting/TastingSession';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { TastingProfileStrip } from '../tasting/TastingProfileStrip';
-import { parseTeaInput } from './InputParser';
+import { parseTeaInput } from '../curate/InputParser';
 import { PhotoCapture } from './PhotoCapture';
 import { fillOriginCountry, labelScanPatch, type ExtractedTeaData } from '../../lib/labelScanFill';
 import { DuplicateNudge } from './DuplicateNudge';
@@ -54,7 +54,7 @@ import { EncounterContext } from './EncounterContext';
 import { DecisionControl } from './DecisionControl';
 import { CaptureContextChips, CaptureShareButton } from './CaptureContextChips';
 import { CaptureActionFooter } from './CaptureActionFooter';
-import { formatOrderAmount, sameMoney } from './curatePricing';
+import { formatOrderAmount, sameMoney } from '../curate/curatePricing';
 import { layoutFromAddress } from '../curate/captureFormLayout';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';
@@ -1703,6 +1703,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               costAmount={entry.priceAmount}
               grams={entry.pricePerUnitGrams}
               currency={entry.priceCurrency}
+              form={entry.form}
               {...(flowLayout ? { oneLine: true } : {})}
             />
           )}
@@ -2164,5 +2165,3 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
     </div>
   );
 };
-
-export default CaptureCard;

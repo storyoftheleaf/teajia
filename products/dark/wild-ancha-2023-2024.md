@@ -7,8 +7,6 @@ year: 2024
 origin: "Anhua, Hunan, China"
 grams: 60
 stock: Unknown
-cost: "780 RMB"
-vendor: "Luxi Master"
 restockable: true
 tastingNotes:
   - "clean woody"

@@ -1,5 +1,5 @@
 
-import { PageBack } from '../shared/PageBack';
+import { PageTop } from '../shared/PageTop';
 import React, { useState, useMemo } from 'react';
 import { Icons } from '../Icons';
 import { AnimatePresence } from 'framer-motion';
@@ -7,6 +7,9 @@ import { useAppStore } from '../../lib/store';
 import { useInventory } from '../../context/InventoryContext';
 import type { InventoryItem } from '../../types';
 import { useShopPrice } from '../shop/shopPrice';
+import { collectionQuote } from '../shop/collectionQuote';
+import { Button } from '../shared/Button';
+import { ShimmerBar } from '../shared/ShimmerBar';
 import { TastingSession, type TastingItem } from '../tasting/TastingSession';
 import { ListShell } from './primitives';
 import { SendAsCollection } from '../shop/SendAsCollection';
@@ -23,7 +26,7 @@ interface MyCollectionProps {
 
 export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }) => {
   const { favoriteTeas, toggleFavoriteTea, authUser } = useAppStore();
-  const { inventory } = useInventory();
+  const { inventory, isLoading, isError, refetch } = useInventory();
   const [tastingItem, setTastingItem] = useState<InventoryItem | null>(null);
   // The saved list is the shop, remembered. Same prices, same currency.
   const shopPrice = useShopPrice();
@@ -44,33 +47,42 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
   const handleShare = () => { void share(shareTarget); };
   const handleCopyLink = () => { void copy(shareTarget.url); };
 
-  // With nothing saved, the one way to start, then what there is to see.
+  // The catalogue can be pending or unavailable while the saved IDs are still here.
   if (favoriteItems.length === 0) {
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
-        <PageBack onBack={onBack} className="mb-4" />
-        <h1 className="h1 mb-4">Kept teas</h1>
-        <p className="text-ui-14 text-tea-text-sec leading-relaxed">
-          Tap Keep on any tea in the shop and it waits here.
-        </p>
-        <WhatThereIs rooms={1} doors={tableDoors()} />
+        <PageTop back={{ onBack }} title="Kept teas" className="!mb-4" />
+        {favoriteTeas.length === 0 ? (
+          <>
+            <p className="text-ui-14 text-tea-text-sec leading-relaxed">
+              Tap Keep on any tea in the shop and it waits here.
+            </p>
+            <WhatThereIs rooms={1} doors={tableDoors()} />
+          </>
+        ) : isLoading ? (
+          <div role="status" aria-label="Loading kept teas">
+            <ShimmerBar className="h-16 w-full" />
+          </div>
+        ) : isError ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <p role="alert" className="text-ui-14 text-tea-text-sec">Could not load your kept teas.</p>
+            <Button type="button" variant="secondary" size="sm" onClick={() => refetch()}>Try again</Button>
+          </div>
+        ) : (
+          <p className="text-ui-14 text-tea-text-sec">Your kept items are unavailable in this shop.</p>
+        )}
       </div>
     );
   }
 
   return (
     <div className="animate-[fadeIn_0.3s_ease-out]">
-      <PageBack onBack={onBack} className="mb-4" />
-
-      {/* Header, narrow form chrome, title left, share right */}
-      <div className="flex items-end justify-between mb-5 gap-3">
-        <div className="min-w-0">
-          <h1 className="h1">Kept teas</h1>
-          <p className="text-ui-12 text-tea-text-dim mt-0.5">
-            {favoriteItems.length} {favoriteItems.length === 1 ? 'tea' : 'teas'} kept
-          </p>
-        </div>
-        {!authUser && <button
+      <PageTop
+        className="!mb-5"
+        back={{ onBack }}
+        title="Kept teas"
+        line={`${favoriteItems.length} ${favoriteItems.length === 1 ? 'tea' : 'teas'} kept`}
+        aside={!authUser && <button
           onClick={handleShare}
           className="btn-secondary shrink-0"
         >
@@ -86,7 +98,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
             </>
           )}
         </button>}
-      </div>
+      />
 
       {authUser ? <SendAsCollection productIds={favoriteItems.map(item => item.id)} /> : (
       <button
@@ -115,57 +127,47 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
         )}
       </AnimatePresence>
 
-      {/* Tea list, canonical §19 ListShell/ListRow.
-          We use `as="div"` because each row has inline action buttons
-          (tasting + favorite); nesting buttons inside a button is invalid HTML. */}
       <ListShell>
         {favoriteItems.map((item) => {
           const meta = [item.type, item.origin].filter(Boolean).join(' · ');
-          const price = shopPrice.perGram(parseFloat(item.price_per_gram || '0'));
-
-          const leading = item.image ? (
-            <button
-              onClick={() => onViewItem?.(item)}
-              className="w-10 h-10 bg-tea-bg/5 overflow-hidden block"
-              title={item.name}
-            >
-              <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
-            </button>
-          ) : null;
-
-          const trailing = (
-            <div className="flex items-center gap-2">
-              <span className="text-ui-12 font-mono tabular-nums text-tea-text-sec">{price}</span>
-              <button
-                onClick={() => setTastingItem(item)}
-                className="p-2 text-tea-text-sec hover:text-tea-text transition-colors tap-target"
-                title="Add to your note"
-              >
-                <Icons.Sparkles className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => toggleFavoriteTea(item.id)}
-                className="p-2 text-tea-gold hover:text-tea-error transition-colors tap-target"
-                title="Remove from collection"
-              >
-                <Icons.Heart filled className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          );
-
           return (
-            <li key={item.id}>
-              <div className="w-full px-4 md:px-6 py-4 flex items-center gap-3 transition-colors hover:bg-tea-accent-sub">
-                {leading && <div className="shrink-0">{leading}</div>}
+            <li key={item.id} className="flex items-center pl-2 pr-1 py-2 sm:px-4 sm:gap-3 transition-colors hover:bg-tea-accent-sub">
+              <button
+                type="button"
+                onClick={() => onViewItem?.(item)}
+                className="tap-target flex-1 min-w-0 justify-start gap-1.5 sm:gap-3 text-left"
+                title={item.name}
+              >
+                {item.image && <img src={item.image} alt="" className="w-10 h-10 shrink-0 object-cover" loading="lazy" />}
+                <span className="flex flex-1 min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 break-words font-display text-ui-15 leading-tight text-tea-text">{item.name}</span>
+                    {meta && <span className="block truncate text-ui-12 text-tea-text-dim">{meta}</span>}
+                  </span>
+                  <span className="sm:shrink-0 break-words text-ui-12 font-mono tabular-nums text-tea-text-sec">
+                    {collectionQuote(item, shopPrice)}
+                  </span>
+                </span>
+              </button>
+              <div className="flex shrink-0 items-center">
                 <button
-                  onClick={() => onViewItem?.(item)}
-                  className="flex-1 min-w-0 text-left"
-                  style={{ WebkitTapHighlightColor: 'transparent' }}
+                  type="button"
+                  className="btn-icon"
+                  onClick={() => setTastingItem(item)}
+                  title="Add to your note"
+                  aria-label={`Add to your note for ${item.name}`}
                 >
-                  <div className="font-display text-ui-15 text-tea-text truncate">{item.name}</div>
-                  {meta && <div className="text-ui-12 text-tea-text-dim mt-1 truncate">{meta}</div>}
+                  <Icons.Sparkles />
                 </button>
-                <div className="shrink-0 ml-2">{trailing}</div>
+                <button
+                  type="button"
+                  className="btn-icon group"
+                  onClick={() => toggleFavoriteTea(item.id)}
+                  title="Remove from collection"
+                  aria-label={`Remove ${item.name} from collection`}
+                >
+                  <Icons.Heart filled className="text-tea-gold group-hover:text-tea-error" />
+                </button>
               </div>
             </li>
           );

@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in the 1970s, it is about fifty years old, well past where the trade starts to call raw pu’er aged. Those years are what change raw tea, and they bring in the deeper scents of age, the ginseng among them. It was kept loose and stored dry in Guangzhou."
+        "text": "Made in the 1970s, it is about {age 1970s} years old, well past where the trade starts to call raw pu’er aged. Those years are what change raw tea, and they bring in the deeper scents of age, the ginseng among them. It was kept loose and stored dry in Guangzhou."
       }
     ],
     "notice": {

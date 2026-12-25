@@ -38,7 +38,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'The tea card and its supplier',
     copy: 'Read and correct a tea, see what it is missing, keep the supplier, their contacts and their quotes.',
     tools: [
-      'tea_path', 'wisdom_entry_requests', 'finish_tea_rewrites', 'list_tea_notes', 'mark_tea_notes_used', 'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
+      'tea_path', 'wisdom_entry_requests', 'finish_tea_rewrites', 'ask_owner_question', 'list_owner_questions', 'close_owner_question', 'list_tea_notes', 'mark_tea_notes_used', 'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
       'curate_correct', 'curate_history', 'curate_undo',
       'curate_get_vendor', 'curate_save_vendor', 'rename_supplier', 'set_supplier_photo',
       'upsert_vendor_contact', 'remove_vendor_contact', 'link_vendor', 'unlink_vendor', 'link_vendor_products',
@@ -181,7 +181,7 @@ export const HOST_TOOL_GROUP: ToolGroup = {
     'host_table', 'list_my_tables', 'get_table_guests', 'answer_guest', 'add_table_tea', 'set_guest_note',
     'get_guest_notes', 'release_guest_seat', 'same_table_again', 'set_session_tasting',
     'make_circle', 'put_table_in_circle', 'list_my_circles', 'list_my_favourites',
-    'change_my_table', 'mark_who_came', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
+    'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'open_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
     'set_your_table', 'ask_guest_back', 'offer_article',
     'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
   ],

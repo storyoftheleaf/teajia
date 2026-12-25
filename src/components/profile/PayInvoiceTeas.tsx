@@ -14,6 +14,7 @@ import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
 import type { PayLinkTeaLine } from './types';
 import { invoiceKeepTeas } from './PayInvoiceGuide';
+import { InvoiceParcel, type InvoiceParcelProps } from './InvoiceParcel';
 import { invoiceSumLines, type InvoiceSums } from './payInvoiceSums';
 
 // The tea's own page and the tasting come after the invoice is on the screen:
@@ -30,7 +31,9 @@ const ListTasting = lazyPreload(() => import('../shop/ListTasting').then(m => ({
  * sell carries none. Shown only to a
  * holder of the invoice's own link; the worker decides that before it sends a line.
  */
-export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin, sellerSlug }: {
+export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin, sellerSlug, parcel }: {
+  /** The order was sent: the teas are drawn as the buyer's own page for them, not as the invoice. */
+  parcel?: Omit<InvoiceParcelProps, 'rows' | 'formatPrice' | 'onOpen' | 'onTaste'>;
   lines: readonly PayLinkTeaLine[];
   sellerSlug?: string | null;
   /** A percent off the shop offered, shown as its own line above the total. */
@@ -101,7 +104,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
         totalUsd: Math.round(line.line_total_usd * 100) / 100,
         label: line.unit === 'g' ? undefined : `${line.quantity} ${line.quantity === 1 ? 'piece' : 'pieces'}`,
       };
-      return { id, line, product: card, card: { ...card, id } as InventoryItem, amount };
+      return { id, line, shop, product: card, card: { ...card, id } as InventoryItem, amount };
     });
   }, [lines, listed]);
   const sumLines = invoiceSumLines({
@@ -138,6 +141,9 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
   if (lines.length === 0) return null;
   return (
     <section aria-label="What this pays for" data-testid="pay-invoice-teas">
+      {parcel ? (
+        <InvoiceParcel {...parcel} rows={rows} formatPrice={exact} onOpen={setOpenId} onTaste={onJoin ? openTasting : undefined} />
+      ) : <>
       <TeaLedger
         groups={groups}
         activeType="All"
@@ -164,7 +170,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           setOpenId(card.id);
         }}
         weighOptionsFor={card => { const row = byId.get(card.id); return row ? [row.amount] : undefined; }}
-        actsOn={card => Boolean(byId.get(card.id)?.line.product_id)}
+        productIdFor={card => byId.get(card.id)?.line.product_id}
         onTaste={onJoin ? card => { if (byId.get(card.id)?.line.product_id) openTasting(card.id); } : undefined}
       />
       {(discountEditor || (discount && discount.amount_usd > 0)) && (
@@ -206,6 +212,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           <span className="font-display text-ui-22 tabular-nums text-tea-text">{exact(sumLines.toPayUsd)}</span>
         </div>
       )}
+      </>}
       {tastingRow?.line.product_id && onJoin && (
         <Suspense fallback={null}><ListTasting item={{ ...tastingRow.product, id: tastingRow.line.product_id }} signedIn={signedIn} teas={joinTeas}
           onClose={closeTasting} onJoin={mode => onJoin(mode, joinTeas)} /></Suspense>

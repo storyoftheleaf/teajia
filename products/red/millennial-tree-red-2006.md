@@ -7,8 +7,6 @@ year: 2006
 origin: "Yunnan, China"
 grams: 357
 stock: 357
-cost: "1720 NT"
-vendor: "Lucky"
 tastingNotes:
   - "dark honey"
   - "dried rose"

@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../src/wisdom/reference/generatedPages';
 
 export const TEA_REFERENCE_ISSUE_CATEGORIES = [
@@ -125,6 +126,7 @@ function assertOnlyFields(body: Record<string, unknown>, allowed: ReadonlySet<st
 
 function canonicalRoute(page: CanonicalPage): string | null {
   if (page.kind === 'named_tea') return `/wisdom/named/${page.id}`;
+  if (page.kind === 'producer') return `/wisdom/producer/${page.id}`;
   if (page.kind === 'tea_family') return `/wisdom/family/${page.id}`;
   if (page.kind === 'tea_type') return `/wisdom/type/${page.id}`;
   if (page.kind === 'major_region' || page.kind === 'tea_area') return `/wisdom/region/${page.id}`;
@@ -364,11 +366,10 @@ export async function resolveTeaReferenceIssues(
     throw new TeaReferenceIssueError('One to 100 unique issue IDs are required', 400, 'invalid_issue_ids');
   }
   const ids = [...input.ids] as string[];
-  const placeholders = ids.map(() => '?').join(', ');
   const existing = await db.prepare(`
     SELECT id FROM tea_reference_issues
-    WHERE account_id = ? AND status = 'open' AND id IN (${placeholders})
-  `).bind(context.accountId, ...ids).all<{ id: string }>();
+    WHERE account_id = ? AND status = 'open' AND id IN ${ID_LIST}
+  `).bind(context.accountId, idList(ids)).all<{ id: string }>();
   if (existing.results.length !== ids.length) {
     throw new TeaReferenceIssueError('One or more open issues were not found', 404, 'issues_not_found');
   }
@@ -376,17 +377,17 @@ export async function resolveTeaReferenceIssues(
   const update = await db.prepare(`
     UPDATE tea_reference_issues
     SET status = 'resolved', resolved_by_user_id = ?, resolved_at = datetime('now')
-    WHERE account_id = ? AND status = 'open' AND id IN (${placeholders})
+    WHERE account_id = ? AND status = 'open' AND id IN ${ID_LIST}
       AND (
         SELECT COUNT(*) FROM tea_reference_issues
-        WHERE account_id = ? AND status = 'open' AND id IN (${placeholders})
+        WHERE account_id = ? AND status = 'open' AND id IN ${ID_LIST}
       ) = ?
   `).bind(
     context.userId,
     context.accountId,
-    ...ids,
+    idList(ids),
     context.accountId,
-    ...ids,
+    idList(ids),
     ids.length,
   ).run();
   if (Number(update.meta.changes ?? 0) !== ids.length) {

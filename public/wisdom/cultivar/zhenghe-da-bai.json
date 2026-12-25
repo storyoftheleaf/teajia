@@ -1,39 +1,28 @@
 {
   "id": "zhenghe-da-bai",
   "name": "Zhenghe Da Bai",
-  "chineseName": "政和大白",
+  "chineseName": "政和大白茶",
   "altNames": [
-    "Hua Cha #2 (technical name)"
+    "Zhenghe Da Bai Cha",
+    "Zhenghe Big White"
   ],
   "originCountry": "China",
-  "originRegion": "Zhenghe (Fujian)",
-  "developedYear": 1890,
-  "parentage": "Selected from the native Zhenghe heirloom population.",
-  "description": "'Zhenghe Big White'. A close cousin to Fuding Da Bai, this cultivar is the foundation of white tea from the inland Zhenghe region. It is known for producing white teas that are fuller-bodied, darker in color, and deeper in flavor compared to those from Fuding, often with notes of dried fruit and wood. It is also a key cultivar for some Fujian black teas.",
-  "plantType": "Vigorous, semi-arbor type with a later budding time than Fuding Da Bai (Camellia sinensis var. sinensis).",
-  "environment": "Thrives in the cooler, high-altitude, and foggy inland environment of Zhenghe County. The longer growing cycle contributes to its deeper flavor accumulation.",
-  "processing": "The processing for Zhenghe white tea is similar to Fuding (long withering, gentle drying), but the later-budding, slower-growing nature of the cultivar results in a different final product. The leaves accumulate different compounds, leading to a deeper flavor.",
-  "oxidation": "Undergoes a slightly higher degree of natural oxidation during its longer withering process compared to Fuding teas, which contributes to its darker color and deeper flavor profile.",
-  "roasting": "Like other white teas, it is not roasted. The final step is a thorough, low-temperature drying.",
-  "versatility": "Quite versatile. It is a star performer for a distinct style of white tea and is also one of the classic, foundational cultivars for traditional Fujian black tea (Congou/Gongfu style).",
-  "distribution": {
-    "china": [
-      "Fujian Province (Zhenghe County and surrounding inland areas)"
-    ]
-  },
+  "originRegion": "Tieshan, Zhenghe, Fujian",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Zhenghe Da Bai, the big white of Zhenghe, is a cultivar from Tieshan in Zhenghe, a mountain county in northern Fujian. It is a small tree with large leaves that buds late, and it is spread only from its own wood, by cuttings and layers, so the bushes are copies of one another. It was approved as a national cultivar in 1985. The leaf suits white tea, Silver Needle and White Peony among them, and it is also made into red and green.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
   "expressions": {
-    "White Tea": {
-      "Zhenghe Silver Needle & White Peony": "These teas are known for being deeper, often with notes of dark fruit, hay, and a fuller, rounder mouthfeel than their Fuding counterparts."
-    },
-    "Black Tea": {
-      "Panyong Congou": "This cultivar is traditionally used to make this classic Fujian black tea, known for its smooth, sweet profile."
-    }
+    "White Tea": {},
+    "Black Tea": {}
   },
-  "sensory": {
-    "aroma": "Dried date, autumn leaves, subtle woodiness, hay",
-    "flavor": "Deeper natural sweetness, hints of dark fruit (fig, date), and a slightly earthy undertone.",
-    "mouthfeel_liquor": "Fuller-bodied and rounder than Fuding white teas, with a smooth, lasting finish. The liquor is a deeper golden-amber color."
-  },
+  "sensory": null,
   "authorshipRung": "drafted",
   "holding": "cultivars",
   "license": "CC BY 4.0, see LICENSE.txt",

@@ -242,5 +242,3 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
     </div>
   );
 };
-
-export default ContentLinksEditor;

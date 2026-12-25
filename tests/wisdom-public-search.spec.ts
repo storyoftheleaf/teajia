@@ -17,11 +17,53 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
+test('a named tea shows its other name just once even when its map plate is missing', async ({ page }) => {
+  await page.goto('/wisdom/named/yun-shen-chu');
+  await expect(page.getByText('Also written Deep in the Clouds', { exact: true })).toHaveCount(1);
+});
+
+test('map search clears the zoom controls and the last match stays reachable on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/wisdom/map');
+  const search = page.getByRole('searchbox', { name: 'Find in the web' });
+  const zoom = page.getByRole('button', { name: 'Further', exact: true });
+  await expect(search).toBeVisible();
+  await expect(zoom).toBeVisible();
+  for (const height of [568, 320]) {
+    await page.setViewportSize({ width: height === 568 ? 320 : 568, height });
+    const box = (await search.boundingBox())!;
+    expect(box.x + box.width).toBeLessThan((await zoom.boundingBox())!.x);
+    await search.fill('tea');
+    const matches = page.getByRole('dialog', { name: 'The Wisdom web' }).getByRole('list').getByRole('button');
+    await expect(matches.first()).toBeVisible();
+    await matches.first().scrollIntoViewIfNeeded();
+    await expect(matches.first()).toBeInViewport({ ratio: 1 });
+    await matches.last().scrollIntoViewIfNeeded();
+    await expect(matches.last()).toBeInViewport({ ratio: 1 });
+    await search.clear();
+  }
+});
+
 test('Wisdom heading levels follow the region title once its reference loads', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/wisdom/region/fuding');
   await expect(page.getByRole('heading', { name: 'Fuding', level: 1 })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Sits in/i, level: 2 })).toBeVisible();
+});
+
+test('a long reference heading keeps its fact count inside the column on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/wisdom/region/mengku-township-lincang');
+  const headings = page.locator('article section[aria-labelledby^="reference-"] h2');
+  await expect(headings.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const clipped = await headings.evaluateAll(items => items.flatMap(heading => {
+    const bounds = heading.getBoundingClientRect();
+    const count = heading.lastElementChild?.getBoundingClientRect();
+    return count && count.right <= bounds.right + 1 && heading.scrollWidth <= heading.clientWidth + 1
+      ? [] : [heading.textContent];
+  }));
+  expect(clipped).toEqual([]);
 });
 
 test('Glossary letters fit, clearing returns focus, and related entries are reachable by keyboard', async ({ page }) => {

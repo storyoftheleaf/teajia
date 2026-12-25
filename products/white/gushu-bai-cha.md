@@ -7,8 +7,6 @@ year: Unknown
 origin: "Lincang, Yunnan, China"
 grams: Unknown
 stock: Unknown
-cost: "350 RMB"
-vendor: "Yunan Fam"
 restockable: true
 tastingNotes:
   - "thick honey"

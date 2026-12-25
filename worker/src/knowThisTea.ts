@@ -26,7 +26,7 @@
  * served by /api/media only while the question is on the table (familyMedia.ts).
  */
 import { checkPhoto, sameShape } from './familyRoutes';
-import { isTeaTablePlatformOwner, type TableRead } from './teaTable';
+import type { TableRead } from './teaTable';
 import { QUESTION_PHOTO_KEY_PREFIX } from './familyMedia';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { KNOW_THIS_TEA_LIMITS, KNOW_THIS_TEA_MOST, knowThisTeaOpen } from '../../src/lib/knowThisTea';
@@ -35,6 +35,8 @@ import {
   type FamilyPhotographShape,
 } from '../../src/lib/familyContract';
 import type { KnowThisTeaAsked, KnowThisTeaManageItem, KnowThisTeaNote, TeaTableQuestion } from '../../src/lib/knowThisTeaContract';
+import { privateJson } from './privateJson';
+import { isPlatformOwner } from './platformOwner';
 
 export type KnowThisTeaEnv = {
   DB: D1Database;
@@ -52,7 +54,6 @@ const MEDIA_PREFIX = 'https://media.teajia.co/';
 const MULTIPART_ALLOWANCE = 64 * 1024;
 const NOTES_PER_DAY = 20;
 
-const privateJson = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
 const publicJson = (value: unknown) => Response.json(value, { headers: { 'Cache-Control': 'no-store' } });
 const refuse = (status: number, error: string, code: string) => privateJson({ error, code }, status);
 /** The one answer for absent, closed and not yours. */
@@ -396,7 +397,7 @@ export function knowThisTeaRoutes<E extends KnowThisTeaEnv>(deps: KnowThisTeaDep
   const platformOwner = async (request: Request, env: E): Promise<Person | { error: Response }> => {
     const person = await signedIn(request, env);
     if ('error' in person) return person;
-    if (!(await isTeaTablePlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
+    if (!(await isPlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
     return person;
   };
   const withPerson = (act: (env: E, person: Person, id: string, request: Request) => Promise<Response>): Handler<E> =>

@@ -1,3 +1,4 @@
+import { invoiceStockReturnStatements } from '../src/voidStockReturn';
 import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { sha256Hex } from '../src/inquiryDomain';
@@ -25,9 +26,9 @@ async function setup(scopes = ['inventory:read', 'stock:write', 'customers:read'
   db.sqlite.exec(`
     UPDATE accounts SET default_shipping_rate_per_kg = 85, default_shipping_rate_currency = 'Yuan' WHERE id = '${SHOP}';
     INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd) VALUES ('Yuan', 6.675), ('USD', 1);
-    INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor', '${SHOP}', 'Song Shang Pin', '["vendor"]');
+    INSERT INTO customers (id, account_id, name, tags) VALUES ('vendor', '${SHOP}', 'Shan Ming Pin', '["vendor"]');
     INSERT INTO tea_compass_entries (id, account_id, user_id, name, type, vendor_id, vendor_name, price_amount, price_currency, price_per_unit_grams, photos)
-      VALUES ('shuixian', '${SHOP}', '${OWNER}', 'Shuixian Dancong', 'Oolong', 'vendor', 'Song Shang Pin', 400, 'Yuan', 1000, '[]');
+      VALUES ('shuixian', '${SHOP}', '${OWNER}', 'Shuixian Dancong', 'Oolong', 'vendor', 'Shan Ming Pin', 400, 'Yuan', 1000, '[]');
     INSERT INTO curate_receipt_proposals (id, account_id, compass_entry_id, product_id, product_name, product_type, purpose, quantity, unit, acquisition_kind, idempotency_key, proposed_by_user_id)
       VALUES ('arrival', '${SHOP}', 'shuixian', NULL, 'Shuixian Dancong', 'Oolong', 'working', 5000, 'g', 'purchase', 'manual', '${OWNER}');
     INSERT INTO products (id, account_id, type, product_name, status, stock_grams, cost_amount, cost_currency, quantity_purchased)
@@ -91,8 +92,8 @@ describe('make_invoice', () => {
     expect(done.total_usd).toBe(321);
     expect(done.pay_url, JSON.stringify(done)).toMatch(/^https:\/\/shop\.test\//);
     const invoice: any = db.sqlite.prepare('SELECT * FROM invoices WHERE id = ?').get(done.invoice_id);
-    expect(invoice).toMatchObject({ customer_name: 'Max', status: 'Draft', payment_status: 'unpaid', inventory_deducted: 0 });
-    expect(invoice.notes).toMatch(/Stock already taken out: 100 g Shuixian Dancong/);
+    expect(invoice).toMatchObject({ customer_name: 'Max', status: 'Draft', payment_status: 'unpaid', inventory_deducted: 1 });
+    expect(invoice.notes).toMatch(/Left from outside counted stock: 100 g Y562/);
     expect(invoice.customer_id).toBe(done.customer.id);
     const items = db.sqlite.prepare('SELECT product_id, custom_name, quantity, price_at_sale, quantity_unit FROM invoice_line_items WHERE invoice_id = ? ORDER BY price_at_sale').all(done.invoice_id);
     const shuixian: any = db.sqlite.prepare("SELECT * FROM products WHERE source_compass_entry_id = 'shuixian'").get();
@@ -111,6 +112,26 @@ describe('make_invoice', () => {
       { item: 'Shuixian Dancong', before: 5000, after: 4900, unit: 'g' },
       { item: 'Y562', left_alone_at: 1560 },
     ]);
+    // Correcting the line for the box, by either tool, moves no stock: it never left the shelf.
+    const correct = async (tool: string, args: any) => rpc(tool, { ...args, confirm: (await rpc(tool, args)).confirmation_token });
+    expect(await correct('change_invoice_line', { invoice_id: done.invoice_id, product_id: 'y562', quantity: 80 })).toMatchObject({ committed: true, stock: 'left alone' });
+    expect(await correct('edit_invoice_lines', { invoice_id: done.invoice_id, change: [{ product_id: 'y562', grams: 100 }] })).toMatchObject({ committed: true, stock: [] });
+    expect(db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'y562'").get()).toMatchObject({ stock_grams: 1560 });
+    // The customer pays: nothing leaves the shelf a second time, and the box that was never on it stays put.
+    const pay = { invoice_id: done.invoice_id, method: 'wise' };
+    const paying = await rpc('mark_invoice_paid', pay);
+    expect((await rpc('mark_invoice_paid', { ...pay, confirm: paying.confirmation_token })).committed).toBe(true);
+    expect(db.sqlite.prepare('SELECT stock_grams FROM products WHERE id = ?').get(shuixian.id)).toMatchObject({ stock_grams: 4900 });
+    expect(db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'y562'").get()).toMatchObject({ stock_grams: 1560 });
+    // Voiding it later gives back what left the shelf and nothing for the box that was never on it.
+    const returns = await invoiceStockReturnStatements(db as any, {
+      accountId: invoice.account_id, invoiceId: done.invoice_id, invoiceNumber: invoice.invoice_number, userEmail: null,
+      note: null, reason: 'VOID', claimToken: 'void-test',
+    });
+    db.sqlite.prepare("UPDATE invoices SET fulfillment_claim_token = 'void-test' WHERE id = ?").run(done.invoice_id);
+    await (db as any).batch(returns);
+    expect(db.sqlite.prepare('SELECT stock_grams FROM products WHERE id = ?').get(shuixian.id)).toMatchObject({ stock_grams: 5000 });
+    expect(db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'y562'").get()).toMatchObject({ stock_grams: 1560 });
     // Each step left its own line for list_agent_changes.
     const tools = (db.sqlite.prepare("SELECT details FROM activity_logs WHERE action = 'MCP_TOOL_CALL'").all() as any[])
       .map(r => JSON.parse(r.details)).filter(d => d.confirmed).map(d => d.tool);

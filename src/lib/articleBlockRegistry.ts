@@ -267,14 +267,6 @@ export const EDITABLE_ARTICLE_BLOCK_TYPES = Object.values(ARTICLE_BLOCK_REGISTRY
   .filter(entry => entry.editorSupport === 'editable')
   .map(entry => entry.type);
 
-export const KEEPER_ARTICLE_BLOCK_TYPES = Object.values(ARTICLE_BLOCK_REGISTRY)
-  .filter(entry => entry.keeperTemplate)
-  .map(entry => entry.type);
-
 export function getArticleBlockLabel(type: ArticleBlockType): string {
   return ARTICLE_BLOCK_REGISTRY[type]?.label ?? type;
-}
-
-export function getArticleBlockEditorSupport(type: ArticleBlockType): ArticleBlockEditorSupport {
-  return ARTICLE_BLOCK_REGISTRY[type]?.editorSupport ?? 'read_only';
 }

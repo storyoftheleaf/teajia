@@ -80,6 +80,8 @@ function ReviewPanel({ eventId, accountId, userId, reviewer }: {
   const currentPage = Math.min(pagedIndex, Math.max(0, Math.ceil(entries.length / PAGE_SIZE) - 1));
   const displayed = entries.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
   const Heading = host ? 'h3' : 'h2';
+  // On a host's own table page an empty book is not drawn at all.
+  if (host && !query.isError && entries.length === 0) return null;
 
   return (
     <section aria-labelledby={headingId} className="mt-6 border-t border-tea-border pt-4">

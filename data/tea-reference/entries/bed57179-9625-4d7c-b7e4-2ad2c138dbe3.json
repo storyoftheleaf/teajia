@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "At forty-three years it belongs to Taiwan’s tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. Tea chosen for keeping starts well roasted and dry, and keepers roast it again at low heat from time to time to drive out the moisture it takes in. It is stored cool, dry, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longer of the two."
+        "text": "At {age 1983} years it belongs to Taiwan’s tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. Tea chosen for keeping starts well roasted and dry, and keepers roast it again at low heat from time to time to drive out the moisture it takes in. It is stored cool, dry, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longer of the two."
       }
     ],
     "notice": {
@@ -49,7 +49,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:notice-aged",

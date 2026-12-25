@@ -511,13 +511,14 @@ export function buildGeneratedTeaReferenceCatalogue(
       const matches = canonicalType
         ? products.filter(product => normalizeTeaType(product.type) === canonicalType)
         : products.filter(product => matchesStylePage(product, page.id));
-      if (!matches.some(product => product.status === 'Active')) return [];
+      // A written type is listed and read whether or not the shop has a tea of it.
+      const inShop = matches.some(product => product.status === 'Active');
       return [{
         id: page.id,
         name: page.label,
         familyId: page.parentId ?? '',
         facts: buildGeneratedTeaReferenceFacts(page),
-        productIds: orderedUniqueIds(matches.map(product => product.id)),
+        productIds: inShop ? orderedUniqueIds(matches.map(product => product.id)) : [],
       }];
     });
   const families = GENERATED_TEA_REFERENCE_PAGES
@@ -534,7 +535,7 @@ export function buildGeneratedTeaReferenceCatalogue(
         ? directMatches.map(product => product.id)
         : [];
       const productIds = orderedUniqueIds([...controlledMatches, ...directIds]);
-      return productIds.length === 0 ? [] : [{
+      return [{
         id: page.id,
         name: page.label,
         facts: buildGeneratedTeaReferenceFacts(page),
