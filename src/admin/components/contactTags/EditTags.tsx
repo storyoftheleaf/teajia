@@ -3,7 +3,6 @@ import { Pencil, Search, Trash2 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { Modal } from '../../../components/shared/Modal';
 import { useToast } from '../Toast';
-import { ConfirmModal } from '../ConfirmModal';
 import { SUPPLIER_WORD, type TagWord } from './tagWords';
 
 // Tidying the tag words, opened from the row over the customer list. Rename
@@ -142,16 +141,15 @@ export const EditTags: React.FC<EditTagsProps> = ({ words, onClose, onChanged })
         </div>
       </Modal>
 
-      <ConfirmModal
-        isOpen={!!deleting}
-        onClose={() => setDeleting(null)}
-        onConfirm={() => void saveDelete()}
-        title="Delete tag?"
-        description={deleting ? `Takes "${deleting.tag}" off ${people(deleting.count)}. This cannot be undone.` : undefined}
-        confirmLabel="Delete"
-        variant="destructive"
-        isLoading={busy}
-      />
+      <Modal isOpen={!!deleting} onClose={() => { if (!busy) setDeleting(null); }} title="Delete tag?">
+        <div className="px-6 py-5">
+          {deleting && <p className="text-ui-13 leading-relaxed text-tea-text-sec">Takes "{deleting.tag}" off {people(deleting.count)}. This cannot be undone.</p>}
+          <div className="mt-4 flex items-center justify-between border-t border-tea-border pt-4">
+            <button type="button" onClick={() => setDeleting(null)} disabled={busy} className={QUIET}>Cancel</button>
+            <button type="button" onClick={() => void saveDelete()} disabled={busy} className="btn-secondary btn-danger">Delete</button>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 };
