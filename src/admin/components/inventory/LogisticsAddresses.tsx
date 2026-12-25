@@ -1,5 +1,5 @@
 import '../../../styles/manage-rooms.css';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/api';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsService } from '../../../lib/logisticsTypes';

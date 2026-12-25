@@ -325,5 +325,3 @@ export const SupplierSheet: React.FC<SupplierSheetProps> = ({ vendorId, vendorNa
     </BottomSheet>
   );
 };
-
-export default SupplierSheet;

@@ -1,6 +1,5 @@
 import '../../../styles/manage-rooms.css';
 import { stampDay } from '../../../lib/serverStamp';
-import { mediaUrl } from '../../../lib/mediaUrl';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { NotesWaitingMark } from '../../../components/tea/TeaNotes';
 import { WrittenMark } from './WrittenMark';

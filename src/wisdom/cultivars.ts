@@ -35,10 +35,6 @@ export function matchCultivar(...names: Array<string | null | undefined>): Culti
   return null;
 }
 
-/** Cultivars recorded as coming from a given place. */
-export const cultivarsFromRegion = (region: string): Cultivar[] =>
-  CULTIVARS.filter(cultivar => cultivar.originRegion?.toLowerCase().includes(region.toLowerCase()));
-
 /** Direct descendants, read out of the recorded breeding lineage. */
 export function childrenOf(cultivar: Cultivar): Cultivar[] {
   const names = [cultivar.name, ...cultivar.altNames].map(name => name.toLowerCase());

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mic, Star } from 'lucide-react';
 import { useVoiceCapture } from '../../hooks/useVoiceCapture';
 

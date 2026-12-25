@@ -10,7 +10,6 @@ import {
 import {
   resolveLineage,
   type TeaLineageProduct,
-  type TeaLineageResolution,
 } from '../../wisdom/productIdentity';
 import { authorshipLine } from '../../wisdom/authorship';
 import { FactGrid, orderFacts, type Fact } from './FactGrid';
@@ -207,5 +206,3 @@ export const TeaLineage: React.FC<{ product: TeaLineageProduct }> = ({ product }
     </section>
   );
 };
-
-export default TeaLineage;

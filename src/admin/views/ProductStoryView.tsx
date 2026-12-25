@@ -725,5 +725,3 @@ export const ProductStoryView: React.FC<{ sales?: StorySales }> = ({ sales }) =>
     </div>
   );
 };
-
-export default ProductStoryView;

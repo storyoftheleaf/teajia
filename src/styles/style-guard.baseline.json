@@ -1,9 +1,9 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1317,
-    "sizes": 1316,
-    "fonts": 626
+    "colors": 1314,
+    "sizes": 1308,
+    "fonts": 625
   },
   "files": {
     "index.html": {
@@ -602,7 +602,7 @@
       "fonts": 0
     },
     "src/designTokens.ts": {
-      "colors": 132,
+      "colors": 129,
       "sizes": 6,
       "fonts": 8
     },
@@ -796,11 +796,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/pages/wisdom/wisdomShared.tsx": {
-      "colors": 0,
-      "sizes": 2,
-      "fonts": 0
-    },
     "src/samples/SampleLabelSheet.tsx": {
       "colors": 17,
       "sizes": 4,
@@ -818,8 +813,8 @@
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 346,
-      "fonts": 3
+      "sizes": 340,
+      "fonts": 2
     },
     "src/styles/reader-animations.css": {
       "colors": 4,

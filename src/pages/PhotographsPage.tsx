@@ -1,5 +1,4 @@
 import { PageTop } from '../components/shared/PageTop';
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export const PHOTOGRAPH_SECTIONS: Array<{ title: string; body: string[] }> = [

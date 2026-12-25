@@ -1,7 +1,6 @@
 // The review of launches 3 to 5 with every switch off
 // (guests-build/launches-3-5-flags-off-audit.md): the site's part of the
 // Launch 3 items fixed on build/l3-a3-privacy.
-import React from 'react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';

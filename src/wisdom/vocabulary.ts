@@ -93,7 +93,6 @@ export function normalizeTeaForm(value: string | null | undefined): TeaForm | nu
 }
 
 export const isTeaType = (value: string): value is TeaType => (TEA_TYPES as readonly string[]).includes(value);
-export const isTeaForm = (value: string): value is TeaForm => (TEA_FORMS as readonly string[]).includes(value);
 
 /**
  * Option list for a picker that must not silently drop a value a record already

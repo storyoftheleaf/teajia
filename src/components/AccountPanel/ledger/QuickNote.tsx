@@ -1,7 +1,6 @@
 // A thought about anything, said or typed in one tap from Your Table. It is
 // the site's one note thread with no tea on it, kept in Your words. Adrian,
 // 2026-12-24: "I don't really know what the note means", so the sheet says it.
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '../../shared/Modal';
 import { NoteThread } from '../../shared/NoteThread';

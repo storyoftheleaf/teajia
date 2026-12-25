@@ -1,7 +1,7 @@
 import { PageTop } from '../components/shared/PageTop';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';

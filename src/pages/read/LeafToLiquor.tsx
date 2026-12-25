@@ -12,7 +12,7 @@
  *   V  Reverie    , cinematic full-screen sections that snap, one idea per screen
  * Ported pixel-faithfully from the tea-article-redesign mockup.
  */
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {

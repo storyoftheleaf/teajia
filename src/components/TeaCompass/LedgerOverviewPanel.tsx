@@ -150,5 +150,3 @@ export const LedgerOverviewPanel: React.FC = () => {
     </aside>
   );
 };
-
-export default LedgerOverviewPanel;

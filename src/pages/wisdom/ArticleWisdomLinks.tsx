@@ -32,8 +32,6 @@ export const ArticleWisdomLinks: React.FC<{ uses?: readonly { claim_id: string }
   );
 };
 
-export default ArticleWisdomLinks;
-
 const DESTINATION_KIND: Array<[string, string]> = [
   ['/wisdom/grade/', 'Leaf grade'],
   ['/wisdom/type/', 'Tea type'],

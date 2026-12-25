@@ -77,5 +77,3 @@ export const CaptureActionFooter: React.FC<CaptureActionFooterProps> = ({
     </>
   );
 };
-
-export default CaptureActionFooter;

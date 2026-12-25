@@ -97,5 +97,3 @@ export const SessionStack: React.FC<SessionStackProps> = ({
     </div>
   );
 };
-
-export default SessionStack;

@@ -10,7 +10,9 @@ import { api } from '../../lib/api';
 import { fmtShopPrice } from '../../utils/formatNumber';
 import { serverStampDate } from '../../lib/serverStamp';
 
-const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
+/** A bare field with one rule under it, on the invoice sheets. */
+export const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
+
 const CAPS = 'text-ui-10 uppercase tracking-[0.2em]';
 
 export interface OpenableInvoice {

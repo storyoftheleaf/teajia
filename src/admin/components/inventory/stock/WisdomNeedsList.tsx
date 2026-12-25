@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { GENERATED_CLAIMS } from '../../../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../../../wisdom/reference/generatedPages';
 import { WHY, wisdomNeeds, type WisdomNeed } from '../../../../wisdom/reference/wisdomNeeds';

@@ -1,37 +1,16 @@
 import '../../styles/manage-rooms.css';
 import { stampDay } from '../../lib/serverStamp';
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Plus, ChevronDown, Loader2, X, Trash2 } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
+import { ShoppingBag, Plus, Loader2, X, Trash2 } from 'lucide-react';
 import { api, ApiError, isTransientApiError, PurchaseOrder } from '../../lib/api';
 import { useProducts, useCustomers } from '../hooks/useAdminData';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useSupplierKinds } from '../../components/vendors/supplierKinds';
-import { useToast } from '../components/Toast';
-import { IncomingReceiptsPanel } from '../components/inventory/IncomingReceiptsPanel';
 import { PurchaseTrackingView } from '../components/inventory/PurchaseTrackingView';
-import { refreshCommerceQueries } from '../../lib/refreshCommerce';
 import { TeaCard, TeaCardControlRow, TeaCardTitle } from '../../components/tea/TeaCard';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
-
-const PO_STATUSES = ['pending', 'ordered', 'received', 'cancelled'] as const;
-type PoStatus = typeof PO_STATUSES[number];
-
-const STATUS_LABELS: Record<string, string> = {
-  pending: 'Pending',
-  ordered: 'Ordered',
-  received: 'Received',
-  cancelled: 'Cancelled',
-};
-
-const STATUS_STYLES: Record<string, string> = {
-  pending: 'bg-tea-elevated text-tea-text-sec',
-  ordered: 'bg-tea-gold/10 text-tea-text ring-1 ring-inset ring-tea-gold/40',
-  received: 'bg-tea-elevated text-tea-text',
-  cancelled: 'bg-tea-elevated text-tea-text-dim',
-};
 
 const NEW_STOCK_ITEM = 'new-stock-draft';
 const NEW_STOCK_ITEM_HELP = 'supplier-order-new-stock-help';
@@ -41,10 +20,6 @@ interface NewPoItem {
   product_name: string;
   quantity: string;
   unit: 'g' | 'unit';
-}
-
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // ── New PO Form ──
@@ -376,168 +351,6 @@ const MatchPurchaseLines: React.FC<{po:PurchaseOrder;onClose:()=>void;onPrepared
     {lines.map((line,index)=><div key={index} className="space-y-2 border-b border-tea-border py-2"><p className="text-ui-13 text-tea-text">{line.product_name}</p><div className="flex flex-wrap gap-2"><select aria-label={`Holding for line ${index+1}`} disabled={saving} value={line.product_id} onChange={event=>{const product=products.find(item=>item.id===event.target.value);update(index,{product_id:event.target.value,product_name:product?.givenName||product?.productName||line.product_name,unit:product?.type==='Teaware'?'unit':'g',source_movement_id:undefined})}} className="admin-input min-w-0 flex-1"><option value="">Choose holding</option>{products.map(product=><option key={product.id} value={product.id}>{product.givenName||product.productName}</option>)}</select><label className="text-ui-12 text-tea-text-sec"><input aria-label={`Quantity for line ${index+1}`} disabled={saving} type="number" min="0" step={line.unit==='unit'?1:'any'} value={line.quantity} onChange={event=>update(index,{quantity:event.target.value,source_movement_id:undefined})} className="admin-input w-24"/>{line.unit==='unit'?' units':' g'}</label></div>{legacyIntake&&<OriginalStockMovement productId={line.product_id} quantity={Number(line.quantity)} value={line.source_movement_id || ''} onChange={id=>update(index,{source_movement_id:id})}/>}</div>)}
     <div className="flex flex-wrap justify-end gap-2"><button type="button" disabled={saving} onClick={onClose} className="tap-target px-3 text-ui-13 text-tea-text-sec">Cancel</button><button type="button" disabled={saving||!valid} onClick={()=>void prepare()} className="btn-primary tap-target">{saving?'Preparing…':legacyIntake?'Link recorded stock':'Save matches'}</button></div>
   </section></div>;
-};
-
-// ── Main Page ──
-export const LegacyPurchaseOrdersPage: React.FC = () => {
-  const { showToast } = useToast();
-  const [searchParams]=useSearchParams();
-  const reviewId=searchParams.get('purchaseId');
-  const openedReview=React.useRef<string|null>(null);
-  const queryClient = useQueryClient();
-  const [isNewFormOpen, setIsNewFormOpen] = useState(false);
-  const [receiptId, setReceiptId] = useState<string | null>(null);
-  const [preparingId, setPreparingId] = useState<string | null>(null);
-  const [receivePo, setReceivePo] = useState<PurchaseOrder | null>(null);
-
-  const { data: orders = [], isLoading } = useQuery<PurchaseOrder[]>({
-    queryKey: ['purchase_orders'],
-    queryFn: () => api.purchaseOrders.list(),
-    staleTime: 1000 * 60 * 5,
-    refetchOnWindowFocus: false,
-  });
-
-  React.useEffect(()=>{
-    if (!reviewId || openedReview.current===reviewId) return;
-    const order=orders.find(order=>order.id===reviewId);
-    if (order) {openedReview.current=reviewId;setReceivePo(order);}
-  },[reviewId,orders]);
-
-  const createMutation = useMutation({
-    mutationFn: (data: Parameters<typeof api.purchaseOrders.create>[0]) => api.purchaseOrders.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['purchase_orders'] });
-      setIsNewFormOpen(false);
-      showToast('Purchase order created', 'success');
-    },
-  });
-
-  const statusMutation = useMutation({
-    mutationFn: ({ id, status }: { id: string; status: string }) => api.purchaseOrders.updateStatus(id, status),
-    onSuccess: (_, vars) => {
-      queryClient.invalidateQueries({ queryKey: ['purchase_orders'] });
-
-    },
-    onError: (err: Error) => showToast(err.message || 'Failed to update status', 'error'),
-  });
-
-  const prepareReceipt = async (po:PurchaseOrder) => {
-    if(preparingId)return;setPreparingId(po.id);
-    try {
-      const result = await api.purchaseOrders.prepareReceipt(po.id);
-      if(result.receipt_id)setReceiptId(result.receipt_id);
-      else setReceivePo(po);
-    } catch(cause) { showToast(cause instanceof Error?cause.message:'Could not prepare receipt. Try again.','error'); }
-    finally {setPreparingId(null);}
-  };
-  if(receiptId)return <IncomingReceiptsPanel backLabel="Back to purchases" receiptId={receiptId} onClose={()=>{setReceiptId(null);void refreshCommerceQueries(queryClient);}}/>;
-
-  return (
-    <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Header, canonical §5 */}
-      <div className="px-4 md:px-6 lg:px-10 pt-6 pb-3 flex-shrink-0 flex items-center gap-3">
-        <h1 className="h2 flex-1">Purchases</h1>
-        <button
-          onClick={() => setIsNewFormOpen(true)}
-          className="btn-primary"
-        >
-          <Plus size={13} />
-          New PO
-        </button>
-      </div>
-
-      {/* List */}
-      <div className="flex-1 overflow-y-auto">
-        {isLoading ? (
-          <div className="flex items-center justify-center h-32">
-            <Loader2 size={20} className="animate-spin text-tea-text-sec" />
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-40 text-tea-text-sec">
-            <ShoppingBag size={28} className="mb-3 opacity-30" />
-            <p className="text-sm font-serif italic">No purchase orders yet.</p>
-            <button onClick={() => setIsNewFormOpen(true)} className="mt-1 py-2.5 text-xs text-tea-gold hover:underline">
-              Create your first PO
-            </button>
-          </div>
-        ) : (
-          <div className="divide-y divide-tea-border">
-            {orders.map(order => {
-              const items: Array<Record<string, any>> = (() => {
-                try { return JSON.parse(order.items_json); } catch { return []; }
-              })();
-              return (
-                <div key={order.id} className="px-4 md:px-6 py-4 hover:bg-tea-surface/50 transition-colors">
-                  <div className="flex items-start gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-serif text-tea-text">{order.vendor_name}</span>
-                        <span className={`text-ui-10 uppercase tracking-[0.12em] px-2 py-0.5 rounded-full font-medium ${STATUS_STYLES[order.status] || STATUS_STYLES.pending}`}>
-                          {STATUS_LABELS[order.status] || order.status}
-                        </span>
-                      </div>
-
-                      {items.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5">
-                          {items.map((item, idx) => (
-                            <span key={idx} className="text-xs text-tea-text-sec">
-                              {item.product_name} <span className="text-tea-text-dim tabular-nums">{item.quantity ?? item.quantity_grams}{item.unit === 'unit' ? ' units' : 'g'}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {order.notes && (
-                        <p className="mt-1 text-xs text-tea-text-dim line-clamp-1">{order.notes}</p>
-                      )}
-
-                      <span className="text-ui-10 text-tea-text-dim mt-1 block">{formatDate(order.created_at)}</span>
-                    </div>
-
-                    {/* Status selector */}
-                    <div className="flex shrink-0 flex-wrap items-center gap-2">
-                      {order.status !== 'received' && order.status !== 'cancelled' && <button type="button" disabled={Boolean(preparingId)} onClick={()=>void prepareReceipt(order)} className="btn-primary tap-target">{preparingId===order.id?'Preparing…':'Receive'}</button>}
-                      <div className="relative">
-                      <select
-                        value={order.status}
-                        onChange={e => statusMutation.mutate({ id: order.id, status: e.target.value })}
-                        disabled={statusMutation.isPending || order.status === 'received'}
-                        className="appearance-none bg-tea-elevated border border-tea-border rounded-xl pl-3 pr-7 py-1.5 text-xs text-tea-text outline-none focus:border-tea-gold cursor-pointer"
-                      >
-                        {PO_STATUSES.filter(s=>s!=='received'||order.status==='received').map(s => (
-                          <option key={s} value={s}>{STATUS_LABELS[s]}</option>
-                        ))}
-                      </select>
-                      <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* New PO form modal */}
-      <AnimatePresence>
-        {isNewFormOpen && (
-          <NewPoForm
-            onClose={() => setIsNewFormOpen(false)}
-            onSubmit={async data => { await createMutation.mutateAsync(data); }}
-            submitting={createMutation.isPending}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Receive stock prompt */}
-      <AnimatePresence>
-        {receivePo && (
-          <MatchPurchaseLines po={receivePo} onPrepared={id=>{setReceivePo(null);setReceiptId(id);}} onClose={()=>setReceivePo(null)}/>
-        )}
-      </AnimatePresence>
-    </div>
-  );
 };
 
 /** Purchase entry points share the tracking view; manual forms remain available as fallbacks. */

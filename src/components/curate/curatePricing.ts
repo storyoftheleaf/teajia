@@ -9,7 +9,7 @@
  * the shelf price the operator saw was not the one the shop would charge.
  *
  * Nothing here holds a rate, a markup or a freight figure. The rate list is
- * `useRates`, the freight is the account's (`useShopFreightDefault`), and the
+ * `useRates`, the freight is the account's (`useNewTeaFreight`), and the
  * arithmetic is `calculatePricing`, the same function the admin's price
  * preview uses, which reads `SHOP_MARKUP_MULTIPLIER`.
  */

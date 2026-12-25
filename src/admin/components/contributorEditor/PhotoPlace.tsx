@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
 import { isTouch } from '../../../pages/read/imageUtils';
 import { ACTION, LABEL, Line, QUIET } from './parts';
 import { imagesFrom, usePhotoUpload, usePhotoUploader, type UploadState } from './photoUpload';

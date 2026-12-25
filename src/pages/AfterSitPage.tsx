@@ -16,7 +16,6 @@ import type { SitSignInReturn } from '../lib/sitSignInReturn';
 import { ApiError, currentSignInToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
-import { firstTableOpen } from '../lib/firstTable';
 import { recapPath } from '../lib/publicSitConnections';
 import { teaSpacePath } from './teaHouses/teaSpacePath';
 import {
