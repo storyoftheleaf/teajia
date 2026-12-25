@@ -62,7 +62,11 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: '/',
     // Wisdom data loads after a tea page draws; unit tests start with it here.
-    test: { setupFiles: ['./tests/helpers/wisdomDataReady.ts'] },
+    // The worker suite shares one built database per run (worker/tests/helpers/databaseTemplate.ts).
+    test: {
+      setupFiles: ['./tests/helpers/wisdomDataReady.ts'],
+      globalSetup: ['./tests/helpers/databaseTemplateRun.ts'],
+    },
     define: {
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },

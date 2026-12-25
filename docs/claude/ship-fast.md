@@ -50,33 +50,36 @@ proven worker tree, a couple for the site) and report it.
 
 ## 4. Keep CI short
 
-What a PR runs, all side by side (2026-11-27):
+What a PR runs, all side by side (2026-12-25):
 
-| Lane | What | Runs (measured) |
+| Lane | What | Machines |
 |---|---|---|
-| `checks-static` | tsc, worker type ratchet, src unit tests, colors | 2.7 min |
-| `build` | the production bundle | 1.3 min |
-| `worker-tests` ×6 | the worker suite, sharded | 2 to 3 min |
-| `mobile-lane` ×3 | mobile browser suite in two halves, and the admin journeys | 1.3 to 3.5 min |
-| `e2e-changed-select` | lists the browser specs the PR changed | 0.5 min |
-| `e2e-changed-shard` ×6 | only when that list is not empty | as needed |
+| `checks-static` | tsc, worker type ratchet, src unit tests, China and platform scans, colors | 1 |
+| `build` | the production bundle | 1 |
+| `worker-tests` | the worker suite, sharded | 2 |
+| `mobile` | mobile browser suite, then the admin journeys | 1 |
+| `e2e-changed-select` | lists the browser specs the PR changed | 1 |
+| `e2e-changed-shard` | only when that list is not empty | 1 to 4 |
+
+Every browser spec runs on main in `browser-suite.yml`, four shards, at most
+once every two hours.
 
 The account runs about twenty jobs at once. Past that, jobs wait for a
 runner, and on 2026-11-27 that wait (1 to 2.5 minutes) was as long as the
 work. So a lane earns a job of its own only when it shortens the long pole;
 work that takes seconds rides in a job that already exists.
 
-`checks`, `mobile` and `e2e-changed` join their lanes into the three stable
-check names. A prose-only PR (`*.md`, `docs/`, `todo/`) still starts the
+`checks` and `e2e-changed` join their lanes into stable check names; with
+`mobile` they are the three the gate reports. A prose-only PR (`*.md`, `docs/`, `todo/`) still starts the
 workflow, and the gate skips every lane in seconds, so the required checks
 report instead of hanging. When a lane nears the long pole, split it rather
 than raise its timeout. Every browser lane installs Chromium through
 `.github/actions/install-chromium`, which keeps the browser and apt's .deb
 files in the Actions cache: on 2026-12-04 the Ubuntu mirror served them at
-30 KB/s and a mobile half spent its whole 15 minutes downloading fonts. Never
+30 KB/s and a mobile lane spent its whole 15 minutes downloading fonts. Never
 call `playwright install` in a workflow directly. A flaky test is fixed or deleted the day it is seen, never retried
 by hand and never skipped: a rerun costs the same five minutes as a fix.
 
 Deploys: a worker deploy skips the suite when Playwright already proved the
 exact tree (a squash merge of a PR that was up to date with main), else runs
-the full browser suite, in eight shards.
+the worker suite, in two shards.
