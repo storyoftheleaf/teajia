@@ -4,12 +4,12 @@
  * imports may write it with a capital, or a kind of their own ("Gaiwan").
  */
 export const TEAWARE_KINDS = [
-  { id: 'pot', label: 'Pots & Kettles', one: 'Pot' },
-  { id: 'cup', label: 'Cups & Bowls', one: 'Cup' },
-  { id: 'tray', label: 'Trays & Mats', one: 'Tray' },
-  { id: 'accessory', label: 'Accessories', one: 'Accessory' },
-  { id: 'decorative', label: 'Decorative', one: 'Decorative' },
-  { id: 'storage', label: 'Storage', one: 'Storage' },
+  { id: 'pot', label: 'Pots & Kettles', short: 'Pots', one: 'Pot' },
+  { id: 'cup', label: 'Cups & Bowls', short: 'Cups', one: 'Cup' },
+  { id: 'tray', label: 'Trays & Mats', short: 'Trays', one: 'Tray' },
+  { id: 'accessory', label: 'Accessories', short: 'Accessories', one: 'Accessory' },
+  { id: 'decorative', label: 'Decorative', short: 'Decor', one: 'Decorative' },
+  { id: 'storage', label: 'Storage', short: 'Storage', one: 'Storage' },
 ] as const;
 
 const known = (category: string | null | undefined) => TEAWARE_KINDS.find(kind => kind.id === category?.trim().toLowerCase());
