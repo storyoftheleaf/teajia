@@ -186,10 +186,10 @@ async function vendorMergeChanges(env:ToolEnv,auth:ToolAuth,source:Row,target:Ro
   }
   if(entity==='tea' && rows.length) {
    const ids=JSON.stringify(rows.map(row=>row.id));const products=JSON.stringify([...new Set(rows.map(row=>row.draft_product_id).filter(Boolean))]);
-   guards.push(...await snapshotQuery(env,'tea_samples','account_id = ? AND compass_entry_id IN (SELECT value FROM json_each(?))',[auth.accountId,ids]));
-   guards.push(...await snapshotQuery(env,'tea_sample_tastings','account_id = ? AND sample_id IN (SELECT id FROM tea_samples WHERE account_id = ? AND compass_entry_id IN (SELECT value FROM json_each(?)))',[auth.accountId,auth.accountId,ids]));
-   guards.push(...await snapshotQuery(env,'products','account_id = ? AND id IN (SELECT value FROM json_each(?))',[auth.accountId,products]));
-   for(const table of ['inventory_receipt_lines','stock_ledger']) guards.push(...await snapshotQuery(env,table,'account_id = ? AND product_id IN (SELECT value FROM json_each(?))',[auth.accountId,products]));
+   guards.push(...await snapshotQuery(env,'tea_samples',`account_id = ? AND compass_entry_id IN ${ID_LIST}`,[auth.accountId,ids]));
+   guards.push(...await snapshotQuery(env,'tea_sample_tastings',`account_id = ? AND sample_id IN (SELECT id FROM tea_samples WHERE account_id = ? AND compass_entry_id IN ${ID_LIST})`,[auth.accountId,auth.accountId,ids]));
+   guards.push(...await snapshotQuery(env,'products',`account_id = ? AND id IN ${ID_LIST}`,[auth.accountId,products]));
+   for(const table of ['inventory_receipt_lines','stock_ledger']) guards.push(...await snapshotQuery(env,table,`account_id = ? AND product_id IN ${ID_LIST}`,[auth.accountId,products]));
   }
  }
  return {target:next,changes,guards};
@@ -373,7 +373,7 @@ export function prepareCurateRecordedWrite(db:D1Database,auth:Pick<ToolAuth,'acc
    const comparison=`NOT EXISTS(SELECT 1 FROM json_each(snapshots.value) expected WHERE CASE expected.key ${keys.map(k=>`WHEN '${k}' THEN snap."${k}"`).join(' ')} END IS NOT expected.value)`;
    guards.push({sql:`NOT EXISTS(SELECT 1 FROM json_each(?) snapshots WHERE NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} snap WHERE snap.${keyColumn(entity)} = json_extract(snapshots.value,'$.${keyColumn(entity)}') AND snap.account_id = ? AND ${comparison}))`,values:[JSON.stringify(existing),auth.accountId]});
   }
-  if(added.length) guards.push({sql:`NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} WHERE ${keyColumn(entity)} IN (SELECT value FROM json_each(?)) AND account_id = ?)`,values:[JSON.stringify(added),auth.accountId]});
+  if(added.length) guards.push({sql:`NOT EXISTS(SELECT 1 FROM ${TABLES[entity]} WHERE ${keyColumn(entity)} IN ${ID_LIST} AND account_id = ?)`,values:[JSON.stringify(added),auth.accountId]});
  }
  const memberGuard=`EXISTS(SELECT 1 FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active' AND (role = 'owner' OR (role IN ('staff','admin') AND json_valid(permissions) AND json_extract(permissions,'$.curate_manage') = 1)))`;
  const insert=db.prepare(`INSERT INTO curate_mutations(id,account_id,command_type,actor_user_id,actor_token_id,agent_name,confirmed_at,undo_of,idempotency_key,guards_json)

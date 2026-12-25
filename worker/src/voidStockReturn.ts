@@ -27,6 +27,8 @@ export type InvoiceStockReturn = {
  * counted. The lines are the truth of what left, not the stock history: an
  * invoice corrected after its stock was taken moves the difference under
  * another reason, and an order settled as taken by hand moved nothing at all.
+ * The one exception is a tea the seller said came from outside counted stock
+ * (make_invoice, marked OUTSIDE_STOCK): it gets back only what did leave.
  */
 export async function invoiceStockReturnStatements(
   db: D1Database, input: InvoiceStockReturn,
@@ -34,7 +36,7 @@ export async function invoiceStockReturnStatements(
   const { accountId, invoiceId, claimToken, note } = input;
   // A tea whose private offer was withdrawn goes back to the holding it came from.
   const { results } = await db.prepare(
-    `SELECT li.quantity, li.stock_place_id, p.id, p.type, p.source_compass_entry_id
+    `SELECT li.quantity, li.stock_place_id, sold.id AS sold_id, p.id, p.type, p.source_compass_entry_id
        FROM invoice_line_items li
        JOIN products sold ON sold.id = li.product_id AND sold.account_id = ?
        JOIN products p ON p.account_id = sold.account_id AND p.id =
@@ -42,14 +44,24 @@ export async function invoiceStockReturnStatements(
       WHERE li.invoice_id = ? AND (li.account_id = ? OR li.account_id IS NULL)
       ORDER BY li.rowid`
   ).bind(accountId, invoiceId, accountId).all<{
-    quantity: number; stock_place_id: string | null; id: string; type: string | null; source_compass_entry_id: string | null;
+    quantity: number; stock_place_id: string | null; sold_id: string; id: string; type: string | null; source_compass_entry_id: string | null;
   }>();
+  const outside = await db.prepare(
+    `SELECT product_id, -SUM(delta) AS taken FROM stock_ledger WHERE source_invoice_id = ? AND account_id = ?
+      GROUP BY product_id HAVING SUM(reason = 'OUTSIDE_STOCK') > 0`
+  ).bind(invoiceId, accountId).all<{ product_id: string; taken: number }>();
+  const leftFromCounted = new Map((outside.results ?? []).map(row => [row.product_id, Math.max(0, Number(row.taken) || 0)]));
 
   const held = 'EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)';
   const heldValues = [invoiceId, accountId, claimToken];
   const statements: D1PreparedStatement[] = [];
   for (const line of results ?? []) {
-    const quantity = Number(line.quantity) || 0;
+    let quantity = Number(line.quantity) || 0;
+    const counted = leftFromCounted.get(line.sold_id);
+    if (counted !== undefined) {
+      quantity = Math.min(quantity, counted);
+      leftFromCounted.set(line.sold_id, counted - quantity);
+    }
     if (!(quantity > 0)) continue;
     const { pieces, column, unit } = stockUnitOf(line);
 

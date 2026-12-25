@@ -7929,9 +7929,7 @@ const handleVoidInvoice: Handler = async (request, env) => {
 
   // Asked of the claim, not of the read above: a payment or a fulfilment that
   // landed between the two changes what there is to give back.
-  const release = () => env.DB.prepare(
-    'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
-  ).bind(invoice_id, accountId, voidClaim).run().catch(() => {});
+  const release = () => releaseInvoiceLinkLease(env, accountId, invoice_id, voidClaim).catch(() => {});
   const stockTaken = Number(voidClaimed.inventory_deducted) === 1;
   const stmts: D1PreparedStatement[] = [];
   try {

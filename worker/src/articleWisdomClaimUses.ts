@@ -16,6 +16,7 @@
  * The public article response carries its uses too (`publicArticleClaimUses`).
  */
 
+import { ID_LIST } from './idList';
 import articleClaims from './articleWisdomClaimIndex.json';
 import { orderClaimUses, remapClaimUses, type ArticleClaimUseKind, type ArticleClaimUseRow } from '../../shared/articleClaimBlocks';
 import {
@@ -175,7 +176,7 @@ export async function listWisdomArticleUses(db: D1Database, accountId: string, c
        FROM article_wisdom_claim_uses u
        JOIN articles a ON a.id = u.article_id AND a.account_id = u.account_id
       WHERE u.account_id = ? AND a.status IN ('draft', 'published')
-        AND u.claim_id IN (SELECT value FROM json_each(?))
+        AND u.claim_id IN ${ID_LIST}
       ORDER BY a.title, a.id, u.block_index, u.claim_id`,
   ).bind(accountId, JSON.stringify(claimIds)).all<{
     id: string; title: string; status: string;

@@ -1,3 +1,4 @@
+import { ID_LIST } from './idList';
 import { recordingAudioUrl } from './privateRecordingMedia';
 import { marksOn, parseMarks } from '../../src/lib/wordMarks';
 
@@ -61,7 +62,7 @@ export async function setNotesUsed(env: Env, accountId: string, userId: string, 
   if (!noteIds.length) return [];
   const { results } = await env.DB.prepare(`UPDATE notes AS n SET used_at = ${used ? "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')" : 'NULL'}
     WHERE n.account_id = ? AND n.author_id = ? AND ${HIS_WORDS} AND n.used_at IS ${used ? '' : 'NOT '}NULL
-      AND n.id IN (SELECT value FROM json_each(?)) RETURNING id`)
+      AND n.id IN ${ID_LIST} RETURNING id`)
     .bind(accountId, userId, JSON.stringify(noteIds)).all<{ id: string }>();
   return results.map(row => row.id);
 }

@@ -1,3 +1,4 @@
+import { invoiceStockReturnStatements } from '../src/voidStockReturn';
 import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { sha256Hex } from '../src/inquiryDomain';
@@ -121,6 +122,15 @@ describe('make_invoice', () => {
     const paying = await rpc('mark_invoice_paid', pay);
     expect((await rpc('mark_invoice_paid', { ...pay, confirm: paying.confirmation_token })).committed).toBe(true);
     expect(db.sqlite.prepare('SELECT stock_grams FROM products WHERE id = ?').get(shuixian.id)).toMatchObject({ stock_grams: 4900 });
+    expect(db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'y562'").get()).toMatchObject({ stock_grams: 1560 });
+    // Voiding it later gives back what left the shelf and nothing for the box that was never on it.
+    const returns = await invoiceStockReturnStatements(db as any, {
+      accountId: invoice.account_id, invoiceId: done.invoice_id, invoiceNumber: invoice.invoice_number, userEmail: null,
+      note: null, reason: 'VOID', claimToken: 'void-test',
+    });
+    db.sqlite.prepare("UPDATE invoices SET fulfillment_claim_token = 'void-test' WHERE id = ?").run(done.invoice_id);
+    await (db as any).batch(returns);
+    expect(db.sqlite.prepare('SELECT stock_grams FROM products WHERE id = ?').get(shuixian.id)).toMatchObject({ stock_grams: 5000 });
     expect(db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'y562'").get()).toMatchObject({ stock_grams: 1560 });
     // Each step left its own line for list_agent_changes.
     const tools = (db.sqlite.prepare("SELECT details FROM activity_logs WHERE action = 'MCP_TOOL_CALL'").all() as any[])

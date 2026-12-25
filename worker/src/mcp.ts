@@ -2,7 +2,6 @@ import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { holdsText } from './textSearch';
 import { ID_LIST, idList } from './idList';
 import { invoiceStockReturnStatements } from './voidStockReturn';
-import { priceOrderRequest } from './orderRequestPricing';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { personalInventoryAccessSql } from './personalShelf';
@@ -134,6 +133,7 @@ import {
   recomputeInvoicePaymentStatus,
   settledUsdSql,
   assertInvoiceCustomerBelongsToAccount,
+  releaseInvoiceLinkLease,
 } from './invoiceDomain';
 import { inquiryEmail, inquiryPhone } from './inquiryDomain';
 import type {
@@ -158,7 +158,7 @@ import {
 } from './curateImports';
 // A leaf module shared with index.ts, so no cycle. convert_order_request needs
 // the same tea-versus-teaware rule the REST convert applies to its lines.
-import { normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
+import { isTeaType, normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
 import { reviewedDescription } from './wisdomWordingReview';
 import { mergeProductTasting, readStoredTasting, tastingHasTerms, tastingTermLabel } from './curateImportTasting';
 import { MCP_SERVER_ICONS, MCP_SERVER_WEBSITE } from './siteIcons';
@@ -2092,7 +2092,7 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
   try {
     await env.DB.batch(stmts);
   } catch (error) {
-    if (!/stock_grams cannot be negative/i.test(String(error))) throw error;
+    if (!isNegativeStockError(error)) throw error;
     const live = await env.DB.prepare('SELECT stock_grams FROM products WHERE id = ? AND account_id = ?')
       .bind(m.productId, m.accountId).first() as { stock_grams: number } | null;
     return { error: 'insufficient_stock', requested_grams: m.grams, available_grams: Number(live?.stock_grams ?? 0) };
@@ -2386,7 +2386,7 @@ async function commitRecordSale(
   try {
     await env.DB.batch(stmts);
   } catch (error) {
-    if (/stock_grams cannot be negative/i.test(String((error as Error)?.message || error))) {
+    if (isNegativeStockError(error)) {
       return { error: 'insufficient_stock_at_commit' };
     }
     throw error;
@@ -3109,13 +3109,8 @@ async function commitVoidInvoice(
   ).bind(voidClaim, m.invoiceId, m.accountId).first<{ inventory_deducted: number; source_inquiry_id: string | null }>();
   if (!voidClaimed) return { error: 'invoice_being_changed_elsewhere' };
 
-  const release = async () => {
-    try {
-      await env.DB.prepare(
-        'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
-      ).bind(m.invoiceId, m.accountId, voidClaim).run();
-    } catch { /* lease expires if cleanup fails */ }
-  };
+  // The lease expires on its own if this cleanup fails.
+  const release = () => releaseInvoiceLinkLease(env, m.accountId, m.invoiceId, voidClaim).catch(() => {});
   // Asked of the claim, not of the read before it: a payment or a fulfilment
   // that landed between the two changes what there is to give back.
   const stockTaken = Number(voidClaimed.inventory_deducted) === 1;
@@ -4083,8 +4078,8 @@ async function commitSetArchiveStatus(
       `UPDATE product_listings SET status = ?,
         is_public = CASE WHEN ? THEN 0 ELSE is_public END,
         shown_in_shop = CASE WHEN ? THEN 0 ELSE shown_in_shop END,
-        updated_at = datetime('now') WHERE account_id = ? AND (legacy_product_id = ? OR id = ?)`
-    ).bind(newListingStatus, clearDraftVisibility ? 1 : 0, clearDraftVisibility ? 1 : 0, m.accountId, m.productId, `list_${m.productId}`),
+        updated_at = datetime('now') WHERE account_id = ? AND ${LISTING_OF_PRODUCT}`
+    ).bind(newListingStatus, clearDraftVisibility ? 1 : 0, clearDraftVisibility ? 1 : 0, m.accountId, m.productId),
     env.DB.prepare(
       `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
        VALUES (?, 'ARCHIVE_STATUS_SET_MCP', ?, ?, 'product', ?, ?)`
@@ -4206,8 +4201,8 @@ async function commitSetTeaVisibility(
         is_public = CASE WHEN ? = 1 THEN 1 WHEN ? = 1 THEN 0 ELSE is_public END,
         inventory_purpose = CASE WHEN ? = 1 THEN 'personal' ELSE inventory_purpose END,
         updated_at = datetime('now')
-      WHERE account_id = ? AND (legacy_product_id = ? OR id = ?)`
-    ).bind(shown, personal, publicFlag, personal, personal, m.accountId, m.productId, `list_${m.productId}`),
+      WHERE account_id = ? AND ${LISTING_OF_PRODUCT}`
+    ).bind(shown, personal, publicFlag, personal, personal, m.accountId, m.productId),
     env.DB.prepare(
       `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
        VALUES (?, 'SHOP_VISIBILITY_SET_MCP', ?, ?, 'product', ?, ?)`
@@ -5332,6 +5327,73 @@ async function toolListPaymentClaims(env: Env, accountId: string, args: any) {
 // order and the concurrent-claim unwind, so a voice convert and a click convert
 // land in exactly the same place.
 
+interface ConvertedLine {
+  quantity_unit?:'g'|'unit';
+  product_id: string | null;
+  custom_name: string | null;
+  quantity: number;
+  price_at_sale: number;
+  name: string;
+}
+
+/** Mirrors the line resolution in handleConvertInquiry, index.ts. */
+async function resolveOrderRequestLines(
+  env: Env,
+  accountId: string,
+  rawItems: unknown,
+): Promise<ConvertedLine[] | null> {
+  let items: Array<Record<string, any>> = [];
+  try {
+    const parsed = JSON.parse(String(rawItems || '[]'));
+    if (Array.isArray(parsed)) items = parsed.filter(item => item && typeof item === 'object');
+  } catch {
+    items = [];
+  }
+  if (items.length === 0) return null;
+
+  const productIds = [...new Set(items.map(item => String(item.id || '')).filter(Boolean))];
+  const productRows = productIds.length
+    ? await env.DB.prepare(
+      `SELECT id, type, fixed_retail_price_usd,
+              COALESCE(given_name, product_name) AS product_name
+         FROM products
+        WHERE account_id = ? AND id IN ${ID_LIST}`
+    ).bind(accountId, idList(productIds)).all()
+    : { results: [] as unknown[] };
+  const products = new Map<string, Record<string, any>>();
+  for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
+    products.set(row.id as string, row);
+  }
+
+  return items.map(item => {
+    const product = products.get(String(item.id || ''));
+    const rawQuantity = Number(item.quantityGrams ?? item.qty ?? 1);
+    const quantity = Math.max(1, Math.round(Number.isFinite(rawQuantity) ? rawQuantity : 1));
+    const name = String(item.name || product?.product_name || 'Item');
+    // Anything the shop no longer carries becomes a named custom line at zero,
+    // so nothing is dropped and the price is set by hand.
+    if (!product) {
+      return { product_id: null, custom_name: name, quantity, price_at_sale: 0, name };
+    }
+    // Same linking rule as the collection-picks path: teas stay linked to the
+    // product row, teaware is carried as a named line.
+    const mayRemainLinked = isTeaType(String(product.type || ''))||product.type==='Teaware';
+    const catalogPrice = product.fixed_retail_price_usd == null ? null : Number(product.fixed_retail_price_usd);
+    const fallbackPrice = Number(item.pricePerGram);
+    const price = catalogPrice != null && Number.isFinite(catalogPrice)
+      ? catalogPrice
+      : (Number.isFinite(fallbackPrice) && fallbackPrice >= 0 ? fallbackPrice : 0);
+    return {
+      quantity_unit:product.type==='Teaware'?'unit':'g',
+      product_id: mayRemainLinked ? (product.id as string) : null,
+      custom_name: mayRemainLinked ? null : (product.product_name as string) || name,
+      quantity,
+      price_at_sale: price,
+      name: (product.product_name as string) || name,
+    };
+  });
+}
+
 async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
   const confirm = args?.confirm ? String(args.confirm) : null;
   if (confirm) {
@@ -5389,11 +5451,10 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
     };
   }
 
-  const order = await priceOrderRequest(env, auth.accountId, inquiry.items);
-  if ('error' in order) {
-    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
+  const lines = await resolveOrderRequestLines(env, auth.accountId, inquiry.items);
+  if (!lines) {
+    return { error: 'no_items_to_price', status: 400, spoken: 'That request has no items to price, so there is nothing to turn into an order.' };
   }
-  const { lines } = order;
 
   const total = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
   const unpriced = lines.filter(line => !(line.price_at_sale > 0));
@@ -5465,11 +5526,10 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
     };
   }
 
-  const order = await priceOrderRequest(env, m.accountId, inquiry.items);
-  if ('error' in order) {
-    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
+  const lines = await resolveOrderRequestLines(env, m.accountId, inquiry.items);
+  if (!lines) {
+    return { error: 'no_items_to_price', status: 400, spoken: 'That request has no items to price. Nothing was created.' };
   }
-  const { lines } = order;
 
   const customerName = String(inquiry.name || 'Customer');
   const contact = String(inquiry.email || '').trim();
@@ -5496,7 +5556,7 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
 
   const lineStmts = lines.map(line => env.DB.prepare(
     'INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale,quantity_unit) VALUES (?, ?, ?, ?, ?, ?, ?,?)'
-  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale, line.quantity_unit));
+  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale, line.quantity_unit ?? 'g'));
 
   // Invoice number from the account's sequence, retried on the unique index
   // collision.

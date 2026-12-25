@@ -444,7 +444,15 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
     if (!productId) continue;
     const p = await product(env, auth, productId);
     const current = stockOf(p, line.unit);
-    if (!line.from_stock) { stock.push({ item: line.label, left_alone_at: current }); continue; }
+    if (!line.from_stock) {
+      // Marked in the stock history, so voiding the invoice does not add what never left (voidStockReturn.ts).
+      await env.DB.prepare(
+        `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+         VALUES (?, ?, 0, ?, ?, 'OUTSIDE_STOCK', ?, ?, ?, ?, ?)`
+      ).bind(crypto.randomUUID(), productId, current, line.unit === 'unit' ? 'unit' : 'gram', invoice.invoice_id, invoice.invoice_number,
+        auth.userEmail, `${line.quantity} ${line.unit} sold from outside counted stock`, auth.accountId).run();
+      stock.push({ item: line.label, left_alone_at: current }); continue;
+    }
     if (!env.stockMovements) return stopped({ step: 'take_stock', detail: 'stock path unavailable' });
     const moved = await env.stockMovements.apply({ accountId: auth.accountId, userId: auth.userId, email: auth.userEmail }, productId, {
       movement_type: 'sale', unit: line.unit, quantity: line.quantity, balance: null, expected_balance: current,

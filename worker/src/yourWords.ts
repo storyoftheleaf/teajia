@@ -1,3 +1,4 @@
+import { ID_LIST } from './idList';
 import { marksOn, parseMarks, type WordMark } from '../../src/lib/wordMarks';
 import type { TeaWords, WordPiece, WordsAnswer, WordsAsk } from '../../src/lib/yourWords';
 import { feedbackFromRow } from './familyFeedback';
@@ -139,7 +140,7 @@ export async function setHighlights(env: Env, accountId: string, userId: string,
   if (!piece) return null;
   const kept = marksOn(piece.text, marks);
   await env.DB.batch([
-    env.DB.prepare('DELETE FROM word_highlights WHERE account_id = ? AND user_id = ? AND piece_id IN (SELECT value FROM json_each(?))').bind(accountId, userId, JSON.stringify(piece.places)),
+    env.DB.prepare(`DELETE FROM word_highlights WHERE account_id = ? AND user_id = ? AND piece_id IN ${ID_LIST}`).bind(accountId, userId, JSON.stringify(piece.places)),
     ...(kept.length ? [env.DB.prepare("INSERT INTO word_highlights (account_id, user_id, piece_id, marks) VALUES (?, ?, ?, ?)").bind(accountId, userId, piece.id, JSON.stringify(kept))] : []),
   ]);
   return kept;

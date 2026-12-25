@@ -156,6 +156,10 @@ class ReceiptStatement {
       }
       if (sql.includes('coalesce(')) return incrementRow(this.db.listings, this.sql, this.values, true);
       if (sql.includes('where legacy_product_id = ?')) return updateByLegacy(this.db.listings, this.sql, this.values);
+      if (sql.includes('where id in ( select pl.id from products lp')) {
+        const row = [...this.db.listings.values()].find(item => item.legacy_product_id === this.values.at(-1) || item.id === `list_${this.values.at(-1)}`);
+        return row ? updateRow(this.db.listings, this.sql, [...this.values.slice(0, -1), row.id]) : { success: true, meta: { changes: 0 } };
+      }
       return updateRow(this.db.listings, this.sql, this.values);
     }
     if (sql.startsWith('update tea_compass_entries set') && sql.includes('select id from products')) {

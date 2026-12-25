@@ -170,7 +170,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Returning a voided or cancelled invoice's stock to the shelf (grams for tea, pieces for teaware), each line with its own ledger balance and the place it left | `invoiceStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors and cancel use it |
 | Taking an order's stock once its money is confirmed, and leaving the reason on the order when the shelf cannot give it | `takeStockForConfirmedPayment` | `worker/src/orderLifecycle.ts`; Payments, Mark paid, PayPal and the agent's payment tools use it |
 | The shop listing that mirrors a product, carried listings too (one bound value, the product's id) | `LISTING_OF_PRODUCT` | `worker/src/listingOfProduct.ts` |
-| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen and `convert_order_request` use it |
+| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen uses it |
 | A list of ids in one query. The live database takes 100 bound values, so a list never gets one mark per id | `ID_LIST`, `idList(ids)` | `worker/src/idList.ts` |
 | Finding typed words in a column. The live database refuses a `LIKE` pattern over 50 bytes, about 16 Chinese characters | `holdsText(column)` | `worker/src/textSearch.ts` |
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |

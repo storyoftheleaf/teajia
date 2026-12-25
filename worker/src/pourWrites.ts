@@ -1,3 +1,4 @@
+import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { clean, fitSplit, splitChanges, type StockPlace } from './stockPlaces';
 
 type Guard = { sql: string; binds: unknown[] };
@@ -164,8 +165,8 @@ export async function preparePourStock(
         db.prepare(`UPDATE product_listings SET stock_grams = ?, updated_at = datetime('now'),
                        sold_out_at = CASE WHEN ? = 'Sold Out' AND status = 'active' THEN datetime('now')
                                           WHEN ? = 'Active' AND status = 'active' THEN NULL ELSE sold_out_at END
-                     WHERE (legacy_product_id = ? OR (legacy_product_id IS NULL AND id = 'list_' || ?)) AND account_id = ? AND ${committed.sql}`)
-          .bind(next, status, status, ctx.productId, ...product, ...guards),
+                     WHERE ${LISTING_OF_PRODUCT} AND account_id = ? AND ${committed.sql}`)
+          .bind(next, status, status, ...product, ...guards),
         db.prepare(`INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, movement_type, user_email, note, account_id)
                     SELECT ?, ?, ?, ?, 'gram', ?, ?, ?, ?, ? WHERE ${committed.sql}`)
           .bind(action.id, ctx.productId, delta, next, returning ? 'MANUAL_ADJUST' : 'SAMPLE',

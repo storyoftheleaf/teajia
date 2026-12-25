@@ -284,7 +284,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
          AND NOT EXISTS (
            SELECT 1 FROM invoice_line_items li WHERE li.invoice_id = invoices.id
              AND (li.account_id = invoices.account_id OR li.account_id IS NULL)
-             AND ${lineVersion} NOT IN (SELECT value FROM json_each(?))
+             AND ${lineVersion} NOT IN ${ID_LIST}
          )
          AND NOT EXISTS (
            SELECT 1 FROM json_each(?) AS wanted
@@ -322,7 +322,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
 
   statements.push(env.DB.prepare(
     `DELETE FROM invoice_line_items WHERE invoice_id = ? AND (account_id = ? OR account_id IS NULL)
-       AND id NOT IN (SELECT value FROM json_each(?)) AND ${guard}`,
+       AND id NOT IN ${ID_LIST} AND ${guard}`,
   ).bind(invoice.id, auth.accountId, JSON.stringify(plan.retainedIds), ...guardValues));
   for (const [index, line] of authorized.entries()) {
     statements.push(env.DB.prepare(

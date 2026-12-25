@@ -6,6 +6,7 @@
 // Who may: Teajia's owner, and a host Adrian lists publicly (users.host_reach,
 // set by his hand). A guest's photograph goes only when the guest said the site
 // may show it and the host shows it on the thank-you.
+import { ID_LIST } from './idList';
 import { hostStanding } from './hostApproval';
 import type { OwnHostedTable } from './hostTableGuests';
 import { publishedSitRecap } from './publicSitConnections';
@@ -75,7 +76,7 @@ export async function saveTablePost(
   const ready = await db.prepare(
     `SELECT e.tea_table_hidden_at IS NOT NULL AS hidden, trim(COALESCE(ps.session_notes, '')) <> '' AS words,
             (SELECT COUNT(*) FROM table_photos p WHERE p.event_id = e.id AND p.account_id = e.account_id AND ${MAY_POST}
-              AND p.id IN (SELECT value FROM json_each(?))) AS photos
+              AND p.id IN ${ID_LIST}) AS photos
        FROM events e LEFT JOIN event_post_session ps ON ps.event_id = e.id AND ps.account_id = e.account_id
       WHERE e.id = ? AND e.account_id = ? AND e.lifecycle_status IN ('completed', 'archived')`,
   ).bind(JSON.stringify(change.photos), ...scope).first<{ hidden: number; words: number; photos: number }>();
@@ -86,7 +87,7 @@ export async function saveTablePost(
     return refuse(409, 'table_post_photos', 'One of those photographs is no longer there. Choose again.');
   }
   await db.batch([
-    db.prepare(`UPDATE table_photos AS p SET posted_at = CASE WHEN p.id IN (SELECT value FROM json_each(?)) AND ${MAY_POST}
+    db.prepare(`UPDATE table_photos AS p SET posted_at = CASE WHEN p.id IN ${ID_LIST} AND ${MAY_POST}
         THEN COALESCE(p.posted_at, datetime('now')) END WHERE p.event_id = ? AND p.account_id = ?`)
       .bind(JSON.stringify(change.photos), ...scope),
     db.prepare(`UPDATE events SET recap_posted_at = COALESCE(recap_posted_at, datetime('now')),
