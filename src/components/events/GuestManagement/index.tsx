@@ -186,7 +186,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-md">
-          <h1 className="h1 mb-4">{withdrawn ? 'Reservation not found' : 'Could not load your reservation'}</h1>
+          <h1 className="h1 mb-4">{withdrawn ? 'Seat not found' : 'Could not open your seat'}</h1>
           <p className="body-light mb-8" role="status">
             {withdrawn ? 'This link may be invalid or expired.'
               : offline ? 'Check your connection and try again.' : 'Please try again in a moment.'}

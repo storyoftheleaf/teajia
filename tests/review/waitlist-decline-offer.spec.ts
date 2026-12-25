@@ -31,7 +31,7 @@ test('a guest can give up an active offer and pass its seat to the next person',
     confirm.getByRole('button', { name: 'Cancel reservation', exact: true }).click(),
   ]);
   expect(declined.ok()).toBe(true);
-  await expect(page.getByRole('heading', { name: 'Reservation cancelled', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your seat is given back', exact: true })).toBeVisible();
 
   await page.goto('/m/' + token(2));
   await expect(claim).toBeEnabled();
@@ -81,7 +81,7 @@ test('a waiting guest can retry a cancellation after a lost reply', async ({ pag
     cancel.click(),
   ]);
   expect(retried.ok()).toBe(true);
-  await expect(page.getByRole('heading', { name: 'Reservation cancelled', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your seat is given back', exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Reservation cancelled', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your seat is given back', exact: true })).toBeVisible();
 });

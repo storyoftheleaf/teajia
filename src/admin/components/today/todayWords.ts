@@ -10,6 +10,12 @@ import { formatUsd } from '../../../components/shared/paymentClaimDomain';
 /** True for an order held only because a line has no price. */
 export const needsPrice = (item: AttentionItem) => item.kind === 'unpriced' && !!item.no_price;
 
+/** True for a shop order whose postage is quoted before it is accepted: both happen on the order itself. */
+export const needsQuote = (item: AttentionItem) => item.kind === 'unpriced' && !item.no_price && !!item.needs_quote;
+
+/** Where that order's shipping is set. */
+export const quotePath = (item: AttentionItem) => `/admin/activity?tab=orders&invoice=${encodeURIComponent(item.invoice_id ?? item.id)}`;
+
 /** True for a paid order whose stock has not been taken yet: that comes before sending. */
 export const needsStock = (item: AttentionItem) => item.kind === 'unsent' && item.stock_taken === false;
 
@@ -18,7 +24,7 @@ export function actionLabel(item: AttentionItem): string {
   if (item.kind === 'claim') return 'Received';
   if (item.kind === 'unsent') return needsStock(item) ? 'Take stock' : 'Mark sent';
   if (item.kind === 'request') return 'Make order';
-  if (item.kind === 'unpriced') return needsPrice(item) ? 'Set price' : 'Accept';
+  if (item.kind === 'unpriced') return needsPrice(item) ? 'Set price' : needsQuote(item) ? 'Set shipping' : 'Accept';
   return 'Refund';
 }
 
@@ -31,7 +37,7 @@ export function askFor(item: AttentionItem): { question: string; yes: string } |
   }
   if (needsStock(item)) return { question: `Take the teas for ${order} from stock?`, yes: 'Yes, take them' };
   if (item.kind === 'unsent') return { question: `Is ${order} on its way to ${item.person ?? 'them'}?`, yes: 'Yes, sent' };
-  if (item.kind === 'unpriced' && !needsPrice(item)) return { question: `Accept ${order} as an order?`, yes: 'Yes, accept' };
+  if (item.kind === 'unpriced' && !needsPrice(item) && !needsQuote(item)) return { question: `Accept ${order} as an order?`, yes: 'Yes, accept' };
   return null;
 }
 

@@ -151,6 +151,8 @@ export interface HostedTableSummary {
   space_ask?: SpaceAskState | null;
   space_ask_name?: string | null;
   guests: { confirmed: number; requested: number; waitlist: number };
+  /** Seats held, a guest's own guest included; `guests` counts the people who asked. */
+  seats_taken?: number;
   link: string;
 }
 export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
@@ -226,6 +228,8 @@ export interface HostedTableDetail {
     event_end_date?: string | null;
     session_flow?: string | null;
     pourers_by?: string | null;
+    /** 0 while the host has not written the address a confirmed guest is shown. */
+    has_address?: number;
   };
   guests: HostedTableGuest[];
   /** What happened to the seats, newest first (J9). */

@@ -12,7 +12,7 @@ import type { AttentionItem } from '../../../lib/attentionTypes';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import { sentInvoicePath } from '../../../lib/sentPaths';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
-import { actionLabel, askFor, doneWords, needsPrice } from '../../../admin/components/today/todayWords';
+import { actionLabel, askFor, doneWords, needsPrice, needsQuote, quotePath } from '../../../admin/components/today/todayWords';
 import { ToastProvider, useToast } from '../../../admin/components/Toast';
 import { Button } from '../../shared/Button';
 import { MarkPaidButton } from '../../shared/MarkPaidButton';
@@ -31,8 +31,11 @@ interface OrderLineRow { id: string; given_name?: string | null; product_name?: 
 
 /** The one question before a move that cannot be undone, or why it did not go through. */
 export function Question({ question, yes, busy, onNo, onYes }: { question: string; yes: string; busy: boolean; onNo: () => void; onYes: () => void }) {
+  // Opening under the last row on a phone, it would sit behind the bar.
+  const box = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => { box.current?.scrollIntoView({ block: 'nearest' }); }, []);
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 pb-3" data-testid="ledger-question">
+    <div ref={box} className="flex scroll-mb-40 flex-wrap items-center justify-end gap-2 pb-3" data-testid="ledger-question">
       <span className="flex-1 basis-60 font-body text-ui-14 italic text-tea-text">{question}</span>
       <span className="flex items-center gap-2">
         <Button className="btn-words" variant="secondary" size="sm" onClick={onNo} disabled={busy}>Not yet</Button>
@@ -136,6 +139,7 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
   const press = () => {
     if (!item) return;
     if (needsPrice(item)) setFace('edit');
+    else if (needsQuote(item)) navigate(quotePath(item));
     else if (ask) setAsking(true);
     else void moves.run(item);
   };

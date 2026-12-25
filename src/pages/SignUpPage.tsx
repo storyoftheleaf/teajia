@@ -41,6 +41,7 @@ export default function SignUpPage() {
   const [verificationCode, setVerificationCode] = useState('');
   const [isEditingSignup, setIsEditingSignup] = useState(false);
   const [verificationExpired, setVerificationExpired] = useState(() => Boolean(pendingSignup && pendingSignup.expiresAt <= Date.now()));
+  const [codeResent, setCodeResent] = useState(false);
   const [verificationFailures, setVerificationFailures] = useState(0);
   const { checked: emailUpdates, choose: chooseEmailUpdates } = useSignupEmailConsent();
 
@@ -107,6 +108,7 @@ export default function SignUpPage() {
   const handleResendSignup = async () => {
     if (!pendingSignup) return;
     setError('');
+    setCodeResent(false);
     setLoading(true);
     try {
       const rotated = await auth.resendSignup(pendingSignup);
@@ -114,6 +116,7 @@ export default function SignUpPage() {
       setVerificationCode('');
       setVerificationFailures(0);
       setVerificationExpired(false);
+      setCodeResent(true);
     } catch (err: unknown) {
       setError((err as Error)?.message || 'A new code could not be sent. Please try again.');
     } finally {
@@ -170,6 +173,7 @@ export default function SignUpPage() {
           >
             Resend code
           </button>
+          {codeResent && <p role="status" className="text-center text-ui-13 text-tea-text">A new code is on its way. The last one no longer works.</p>}
           <button
             type="button"
             onClick={() => { setEmail(pendingSignup.email); setIsEditingSignup(true); setError(''); }}
