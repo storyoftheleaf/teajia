@@ -20,6 +20,7 @@ import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
 import { publishedPageOf } from './sitDoors';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
 import type { PublicSessionTea } from '../../shared/sessionTea';
+import { toHex } from './secretText';
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string, status = 400): Refused => ({ refused: { status, code, error } });
@@ -64,7 +65,7 @@ const clean = (value: unknown, max: number) =>
 function newToken(): string {
   const bytes = new Uint8Array(18);
   crypto.getRandomValues(bytes);
-  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  return toHex(bytes);
 }
 
 type Table = { id: string; account_id: string };

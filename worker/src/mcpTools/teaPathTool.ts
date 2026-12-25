@@ -1,11 +1,12 @@
 import { holdsText } from '../textSearch';
 import type { ToolModule, ToolHandler } from './registry';
 import { parseShortCode, teaShortCode } from '../../../src/lib/shortCodes';
-import { teaPath, type TeaPathStepId, type TeaPurchaseStatus } from '../../../shared/needsYou/teaPath';
+import { teaPath, type TeaPathStepId } from '../../../shared/needsYou/teaPath';
 import { curateManagerAccess, str, TEA_VENDOR_CODE } from './curateIntake';
 import { hasWisdomEntry } from '../wisdomEntryPrompt';
 import { shelfPricesFor } from '../productPricing';
 import { readStockSplit } from '../stockPlaces';
+import { purchaseStatusOf } from '../needsYouRead';
 
 // One tea from the moment it comes in to the moment someone can buy it, in one
 // read (Adrian, 2026-12-15: "I can know how to move through the process of
@@ -44,12 +45,6 @@ const STOP_OF: Record<TeaPathStepId, number> = {
   taste: 2, decide: 2, arrival: 3, stock: 3, amount: 3, cost: 3, writeup: 4, photo: 4, entry: 4, priced: 5, public: 5,
 };
 const stopOf = (id: TeaPathStepId) => ({ stop: STOP_OF[id], stop_name: STOPS[STOP_OF[id] - 1] });
-
-function purchaseStatusOf(status: string | null | undefined): TeaPurchaseStatus {
-  if (status === 'in_stock') return 'received';
-  if (status === 'incoming') return 'ordered';
-  return 'none';
-}
 
 const fill = (path: string, teaId: string | null, productId: string | null) =>
   path.replace('{tea}', encodeURIComponent(teaId ?? '')).replace('{product}', encodeURIComponent(productId ?? ''));

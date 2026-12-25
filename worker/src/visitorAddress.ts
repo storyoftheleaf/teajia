@@ -5,17 +5,12 @@
 // now passes the visitor's own address beside a shared secret, and only a
 // request carrying that secret may say who the visitor is. Anything else keeps
 // Cloudflare's own value, so a caller cannot pick its own address.
+import { sameSecret } from './secretText';
+
 export const VISITOR_ADDRESS_HEADER = 'X-Teajia-Visitor-IP';
 export const PROXY_KEY_HEADER = 'X-Teajia-Proxy-Key';
 
 const ADDRESS = /^[0-9A-Fa-f:.]{2,45}$/;
-
-function sameSecret(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
 
 /** The request every route sees: CF-Connecting-IP is the visitor's, whichever door they came in by. */
 export function withVisitorAddress(request: Request, proxyKey: string | undefined): Request {

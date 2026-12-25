@@ -1,3 +1,5 @@
+import { sha256Hex } from './inquiryDomain';
+
 type CardScope = { accountId: string; userId: string };
 type Share = {
   id: string;
@@ -49,10 +51,7 @@ export async function listReceivedCards(db: D1Database, scope: CardScope, receip
 }
 
 async function receiptIdentity(scope: CardScope, sourceId: string) {
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify([
-    scope.accountId, scope.userId, sourceId,
-  ])));
-  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(JSON.stringify([scope.accountId, scope.userId, sourceId]));
 }
 
 /** D1 batch is atomic. Deterministic IDs and uniqueness make concurrent claims converge. */

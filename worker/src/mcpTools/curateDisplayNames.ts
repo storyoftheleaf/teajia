@@ -26,7 +26,7 @@
 import { ID_LIST, idList } from '../idList';
 import { prepareCurateRecordedWrite, requireCurateManager, type CurateRecordedChange } from '../curateMutations';
 import { sha256Hex } from '../inquiryDomain';
-import { agentName, str } from './curateIntake';
+import { AGENT_PROP, CONFIRM_PROP, agentName, str } from './curateIntake';
 import { INVALID_TICKET, consumeTicket, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 import type { ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 
@@ -344,9 +344,6 @@ const updateSampleSet: ToolHandler = async (env, auth, args) => {
 };
 
 /* ------------------------------- definitions ------------------------------ */
-
-const AGENT_PROP = { type: 'string', description: 'Who is calling, in one word: GrokBot, Hermes, ChatGPT, Claude. Shown to Adrian beside what you wrote.' };
-const CONFIRM_PROP = { type: 'string', description: 'The confirmation_token from the preview. Send it only after Adrian said yes to the read-back.' };
 
 const defs: ToolDefinition[] = [
   {

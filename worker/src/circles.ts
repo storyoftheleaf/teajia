@@ -27,6 +27,7 @@ import { reservePartySeats } from './eventDomain';
 import { ownHostedTable, type OwnHostedTable } from './hostTableGuests';
 import { photoConsentValue } from './seatRequest';
 import { circlesOpen, SERIES_NAME_MAX, type CircleGuest, type HostSeries, type PublicSeries, type SeriesKind, type SeriesTable } from '../../src/lib/circles';
+import { privateJson } from './privateJson';
 
 export type CirclesEnv = { DB: D1Database; CIRCLES_OPEN?: string; FEW_HOSTS_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 
@@ -290,12 +291,7 @@ export interface CirclesDeps<E> {
   requireAuthenticatedUser(request: Request, env: E): Promise<{ userId: string } | { error: Response }>;
 }
 
-function answer(value: unknown, status = 200): Response {
-  return new Response(JSON.stringify(value), {
-    status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' },
-  });
-}
-const refusalAnswer = ({ refused }: CircleRefusal) => answer({ error: refused.error, code: refused.code }, refused.status);
+const refusalAnswer = ({ refused }: CircleRefusal) => privateJson({ error: refused.error, code: refused.code }, refused.status);
 
 /**
  * GET  /api/me/circles                                   the host's circles and series
@@ -316,7 +312,7 @@ export function circlesRoutes<E extends CirclesEnv>(deps: CirclesDeps<E>): [stri
   const list: Handler<E> = async (request, env) => {
     const host = await hostFor(request, env);
     if ('error' in host) return host.error;
-    return answer({ circles: await listHostSeries(env.DB, host) });
+    return privateJson({ circles: await listHostSeries(env.DB, host) });
   };
   const make: Handler<E> = async (request, env) => {
     const host = await hostFor(request, env);
@@ -324,23 +320,23 @@ export function circlesRoutes<E extends CirclesEnv>(deps: CirclesDeps<E>): [stri
     const input = readSeriesInput(await body(request));
     if ('refused' in input) return refusalAnswer(input);
     const made = await makeSeries(env.DB, host, input);
-    return 'refused' in made ? refusalAnswer(made) : answer({ circle: made }, 201);
+    return 'refused' in made ? refusalAnswer(made) : privateJson({ circle: made }, 201);
   };
   const place: Handler<E> = async (request, env, params) => {
     const host = await hostFor(request, env);
     if ('error' in host) return host.error;
     const input = await body(request);
     const seriesId = input?.circle_id === null ? null : typeof input?.circle_id === 'string' ? input.circle_id : undefined;
-    if (seriesId === undefined) return answer({ error: 'Choose a circle, or none.', code: 'circle_id' }, 400);
+    if (seriesId === undefined) return privateJson({ error: 'Choose a circle, or none.', code: 'circle_id' }, 400);
     const placed = await placeTable(env.DB, host, params.id, seriesId);
-    return 'refused' in placed ? refusalAnswer(placed) : answer({ ok: true, ...placed });
+    return 'refused' in placed ? refusalAnswer(placed) : privateJson({ ok: true, ...placed });
   };
   const guests: Handler<E> = async (request, env, params) => {
     const host = await hostFor(request, env);
     if ('error' in host) return host.error;
     const table = await circleTable(env.DB, host, params.id);
     if (!table) return refusalAnswer(TABLE_NOT_FOUND);
-    return answer(await circleGuests(env.DB, table));
+    return privateJson(await circleGuests(env.DB, table));
   };
   const ask: Handler<E> = async (request, env, params) => {
     const host = await hostFor(request, env);
@@ -348,7 +344,7 @@ export function circlesRoutes<E extends CirclesEnv>(deps: CirclesDeps<E>): [stri
     const table = await circleTable(env.DB, host, params.id);
     if (!table) return refusalAnswer(TABLE_NOT_FOUND);
     const asked = await askBack(env, host, table, params.attendeeId);
-    return 'refused' in asked ? refusalAnswer(asked) : answer({ ok: true, ...asked });
+    return 'refused' in asked ? refusalAnswer(asked) : privateJson({ ok: true, ...asked });
   };
 
   return [

@@ -4,15 +4,10 @@
 // the seat shows wherever the account looks (the invitation, Journey) on every
 // device. A seat already kept by another account is never moved.
 import { hasApprovedSeatSourceSql } from './seatRequest';
+import { privateJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
-
-const privateJson = (value: unknown, status = 200) => {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-};
 
 /**
  * A seat kept into an account brings what the guest gave for it: her name and

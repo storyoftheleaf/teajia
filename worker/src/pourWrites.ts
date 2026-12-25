@@ -1,5 +1,6 @@
 import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { clean, fitSplit, splitChanges, type StockPlace } from './stockPlaces';
+import { privateJson } from './privateJson';
 
 type Guard = { sql: string; binds: unknown[] };
 type Action = { id: string; accountId: string; eventId: string; menuId: string };
@@ -12,9 +13,8 @@ type Attempt = (commit: (input: {
   statements: (action: Action, guard: Guard, taken: number | null) => D1PreparedStatement[];
 }) => Promise<Receipt | null>) => Promise<Receipt | Response | null>;
 
-export const pourConflict = () => Response.json(
-  { error: 'The pour changed while it was saving. Try again.', code: 'pour_changed' },
-  { status: 409, headers: { 'Cache-Control': 'private, no-store' } },
+export const pourConflict = () => privateJson(
+  { error: 'The pour changed while it was saving. Try again.', code: 'pour_changed' }, 409,
 );
 
 /**
@@ -38,10 +38,9 @@ export async function runPourAction(
     'SELECT id, fingerprint, event_id, menu_id, stock_account_id FROM pour_actions WHERE account_id = ? AND actor_id = ? AND scope = ? AND request_key = ?',
   ).bind(...scope).first<Receipt>();
   const replay = (existing: Receipt) =>
-    existing.fingerprint === encoded ? existing : Response.json(
-        { error: 'That pour request key already belongs to a different action.', code: 'pour_key_reused' },
-        { status: 409, headers: { 'Cache-Control': 'private, no-store' } },
-      );
+    existing.fingerprint === encoded ? existing : privateJson(
+      { error: 'That pour request key already belongs to a different action.', code: 'pour_key_reused' }, 409,
+    );
   for (let count = 0; count < 3; count += 1) {
     const existing = await findReceipt();
     if (existing) return replay(existing);

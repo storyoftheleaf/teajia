@@ -1,4 +1,6 @@
 // 'open' (Launch 3, J10) is offered only by hostDoorsFor; a seat there still needs the host's yes.
+import { toHex } from './secretText';
+
 export type HostedTableDoor = 'request' | 'link' | 'open';
 
 export type HostedTableInput = {
@@ -100,7 +102,7 @@ export function tableWallTime(value: string, timezone: string): { date: string; 
 export function tableSlug(title: string): string {
   const stem = title.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 32).replace(/-$/, '');
-  const suffix = Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, '0')).join('');
+  const suffix = toHex(crypto.getRandomValues(new Uint8Array(12)));
   return `${stem || 'table'}-${suffix}`;
 }
 

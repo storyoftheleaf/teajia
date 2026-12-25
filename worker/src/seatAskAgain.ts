@@ -15,17 +15,11 @@
 // (never a shop's session), only before it begins, and not while the host is
 // stopped from hosting. Guard: worker/tests/seat-ask-again.test.ts.
 import { hostingStoppedSql, personalAccountSql } from './hostApproval';
+import { privateLinkJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 
 export const ASK_AGAIN_NOTE_MAX = 280;
-
-const privateJson = (value: unknown, status = 200) => {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('Referrer-Policy', 'no-referrer');
-  return response;
-};
 
 /**
  * A declined seat (`ea`) that may still ask its host again: a person's own
@@ -68,10 +62,10 @@ export async function askHostAgain(db: D1Database, token: string, note: string |
 export function seatAskAgainRoutes<E extends { DB: D1Database }>(deps: { now?: () => Date } = {}): [string, string, Handler<E>][] {
   const ask: Handler<E> = async (request, env, params) => {
     const note = readAskAgainNote(await request.json().catch(() => null));
-    if (note && typeof note === 'object') return privateJson({ error: note.refused.error, code: note.refused.code }, note.refused.status);
+    if (note && typeof note === 'object') return privateLinkJson({ error: note.refused.error, code: note.refused.code }, note.refused.status);
     const result = await askHostAgain(env.DB, params.token, note as string | null, deps.now?.() ?? new Date());
-    if ('refused' in result) return privateJson({ error: result.refused.error, code: result.refused.code }, result.refused.status);
-    return privateJson({ ok: true, status: 'requested' });
+    if ('refused' in result) return privateLinkJson({ error: result.refused.error, code: result.refused.code }, result.refused.status);
+    return privateLinkJson({ ok: true, status: 'requested' });
   };
   return [['POST', '/api/rsvp/:token/ask-again', ask]];
 }

@@ -7,16 +7,11 @@ import {
   createStockPlace, describeSplit, isRefusal, listStockPlaces, readProductStock, readStockSplit,
   saveProductSplit, updateStockPlace, type SplitEdit,
 } from './stockPlaces';
+import { privateJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type StockCtx = { accountId: string; email?: string | null };
 type Deps<E> = { requireStock: (request: Request, env: E) => Promise<StockCtx | { error: Response }> };
-
-function privateJson(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-}
 
 const readBody = async (request: Request) => (await request.json().catch(() => null)) as Record<string, unknown> | null;
 

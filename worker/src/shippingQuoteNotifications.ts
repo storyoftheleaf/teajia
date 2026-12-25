@@ -8,6 +8,7 @@ import type { WhatsAppOrderEnv } from './whatsappOrderNotifications';
 import { fallbackEmailFor, whatsappUnavailable } from './shippingEmailFallback';
 import { sendableFirst } from './shippingRetryOrder';
 import { US_CHECKOUT_HOLD_EXPIRED_SQL } from './usCheckoutShipping';
+import { sha256Hex } from './inquiryDomain';
 
 export interface ShippingNotificationEnv extends SealEnv, WhatsAppOrderEnv, ShippingWhatsAppApprovalEnv {
  APP_URL?: string; RESEND_API_KEY?: string; SENDER_EMAIL?: string; SENDER_NAME?: string;
@@ -143,7 +144,7 @@ export async function processShippingQuoteNotifications(db:D1Database,env:Shippi
    const origin=appOrigin(env);if(!origin){await settle(db,row.id,claim,'config_required','customer_origin_unavailable');result.blocked++;continue;}
    const sealedLink=target.tracking_token_sealed;if(!sealedLink){await settle(db,row.id,claim,'config_required','secure_link_unavailable');result.blocked++;continue;}
    let token:string;try{token=await decryptSecret(sealedLink,env);}catch{await settle(db,row.id,claim,'config_required','secure_link_unavailable');result.blocked++;continue;}
-   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
+   const digest=await sha256Hex(token);
    const inquiry=await db.prepare('SELECT tracking_token_hash FROM inquiries WHERE id=? AND account_id=?').bind(invoice.source_inquiry_id,row.account_id).first<{tracking_token_hash:string}>();
    if(!/^[A-Za-z0-9_-]{32,128}$/.test(token)||digest!==inquiry?.tracking_token_hash){await settle(db,row.id,claim,'review_required','private_link_mismatch');result.blocked++;continue;}
    const url=new URL('/order/'+encodeURIComponent(token),origin);url.searchParams.set('invoice',row.invoice_id);

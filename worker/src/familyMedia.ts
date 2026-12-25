@@ -14,6 +14,7 @@
  */
 import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
 import type { FamilyFilm } from '../../src/lib/familyContract';
+import { toHex, sameSecret } from './secretText';
 
 const MEDIA_PREFIX = 'https://media.teajia.co/';
 export const FAMILY_PHOTO_KEY_PREFIX = 'family-photos/';
@@ -21,11 +22,9 @@ export const FAMILY_PHOTO_KEY_PREFIX = 'family-photos/';
 export const QUESTION_PHOTO_KEY_PREFIX = `${FAMILY_PHOTO_KEY_PREFIX}tea-table-questions/`;
 const SIGNED_SECONDS = 12 * 60 * 60;
 
-const hex = (bytes: ArrayBuffer) => Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, '0')).join('');
-
 async function mac(secret: string, key: string, exp: number): Promise<string> {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`family-media:${key}:${exp}`)));
+  return toHex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`family-media:${key}:${exp}`)));
 }
 
 /** The canonical address of a key, signed for a few hours when a secret is held. */
@@ -53,10 +52,7 @@ async function validSignature(secret: string | undefined, key: string, params: U
   const sig = params.get('sig');
   if (!secret || !sig || !Number.isFinite(exp) || exp * 1000 < now) return false;
   const expected = await mac(secret, key, exp);
-  if (expected.length !== sig.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
-  return diff === 0;
+  return sameSecret(expected, sig);
 }
 
 /**

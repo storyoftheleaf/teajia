@@ -6,6 +6,7 @@
 import { readGuestPhone } from './hostTableGuests';
 import { firstName } from './sitTablePhotos';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
+import { toHex } from './secretText';
 
 type TableRef = { id: string; account_id: string };
 type Refusal = { refused: { status: number; code: string; error: string } };
@@ -19,7 +20,7 @@ export const TABLE_GUEST_PHOTOS_MAX = 60;
 
 export type ThanksGuest = { id: string; user_id: string | null; name: string | null; phone: string | null; come_again: number; kept_at: string | null };
 const COLUMNS = 'id, user_id, name, phone, come_again, kept_at';
-export const newSecret = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+export const newSecret = () => toHex(crypto.getRandomValues(new Uint8Array(16)));
 
 /**
  * The guest asking: by account when signed in, else by the id on their device.

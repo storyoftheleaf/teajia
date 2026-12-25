@@ -11,6 +11,7 @@ import { hostStanding } from './hostApproval';
 import type { OwnHostedTable } from './hostTableGuests';
 import { publishedSitRecap } from './publicSitConnections';
 import { firstName } from './sitTablePhotos';
+import { isPlatformOwner } from './platformOwner';
 
 type EventRef = { id: string; account_id: string };
 
@@ -18,8 +19,7 @@ type EventRef = { id: string; account_id: string };
 export const MAY_POST = '(p.guest_id IS NULL OR (p.may_post = 1 AND p.shown_at IS NOT NULL))';
 
 export async function mayPostTables(db: D1Database, userId: string): Promise<boolean> {
-  const user = await db.prepare('SELECT platform_role FROM users WHERE id = ?').bind(userId).first<{ platform_role: string | null }>();
-  if (user?.platform_role === 'platform_owner') return true;
+  if (await isPlatformOwner(db, userId)) return true;
   const standing = await hostStanding(db, userId);
   return standing.reach === 'listed' && !standing.stopped;
 }

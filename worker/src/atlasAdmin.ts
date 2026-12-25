@@ -16,6 +16,7 @@
 // overwrite a file of the Global Tea Hut package, or of an earlier source.
 
 import { canReadTeaAtlas, type AtlasEnv } from './atlas';
+import { isPlatformOwner } from './platformOwner';
 
 /**
  * Who may add sources: the site owner. It is a second gate on top of reading,
@@ -24,8 +25,7 @@ import { canReadTeaAtlas, type AtlasEnv } from './atlas';
 export async function canManageTeaAtlas(env: AtlasEnv, userId: string | null | undefined): Promise<boolean> {
   if (!userId || !(await canReadTeaAtlas(env, userId))) return false;
   try {
-    const user = await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(userId).first();
-    return user?.platform_role === 'platform_owner';
+    return await isPlatformOwner(env.DB, userId);
   } catch {
     return false;
   }

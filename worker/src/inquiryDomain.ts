@@ -2,6 +2,7 @@ import { inquiryPacking } from '../../src/lib/orderTrackingDomain';
 export { inquiryPacking, inquiryPackingLabel } from '../../src/lib/orderTrackingDomain';
 import { quoteGrams, sellUnitOf, warePieceUsd, wholePieceOf } from '../../src/lib/teaPricing';
 import { canonicalCurrency, isoCurrencyCode } from '../../src/lib/currency';
+import { digestOf } from './secretText';
 
 const TRACKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
 
@@ -108,8 +109,7 @@ export function isValidTrackingToken(value: unknown): value is string {
 }
 
 export async function sha256Hex(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return digestOf(new TextEncoder().encode(value));
 }
 
 function stableValue(value: unknown): unknown {

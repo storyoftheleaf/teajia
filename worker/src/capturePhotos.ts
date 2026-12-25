@@ -1,4 +1,5 @@
 import { COMPASS_SAMPLE_HOLDING } from './compassHoldings';
+import { digestOf } from './secretText';
 
 const CAPTURE_PREFIX = '/api/curate/capture/';
 const SHOP_PREFIX = 'https://media.teajia.co/curate-approved/';
@@ -45,7 +46,7 @@ export async function storeCapturePhoto(env: PhotoEnv, scope: PhotoScope, entryI
   const bucket = env.ATLAS_BUCKET!;
   const key = captureObjectKey(scope.accountId, entryId, photoId);
   const bytes = await file.arrayBuffer();
-  const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
+  const digest = await digestOf(bytes);
   const stored = await bucket.put(key, bytes, {
     onlyIf: { etagDoesNotMatch: '*' },
     httpMetadata: { contentType: file.type },
@@ -91,7 +92,7 @@ export async function readCapturePhotoFrame(env: PhotoEnv, scope: PhotoScope, en
 export async function storeCapturePhotoFrame(env: PhotoEnv, scope: PhotoScope, entryId: string, photoId: string, manager: boolean, file: File, frame: CapturePhotoFrame) {
   if (!await privateCapturePhoto(env, scope, entryId, photoId, manager, true)) return false;
   const bytes = await file.arrayBuffer();
-  const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
+  const digest = await digestOf(bytes);
   // One R2 object atomically holds the preview and its selected coordinates.
   await env.ATLAS_BUCKET!.put(captureObjectKey(scope.accountId, entryId, photoId) + '/frame', bytes, {
     httpMetadata: { contentType: 'image/jpeg' },

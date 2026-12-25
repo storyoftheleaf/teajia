@@ -14,7 +14,8 @@
 //   `public_recap` yes; a photograph's public-recap permission, the same one
 //   the lead recap photograph uses). Everything else stays with the guests.
 import { ID_LIST, idList } from './idList';
-import { publicSitProfile, publishedSitRecap } from './publicSitConnections';
+import { publishedSitRecap, roleOrder } from './publicSitConnections';
+import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
 import { privateAttendeeSeatMatch } from './privateSessionReflections';
 import { readSitPhotoRendition, sitPhotoRenditionResponse } from './revocableSitPhotos';
 import { publishedPageOf } from './sitDoors';
@@ -31,6 +32,7 @@ type Handler<E> = (request: Request, env: E, params: Record<string, string>) => 
 type Auth<E> = (request: Request, env: E) => Promise<{ userId: string } | { error: Response }>;
 
 import type { SessionGuestItem, SessionPerson, SessionPhotograph, SessionSignature } from '../../shared/sessionTea';
+import { privateLinkJson } from './privateJson';
 
 type EventRow = { id: string; account_id: string; slug: string; title: string; event_date: string;
   notes: string | null; gallery: string | null;
@@ -39,12 +41,6 @@ type EventRow = { id: string; account_id: string; slug: string; title: string; e
 
 const noStore = { 'Cache-Control': 'no-store' };
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: noStore });
-const privateJson = (value: unknown, status = 200) =>
-  Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' } });
-
-const roleOrder = `CASE ec.role WHEN 'lead_host' THEN 0 WHEN 'co_host' THEN 1
-  WHEN 'guest_host' THEN 2 WHEN 'photographer' THEN 3 ELSE 4 END`;
-
 const publishedEvent = `SELECT e.id, e.account_id, e.slug, e.title, e.event_date,
     CASE WHEN e.recap_posted_at IS NOT NULL THEN e.host_user_id END AS poster,
     (SELECT ps.session_notes FROM event_post_session ps WHERE ps.event_id = e.id AND ps.account_id = e.account_id LIMIT 1) AS notes,
@@ -71,7 +67,7 @@ async function peopleOf(db: D1Database, events: EventRow[]) {
   const { results } = await db.prepare(
     `SELECT ec.event_id, c.id AS slug, c.display_name AS name, ec.role
      FROM event_contributors ec JOIN contributors c ON c.id = ec.contributor_id
-     WHERE ec.is_public = 1 AND ${publicSitProfile} AND ec.event_id IN ${ID_LIST}
+     WHERE ec.is_public = 1 AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} AND ec.event_id IN ${ID_LIST}
        AND ec.role IN ('lead_host', 'co_host', 'guest_host')
      ORDER BY ${roleOrder}, c.display_name, c.id`,
   ).bind(idList(events.map(event => event.id))).all<SessionPerson & { event_id: string }>();
@@ -93,7 +89,7 @@ export type PouredWith = { name: string; slug: string | null };
  */
 export async function pouredWithOf(db: D1Database, event: { id: string; account_id: string }): Promise<PouredWith[]> {
   const { results } = await db.prepare(
-    `SELECT c.id, c.display_name, (${publicSitProfile}) AS published
+    `SELECT c.id, c.display_name, (${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}) AS published
      FROM event_contributors ec JOIN contributors c ON c.id = ec.contributor_id
      WHERE ec.event_id = ? AND ec.account_id = ? AND ec.is_public = 1
        AND ec.role IN ('co_host', 'guest_host')
@@ -281,7 +277,7 @@ export async function formalSessionCardsFor(db: D1Database, readPublic: PublicPr
       JOIN contributors c ON c.id = ec.contributor_id
       JOIN sit_profile_placements pl ON pl.account_id = e.account_id AND pl.event_id = e.id
         AND pl.contributor_id = c.id AND pl.role = ec.role`)}
-      AND ${publicSitProfile} AND c.id = ?
+      AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} AND c.id = ?
      ORDER BY e.event_date DESC, e.id DESC LIMIT 12`,
   ).bind(contributor).all<EventRow & { role: string }>();
   const people = await peopleOf(db, events);
@@ -376,9 +372,9 @@ export function publicSessionRoutes<E extends Env>(deps: {
     const actor = await deps.requireUser(request, env);
     if ('error' in actor) return actor.error;
     const event = await readEventBySlug(env.DB, slug);
-    if (!event) return privateJson({ error: 'This recap is unavailable.' }, 404);
+    if (!event) return privateLinkJson({ error: 'This recap is unavailable.' }, 404);
     const found = await seat(env.DB, event, actor.userId);
-    if (!found) return privateJson({ seated: false });
+    if (!found) return privateLinkJson({ seated: false });
     if (request.method === 'GET') {
       const own = await env.DB.prepare(
         `SELECT note, status, tea_id, public_recap FROM session_guest_book
@@ -387,13 +383,13 @@ export function publicSessionRoutes<E extends Env>(deps: {
       const teas = (await teasOf(env.DB, () => Promise.resolve(null), event))
         .filter(tea => tea.id).map(tea => ({ id: tea.id, name: tea.name }));
       const tags = await sitTagOptions(env.DB, event);
-      return privateJson({ seated: true, teas, own: own ?? null, tags });
+      return privateLinkJson({ seated: true, teas, own: own ?? null, tags });
     }
     const body = await request.json().catch(() => null) as { note?: unknown; teaId?: unknown; publicRecap?: unknown } | null;
     const note = typeof body?.note === 'string' ? body.note.trim() : '';
     const teaId = typeof body?.teaId === 'string' && body.teaId ? body.teaId : null;
     if (!note || note.length > GUEST_BOOK_NOTE_LIMIT || typeof body?.publicRecap !== 'boolean') {
-      return privateJson({ error: 'Write a note of up to 280 characters.' }, 400);
+      return privateLinkJson({ error: 'Write a note of up to 280 characters.' }, 400);
     }
     const seatCheck = `a.event_id = ? AND ${privateAttendeeSeatMatch}`;
     const binds = [event.id, event.account_id, actor.userId, actor.userId];
@@ -403,13 +399,13 @@ export function publicSessionRoutes<E extends Env>(deps: {
         .bind(actor.userId, ...binds),
       prepareGuestBookNote(env.DB, actor.userId, note, now, seatCheck, binds, { teaId, publicRecap: body.publicRecap }),
     ]);
-    if (written.meta?.changes) return privateJson({ success: true });
+    if (written.meta?.changes) return privateLinkJson({ success: true });
     // An unchanged resend is already saved.
     const same = await env.DB.prepare(
       `SELECT 1 FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ? AND note = ?
        AND public_recap = ? AND tea_id IS ?`,
     ).bind(event.account_id, event.id, actor.userId, note, body.publicRecap ? 1 : 0, teaId).first();
-    return same ? privateJson({ success: true }) : privateJson({ error: 'Confirm your attendance before sharing.' }, 403);
+    return same ? privateLinkJson({ success: true }) : privateLinkJson({ error: 'Confirm your attendance before sharing.' }, 403);
   };
 
   // Add a photograph to a sit you were at, with what is in it; it shows at once (sitTablePhotos.ts).
@@ -417,7 +413,7 @@ export function publicSessionRoutes<E extends Env>(deps: {
     const actor = await deps.requireUser(request, env);
     if ('error' in actor) return actor.error;
     const event = await readEventBySlug(env.DB, slug);
-    if (!event) return privateJson({ error: 'This recap is unavailable.' }, 404);
+    if (!event) return privateLinkJson({ error: 'This recap is unavailable.' }, 404);
     return request.method === 'DELETE' ? takeOffSitPhoto(env.DB, event, actor.userId, photoId)
       : addSitPhoto(request, env.DB, env.ATLAS_BUCKET, event, actor.userId);
   };
