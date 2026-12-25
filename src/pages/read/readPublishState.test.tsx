@@ -52,8 +52,10 @@ beforeEach(() => {
   store.clear();
   resetReadPublishStateForTests();
   write.mockReset();
+  // The site's shared read tells the window when the line drops or comes back.
+  vi.stubGlobal('window', Object.assign(new EventTarget(), { navigator: {}, location: new URL('https://teajia.com/read') }));
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('reading the stored states', () => {
   it('overrides the map in both directions once read', async () => {
@@ -79,10 +81,40 @@ describe('reading the stored states', () => {
     ]) {
       resetReadPublishStateForTests();
       vi.stubGlobal('fetch', failing);
-      await loadReadPublishState();
+      vi.useFakeTimers();
+      const lookup = loadReadPublishState();
+      await vi.runAllTimersAsync();
+      await lookup;
+      vi.useRealTimers();
       expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: false, states: {} });
       expect(access('/read/porcelain-and-tea')).toBe('pending');
     }
+  });
+
+  it('asks again by itself when an answer is lost', async () => {
+    vi.useFakeTimers();
+    const upstream = vi.fn()
+      .mockRejectedValueOnce(new TypeError('network'))
+      .mockResolvedValueOnce(new Response('down', { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ states: {} }));
+    vi.stubGlobal('fetch', upstream);
+    const lookup = loadReadPublishState();
+    await vi.runAllTimersAsync();
+    await lookup;
+    expect(upstream.mock.calls.filter(([url]) => String(url).includes('publish-state'))).toHaveLength(3);
+    expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: true, states: {} });
+  });
+
+  it('gives up on a lookup that never answers', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
+      init.signal!.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+    })));
+    const lookup = loadReadPublishState();
+    await vi.runAllTimersAsync();
+    await lookup;
+    expect(vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('publish-state'))).toHaveLength(2);
+    expect(getReadPublishSnapshot()).toMatchObject({ settled: true, verified: false });
   });
 
   it('rechecks a later visit instead of reusing the verified map', async () => {

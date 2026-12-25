@@ -15,6 +15,7 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { LoadFailed } from '../../components/shared/LoadFailed';
+import { ReadContentsOutline } from '../../components/shared/sectionOutlines';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
@@ -402,6 +403,11 @@ const ReadIndex: React.FC = () => {
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
             ))}
+            {!ready && !settled && !checking && (
+              <div className="outline-in" role="status" aria-busy="true" aria-label="Loading stories">
+                <ReadContentsOutline />
+              </div>
+            )}
             {!isAdmin && !checking && settled && !verified && (
               retrying ? <p role="status" className="text-ui-14 text-tea-text-sec">Loading stories…</p>
                 : <LoadFailed sentence="The stories could not be loaded." onRetry={retryContents} />

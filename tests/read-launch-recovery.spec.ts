@@ -45,6 +45,21 @@ test('a failed publication check offers a retry, and a withdrawal still conceals
   await expect(retry).toHaveCount(0);
 });
 
+test('the article stays on Read when the publication check is slow or drops once', async ({ page }) => {
+  let checks = 0;
+  await page.route('**/api/public/read/publish-state', async route => {
+    checks += 1;
+    if (checks === 1) return route.abort('connectionreset');
+    // Longer than the 2.5 seconds that once emptied the page.
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    return route.fulfill({ json: { states: {} } });
+  });
+  await page.goto('/read');
+  await expect(page.locator(`a.tj-index-row[href="${curatedPath}"]`)).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  expect(checks).toBe(2);
+});
+
 test('a contributor story can recover after a service failure without offering to retry a missing story', async ({ page }) => {
   let status = 503;
   const slug = 'paper-window-fixture';
