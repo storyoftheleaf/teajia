@@ -201,7 +201,7 @@ import { useTastingJournalSync } from './hooks/useTastingJournalSync';
 import { useTeaDiscoverySync } from './hooks/useTeaDiscoverySync';
 const CompassSync = lazyPreload(() => import('./hooks/CompassSync'));
 import { useNotesSync } from './hooks/useNotesSync';
-import { OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
+import { hasSiteFooter, OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
 import { useShortcutList } from './lib/shortcuts';
 import { ShortcutSheet } from './components/shared/ShortcutSheet';
@@ -1371,7 +1371,7 @@ const AppContent = () => {
       </main>
 
       {/* Global Footer, hidden on Home. Full-bleed; clearance lives inside Footer. */}
-      {viewState === 'BROWSE' && activeSection !== 'HOME' && (
+      {viewState === 'BROWSE' && hasSiteFooter(location.pathname) && (
         <Footer />
       )}
       </>

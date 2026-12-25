@@ -23,6 +23,7 @@ import {
   SectionHead,
   SPACE,
   WisdomSubNav,
+  eraLabel,
 } from './wisdomShared';
 import { EntryResearchSection } from './EntryResearchSection';
 import { ReferenceTeas } from './ReferenceFactSections';
@@ -99,7 +100,7 @@ const MarkPage: React.FC = () => {
       </div>
 
       <div className="mt-8">
-        <Fact label="Era">{mark.era}</Fact>
+        <Fact label="Era">{eraLabel(mark.era)}</Fact>
         <Fact label="Applies to">{mark.appliesToTypes.join(', ') || null}</Fact>
         {/* A producer the base holds is somewhere to go. One the record does
             not name is said plainly rather than left as a missing row, which

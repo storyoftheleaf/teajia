@@ -228,15 +228,14 @@ export const WisdomHomeContent: React.FC<{
         <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
           {previewDataset
             ? 'The published Wisdom holdings are exported as a downloadable public good. Local cited preview entries are additional to the published open dataset and are not included in its static page count. '
-            : 'Everything above is also exported as a downloadable public good: '}
-          A single{' '}
+            : 'Everything above is free to download and use. '}
+          One file,{' '}
           <a href="/wisdom/tea-wisdom.json" className={QUIET_LINK}>
             tea-wisdom.json
-          </a>{' '}
-          {previewDataset ? 'carrying every published holding' : 'carrying every holding'}, flat CSVs per entity, a
-          README and a licence, all served from the{' '}
-          <code className="text-tea-text-sec">/wisdom/</code> folder. CC BY 4.0, minus Teajia&rsquo;s own tea write-ups
-          and tasting notes, which remain his.
+          </a>
+          {previewDataset ? ', holds every published entry' : ', holds every entry'}, with spreadsheets, a guide and the
+          licence beside it. Share it with credit to Teajia (CC BY 4.0). Teajia&rsquo;s own tea write-ups and tasting
+          notes are not part of it.
         </p>
       </section>
 

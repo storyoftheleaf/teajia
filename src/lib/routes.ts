@@ -37,3 +37,17 @@ export function pathToSection(pathname: string): Section {
 export function sectionToPath(section: Section): string {
   return SECTION_TO_PATH[section] || '/';
 }
+
+/** Pages outside the four sections' own addresses that still close on the site's footer. */
+const FOOTED_PAGES = ['/wisdom', '/tea-table', '/tea-houses', '/people', '/privacy', '/contact', '/photographs', '/mcp'];
+
+/**
+ * The footer closes every page but Home (docs/SECTIONS.md). An address no section owns
+ * reads as Home above, so those pages are named here; sign-in, a table's code and the
+ * Wisdom map fill the screen by themselves and go without.
+ */
+export function hasSiteFooter(pathname: string): boolean {
+  if (pathname === '/wisdom/map') return false;
+  if (pathToSection(pathname) !== 'HOME') return true;
+  return FOOTED_PAGES.some(path => pathname === path || pathname.startsWith(path + '/'));
+}

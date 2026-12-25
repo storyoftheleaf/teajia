@@ -134,7 +134,7 @@ const AdviseSubRow: React.FC<{
       <span className="tj-advise-verb-wrap">
         {row.verb && <span className="tj-advise-verb" data-act={row.verb} />}
         {isDraft && (
-          <span style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '1px 5px', whiteSpace: 'nowrap' }}>
+          <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-8)', letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '1px 5px', whiteSpace: 'nowrap' }}>
             Draft
           </span>
         )}
@@ -187,7 +187,6 @@ const AdviseBusinessCover: React.FC = () => (
     <span className="tj-advise-business-photo" aria-hidden="true"><BandImage src="/start/business-cover.webp" /></span>
     <span aria-hidden="true" className="tj-advise-business-shade" />
     <span className="tj-advise-business-in">
-      <span className="tsb-kicker">For a business</span>
       <span className="tj-advise-business-title">
         Tea for your <span style={{ fontStyle: 'italic', color: C.gold }}>business</span>
       </span>
@@ -212,7 +211,7 @@ const ADVISE_ROW_STYLE = `
     grid-template-columns: minmax(0,auto) minmax(0,1fr) auto;
     align-items: baseline;
     gap: 14px;
-    padding: 13px 8px 13px 0;
+    padding: 13px 0;
     border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14);
     text-decoration: none;
     color: inherit;
@@ -271,7 +270,7 @@ const ADVISE_ROW_STYLE = `
     align-items: baseline;
     gap: 6px;
     font-family: var(--font-sans);
-    font-size: 8.5px;
+    font-size: var(--fs-ui-8);
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -285,12 +284,11 @@ const ADVISE_ROW_STYLE = `
     font-size: 12px;
     letter-spacing: 0;
     color: var(--tj-gold-lt, var(--tj-read-gold-lt-default));
-    opacity: 0;
-    transform: translateX(-6px);
-    transition: opacity 240ms, transform 260ms cubic-bezier(.22,1,.36,1);
+    /* Always there: a phone has no hover to bring it in. */
+    transform: translateX(-3px);
+    transition: transform 260ms cubic-bezier(.22,1,.36,1);
   }
   .tj-advise-row.tj-advise-hoverable:hover .tj-advise-verb::after {
-    opacity: 1;
     transform: translateX(0);
   }
 
@@ -334,7 +332,7 @@ const ADVISE_ROW_STYLE = `
   .tj-advise-business-photo img { filter: saturate(0.85); }
   .tj-advise-business-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.9), transparent 70%); }
   .tj-advise-business-in { position: relative; padding: 1.6em 1.8em; }
-  .tj-advise-business-title { display: block; margin-top: 0.6em; font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: 1em; color: var(--tj-read-cream); }
+  .tj-advise-business-title { display: block; font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: 1em; color: var(--tj-read-cream); }
   .tj-advise-quote { font-family: var(--font-display); font-style: italic; font-size: var(--fs-band-lede); line-height: var(--lh-band-lede); color: var(--tj-read-dim); margin: 0; }
   .tj-advise-quote-by { display: block; font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-9); letter-spacing: 0.24em; text-transform: uppercase; margin-top: 1.4em; }
   @media (min-width: 900px) {
@@ -398,7 +396,6 @@ const AdviseIndex: React.FC = () => {
           {/* The work, in photographs, above the spaces made: Intaaya first, from its tea space record. */}
           <TeajiaWorkBands bare />
           <SplitBand
-            kicker="Made this way"
             title="Spaces made this way"
             level={2}
             media={<BandPhoto src="/start/open-a-space-cover.webp" position="50% 45%" />}

@@ -186,9 +186,8 @@ const ProducerIndexPage: React.FC = () => {
 
       <div className={`${SPACE.section} pt-6 ${RULE_FULL}`}>
         <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
-          A house (号) is a pre-1950 family firm. A factory (茶厂) is state or industrial. Neither is the vendor a shop
-          bought from, which is account-scoped and stays in the shop&rsquo;s own records. A producer is true for
-          everyone: a 7572 was made by Menghai Tea Factory no matter whose shelf it sits on.
+          A house (号) is a pre-1950 family firm. A factory (茶厂) is state or industrial. Neither is the shop or
+          trader who sold the tea: a 7572 was made by Menghai Tea Factory no matter whose shelf it sits on.
         </p>
         <HoldingAuthorship noun="producers" className={`${MEASURE} ${AXIS_INDENT} mt-5`} />
         <SearchEverywhere query={query} className={`${AXIS_INDENT} mt-2`} />

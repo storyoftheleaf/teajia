@@ -152,12 +152,14 @@ function TableFoot({ questions, onAsk }: { questions: boolean; onAsk: () => void
     ...(hostedTablesOpen() ? [[HOST_TABLE_PATH, 'Host a table'] as [string, string]] : []),
   ];
   return (
-    <footer className="mt-16 border-t border-tea-border pt-10 text-center" data-testid="tea-table-foot">
+    <footer className="mt-16 border-t border-tea-border pt-10 text-center lg:pb-14" data-testid="tea-table-foot">
       <nav aria-label="Around the table" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
         {doors.map(([to, label]) => <Link key={to} to={to} className="tap-target font-display text-ui-24 text-tea-text hover:text-tea-gold">{label}</Link>)}
       </nav>
+      {questions && (
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-body text-ui-15"><AskAboutATea onAsk={onAsk} /></p>
+      )}
       <p className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-body text-ui-15">
-        {questions && <AskAboutATea onAsk={onAsk} />}
         <Link to="/account/sits" className={quietLink}>Your tables</Link>
         <Link to="/account/journal" className={quietLink}>Your own tastings</Link>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={quietLink}>@{INSTAGRAM_HANDLE} on Instagram</a>
