@@ -8,7 +8,7 @@ import { Button } from '../shared/Button';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import type { HostedTableGuest } from '../../lib/hostingApi';
-import { guestWhatsApp, hostHead, hostSubhead, tableQuiet, hostTableQueryKey, tableText, type HostTablePartProps } from './hostTableParts';
+import { guestWhatsApp, hostHead, hostSubhead, seatWhatsApp, tableQuiet, hostTableQueryKey, tableText, type HostTablePartProps } from './hostTableParts';
 
 export const GUEST_GROUPS = [
   { key: 'waiting', heading: 'Asked for a seat', statuses: ['requested', 'waitlist'] },
@@ -51,7 +51,7 @@ export function HostTableGuests({ tableId, detail, only }: HostTablePartProps & 
             <h3 id={`host-guests-${group.key}`} className={drawn.length === 1 && only ? 'sr-only' : hostSubhead}>{group.heading}</h3>
             <ul>
               {guests.map(guest => (
-                <GuestRow key={guest.id} guest={guest} open={open} byLink={detail.table.door === 'link'}
+                <GuestRow key={guest.id} guest={guest} table={detail.table} open={open} byLink={detail.table.door === 'link'}
                   busy={(answer.isPending && answer.variables?.guestId === guest.id) || (release.isPending && release.variables === guest.id)}
                   onAnswer={yes => answer.mutate({ guestId: guest.id, yes })}
                   onRelease={mayRelease ? () => release.mutate(guest.id) : undefined} />
@@ -75,11 +75,11 @@ function offerTime(at: string): string {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(parsed));
 }
 
-function GuestRow({ guest, open, byLink, busy, onAnswer, onRelease }: {
-  guest: HostedTableGuest; open: boolean; byLink: boolean; busy: boolean; onAnswer: (yes: boolean) => void; onRelease?: () => void;
+function GuestRow({ guest, table, open, byLink, busy, onAnswer, onRelease }: {
+  guest: HostedTableGuest; table: HostTablePartProps['detail']['table']; open: boolean; byLink: boolean; busy: boolean; onAnswer: (yes: boolean) => void; onRelease?: () => void;
 }) {
   const [asking, setAsking] = useState(false);
-  const whatsapp = guestWhatsApp(guest);
+  const whatsapp = guest.status === 'confirmed' ? seatWhatsApp(guest, table) : guestWhatsApp(guest);
   // A guest with a live offer is answered by the offer, not by the host.
   const waiting = open && (guest.status === 'requested' || (guest.status === 'waitlist' && !guest.offer_until));
   const releasable = Boolean(onRelease) && open && guest.status === 'confirmed';
