@@ -191,11 +191,11 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
   return (
     <div style={barWrap(true)}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
-        <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginRight: 4 }}>
+        <span style={{ fontSize: 'var(--fs-ui-10)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginRight: 4 }}>
           Owner ·
         </span>
         {editing && (
-          <span role="status" style={{ fontSize: 10, letterSpacing: '0.06em', color: dirty || saving ? 'var(--tj-gold-lt, var(--tj-read-gold-lt-default))' : 'var(--tj-read-dim)', background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', padding: '6px 10px', borderRadius: 3, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.2)' }}>
+          <span role="status" style={{ fontSize: 'var(--fs-ui-10)', letterSpacing: '0.06em', color: dirty || saving ? 'var(--tj-gold-lt, var(--tj-read-gold-lt-default))' : 'var(--tj-read-dim)', background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', padding: '6px 10px', borderRadius: 3, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.2)' }}>
             {status}
           </span>
         )}
@@ -256,7 +256,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
 
       {showHistory && (
         <div style={{ width: 280, maxHeight: 320, overflowY: 'auto', padding: 12, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 4, background: 'rgb(var(--tj-read-bg-rgb) / 0.97)' }}>
-          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginBottom: 10 }}>Undo to a past version</div>
+          <div style={{ fontSize: 'var(--fs-ui-10)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginBottom: 10 }}>Undo to a past version</div>
           {versions.length === 0 && (
             <div style={{ fontSize: 11, color: 'var(--tj-read-dim)', lineHeight: 1.5 }}>No past versions yet. They appear here each time you publish.</div>
           )}
@@ -284,7 +284,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
 
       {showGaps && editing && (
         <div style={{ width: 280, padding: 12, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 4, background: 'rgb(var(--tj-read-bg-rgb) / 0.97)' }}>
-          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginBottom: 10 }}>What still needs a photo</div>
+          <div style={{ fontSize: 'var(--fs-ui-10)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))', marginBottom: 10 }}>What still needs a photo</div>
           {emptyFrames.length === 0 ? (
             <div style={{ fontSize: 11, color: 'var(--tj-read-dim)' }}>Every frame has a photo. Nicely done.</div>
           ) : emptyFrames.map((f) => (

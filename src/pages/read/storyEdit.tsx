@@ -433,7 +433,7 @@ const EditSheet: React.FC<{
         }}
         style={{ position: 'relative', background: 'var(--tj-read-card-to)', borderTop: '1px solid rgb(var(--tj-read-gold-rgb) / 0.35)', borderTopLeftRadius: 14, borderTopRightRadius: 14, padding: 14, paddingBottom: 'max(14px, env(safe-area-inset-bottom))', maxHeight: '72vh', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span id={labelId} style={{ fontFamily: 'var(--font-sans)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>{label || 'Edit text'}</span>
+          <span id={labelId} style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-ui-10)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>{label || 'Edit text'}</span>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" onClick={onClose} style={{ minHeight: 44, padding: '0 14px', background: 'transparent', border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.3)', borderRadius: 4, color: 'var(--tj-read-taupe)', fontFamily: 'var(--font-sans)', fontSize: 12, cursor: 'pointer' }}>cancel</button>
             <button type="button" onClick={() => onSave(val.trimEnd())} style={{ minHeight: 44, padding: '0 18px', background: 'var(--tj-gold, var(--tj-read-gold-default))', border: 'none', borderRadius: 4, color: 'var(--tj-read-bg)', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.06em', cursor: 'pointer' }}>done</button>

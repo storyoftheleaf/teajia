@@ -173,7 +173,7 @@ const RegionPage: React.FC = () => {
         <Fact label="Province">{region.province}</Fact>
         {elevation && (
           <Fact label={elevation.label}>
-            <span className="figures-tab">{elevation.value}</span>
+            <span>{elevation.value.charAt(0).toUpperCase() + elevation.value.slice(1)}</span>
           </Fact>
         )}
         {elevation?.note && (

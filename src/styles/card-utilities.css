@@ -4775,7 +4775,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 .tea-ledger-shop .tea-ledger-row .tea-save-tile-word[data-long-word] {
   font-size: calc(var(--fs-ui-11) * var(--display-small-scale));
 }
-.tea-save-tile-han { padding-top: var(--space-1); font-family: var(--font-brush); font-size: var(--fs-ui-17); letter-spacing: 0.04em; white-space: nowrap; color: var(--tea-gold-lt); }
+.tea-save-tile-han { padding-top: var(--space-1); font-family: var(--font-brush); font-size: var(--fs-ui-17); letter-spacing: 0.04em; white-space: nowrap; color: var(--tea-text); }
 /* A tea that cannot be ordered steps back, its words kept to the price column. */
 .tea-ledger-shop .tea-ledger-closed {
   width: min-content;

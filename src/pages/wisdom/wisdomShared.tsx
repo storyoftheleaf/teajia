@@ -101,7 +101,8 @@ export const SectionHead: React.FC<{
     <div className={SPACE.head}>
       <Heading id={id} className="flex items-baseline gap-2.5">
         <span className={`${LABEL} min-w-0 break-words text-balance`}>{label}</span>
-        {count != null && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
+        {/* A 1 beside a heading reads as a stray mark, so a count shows from two. */}
+        {count != null && count > 1 && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
       </Heading>
       <span aria-hidden className={`${RULE_SHORT} mt-2`} />
     </div>
@@ -611,6 +612,9 @@ const isLink = (cell: RowCell): cell is CellLink => typeof cell === 'object' && 
 const isAbsent = (cell: RowCell): cell is CellAbsent => typeof cell === 'object' && cell !== null && 'absent' in cell;
 
 const cellText = (cell: RowCell): string => (typeof cell === 'string' ? cell : '');
+/** "1953-" is a year the record knows no end to: said as a start, never a hanging dash. */
+export const eraLabel = (era: string | undefined): string | undefined => era?.replace(/^(\S+?)[-\u2013]$/, 'from $1');
+
 const hasContent = (cell: RowCell): boolean => isLink(cell) || isAbsent(cell) || Boolean(cellText(cell));
 
 /**
@@ -659,7 +663,8 @@ export const HoldingRow: React.FC<{
   cells?: RowCell[];
   note?: string;
 }> = ({ to, name, chineseName, cells = [], note }) => {
-  const runIn = cells.filter(hasContent);
+  // A fact that only repeats the name (Guangdong, in Guangdong) says nothing, nor does 7572 beside 7572.
+  const runIn = cells.filter(cell => hasContent(cell) && cell !== name);
   return (
     /* The rule and the hover field are the same width, and both bleed 12px past
        the text on each side. Getting that wrong is what makes a ruled list look
@@ -679,7 +684,7 @@ export const HoldingRow: React.FC<{
             >
               {name}
             </Link>
-            {chineseName && <span className={`${NAME_CLASS} text-tea-text-dim break-words`}>{chineseName}</span>}
+            {chineseName && chineseName !== name && <span className={`${NAME_CLASS} text-tea-text-dim break-words`}>{chineseName}</span>}
           </span>
           {note && <span className={`${FACT} ${MEASURE} block mt-1.5`}>{note}</span>}
         </span>
@@ -702,7 +707,7 @@ export const HoldingRow: React.FC<{
                 {isLink(cell) ? (
                   /* The metadata link sits above the stretched name link.
                      Use the row's lower padding for part of its tap target. */
-                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-middle lg:-my-1 ${QUIET_LINK}`}>
+                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-baseline lg:-my-1 ${QUIET_LINK}`}>
                     {cell.text}
                   </Link>
                 ) : isAbsent(cell) ? (
@@ -986,7 +991,7 @@ export function searchHoldings(query: string, limit = 40, states: readonly Publi
       mark.chineseName,
       mark.altNames,
       [mark.era, producer?.name, producer?.chineseName, ...mark.appliesToTypes],
-      mark.era || producer?.name,
+      eraLabel(mark.era) || producer?.name,
     );
   }
   for (const style of filterPublicWisdomEntries('style', STYLES, states)) {

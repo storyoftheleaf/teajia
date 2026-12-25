@@ -257,8 +257,8 @@ const RegionIndexPage: React.FC = () => {
 
       <div className={`${SPACE.section} pt-6 ${RULE_FULL}`}>
         <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
-          Specific places and broader areas remain separate when their relationship has not been established. For
-          example, &ldquo;Anxi&rdquo; and &ldquo;Anxi County, Fujian&rdquo; are not silently combined.
+          Some names appear twice, once as a place and once as the wider area around it, such as Anxi and Anxi County.
+          They stay apart until it is certain they mean the same ground.
         </p>
         <HoldingAuthorship noun="places" className={`${MEASURE} ${AXIS_INDENT} mt-5`} />
         <SearchEverywhere query={query} className={`${AXIS_INDENT} mt-2`} />
