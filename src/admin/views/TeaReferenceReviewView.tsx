@@ -7,7 +7,7 @@ import type {
   PrivateReviewProductCandidate,
   WebsiteReceivingPrivateReview,
 } from '../../wisdom/receiving/previewImporter';
-import { buildInventoryBackedReferenceCandidates } from '../../wisdom/reference/catalogue';
+import { buildInventoryBackedReferenceCandidates, normalizedWords } from '../../wisdom/reference/catalogue';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../../wisdom/reference/wisdomDataEager';
 
@@ -75,19 +75,9 @@ function readableCandidate(value: unknown): string {
     : 'No reader-facing candidate details';
 }
 
-function normalizedReviewText(value: string): string {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim();
-}
-
 function containsReviewTerm(value: string, term: string): boolean {
-  const haystack = normalizedReviewText(value);
-  const needle = normalizedReviewText(term);
+  const haystack = normalizedWords(value);
+  const needle = normalizedWords(term);
   return Boolean(needle) && ` ${haystack} `.includes(` ${needle} `);
 }
 

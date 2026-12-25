@@ -15,6 +15,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { FactRow } from './articleParts';
 
 const moreLinks = [
   { to: '/read/essay', kicker: 'First Person', title: 'Just Leaf and Water', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
@@ -93,13 +94,6 @@ const DuetPair: React.FC<{
 );
 
 // ─── Fact row ─────────────────────────────────────────────────────────────────
-const FactRow: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div>
-    <div style={{ fontFamily: F.ui, fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: C.dim, marginBottom: 8 }}>{label}</div>
-    <div style={{ fontFamily: F.body, fontSize: 15, color: C.ink }}>{value}</div>
-  </div>
-);
-
 // ─── Component ───────────────────────────────────────────────────────────────
 const TeaHouseQuietHours: React.FC = () => {
   const [accent, setAccent] = useState<string>(ACCENTS[0]);

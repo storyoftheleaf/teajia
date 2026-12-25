@@ -9,6 +9,7 @@ import { tastingNoteText } from '../components/tasting/tastingNoteText';
 import { buildTastingPicksMessage, buildWhatsAppUrl } from '../lib/whatsapp';
 import type { TastingData } from '../types';
 import { PageOutline } from '../components/shared/SectionSkeleton';
+import { romanShort } from '../lib/roman';
 
 interface TeaMetadata {
   name?: string;
@@ -79,9 +80,6 @@ function teaPhoto(t: SessionTea): string | null {
 function teaDisplayName(t: SessionTea): string {
   return t.tea_metadata?.name || t.tea_name || 'Tea';
 }
-
-const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function romanShort(i: number): string { return ROMAN[i] ?? String(i + 1); }
 
 export default function SessionPage() {
   const { id } = useParams<{ id: string }>();

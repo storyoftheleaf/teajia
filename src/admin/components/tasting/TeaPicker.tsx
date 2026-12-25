@@ -3,6 +3,7 @@ import { Button } from '../../../components/shared/Button';
 import { usePickStep } from '../../../components/shared/TeaPickDialog';
 import type { Product } from '../../types';
 import { StockPickDialog } from '../StockPickDialog';
+import { romanShort } from '../../../lib/roman';
 
 const anyTea = (product: Product) => product.type !== 'Teaware' && product.status !== 'Archived';
 
@@ -98,5 +99,3 @@ export function TeaPicker({ picked, onChange }: TeaPickerProps) {
   );
 }
 
-const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function romanShort(i: number): string { return ROMAN[i] ?? String(i + 1); }

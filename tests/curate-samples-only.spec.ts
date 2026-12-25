@@ -87,6 +87,20 @@ test.describe('Curate samples in Stock (phone)', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)).toBe(false);
   });
 
+  test('Edit tea on the order form opens that tea, and Back returns to the order', async ({ page }) => {
+    await seed(page);
+    const sheet = await openSheet(page);
+    await sheet.getByRole('button', { name: 'Order this tea' }).click();
+    const view = page.getByRole('region', { name: 'Samples-only inventory' });
+    await view.getByLabel('Quantity requested').fill('500');
+    await view.getByRole('button', { name: 'Edit tea' }).click();
+    const record = page.getByRole('dialog', { name: 'Tea details' });
+    await expect(record).toContainText('Mountain Oolong');
+    await page.goBack();
+    await expect(record).toHaveCount(0);
+    await expect(view.getByLabel('Quantity requested')).toHaveValue('500');
+  });
+
   test('a tasting of 0 g sends 0, not a blank', async ({ page }) => {
     const sent = await seed(page);
     const sheet = await openSheet(page);

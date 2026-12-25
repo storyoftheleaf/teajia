@@ -510,40 +510,6 @@
 
 .curate-v2-select option { background: var(--tea-surface); color: var(--tea-text); }
 
-.curate-v2-namefield {
-  display: block;
-  width: 100%;
-  min-height: 56px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: 0;
-  background: transparent;
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  font-feature-settings: 'lnum' 1;
-  font-size: 31px;
-  line-height: 1.1;
-  color: var(--tea-text);
-}
-
-.curate-v2-namefield::placeholder { color: var(--tea-text-dim); }
-
-.curate-v2-heading {
-  padding: 28px 16px 0;
-}
-
-.curate-v2-heading h3 {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  font-size: var(--fs-ui-26);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
-  color: var(--tea-text);
-  padding-bottom: 10px;
-}
-
-.curate-v2-heading::after { content: ''; display: block; height: 1px; background: rgb(var(--tea-gold-rgb) / 0.2); }
-
 .curate-v2-choice {
   display: flex;
   align-items: center;
@@ -565,34 +531,6 @@
 
 .curate-v2-choice[aria-pressed='true'] { color: var(--curate-gold-text, var(--tea-gold)); border-color: var(--tea-gold); }
 
-.curate-v2-sheetrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: 56px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--tea-border);
-  text-align: left;
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  font-size: var(--fs-ui-20);
-  color: var(--tea-text);
-}
-
-.curate-v2-sheetrow[aria-pressed='true'] { color: var(--curate-gold-text, var(--tea-gold)); }
-
-.curate-v2-sheetrow .curate-v2-label { color: var(--tea-text-dim); }
-
-.curate-v2-word {
-  font-family: var(--font-mono);
-  font-size: var(--fs-ui-13);
-  letter-spacing: 0.06em;
-  color: var(--curate-gold-text, var(--tea-gold));
-}
-
-.curate-v2-word:disabled { color: var(--tea-text-sec); cursor: not-allowed; }
-
 .curate-v2 details > summary { list-style: none; justify-content: space-between; }
 
 .curate-v2 details > summary::-webkit-details-marker { display: none; }
@@ -613,20 +551,6 @@
   padding: 8px 12px;
   margin-right: 10px;
 }
-
-.curate-v2-notes .tasting-voice-field {
-  background: transparent;
-  border-radius: var(--radius-control);
-  box-shadow: none;
-}
-
-.curate-v2-notes .tasting-voice-field:focus-within { border-color: var(--tea-gold); box-shadow: none; }
-
-.curate-v2-notes textarea { font-size: var(--fs-ui-17); }
-
-.curate-v2-notes .tasting-voice-btn { color: var(--tea-text-sec); border-left: 1px solid var(--tea-border); }
-
-.curate-v2-notes .tasting-voice-btn:hover { color: var(--curate-gold-text, var(--tea-gold)); }
 
 .curate-v2[data-tasting-session-overlay] > .bg-tea-bg { border-radius: 3px !important; }
 

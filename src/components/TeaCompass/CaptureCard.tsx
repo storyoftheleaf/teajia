@@ -45,7 +45,7 @@ import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { TastingSession } from '../tasting/TastingSession';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { TastingProfileStrip } from '../tasting/TastingProfileStrip';
-import { parseTeaInput } from './InputParser';
+import { parseTeaInput } from '../curate/InputParser';
 import { PhotoCapture } from './PhotoCapture';
 import { fillOriginCountry, labelScanPatch, type ExtractedTeaData } from '../../lib/labelScanFill';
 import { DuplicateNudge } from './DuplicateNudge';
@@ -54,7 +54,7 @@ import { EncounterContext } from './EncounterContext';
 import { DecisionControl } from './DecisionControl';
 import { CaptureContextChips, CaptureShareButton } from './CaptureContextChips';
 import { CaptureActionFooter } from './CaptureActionFooter';
-import { formatOrderAmount, sameMoney } from './curatePricing';
+import { formatOrderAmount, sameMoney } from '../curate/curatePricing';
 import { layoutFromAddress } from '../curate/captureFormLayout';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';

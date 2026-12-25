@@ -1,6 +1,6 @@
 import React from 'react';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { vendorInitials } from './vendorFaces';
+import { initialsOf } from '../../lib/initials';
 
 /**
  * A vendor's face: their photo when there is one, else their initials on the
@@ -46,7 +46,7 @@ export const VendorFace: React.FC<{
           }}
           aria-hidden="true"
         >
-          {label ?? vendorInitials(name)}
+          {label ?? initialsOf(name)}
         </span>
       )}
     </span>

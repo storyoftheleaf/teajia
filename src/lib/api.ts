@@ -3602,8 +3602,6 @@ export const api = {
       authedFetch(`${API_URL}/api/admin/tasting-impressions/${encodeURIComponent(impressionId)}/words`, {
         method: 'PUT', body: JSON.stringify(data),
       }),
-    update: (id: string, data: { edited_text?: string; attribution_name?: string; attribution_detail?: string }) =>
-      authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     promote: (id: string, data: { edited_text: string; attribution_name: string; attribution_detail?: string }) =>
       authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/promote`, { method: 'POST', body: JSON.stringify(data) }),
     dismiss: (id: string) => authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/dismiss`, { method: 'POST' }),
