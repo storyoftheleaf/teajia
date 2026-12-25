@@ -3641,23 +3641,6 @@ input[type="number"]::-webkit-outer-spin-button {
 @media (min-width: 640px) {
   .alcove-dock-strip { gap: 10px; padding-left: 12px; }
 }
-/* Keeping and sending are the secondary pair, and on a phone they were taking
-   101px of a 358px bar, which is 28% of it, so the amount beside them spilled
-   past its own keyline. 30px each here, 34 where there is room. */
-.alcove-dock-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  color: var(--tea-text-dim);
-  transition: color 0.15s ease;
-}
-.alcove-dock-icon:hover,
-.alcove-dock-icon[data-active='true'] { color: var(--tea-gold-lt); }
-@media (min-width: 640px) {
-  .alcove-dock-icon { width: 34px; height: 34px; }
-}
 .alcove-dock-divider {
   width: 1px;
   height: 18px;
@@ -6969,9 +6952,6 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
     padding: 0;
   }
   .commerce-dock[data-page-order] .alcove-dock-strip[data-sold-out=true] { flex-wrap: wrap; }
-  .commerce-dock[data-page-order] .alcove-dock-icons { align-self: stretch; padding-inline-start: var(--space-2); }
-  .commerce-dock[data-page-order] .alcove-dock-icon { color: var(--tea-text-sec); }
-  .commerce-dock[data-page-order] .alcove-dock-icon[data-active='true'] { color: var(--tea-gold-lt); }
   .commerce-dock[data-page-order] .alcove-dock-decision { align-self: stretch; gap: 0; }
   .commerce-dock[data-page-order] .alcove-dock-amount,
   .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text {
@@ -7006,26 +6986,15 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
   .commerce-dock[data-page-order] .alcove-dock-add:focus-visible { box-shadow: var(--focus-frame); }
   .commerce-dock[data-page-order] .alcove-dock-add[data-state='added'] { background: var(--wash-chosen); color: var(--tea-text); }
 }
-/* The narrowest phones: Add says only "Add", and the type closes up, so a
+/* The narrowest phones: the type closes up, so a
    total such as IDR 571k is never cut. */
 @media (max-width: 374px) {
-  .alcove-dock-add-rest { display: none; }
-  .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-1); }
   .commerce-dock[data-page-order] .alcove-dock-amount,
   .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text { padding-inline: var(--space-1); }
   .commerce-dock[data-page-order] .alcove-dock-cta-total { padding: 0 var(--space-2) 0 0; font-size: var(--fs-ui-16); }
 }
-/* A long total (IDR 571k, not $31) on an ordinary phone: Add says only
-   "Add" so the amount is never cut to "5…". */
-@media (max-width: 429px) {
-  .alcove-dock-strip[data-long-total] .alcove-dock-add-rest { display: none; }
-}
 @media (max-width: 1023px) {
   .commerce-dock[data-page-order] .alcove-dock-amount { flex: 1 0 auto; }
-}
-/* The desk keeps its bar as it was: the amount first, keep and share last. */
-@media (min-width: 1024px) {
-  .commerce-dock .alcove-dock-icons { order: 1; }
 }
 
 /* ── The fade behind the bottom bars on a phone ─────────────────────────────
@@ -7606,7 +7575,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (max-width: 1023px) {
   .tea-amount-sheet { --ledge-num: var(--fs-ui-16); --ledge-caps: var(--fs-ui-10); --ledge-word: var(--fs-ui-14); --ledge-pad: var(--space-6); }
   .commerce-dock[data-tea-product-order] {
-    --ledge-field-h: max(var(--control-h-lg), var(--tap-min));
+    --ledge-field-h: var(--control-h-lg);
     --ledge-num: var(--fs-ui-16);
     --ledge-caps: var(--fs-ui-10);
     --ledge-word: var(--fs-ui-14);
@@ -7633,14 +7602,16 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     background: rgb(var(--tea-ledger-rgb));
   }
   .commerce-dock[data-tea-product-order] .alcove-dock-strip {
-    min-block-size: var(--tap-min);
-    padding: 0 var(--ledge-pad);
+    /* The boxes stand as far from the hairline above as from the navigation
+       below (Adrian, 2026-12-25). */
+    min-block-size: 0;
+    padding: var(--nav-storey-gap) var(--ledge-pad) 0;
     background: none;
-    align-items: stretch;
+    align-items: center;
   }
   .commerce-dock[data-tea-product-order] .alcove-dock-collect {
     display: grid; place-items: center; flex: none;
-    min-inline-size: var(--tap-min); margin-inline-start: calc(-1 * var(--space-3)); padding: 0;
+    min-inline-size: var(--tap-min); block-size: var(--ledge-field-h); min-block-size: 0; margin-inline-start: calc(-1 * var(--space-3)); padding: 0;
     border: 0; border-radius: 0; background: none;
     color: var(--tea-gold);
   }
@@ -7666,6 +7637,11 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; border-width: 0; padding: 0 var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
+  /* The box is smaller than a fingertip needs, so the tap reaches past it. */
+  .commerce-dock[data-tea-product-order] :is(.alcove-dock-amount, .alcove-dock-add, .alcove-dock-collect) { position: relative; }
+  .commerce-dock[data-tea-product-order] :is(.alcove-dock-amount, .alcove-dock-add, .alcove-dock-collect)::after {
+    content: ''; position: absolute; inset-inline: 0; inset-block: calc((var(--ledge-field-h) - var(--tap-min)) / 2);
+  }
   .commerce-dock[data-tea-product-order] .alcove-dock-caret { margin-inline-start: auto; align-self: center; }
   .commerce-dock[data-tea-product-order] .alcove-dock-decision:has(.alcove-dock-add-total) .alcove-dock-cta-total { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
   .commerce-dock[data-tea-product-order] .alcove-dock-add { 
@@ -7727,7 +7703,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
     font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums;
   }
-  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:last-child { inline-size: auto; text-align: end; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:last-child { grid-column: -2 / -1; inline-size: auto; text-align: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span,
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:nth-child(2) > span:first-child,
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:last-child { color: var(--tea-gold-lt); }

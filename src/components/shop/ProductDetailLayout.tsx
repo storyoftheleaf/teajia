@@ -70,6 +70,7 @@ interface ProductDetailLayoutProps {
   journal?: ReactNode;
   reading?: ProductReading;
   related?: ReactNode;
+  /** The order bar is the tea page's ledge, whose heart is also the page's Keep. */
   teaOrder?: boolean;
   modals?: ReactNode;
   soldOut?: boolean;
@@ -246,7 +247,7 @@ export function ProductDetailLayout({
           {!wide && cup && <div className="tea-product-cup">{cup}</div>}
           {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
           {ownTasting}
-          {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
+          {hasProductActions && actions && !cup && !(teaOrder && order) && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
           {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
         </div>
         <div className="tea-product-reading" data-ledger={showLedger ? '' : undefined}>
