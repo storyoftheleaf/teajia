@@ -54,6 +54,14 @@ export function vendorContacts(vendor: Pick<Customer, 'contacts' | 'email' | 'ph
   return [...list, ...legacy];
 }
 
+/** The first way to reach a vendor, in CONTACT_CHANNELS order, as one line: a chat app is named, a number or address stands alone. */
+export function firstContactLine(vendor: Pick<Customer, 'contacts' | 'email' | 'phone' | 'whatsapp'>): string {
+  const rank = (channel: string) => { const at = CONTACT_CHANNELS.findIndex(c => c.channel === channel); return at < 0 ? CONTACT_CHANNELS.length : at; };
+  const [first] = vendorContacts(vendor).filter(c => c.handle.trim()).sort((a, b) => rank(a.channel) - rank(b.channel));
+  if (!first) return '';
+  return first.channel === 'wechat' || first.channel === 'whatsapp' ? `${channelLabel(first.channel)} ${first.handle}` : first.handle;
+}
+
 /** The save for a new contacts list: the list itself, and the flat columns kept in step. */
 export function contactsPatch(contacts: ContactEntry[]): Record<string, unknown> {
   const first = (channel: ContactChannel) => contacts.find(c => c.channel === channel)?.handle || null;

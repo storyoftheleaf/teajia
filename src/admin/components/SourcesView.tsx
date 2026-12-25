@@ -1,12 +1,10 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { stampDay } from '../../lib/serverStamp';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  Search, Plus, Trash2, Edit3, Loader2, ChevronDown, ChevronUp,
-  ChevronRight, Leaf, MapPin, ArrowUpDown, ArrowUp, ArrowDown,
-  ExternalLink, X as XIcon, Pencil, Check, Columns, Layers,
-  MoreHorizontal, Save, Download, Users,
+  Plus, Trash2, Edit3, Loader2, ChevronDown, ChevronUp, ChevronRight, Leaf,
+  MapPin, ArrowUpDown, ArrowUp, ArrowDown, ExternalLink, X as XIcon, Pencil,
   Eye, Palette, Star
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -26,34 +24,17 @@ import { useLedgerStore, type LedgerLineItem } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { useSampleStore } from '../../samples/sampleStore';
 import type { StatusPillVariant } from '../constants';
-import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
-import { Button } from '../../components/shared/Button';
 import { VendorFaceGallery } from '../../components/vendors/VendorFaceGallery';
 import { toFaceVendor, vendorFacePhoto } from '../../components/vendors/vendorFaces';
+import { supplierReachable } from '../../../shared/needsYou/suppliersToReach';
+import { SuppliersBar } from './people/SuppliersBar';
+import { firstContactLine } from '../../components/vendors/VendorDetailsCard';
 import { useSupplierListTabs } from '../../components/vendors/SupplierListTabs';
 
 import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { StatusPill } from './StatusPill';
 import { initialsOf } from '../../lib/initials';
-
-/** List or faces: the same vendors, read as rows or picked out by sight. */
-const LayoutToggle: React.FC<{ layout: SourcesLayout; onChange: (next: SourcesLayout) => void }> = ({ layout, onChange }) => (
-  <div role="group" aria-label="Show vendors as" className="inline-flex shrink-0 items-center gap-1">
-    {(['list', 'faces'] as const).map(option => (
-      <Button
-        key={option}
-        type="button"
-        variant="chip"
-        onClick={() => onChange(option)}
-        aria-pressed={layout === option}
-        data-testid={`sources-layout-${option}`}
-      >
-        {option === 'list' ? 'List' : 'Faces'}
-      </Button>
-    ))}
-  </div>
-);
 
 /**
  * Vendor avatar fallback: the initials disc shown when a source has no photo.
@@ -133,7 +114,7 @@ const SourceModal = ({
     <div className="fixed inset-0 z-modal flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
       <form onSubmit={handleSubmit} className="bg-tea-bg border border-tea-border rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="flex justify-between items-center p-6 border-b border-tea-border">
-          <h3 className="text-lg font-serif text-tea-text">{isEditing ? 'Edit Source' : 'New Source'}</h3>
+          <h3 className="text-lg font-serif text-tea-text">{isEditing ? 'Edit supplier' : 'New supplier'}</h3>
           <button type="button" onClick={onClose} className="text-tea-text-sec hover:text-tea-text"><XIcon size={20} /></button>
         </div>
         <div className="p-6 space-y-4">
@@ -171,7 +152,7 @@ const SourceModal = ({
         <div className="flex justify-between gap-3 p-6 border-t border-tea-border">
           <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-tea-text-sec hover:text-tea-text transition-colors">Cancel</button>
           <button type="submit" disabled={saving || !form.name.trim()} className="btn-primary btn-primary-lg">
-            {saving ? 'Saving...' : isEditing ? 'Update' : 'Add Source'}
+            {saving ? 'Saving...' : isEditing ? 'Update' : 'Add supplier'}
           </button>
         </div>
       </form>
@@ -181,7 +162,7 @@ const SourceModal = ({
 
 // --- COLUMN DEFINITIONS ---
 const SOURCE_COLUMN_DEFS = [
-  { key: 'name', label: 'Source', defaultWidth: 'w-[25%]', alwaysVisible: true },
+  { key: 'name', label: 'Supplier', defaultWidth: 'w-[25%]', alwaysVisible: true },
   { key: 'company', label: 'Company', defaultWidth: 'w-[15%]' },
   { key: 'country', label: 'Country', defaultWidth: 'w-[15%]' },
   { key: 'contact', label: 'Contact', defaultWidth: 'w-[18%]' },
@@ -207,7 +188,7 @@ interface SavedSourceView {
 const DEFAULT_SOURCE_VIEWS: SavedSourceView[] = [
   {
     id: 'default-all',
-    name: 'All sources',
+    name: 'All suppliers',
     columns: ['name', 'company', 'country', 'contact', 'teaCount', 'created'],
     sortConfig: [{ key: 'name', direction: 'asc' }],
     groupBy: null,
@@ -231,7 +212,7 @@ const DEFAULT_SOURCE_VIEWS: SavedSourceView[] = [
 const GROUPBY_OPTIONS = [
   { value: '', label: 'None' },
   { value: 'country', label: 'Country' },
-  { value: 'teaCountRange', label: 'Tea Count Range' },
+  { value: 'teaCountRange', label: 'How many teas' },
 ] as const;
 
 const ROW_HEIGHT = 36;
@@ -289,6 +270,10 @@ const CollapsibleSection = ({ title, defaultOpen = true, children }: {
     </div>
   );
 };
+
+const AddContact = ({ source }: { source: Customer }) => (
+  <Link to={`/admin/vendors/${encodeURIComponent(source.id)}`} aria-label={`Add contact for ${source.name}`} className="btn-chip shrink-0" onClick={event => event.stopPropagation()}>Add contact</Link>
+);
 
 // --- SOURCE WITH TEA COUNT ---
 interface SourceRow extends Customer {
@@ -354,20 +339,21 @@ export const SourcesView = () => {
   // Saved views (local state only)
   const [savedViews, setSavedViews] = useState<SavedSourceView[]>(DEFAULT_SOURCE_VIEWS);
   const [activeViewId, setActiveViewId] = useState('default-all');
-  const [showSaveViewPrompt, setShowSaveViewPrompt] = useState(false);
-  const [newViewName, setNewViewName] = useState('');
 
   // UI State
   const [isEditMode, setIsEditMode] = useState(false);
-  const [showColumnsPopover, setShowColumnsPopover] = useState(false);
-  const [showOptions, setShowOptions] = useState(false);
-  const [showMobileSort, setShowMobileSort] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSource, setEditingSource] = useState<Customer | null>(null);
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
-  // "Needs info" filter, show only vendors started but not yet connected (no
-  // way to reach them). Lets a vendor captured in person be finished later.
-  const [showOnlyIncomplete, setShowOnlyIncomplete] = useState(false);
+  // "No way to reach": only the suppliers with no WeChat, WhatsApp or phone, the
+  // same rule as Curate's Waiting. In the address, so a link can open it.
+  const [params, setParams] = useSearchParams();
+  const onlyUnreachable = params.get('reach') === 'none';
+  const setOnlyUnreachable = (on: boolean) => setParams(current => {
+    const next = new URLSearchParams(current);
+    if (on) next.set('reach', 'none'); else next.delete('reach');
+    return next;
+  }, { replace: true }); // history: refine
 
   const [pendingDeleteSource, setPendingDeleteSource] = useState<Customer | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -408,10 +394,7 @@ export const SourcesView = () => {
     return listedCards.map(c => ({ ...c, teaCount: teaCountMap[c.id] || 0 }));
   }, [listedCards, teaCountMap]);
 
-  // A vendor "needs info" when there's no way to reach it yet, the signature of
-  // one started in person (a name, maybe a photo) but not finished.
-  const isIncomplete = useCallback((s: SourceRow) => !s.email && !s.phone && !s.whatsapp, []);
-  const incompleteCount = useMemo(() => allSources.filter(isIncomplete).length, [allSources, isIncomplete]);
+  const unreachableCount = useMemo(() => allSources.filter(source => !supplierReachable(source)).length, [allSources]);
 
   // Get products for a specific source by vendor name
   const getSourceProducts = useCallback((sourceName: string) => {
@@ -435,9 +418,8 @@ export const SourcesView = () => {
       result = fuse.search(searchQuery).map(r => r.item);
     }
 
-    // "Needs info" filter
-    if (showOnlyIncomplete) {
-      result = result.filter(isIncomplete);
+    if (onlyUnreachable) {
+      result = result.filter(source => !supplierReachable(source));
     }
 
     // Multi-level Sort
@@ -449,9 +431,7 @@ export const SourcesView = () => {
           case 'company': cmp = (a.company || '').localeCompare(b.company || ''); break;
           case 'country': cmp = (a.country || '').localeCompare(b.country || ''); break;
           case 'contact': {
-            const aContact = a.email || a.phone || a.whatsapp || '';
-            const bContact = b.email || b.phone || b.whatsapp || '';
-            cmp = aContact.localeCompare(bContact);
+            cmp = firstContactLine(a).localeCompare(firstContactLine(b));
             break;
           }
           case 'teaCount': cmp = a.teaCount - b.teaCount; break;
@@ -462,7 +442,7 @@ export const SourcesView = () => {
       }
       return 0;
     });
-  }, [allSources, searchQuery, sortConfig, fuse, showOnlyIncomplete, isIncomplete]);
+  }, [allSources, searchQuery, sortConfig, fuse, onlyUnreachable]);
 
   // Grouped data
   const groupedSources = useMemo(() => {
@@ -513,16 +493,16 @@ export const SourcesView = () => {
       const payload = { ...data, tags: ['vendor'] as CustomerTag[] };
       if (editingSource) {
         await api.customers.update(editingSource.id, payload);
-        showToast('Source updated', 'success');
+        showToast('Supplier updated', 'success');
       } else {
         await api.customers.create(payload);
-        showToast('Source added', 'success');
+        showToast('Supplier added', 'success');
       }
       setIsModalOpen(false);
       setEditingSource(null);
       refetch();
     } catch (err: any) {
-      showToast('Could not save source: ' + err.message, 'error');
+      showToast('Could not save supplier: ' + err.message, 'error');
     }
   };
 
@@ -535,12 +515,12 @@ export const SourcesView = () => {
     setDeleteLoading(true);
     try {
       await api.customers.delete(pendingDeleteSource.id);
-      showToast('Source deleted', 'success');
+      showToast('Supplier deleted', 'success');
       setPanelSource(null);
       setPendingDeleteSource(null);
       refetch();
     } catch (err: any) {
-      showToast('Could not delete source: ' + err.message, 'error');
+      showToast('Could not delete supplier: ' + err.message, 'error');
     } finally {
       setDeleteLoading(false);
     }
@@ -559,7 +539,7 @@ export const SourcesView = () => {
     try {
       await api.customers.update(id, payload);
     } catch (err: any) {
-      showToast(`Could not update source field: ${err.message}`, 'error');
+      showToast(`Could not update supplier: ${err.message}`, 'error');
       refetch();
     }
   };
@@ -580,21 +560,16 @@ export const SourcesView = () => {
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
     link.setAttribute('href', url);
-    link.setAttribute('download', 'sources_export.csv');
+    link.setAttribute('download', 'suppliers_export.csv');
     link.click();
     showToast('Export generated', 'success');
   };
 
-  const saveView = (view: SavedSourceView) => {
-    setSavedViews(prev => {
-      const idx = prev.findIndex(v => v.id === view.id);
-      if (idx >= 0) {
-        const next = [...prev];
-        next[idx] = view;
-        return next;
-      }
-      return [...prev, view];
-    });
+  const applyView = (view: SavedSourceView) => {
+    setActiveViewId(view.id);
+    setVisibleColumns(view.columns);
+    setSortConfig(view.sortConfig);
+    setGroupBy(view.groupBy);
   };
 
   const deleteView = (id: string) => {
@@ -682,9 +657,6 @@ export const SourcesView = () => {
                   {source.name}
                 </span>
               )}
-              {isIncomplete(source) && (
-                <span className="mt-0.5 text-ui-9 text-tea-gold/80 uppercase tracking-[0.08em]">Needs info</span>
-              )}
             </div>
           </td>
         );
@@ -714,10 +686,8 @@ export const SourcesView = () => {
         return (
           <td className="px-4 py-2 align-middle overflow-hidden">
             <div className="flex items-center gap-2 text-ui-12 text-tea-text-sec truncate">
-              {source.email && <span className="truncate">{source.email}</span>}
-              {!source.email && source.phone && <span>{source.phone}</span>}
-              {!source.email && !source.phone && source.whatsapp && <span>WA: {source.whatsapp}</span>}
-              {!source.email && !source.phone && !source.whatsapp && <span className="text-tea-text-dim">—</span>}
+              {firstContactLine(source) && <span className="truncate">{firstContactLine(source)}</span>}
+              {!supplierReachable(source) && <AddContact source={source} />}
             </div>
           </td>
         );
@@ -756,7 +726,7 @@ export const SourcesView = () => {
       {visibleCols.map(col => renderCell(source, col.key))}
       <td className="px-3 py-2 align-middle">
         <div className="flex items-center justify-end gap-2">
-          <StatusPill variant={status.variant} className="opacity-90">{status.label}</StatusPill>
+          {source.tags?.includes('inactive') && <StatusPill variant={status.variant} className="opacity-90">{status.label}</StatusPill>}
           <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => e.stopPropagation()}>
             {!isEditMode && (
               <>
@@ -866,358 +836,19 @@ export const SourcesView = () => {
   return (
     <div className={`h-full flex flex-col overflow-hidden bg-tea-bg ${panelSource ? 'md:mr-[420px]' : ''} transition-all duration-300`}>
 
-      {/* --- SAVED VIEWS (desktop only): plain words, so the room keeps one row of tabs --- */}
-      <div className="hidden md:block bg-tea-bg flex-shrink-0">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-5 px-4 pt-1 md:px-6 lg:px-10">
-          {savedViews.map(view => {
-            const isActive = activeViewId === view.id;
-            return (
-              <button
-                key={view.id}
-                onClick={() => {
-                  setActiveViewId(view.id);
-                  setVisibleColumns(view.columns);
-                  setSortConfig(view.sortConfig);
-                  setGroupBy(view.groupBy);
-                }}
-                aria-pressed={isActive}
-                className={`whitespace-nowrap py-2.5 text-ui-13 font-sans transition-colors flex items-center gap-1.5 ${
-                  isActive ? 'text-tea-text' : 'text-tea-text-dim hover:text-tea-text'
-                }`}
-              >
-                {view.name}
-                {!view.id.startsWith('default-') && (
-                  <span
-                    onClick={(e) => { e.stopPropagation(); deleteView(view.id); }}
-                    className="text-tea-text-sec hover:text-tea-text transition-colors"
-                  >
-                    <XIcon size={10} />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-          {showSaveViewPrompt ? (
-            <div className="flex items-center gap-1 py-2.5">
-              <input
-                autoFocus
-                value={newViewName}
-                onChange={(e) => setNewViewName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && newViewName.trim()) {
-                    const id = `custom-${Date.now()}`;
-                    saveView({ id, name: newViewName.trim(), columns: visibleColumns, sortConfig, groupBy });
-                    setActiveViewId(id);
-                    setNewViewName('');
-                    setShowSaveViewPrompt(false);
-                  } else if (e.key === 'Escape') {
-                    setShowSaveViewPrompt(false);
-                    setNewViewName('');
-                  }
-                }}
-                placeholder="View name..."
-                className="bg-transparent border-b border-tea-border text-ui-12 text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg w-28 py-0.5 px-1"
-              />
-              <button onClick={() => { setShowSaveViewPrompt(false); setNewViewName(''); }} className="text-tea-text-sec hover:text-tea-text"><XIcon size={10} /></button>
-            </div>
-          ) : (
-            <button
-              onClick={() => setShowSaveViewPrompt(true)}
-              className="flex items-center gap-1.5 py-2.5 text-ui-13 text-tea-text-dim hover:text-tea-text transition-colors"
-            >
-              <Save size={12} /> Save view
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* --- MOBILE CONTROL BAR --- */}
-      <div className={`md:hidden sticky top-0 z-sticky transition-colors flex-shrink-0 ${isEditMode ? 'bg-tea-surface/95' : 'bg-tea-bg/95 backdrop-blur-md'}`}>
-        <div className="flex flex-wrap items-center px-4 py-1.5 gap-x-2 gap-y-1">
-          <Users size={14} className="text-tea-gold shrink-0" />
-          <span className="text-ui-11 text-tea-text-sec uppercase tracking-[0.08em] shrink-0">
-            {processedSources.length}
-          </span>{sellerTabs}
-
-          {incompleteCount > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowOnlyIncomplete(v => !v)}
-              className={`btn-chip shrink-0 ml-1.5${showOnlyIncomplete ? ' is-active' : ''}`}
-              aria-pressed={showOnlyIncomplete}
-            >
-              {incompleteCount} need info
-            </button>
-          )}
-
-          <div className="flex-1" />
-
-          <LayoutToggle layout={layout} onChange={setLayout} />
-
-          {/* Search */}
-          <div className="relative w-28">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-tea-text-sec" size={14} />
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent border-b border-tea-border rounded-none pl-8 pr-3 py-1.5 text-base md:text-xs text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-text-sec font-serif placeholder-tea-text-sec/50 transition-colors"
-            />
-          </div>
-
-          {/* Sort */}
-          <AnchoredMenu
-            align="right"
-            width={160}
-            open={showMobileSort}
-            onOpenChange={(next) => { setShowMobileSort(next); if (next) setShowOptions(false); }}
-            trigger={(props) => (
-              <button
-                {...props}
-                className={`w-9 h-9 flex items-center justify-center transition-colors ${showMobileSort ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
-              >
-                <ArrowUpDown size={15} />
-              </button>
-            )}
-          >
-            {(close) => ([
-              { key: 'name' as SourceSortKey, label: 'Name' },
-              { key: 'company' as SourceSortKey, label: 'Company' },
-              { key: 'country' as SourceSortKey, label: 'Country' },
-              { key: 'teaCount' as SourceSortKey, label: 'Tea Count' },
-              { key: 'created' as SourceSortKey, label: 'Added' },
-            ]).map(opt => {
-              const current = sortConfig[0];
-              const isActive = current?.key === opt.key;
-              return (
-                <button
-                  key={opt.key}
-                  role="menuitem"
-                  onClick={() => {
-                    if (isActive) {
-                      setSortConfig([{ key: opt.key, direction: current.direction === 'asc' ? 'desc' : 'asc' }]);
-                    } else {
-                      setSortConfig([{ key: opt.key, direction: 'asc' }]);
-                    }
-                    close();
-                  }}
-                  className={`w-full px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg transition-colors ${isActive ? 'text-tea-gold' : 'text-tea-text-sec'}`}
-                >
-                  {opt.label}
-                  {isActive && (
-                    <span className="ml-auto">
-                      {current.direction === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </AnchoredMenu>
-
-          {/* Options (New, Export, Edit) */}
-          <AnchoredMenu
-            align="right"
-            width={192}
-            open={showOptions}
-            onOpenChange={(next) => { setShowOptions(next); if (next) setShowMobileSort(false); }}
-            className="max-h-[calc(100dvh-100px)] overflow-y-auto"
-            trigger={(props) => (
-              <button
-                {...props}
-                className={`w-9 h-9 flex items-center justify-center transition-colors ${showOptions ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
-              >
-                <MoreHorizontal size={15} />
-              </button>
-            )}
-          >
-            {(close) => (
-              <>
-                {/* Saved views */}
-                <div className="px-3 py-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Views</div>
-                {savedViews.map(view => (
-                  <button
-                    key={view.id}
-                    onClick={() => {
-                      setActiveViewId(view.id);
-                      setVisibleColumns(view.columns);
-                      setSortConfig(view.sortConfig);
-                      setGroupBy(view.groupBy);
-                      close();
-                    }}
-                    className={`w-full px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg transition-colors ${activeViewId === view.id ? 'text-tea-gold' : 'text-tea-text-sec'}`}
-                  >
-                    {view.name}
-                    {activeViewId === view.id && <Check size={11} className="ml-auto" />}
-                  </button>
-                ))}
-                <div className="h-px bg-tea-border/30 my-1" />
-                <button onClick={() => { setEditingSource(null); setIsModalOpen(true); close(); }} className="w-full px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg text-tea-text-sec transition-colors">
-                  <Plus size={13} /> New Source
-                </button>
-                <button onClick={() => { setIsEditMode(!isEditMode); close(); }} className="w-full px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg text-tea-text-sec transition-colors">
-                  {isEditMode ? <Check size={13} /> : <Pencil size={13} />}
-                  {isEditMode ? 'Done Editing' : 'Edit Mode'}
-                </button>
-                <button onClick={() => { handleExport(); close(); }} className="w-full px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg text-tea-text-sec transition-colors">
-                  <Download size={13} /> Export CSV
-                </button>
-              </>
-            )}
-          </AnchoredMenu>
-        </div>
-      </div>
-
-      {/* --- DESKTOP HEADER CONTROLS (filter + actions only; parent PeopleView owns the page title) --- */}
-      <div className={`hidden md:block sticky top-0 z-sticky border-b border-tea-border transition-colors flex-shrink-0 ${isEditMode ? 'bg-tea-surface/95 border-b-tea-gold/20' : 'bg-tea-bg/90 backdrop-blur-md'}`}>
-        <div className="mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-10 py-3 flex items-center gap-4 flex-wrap">
-          <span className="label-caps text-tea-text-dim shrink-0">
-            {isEditMode ? 'CLICK CELLS TO EDIT' : `${processedSources.length} VENDORS`}
-          </span>{sellerTabs}
-
-          {incompleteCount > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowOnlyIncomplete(v => !v)}
-              className={`btn-chip shrink-0${showOnlyIncomplete ? ' is-active' : ''}`}
-              aria-pressed={showOnlyIncomplete}
-              title="Vendors with no contact yet, tap to show only these"
-            >
-              {incompleteCount} need info
-            </button>
-          )}
-
-          <div className="flex items-center gap-4 ml-auto">
-            <LayoutToggle layout={layout} onChange={setLayout} />
-            {/* Search */}
-            <div className="relative w-48">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-sec" size={14} />
-              <input
-                type="text"
-                placeholder="Search sources..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent border-b border-tea-border rounded-none pl-9 pr-3 py-1.5 text-xs text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-text-sec font-serif placeholder-tea-text-sec/50 transition-colors"
-              />
-            </div>
-
-            {/* Actions Group */}
-            <div className="flex items-center gap-2 relative">
-              {/* Toggle Edit Mode */}
-              <button
-                onClick={() => setIsEditMode(!isEditMode)}
-                className={`btn-chip ${isEditMode ? 'is-active' : ''}`}
-              >
-                {isEditMode ? <Check size={13} /> : <Pencil size={13} />}
-                <span>{isEditMode ? 'Done' : 'Edit'}</span>
-              </button>
-
-              <div className="w-px h-4 bg-tea-border mx-1"></div>
-
-              <button
-                onClick={() => { setEditingSource(null); setIsModalOpen(true); }}
-                className="btn-primary"
-              >
-                <Plus size={13} />
-                <span>New</span>
-              </button>
-
-              <div className="w-px h-4 bg-tea-border mx-1"></div>
-
-              {/* Columns Toggle */}
-              <AnchoredMenu
-                align="right"
-                width={176}
-                open={showColumnsPopover}
-                onOpenChange={setShowColumnsPopover}
-                className="py-1"
-                trigger={(props) => (
-                  <button
-                    {...props}
-                    aria-label="Show/Hide Columns"
-                    title="Show/Hide Columns"
-                    className={`btn-chip tap-target${showColumnsPopover ? ' is-active' : ''}`}
-                  >
-                    <Columns size={14} />
-                    <span className="hidden xl:inline tracking-wide">Cols</span>
-                  </button>
-                )}
-              >
-                {() => (
-                  <>
-                    <div className="px-3 pb-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Visible columns</div>
-                    {SOURCE_COLUMN_DEFS.map(col => (
-                      <label key={col.key} className={`flex items-center gap-2 px-3 py-1.5 text-xs hover:bg-tea-bg transition-colors cursor-pointer ${'alwaysVisible' in col && col.alwaysVisible ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                        <input
-                          type="checkbox"
-                          checked={visibleColumns.includes(col.key)}
-                          onChange={() => !('alwaysVisible' in col && col.alwaysVisible) && toggleColumn(col.key)}
-                          disabled={'alwaysVisible' in col && col.alwaysVisible}
-                          className="accent-tea-gold"
-                        />
-                        <span className="text-tea-text">{col.label}</span>
-                      </label>
-                    ))}
-                  </>
-                )}
-              </AnchoredMenu>
-
-              {/* Group By Dropdown */}
-              <AnchoredMenu
-                align="right"
-                width={160}
-                trigger={(props) => (
-                  <button
-                    {...props}
-                    aria-label="Group By"
-                    title="Group By"
-                    className={`btn-chip tap-target${groupBy ? ' is-active' : ''}`}
-                  >
-                    <Layers size={14} />
-                    <span className="hidden xl:inline tracking-wide">Group</span>
-                  </button>
-                )}
-              >
-                {(close) => GROUPBY_OPTIONS.map(opt => (
-                  <button
-                    key={opt.value}
-                    onClick={() => {
-                      setGroupBy(opt.value || null);
-                      close();
-                    }}
-                    className={`w-full px-3 py-1.5 text-left text-xs hover:bg-tea-bg transition-colors ${(groupBy || '') === opt.value ? 'text-tea-gold' : 'text-tea-text-sec'}`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </AnchoredMenu>
-
-              {/* Options Dropdown */}
-              <AnchoredMenu
-                align="right"
-                width={192}
-                open={showOptions}
-                onOpenChange={setShowOptions}
-                trigger={(props) => (
-                  <button
-                    {...props}
-                    aria-label="More options"
-                    className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors hover:bg-tea-surface"
-                  >
-                    <MoreHorizontal size={16} />
-                  </button>
-                )}
-              >
-                {(close) => (
-                  <button onClick={() => { handleExport(); close(); }} className="px-4 py-2 text-left text-xs text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
-                    <Download size={14} /> Export CSV
-                  </button>
-                )}
-              </AnchoredMenu>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SuppliersBar<SourceSortKey>
+        sellers={sellerTabs}
+        unreachable={unreachableCount} onlyUnreachable={onlyUnreachable} onOnlyUnreachable={setOnlyUnreachable}
+        layout={layout} onLayout={setLayout} search={searchQuery} onSearch={setSearchQuery}
+        editing={isEditMode} onEditing={setIsEditMode}
+        onNew={() => { setEditingSource(null); setIsModalOpen(true); }} onExport={handleExport}
+        views={savedViews} activeViewId={activeViewId} onDeleteView={deleteView}
+        onView={id => { const view = savedViews.find(v => v.id === id); if (view) applyView(view); }}
+        onSaveView={name => { const view = { id: `custom-${Date.now()}`, name, columns: visibleColumns, sortConfig, groupBy }; setSavedViews(prev => [...prev, view]); setActiveViewId(view.id); }}
+        groups={GROUPBY_OPTIONS} groupBy={groupBy} onGroupBy={setGroupBy}
+        columns={SOURCE_COLUMN_DEFS} shownColumns={visibleColumns} onColumn={toggleColumn}
+        sort={sortConfig[0]} onSort={key => setSortConfig(([first]) => [{ key, direction: first?.key === key && first.direction === 'asc' ? 'desc' : 'asc' }])}
+      />
 
       {/* --- SCROLL CONTAINER --- */}
       <div
@@ -1236,17 +867,15 @@ export const SourcesView = () => {
               const status = sourceStatus(source);
               return (
                 <li key={source.id}>
+                  <div className="flex items-center">
                   <button
-                    className={`w-full text-left px-4 py-3 flex items-center gap-3 transition-colors active:bg-tea-accent-sub ${isExpanded ? 'bg-tea-accent-sub' : ''}`}
+                    className={`min-w-0 flex-1 text-left px-4 py-3 flex items-center gap-3 transition-colors active:bg-tea-accent-sub ${isExpanded ? 'bg-tea-accent-sub' : ''}`}
                     onClick={() => setExpandedCardId(isExpanded ? null : source.id)}
                   >
                     <VendorAvatar name={source.name} photo={vendorFacePhoto(source)} size={36} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-display text-ui-15 text-tea-text truncate">{source.name}</span>
-                        {isIncomplete(source) && (
-                          <span className="shrink-0 px-1.5 py-0.5 rounded bg-tea-gold/[0.1] text-tea-gold/90 text-ui-9 uppercase tracking-[0.06em]">Needs info</span>
-                        )}
                       </div>
                       <div className="flex items-center gap-1.5 text-ui-12 text-tea-text-dim mt-0.5">
                         {source.company && <span className="truncate">{source.company}</span>}
@@ -1261,7 +890,7 @@ export const SourcesView = () => {
                     </div>
 
                     <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                      <StatusPill variant={status.variant}>{status.label}</StatusPill>
+                      {source.tags?.includes('inactive') && <StatusPill variant={status.variant}>{status.label}</StatusPill>}
                       <div className={`text-ui-11 tabular-nums flex items-center gap-1 ${source.teaCount > 0 ? 'text-tea-gold' : 'text-tea-text-dim'}`}>
                         <Leaf size={10} /> {source.teaCount}
                       </div>
@@ -1269,6 +898,8 @@ export const SourcesView = () => {
 
                     <ChevronRight size={14} className={`flex-shrink-0 text-tea-text-dim transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} />
                   </button>
+                  {!supplierReachable(source) && <AddContact source={source} />}
+                  </div>
 
                   {/* Expanded detail panel */}
                   {isExpanded && (
@@ -1360,7 +991,7 @@ export const SourcesView = () => {
 
           {processedSources.length === 0 && (
             <div className="mx-4 mt-3 text-center py-16 text-ui-13 text-tea-text-sec font-serif italic">
-              {searchQuery ? 'No sources match your search.' : 'No sources yet. Add your first vendor.'}
+              {onlyUnreachable && !searchQuery ? 'Everyone here can be reached.' : searchQuery ? 'No suppliers match your search.' : 'No suppliers yet. Add your first one.'}
             </div>
           )}
         </div>
@@ -1375,7 +1006,7 @@ export const SourcesView = () => {
               <table className="w-full table-fixed border-collapse">
                 <colgroup>
                   {visibleCols.map(col => <col key={col.key} className={col.defaultWidth} />)}
-                  <col className="w-[18%]" />
+                  <col className="w-[12%]" />
                 </colgroup>
                 <thead className="sticky top-0 z-sticky bg-tea-bg">
                   <tr>
@@ -1403,14 +1034,14 @@ export const SourcesView = () => {
                     >
                       {isCollapsed ? <ChevronRight size={14} className="text-tea-text-sec" /> : <ChevronDown size={14} className="text-tea-text-sec" />}
                       <span className="text-sm font-serif text-tea-text">{groupKey}</span>
-                      <span className="text-ui-10 text-tea-text-sec uppercase tracking-[0.15em]">{items.length} source{items.length !== 1 ? 's' : ''}</span>
+                      <span className="text-ui-10 text-tea-text-sec uppercase tracking-[0.15em]">{items.length} supplier{items.length !== 1 ? 's' : ''}</span>
                       <span className="text-ui-10 text-tea-text-sec tabular-nums ml-auto">{totalTeas} tea{totalTeas !== 1 ? 's' : ''} total</span>
                     </button>
                     {!isCollapsed && (
                       <table className="w-full table-fixed border-collapse">
                         <colgroup>
                           {visibleCols.map(col => <col key={col.key} className={col.defaultWidth} />)}
-                          <col className="w-[18%]" />
+                          <col className="w-[12%]" />
                         </colgroup>
                         <tbody>
                           {items.map(source => renderRow(source))}
@@ -1426,7 +1057,7 @@ export const SourcesView = () => {
             <table className="w-full table-fixed border-collapse">
               <colgroup>
                 {visibleCols.map(col => <col key={col.key} className={col.defaultWidth} />)}
-                <col className="w-[18%]" />
+                <col className="w-[12%]" />
               </colgroup>
 
               <thead className="sticky top-0 z-sticky bg-tea-bg">
@@ -1446,7 +1077,7 @@ export const SourcesView = () => {
 
           {processedSources.length === 0 && (
             <div className="text-center py-16 text-tea-text-sec font-serif italic">
-              {searchQuery ? 'No sources match your search.' : 'No sources yet. Add your first vendor.'}
+              {onlyUnreachable && !searchQuery ? 'Everyone here can be reached.' : searchQuery ? 'No suppliers match your search.' : 'No suppliers yet. Add your first one.'}
             </div>
           )}
         </div>

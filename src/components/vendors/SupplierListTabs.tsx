@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CapsTabs } from '../shared/CapsTabs';
 import { belongsInList, useSupplierKinds, type SupplierKind, type SupplierRef } from './supplierKinds';
 
 /**
@@ -30,9 +29,13 @@ export function useSupplierListTabs<T extends SupplierRef>(cards: readonly T[]) 
   }), [cards, inList]);
   const shown = useMemo(() => cards.filter(c => inList(c, sellers)), [cards, inList, sellers]);
   const tabs = (
-    <CapsTabs ariaLabel="Which suppliers" active={sellers} onChange={choose}
-      tabs={[{ id: 'tea', label: 'Tea', count: counts.tea }, { id: 'teaware', label: 'Teaware', count: counts.teaware },
-        ...(counts.cabinet > 0 || sellers === 'cabinet' ? [{ id: 'cabinet' as const, label: 'Cabinet', count: counts.cabinet }] : [])]} />
+    <div role="group" aria-label="Which suppliers" className="flex flex-wrap items-center gap-1">
+      {([['tea', 'Tea'], ['teaware', 'Teaware'], ['cabinet', 'Cabinet']] as const)
+        .filter(([id]) => id !== 'cabinet' || counts.cabinet > 0 || sellers === 'cabinet')
+        .map(([id, label]) => <button key={id} type="button" aria-pressed={sellers === id} onClick={() => choose(id)} className={sellers === id ? 'pill-active' : 'pill'}>
+          {label}<span className="ml-0.5 text-ui-9 opacity-70">{counts[id]}</span>
+        </button>)}
+    </div>
   );
   return { shown, tabs };
 }

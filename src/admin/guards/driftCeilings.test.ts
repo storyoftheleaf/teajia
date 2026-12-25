@@ -102,7 +102,7 @@ describe('very long files', () => {
     'src/admin/components/CustomersView.tsx': 2130,
     'src/admin/components/InventoryView.tsx': 3488,
     'src/admin/components/ProductEditPanel.tsx': 2106,
-    'src/admin/components/SourcesView.tsx': 2334,
+    'src/admin/components/SourcesView.tsx': 1941,
     'src/admin/components/wisdom/WisdomBrowser.tsx': 1747,
     'src/App.tsx': 1532,
     'src/components/SinglePageRenderer.tsx': 2300,
