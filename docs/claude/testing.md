@@ -48,7 +48,7 @@ every push to main whose exact tree no pull request already passed. Its
 visited. `npm run lint` covers `src` only, not `worker/tsconfig.json`, and
 `wrangler deploy --dry-run` builds with esbuild, which strips types rather than
 checking them; worker type errors are ratcheted by `lint:worker-types`.
-`mobile` runs `test:mobile` and `test:admin-behavior`. `e2e-changed` runs the
+`build` also runs `test:admin-behavior`; `mobile` runs `test:mobile`. `e2e-changed` runs the
 browser specs a pull request changed.
 
 `.github/workflows/browser-suite.yml` runs every browser spec on main, on the

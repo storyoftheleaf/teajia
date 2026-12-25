@@ -55,9 +55,9 @@ What a PR runs, all side by side (2026-12-25):
 | Lane | What | Machines |
 |---|---|---|
 | `checks-static` | tsc, worker type ratchet, src unit tests, China and platform scans, colors | 1 |
-| `build` | the production bundle | 1 |
+| `build` | the production bundle, then the admin journeys in a browser | 1 |
 | `worker-tests` | the worker suite, sharded | 2 |
-| `mobile` | mobile browser suite, then the admin journeys | 1 |
+| `mobile` | the phone account pages in a browser | 1 |
 | `e2e-changed-select` | lists the browser specs the PR changed | 1 |
 | `e2e-changed-shard` | only when that list is not empty | 1 to 4 |
 
