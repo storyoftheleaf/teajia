@@ -27,7 +27,7 @@ export function titleParts(title: string): { title: string; italic?: string } {
 /** The price as it was said, in its own currency. A whole amount has no cents. */
 export function priceWords({ amount, currency }: NonNullable<ClientProposal['price']>): string {
   return new Intl.NumberFormat('en', {
-    style: 'currency', currency: isoCurrencyCode(currency), ...(Number.isInteger(amount) && { maximumFractionDigits: 0 }),
+    style: 'currency', currency: isoCurrencyCode(currency), ...(Number.isInteger(amount) && { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
   }).format(amount);
 }
 
@@ -70,7 +70,7 @@ function Proposal({ proposal }: { proposal: ClientProposal }) {
         {heard.length > 0 && (
           <>
             <h2 className="tsb-kicker">What we heard</h2>
-            {heard.map(quote => <blockquote key={quote} className="ltr-quote"><p>“{quote}”</p></blockquote>)}
+            {heard.map((quote, i) => <blockquote key={i} className="ltr-quote"><p>“{quote}”</p></blockquote>)}
           </>
         )}
       </LetterWords>
@@ -82,8 +82,8 @@ function Proposal({ proposal }: { proposal: ClientProposal }) {
         <>
           <LetterWords close kicker="What Teajia brings" />
           <ul className="ltr-brings" data-reveal="text">
-            {brings.map(piece => (
-              <li key={piece.title}>
+            {brings.map((piece, i) => (
+              <li key={i}>
                 {piece.photo && <div className="ltr-frame"><BandImage src={mediaUrl(piece.photo)} /></div>}
                 <div><h3>{piece.title}</h3>{piece.words && <p>{piece.words}</p>}</div>
               </li>
@@ -94,8 +94,8 @@ function Proposal({ proposal }: { proposal: ClientProposal }) {
       {steps.length > 0 && (
         <LetterWords close kicker="How it unfolds">
           <ol className="ltr-steps">
-            {steps.map(step => (
-              <li key={step.title}>
+            {steps.map((step, i) => (
+              <li key={i}>
                 {step.when && <span className="tsb-kicker">{step.when}</span>}
                 <div><b>{step.title}</b>{step.words && <p>{step.words}</p>}</div>
               </li>
@@ -120,4 +120,4 @@ function Proposal({ proposal }: { proposal: ClientProposal }) {
   );
 }
 
-const Lines = ({ lines }: { lines: string[] }) => <ul className="ltr-lines">{lines.map(line => <li key={line}>{line}</li>)}</ul>;
+const Lines = ({ lines }: { lines: string[] }) => <ul className="ltr-lines">{lines.map((line, i) => <li key={i}>{line}</li>)}</ul>;

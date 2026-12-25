@@ -34,7 +34,7 @@ export const SPACE_BEFORE_MAX = 200;
 export const SPACE_PHOTOS_MAX = 8;
 export const SPACE_KEEPER_MAX = 80;
 export const SPACE_LINKS_MAX = 3;
-const MEDIA_ORIGIN = 'https://media.teajia.co/';
+export const MEDIA_ORIGIN = 'https://media.teajia.co/';
 const SITE_PHOTO = /^\/photos\/tea-spaces\/[a-z0-9-]+\.(webp|jpg|jpeg|png|mp4|webm)$/;
 
 /**

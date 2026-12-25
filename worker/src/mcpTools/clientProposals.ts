@@ -11,7 +11,7 @@ import {
   readProposal, spaceToShow, stillOpen, type ProposalDraft,
 } from '../clientProposals';
 import { str } from './curateIntake';
-import type { ToolEnv, ToolHandler, ToolModule } from './registry';
+import type { ToolAuth, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
 type WriteTicket = { kind: 'proposals:write'; accountId: string; userId: string; id: string | null; version: number; draft: ProposalDraft };
@@ -44,8 +44,8 @@ const writeProposal: ToolHandler = async (env, auth, args) => {
     if (error instanceof ProposalInputError) return { error: error.code, message: error.message };
     throw error;
   }
-  if (draft.like_space_id && !await spaceToShow(env.DB, auth.accountId, draft.like_space_id)) {
-    return { error: 'space_not_shown', message: 'like_space_id is one of your own tea spaces that is already shown.' };
+  if (draft.like_space_id && !await spaceToShow(env.DB, draft.like_space_id)) {
+    return { error: 'space_not_shown', message: 'like_space_id is a tea space Teajia set up that is already shown.' };
   }
   const token = await issueTicket<WriteTicket>(env, {
     kind: 'proposals:write', accountId: auth.accountId, userId: auth.userId, id, version: current?.version ?? 0, draft,
@@ -104,13 +104,15 @@ const shareProposal: ToolHandler = async (env, auth, args) => {
 };
 
 const text = (description: string) => ({ type: 'string', description });
+// The page speaks as Teajia and is signed by it, so only the site's owner writes one.
+const teajiaOnly = (_env: ToolEnv, auth: ToolAuth) => auth.creatorTier === 'platform_owner';
 const photoField = text('A site photograph ("/photos/...") or one of this shop\'s own uploads.');
 
 export const clientProposalTools: ToolModule = {
   area: 'client-proposals',
   defs: [
     {
-      name: 'write_space_proposal', scope: 'sales:write',
+      name: 'write_space_proposal', scope: 'sales:write', available: teajiaOnly,
       description: 'Draft or change a proposal for someone who wants a tea space, from a talk with them. Without proposal_id it starts a new one; with it, only the parts given change (null clears a part). Everything comes from the talk or the owner: never invent a fact, a date or a price. What the talk did not answer comes back in still_open; ask the owner. The talk is used to check the client\'s quotes and is not stored. If the client already has the link, a confirmed change shows to them at once. Two steps: read the preview to the owner, then call again with confirm alone.',
       inputSchema: {
         type: 'object',
@@ -138,24 +140,24 @@ export const clientProposalTools: ToolModule = {
             properties: { amount: { type: 'number' }, currency: { type: 'string' }, covers: { type: 'string' }, said_by_owner: { type: 'boolean' } },
             required: ['amount', 'currency', 'said_by_owner'], additionalProperties: false,
           },
-          like_space_id: text('One of your own shown tea spaces to show beside it.'),
+          like_space_id: text('A shown tea space that Teajia set up, to show beside it.'),
           confirm: { type: 'string' },
         },
         additionalProperties: false,
       },
     },
     {
-      name: 'list_space_proposals', scope: 'sales:read',
+      name: 'list_space_proposals', scope: 'sales:read', available: teajiaOnly,
       description: 'Proposals for clients\' tea spaces, latest first, with the private link of each one that has been shared.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     },
     {
-      name: 'get_space_proposal', scope: 'sales:read',
+      name: 'get_space_proposal', scope: 'sales:read', available: teajiaOnly,
       description: 'One client proposal in full, what is still open in it, and its private link if shared.',
       inputSchema: { type: 'object', properties: { proposal_id: { type: 'string' } }, required: ['proposal_id'], additionalProperties: false },
     },
     {
-      name: 'share_space_proposal', scope: 'sales:write',
+      name: 'share_space_proposal', scope: 'sales:write', available: teajiaOnly,
       description: 'Open a private link to a proposal and return it for the owner to send, or end the link with close. Sends nothing itself. Two steps: read the preview, then call again with confirm alone after the owner agrees.',
       inputSchema: {
         type: 'object',

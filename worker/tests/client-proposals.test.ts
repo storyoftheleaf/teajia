@@ -43,6 +43,7 @@ async function makeDb() {
     [OWNER, 'owner', 'acc-one', ['sales:write']], [OTHER, 'other', 'acc-two', ['sales:write']], [READER, 'reader', 'acc-one', ['sales:read']],
   ] as const) {
     seedIdentity(db, { userId: user, accountId: account, role: 'owner' });
+    db.sqlite.prepare("UPDATE users SET platform_role = 'platform_owner' WHERE id = ?").run(user);
     db.sqlite.prepare(`INSERT INTO mcp_tokens (id,account_id,user_id,user_email,label,token_hash,token_prefix,scopes,creator_tier)
       VALUES (?,?,?,?,'proposals',?,?,?,'account_owner')`)
       .run(`tok-${user}`, account, user, `${user}@test.dev`, await tokenHash(token), token.slice(0, 8), JSON.stringify(scopes));
@@ -153,6 +154,28 @@ describe('client proposals', () => {
     const id = await draft(db);
     await confirmed(db, 'write_space_proposal', { proposal_id: id, purpose: null });
     expect(await call(db, 'share_space_proposal', { proposal_id: id })).toMatchObject({ error: 'proposal_unfinished' });
+  });
+
+  it('is Teajia’s alone: another shop’s owner has none of it', async () => {
+    const db = await makeDb();
+    const id = await draft(db);
+    db.sqlite.exec("UPDATE users SET platform_role = NULL WHERE id = 'owner'");
+    for (const [tool, args] of [['write_space_proposal', DRAFT], ['list_space_proposals', {}], ['get_space_proposal', { proposal_id: id }], ['share_space_proposal', { proposal_id: id }]] as const) {
+      expect(await call(db, tool, args), tool).not.toHaveProperty('confirmation_token');
+      expect(JSON.stringify(await call(db, tool, args)), tool).not.toContain('Mara');
+    }
+  });
+
+  it('shows a space beside it only when Teajia set it up', async () => {
+    const db = await makeDb();
+    db.sqlite.exec(`UPDATE accounts SET personal_inventory_user_id = 'other', owner_user_id = 'other' WHERE id = 'acc-two';
+      INSERT INTO saved_locations (id, account_id, name, address, is_host_table, shown_on_spaces) VALUES ('hall', 'acc-two', 'Hall', '', 1, 1);
+      INSERT INTO tea_space_pages (place_id, account_id, line) VALUES ('hall', 'acc-two', 'By the sea.')`);
+    expect(await call(db, 'write_space_proposal', { ...DRAFT, like_space_id: 'hall' })).toMatchObject({ error: 'space_not_shown' });
+    db.sqlite.exec("UPDATE tea_space_pages SET keeper = 'Hall House'");
+    const { proposal_id } = await confirmed(db, 'write_space_proposal', { ...DRAFT, like_space_id: 'hall' });
+    const { url } = await confirmed(db, 'share_space_proposal', { proposal_id });
+    expect((await (await read(db, url)).json() as any).proposal.like).toEqual({ id: 'hall', name: 'Hall', line: 'By the sea.', photo: null });
   });
 
   it('stays inside its own shop, and a read-only key cannot write', async () => {

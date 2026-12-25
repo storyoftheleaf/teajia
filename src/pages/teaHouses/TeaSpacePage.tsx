@@ -109,14 +109,39 @@ export default function TeaSpacePage() {
     </Helmet>
   );
 
+  // Written once, so the letter and the walk hold the same places to write.
+  const line = editing
+    ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
+        placeholder="One line on its look." className="tsp-edit-lede" testId="tea-space-edit-line" />
+    : space.line ?? undefined;
+  const beforeWords = editing && (
+    <Band testId="tea-space-edit-before">
+      <h2 className="tsb-kicker">Before you come</h2>
+      <SpaceWords owner={owner} field="before" value={space.before ?? null} label="Before you come" max={200}
+        placeholder="What is always true here: shoes off, no scent." className="tsb-line" testId="tea-space-edit-before-words" />
+    </Band>
+  );
+  const sitsHere = sits.length > 0 && (
+    <Band testId="tea-space-sits">
+      <h2 className="tsb-kicker">Sits here</h2>
+      <div className="tsp-sits">
+        {sits.map(item => <SitPiece key={item.id} item={item} />)}
+      </div>
+    </Band>
+  );
+
   // A space Teajia set up reads as its letter once it has one. Its owner sees
-  // the same letter, with the photographs to arrange under it.
+  // the same letter, its line to write in place and the photographs under it.
   if (work && space.letter?.length) {
     return (
       <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
         {head}
         {editing && <SpaceOwnerBar owner={owner} placeId={id} />}
-        <SpaceLetter space={space} letter={space.letter} back={back} />
+        <SpaceLetter space={space} letter={space.letter} line={line} back={back}>
+          {!editing && space.before && <LetterWords close kicker="Before you come" text={space.before} testId="tea-space-before" />}
+          {sitsHere}
+        </SpaceLetter>
+        {beforeWords}
         {editing && (
           <Band kicker="Photographs" heading="The first is the cover" testId="tea-space-edit-photos">
             <SpacePhotos owner={owner} name={space.name} editor={photoEdit} />
@@ -143,10 +168,7 @@ export default function TeaSpacePage() {
         ) : undefined}
         kicker={[work ? 'Set up by Teajia' : 'A tea space', space.area].filter(Boolean).join(' · ')}
         title={space.name}
-        lede={editing
-          ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
-              placeholder="One line on its look." className="tsp-edit-lede" testId="tea-space-edit-line" />
-          : space.line ?? undefined}
+        lede={line}
         back={back}
       />
 
@@ -158,22 +180,9 @@ export default function TeaSpacePage() {
 
       {!editing && <SpaceWalk space={space} parts={answered} photos={rest} />}
 
-      {editing && (
-        <Band testId="tea-space-edit-before">
-          <h2 className="tsb-kicker">Before you come</h2>
-          <SpaceWords owner={owner} field="before" value={space.before ?? null} label="Before you come" max={200}
-            placeholder="What is always true here: shoes off, no scent." className="tsb-line" testId="tea-space-edit-before-words" />
-        </Band>
-      )}
+      {beforeWords}
 
-      {sits.length > 0 && (
-        <Band testId="tea-space-sits">
-          <h2 className="tsb-kicker">Sits here</h2>
-          <div className="tsp-sits">
-            {sits.map(item => <SitPiece key={item.id} item={item} />)}
-          </div>
-        </Band>
-      )}
+      {sitsHere}
 
       {editing && answered.length > 0 && (
         <BandRun>
@@ -291,7 +300,9 @@ export default function TeaSpacePage() {
 }
 
 /** The letter of a space Teajia set up: its parts, whose space it is, and the way to one of your own. */
-function SpaceLetter({ space, letter, back }: { space: PublicTeaSpace; letter: LetterPart[]; back: ReactNode }) {
+function SpaceLetter({ space, letter, line, back, children }: {
+  space: PublicTeaSpace; letter: LetterPart[]; line: ReactNode; back: ReactNode; children: ReactNode;
+}) {
   const cover = letter[0].kind === 'photo' && letter[0].shape === 'cover' ? letter[0].photo : space.photos[0];
   // "Intaaya Tea Temple" is set as the house's name, then the room's in italic.
   const house = space.keeper && space.name.startsWith(`${space.keeper} `) ? space.keeper : null;
@@ -302,10 +313,11 @@ function SpaceLetter({ space, letter, back }: { space: PublicTeaSpace; letter: L
         kicker={['Set up by Teajia', space.area].filter(Boolean).join(' · ')}
         title={house ?? space.name}
         italic={house ? space.name.slice(house.length + 1) : undefined}
-        lede={space.line}
+        lede={line}
         back={back}
       />
       <LetterParts parts={letter} />
+      {children}
       <LetterWords kicker="Whose space it is" text={space.keeper} close={letter[letter.length - 1].kind === 'words'} testId="tea-space-owner">
         <div className="ltr-links">
           {(space.keeper_links ?? []).map(url => (

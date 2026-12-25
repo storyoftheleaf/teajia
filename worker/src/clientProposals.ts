@@ -13,9 +13,8 @@
 // owner closes it. Guard: worker/tests/client-proposals.test.ts.
 
 import { isUnrecordedCurrency, knownCurrency } from '../../src/lib/currency';
-import { readShownSpace } from './teaSpacePages';
+import { isSiteOwn, MEDIA_ORIGIN, readShownSpace } from './teaSpacePages';
 
-const MEDIA_ORIGIN = 'https://media.teajia.co/';
 const SITE_PHOTO = /^\/photos\/[a-z0-9/_-]+\.(webp|jpg|jpeg|png)$/;
 
 export interface ProposalPiece { title: string; words: string | null; photo: string | null }
@@ -32,7 +31,7 @@ export interface ProposalBody {
   steps: ProposalStep[];
   after: string[];
   price: ProposalPrice | null;
-  /** A tea space of this shop's to show beside it, by its id. */
+  /** A tea space Teajia set up to show beside it, by its id. */
   like_space_id: string | null;
 }
 export interface Proposal extends ProposalBody {
@@ -173,10 +172,16 @@ export async function listProposals(db: D1Database, accountId: string): Promise<
   ).bind(accountId).all<Omit<Row, 'body_json' | 'version'>>()).results;
 }
 
-/** One of this shop's own spaces that anyone can already see. */
-export async function spaceToShow(db: D1Database, accountId: string, spaceId: string) {
-  const own = await db.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ?').bind(spaceId, accountId).first();
-  return own ? readShownSpace(db, spaceId) : null;
+/**
+ * A space Teajia set up that anyone can already see: one of the site's own
+ * people's, and a house of its own (it names its keeper), as the space's page
+ * decides it (isTeajiaWork in src/lib/teaHousesApi.ts).
+ */
+export async function spaceToShow(db: D1Database, spaceId: string) {
+  const owner = await db.prepare(`SELECT u.platform_role AS role FROM saved_locations sl JOIN accounts a ON a.id = sl.account_id
+      JOIN users u ON u.id = a.personal_inventory_user_id WHERE sl.id = ?`).bind(spaceId).first<{ role: string | null }>();
+  const space = isSiteOwn(owner?.role) ? await readShownSpace(db, spaceId) : null;
+  return space?.keeper ? space : null;
 }
 
 export async function createProposal(db: D1Database, accountId: string, userId: string, draft: ProposalDraft): Promise<string> {
@@ -219,7 +224,7 @@ export async function readProposalByLink(db: D1Database, token: string) {
      FROM client_proposals WHERE link_token = ?`).bind(token).first<Row & { account_id: string; whatsapp: string | null }>();
   if (!row) return null;
   const { client_name, title, talked_on, cover, heard: said, purpose, kept, brings, steps, after, price: cost, like_space_id } = proposalOf(row);
-  const space = like_space_id ? await spaceToShow(db, row.account_id, like_space_id) : null;
+  const space = like_space_id ? await spaceToShow(db, like_space_id) : null;
   return {
     client_name, title, talked_on, cover, heard: said, purpose, kept, brings, steps, after, price: cost, whatsapp: row.whatsapp,
     like: space && { id: space.id, name: space.name, line: space.line, photo: space.photos[0] ?? null },
