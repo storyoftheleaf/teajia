@@ -1,0 +1,19 @@
+{
+  "id": "fu-brick",
+  "name": "Fu brick",
+  "chineseName": "茯砖茶",
+  "altNames": [
+    "Fu Zhuan",
+    "Fuzhuan",
+    "Fu Cha",
+    "茯砖",
+    "茯茶"
+  ],
+  "appliesToTypes": [
+    "Dark"
+  ],
+  "description": "A pressed dark tea brick in which the golden flower fungus is grown on purpose.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

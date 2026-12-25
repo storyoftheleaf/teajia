@@ -6,15 +6,15 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "anji-bai-cha",
     "name": "Anji Bai Cha",
-    "chineseName": "安吉白茶",
+    "chineseName": "白叶一号",
     "altNames": [
-      "Anji White Leaf",
-      "Bai Ye No. 1"
+      "Anji Bai Cha",
+      "Baiye 1",
+      "White Leaf No. 1",
+      "安吉白茶"
     ],
     "originCountry": "China",
-    "originRegion": "Anji (Zhejiang)",
-    "developedYear": 1982,
-    "parentage": "A natural pale leaf mutant, propagated by cuttings from one old bush.",
+    "originRegion": "Anji, Zhejiang",
     "meaning": "Anji White Tea"
   },
   {

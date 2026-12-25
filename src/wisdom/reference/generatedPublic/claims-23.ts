@@ -3,949 +3,957 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "shou:brewing-pressed",
-    "pageId": "shou",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Cakes, bricks and tuo",
-    "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:common-impressions",
-    "pageId": "shou",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The ripe style, not any lot",
-    "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:definition",
-    "pageId": "shou",
-    "sectionKey": "definition",
-    "label": "What ripe pu’er is",
-    "axis": "type",
+    "claimId": "phoenix-mountain:where-it-is",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Phoenix Mountain is",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou"
+      "origin_includes": [
+        "phoenix mountain"
+      ]
     },
     "terms": [
       {
-        "original": "熟普洱",
-        "pinyin": "shú pǔ’ěr",
-        "gloss": "ripe pu’er"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ripe pu'er in general",
-    "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:hong-kong-cellars-history",
-    "pageId": "shou",
-    "sectionKey": "hong-kong-cellars-history",
-    "label": "Hong Kong tea houses and cellars",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
-    "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
-    "sourceIds": [
-      "flagstaff-puer-hong-kong-2022",
-      "yee-on-tea-company-history"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:menghai-factory-timeline-history",
-    "pageId": "shou",
-    "sectionKey": "menghai-factory-timeline-history",
-    "label": "Menghai’s factory timeline",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
-    "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
-    "sourceIds": [
-      "mofcom-menghai-dayi-history"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:notice-aged",
-    "pageId": "shou",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged ripe pu’er",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
+        "original": "凤凰山",
+        "pinyin": "Fènghuáng Shān",
+        "gloss": "Phoenix Mountain"
+      },
       {
-        "original": "陈香",
-        "pinyin": "chén xiāng",
-        "gloss": "aged aroma"
+        "original": "凤凰镇",
+        "pinyin": "Fènghuáng zhèn",
+        "gloss": "Fenghuang town"
       }
     ],
     "rev": 1,
-    "scope": "The aged ripe style, not any lot",
-    "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
+    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "shou:piling-1973",
-    "pageId": "shou",
-    "sectionKey": "piling-1973",
-    "label": "Yunnan learns the pile",
-    "axis": "process",
+    "claimId": "phoenix-mountain:wudong-and-villages",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "wudong-and-villages",
+    "label": "Wudong and the other gardens",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan state factories, 1973 to 1975",
-    "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:piling-history",
-    "pageId": "shou",
-    "sectionKey": "piling-history",
-    "label": "The first attempts at piling",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Trade history before 1973",
-    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:piling-today",
-    "pageId": "shou",
-    "sectionKey": "piling-today",
-    "label": "Piling today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Current factory practice in general",
-    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent",
-    "pageId": "shou",
-    "sectionKey": "rice-scent",
-    "label": "A sticky rice scent",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Shou (ripe pu’er)",
-    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent-why",
-    "pageId": "shou",
-    "sectionKey": "rice-scent-why",
-    "label": "Why it smells of sticky rice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "two-ap-foods-review-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling",
-    "pageId": "shou",
-    "sectionKey": "wet-piling",
-    "label": "Wet piling",
-    "axis": "process",
-    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou"
+      "origin_includes": [
+        "phoenix mountain"
+      ]
     },
     "terms": [
       {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      }
-    ],
-    "rev": 2,
-    "scope": "The wet-pile process in general",
-    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
-    "sourceIds": [
-      "white2tea-ripe-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling-why",
-    "pageId": "shou",
-    "sectionKey": "wet-piling-why",
-    "label": "What happens in the pile",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Who lives in the pile",
-    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-multiomics-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:definition",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "definition",
-    "label": "The Golden Water Turtle",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
+        "original": "乌岽",
+        "pinyin": "Wūdōng",
+        "gloss": "Wudong"
       },
       {
-        "original": "磊石寺",
-        "pinyin": "Lěishí Sì",
-        "gloss": "Leishi temple"
+        "original": "大庵",
+        "pinyin": "Dà'ān",
+        "gloss": "Da'an"
+      },
+      {
+        "original": "石古坪",
+        "pinyin": "Shígǔpíng",
+        "gloss": "Shiguping"
       }
     ],
     "rev": 1,
-    "scope": "The Wuyi cultivar, the oolong made from it and its name",
-    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-zh-shuijingui"
-    ],
+    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-jin-gui:leaf-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "leaf-why",
-    "label": "A lively leaf on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "可可碱",
-        "pinyin": "kěkě jiǎn",
-        "gloss": "theobromine"
-      },
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:notice",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:parentage-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:plant",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "plant",
-    "label": "The bush and where it grows",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "社葛寨",
-        "pinyin": "Shègé Zhài",
-        "gloss": "Shegezhai peak"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin site and habit of the cultivar",
-    "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:definition",
-    "pageId": "shui-xian",
-    "sectionKey": "definition",
-    "label": "A big-leafed bush from northern Fujian",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      },
-      {
-        "original": "建瓯",
-        "pinyin": "Jiàn'ōu",
-        "gloss": "Jian'ou, a city of northern Fujian"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home and use of the cultivar",
-    "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
-    "sourceIds": [
-      "wiki-shuixian-zh",
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:history",
-    "pageId": "shui-xian",
+    "claimId": "pinglin-district-new-taipei:history",
+    "pageId": "pinglin-district-new-taipei",
     "sectionKey": "history",
-    "label": "The tree by the temple",
-    "axis": "plant",
+    "label": "From indigo to tea",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "origin_includes": [
+        "pinglin"
+      ]
     },
     "terms": [
       {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
+        "original": "大菁",
+        "pinyin": "da jing",
+        "gloss": "Assam indigo, a dye plant"
       },
       {
-        "original": "祝仙洞",
-        "pinyin": "zhù xiān dòng",
-        "gloss": "Zhu Xian cave"
+        "original": "南港",
+        "pinyin": "Nan Gang",
+        "gloss": "Taipei district where fragrant Baozhong was worked out"
       }
     ],
     "rev": 1,
-    "scope": "Origin stories of the first bush",
-    "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
+    "scope": "Settlement, crops and markets",
+    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
     "sourceIds": [
-      "wiki-shuixian-zh"
+      "gth-tw-history-2016",
+      "wiki-pinglin-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:lookalikes",
-    "pageId": "shui-xian",
-    "sectionKey": "lookalikes",
-    "label": "Phoenix Shui Xian is another plant",
-    "axis": "plant",
+    "claimId": "pinglin-district-new-taipei:land",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "land",
+    "label": "Mist on acid slopes",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "origin_includes": [
+        "pinglin"
+      ]
     },
-    "terms": [
-      {
-        "original": "凤凰水仙",
-        "pinyin": "Fènghuáng shuǐ xiān",
-        "gloss": "Phoenix Shui Xian"
-      },
-      {
-        "original": "漳平水仙",
-        "pinyin": "Zhāngpíng shuǐ xiān",
-        "gloss": "Zhangping Shui Xian, pressed squares"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Confusable names",
-    "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
+    "scope": "Soil, weather and the look of the gardens",
+    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
     "sourceIds": [
-      "liu-2022-oolong-chloroplast"
+      "gth-north-2016",
+      "li-water-2024",
+      "wiki-pinglin-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:made-into",
-    "pageId": "shui-xian",
-    "sectionKey": "made-into",
-    "label": "One bush, several teas",
-    "axis": "plant",
+    "claimId": "pinglin-district-new-taipei:water",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water",
+    "label": "Tea above the city's water",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "origin_includes": [
+        "pinglin"
+      ]
     },
     "terms": [
       {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha, vegetable tea"
+        "original": "翡翠水库",
+        "pinyin": "Fei Cui Shui Ku",
+        "gloss": "Feitsui, or Jade, Reservoir"
       },
       {
-        "original": "漳平水仙",
-        "pinyin": "Zhāngpíng shuǐ xiān",
-        "gloss": "Zhangping Shui Xian, pressed squares"
+        "original": "水源保护区",
+        "pinyin": "shui yuan bao hu qu",
+        "gloss": "water source protection area"
       }
     ],
     "rev": 1,
-    "scope": "Teas made from the cultivar",
-    "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
+    "scope": "Reservoir watershed and farming",
+    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "wiki-shuixian-zh"
+      "gth-north-2016",
+      "hsieh-lowp-2014",
+      "li-water-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:notice",
-    "pageId": "shui-xian",
+    "claimId": "pinglin-district-new-taipei:water-why",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water-why",
+    "label": "Less phosphorus, same harvest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One fertiliser trial in the Feitsui watershed",
+    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
+    "sourceIds": [
+      "hsieh-lowp-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:where-it-is",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "where-it-is",
+    "label": "Where Pinglin is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北势溪",
+        "pinyin": "Bei Shi Xi",
+        "gloss": "north stream"
+      },
+      {
+        "original": "文山",
+        "pinyin": "Wen Shan",
+        "gloss": "old district name covering Pinglin and neighbours"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the Wenshan name",
+    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
+    "sourceIds": [
+      "gth-north-2016",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:definition",
+    "pageId": "pre-qingming",
+    "sectionKey": "definition",
+    "label": "What Pre-Qingming means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:grade-and-quality",
+    "pageId": "pre-qingming",
+    "sectionKey": "grade-and-quality",
+    "label": "What it does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:on-puer",
+    "pageId": "pre-qingming",
+    "sectionKey": "on-puer",
+    "label": "On pu’er and ripe pu’er",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:where-used",
+    "pageId": "pre-qingming",
+    "sectionKey": "where-used",
+    "label": "Where the word belongs",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:why-valued",
+    "pageId": "pre-qingming",
+    "sectionKey": "why-valued",
+    "label": "Why the trade values it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:history",
+    "pageId": "puer",
+    "sectionKey": "history",
+    "label": "Trade and continuity",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:identity",
+    "pageId": "puer",
+    "sectionKey": "identity",
+    "label": "A tea rooted in Yunnan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:modern-family",
+    "pageId": "puer",
+    "sectionKey": "modern-family",
+    "label": "The modern family",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:colour-why",
+    "pageId": "purple-bud",
+    "sectionKey": "colour-why",
+    "label": "Sunscreen in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pigment chemistry, light, and born against stress colour",
+    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "ziyan-uv-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:definition",
+    "pageId": "purple-bud",
+    "sectionKey": "definition",
+    "label": "What purple bud means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫芽",
+        "pinyin": "zi ya",
+        "gloss": "purple bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term",
+    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:history",
+    "pageId": "purple-bud",
+    "sectionKey": "history",
+    "label": "From nuisance to name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫者上",
+        "pinyin": "zi zhe shang",
+        "gloss": "purple ones are superior"
+      },
+      {
+        "original": "紫笋",
+        "pinyin": "zi sun",
+        "gloss": "purple bamboo shoot, a Zhejiang green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Changing value of purple leaf and the Lu Yu line",
+    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:notice",
+    "pageId": "purple-bud",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of purple bud teas",
+    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:picking",
+    "pageId": "purple-bud",
+    "sectionKey": "picking",
+    "label": "A few shoots to a tree",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scarcity and picking of natural purple shoots",
+    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:relatives",
+    "pageId": "purple-bud",
+    "sectionKey": "relatives",
+    "label": "Three purples",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      },
+      {
+        "original": "野生紫",
+        "pinyin": "ye sheng zi",
+        "gloss": "wild purple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Purple bud against Zi Juan and wild purple",
+    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:definition",
+    "pageId": "qi-lan",
+    "sectionKey": "definition",
+    "label": "A southern Fujian orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "奇兰",
+        "pinyin": "qilan",
+        "gloss": "wondrous orchid"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, name and home",
+    "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:notice",
+    "pageId": "qi-lan",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:place-why",
+    "pageId": "qi-lan",
+    "sectionKey": "place-why",
+    "label": "The same bush, higher up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "environment effects on leaf chemistry and aroma",
+    "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
+    "sourceIds": [
+      "plants-altitude-2025",
+      "qilan-wuyi-hainan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:travels",
+    "pageId": "qi-lan",
+    "sectionKey": "travels",
+    "label": "Up into Wuyi and south to Hainan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "spread and other uses",
+    "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
+    "sourceIds": [
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:white-bud",
+    "pageId": "qi-lan",
+    "sectionKey": "white-bud",
+    "label": "The white-budded Pinghe one",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "baiya qilan",
+        "gloss": "white-bud wondrous orchid"
+      },
+      {
+        "original": "做青",
+        "pinyin": "zuoqing",
+        "gloss": "shaking and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiya Qilan and its making",
+    "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "minnan-varieties-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:aroma-why",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "aroma-why",
+    "label": "What makes the Keemun scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门香",
+        "pinyin": "Qimen xiang",
+        "gloss": "Qimen aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "key aroma compounds in Keemun made from Qimen leaf",
+    "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
+    "sourceIds": [
+      "keemun-drying-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:definition",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qimen bush is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门种",
+        "pinyin": "Qimen zhong",
+        "gloss": "Qimen variety"
+      },
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "zhu-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "name and kind of plant",
+    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:notice",
+    "pageId": "qi-men-zhong",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "cultivar": "qi-men-zhong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "General impressions across teas of the cultivar",
-    "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
+    "scope": "red tea from Qimen leaf, not one lot",
+    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
     "sourceIds": [
-      "zheng-laocong-2025"
+      "global-tea-hut-2017-06-p3"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:old-bush-why",
-    "pageId": "shui-xian",
-    "sectionKey": "old-bush-why",
-    "label": "What the old bushes smell of",
+    "claimId": "qi-men-zhong:origin-history",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "origin-history",
+    "label": "Older than the red tea",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "cultivar": "qi-men-zhong"
     },
     "terms": [
       {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "丛味",
-        "pinyin": "cóng wèi",
-        "gloss": "cong flavour, old-bush flavour"
+        "original": "安茶",
+        "pinyin": "An cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
       }
     ],
     "rev": 1,
-    "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
-    "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
+    "scope": "what the bushes made before and after 1875",
+    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
     "sourceIds": [
-      "zheng-laocong-2025"
+      "global-tea-hut-2017-06-p21",
+      "global-tea-hut-2017-06-p37"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:parentage-why",
-    "pageId": "shui-xian",
-    "sectionKey": "parentage-why",
-    "label": "Three sets of chromosomes",
+    "claimId": "qi-men-zhong:parentage",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "cultivar": "qi-men-zhong"
     },
-    "terms": [
-      {
-        "original": "三倍体",
-        "pinyin": "sān bèi tǐ",
-        "gloss": "triploid"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Genetic make-up and ancestry",
-    "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
+    "scope": "genetic study of Huangshan landraces",
+    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
     "sourceIds": [
-      "li-cp-2021"
+      "huangshan-landraces-2025"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "shui-xian:plant",
-    "pageId": "shui-xian",
+    "claimId": "qi-men-zhong:plant",
+    "pageId": "qi-men-zhong",
     "sectionKey": "plant",
-    "label": "A small tree left unpruned",
+    "label": "The leaf",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shui-xian"
+      "cultivar": "qi-men-zhong"
     },
-    "terms": [
-      {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Growth habit, season and propagation",
-    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+    "scope": "leaf form and seed propagation",
+    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "li-cp-2021"
+      "global-tea-hut-2017-06-p3"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "si-ji-chun:definition",
-    "pageId": "si-ji-chun",
+    "claimId": "qi-men-zhong:relatives",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "relatives",
+    "label": "Not the only Keemun bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other material and names used for Keemun",
+    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "keemun-process-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:uses",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "uses",
+    "label": "One leaf, three teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An cha",
+        "gloss": "basket-aged dark tea of Luxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from Qimen leaf",
+    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-zi-bing:definition",
+    "pageId": "qi-zi-bing",
     "sectionKey": "definition",
-    "label": "What Si Ji Chun is",
-    "axis": "plant",
+    "label": "Seven cakes, one name",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "grade": "qi-zi-bing"
     },
     "terms": [
       {
-        "original": "四季春",
-        "pinyin": "si ji chun",
-        "gloss": "four seasons spring"
+        "original": "七子饼",
+        "pinyin": "qi zi bing",
+        "gloss": "seven son cake"
+      },
+      {
+        "original": "圆茶",
+        "pinyin": "yuan cha",
+        "gloss": "round tea"
       }
     ],
     "rev": 1,
-    "scope": "Identity and name",
-    "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+    "scope": "The cake and its name, any pu'er",
+    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hu-tea-germplasm-2014"
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "si-ji-chun:dna-why",
-    "pageId": "si-ji-chun",
-    "sectionKey": "dna-why",
-    "label": "Why DNA points to Qing Xin",
-    "axis": "plant",
+    "claimId": "qi-zi-bing:history",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "history",
+    "label": "From round tea to seven sons",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "grade": "qi-zi-bing"
     },
     "terms": [
       {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "the Muzha and Anxi cultivar"
+        "original": "雍正",
+        "pinyin": "Yongzheng",
+        "gloss": "emperor who reigned 1722 to 1735"
       }
     ],
     "rev": 1,
-    "scope": "DNA evidence and the Tieguanyin account",
-    "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+    "scope": "Name and bundle history; dates as told",
+    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
     "sourceIds": [
-      "global-tea-hut-2019-11-p4",
-      "hu-tea-germplasm-2014"
+      "global-tea-hut-2020-05-p5",
+      "wikipedia-zh-qizi-bing"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "si-ji-chun:first-bush",
-    "pageId": "si-ji-chun",
-    "sectionKey": "first-bush",
-    "label": "The first bush",
-    "axis": "plant",
+    "claimId": "qi-zi-bing:papers",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "papers",
+    "label": "What travels with a cake",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "grade": "qi-zi-bing"
     },
     "terms": [
       {
-        "original": "张文辉",
-        "pinyin": "Zhang Wenhui",
-        "gloss": "the grower credited with finding it"
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "trademark ticket pressed into the cake"
+      },
+      {
+        "original": "内票",
+        "pinyin": "nei piao",
+        "gloss": "inner slip"
+      },
+      {
+        "original": "大票",
+        "pinyin": "da piao",
+        "gloss": "case label"
       }
     ],
     "rev": 1,
-    "scope": "Discovery and spread",
-    "text": "Si Ji Chun arose by chance in Muzha, in the hills of Taipei better known for Tieguanyin. The account usually told is that a grower, Zhang Wenhui, noticed one plant sprouting when others did not, and multiplied it. The bush spread south to Nantou and came into commercial use in the 1980s. Nobody recorded its parents.",
+    "scope": "Tickets and recipe numbers on factory cakes",
+    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p29"
+      "global-tea-hut-2020-05-p5"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "si-ji-chun:made-into",
-    "pageId": "si-ji-chun",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Most Si Ji Chun is made as a light, rolled, barely roasted oolong, with the flower scent left in front. It is also made the older way, with heavier oxidation and roast, which gives a rounder, deeper tea from the same leaf.",
-    "sourceIds": [
-      "global-tea-hut-2013-06-p2",
-      "global-tea-hut-2019-11-p4"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "si-ji-chun:notice",
-    "pageId": "si-ji-chun",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light Si Ji Chun oolong",
-    "text": "Light Si Ji Chun oolong is noted for a strong, immediate flower scent, often likened to gardenia, a golden liquor, and a tangy edge at the finish.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "si-ji-chun:plant",
-    "pageId": "si-ji-chun",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit and why it is grown",
-    "text": "The leaves are rounder than Qing Xin's and a light green, with side veins at a slant, and the young buds often come up reddish. Si Ji Chun is hardier than the bred cultivars. In warm, low gardens it flushes many times a year, and that steady supply is why much everyday oolong is made from it.",
-    "sourceIds": [
-      "global-tea-hut-2013-06-p2",
-      "global-tea-hut-2016-09-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:ageing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Sichuan border tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:brewing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "brewing",
-    "label": "Brewing Sichuan border tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Sichuan border tea style kit",
-    "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:butter-tea",
-    "pageId": "sichuan-dark",
-    "sectionKey": "butter-tea",
-    "label": "Butter tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "酥油茶",
-        "pinyin": "sū yóu chá",
-        "gloss": "butter tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:common-impressions",
-    "pageId": "sichuan-dark",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:definition",
-    "pageId": "sichuan-dark",
-    "sectionKey": "definition",
-    "label": "What Sichuan border tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南路边茶",
-        "pinyin": "nán lù biān chá",
-        "gloss": "southern-route border tea"
-      },
-      {
-        "original": "藏茶",
-        "pinyin": "zàng chá",
-        "gloss": "Tibetan tea"
-      },
-      {
-        "original": "边销茶",
-        "pinyin": "biān xiāo chá",
-        "gloss": "border-sale tea"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hóng tái",
-        "gloss": "red moss, reddish stem and shoot pieces"
-      },
-      {
-        "original": "康砖",
-        "pinyin": "kāng zhuān",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "金尖",
-        "pinyin": "jīn jiān",
-        "gloss": "Jinjian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

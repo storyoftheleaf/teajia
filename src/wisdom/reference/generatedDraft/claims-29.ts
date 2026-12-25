@@ -5,956 +5,965 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "oolong:brewing",
-    "pageId": "oolong",
-    "sectionKey": "brewing",
-    "label": "Brewing oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
+    "claimId": "mei-zhan:made-into",
+    "pageId": "mei-zhan",
+    "sectionKey": "made-into",
+    "label": "Where it shows up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong"
+      "cultivar": "mei-zhan"
     },
-    "terms": [],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
-    "sourceIds": [],
+    "terms": [
+      {
+        "original": "色种",
+        "pinyin": "sè zhǒng",
+        "gloss": "the other cultivar oolongs of Anxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from the cultivar",
+    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "lin-meizhan-2022"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
+        "scope": "teas made from the cultivar",
+        "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming custom and the black and white comparison opened",
+        "evidenceIds": [
+          "EVIDENCE-7241DC751B0ECE06469B5C71",
+          "EVIDENCE-3AF6154267C005F606FC1E22"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:common-impressions",
-    "pageId": "oolong",
-    "sectionKey": "common-impressions",
+    "claimId": "mei-zhan:notice",
+    "pageId": "mei-zhan",
+    "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:definition",
-    "pageId": "oolong",
-    "sectionKey": "definition",
-    "label": "What oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [
-      {
-        "original": "乌龙茶",
-        "pinyin": "wūlóng chá",
-        "gloss": "oolong tea"
-      },
-      {
-        "original": "青茶",
-        "pinyin": "qīng chá",
-        "gloss": "blue-green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:families",
-    "pageId": "oolong",
-    "sectionKey": "families",
-    "label": "The four families",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [
-      {
-        "original": "岩韵",
-        "pinyin": "yán yùn",
-        "gloss": "rock rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:families-why",
-    "pageId": "oolong",
-    "sectionKey": "families-why",
-    "label": "Same making, different leaf",
-    "axis": "type",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong"
+      "cultivar": "mei-zhan"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Same making, different leaf",
-    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+    "scope": "general impressions across teas of the cultivar",
+    "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
     "sourceIds": [
-      "oolong-yunnan-fujian-2016"
+      "ou-meizhan-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Same making, different leaf",
-        "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (SpringerPlus 2016-05-10).",
+        "scope": "general impressions across teas of the cultivar",
+        "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Floral and milky oolong quoted; honeyed black agreed in the note",
         "evidenceIds": [
-          "EVIDENCE-B1FC216970CF4FDE25A6204A"
+          "EVIDENCE-AB605EA7543A58541C8A998E"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:history",
-    "pageId": "oolong",
+    "claimId": "mei-zhan:plant",
+    "pageId": "mei-zhan",
+    "sectionKey": "plant",
+    "label": "Upright, with long joints",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "小乔木",
+        "pinyin": "xiǎo qiáo mù",
+        "gloss": "small tree"
+      },
+      {
+        "original": "高脚乌龙",
+        "pinyin": "gāo jiǎo wū lóng",
+        "gloss": "tall-legged oolong, a local name"
+      }
+    ],
+    "rev": 1,
+    "scope": "growth habit, season, registration",
+    "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "growth habit, season, registration",
+        "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed in four places in the note; leaf shape quoted",
+        "evidenceIds": [
+          "EVIDENCE-EB182C00A8358A19523C741D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-huangya:definition",
+    "pageId": "mengding-huangya",
+    "sectionKey": "definition",
+    "label": "The yellow bud of Mengding",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄芽",
+        "pinyin": "huangya",
+        "gloss": "yellow bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and look",
+    "text": "Mengding Huangya is a yellow tea made from single buds, from Meng Mountain at Ya'an in Sichuan. The name means the yellow buds of Mengding, the mountain's top. The dry tea is flat and even, with plenty of down and a tender yellow colour. It belongs with Junshan Yinzhen and Huoshan Huangya among the bud yellow teas.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wiki-mengding-huangya-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and look",
+        "text": "Mengding Huangya is a yellow tea made from single buds, from Meng Mountain at Ya'an in Sichuan. The name means the yellow buds of Mengding, the mountain's top. The dry tea is flat and even, with plenty of down and a tender yellow colour. It belongs with Junshan Yinzhen and Huoshan Huangya among the bud yellow teas.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia lead and study text opened; agrees with yellow page",
+        "evidenceIds": [
+          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6",
+          "EVIDENCE-E00B0EC9A47B909E9B0AE9AC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-huangya:history",
+    "pageId": "mengding-huangya",
     "sectionKey": "history",
-    "label": "How oolong began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:making",
-    "pageId": "oolong",
-    "sectionKey": "making",
-    "label": "How oolong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [
-      {
-        "original": "做青",
-        "pinyin": "zuò qīng",
-        "gloss": "tossing the leaf in rounds"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:making-why",
-    "pageId": "oolong",
-    "sectionKey": "making-why",
-    "label": "What shaking does",
+    "label": "From tribute to the Republic",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "type": "Yellow",
+      "name_any": [
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
+      ]
     },
     "terms": [],
-    "rev": 2,
-    "scope": "What shaking does",
-    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+    "rev": 1,
+    "scope": "Tribute, early Republic and heritage listing",
+    "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
     "sourceIds": [
-      "oolong-shaking-2016"
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026",
+      "wiki-mengding-huangya-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
-        "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+        "scope": "Tribute, early Republic and heritage listing",
+        "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
         "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute, Republic and heritage lines each opened; caution matches yellow page",
         "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
+          "EVIDENCE-C738F0579AAFE87087FC9387",
+          "EVIDENCE-6699B93D4AA5CE4896146CF5",
+          "EVIDENCE-2D7CDE88EE024C99689D9188"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:notice-aged",
-    "pageId": "oolong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:oxidation-and-roast",
-    "pageId": "oolong",
-    "sectionKey": "oxidation-and-roast",
-    "label": "Oxidation and roast",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "bèi huǒ",
-        "gloss": "roasting"
-      }
-    ],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:beauty-history",
-    "pageId": "oriental-beauty",
-    "sectionKey": "beauty-history",
-    "label": "The queen in the name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨风茶",
-        "pinyin": "pengfeng cha",
-        "gloss": "braggart's tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The naming legends, told as legend.",
-    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-    "sourceIds": [
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The naming legends, told as legend.",
-        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
-        "evidenceIds": [
-          "EVIDENCE-5E6D6822C681B965BC51D407"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:definition",
-    "pageId": "oriental-beauty",
-    "sectionKey": "definition",
-    "label": "What Oriental Beauty is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "Dongfang Meiren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wulong",
-        "gloss": "white-down oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity of the style and where it is made.",
-    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-    "sourceIds": [
-      "cho-2007",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity of the style and where it is made.",
-        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
-        "evidenceIds": [
-          "EVIDENCE-E081A04317AE0384199AE881",
-          "EVIDENCE-A70DE53030151BB4DD9E36BD",
-          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
-          "EVIDENCE-872AD2C2174B02AE243DA41A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-name",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-name",
-    "label": "One insect under three names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scientific naming of the tea green leafhopper.",
-    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-    "sourceIds": [
-      "cho-2007",
-      "qin-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Scientific naming of the tea green leafhopper.",
-        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
-        "evidenceIds": [
-          "EVIDENCE-8A76E9BEC699A31CD7502961",
-          "EVIDENCE-BA9ED238938B4EA2788B5E12"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-why",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-why",
-    "label": "Why a bite makes it smell of honey",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lu yechan",
-        "gloss": "small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What three studies measured after leafhopper feeding and during making.",
-    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-    "sourceIds": [
-      "cho-2007",
-      "mei-2017",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What three studies measured after leafhopper feeding and during making.",
-        "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three studies opened; threshold of 0.5 to 0.7 per leaf checked",
-        "evidenceIds": [
-          "EVIDENCE-6CB0E9C874C53481C92E00BD",
-          "EVIDENCE-0AD617202DD35D0FD79008A9",
-          "EVIDENCE-18589B94C6A7C230B3C605BF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:making",
-    "pageId": "oriental-beauty",
+    "claimId": "mengding-huangya:making",
+    "pageId": "mengding-huangya",
     "sectionKey": "making",
-    "label": "How it is made",
-    "axis": "type",
+    "label": "Three yellowings, three fryings",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
+      "type": "Yellow",
       "name_any": [
-        "oriental",
-        "dongfang"
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
       ]
     },
     "terms": [
       {
-        "original": "静置回润",
-        "pinyin": "jingzhi huirun",
-        "gloss": "resting the fired leaf to soften it"
+        "original": "三炒三黄",
+        "pinyin": "san chao san huang",
+        "gloss": "three fryings and three yellowings"
       }
     ],
     "rev": 1,
-    "scope": "Processing steps and the range of oxidation.",
-    "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
+    "scope": "Traditional processing",
+    "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
     "sourceIds": [
-      "global-tea-hut-2012-06-p1",
-      "wikipedia-zh-oriental-beauty-2026"
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Processing steps and the range of oxidation.",
-        "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Oxidation figures and the resting step read in opened sources",
+        "scope": "Traditional processing",
+        "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Sequence and paper wrapping quoted from both studies",
         "evidenceIds": [
-          "EVIDENCE-5706301F3C64787788875672",
-          "EVIDENCE-F278B6DAB9DC3B96CA6023C8",
-          "EVIDENCE-9B882AE7E3EEFBE028748CBA"
+          "EVIDENCE-72770143D843873F25E5F4FD",
+          "EVIDENCE-3C3F14DBFA80A3537EE15BFB"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oriental-beauty:notice",
-    "pageId": "oriental-beauty",
+    "claimId": "mengding-huangya:notice",
+    "pageId": "mengding-huangya",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
+      "type": "Yellow",
       "name_any": [
-        "oriental",
-        "dongfang"
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
+    "scope": "Sensory panel findings",
+    "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
     "sourceIds": [
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
+      "mengding-bud-yellow-aroma-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions, not a promise for any lot.",
-        "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aroma, colour and five coloured leaf quoted from two entries",
-        "evidenceIds": [
-          "EVIDENCE-722C06045B5F5BF1949BD161",
-          "EVIDENCE-E291D92FB3BAD2532397EBEC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:definition",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "definition",
-    "label": "Flowers lending their scent",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "桂花",
-        "pinyin": "gui hua",
-        "gloss": "sweet osmanthus"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea scented with Osmanthus fragrans",
-    "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
-    "sourceIds": [
-      "osmanthus-longjing-2024",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea scented with Osmanthus fragrans",
-        "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
+        "scope": "Sensory panel findings",
+        "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Panel words in the aroma study; corn note also on yellow page",
         "evidenceIds": [
-          "EVIDENCE-A78487EE12DA585C632987D8",
-          "EVIDENCE-3B88389BBB196BCB53DF6488"
+          "EVIDENCE-921E1B5FA0B8BAA6F36F3B26"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "osmanthus-scented:history",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "history",
-    "label": "A Ming recipe",
-    "axis": "grade",
+    "claimId": "mengding-huangya:sweetness-why",
+    "pageId": "mengding-huangya",
+    "sectionKey": "sweetness-why",
+    "label": "Which round does the work",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "type": "Yellow",
+      "name_any": [
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "flower scenting in Ming manuals",
-    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
+    "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+    "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
     "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "wikipedia-zh-huacha"
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "flower scenting in Ming manuals",
-        "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
+        "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+        "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each stage claim read in the results of the two studies; third round claim narrowed to taste",
         "evidenceIds": [
-          "EVIDENCE-04CCBB4DECA7A18F2988A5BE",
-          "EVIDENCE-00DD99A4BF622F6B16210184"
+          "EVIDENCE-30FE294896581C498820235A",
+          "EVIDENCE-7E4EA78576F55C4D5BD02586"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "osmanthus-scented:living-flower-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "living-flower-why",
-    "label": "The flower is still working",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Osmanthus red tea scented at different leaf moisture levels",
-    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-    "sourceIds": [
-      "osmanthus-moisture-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Osmanthus red tea scented at different leaf moisture levels",
-        "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C6A9EA1F478A062215976EBE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:making",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "making",
-    "label": "Scenting, yin zhi",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting tea with flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-        "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D337B8EF549A20842ABFC4E9",
-          "EVIDENCE-87720DC59874A2BC91412C67"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:natural-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "natural-why",
-    "label": "Osmanthus smell without osmanthus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-    "sourceIds": [
-      "beta-ionone-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-        "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C82354D9169CD1108F2989AD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:notice",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of osmanthus scented tea",
-    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of osmanthus scented tea",
-        "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-8C68C82575F0590448844B6E",
-          "EVIDENCE-3EDB8DBBC073AA9758C4A878"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:against-neighbours",
-    "pageId": "pasha",
-    "sectionKey": "against-neighbours",
-    "label": "The quieter neighbour",
+    "claimId": "mengding-mountain-ya-an:cloud-why",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "cloud-why",
+    "label": "What cloud and height do",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "pasha"
+        "mengding mountain"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+    "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+    "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
     "sourceIds": [
-      "global-tea-hut-2021-07-p41"
+      "lushan-altitude-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-        "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Hekai comparison checked; reputation agrees across the note.",
+        "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+        "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; cause reworded to what the authors say",
         "evidenceIds": [
-          "EVIDENCE-531670ED898BA0707ACD8B61"
+          "EVIDENCE-E8733D43DA5542F2FFDCA8F4",
+          "EVIDENCE-DC11B80EF951F4D6F70F9FE9",
+          "EVIDENCE-35CAB58D72D459E98E50D25F",
+          "EVIDENCE-70F92BB8808ADF0D1F7AD5B7"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "pasha:gardens-and-people",
-    "pageId": "pasha",
-    "sectionKey": "gardens-and-people",
-    "label": "Hani gardens around the villages",
+    "claimId": "mengding-mountain-ya-an:five-peaks",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "five-peaks",
+    "label": "Five peaks in Mingshan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶",
+        "pinyin": "Mengding",
+        "gloss": "the summit of Meng Mountain"
+      },
+      {
+        "original": "上清峰",
+        "pinyin": "Shangqing feng",
+        "gloss": "the highest of the five peaks"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform of the mountain",
+    "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+    "sourceIds": [
+      "wikipedia-mengding-shan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Landform of the mountain",
+        "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peaks, height, rain and temples all on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-ACE14FA5FCFD68ADA3516918"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:many-teas",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "many-teas",
+    "label": "One mountain, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶甘露",
+        "pinyin": "Mengding Ganlu",
+        "gloss": "sweet dew of Mengding"
+      },
+      {
+        "original": "蒙顶黄芽",
+        "pinyin": "Mengding Huangya",
+        "gloss": "Mengding yellow bud"
+      },
+      {
+        "original": "石花",
+        "pinyin": "shihua",
+        "gloss": "stone flower"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made on the mountain",
+    "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made on the mountain",
+        "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Huangya buds and cultivar read in the study; comparisons with other mountains cut",
+        "evidenceIds": [
+          "EVIDENCE-C03E1DB4C0E93DC78353247D",
+          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:seven-bushes-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "seven-bushes-history",
+    "label": "Seven bushes and a title",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吴理真",
+        "pinyin": "Wu Lizhen",
+        "gloss": "the planter of the legend"
+      },
+      {
+        "original": "皇茶园",
+        "pinyin": "huang cha yuan",
+        "gloss": "Imperial Tea Garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wu Lizhen legend",
+    "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+    "sourceIds": [
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wu Lizhen legend",
+        "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend named once as legend; dates and title on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-F83475CBA17BFBF65BEAD0C5",
+          "EVIDENCE-1FFE32E4492270F694FB183C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:tribute-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "tribute-history",
+    "label": "Three hundred and sixty leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tribute tea from Mengding",
+    "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tea from Mengding",
+        "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute cited twice; 360 leaves told as tradition",
+        "evidenceIds": [
+          "EVIDENCE-737EBF6AC682A5123C7DF52A",
+          "EVIDENCE-24BD2564493E7834CD0F7D0B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:common-character",
+    "pageId": "menghai-county",
+    "sectionKey": "common-character",
+    "label": "A forceful reputation",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "attribution": {
+      "sourceId": "teadb-menghai-county",
+      "sourceRole": "specialist_editorial",
+      "sample": "Regional convention reported in specialist writing about Menghai County"
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "Menghai County",
+    "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Specialist writing often contrasts Menghai’s strength and bitterness with the gentler reputation of eastern Xishuangbanna. That comparison is a broad regional convention: tree material, craft, blend, age, and storage still create large differences within the county.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai raw pu’er has a reputation for strength and bitterness, set against the gentler teas of eastern Xishuangbanna. Treat that as a regional convention rather than a rule: tree age, craft, blend, age and storage all make large differences within the county.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every claim has support in the research note: Bulang is strong and bitter before turning sweet, Nannuo is softer and more floral, and the county-wide contrast is called only a trade convention, as the note asks. Tree age, craft, blend and storage changing the cup is also supported. It follows rule 3 (clear, with the substance kept) and is more precise and truer than the live text.",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:county-and-factory",
+    "pageId": "menghai-county",
+    "sectionKey": "county-and-factory",
+    "label": "Menghai the place, Menghai Tea Factory the maker",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "pasha"
+        "menghai"
       ]
     },
     "terms": [
       {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
+        "original": "勐海茶厂",
+        "pinyin": "Měnghǎi Cháchǎng",
+        "gloss": "Menghai Tea Factory"
+      },
+      {
+        "original": "大益",
+        "pinyin": "Dàyì",
+        "gloss": "Dayi"
       }
     ],
     "rev": 1,
-    "scope": "People, gardens and tree age at Pasha.",
-    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
+    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "People, gardens and tree age at Pasha.",
-        "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across the note; tree age kept as an estimate.",
+        "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+        "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:history",
+    "pageId": "menghai-county",
+    "sectionKey": "history",
+    "label": "Why the name is so well known",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "The establishment of Menghai Tea Factory and the post-1950 shift toward large-scale production made the county central to twentieth-century Pu’er. Regional leaf increasingly entered factory blends, connecting Menghai with many benchmark raw and ripe productions.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:mengsong-naka",
+    "pageId": "menghai-county",
+    "sectionKey": "mengsong-naka",
+    "label": "Mengsong and Naka",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ],
+      "name_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Měngsòng",
+        "gloss": "Mengsong township"
+      },
+      {
+        "original": "那卡",
+        "pinyin": "Nàkǎ",
+        "gloss": "Naka village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka village in Mengsong, Menghai County",
+    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naka village in Mengsong, Menghai County",
+        "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the listing wording and requested that the verified place lead.",
+        "evidenceIds": [
+          "EVIDENCE-44D0521EB5689FC6FA0D2B95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:old-gardens",
+    "pageId": "menghai-county",
+    "sectionKey": "old-gardens",
+    "label": "Old trees, left to grow",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶园",
+        "pinyin": "gǔ cháyuán",
+        "gloss": "old tea garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+    "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+        "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:peoples",
+    "pageId": "menghai-county",
+    "sectionKey": "peoples",
+    "label": "Who tends the mountains",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Bulang people"
+      },
+      {
+        "original": "拉祜族",
+        "pinyin": "Lāhùzú",
+        "gloss": "Lahu people"
+      },
+      {
+        "original": "哈尼族",
+        "pinyin": "Hānízú",
+        "gloss": "Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+    "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+        "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ripe-origins",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins",
+    "label": "Where ripe pu’er began",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year it was first made, 7 for the main leaf grade in the blend, 2 for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific is in the research note's agreed list: ripe pu'er by wet piling in the early 1970s, Menghai Tea Factory among the first to make it, 7572 as the ripe cake others are compared with, and the 75/7/2 reading. It keeps the hedged forms the note asks for ('the year the recipe began', 'main leaf grade'), follows rules 1 to 3 and matches Adrian's own worked example.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ripe-origins-history",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins-history",
+    "label": "A factory before a name",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "A factory before a name",
+    "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "wodui-menghai-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A factory before a name",
+        "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Chinese Wikipedia None, Chinese Wikipedia None, English Wikipedia None).",
+        "evidenceIds": [
+          "EVIDENCE-82D63DD77B6FB343677C886E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:scope",
+    "pageId": "menghai-county",
+    "sectionKey": "scope",
+    "label": "Western Xishuangbanna",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County anchors much of western Xishuangbanna’s Pu’er landscape. Names such as Nannuo, Bulang, Mengsong, Hekai, Pasha, and Bada describe distinct mountain areas within the county rather than interchangeable synonyms for Menghai.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
       }
     ],
     "pageVisibility": "public"

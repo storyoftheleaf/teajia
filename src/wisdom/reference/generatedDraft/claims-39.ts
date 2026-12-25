@@ -5,940 +5,946 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "taiwanese-wild-tea:made-into",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "made-into",
-    "label": "Red tea, and Ruby",
-    "axis": "plant",
+    "claimId": "shan-lin-xi-nantou:history",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "history",
+    "label": "Loggers first",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "红玉",
-        "pinyin": "Hong Yu",
-        "gloss": "Ruby"
-      }
-    ],
-    "rev": 1,
-    "scope": "uses of the leaf and breeding",
-    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "uses of the leaf and breeding",
-        "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Burma cross and tree height read; heading made plainer",
-        "evidenceIds": [
-          "EVIDENCE-FB457F5D7C8AEBEA7D11960A",
-          "EVIDENCE-BEA23C826CBAC669C70CAF5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:notice",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "origin_includes": [
+        "shan lin xi"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "recognition",
-    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
+    "scope": "How the valley opened",
+    "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
     "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
+      "gth-mountain-pass-2019",
+      "wiki-slx-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trimmed to features read in the sources",
+        "scope": "How the valley opened",
+        "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and 1979 checked in the refetched entry",
         "evidenceIds": [
-          "EVIDENCE-FBF7C62B6828C56064CA21D3",
-          "EVIDENCE-D3BD1FFCC9CEC7619C5C4A75"
+          "EVIDENCE-775887E8A185AD3EA61DA129",
+          "EVIDENCE-CA77A9A6CA6C47B2726BA27E"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "taiwanese-wild-tea:taitung",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "taitung",
-    "label": "A Taitung branch",
-    "axis": "plant",
+    "claimId": "shan-lin-xi-nantou:land",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "land",
+    "label": "Afternoon fog",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "origin_includes": [
+        "shan lin xi"
+      ]
     },
     "terms": [
       {
-        "original": "永康山茶",
-        "pinyin": "Yongkang shancha",
-        "gloss": "Yongkang mountain tea"
-      },
-      {
-        "original": "台茶24号",
-        "pinyin": "Taicha ershisi hao",
-        "gloss": "TTES 24"
+        "original": "高山茶",
+        "pinyin": "gao shan cha",
+        "gloss": "high mountain tea"
       }
     ],
     "rev": 1,
-    "scope": "regional variety and diversity within the wild group",
-    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+    "scope": "Landform and weather",
+    "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
     "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "regional variety and diversity within the wild group",
-        "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yongkang variety, TTES 24 and distances read",
+        "scope": "Landform and weather",
+        "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fog, sandstone and the 1,000 metre line quoted",
         "evidenceIds": [
-          "EVIDENCE-1094F95341F720DD231BA4B1",
-          "EVIDENCE-3A341BD3766BDA9A67A401FB"
+          "EVIDENCE-D1B654EBD80FB678CF00A1F2",
+          "EVIDENCE-9477C29AAE53B2E722292B01"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "taiwanese-wild-tea:tell-apart",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "tell-apart",
-    "label": "Bare buds",
-    "axis": "plant",
+    "claimId": "shan-lin-xi-nantou:tea",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "tea",
+    "label": "Qingxin at height",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "origin_includes": [
+        "shan lin xi"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "青心乌龙",
+        "pinyin": "qing xin wu long",
+        "gloss": "green heart oolong"
+      }
+    ],
     "rev": 1,
-    "scope": "botanical features against Assam and cultivated tea",
-    "text": "The plain way to tell it from garden tea is to look closely at the growing tip. Its winter buds and the ovaries of its flowers are smooth, without hair. The leaf has a midrib with two raised edges, much like Assam tea, which makes the two easy to confuse until you see the bud: Assam's carries fine hairs and the wild tea's does not.",
+    "scope": "Cultivar and making style usual here",
+    "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
     "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "botanical features against Assam and cultivated tea",
-        "text": "The plain way to tell it from garden tea is to look closely at the growing tip. Its winter buds and the ovaries of its flowers are smooth, without hair. The leaf has a midrib with two raised edges, much like Assam tea, which makes the two easy to confuse until you see the bud: Assam's carries fine hairs and the wild tea's does not.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hairless buds and ovaries and the midrib read in both sources",
+        "scope": "Cultivar and making style usual here",
+        "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles; the link to Dong Ding making quoted",
         "evidenceIds": [
-          "EVIDENCE-C75ADDD3C12FC2244C6B0232",
-          "EVIDENCE-72320FBC2D305E260C36C55C"
+          "EVIDENCE-27CD46CD567ECB0785F4E816",
+          "EVIDENCE-E42BFECFAAB8827468262289",
+          "EVIDENCE-EA87FEDB903882605037D6F7"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tea-heads:common-impressions",
-    "pageId": "tea-heads",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
+    "claimId": "shen-xiang:chen-1992-tasting-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "chen-1992-tasting-history",
+    "label": "A taster’s 1992 shou example",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
+    "appliesWhen": {},
     "terms": [],
     "rev": 1,
-    "scope": "tea-heads",
-    "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
-    "sourceIds": [],
+    "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+    "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
+        "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tea-heads:definition",
-    "pageId": "tea-heads",
+    "claimId": "shen-xiang:definition",
+    "pageId": "shen-xiang",
     "sectionKey": "definition",
-    "label": "What tea heads are",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老茶头",
-        "pinyin": "lǎo chátóu",
-        "gloss": "old tea heads"
-      },
-      {
-        "original": "茶头",
-        "pinyin": "chátóu",
-        "gloss": "tea heads"
-      },
-      {
-        "original": "自然沱",
-        "pinyin": "zìrán tuó",
-        "gloss": "natural tuo, a trade name"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tea-heads:formation",
-    "pageId": "tea-heads",
-    "sectionKey": "formation",
-    "label": "How they form",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "果胶",
-        "pinyin": "guǒjiāo",
-        "gloss": "pectin"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tea-heads:old",
-    "pageId": "tea-heads",
-    "sectionKey": "old",
-    "label": "Why \"old\"",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆味",
-        "pinyin": "duī wèi",
-        "gloss": "pile taste"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea-heads",
-        "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:common-impressions",
-    "pageId": "tender-bud",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
+    "label": "What ginseng aroma means on a tea",
     "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "tender-bud"
+      "grade": "shen-xiang"
     },
     "terms": [
       {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
-    "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
-        "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim in the sentence appears in the research note's commonly agreed list. Item 6 says bud-rich ripe lots show golden down and are described as sweet and smooth, item 5 covers down as a visible mark of bud material, and all five sellers read describe the cup as sweet, smooth and soft. The sentence also keeps the grade apart from the type: it says these things of bud-heavy ripe pu'er only, not of tender bud in general.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:definition",
-    "pageId": "tender-bud",
-    "sectionKey": "definition",
-    "label": "What tender bud means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
-    "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
-        "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (what means, the ladder from single bud to one bud two leaves to coarser bulk picking, fewer leaves meaning a more tender pick and usually a higher grade) is backed by points 1 and 2 of the research note's commonly agreed list. It keeps the trade terms, uses no em dashes and no hype, and says nothing about place, maker or type.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:on-pu-er",
-    "pageId": "tender-bud",
-    "sectionKey": "on-pu-er",
-    "label": "What it means on pu'er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
-    "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
-        "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: bud-rich ripe leaf is sorted out as the finest grades and sold as Gong Ting, golden bud and golden down (point 6), the golden tips (points 5 and 6), these being market names rather than picking standards, and sellers drawing the lines differently (point 7). It keeps grade apart from type and maker and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:what-it-tells-you",
-    "pageId": "tender-bud",
-    "sectionKey": "what-it-tells-you",
-    "label": "What the word does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-    "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-        "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by point 8 of the research note: the word tells you how tender the leaf was, not where it grew, how old it is or how well it was made, and grade is not quality. The line that well made tea from older leaf can beat a careless bud tea is general trade knowledge, not an invented specific. The section has no em dashes, no superlatives and no tasting notes, and it says only what is true of the grade, not of any place or maker.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:why-bud-is-valued",
-    "pageId": "tender-bud",
-    "sectionKey": "why-bud-is-valued",
-    "label": "Why the trade values bud",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
+        "original": "参香",
+        "pinyin": "shēn xiāng",
+        "gloss": "ginseng aroma"
       }
     ],
     "rev": 2,
-    "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-    "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "catechin-stages-2017",
-      "shoot-metabolism-2026"
-    ],
+    "scope": "What ginseng aroma means on a tea",
+    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-        "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's commonly agreed list: the amino acid and astringency link and the sweeter, smoother cup (point 4), the white or golden down that shows in the dry leaf but does not make the cup sweet (point 5), and bud-heavy leaf being scarcer and dearer (point 3). It is written about tea in general with no type, place or maker mixed in, gives the reader the reason people care, and follows the house voice with no hype and no em-dashes.",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-        "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-0A905F4B5372C7B7E39B73BC",
-          "EVIDENCE-4062CBCA6AC7267FC4CD4A53",
-          "EVIDENCE-27BC215BE20A647A0CC741DA",
-          "EVIDENCE-9DEC9D3E68EDE5A5592A61DD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:definition",
-    "pageId": "three-cranes",
-    "sectionKey": "definition",
-    "label": "A factory's mark, not a style or a place",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "sānhè",
-        "gloss": "three cranes; the Wuzhou Tea Factory trademark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-    "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-        "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "three-cranes:reading-the-label",
-    "pageId": "three-cranes",
-    "sectionKey": "reading-the-label",
-    "label": "What the mark tells a buyer, and what it does not",
-    "axis": "terminology",
+    "claimId": "shen-xiang:infusions",
+    "pageId": "shen-xiang",
+    "sectionKey": "infusions",
+    "label": "Across the steeps",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Across the steeps",
+    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Across the steeps",
+        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:taste",
+    "pageId": "shen-xiang",
+    "sectionKey": "taste",
+    "label": "In the cup",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "In the cup",
+    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "In the cup",
+        "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-D75CD715E4EF55C5AF85829E",
+          "EVIDENCE-D6C9A29779D98B88632E90D2",
+          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where",
+    "pageId": "shen-xiang",
+    "sectionKey": "where",
+    "label": "Where you meet it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Where you meet it",
+    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where you meet it",
+        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Where you meet it",
+        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "where-history",
+    "label": "Hong Kong's ginseng teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong's ginseng teas",
+    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong's ginseng teas",
+        "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF",
+          "EVIDENCE-87B34ADDB34568CB04DCDEDE",
+          "EVIDENCE-2EF24952B7D7977B16590579"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where-why",
+    "pageId": "shen-xiang",
+    "sectionKey": "where-why",
+    "label": "How the scent of raw pu'er changes with age",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What the years do to the scent",
+    "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+    "sourceIds": [
+      "raw-puer-storage-volatiles-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the years do to the scent",
+        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": [
+          "EVIDENCE-27792F0886D3A1618D7BDB52",
+          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What the years do to the scent",
+        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-27792F0886D3A1618D7BDB52",
+          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:age-young",
+    "pageId": "sheng",
+    "sectionKey": "age-young",
+    "label": "Young raw pu’er",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "three-cranes"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 1,
-    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
+    "scope": "Raw pu'er under about three to five years",
+    "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Raw pu'er under about three to five years",
+        "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-bing:ageing-why",
-    "pageId": "tie-bing",
-    "sectionKey": "ageing-why",
-    "label": "Why a dense disc keeps its youth",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "sheng:ageing",
+    "pageId": "sheng",
+    "sectionKey": "ageing",
+    "label": "Raw pu’er with age",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "tie-bing"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Why dense pressing is thought to slow ageing",
-    "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p15",
-      "ma-storage-2026"
-    ],
+    "scope": "Raw pu'er past its first years",
+    "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why dense pressing is thought to slow ageing",
-        "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4A39D5BC5384A421A931EFED",
-          "EVIDENCE-6D1DF22134851F0F4B4610B5",
-          "EVIDENCE-FF3428D51D2CD428E6EE10F4"
-        ]
+        "scope": "Raw pu'er past its first years",
+        "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-bing:definition",
-    "pageId": "tie-bing",
-    "sectionKey": "definition",
-    "label": "What an iron cake is",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "sheng:ageing-tcm",
+    "pageId": "sheng",
+    "sectionKey": "ageing-tcm",
+    "label": "Cold when young, warm when old",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "tie-bing"
+      "type": "Sheng"
     },
-    "terms": [
-      {
-        "original": "铁饼",
-        "pinyin": "tie bing",
-        "gloss": "iron cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "The pressed form, any pu'er",
-    "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
+    "terms": [],
+    "rev": 2,
+    "scope": "From cold to warm",
+    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer"
+      "global-tea-hut-2017-05-p17"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The pressed form, any pu'er",
-        "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "scope": "From cold to warm",
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
-          "EVIDENCE-CA819F634987DE17FAF9E5BB",
-          "EVIDENCE-A8805820234DDC23BF931601"
+          "EVIDENCE-61BD2B0BE08E147F8A59453B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "From cold to warm",
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-61BD2B0BE08E147F8A59453B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-bing:making",
-    "pageId": "tie-bing",
-    "sectionKey": "making",
-    "label": "Metal in place of cloth",
-    "axis": "grade",
+    "claimId": "sheng:aging",
+    "pageId": "sheng",
+    "sectionKey": "aging",
+    "label": "Change through storage",
+    "axis": "process",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "tie-bing"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Pressing method compared with stone and cloth",
-    "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
+    "scope": "Sheng Pu’er",
+    "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer"
+      "marshaln-young-puer-2013"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Pressing method compared with stone and cloth",
-        "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "scope": "Sheng Pu’er",
+        "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
         "evidenceIds": [
-          "EVIDENCE-97E21FEB31C9C0804205F797",
-          "EVIDENCE-D93A29517DE970BAA05EE450"
+          "EVIDENCE-E31C7DFEB22516770374C078"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-bing:notice",
-    "pageId": "tie-bing",
-    "sectionKey": "notice",
+    "claimId": "sheng:brewing",
+    "pageId": "sheng",
+    "sectionKey": "brewing",
+    "label": "Brewing raw pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:brewing-pressed",
+    "pageId": "sheng",
+    "sectionKey": "brewing-pressed",
+    "label": "Breaking a pressed cake",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:common-impressions",
+    "pageId": "sheng",
+    "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "tie-bing"
+      "type": "Sheng"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "回甘",
+        "pinyin": "huí gān",
+        "gloss": "returning sweetness"
+      }
+    ],
     "rev": 1,
-    "scope": "Physical and sensory notes, raw iron cakes",
-    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
+    "scope": "Raw pu'er in general",
+    "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Physical and sensory notes, raw iron cakes",
-        "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "scope": "Raw pu'er in general",
+        "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:clone-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "clone-why",
-    "label": "Why every bush is a cutting",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "sheng:common-impressions-mind",
+    "pageId": "sheng",
+    "sectionKey": "common-impressions-mind",
+    "label": "Three mouths",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Genome structure and clonal propagation",
-    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
+    "scope": "Three mouths",
+    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
     "sourceIds": [
-      "zhang-tieguanyin-genome-2021"
+      "global-tea-hut-2021-07-p27"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Genome structure and clonal propagation",
-        "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the 2021 genome paper",
+        "scope": "Three mouths",
+        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
-          "EVIDENCE-8DA9497B5D876813D2D37924",
-          "EVIDENCE-DEE4FB03FACF4DE0895D1664",
-          "EVIDENCE-C2D4F2EFEAF05E1B35EC2FDB"
+          "EVIDENCE-337B85578E607A076DBCB744"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:definition",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "definition",
-    "label": "The bush behind the name",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "sheng:history",
+    "pageId": "sheng",
+    "sectionKey": "history",
+    "label": "How the trade grew",
+    "axis": "process",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "iron Guanyin, the bodhisattva of mercy"
-      },
-      {
-        "original": "红心歪尾桃",
-        "pinyin": "hong xin wai wei tao",
-        "gloss": "red heart, crooked tail peach, a growers' nickname"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar, its home and its habit",
-    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar, its home and its habit",
-        "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: BMC Genomics 2019 gives habit and home; nickname quoted from encyclopedia; both opened",
-        "evidenceIds": [
-          "EVIDENCE-76EFFC1A9036BA0F8E608B01",
-          "EVIDENCE-B26EF303CBCCAAC8A53E388C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:lookalikes",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "lookalikes",
-    "label": "Its stand-ins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Substitution among Anxi cultivars",
-    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
+    "scope": "Raw pu'er in general",
+    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Substitution among Anxi cultivars",
-        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-41B8E32BD223D28BAF56396B"
-        ]
+        "scope": "Raw pu'er in general",
+        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:notice",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "sheng:history-modern",
+    "pageId": "sheng",
+    "sectionKey": "history-modern",
+    "label": "Collectors and mountains",
+    "axis": "process",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "type": "Sheng"
     },
     "terms": [
       {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
       }
     ],
     "rev": 1,
-    "scope": "Commonly noticed traits of the cultivar and its tea",
-    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+    "scope": "Raw pu'er in general",
+    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:identity",
+    "pageId": "sheng",
+    "sectionKey": "identity",
+    "label": "What sheng means",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23"
+      "teaguardian-raw-cooked-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Commonly noticed traits of the cultivar and its tea",
-        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
+        "scope": "Sheng Pu’er",
+        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
         "evidenceIds": [
-          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
+          "EVIDENCE-3BB473838666F92132E285E0"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:origin",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "origin",
-    "label": "Two first bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "sheng:making",
+    "pageId": "sheng",
+    "sectionKey": "making",
+    "label": "How raw pu’er is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "type": "Sheng"
     },
     "terms": [
       {
-        "original": "魏说",
-        "pinyin": "Wei shuo",
-        "gloss": "the Wei account"
+        "original": "杀青",
+        "pinyin": "shā qīng",
+        "gloss": "kill-green"
       },
       {
-        "original": "王说",
-        "pinyin": "Wang shuo",
-        "gloss": "the Wang account"
+        "original": "晒青",
+        "pinyin": "shài qīng",
+        "gloss": "sun-drying"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "máo chá",
+        "gloss": "rough tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:notice-aged",
+    "pageId": "sheng",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged raw pu’er",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "樟香",
+        "pinyin": "zhāng xiāng",
+        "gloss": "camphor aroma"
       }
     ],
     "rev": 1,
-    "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+    "scope": "Aged raw pu'er",
+    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aged raw pu'er",
+        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:pressing",
+    "pageId": "sheng",
+    "sectionKey": "pressing",
+    "label": "Pressing",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuó chá",
+        "gloss": "tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu'er in general",
+    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:processing",
+    "pageId": "sheng",
+    "sectionKey": "processing",
+    "label": "From maocha to finished tea",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019"
+      "teaguardian-raw-cooked-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The two claimed mother bushes",
-        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends read in the 2018 article; the two original plants are described in the 2019 study",
+        "scope": "Sheng Pu’er",
+        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
         "evidenceIds": [
-          "EVIDENCE-68C24A0341B44B34BEFC643B",
-          "EVIDENCE-1F3D8228976EFB41837F95E6"
+          "EVIDENCE-6761D903E45891EFCB26F71D"
         ]
       }
     ],

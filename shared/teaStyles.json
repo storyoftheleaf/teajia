@@ -1,5 +1,14 @@
 [
   {
+    "id": "aged-oolong",
+    "parent": "oolong",
+    "word": "Aged oolong",
+    "names": [
+      "Aged oolong"
+    ],
+    "nativeName": "老乌龙"
+  },
+  {
     "id": "anhua-dark",
     "parent": "dark",
     "word": "Anhua dark tea",
@@ -7,6 +16,24 @@
       "Anhua dark tea"
     ],
     "nativeName": "安化黑茶"
+  },
+  {
+    "id": "bai-hao-yin-zhen",
+    "parent": "white",
+    "word": "Silver Needle",
+    "names": [
+      "Silver Needle"
+    ],
+    "nativeName": "白毫银针"
+  },
+  {
+    "id": "bai-mu-dan",
+    "parent": "white",
+    "word": "White Peony",
+    "names": [
+      "White Peony"
+    ],
+    "nativeName": "白牡丹"
   },
   {
     "id": "bi-luo-chun",
@@ -69,6 +96,33 @@
     "nativeName": "佳葉龍茶"
   },
   {
+    "id": "ginseng-oolong",
+    "parent": "oolong",
+    "word": "Ginseng oolong",
+    "names": [
+      "Ginseng oolong"
+    ],
+    "nativeName": "人参乌龙"
+  },
+  {
+    "id": "huangshan-maofeng",
+    "parent": "green",
+    "word": "Huangshan Maofeng",
+    "names": [
+      "Huangshan Maofeng"
+    ],
+    "nativeName": "黄山毛峰"
+  },
+  {
+    "id": "huoshan-huangya",
+    "parent": "yellow",
+    "word": "Huoshan Huangya",
+    "names": [
+      "Huoshan Huangya"
+    ],
+    "nativeName": "霍山黄芽"
+  },
+  {
     "id": "jin-jun-mei",
     "parent": "red",
     "word": "Jin Jun Mei",
@@ -76,6 +130,15 @@
       "Jin Jun Mei"
     ],
     "nativeName": "金骏眉"
+  },
+  {
+    "id": "junshan-yinzhen",
+    "parent": "yellow",
+    "word": "Junshan Yinzhen",
+    "names": [
+      "Junshan Yinzhen"
+    ],
+    "nativeName": "君山银针"
   },
   {
     "id": "keemun",
@@ -129,6 +192,25 @@
     "nativeName": "龙井"
   },
   {
+    "id": "luan-guapian",
+    "parent": "green",
+    "word": "Lu'an Guapian",
+    "names": [
+      "Lu'an Guapian",
+      "Melon Seed"
+    ],
+    "nativeName": "六安瓜片"
+  },
+  {
+    "id": "mengding-huangya",
+    "parent": "yellow",
+    "word": "Mengding Huangya",
+    "names": [
+      "Mengding Huangya"
+    ],
+    "nativeName": "蒙顶黄芽"
+  },
+  {
     "id": "oriental-beauty",
     "parent": "oolong",
     "word": "Oriental Beauty",
@@ -136,6 +218,15 @@
       "Oriental Beauty"
     ],
     "nativeName": "东方美人"
+  },
+  {
+    "id": "qing-zhuan",
+    "parent": "dark",
+    "word": "Qing zhuan, Hubei green brick",
+    "names": [
+      "Qing zhuan, Hubei green brick"
+    ],
+    "nativeName": "青砖茶"
   },
   {
     "id": "ruicaokui",
@@ -179,6 +270,15 @@
     "nativeName": "熟普洱"
   },
   {
+    "id": "shou-mei",
+    "parent": "white",
+    "word": "Shou Mei",
+    "names": [
+      "Shou Mei"
+    ],
+    "nativeName": "寿眉"
+  },
+  {
     "id": "sichuan-dark",
     "parent": "dark",
     "word": "Sichuan border tea",
@@ -186,6 +286,15 @@
       "Sichuan border tea"
     ],
     "nativeName": "南路边茶"
+  },
+  {
+    "id": "taiping-houkui",
+    "parent": "green",
+    "word": "Taiping Houkui",
+    "names": [
+      "Taiping Houkui"
+    ],
+    "nativeName": "太平猴魁"
   },
   {
     "id": "taiwan-oolong",
@@ -226,6 +335,15 @@
       "Wenshan Baozhong"
     ],
     "nativeName": "文山包种"
+  },
+  {
+    "id": "xinyang-maojian",
+    "parent": "green",
+    "word": "Xinyang Maojian",
+    "names": [
+      "Xinyang Maojian"
+    ],
+    "nativeName": "信阳毛尖"
   },
   {
     "id": "yancha",

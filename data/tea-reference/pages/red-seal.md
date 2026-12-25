@@ -6,21 +6,26 @@ label: Red Seal
 native_name: 紅印
 parent: sheng
 class: sheng
-visibility: draft
+leaf: sheng
+visibility: public
+source_ids:
+  - global-tea-hut-2014-09-p29
+  - global-tea-hut-2018-12-p43
+  - wikipedia-zh-yinji
 ---
 
 ## What Red Seal means {#definition}
 
-Red Seal is a name from the early state era of raw pu’er, tied to the cakes the state tea company sold in the 1950s under its Zhong Cha mark. It is better read as a famous old label than as a grade of leaf. Cakes from that period are now rare, and the name carries a great deal of weight with collectors.
+Red Seal, also called Red Mark, is the name for an early round cake of raw pu'er sold by the state tea company. It comes from the wrapper, which is printed entirely in red, down to the character for tea at the centre of the ring. [cite:global-tea-hut-2018-12-p43] [cite:wikipedia-zh-yinji] The name began as shorthand in the tea market and said nothing about which unit had made the tea. [cite:global-tea-hut-2018-12-p43] It is a collectors' name for a wrapper and its cakes, and it is not a grade of leaf.
 
-## Where the name comes from {#original-era}
+## Which years {#original-era}
 
-The original Red Seal cakes belong to what the trade often calls the masterpiece era, the 1950s and 1960s, when pu’er was made in state factories and sold by the China National Tea Corporation. The company’s Zhong Cha trademark was registered in 1951, and its wrappers carried the ring of red characters that gives the mark its look. Red Seal sits beside Blue Seal and Yellow Seal as one of the colour-named cakes of that time. Which factory made which cake, and the exact years, are argued over even among specialists, so this page does not name them.
+Writers do not agree on the dates. One line, resting on the memoirs of a founder of the Fohai factory, later Menghai Tea Factory, begins the cakes in the early 1940s. Another points out that the company name on the wrapper was used only from 1950, and puts them all in the 1950s. Chen Zhitong, who sets out both, places the last of them no later than 1958. [cite:global-tea-hut-2018-12-p43] Collectors file Red Seal in what they call the Masterpiece Era, the 1950s and 1960s, before the cakes known as Seven Sons. [cite:global-tea-hut-2014-09-p29]
 
-## Most Red Seal today is not the original {#name-today}
+## Why the printing helps to date a cake {#wrapper-why}
 
-The name outlived the cakes it first described. Zhong Cha wrappers and layouts were reused for decades, and the company licensed its brand to other makers in the late 1990s and early 2000s, a period when counterfeit and poor Zhong Cha tea was widely reported. Cakes called Red Seal or Red Mark are still made and sold today, including new pressings from modern factories. These are tea sold under the old name. They are not the 1950s cakes, and the name alone does not tell you their age, leaf or maker.
+The wrappers were printed by hand from carved wooden blocks, in red ink on handmade cotton or long fibre paper. A carved edge wears. The more sheets a block had printed, the more the ink feathered around the strokes, and after a time the block had to be trimmed, which left the characters thinner. So collectors sort the cakes by stroke width: the broader the red characters, the earlier the cake. A few carry two more characters below the ring, Grade A. Chen Zhitong finds those blended with more buds than the ordinary Red Seal. [cite:global-tea-hut-2018-12-p43] These are readings of surviving wrappers and cakes, and no factory record is offered to confirm them.
 
-## Reading the name on a tea {#reading-the-name}
+## Red Seal on a label {#reading-the-name}
 
-A wrapper that says Red Seal does not date the tea, because the Zhong Cha wrapper often carries no year. Real age and origin come from a documented chain of storage and sale, not from the words on the label. A tea sold today as Red Seal should be taken as using the name unless its seller can show it is a 1950s cake, and that kind of proof is rare and costly. The name says nothing, by itself, about where the leaf grew.
+Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. [cite:wikipedia-zh-yinji] The originals are scarce. [cite:global-tea-hut-2018-12-p43] The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.

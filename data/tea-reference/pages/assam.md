@@ -5,7 +5,6 @@ kind: cultivar
 label: Assam
 native_name: 阿萨姆
 parent: none
-grows_in: yuchi
 leaf: red-dark
 visibility: public
 source_ids:

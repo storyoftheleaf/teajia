@@ -44,6 +44,50 @@
     ]
   },
   {
+    "id": "aged-oolong:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Old oolong covers two quite different things: tea laid down with care for decades, and tea that was simply forgotten in a cupboard. A thorough first roast leaves only about 2% water in the leaf, against 5% or more in a green, lightly roasted one, and that dryness is what lets the leaf change slowly and evenly. Traders may call an oolong aged after six years, while some drinkers keep the word for tea of about thirty."
+      }
+    ]
+  },
+  {
+    "id": "aged-oolong:re-roast",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People who age oolong divide on one point. Many roast the tea again every so often to drive out the moisture it has taken in, some every few years and some several times a year. Others never do. They find that repeated roasts, often by different hands, leave old tea tasting more of roast than of age."
+      }
+    ]
+  },
+  {
+    "id": "aged-oolong:smell-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 2011 chemists compared the scent compounds of fresh and old oolong. Long chain alcohols and acids seemed to break apart, while shorter acids, their amides and many compounds containing nitrogen appeared. Four of these turned up in every one of five old oolongs, among them N-ethylsuccinimide and two pyrroles, and the five teas shared one overall pattern. Oolong stored for more than ten years without drying did not match it, and neither did tea given a short, cooler bake. So this scent belongs to old oolong that was dried again as it aged. Years alone did not produce it."
+      }
+    ]
+  },
+  {
+    "id": "aged-oolong:taste-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A 2021 study compared Shui Xian oolongs from one garden, stored for 1, 3, 7, 14 and 25 years and never baked again. Most of the simple catechins, the flavonols and the amino acids declined, while most organic and fatty acids rose. The gallated catechins, gallic acid and caffeine barely moved. The authors single out about seven years as a turning point and say that keeping a tea longer does not go on improving it for ever. A 2026 review of aged teas, heavily baked oolong among them, comes to much the same view: flavour does not climb in a straight line with the years, but has a window."
+      }
+    ]
+  },
+  {
     "id": "ailao-mountain:forest-why",
     "public": true,
     "withdrawn": false,
@@ -386,6 +430,61 @@
     ]
   },
   {
+    "id": "anji-bai-cha:albino-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In the cold the young leaf cannot finish building its chloroplasts, the green bodies that carry chlorophyll. A 2011 study looked inside the cells at the white stage. The etioplast, the pale forerunner, had stalled on its way to becoming a chloroplast, and the stacked membranes where most chlorophyll sits were damaged. Enzymes that break down protein grew more active, which the authors suggest may be why free amino acids pile up. Warmth lets the chloroplasts recover and the green returns, and a 2017 study found free amino acids, theanine among them, falling as it did."
+      }
+    ]
+  },
+  {
+    "id": "anji-bai-cha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family."
+      }
+    ]
+  },
+  {
+    "id": "anji-bai-cha:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour."
+      }
+    ]
+  },
+  {
+    "id": "anji-bai-cha:origin-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement."
+      }
+    ]
+  },
+  {
+    "id": "anji-bai-cha:season",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring."
+      }
+    ]
+  },
+  {
     "id": "anxi:history",
     "public": true,
     "withdrawn": false,
@@ -606,6 +705,72 @@
     ]
   },
   {
+    "id": "bai-hao-yin-zhen:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Silver Needle is white tea made only from the unopened leaf bud. The Chinese name, bai hao yin zhen, means white down silver needle, and it describes a straight, pointed bud under a coat of pale hairs. The classic bud comes from the large white bushes of Fujian, the Da Bai family, chiefly in Fuding and Zhenghe, though Yunnan and other places now pick white tea the same way. A downy, needle shaped bud is not enough on its own: most lookalikes are green teas, and Junshan Yinzhen, which shares the words silver needle, is a yellow tea."
+      }
+    ]
+  },
+  {
+    "id": "bai-hao-yin-zhen:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today."
+      }
+    ]
+  },
+  {
+    "id": "bai-hao-yin-zhen:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Silver Needle people often notice a pale yellow liquor with fine white hairs catching the light, a slightly silky feel, a smell of fresh cut hay, and a sweet, delicate, faintly green taste."
+      }
+    ]
+  },
+  {
+    "id": "bai-hao-yin-zhen:picking",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them."
+      }
+    ]
+  },
+  {
+    "id": "bai-hao-yin-zhen:quiet-cup-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A bud is the richest part of the shoot. When researchers in 2026 made white tea from four Fujian bushes at three pickings, the single buds had the most amino acids and catechins, and tasters found them the sweetest and most savoury. The liquor tells another story. A 2018 study compared Fuding Silver Needle, White Peony and Shou Mei by what reached the water, and the two leafier teas gave up more of the main compounds than the needle did. Its authors suggest harvest time, processing or leaf shape as the cause and do not separate them. A closed, unbroken bud under a coat of hair is a harder thing for water to enter than an open leaf, which may be part of the answer. So the softness of a needle need not mean there is little in it."
+      }
+    ]
+  },
+  {
+    "id": "bai-hao-yin-zhen:two-styles",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Fuding needles are generally lighter, in color and in the cup. Zhenghe needles tend to be darker and fuller, because the softened buds are often left piled for longer before drying, and the Zhenghe bud can take that longer rest without spoiling. The difference lies in both the bush and the maker's hand, so a Zhenghe needle that was piled only briefly can sit close to a Fuding one."
+      }
+    ]
+  },
+  {
     "id": "bai-ji-guan:cup-why",
     "public": true,
     "withdrawn": false,
@@ -679,6 +844,61 @@
       {
         "rev": 1,
         "text": "The yellow is not ill health or autumn. It is how this bush reacts to light. In strong light its new leaves make little chlorophyll, and their chloroplasts, the small bodies that do photosynthesis, do not form properly. For a study published in 2016, researchers covered half of a leaf with foil. Within 3 to 6 days the covered half had turned green, its chlorophyll reading had risen about sixfold and its chloroplasts looked normal, while the uncovered half stayed yellow. They proposed that bright light holds back a small protein that steadies photosystem II, the first stage of light capture. The trait passes to the next generation: grown side by side, some of the bush's seedlings come up yellow and others green."
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan:ageing-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A 2026 study lined up Zhenghe White Peony of six ages, from new to 12 years old, all from one maker. The new tea was savoury, floral and fruity. Between four and eight years the flowers grew milder and herbal, aged scents began to show. The liquor kept deepening toward reddish brown. Behind this, the aldehydes that smell green and grassy dropped sharply, while compounds with woody and roasted notes built up. Catechins and total polyphenols fell overall, which fits a softer, less gripping cup. One flavonoid, astilbin, was about 129 times as abundant at 12 years as in the new tea. Age here is a trade of one set of qualities for another."
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "White Peony, bai mu dan, is white tea picked as a bud together with the one or two young leaves below it. Dried whole, the grey green leaves fold around a silvery bud, and that flower-like look is the usual reason given for the name; no peony goes into the tea. The classic bushes are Fuding Da Bai in the east of Fujian and Zhenghe Da Bai in the north, and each gives its own style. In the cup White Peony sits between Silver Needle and the leafier Shou Mei."
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan:leaf-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Every leaf below the bud changes the mix. In a 2026 study the same four Fujian bushes were picked three ways: as single buds, as a bud with one or two leaves, which is the White Peony pick, and as a bud with three or four. As the pick grew older, amino acids and catechins fell while flavonol glycosides and gallic acid rose, so tasters met more grip and less sweetness, and the scent moved from floral toward herbal. The bush mattered as well. The two Fuding bushes leaned floral and fruity, while Zhenghe Da Bai and Fu'an Da Bai leaned herbal and aged. White Peony is the middle of that slope, with some of the bud's sweetness and some of the leaf's grip."
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The shoots wither for one to three days, depending on the weather and the style the maker wants. Some makers then pile the softened leaf for half an hour to three hours, a step that the plainest accounts of white tea leave out, before baking it dry. The leaf is handled lightly from start to finish, because broken cells speed up oxidation and take the tea in another direction. The risk is the weather: a sudden rainstorm in the middle of a long wither can ruin a batch."
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In White Peony people often notice a mild floral scent, a very pale green to golden liquor, a fruity taste, and more body than Silver Needle without the strength of Shou Mei."
       }
     ]
   },
@@ -1589,6 +1809,77 @@
       {
         "rev": 1,
         "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else."
+      }
+    ]
+  },
+  {
+    "id": "china-national-tea-corporation:many-factories",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea."
+      },
+      {
+        "rev": 2,
+        "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake."
+      }
+    ]
+  },
+  {
+    "id": "china-national-tea-corporation:seal-names-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence."
+      }
+    ]
+  },
+  {
+    "id": "china-national-tea-corporation:today",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled."
+      },
+      {
+        "rev": 2,
+        "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories."
+      }
+    ]
+  },
+  {
+    "id": "china-national-tea-corporation:what-it-is",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "China National Tea Corporation, known in pu’er circles as Zhong Cha, CNNP or China Tea, began in 1949 as the state’s national tea trading company, set up soon after the People’s Republic was founded. It organised tea production, export and sales across the country, and in Yunnan it stood above the big state factories. The name has changed with the state’s trade bodies over the years, and the sources do not agree on every step, so this page does not try to give one clean chain of names."
+      },
+      {
+        "rev": 2,
+        "text": "China National Tea Corporation is the state tea company founded in 1949, soon after the People's Republic. Its Yunnan branch was set up to steady and control the province's tea, and the state factories pressed cakes under its mark. Until 1985 growing, making and selling all ran on a yearly schedule set by the corporation, which divided Yunnan's pressed tea three ways: for the border regions, for the rest of China and for export."
+      }
+    ]
+  },
+  {
+    "id": "china-national-tea-corporation:zhong-cha-mark",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The Zhong Cha trademark is a green character for tea, cha, ringed by eight red characters for zhong, which is why the trade also calls it the “eight zhong” mark. It dates from the early 1950s. Sources give 1951 for the trademark and 1952 for the finished look of the logo, so the exact year is not settled. It is one of the oldest tea marks in China and is the sign most people mean when they say a pu’er is “Zhong Cha”."
+      },
+      {
+        "rev": 2,
+        "text": "The mark is a green character for tea inside a ring of eight red characters for zhong, the first half of the Chinese name for China. The picture is of Chinese tea going out in all eight directions. It has been in use since the early 1950s, which makes it one of the oldest trademarks of the People's Republic, and it sits at the centre of the wrappers of the state era."
       }
     ]
   },
@@ -2633,6 +2924,50 @@
     ]
   },
   {
+    "id": "fu-brick:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea."
+      }
+    ]
+  },
+  {
+    "id": "fu-brick:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood."
+      }
+    ]
+  },
+  {
+    "id": "fu-brick:raw-leaf-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf."
+      }
+    ]
+  },
+  {
+    "id": "fu-brick:where-made",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask."
+      }
+    ]
+  },
+  {
     "id": "fuding-da-bai:da-hao",
     "public": true,
     "withdrawn": false,
@@ -2868,6 +3203,10 @@
       {
         "rev": 1,
         "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup."
+      },
+      {
+        "rev": 2,
+        "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. The national standard also uses Gong Mei for leaf from bushes grown from seed, whatever its size. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup."
       }
     ]
   },
@@ -3111,6 +3450,50 @@
     ]
   },
   {
+    "id": "ginseng-oolong:coating",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions."
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath."
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong:ginseng-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used."
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong:sweetness-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants."
+      }
+    ]
+  },
+  {
     "id": "golden-flower:chemistry-why",
     "public": true,
     "withdrawn": false,
@@ -3261,6 +3644,10 @@
       {
         "rev": 1,
         "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip."
+      },
+      {
+        "rev": 2,
+        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip."
       }
     ]
   },
@@ -3430,6 +3817,39 @@
       {
         "rev": 1,
         "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight."
+      }
+    ]
+  },
+  {
+    "id": "gu-hua-cha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Gu hua, grain flower, is the Yunnan name for the autumn picking of pu'er leaf. It names a season and nothing else. A gu hua tea can come from any mountain, from old trees or from garden bushes, and it can be sold loose, pressed raw or made into ripe tea."
+      }
+    ]
+  },
+  {
+    "id": "gu-hua-cha:season-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The clearest difference that has been measured is in the amino acids, which carry much of tea's sweetness and savour. A 2025 analysis of 2,983 Chinese teas of seven types, raw pu'er among them, found the most in spring tea, well above summer and autumn. A second study in 2025 made white tea from two cultivars grown on one Sichuan plantation, in spring and again in autumn. The spring tea had more amino acids and soluble sugar, and the autumn tea more caffeine and polyphenols. Neither study looked at gu hua pu'er by itself, so this is the pattern of the seasons and not a measurement of any autumn cake."
+      }
+    ]
+  },
+  {
+    "id": "gu-hua-cha:seasons",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year."
       }
     ]
   },
@@ -4308,6 +4728,61 @@
     ]
   },
   {
+    "id": "huangshan-maofeng:aroma-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf."
+      }
+    ]
+  },
+  {
+    "id": "huangshan-maofeng:common-impressions",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a clean, fresh smell with a light flowery or nutty side, a clear pale liquor and a sweet, mellow taste that lingers."
+      }
+    ]
+  },
+  {
+    "id": "huangshan-maofeng:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Huangshan Maofeng is a baked green tea from the Yellow Mountain country of southern Anhui. Its name joins the fine down on the young shoot with the point of the leaf, which people also read as a mountain peak. The finished leaf is slender, a little flattened and curved, downy and sharp tipped, made from a spring bud with the young leaf beside it."
+      }
+    ]
+  },
+  {
+    "id": "huangshan-maofeng:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak."
+      }
+    ]
+  },
+  {
+    "id": "huangshan-maofeng:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced."
+      }
+    ]
+  },
+  {
     "id": "huangshan:houkui",
     "public": true,
     "withdrawn": false,
@@ -4374,6 +4849,127 @@
     ]
   },
   {
+    "id": "huoshan-huangya:cousin",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other."
+      }
+    ]
+  },
+  {
+    "id": "huoshan-huangya:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down."
+      }
+    ]
+  },
+  {
+    "id": "huoshan-huangya:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Li Zhao, writing in the Tang, lists the yellow buds of Huoshan among the noted tribute teas, and a Ming book of plants praises them again. Those are records of a name. Yellow in an old tea name may describe pale shoots, and neither mention tells us that the leaf was smothered to yellow it, the step that makes the tea a yellow tea today."
+      }
+    ]
+  },
+  {
+    "id": "huoshan-huangya:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow."
+      }
+    ]
+  },
+  {
+    "id": "huoshan-huangya:yellowing-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jasmine is a southern plant, believed to have reached China by way of India. A sixteenth century Ming tea manual lists it among the flowers to layer with tea, starting from three parts tea to one of blossom, picked before fully open. Jasmine tea became widespread only under the Qing, and Fuzhou grew into its great centre. The city's jasmine and tea system was named a Globally Important Agricultural Heritage System in 2014. Its scenting craft is part of the Chinese tea making traditions that UNESCO listed in 2022."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:night-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A jasmine flower opens once, usually between 6 and 8 in the evening, and lasts less than a day. Pickers gather closed buds in daylight and judge which will open that same night. A bud that has opened already is no use, and neither is one that never opens. A 2017 study in Fujian's most planted jasmine shows why. Closed buds gave off very little. As the petals began to move, linalool, a fresh floral compound also found in tea, jumped more than tenfold. Then, with the flower open, alpha farnesene and benzyl acetate reached their height, and by the time the petals faded all three had dropped. The scent is made as the flower opens and is not stored in the bud, so the tea has to be waiting when it happens."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:rounds",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Spring tea waits for the summer flowers. Leaf and blossom are laid together for about 12 hours, the spent flowers are sifted out, and the leaf is dried again before the next round with fresh flowers. A last, lighter round of 4 to 6 hours, called tihua, is left undried. A 2023 study in Fuzhou found the scent grew fresher, stronger, purer and longer lasting with each round. The biggest gain came in the first two, with smaller gains in the third and fourth, and tihua did most for freshness."
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea:two-homes",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Fuzhou lies in a river basin ringed by mountains, with jasmine planted near the rivers and tea on the slopes above. Most jasmine tea is now made farther southwest, in Hengzhou in Guangxi, which Chinese Wikipedia credits with about 80 percent of China's output. Hengzhou grows the flowers on a large scale and also scents tea brought in from other regions, so the garden that grew the leaf and the town that scented it can be far apart."
+      }
+    ]
+  },
+  {
     "id": "jiangcheng:beside-yiwu",
     "public": true,
     "withdrawn": false,
@@ -4414,6 +5010,61 @@
       {
         "rev": 1,
         "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county."
+      }
+    ]
+  },
+  {
+    "id": "jianyang:hares-fur-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice."
+      }
+    ]
+  },
+  {
+    "id": "jianyang:jian-ware",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay."
+      }
+    ]
+  },
+  {
+    "id": "jianyang:shui-xian-home",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. "
+      }
+    ]
+  },
+  {
+    "id": "jianyang:where-it-is",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jianyang is a district of Nanping in northern Fujian, at the southern foot of the Wuyi Mountains. It was founded as a county in 205 and is counted among the earliest in the province. Wuyi's rock tea country lies to the north and Zhenghe to the east, so it is easy to pass over on the way to either. Its own claims are a tea bush, a white tea and a black bowl."
+      }
+    ]
+  },
+  {
+    "id": "jianyang:zhangdun-gong-mei",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Zhangdun is a town in Jianyang whose white tea is counted among the district's known products. It is tied above all to Gong Mei made from Cai Cha, the old mixed bushes grown from seed, where Fuding and Zhenghe lean on their big-budded cultivars. Gong Mei itself is a picking grade, so the name alone does not mean the leaf came from Jianyang."
       }
     ]
   },
@@ -4583,6 +5234,61 @@
     ]
   },
   {
+    "id": "jinggu:aroma-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and from Fujian. Its trained panel found the Jinggu teas fruitier and sweeter. The chemists picked out ten compounds that carried the smell, then added single compounds back to the tea to see which ones people could notice. Two led. Linalool, which smells of citrus and lily of the valley, drove the fruit. Benzeneacetaldehyde, which smells of honey, drove the sweetness. The balance between alcohols like the first and aldehydes like the second is what the authors think sets one white tea's scent apart from another. It is a finding about the teas they sampled, not a promise about every tea from the county."
+      }
+    ]
+  },
+  {
+    "id": "jinggu:kuzhushan",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone."
+      }
+    ]
+  },
+  {
+    "id": "jinggu:soil-mark",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste."
+      }
+    ]
+  },
+  {
+    "id": "jinggu:where-it-is",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jinggu is a county of Pu'er City in southern Yunnan. It lies in the basin of the Weiyuan River, which feeds the Lancang, the upper Mekong, and it takes in the south western end of the Wuliang range. The tea counties of Lincang are across the Lancang to the west. The county is large, more than 7,500 square kilometres, so a village or a mountain inside it says much more than Jinggu alone."
+      }
+    ]
+  },
+  {
+    "id": "jinggu:yang-ta-white",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which."
+      }
+    ]
+  },
+  {
     "id": "jingmai:common-impressions",
     "public": true,
     "withdrawn": false,
@@ -4748,6 +5454,72 @@
     ]
   },
   {
+    "id": "junshan-yinzhen:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds."
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far."
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards."
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen:picking",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds."
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen:tribute-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021."
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen:yellow-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share."
+      }
+    ]
+  },
+  {
     "id": "kang-brick:definition",
     "public": true,
     "withdrawn": false,
@@ -4876,6 +5648,61 @@
       {
         "rev": 1,
         "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres."
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory:maker-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared."
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory:piling-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place."
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory:reading-the-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The brick tied to this factory is 7581, a ripe brick. In the four digit marks the final 1 stands for Kunming. The number outlived the works: small workshops went on pressing bricks called 7581 after the factory closed, so the number alone does not place a brick in the old factory."
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory:ripe-pu-er",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks."
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory:who-first",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped."
       }
     ]
   },
@@ -5630,6 +6457,83 @@
     ]
   },
   {
+    "id": "luan-guapian:bushes",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:common-impressions",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:picking",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea."
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian:roast-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire."
+      }
+    ]
+  },
+  {
     "id": "lugu:dong-ding-and-dalunshan",
     "public": true,
     "withdrawn": false,
@@ -6118,6 +7022,61 @@
     ]
   },
   {
+    "id": "mengding-huangya:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Mengding Huangya is a yellow tea made from single buds, from Meng Mountain at Ya'an in Sichuan. The name means the yellow buds of Mengding, the mountain's top. The dry tea is flat and even, with plenty of down and a tender yellow colour. It belongs with Junshan Yinzhen and Huoshan Huangya among the bud yellow teas."
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province."
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work."
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn."
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya:sweetness-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently."
+      }
+    ]
+  },
+  {
     "id": "mengding-mountain-ya-an:cloud-why",
     "public": true,
     "withdrawn": false,
@@ -6303,6 +7262,61 @@
       {
         "rev": 2,
         "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains."
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory:maker-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. War stopped production in 1942. It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming."
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory:piling-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Wet piling is a fermentation, so the weather around the heap is part of the recipe. The method Yunnan's factories learned in Guangdong did not carry over unchanged: temperature and moisture were different, and they reached a good result by trial and error. Ho King Shing, a Hong Kong merchant who has handled pu'er for decades, puts Menghai's later strength in ripe tea down to where the factory stands. Xishuangbanna is subtropical, warm and damp enough for a pile to work well. He offers this as a guess, and it has not been measured, but it fits what makers say about piling: the same leaf and the same steps can give a different tea in another town."
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory:reading-the-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Menghai is both a county and this factory. A tea from Menghai County may come from any of a great many makers. A tea from the factory carries its brand or one of its recipe numbers, and the leaf is usually a blend. A four digit number ending in 2 is the factory's code, but other makers have copied the old recipes, number and all, so the digits alone do not prove who pressed the cake."
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory:ripe-pu-er",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Menghai was working on ripe tea before anyone went to Guangdong. The Chinese encyclopedia dates its tests from 1964. A former plant manager spoke of trials from 1969, meant for Tibet and given up when the tea did not come right. The method that lasted was wet piling, which Yunnan's state factories learned in Guangdong, by the usual account in 1973. Menghai used it to improve the process it already had and did not copy it whole. By 1975 its standard recipes were set, 7572 among them."
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory:state-era",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own."
       }
     ]
   },
@@ -6556,6 +7570,50 @@
       {
         "rev": 1,
         "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste."
+      }
+    ]
+  },
+  {
+    "id": "mingjian-township-nantou:songbai-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress."
+      }
+    ]
+  },
+  {
+    "id": "mingjian-township-nantou:summer-leaf-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf."
+      }
+    ]
+  },
+  {
+    "id": "mingjian-township-nantou:where-it-is",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Mingjian is a township in the west of Nantou County, on the north bank of the Zhuoshui River. Its western edge is the scarp of the Bagua tableland, looking down on the plain of Changhua. The name to know inside it is Songboling, pine and cypress ridge, which often stands for the township's tea. It is low country, and tea is the main crop of its dry fields."
+      }
+    ]
+  },
+  {
+    "id": "mingjian-township-nantou:working-tea-country",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Low, sunny ground lets the bushes flush often, up to six times a year. As high mountain oolong took the top of the market, Mingjian prospered by growing at scale, for lower-priced export and for bottled tea. Almost all of the picking is done by machine. Small family makers work here too, and a group of them have turned their gardens organic, so the township name does not fix the quality of a tea."
       }
     ]
   },
@@ -7026,6 +8084,10 @@
       {
         "rev": 1,
         "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged."
+      },
+      {
+        "rev": 2,
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged."
       }
     ]
   },
@@ -7148,6 +8210,50 @@
       {
         "rev": 2,
         "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason."
+      }
+    ]
+  },
+  {
+    "id": "organic:conversion",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries."
+      }
+    ]
+  },
+  {
+    "id": "organic:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees."
+      }
+    ]
+  },
+  {
+    "id": "organic:neighbour-words",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows."
+      }
+    ]
+  },
+  {
+    "id": "organic:testing-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others."
       }
     ]
   },
@@ -8003,6 +9109,94 @@
     ]
   },
   {
+    "id": "qing-zhuan:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu."
+      }
+    ]
+  },
+  {
+    "id": "qing-zhuan:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands."
+      }
+    ]
+  },
+  {
+    "id": "qing-zhuan:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried."
+      }
+    ]
+  },
+  {
+    "id": "qing-zhuan:pile-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A 2023 study sampled a factory pile in Chibi ten times, every other day, and read the DNA of what was living in it. The community shifted from one led by bacteria to one rich in fungi. As the heap warmed, heat loving moulds of the Talaromyces and Rasamsonia kinds appeared, and they grew strongly in the last stage, while Aspergillus was present from start to end. The authors name these moulds, together with Penicillium, as key makers of the tea's character. An earlier study followed the leaf itself through every step of making and found that the pile changes its chemistry more than any other stage."
+      }
+    ]
+  },
+  {
+    "id": "red-seal:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Red Seal, also called Red Mark, is the name for an early round cake of raw pu'er sold by the state tea company. It comes from the wrapper, which is printed entirely in red, down to the character for tea at the centre of the ring. The name began as shorthand in the tea market and said nothing about which unit had made the tea. It is a collectors' name for a wrapper and its cakes, and it is not a grade of leaf."
+      }
+    ]
+  },
+  {
+    "id": "red-seal:original-era",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Writers do not agree on the dates. One line, resting on the memoirs of a founder of the Fohai factory, later Menghai Tea Factory, begins the cakes in the early 1940s. Another points out that the company name on the wrapper was used only from 1950, and puts them all in the 1950s. Chen Zhitong, who sets out both, places the last of them no later than 1958. Collectors file Red Seal in what they call the Masterpiece Era, the 1950s and 1960s, before the cakes known as Seven Sons."
+      }
+    ]
+  },
+  {
+    "id": "red-seal:reading-the-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. The originals are scarce. The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf."
+      }
+    ]
+  },
+  {
+    "id": "red-seal:wrapper-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The wrappers were printed by hand from carved wooden blocks, in red ink on handmade cotton or long fibre paper. A carved edge wears. The more sheets a block had printed, the more the ink feathered around the strokes, and after a time the block had to be trimmed, which left the characters thinner. So collectors sort the cakes by stroke width: the broader the red characters, the earlier the cake. A few carry two more characters below the ring, Grade A. Chen Zhitong finds those blended with more buds than the ordinary Red Seal. These are readings of surviving wrappers and cakes, and no factory record is offered to confirm them."
+      }
+    ]
+  },
+  {
     "id": "red:ageing",
     "public": true,
     "withdrawn": false,
@@ -8703,6 +9897,61 @@
     ]
   },
   {
+    "id": "shou-mei:ageing-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood."
+      }
+    ]
+  },
+  {
+    "id": "shou-mei:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes."
+      }
+    ]
+  },
+  {
+    "id": "shou-mei:gong-mei",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them."
+      }
+    ]
+  },
+  {
+    "id": "shou-mei:leaf-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for."
+      }
+    ]
+  },
+  {
+    "id": "shou-mei:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood."
+      }
+    ]
+  },
+  {
     "id": "shou:age-aged",
     "public": true,
     "withdrawn": false,
@@ -9391,6 +10640,10 @@
       {
         "rev": 1,
         "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf."
+      },
+      {
+        "rev": 2,
+        "text": "Sticky rice on a tea’s name usually means the dried leaf of a southern Yunnan herb has been mixed in, though a ripe pu’er can carry some of the scent with nothing added. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea."
       }
     ]
   },
@@ -9492,6 +10745,72 @@
     ]
   },
   {
+    "id": "taiping-houkui:bush",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The leaf comes from Shidacha, a local Huangshan bush with large leaves, and a finished shoot can run to 15 centimetres. Clones have been picked out of the local population. A 2024 study worked with one of them, Shidacha number 2, using bushes eight years old in 14 places across the district, so that the plant stayed the same while the ground changed. The scent and the scores still differed from place to place."
+      }
+    ]
+  },
+  {
+    "id": "taiping-houkui:common-impressions",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice an orchid-like scent, a fresh, mellow cup with a sweet return and little bitterness, and long, flat shoots that stay whole."
+      }
+    ]
+  },
+  {
+    "id": "taiping-houkui:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Taiping Houkui is a green tea from the old Taiping county, now the Huangshan District of Anhui. Whole shoots are made long, flat and straight, with two leaves lying along the bud. Chinese writers class it as a pointed tea, a leaf that stays straight and tapers at both ends without curling."
+      }
+    ]
+  },
+  {
+    "id": "taiping-houkui:history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The tea is dated to about 1900 and centred on the village of Houkeng, whose name means monkey hollow. A legend says wild bushes grew on cliffs nobody could climb, and hill people trained monkeys to bring the leaf down. What is firmer is the ground: Houkeng, Hougang and Yanjiachun are still named as the heart of the tea."
+      }
+    ]
+  },
+  {
+    "id": "taiping-houkui:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Most green tea that is not all bud gets rolled. Houkui does not. After the leaf is fixed with heat, each shoot is drawn straight by hand, laid out in rows, pressed flat between two screens of mesh or cloth and baked gently until dry. That is why the shoot stays whole and often shows the crossed print of the net. Some is now shaped and pressed by machine."
+      }
+    ]
+  },
+  {
+    "id": "taiping-houkui:orchid-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Houkui is known for a smell like orchid. A 2026 study set it beside two other Anhui greens, Shucheng Xiaolanhua and Lu'an Guapian, and picked out five odorants that separate their floral styles: linalool, geraniol, jasmone, methyl epijasmonate and a lactone. Methyl epijasmonate, a relative of the jasmine scent, is closely tied to an orchid smell, and the authors use it to explain why Houkui smelt the most strongly of orchid of the three. The 2024 study of one Houkui clone found linalool and geraniol still shifting with the plot it grew on, so the place has a hand in it too."
+      }
+    ]
+  },
+  {
     "id": "taiwan-oolong:ageing",
     "public": true,
     "withdrawn": false,
@@ -9499,6 +10818,10 @@
       {
         "rev": 1,
         "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and it is roasted again at low heat from time to time to drive out the moisture it takes in; how often is a matter of the keeper’s judgement. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years."
+      },
+      {
+        "rev": 2,
+        "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and many keepers roast it again at low heat from time to time to drive out the moisture it takes in. Others never do, and rely on keeping it dry. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years."
       }
     ]
   },
@@ -9870,6 +11193,39 @@
       {
         "rev": 1,
         "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description."
+      }
+    ]
+  },
+  {
+    "id": "tian-jian:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Tianjian, heavenly tip, is the highest of the three loose Anhua teas that are lightly pressed into bamboo baskets, above Gongjian and Shengjian. The word tip points to its young leaf. It stays loose enough to pull apart by hand, unlike the bricks and the great rolled logs made in the same county."
+      }
+    ]
+  },
+  {
+    "id": "tian-jian:leaf",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Hunan's dark tea is mostly made from large, grown leaf, the kind that makers elsewhere often sort out as too old. The local makers do not see it that way: to them that leaf is the right size for logs and bricks. Tianjian is the exception, taking the tender end of the picking. Accounts differ on how tender. One calls it all buds, while Anhua's own grading speaks of the most tender grade of raw leaf."
+      }
+    ]
+  },
+  {
+    "id": "tian-jian:piling-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Ripe pu'er lies in its heap for weeks. Tianjian is piled for a day or less, and a 2026 study calls this short stage critical to the tea and hard to keep steady. To see what the microbes do in so little time, the researchers added a bacterium and a yeast to one batch and left another alone. In the batch with the added microbes the pile got going sooner, polyphenols ended a third lower, and theabrownins, the brown pigments of dark tea, came out at more than double. That was an experiment and not the usual practice, but it shows how much of the change, even in a single day, rides on what is living in the heap."
       }
     ]
   },
@@ -10751,6 +12107,10 @@
       {
         "rev": 1,
         "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew."
+      },
+      {
+        "rev": 2,
+        "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. The national standard uses Gong Mei in a second sense, for leaf from bushes grown from seed. A grade name says how the leaf was picked; it says nothing about where it grew."
       }
     ]
   },
@@ -11067,6 +12427,69 @@
     ]
   },
   {
+    "id": "wuzhou-tea-factory:on-a-label",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A tea marked Wuzhou Tea Factory or San He names the maker. It does not name an age, a leaf source or a grade. It tells a buyer the tea was made in a factory, piled under control and aged in the maker's own warehouses, which is a different route from the farmhouse way. How a given cake or basket tastes still depends on its year and on where it was stored, so the maker is where reading a label starts, not where it ends."
+      },
+      {
+        "rev": 2,
+        "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city."
+      }
+    ]
+  },
+  {
+    "id": "wuzhou-tea-factory:piling-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming."
+      }
+    ]
+  },
+  {
+    "id": "wuzhou-tea-factory:piling-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even."
+      }
+    ]
+  },
+  {
+    "id": "wuzhou-tea-factory:state-era",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together."
+      }
+    ]
+  },
+  {
+    "id": "wuzhou-tea-factory:who",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Wuzhou Tea Factory is a state-run Liu Bao factory in the city of Wuzhou, Guangxi, opened in 1953 as a tea works under the national tea company. It has stayed under state or cooperative ownership since, and was reorganised as a company in the 2020s. It is the best known single maker of Liu Bao, and it sells its tea under the San He brand, Three Cranes in English. Its own page covers the factory, not Liu Bao as a whole: farms in Cangwu and other makers in Wuzhou also make Liu Bao."
+      },
+      {
+        "rev": 2,
+        "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area."
+      }
+    ]
+  },
+  {
     "id": "wuzhou:history",
     "public": true,
     "withdrawn": false,
@@ -11122,6 +12545,77 @@
       {
         "rev": 2,
         "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea."
+      }
+    ]
+  },
+  {
+    "id": "xiaguan-tea-factory:house-style-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper."
+      }
+    ]
+  },
+  {
+    "id": "xiaguan-tea-factory:maker-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai."
+      },
+      {
+        "rev": 2,
+        "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed."
+      }
+    ]
+  },
+  {
+    "id": "xiaguan-tea-factory:reading-the-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Xiaguan is a town and a maker. The name on a wrapper says where the tea was pressed and by whom. It does not by itself say where the leaf grew, how old the trees were, or what the recipe is. The factory has pressed raw and ripe tea, tuocha, bricks and cakes, under its own marks and under Zhong Cha, so a line such as a “wild” cake or an aged ripe brick has to be read from its own record. How the Xiaguan “wild” line is defined is not established: sellers use the words wild leaf or ancient wild tree on Xiaguan cakes, but no source read says what leaf stands behind the word. The place where Xiaguan sits, Dali, is covered on its own page."
+      },
+      {
+        "rev": 2,
+        "text": "Xiaguan on a wrapper names a town and a maker. It says where the tea was pressed and by whom, and leaves open where the leaf grew and how old the trees were. The factory has pressed tight tea, tuo, cakes and squares, under its own marks and under Zhong Cha, so each piece has to be read from its own wrapper."
+      }
+    ]
+  },
+  {
+    "id": "xiaguan-tea-factory:ripe-pu-er",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Xiaguan is known for raw pressed tea, but it also makes ripe pu’er. Wet piling reached the factory in the 1970s, the same years Kunming and Menghai took it up, and a ripe fermenting workshop was running by the middle of that decade. Accounts differ on the exact year, so only the decade is firm. A ripe Xiaguan from the 1990s therefore comes from a factory that had been making ripe tea for some years, and it is reasonable to expect a bolder, earthier ripe cup than the soft, sweet Menghai style, though that comparison rests on a few sellers only."
+      },
+      {
+        "rev": 2,
+        "text": "Xiaguan was one of the three Yunnan factories sent to learn wet piling in Guangdong, a trip usually dated to 1973. Ho King Shing, a Hong Kong merchant, remembers it differently: a first attempt that failed, a return in 1971, and Xiaguan succeeding before the others but staying with raw tea for the border. Its ripe tuo, number 7663, is remembered among the well made ripe teas of the early years."
+      }
+    ]
+  },
+  {
+    "id": "xiaguan-tea-factory:state-era",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "After 1949 the factory came under the state tea company and, in the early 1950s, took the Zhong Cha mark that state factories used. In the mid 1950s the old private tea houses of Xiaguan were folded into it, and it settled into the name Yunnan Xiaguan Tea Factory. In the 1990s it was reorganised as a joint-stock company, and later it passed into private ownership. The year of that last step is given differently by different places and is not settled here. The effect for a buyer is that an older Xiaguan piece comes from the state factory era, while a newer one comes from a company, and the two should not be read as the same maker with the same record."
+      },
+      {
+        "rev": 2,
+        "text": "Production stopped in 1949, and in 1950 the works became a factory of the state tea company. From 1952 it used the Zhong Cha mark, and in 1955 the old private tea firms of Xiaguan were folded into it. Its own pine and crane mark for tuo came in 1992. It became a joint stock company two years later and passed into private hands in 2004. A piece from the state years and a recent one share a place and a name under very different owners."
       }
     ]
   },
@@ -11401,6 +12895,72 @@
     ]
   },
   {
+    "id": "xinyang-maojian:bushes",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "No single plant stands behind the name. A 2023 study read the active genes of 59 tea plants from around Xinyang and found their sources wide and tangled. The authors suggest that Shihe and Gushi were the two earliest tea areas there. The cultivar Xinyang Number 10 grouped with plants from neighbouring Anhui."
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian:common-impressions",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice a smell of cooked chestnut, a full, fresh taste with a sweet return, a bright yellow green liquor, and small, even, tender leaf left in the cup."
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties."
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian:land",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Xinyang is a main tea area north of the Yangtze, set between the Huai River and the Tongbai and Dabie mountains, where the subtropics give way to the temperate north. The land falls from mountains in the south to plain in the north. Gardens near the city stand on low hills at about 150 to 300 metres, while those in Shangcheng and Gushi counties grow on mountain ground at about 550."
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian:making",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "By hand, the tea is made in two tilted iron pans set side by side. In the first, hot one, a broom of fine bamboo twigs tosses the leaf to fix it and begins to gather it into strips. In the second, cooler pan the strips are chased straight and then worked by hand, grasped and flung, until thin and glossy. Two slow bakes over covered charcoal finish it, with a rest between."
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian:shaping-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A 2026 study took one batch of fixed and rolled leaf, shaped it three ways by machine and left a fourth part unshaped. The method closest to the old hand work, a rolling stir fry in the pan, gave the strongest chestnut and bean aromas, the most savour and the least bitterness. The unshaped tea smelt the most floral, fresh and grassy, and tasted thin. The three shaping machines ran at similar heat, so the authors credit the difference mostly to how the leaf was moved and pressed. Shaping is part of the flavour as well as the look."
+      }
+    ]
+  },
+  {
     "id": "y562:designers",
     "public": true,
     "withdrawn": false,
@@ -11563,6 +13123,10 @@
       {
         "rev": 2,
         "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes."
+      },
+      {
+        "rev": 3,
+        "text": "The buds come from wild trees that grow scattered through the forests of Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes."
       }
     ]
   },
@@ -12118,6 +13682,50 @@
     ]
   },
   {
+    "id": "yi-ji:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Yi Ji is Chinese for first grade. On Anhua dark tea it refers to the raw leaf, sorted by how young the shoot was when it was picked. It is a high grade but not always the top one. In the four grades a 2026 study used, taken from a Hunan standard, a premium grade stood above first, and second and third came below. The word describes the leaf that went in, not how well the tea was made."
+      }
+    ]
+  },
+  {
+    "id": "yi-ji:grade-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Young and older leaf start out with different chemistry, and pressing does not erase it. Researchers made Fu bricks from the four Anhua grades by one shared method and followed them through fifteen days of flowering, the stage when the golden mould grows. The premium and first grade bricks came out richer, more savoury and smoother. The grades also kept different timetables: the lower two made their main changes between days 3 and 9, the upper two between days 9 and 12. The authors suspect that tender leaf packs into a denser brick and lets in less oxygen, which they have still to test. All of this was measured in Fu brick from a single batch, so it does not rank every Anhua tea."
+      }
+    ]
+  },
+  {
+    "id": "yi-ji:leaf",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In that study, premium leaf was mainly one bud with one leaf, first grade one bud with two, second grade one bud with three and third grade one bud with four. All four came from one cultivar, one year and one growing area, Anhua. Those counts describe one graded set. Makers do not all draw the lines in the same place, so first grade from two of them need not look alike."
+      }
+    ]
+  },
+  {
+    "id": "yi-ji:other-meanings",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's."
+      }
+    ]
+  },
+  {
     "id": "yiwu-da-ye-zhong:definition",
     "public": true,
     "withdrawn": false,
@@ -12180,6 +13788,50 @@
       {
         "rev": 1,
         "text": "Left alone it grows into a tree with a clear trunk, long oval leaves that are thick and dark green, and plump, downy buds. Around the villages many of the old trees no longer look like that. Hard picking and pruning have left them dwarfed, most noticeably at Mahei and Luoshuidong, while trees in the forest gardens still stand tall."
+      }
+    ]
+  },
+  {
+    "id": "yongde:genes-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush."
+      }
+    ]
+  },
+  {
+    "id": "yongde:mangfei",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The village name met most from Yongde is Mangfei, in Mengban township. Its tea is a local large-leaf population grown from seed and known by the village's own name. Old trees stand there beside much newer planting, so a Mangfei label gives the place and the local leaf, and says nothing on its own about the age of the trees."
+      }
+    ]
+  },
+  {
+    "id": "yongde:where-it-is",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from."
+      }
+    ]
+  },
+  {
+    "id": "yongde:wild-cousin",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Yongde's hills are home to Camellia taliensis, a wild relative of the tea plant, known in Chinese as Dali tea. A 2012 study of the species across its range sampled a population at Tanglishan in the county. It is a different species from the large-leaf bushes of the gardens, though the two can cross: a 2024 genetic study of old Yunnan tea trees found one in ten to be hybrids of the two. So a tea sold as wild may come from a different plant, and the word is worth a question."
       }
     ]
   },
@@ -12713,6 +14365,10 @@
       {
         "rev": 1,
         "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored."
+      },
+      {
+        "rev": 2,
+        "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored."
       }
     ]
   },

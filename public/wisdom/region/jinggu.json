@@ -2,9 +2,10 @@
   "id": "jinggu",
   "name": "Jinggu",
   "country": "China",
-  "province": null,
+  "province": "Yunnan",
   "altitude": null,
   "climate": null,
+  "description": "A large county of Pu'er City in southern Yunnan, home of the Jinggu Da Bai bush and its white tea.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

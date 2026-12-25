@@ -81,6 +81,134 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "aged-oolong:definition",
+    "pageId": "aged-oolong",
+    "sectionKey": "definition",
+    "label": "Two kinds of old oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶",
+        "pinyin": "lao cha",
+        "gloss": "old tea"
+      },
+      {
+        "original": "陈年",
+        "pinyin": "chen nian",
+        "gloss": "of many years"
+      }
+    ],
+    "rev": 1,
+    "scope": "oolong kept for years",
+    "text": "Old oolong covers two quite different things: tea laid down with care for decades, and tea that was simply forgotten in a cupboard. A thorough first roast leaves only about 2% water in the leaf, against 5% or more in a green, lightly roasted one, and that dryness is what lets the leaf change slowly and evenly. Traders may call an oolong aged after six years, while some drinkers keep the word for tea of about thirty.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:re-roast",
+    "pageId": "aged-oolong",
+    "sectionKey": "re-roast",
+    "label": "The argument over roasting again",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "practice",
+    "text": "People who age oolong divide on one point. Many roast the tea again every so often to drive out the moisture it has taken in, some every few years and some several times a year. Others never do. They find that repeated roasts, often by different hands, leave old tea tasting more of roast than of age.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:smell-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "smell-why",
+    "label": "Why it smells different",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "five old oolong preparations",
+    "text": "In 2011 chemists compared the scent compounds of fresh and old oolong. Long chain alcohols and acids seemed to break apart, while shorter acids, their amides and many compounds containing nitrogen appeared. Four of these turned up in every one of five old oolongs, among them N-ethylsuccinimide and two pyrroles, and the five teas shared one overall pattern. Oolong stored for more than ten years without drying did not match it, and neither did tea given a short, cooler bake. So this scent belongs to old oolong that was dried again as it aged. Years alone did not produce it.",
+    "sourceIds": [
+      "kuo-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-oolong:taste-why",
+    "pageId": "aged-oolong",
+    "sectionKey": "taste-why",
+    "label": "What the years take and leave",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "aged"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "guangdong",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "unbaked storage study and a review",
+    "text": "A 2021 study compared Shui Xian oolongs from one garden, stored for 1, 3, 7, 14 and 25 years and never baked again. Most of the simple catechins, the flavonols and the amino acids declined, while most organic and fatty acids rose. The gallated catechins, gallic acid and caffeine barely moved. The authors single out about seven years as a turning point and say that keeping a tea longer does not go on improving it for ever. A 2026 review of aged teas, heavily baked oolong among them, comes to much the same view: flavour does not climb in a straight line with the years, but has a window.",
+    "sourceIds": [
+      "liu-2026",
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ailao-mountain:forest-why",
     "pageId": "ailao-mountain",
     "sectionKey": "forest-why",
@@ -806,160 +934,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
     "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:known-for",
-    "pageId": "anhui",
-    "sectionKey": "known-for",
-    "label": "What Anhui is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山毛峰",
-        "pinyin": "Huángshān Máofēng",
-        "gloss": "Huangshan Maofeng"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "Tàipíng Hóukuí",
-        "gloss": "Taiping Houkui"
-      },
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lù'ān Guāpiàn",
-        "gloss": "Lu'an Guapian, melon seed"
-      },
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén Hóngchá",
-        "gloss": "Keemun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhui's best-known teas by type; not a ranking",
-    "text": "Anhui is one of the great tea provinces of China, and it is best known for green tea. Three green teas carry most of its name: Huangshan Maofeng from the Huangshan area, Taiping Houkui from the Taiping area, and Lu'an Guapian from the Lu'an area in the west. Its one world-famous red tea is Keemun, from Qimen County. Several of these are on the lists of China's famous teas and the trade often names Anhui among the provinces with many famous teas. Besides these, Anhui makes smaller teas such as Huoshan Huangya, a rare yellow tea, and Liu An basket tea, a dark tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:land-and-climate",
-    "pageId": "anhui",
-    "sectionKey": "land-and-climate",
-    "label": "Why the hills suit tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and land of Anhui's tea hills in general; differences between south and west",
-    "text": "The tea hills have a humid, subtropical climate with four clear seasons, plenty of rain, and mist and cloud that lie on the mountains for much of the year. People in the trade link that cover, together with acidic, well-drained mountain soil, to slow-growing leaf with a clean fragrance and a sweet aftertaste. The cold winters let the bushes rest, so spring leaf comes on strong. The west is cooler and drier than the south, which is why its tea grows on hardier bushes.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:lu-an-names",
-    "pageId": "anhui",
-    "sectionKey": "lu-an-names",
-    "label": "Lu'an, Liu An and Lu'an Guapian",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an, the city"
-      },
-      {
-        "original": "六安篮茶",
-        "pinyin": "Liù'ān lánchá",
-        "gloss": "Liu An basket tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The difference between Lu'an Guapian and Liu An basket tea",
-    "text": "The names Lu'an and Liu An look alike and are easy to mix up. Lu'an Guapian is a green tea from the city of Lu'an in western Anhui. Liu An basket tea is a dark tea made in Qimen County, in the south. It takes its name from the old Liu An way of making and trading, not from the city, and it is not green tea. A label that says Liu An or Lu'an needs the rest of the name to tell which tea is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:places-inside",
-    "pageId": "anhui",
-    "sectionKey": "places-inside",
-    "label": "The places inside Anhui",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山",
-        "pinyin": "Huángshān",
-        "gloss": "Yellow Mountain"
-      },
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Four main tea areas of Anhui and the tea each gives",
-    "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:where-it-is",
-    "pageId": "anhui",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhui is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安徽",
-        "pinyin": "Ānhuī",
-        "gloss": "Anhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Anhui lies and which parts grow tea",
-    "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
     "sourceIds": [],
     "reviewState": "approved"
   }

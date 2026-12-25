@@ -168,7 +168,7 @@ export interface DraftClaim extends PublicClaim {
 export interface DraftReferencePage {
   id: string;
   slug: string;
-  kind: 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar' | 'reference_topic';
+  kind: 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar' | 'producer' | 'reference_topic';
   label: string;
   visibility: 'public' | 'draft';
   nativeName?: string;

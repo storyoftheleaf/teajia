@@ -32,6 +32,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097118/"
   },
   {
+    "sourceId": "anji-bai-cha-wikipedia-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Anji white tea (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E7%99%BD%E8%8C%B6"
+  },
+  {
     "sourceId": "assamica-ancient-trees-plant-diversity-2024",
     "publisher": "Plant Diversity",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -365,6 +374,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%BA%A2%E8%A2%8D"
   },
   {
+    "sourceId": "dajianshan-organic-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Quality analysis and characteristic difference identification of organic tea and conventional planting tea based on ICP, HPLC and machine algorithm",
+    "author": "Zhou et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11914277"
+  },
+  {
     "sourceId": "dali-yunkang-2024",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
@@ -536,6 +554,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13034034/"
   },
   {
+    "sourceId": "feng-2020",
+    "publisher": "Scientific Reports",
+    "publisherRoleLabel": "Original research",
+    "title": "Chemical profile changes during pile fermentation of Qingzhuan tea affect inhibition of alpha-amylase and lipase",
+    "author": "Feng et al.",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7044205"
+  },
+  {
+    "sourceId": "feng-2023",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Microbial Diversity and Characteristic Quality Formation of Qingzhuan Tea as Revealed by Metagenomic and Metabolomic Analysis during Pile Fermentation",
+    "author": "Feng et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10572444"
+  },
+  {
     "sourceId": "flagstaff-puer-hong-kong-2022",
     "publisher": "Flagstaff House Museum of Tea Ware",
     "publisherRoleLabel": "Museum education publication",
@@ -543,6 +579,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://hk.art.museum/documents/tea-ware/exhibition/Exhibition/2021-teaware-by-hk-potters-education-pamphlet.pdf#page=4"
+  },
+  {
+    "sourceId": "food-chemistry-x-fu-brick-grade-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Raw material grade shapes the dynamic evolution of taste-active compounds during the flowering of Fu brick tea",
+    "author": "Liu Y. et al.",
+    "publishedDate": "2026-11",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13832406/"
   },
   {
     "sourceId": "food-science-puer-reference-grades-2008",
@@ -570,6 +615,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9833401/"
+  },
+  {
+    "sourceId": "fuding-white-infusions-2018",
+    "publisher": "Food Science and Biotechnology",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparison of the main compounds in Fuding white tea infusions from various tea types",
+    "author": "Pan J, Jiang Y, Lv Y, et al.",
+    "publishedDate": "2018",
+    "url": "https://europepmc.org/article/MED/30319839"
   },
   {
     "sourceId": "fujian-white-cultivars-2026",
@@ -667,6 +721,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Traditional Charcoal Roasted Oolong, Dong Ding, Taiwan",
     "author": "",
+    "publishedDate": "2013-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2013-11-p5",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Aged and Aging Oolong",
+    "author": "Lindsey Goodwin",
     "publishedDate": "2013-11",
     "url": "https://globalteahut.org"
   },
@@ -839,69 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Varietals of Taiwanese Oolong",
     "author": "",
     "publishedDate": "2016-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-09-p49",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "A History of Taiwanese Oolong",
-    "author": "Ruan Yi Ming",
-    "publishedDate": "2016-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-12-p17",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Origins of Liu Bao",
-    "author": "",
-    "publishedDate": "2016-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-12-p43",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "Tracing the History of Liu Bao, by He Zhiqiang, Global Tea Hut, December 2016",
-    "author": "",
-    "publishedDate": "2016-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-12-p45",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "One Hundred Baskets",
-    "author": "Luo Yingyin",
-    "publishedDate": "2016-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2017-02-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "Tea of the Month: Vitality, Global Tea Hut, February 2017",
-    "author": "",
-    "publishedDate": "2017-02",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2017-03-p15",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Luxi Village",
-    "author": "Luo Yingyin",
-    "publishedDate": "2017-03",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2017-03-p19",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Black Tea Family",
-    "author": "Yan Jie",
-    "publishedDate": "2017-03",
     "url": "https://globalteahut.org"
   }
 ];

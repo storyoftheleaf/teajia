@@ -63,7 +63,7 @@ Subagents are dispatched with these models named explicitly (`model: "sonnet"` /
 | plant | `cultivar` | the plant record's id in `src/wisdom/generated/cultivars.ts` | none | `plant` (never a sale listing; feeds the entry's "The strain" step) | `{cultivar: <id>}` |
 | name | decided by the research: one of the rows above | | | | |
 | process | a section in the style's `tea_type` page, or a `reference_topic` page if it spans types | `<process-id>` | the style page | `process` | `{type}` plus the process words |
-| producer | `reference_topic` | the producer row's id in `producers.csv` | none | `maker_history` | the producer's own match words |
+| producer | `producer` once sourced and public, `reference_topic` while a draft | the producer row's id in `producers.csv` | none | `maker_history` | the producer's own match words |
 | named | `named_tea` | the row's id in `named-teas.csv` | none | `named_tea_history` | `{named_tea: <id>}` |
 
 A page's id is always the id of its record. If the record row does not exist (state `missing`), add it to the right CSV in `data/tea-wisdom-source/` with that id and every fact you can support, then run `node scripts/build-wisdom.mjs`, and add the id to the matching list in `worker/src/wisdomRelations.ts` (without it the live page says it cannot be checked). Never delete a row. A wrong fact on a plant record is corrected in `cultivar-corrections.json`, with why.

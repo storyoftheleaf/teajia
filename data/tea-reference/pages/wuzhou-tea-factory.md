@@ -1,21 +1,34 @@
 ---
 id: wuzhou-tea-factory
 slug: wuzhou-tea-factory
-kind: reference_topic
+kind: producer
 label: Wuzhou Tea Factory
 native_name: 梧州茶厂
 parent: none
-visibility: draft
+leaf: dark
+visibility: public
+source_ids:
+  - global-tea-hut-2016-12-p21
+  - global-tea-hut-2016-12-p43
+  - global-tea-hut-2017-12-p41
 ---
 
 ## Who the maker is {#who}
 
-Wuzhou Tea Factory is a state-run Liu Bao factory in the city of Wuzhou, Guangxi, opened in 1953 as a tea works under the national tea company. It has stayed under state or cooperative ownership since, and was reorganised as a company in the 2020s. It is the best known single maker of Liu Bao, and it sells its tea under the San He brand, Three Cranes in English. Its own page covers the factory, not Liu Bao as a whole: farms in Cangwu and other makers in Wuzhou also make Liu Bao.
+Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. [cite:global-tea-hut-2016-12-p43] It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area. [cite:global-tea-hut-2016-12-p21]
 
-## A factory made for export {#export-role}
+## The finishing house of the planned years {#state-era}
 
-The factory grew up serving buyers abroad. For decades most of its Liu Bao went to Hong Kong, Macau and Southeast Asia, the places where the tea had been drunk since the mining era. As late as 2002 only two firms in Wuzhou made Liu Bao in any quantity, and this factory was one of them, mostly for export. When the first official Liu Bao standard was written in 2003, it was drawn from the practice of these makers, so the factory's way of working is part of how the tea is defined today.
+In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. [cite:global-tea-hut-2016-12-p43] For those years the story of the factory and the story of finished Liu Bao run very close together.
+
+## Building a better heap {#piling-history}
+
+In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming. [cite:global-tea-hut-2017-12-p41]
+
+## Why half a metre mattered {#piling-why}
+
+A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even. [cite:global-tea-hut-2017-12-p41]
 
 ## Reading it on a label {#on-a-label}
 
-A tea marked Wuzhou Tea Factory or San He names the maker. It does not name an age, a leaf source or a grade. It tells a buyer the tea was made in a factory, piled under control and aged in the maker's own warehouses, which is a different route from the farmhouse way. How a given cake or basket tastes still depends on its year and on where it was stored, so the maker is where reading a label starts, not where it ends.
+Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city. [cite:global-tea-hut-2016-12-p21]

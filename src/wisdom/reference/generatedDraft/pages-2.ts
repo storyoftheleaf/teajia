@@ -5,6 +5,243 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ben-shan",
+    "slug": "ben-shan",
+    "kind": "cultivar",
+    "label": "Ben Shan",
+    "visibility": "public",
+    "nativeName": "本山",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023",
+      "hu-oolong-spectra-2022",
+      "wang-snp-pedigree-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Ben Shan, the close relative",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "guo-tieguanyin-benshan-2019",
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "A child of Tie Guan Yin",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What 45 letters can and cannot say",
+        "sourceIds": [
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How to tell the two bushes apart",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "guo-tieguanyin-benshan-2019"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "What it is made into",
+        "sourceIds": [
+          "guo-tieguanyin-benshan-2019",
+          "hong-benshan-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "guo-tieguanyin-benshan-2019",
+          "hong-benshan-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bi-luo-chun",
+    "slug": "bi-luo-chun",
+    "kind": "tea_type",
+    "label": "Bi Luo Chun",
+    "visibility": "public",
+    "nativeName": "碧螺春",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-en",
+      "wiki-biluochun-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Bi Luo Chun is",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "Scary fragrance and an emperor",
+        "sourceIds": [
+          "wiki-biluochun-en",
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Buds rubbed into snails",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "gardens",
+        "label": "Tea under fruit trees",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "bushes-why",
+        "label": "The bushes are a crowd",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What is in the white down",
+        "sourceIds": [
+          "cao-trichomes-2020"
+        ]
+      },
+      {
+        "key": "elsewhere",
+        "label": "The name in Yunnan, Taiwan and beyond",
+        "sourceIds": [
+          "wiki-biluochun-en"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "bingdao",
+    "slug": "bingdao",
+    "kind": "tea_area",
+    "label": "Bingdao",
+    "visibility": "public",
+    "nativeName": "冰岛",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bingdao is",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is-line",
+        "label": "Bingdao in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages",
+        "label": "The five villages",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages-line",
+        "label": "Five villages in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Bingdao is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for-line",
+        "label": "Bingdao in the cup",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "Old trees and the seed garden",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees-line",
+        "label": "Old trees in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized",
+        "label": "Why Bingdao costs so much",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized-line",
+        "label": "The price in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Bingdao on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "blue-seal-green-label",
+    "slug": "blue-seal-green-label",
+    "kind": "leaf_grade",
+    "label": "Blue Seal Green Label",
+    "visibility": "draft",
+    "nativeName": "蓝印绿标",
+    "parentId": "sheng",
+    "classOf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": []
+      },
+      {
+        "key": "not-a-grade",
+        "label": "A name for a wrapper, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-does-not-prove",
+        "label": "What the label does not prove",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "bulang-mountain",
     "slug": "bulang-mountain",
     "kind": "tea_area",
@@ -339,36 +576,58 @@ export const PART: readonly DraftReferencePage[] = [
   {
     "id": "china-national-tea-corporation",
     "slug": "china-national-tea-corporation",
-    "kind": "reference_topic",
+    "kind": "producer",
     "label": "China National Tea Corporation",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "中国茶叶公司",
-    "sourceIds": [],
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "global-tea-hut-2018-12-p43",
+      "wikipedia-zh-chinatea-2026"
+    ],
     "sections": [
       {
         "key": "what-it-is",
         "label": "What the company is",
-        "sourceIds": []
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2017-11-p19",
+          "wikipedia-zh-chinatea-2026"
+        ]
       },
       {
         "key": "zhong-cha-mark",
-        "label": "The Zhong Cha mark",
-        "sourceIds": []
+        "label": "The eight zhong mark",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "wikipedia-zh-chinatea-2026"
+        ]
       },
       {
         "key": "many-factories",
         "label": "Many factories, one mark",
-        "sourceIds": []
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2017-11-p23"
+        ]
       },
       {
-        "key": "mark-and-tea",
-        "label": "Reading the mark on a tea",
-        "sourceIds": []
+        "key": "seal-names-why",
+        "label": "Why the old cakes have colour names",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p43"
+        ]
       },
       {
         "key": "today",
         "label": "Where the company stands now",
-        "sourceIds": []
+        "sourceIds": [
+          "wikipedia-zh-chinatea-2026"
+        ]
       }
     ]
   },
@@ -707,270 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "grown-in-dali",
         "label": "Tea grown in Dali",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dancong",
-    "slug": "dancong",
-    "kind": "tea_type",
-    "label": "Phoenix Dancong",
-    "visibility": "public",
-    "nativeName": "凤凰单丛",
-    "parentId": "oolong",
-    "madeIn": [
-      "phoenix-mountain"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2022-06-p11",
-      "oolong-storage-2021",
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Phoenix Dancong is",
-        "sourceIds": []
-      },
-      {
-        "key": "name",
-        "label": "Single bush",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-tree",
-        "label": "Mother tree",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-tree-history",
-        "label": "The Song emperor's tea",
-        "sourceIds": [
-          "phoenix-mountain-wiki",
-          "song-zhong-legend"
-        ]
-      },
-      {
-        "key": "aromas",
-        "label": "The ten scents",
-        "sourceIds": []
-      },
-      {
-        "key": "aromas-why",
-        "label": "Why each strain smells different",
-        "sourceIds": [
-          "dancong-aroma-2020"
-        ]
-      },
-      {
-        "key": "zhi-lan-xiang",
-        "label": "Zhi Lan Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "ya-shi-xiang",
-        "label": "Ya Shi Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "mi-lan-xiang",
-        "label": "Mi Lan Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Dancong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "old-bushes",
-        "label": "Old bushes and Song tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "The local tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history-tcm",
-        "label": "What the old Bird Beak tea was for",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p11"
-        ]
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "aged",
-        "label": "Aged Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "aged-why",
-        "label": "What the years change in the leaf",
-        "sourceIds": [
-          "oolong-storage-2021"
-        ]
-      },
-      {
-        "key": "aged-tcm",
-        "label": "Warmer with age",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dark",
-    "slug": "dark",
-    "kind": "tea_family",
-    "label": "Dark tea (hei cha)",
-    "visibility": "public",
-    "nativeName": "黑茶",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What dark tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "why",
-        "label": "Why it was made",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How dark tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Dark tea and age",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dian-hong",
-    "slug": "dian-hong",
-    "kind": "tea_type",
-    "label": "Dian Hong (Yunnan red)",
-    "visibility": "public",
-    "nativeName": "滇红",
-    "parentId": "red",
-    "madeIn": [
-      "lincang"
-    ],
-    "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024",
-      "global-tea-hut-2017-02-p3",
-      "global-tea-hut-2017-08-p21",
-      "zhwiki-dianhong"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Dian Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "definition-tcm",
-        "label": "Yang to pu'er's yin",
-        "sourceIds": [
-          "global-tea-hut-2017-02-p3"
-        ]
-      },
-      {
-        "key": "large-leaf",
-        "label": "Why the large leaf matters",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Dian Hong began",
-        "sourceIds": []
-      },
-      {
-        "key": "history-history",
-        "label": "The first batch to London",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p21",
-          "zhwiki-dianhong"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How Dian Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What the leaf does while it is made",
-        "sourceIds": [
-          "black-tea-assamica-processing-metabolomics-2024"
-        ]
-      },
-      {
-        "key": "old-tree-and-sun-dried",
-        "label": "Old-tree and sun-dried red",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

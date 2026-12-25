@@ -12,17 +12,19 @@ export const PRODUCERS: Producer[] = [
       "Zhong Cha",
       "中茶",
       "Zhongcha",
-      "China Tea Corporation"
+      "China Tea Corporation",
+      "China Tea",
+      "中茶公司"
     ],
     "kind": "brand",
     "country": "China",
-    "region": "Yunnan",
+    "founded": 1949,
     "notableMarks": [
       "Zhong Cha trademark (中茶牌)",
       "Red Seal (紅印)",
       "Blue Seal Green Label (蓝印绿标)"
     ],
-    "description": "State tea trading corporation whose Zhong Cha trademark, the eight-pointed 'zhong' character in a red circle, appeared on pu-erh produced by multiple state-run and later privatized Yunnan factories across decades. The colored-seal classifications (Red Seal, Blue Seal) it used to grade production batches are among the most collected designations in pu-erh history."
+    "description": "The state tea company founded in 1949, whose ring of eight red characters around a green one marks the pu'er of Yunnan's state factories."
   },
   {
     "id": "hengfengyuan",
@@ -35,18 +37,22 @@ export const PRODUCERS: Producer[] = [
     "notableMarks": [
       "Golden Bull (金牛)"
     ],
-    "description": "Named only in one sample product's title (Golden Bull Hengfengyuan Shou Cha). That product carries no prose body, so nothing beyond the name and its Golden Bull grade mark is confirmed by the source material."
+    "description": "The maker's name on a ripe pu'er sold as Golden Bull."
   },
   {
     "id": "kunming-tea-factory",
     "name": "Kunming Tea Factory",
     "chineseName": "昆明茶厂",
-    "altNames": [],
+    "altNames": [
+      "Fuxing Tea Factory",
+      "复兴茶厂"
+    ],
     "kind": "factory",
     "country": "China",
     "region": "Yunnan",
+    "founded": 1938,
     "notableMarks": [],
-    "description": "State-run Yunnan factory credited, per this collection's own write-up, with developing wo dui (wet-piling) fermentation for shou pu-erh in 1973. Referenced as historical context in one product's write-up rather than confirmed as that product's own producer."
+    "description": "A state factory in Kunming, closed in 1994, that was the first in Yunnan to produce and export ripe pu'er bricks."
   },
   {
     "id": "liao-fu",
@@ -63,7 +69,7 @@ export const PRODUCERS: Producer[] = [
       "Jia Ji (甲级)",
       "Wan Yan AAA (万言AAA)"
     ],
-    "description": "A Hong Kong tea house, Liao Fu San (廖福山), that first imported tea from Vietnam in the 1960s. The Liao Fu name denotes this Hong Kong trading house and the Vietnamese wild-leaf puer it brought in — not a Guangxi producer. Leaf is grown on wild tea trees in the north of Vietnam and aged (notably 1980s material). The house's line spans grades from standard loose leaf to a premium Wan Yan AAA classification."
+    "description": "A Hong Kong tea house that began importing tea from Vietnam in the 1960s, made from trees in the north of the country."
   },
   {
     "id": "menghai-tea-factory",
@@ -72,7 +78,9 @@ export const PRODUCERS: Producer[] = [
     "altNames": [
       "Dayi",
       "Taetea",
-      "大益"
+      "大益",
+      "Fohai Tea Factory",
+      "佛海茶厂"
     ],
     "kind": "factory",
     "country": "China",
@@ -81,7 +89,7 @@ export const PRODUCERS: Producer[] = [
     "notableMarks": [
       "7572"
     ],
-    "description": "State-founded pu-erh factory in Menghai county, Xishuangbanna, Yunnan, drawing leaf from gardens across the region since the 1940s. Now privatized and sold under the Dayi/Taetea brand. The 7572 shou recipe (1975 formula, grade 7 leaf, factory number 2) is its benchmark product."
+    "description": "A pu'er factory founded in Fohai, now Menghai, in 1940, known for its numbered recipes and its Dayi brand."
   },
   {
     "id": "qiaorui",
@@ -94,7 +102,7 @@ export const PRODUCERS: Producer[] = [
     "notableMarks": [
       "Gong Jin (贡金)"
     ],
-    "description": "Named in one product's title (Qiaorui Gong Jin), paired with a tribute-grade 'gong jin' (gold brick) designation. The product's prose describes the grade classification generically without confirming Qiaorui's own identity as factory, house, or brand."
+    "description": "The maker's name on a Yunnan tea called Gong Jin."
   },
   {
     "id": "tongqinghao",
@@ -108,7 +116,7 @@ export const PRODUCERS: Producer[] = [
     "country": "China",
     "region": "Yunnan",
     "notableMarks": [],
-    "description": "One of the oldest known pu'erh houses, with origins traced to the late Qing dynasty in Yiwu. Original antique Tongqinghao cakes from the early 1900s are among the most expensive teas ever sold at auction. Whether this 1980 production maintains the original Yiwu sourcing is uncertain."
+    "description": "One of the old family tea houses of Yiwu, making pu'er cakes since the late Qing. The name has since been used again by later makers."
   },
   {
     "id": "wuzhou-tea-factory",
@@ -122,12 +130,11 @@ export const PRODUCERS: Producer[] = [
     "kind": "factory",
     "country": "China",
     "region": "Wuzhou",
-    "founded": 1953,
     "notableMarks": [
       "San He (Three Cranes",
       "三鹤)"
     ],
-    "description": "Guangxi factory producing liu bao dark tea since 1953, sited along the Xijiang river in Wuzhou. Its San He (Three Cranes) brand is the most recognized name in liu bao and is known for a cleaner, more refined fermentation profile than village-produced liu bao."
+    "description": "A Liu Bao factory in the city of Wuzhou, known by its Three Cranes brand."
   },
   {
     "id": "xiaguan-tea-factory",
@@ -135,14 +142,16 @@ export const PRODUCERS: Producer[] = [
     "chineseName": "下关茶厂",
     "altNames": [
       "Xiaguan",
-      "下關茶廠"
+      "下關茶廠",
+      "Kangzang Tea Factory",
+      "康藏茶厂"
     ],
     "kind": "factory",
     "country": "China",
     "region": "Dali",
     "founded": 1941,
     "notableMarks": [],
-    "description": "One of Yunnan's oldest and most important tea factories, based in Dali. Known primarily for tuo cha and tightly compressed iron cakes, with a house style favoring firm compression and an assertive, smoke-tinged character that starts aggressive and opens up with age."
+    "description": "A Dali factory founded in 1941 to press tight tea and cakes for Tibet and tuo cha for Sichuan."
   },
   {
     "id": "xinghai-tea-factory",
@@ -156,6 +165,6 @@ export const PRODUCERS: Producer[] = [
     "country": "China",
     "region": "Yunnan",
     "notableMarks": [],
-    "description": "Named only in one product's title (Xinghai Aged Sheng Cha). That product's write-up body is empty, so nothing beyond the name is confirmed by Teajia's own source material."
+    "description": "A pu'er maker in Yunnan."
   }
 ];

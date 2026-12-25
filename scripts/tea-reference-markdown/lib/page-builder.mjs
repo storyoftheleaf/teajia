@@ -18,6 +18,7 @@ const PAGE_KINDS = new Set([
   'tea_area',
   'leaf_grade',
   'cultivar',
+  'producer',
   'reference_topic',
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
