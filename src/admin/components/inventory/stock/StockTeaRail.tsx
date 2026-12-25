@@ -10,7 +10,8 @@ import { moneyMark } from '../../../../lib/currency';
 import { HouseNameField } from '../phone/SampleDecide';
 import { CollectionPill } from '../../collections/CollectionPill';
 import { teaMissingItems, type TeaPageSection } from './TeaPage';
-import { getTeaReadiness } from '../domain';
+import { getTeaReadiness, missingListingFacts } from '../domain';
+import { TEAWARE_KINDS, teawareKindId, teawareKindLabel } from '../../../../lib/teawareKinds';
 import { fmtNum, fmtShopPrice } from '../../../../utils/formatNumber';
 import { api } from '../../../../lib/api';
 import { stockPlacesKey } from '../../../../lib/stockPlacesApi';
@@ -61,10 +62,11 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const photos = [tea.imageUrl, ...(tea.additionalImages ?? [])].filter((url): url is string => !!url).map(url => mediaUrl(url));
   const ware = tea.type === 'Teaware';
   const unit = ware ? 'pc' : 'g';
-  const amount = ware ? fmtNum(tea.quantityUnits ?? 0) : Number((Number(tea.stockGrams) || 0).toFixed(2));
-  const missing = teaMissingItems(tea, getTeaReadiness(tea).missing);
+  const kind = teawareKindId(tea.teawareCategory);
+  const amount = ware ? fmtNum(tea.quantityUnits ?? 0, 0) : Number((Number(tea.stockGrams) || 0).toFixed(2));
+  const missing = teaMissingItems(tea, ware ? missingListingFacts(tea) : getTeaReadiness(tea).missing);
   // Where it is kept, from the same read the Place switch and Change stock use.
-  const places = useQuery({ queryKey: stockPlacesKey(tea.id), queryFn: () => api.stockPlaces.forProduct(tea.id), enabled: !ware && !!tea.stockVerifiedAt, staleTime: 60_000 });
+  const places = useQuery({ queryKey: stockPlacesKey(tea.id), queryFn: () => api.stockPlaces.forProduct(tea.id), enabled: !!tea.stockVerifiedAt, staleTime: 60_000 });
   const keptAt = (places.data?.stock_places?.places ?? []).filter(row => row.amount > 0).map(row => row.name).join(', ');
   const [ordering, setOrdering] = useState(false);
   // Quick or Deep is a step in the address, so Back walks it (Adrian, 2026-12-19: "I like Toggle. For quick or deep").
@@ -112,8 +114,8 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         <ChevronLeft size={14} aria-hidden="true" />{back}
       </Button>
       <span className="ml-auto font-mono text-ui-11 tracking-[0.06em] text-tea-text-sec tabular-nums">{code}</span>
-      <Button variant="plain" type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Previous tea" disabled={at <= 0} onClick={() => step(-1)}><ChevronLeft size={16} aria-hidden="true" /></Button>
-      <Button variant="plain" type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Next tea" disabled={at < 0 || at >= order.length - 1} onClick={() => step(1)}><ChevronRight size={16} aria-hidden="true" /></Button>
+      <Button variant="plain" type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={ware ? 'Previous piece' : 'Previous tea'} disabled={at <= 0} onClick={() => step(-1)}><ChevronLeft size={16} aria-hidden="true" /></Button>
+      <Button variant="plain" type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={ware ? 'Next piece' : 'Next tea'} disabled={at < 0 || at >= order.length - 1} onClick={() => step(1)}><ChevronRight size={16} aria-hidden="true" /></Button>
       <Button variant="plain" type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></Button>
     </div>
 
@@ -135,18 +137,18 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         {line('中文', edit('chineseName', tea.chineseName, 'Chinese name', 'text', 'Add'))}
         {line('House name', <HouseNameField key={tea.id} value={tea.givenName === tea.productName ? '' : tea.givenName} emptyLabel="Add" aria={`House name for ${tea.productName}`}
           onSave={value => { onWrite(tea.id, 'givenName', value).catch(() => {}); }} className="text-ui-14" />)}
-        {ware ? null : line('Region', edit('originRegion', tea.originRegion, 'Region', 'text', 'Add'))}
+        {line('Region', edit('originRegion', tea.originRegion, 'Region', 'text', 'Add'))}
         {line('Country', edit('originCountry', tea.originCountry, 'Country', 'text', 'Add'))}
       </div>
       <div className="stock-tea-rail-story">
         <span className="stock-switch-label">Story</span>
-        <GhostTextarea key={`${tea.id}-story`} variant="bordered" ariaLabel={`Introduction for ${tea.productName}`} value={tea.description || ''} placeholder="Your introduction to this tea…" rows={5} onSave={value => onWrite(tea.id, 'description', value)} />
+        <GhostTextarea key={`${tea.id}-story`} variant="bordered" ariaLabel={`Introduction for ${tea.productName}`} value={tea.description || ''} placeholder={`Your introduction to this ${ware ? 'piece' : 'tea'}…`} rows={5} onSave={value => onWrite(tea.id, 'description', value)} />
       </div>
       {source.id ? <StockTeaSource tea={tea} source={source} line={line} /> : null}
       <Button variant="plain" type="button" className="stock-tea-rail-all" onClick={() => onAll()}>Everything else<ChevronRight size={14} aria-hidden="true" /></Button>
     </> : <>
       <div className="stock-tea-rail-acts">
-        {act('Taste', <TeaCup size={15} aria-hidden="true" />, onTaste ? () => onTaste(tea) : undefined)}
+        {act('Taste', <TeaCup size={15} aria-hidden="true" />, onTaste && !ware ? () => onTaste(tea) : undefined)}
         {act(ordering ? 'Close' : 'Add to order', <Receipt size={15} aria-hidden="true" />, () => setOrdering(value => !value))}
         {act('Share', <Share2 size={15} aria-hidden="true" />, onShare)}
         {tea.isPublic ? <a className="stock-tea-rail-act" href={buildPublicProductHref({ id: tea.id })} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /><span>Shop</span></a> : null}
@@ -155,9 +157,9 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
       {ordering ? <RailAddToOrder key={tea.id} tea={tea} /> : null}
 
       <div className="stock-tea-rail-lines">
-        {!ware && line('Place', <TeaPlaceSwitch product={tea} countLine={false} write={(change: PlaceWrite) => onWrite(tea.id, change.field, change.value)} publish={async () => onAll('listed')} />)}
+        {line('Place', <TeaPlaceSwitch product={tea} countLine={false} write={(change: PlaceWrite) => onWrite(tea.id, change.field, change.value)} publish={async () => onAll('listed')} />)}
         {pieceWord ? line(pieceWord, <span className="stock-tea-rail-money">{edit('pieceWeightG', tea.pieceWeightG ?? null, `${pieceWord} weight`, 'number', 'Weight')}<span className="text-ui-12 text-tea-text-sec">g</span></span>) : null}
-        {line('Stock', <span className="inline-flex items-center gap-1.5">{unknownAmount(tea) ? '?' : <>{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}</>}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
+        {line('Stock', <span className="inline-flex items-center gap-1.5">{unknownAmount(tea) ? '?' : <>{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}</>}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [counted, keptAt].filter(Boolean).join(' · ') || undefined)}
         {line('Price', <span className="stock-tea-rail-money">$<GhostInput key={`${tea.id}-price`} value={selling == null ? '' : selling.toFixed(2)} onSave={value => onWrite(tea.id, 'fixedRetailPriceUSD', value === '' ? null : Number(value))}
           ariaLabel={`Price per ${unit} for ${tea.productName}`} type="number" align="right" placeholder="Set" className="stock-tea-rail-edit" /><span className="text-ui-12 text-tea-text-sec">/{unit}</span></span>, undefined,
           piece && selling != null && !ware ? `${fmtShopPrice(quoteGrams(selling, piece, { wholePieceGrams: piece }).totalUsd)} / ${pieceName}` : undefined)}
@@ -166,8 +168,12 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
             tea.costPerGramUSD == null ? '' : `$${fmtNum(tea.costPerGramUSD)} / ${unit}`].filter(Boolean).join(' · ') || undefined)}
         {/* Read only: changing what the cost bought moves the shop price, which stays in Everything else. */}
         {piece && paidFor != null ? line('Paid for', <span className="stock-tea-rail-money">{pieces(paidFor)}</span>, undefined, `${plain(paidFor)} g`) : null}
-        {line('Kind', <span className="stock-tea-rail-money"><select aria-label={`Type of ${tea.productName}`} value={tea.type} onChange={event => { onWrite(tea.id, 'type', event.target.value).catch(() => {}); }} className="stock-tea-rail-select">
-          {[...new Set([tea.type, ...TYPE_OPTIONS])].filter(Boolean).map(type => <option key={type} value={type}>{type}</option>)}</select>{ware ? null : edit('form', tea.form, 'Leaf', 'text', 'Leaf')}</span>)}
+        {ware ? line('Kind', <span className="stock-tea-rail-money"><select aria-label={`Kind of ${tea.productName}`} value={kind} onChange={event => { onWrite(tea.id, 'teawareCategory', event.target.value).catch(() => {}); }} className="stock-tea-rail-select">
+          {kind ? null : <option value="">Choose</option>}{TEAWARE_KINDS.map(option => <option key={option.id} value={option.id}>{option.one}</option>)}
+          {kind && !TEAWARE_KINDS.some(option => option.id === kind) ? <option value={kind}>{teawareKindLabel(kind)}</option> : null}</select>{edit('material', tea.material, 'Material', 'text', 'Material')}</span>)
+        : line('Kind', <span className="stock-tea-rail-money"><select aria-label={`Type of ${tea.productName}`} value={tea.type} onChange={event => { onWrite(tea.id, 'type', event.target.value).catch(() => {}); }} className="stock-tea-rail-select">
+          {[...new Set([tea.type, ...TYPE_OPTIONS])].filter(Boolean).map(type => <option key={type} value={type}>{type}</option>)}</select>{edit('form', tea.form, 'Leaf', 'text', 'Leaf')}</span>)}
+        {ware ? line('Size', <span className="stock-tea-rail-money">{edit('capacityMl', tea.capacityMl, 'Size', 'number', 'Add')}<span className="text-ui-12 text-tea-text-sec">ml</span></span>) : null}
         {line('Year', <span className="stock-tea-rail-money">{edit('year', tea.year, 'Year', 'text', 'Add')}</span>)}
         {line('Supplier', tea.vendor ? <>{tea.vendor}{supplierCode ? <span className="stock-room-code"> {supplierCode}</span> : null}</> : 'Choose', () => onAll('tea'))}
         {line('Collections', <CollectionPill productId={tea.id} />)}

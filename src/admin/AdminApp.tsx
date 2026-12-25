@@ -6,6 +6,8 @@ import { tableCardOpen } from '../lib/tableCard';
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
+import { useStepParam } from '../hooks/useStepParam';
+import { INVENTORY_FOLD_ALL_OPEN, INVENTORY_FOLD_PARAM } from './components/inventory/helpers';
 import { PullToRefreshIndicator } from '../components/shared/PullToRefreshIndicator';
 import { PageOutline } from '../components/shared/SectionSkeleton';
 import { useQueryClient } from '@tanstack/react-query';
@@ -356,7 +358,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   // Inventory category/search state is shared with the unified inventory header.
-  const [inventoryCategory, setInventoryCategory] = useState<'tea' | 'teaware'>('tea');
+  const [shelf, setShelf] = useStepParam('shelf');
+  const inventoryCategory = shelf === 'wares' ? 'teaware' : 'tea';
   const [inventorySearchQuery, setInventorySearchQuery] = useState('');
   const isOnInventory = location.pathname.includes('/admin/stock') || location.pathname.includes('/admin/inventory');
   // A link such as /admin/stock?search=<name> seeds the Stock search box.
@@ -490,7 +493,9 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   };
 
   const handleInventoryCategoryChange = (category: 'tea' | 'teaware') => {
-    setInventoryCategory(category);
+    // What was open or searched for on one side is not on the other; the tab, the view and "all open" stay.
+    const folds = new URLSearchParams(location.search).get(INVENTORY_FOLD_PARAM) === INVENTORY_FOLD_ALL_OPEN ? [] : [INVENTORY_FOLD_PARAM];
+    setShelf(category === 'teaware' ? 'wares' : null, { drop: ['panel', 'details', 'side', 'triage', 'search', ...folds] });
     setInventorySearchQuery('');
   };
 

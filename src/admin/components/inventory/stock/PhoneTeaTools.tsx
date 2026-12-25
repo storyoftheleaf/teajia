@@ -40,7 +40,7 @@ export function PhoneTeaTools({ product, onSavePricing, onSaveChange, onTaste, o
   return <>
     <div className="flex h-12 items-center gap-4 border-b border-tea-border" role="group" aria-label={`Tools for ${product.productName}`}>
       <Button variant="plain" type="button" className={word} aria-label={`Photos for ${product.productName}`} onClick={() => setPanel('photos')}>Photo</Button>
-      <Button variant="plain" type="button" className={word} aria-label={`${journal ? 'Edit' : 'Record'} tasting for ${product.productName}`} onClick={onTaste}>{journal ? 'Edit tasting' : 'Taste'}</Button>
+      {product.type !== 'Teaware' && <Button variant="plain" type="button" className={word} aria-label={`${journal ? 'Edit' : 'Record'} tasting for ${product.productName}`} onClick={onTaste}>{journal ? 'Edit tasting' : 'Taste'}</Button>}
       <Button variant="plain" type="button" className={word} aria-label={`Edit form and pricing for ${product.productName}`} onClick={() => setPanel('form')}>Form</Button>
       <Button variant="plain" type="button" className={word} aria-label={`More for ${product.productName}`} onClick={() => setPanel('more')}>More</Button>
     </div>

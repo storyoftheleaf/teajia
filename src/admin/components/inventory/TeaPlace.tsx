@@ -76,7 +76,7 @@ export function TeaPlaceSwitch({ product, write, publish, count, countLine = tru
   const [error, setError] = useState('');
   const place = teaPlace(product);
   const uncounted = needsCountBeforePublishing(product);
-  const showCount = countLine && place !== 'private' && place !== 'sample' && product.type !== 'Teaware';
+  const showCount = countLine && place !== 'private' && place !== 'sample';
   const places = useQuery({
     queryKey: stockPlacesKey(product.id),
     queryFn: () => api.stockPlaces.forProduct(product.id),

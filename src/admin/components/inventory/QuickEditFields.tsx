@@ -109,7 +109,7 @@ export const QuickEditFields: React.FC<QuickEditFieldsProps> = ({
             onClick={(event) => onStockMovement?.(product, event.currentTarget)}
             className="tap-target w-full bg-tea-bg border border-tea-border px-2 py-1 text-ui-13 text-right num text-tea-text hover:border-tea-gold transition-colors"
           >
-            {key === 'quantityUnits' ? Math.round(product.quantityUnits ?? 0) : Number(Number(product.stockGrams ?? 0).toFixed(2))}{key === 'quantityUnits' ? ' units' : 'g'} · Recount
+            {key === 'quantityUnits' ? Math.round(product.quantityUnits ?? 0) : Number(Number(product.stockGrams ?? 0).toFixed(2))}{key === 'quantityUnits' ? ' pc' : 'g'} · Recount
           </button>
         );
       case 'year':
@@ -191,21 +191,21 @@ export const QuickEditFields: React.FC<QuickEditFieldsProps> = ({
                           </button>
                         )}
                         <span className="min-w-0 flex-1">
-                          <CellInput ariaLabel="Your name for this tea" placeholder="Your name" type="text" value={product.givenName ?? ''}
+                          <CellInput ariaLabel={`Your name for this ${product.type === 'Teaware' ? 'piece' : 'tea'}`} placeholder="Your name" type="text" value={product.givenName ?? ''}
                             onSave={(val) => onUpdate(product.id, 'givenName', val.trim())} />
                         </span>
                         {inShop}
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                         {onPhoto && <Button variant="plain" type="button" onClick={() => onPhoto(product)} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors">Photo</Button>}
-                        {onTaste && <Button variant="plain" type="button" onClick={() => onTaste(product)} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors">Taste</Button>}
-                        <button
+                        {onTaste && product.type !== 'Teaware' && <Button variant="plain" type="button" onClick={() => onTaste(product)} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors">Taste</Button>}
+                        {product.type !== 'Teaware' && <button
                           type="button"
                           onClick={() => onTasting(product)}
                           className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
                         >
                           Tasting profile
-                        </button>
+                        </button>}
                         {nextStep && <Button variant="plain" type="button" onClick={nextStep.run} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors">{nextStep.label}</Button>}
                         <button
                           type="button"
@@ -216,7 +216,7 @@ export const QuickEditFields: React.FC<QuickEditFieldsProps> = ({
                         </button>
                       </div>
                       <p className="flex flex-wrap gap-x-3 gap-y-1 text-ui-10 text-tea-text-dim">
-                        <span>Product profile: {hasProductTastingProfile ? 'added' : 'needed'}</span>
+                        {product.type !== 'Teaware' && <span>Product profile: {hasProductTastingProfile ? 'added' : 'needed'}</span>}
                         <span>Writing: {hasWriting ? 'added' : 'needed'}</span>
                         {hasIncoming && <span>Incoming stock</span>}
                       </p>

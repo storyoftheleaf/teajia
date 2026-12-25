@@ -157,7 +157,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   const faces = groupBy === 'vendor' && !!photoOf;
   const onShelf = (items: readonly Product[]) => items.reduce((sum, product) => sum + (product.type === 'Teaware' ? Number(product.quantityUnits) || 0 : Number(product.stockGrams) || 0), 0);
   const wares = groups.length > 0 && groups.every(group => group.items.every(product => product.type === 'Teaware'));
-  const shelfText = (n: number) => `${stockQuantityLabel(n)}${wares ? '' : ' g'}`;
+  const shelfText = (n: number) => `${stockQuantityLabel(n)} ${wares ? 'pc' : 'g'}`;
   const biggest = faces ? Math.max(1, ...groups.map(group => onShelf(group.items))) : 1;
   // The tabs sit in the top row and Tea | Wares stands level with them, above
   // this rail (Adrian, 2026-12-23), so the list starts with the suppliers.
@@ -180,8 +180,8 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
       onDropTea={onMoveTea && groupBy === 'vendor' ? productId => onMoveTea(productId, group.key) : undefined}
       place={onPlace && groupBy === 'vendor' ? { key: group.key, onPlace } : undefined} />; })}
     {/* The one action here sits under the list it acts on, framed so it reads as a button. */}
-    {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
-      className="stock-room-count text-ui-12">Count these teas</Button> : null}
+    {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next one is ready"
+      className="stock-room-count text-ui-12">Count these {wares ? 'pieces' : 'teas'}</Button> : null}
   </nav>;
 }
 
@@ -273,13 +273,13 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     if (others.length) items.push({ label: 'Move to', items: [...others].sort((a, b) => a.label.localeCompare(b.label)).map(group => ({ label: group.label, run: () => actions.moveTea?.(tea.id, group.key) })) });
     if (actions.photo) items.push({ label: 'Photo', run: () => actions.photo?.(tea) });
     if (actions.open) items.push({ label: 'Leave a voice note', run: () => { actions.open?.(tea); requestRecordOnOpen(tea.id); } });
-    if (actions.taste) items.push({ label: 'Taste', run: () => actions.taste?.(tea) });
+    if (actions.taste && tea.type !== 'Teaware') items.push({ label: 'Taste', run: () => actions.taste?.(tea) });
     if (actions.sale) items.push({ label: 'Quick sale', hint: 'S', run: () => actions.sale?.(tea) });
     if (actions.recount) items.push({ label: 'Recount', run: () => actions.recount?.(tea, line) });
     if (actions.counted) items.push({ label: 'Count from here', run: () => { const ids = teasOnScreen().filter(shown => !isCurateRow(shown)); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); } });
     if (actions.remove) items.push({ label: 'Delete…', hint: '⌫', danger: true, run: () => actions.remove?.(tea) });
     if (isCurateRow(tea.id) || !tea.id || tea.id.startsWith('way:')) items.splice(1); // a Curate sample only opens
-    setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || 'Tea', items });
+    setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || (tea.type === 'Teaware' ? 'Piece' : 'Tea'), items });
   } : undefined;
 
   // The teas on screen, or with every supplier folded on a laptop, the teas of
@@ -290,16 +290,17 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   };
   const tea = actions?.tea ? groups.flatMap(group => group.items).find(product => product.id === actions.tea!.id) ?? actions.tea : null;
   const teaGroup = tea ? groups.find(group => group.items.some(product => product.id === tea.id)) : undefined;
+  const dropWord = (n: number) => (dropping?.items.every(item => item.type === 'Teaware') ? (n === 1 ? 'piece' : 'pieces') : n === 1 ? 'tea' : 'teas');
   const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
   return {
     active, only, onMenu: teaMenu, full,
     openFull: setArrivedFor,
     closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
-    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label}?`} confirmText={withTeas ? 'Delete supplier and teas' : 'Delete supplier'} confirmVariant="danger"
-        message={withTeas ? `Their card in People and their ${dropping.items.length === 1 ? 'tea are' : `${dropping.items.length} teas are`} deleted for good.`
-          : `Their card in People is deleted. Their ${dropping.items.length === 1 ? 'tea stays' : `${dropping.items.length} teas stay`} in Stock with no supplier.`}
+    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label}?`} confirmText={withTeas ? `Delete supplier and ${dropWord(2)}` : 'Delete supplier'} confirmVariant="danger"
+        message={withTeas ? `Their card in People and their ${dropping.items.length === 1 ? `${dropWord(1)} are` : `${dropping.items.length} ${dropWord(2)} are`} deleted for good.`
+          : `Their card in People is deleted. Their ${dropping.items.length === 1 ? `${dropWord(1)} stays` : `${dropping.items.length} ${dropWord(2)} stay`} in Stock with no supplier.`}
         preview={<label className="flex min-h-tap items-center gap-2 text-ui-14 text-tea-text"><input type="checkbox" checked={withTeas} onChange={event => setWithTeas(event.target.checked)} />
-          Delete their {dropping.items.length === 1 ? 'tea' : `${dropping.items.length} teas`} too</label>}
+          Delete their {dropping.items.length === 1 ? dropWord(1) : `${dropping.items.length} ${dropWord(2)}`} too</label>}
         onConfirm={() => { void dropSupplier(dropping, withTeas); }} onCancel={() => { setDropping(null); setWithTeas(false); }} /> : null}
       {menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
