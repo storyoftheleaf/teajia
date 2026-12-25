@@ -32,6 +32,7 @@
 // nothing else to the bundle.
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
 import { withAges } from '../shared/teaAge';
+import { writtenProse } from '../shared/writtenProse';
 import { teaCardInputs, teaCardKey } from './teaShareCard';
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
@@ -405,7 +406,7 @@ async function productMeta(id: string, workerOrigin: URL, path: string, source?:
     // the shop bought a tea: the public record carries no such field and the
     // entry is the text already printed on the public page.
     const description = (
-      withAges(GENERATED_ENTRY_OPENERS[p.id || id] ?? '') || p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
+      withAges(GENERATED_ENTRY_OPENERS[p.id || id] ?? '') || p.description || writtenProse(reviewedLotProse(p.id || id, 'lore', p.lore)) ||
       (isTeaware ? `${name}, teaware from Teajia.` : `${name}, ${[p.type, 'tea'].filter(Boolean).join(' ')}${origin ? ` from ${origin}` : ''}.`)
     ).slice(0, 300);
     const photo = absoluteMediaUrl(p.image_url);
