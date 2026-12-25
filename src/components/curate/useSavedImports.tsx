@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken, type CurateImportDetail, type CurateImportFinalizeResult } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { nextLibraryImportFocusId, type LibraryImportFocusRequest } from '../TeaCompass/LibraryImportsSection';
 import { ImportPanel } from '../TeaCompass/import/ImportPanel';
+import { buildImportReviewModel } from '../TeaCompass/import/importReviewDomain';
+import type { WaitingImport } from './WaitingFromOthers';
+import { importUnfinished, useIncompleteImports } from './useIncompleteImports';
 
 const NONE: CurateImportDetail[] = [];
 
@@ -22,11 +25,7 @@ export function useSavedImports(activeAccountId: string | null, activeUserId: st
   const [libraryDeleteFocusRequest, setLibraryDeleteFocusRequest] = useState<LibraryImportFocusRequest | null>(null);
   const [importPointerId, setImportPointerId] = useState<string | null>(null);
   const importTriggerRef = useRef<HTMLButtonElement>(null);
-  const { data: incompleteImports } = useQuery({
-    queryKey: ['curate-imports', 'incomplete', activeAccountId],
-    queryFn: () => api.curateImports.listIncomplete(),
-    enabled: hasToken() && !!activeAccountId,
-  });
+  const { data: incompleteImports } = useIncompleteImports(activeAccountId);
   useLayoutEffect(() => {
     setImportOpen(false); setImportDetail(null); setImportDetails([]); setImportAccountId(activeAccountId); setImportPanelVersion(version => version + 1);
     setBusyLibraryImportId(null); setLibraryImportErrors({}); setLibraryDeleteFocusRequest(null);
@@ -47,8 +46,8 @@ export function useSavedImports(activeAccountId: string | null, activeUserId: st
       if (activeAccountId) localStorage.removeItem(`teajia-curate-import:${activeAccountId}`);
       return;
     }
-    const imports = (incompleteImports?.imports ?? []).filter(detail => detail.batch.review_state !== 'completed' && detail.batch.review_state !== 'abandoned');
-    const selected = importPointerId && pointedImport && pointedImport.batch.review_state !== 'completed' && pointedImport.batch.review_state !== 'abandoned' ? pointedImport : imports[0] ?? null;
+    const imports = (incompleteImports?.imports ?? []).filter(importUnfinished);
+    const selected = importPointerId && pointedImport && importUnfinished(pointedImport) ? pointedImport : imports[0] ?? null;
     const queried = selected && !imports.some(detail => detail.batch.id === selected.batch.id) ? [selected, ...imports] : imports;
     const activeDetail = importDetail;
     const merged = queried.map(detail => activeDetail?.batch.id === detail.batch.id ? activeDetail : detail);
@@ -165,10 +164,20 @@ export function useSavedImports(activeAccountId: string | null, activeUserId: st
     }
   }, [activeAccountId, importDetails, queryClient]);
 
+  const unfinished = importAccountId === activeAccountId ? importDetails : NONE;
+  /** The unfinished lists as rows that wait, each with how many teas are left to confirm. */
+  const waiting = useMemo((): WaitingImport[] => unfinished.map(detail => ({
+    id: detail.batch.id, title: detail.batch.title || 'Untitled import', toConfirm: detail.items.length - buildImportReviewModel(detail).readyCount,
+  })), [unfinished]);
+  const continueImport = useCallback((id: string, trigger: HTMLButtonElement) => {
+    const detail = unfinished.find(item => item.batch.id === id);
+    if (detail) openSavedImport(detail, trigger);
+  }, [unfinished, openSavedImport]);
+
   return {
-    beginNewImport, beginNewImportFrom, openSavedImport,
-    importDetails: importAccountId === activeAccountId ? importDetails : NONE,
-    section: { imports: importAccountId === activeAccountId ? importDetails : NONE, busyImportId: busyLibraryImportId, errorByImportId: libraryImportErrors, focusRequest: libraryDeleteFocusRequest, onDelete: deleteSavedImport },
+    waiting, continueImport, beginNewImport, beginNewImportFrom, openSavedImport,
+    importDetails: unfinished,
+    section: { imports: unfinished, busyImportId: busyLibraryImportId, errorByImportId: libraryImportErrors, focusRequest: libraryDeleteFocusRequest, onDelete: deleteSavedImport },
     panel: importOpen ? <ImportPanel key={importPanelVersion} accountId={activeAccountId || 'guest'} initialDetail={importDetail} onDetailChange={rememberImportDetail}
       onFinalized={handleFinalizedImport} onClose={closeImport} onNew={beginNewImport} /> : null,
   };

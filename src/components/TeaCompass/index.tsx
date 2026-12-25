@@ -1,7 +1,6 @@
 import '../../styles/manage-rooms.css';
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
 import type { WaitingIntake } from '../curate/LibraryWaiting.tsx';
-import { buildImportReviewModel } from './import/importReviewDomain';
 import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
@@ -10,9 +9,7 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Check, Loader2, Mic, Plus, Search, Square, X } from 'lucide-react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { entryHasDeliberateInput, useTeaCompassStore } from '../../lib/teaCompassStore';
-import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { saveRecordedTeaNote } from '../../lib/recordedTeaNote';
 import type { VoiceRecording } from '../../lib/pendingTranscriptions';
 import { LegacyLocalRecovery } from './LegacyLocalRecovery';
@@ -24,7 +21,7 @@ import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../cura
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
 import type { SampleTasting } from '../../samples/types';
-import { api, hasToken } from '../../lib/api';
+import { hasToken } from '../../lib/api';
 import type { CompassCategory, TeaType } from './types';
 import { entryIsSample } from './types';
 import { CompassIcon } from './CompassIcon';
@@ -43,6 +40,7 @@ import { CompassShareModal } from './CompassShareModal';
 import { BatchCaptureRow } from './BatchCaptureRow';
 import { CompassEntryDetailPanel } from './CompassEntryDetailPanel';
 import { LedgerOverviewPanel } from './LedgerOverviewPanel';
+import { useIncomingShares } from '../curate/useIncomingShares';
 import { useSavedImports } from '../curate/useSavedImports';
 import { LibraryImportsSection } from './LibraryImportsSection';
 import { SampleOrderAction } from './SampleOrderAction';
@@ -153,7 +151,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const samplesList = useSampleStore((s) => s.samples);
 
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
 
 
   // Mode: sourcing (editing an entry), library (browse past captures), or buying (ledger).
@@ -178,60 +175,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   // Incoming pending shares (not yet accepted into compass)
   const [shareModalOpen, setShareModalOpen] = useState(false);
-  // Track dismissed IDs locally for instant UI removal before refetch
-  const [dismissedShareIds, setDismissedShareIds] = useState<Set<string>>(new Set());
-  // Track which share ID is being acted on for per-card loading state
-  const [actingShareId, setActingShareId] = useState<string | null>(null);
-
-  const { data: incomingShares } = useQuery({
-    queryKey: ['compass-incoming'],
-    queryFn: () => api.compass.getIncoming(),
-    enabled: hasToken(),
-    refetchInterval: 60_000,
-    select: (data: any) => (data?.shares || []) as Array<{
-      id: string;
-      tea_key: string;
-      shared_metadata: any;
-      source_user_name?: string;
-      source_account_name?: string;
-    }>,
-  });
-
-  // Visible shares = server list minus optimistically dismissed ones
-  const visibleShares = (incomingShares || []).filter(s => !dismissedShareIds.has(s.id));
-
-  const acceptShareMutation = useMutation({
-    mutationFn: (shareId: string) => api.compass.acceptShare(shareId),
-    onMutate: (shareId) => {
-      setActingShareId(shareId);
-      // Optimistically remove from UI immediately
-      setDismissedShareIds(prev => new Set([...prev, shareId]));
-    },
-    onSuccess: async () => {
-      await hydrateCompassEntries();
-      queryClient.invalidateQueries({ queryKey: ['compass-incoming'] });
-    },
-    onError: (_, shareId) => {
-      // Restore if failed
-      setDismissedShareIds(prev => { const s = new Set(prev); s.delete(shareId); return s; });
-    },
-    onSettled: () => setActingShareId(null),
-  });
-
-  const declineShareMutation = useMutation({
-    mutationFn: (shareId: string) => api.compass.declineShare(shareId),
-    onMutate: (shareId) => {
-      setActingShareId(shareId);
-      setDismissedShareIds(prev => new Set([...prev, shareId]));
-    },
-    onError: (_, shareId) => {
-      setDismissedShareIds(prev => { const s = new Set(prev); s.delete(shareId); return s; });
-    },
-    onSettled: () => {
-      setActingShareId(null);
-      queryClient.invalidateQueries({ queryKey: ['compass-incoming'] });
-    },
-  });
+  const { shares, acting: actingShare, take: takeShare, decline: declineShare } = useIncomingShares();
 
   // Screen and address in step, both ways (browser back and forward work).
   useModeInAddress<CompassMode>(mode, setMode, initialMode || 'sourcing', onModeChange);
@@ -256,7 +200,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // sheet, which has closed and taken that button with it.
   const libraryAddTriggerRef = useRef<HTMLButtonElement | null>(null);
   const saved = useSavedImports(activeAccountId, activeUserId);
-  const { beginNewImport, beginNewImportFrom, openSavedImport, importDetails } = saved;
+  const { beginNewImport, beginNewImportFrom, openSavedImport, waiting: waitingImports, continueImport } = saved;
 
   // Auto-collapse the header on scroll. We hide it when the user scrolls
   // down (engaged with the form) and reveal on scroll up. Threshold + a
@@ -365,18 +309,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // Shares and imports wait in the Library's Waiting with everything else
   // (the Curate and Waiting plan, slice 11), not as a number on the tab.
   const waitingIntake: WaitingIntake = useMemo(() => ({
-    shares: visibleShares.map(share => {
-      const meta = share.shared_metadata || {};
-      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · '), type: meta.type ?? null, photo: (Array.isArray(meta.photos) ? meta.photos.find(Boolean) : undefined) || undefined };
-    }),
-    actingShare: actingShareId,
-    onTakeShare: id => acceptShareMutation.mutate(id),
-    onDeclineShare: id => declineShareMutation.mutate(id),
-    imports: importDetails.map(detail => ({
-      id: detail.batch.id, title: detail.batch.title || 'Untitled import', toConfirm: detail.items.length - buildImportReviewModel(detail).readyCount,
-    })),
-    onContinueImport: (id, trigger) => { const detail = importDetails.find(item => item.batch.id === id); if (detail) openSavedImport(detail, trigger); },
-  }), [visibleShares, actingShareId, acceptShareMutation, declineShareMutation, importDetails, openSavedImport]);
+    shares, actingShare, onTakeShare: takeShare, onDeclineShare: declineShare,
+    imports: waitingImports, onContinueImport: continueImport,
+  }), [shares, actingShare, takeShare, declineShare, waitingImports, continueImport]);
 
 
   const handleSelectEntry = useCallback(

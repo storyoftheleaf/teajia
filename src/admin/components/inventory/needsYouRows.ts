@@ -33,6 +33,12 @@ function amountOf(group: NeedsGroup, entry: TeaCompassEntry, receipts: readonly 
     needsAmountText: [grams && `${grams.toLocaleString('en-US')} g`, pieces && `${pieces.toLocaleString('en-US')} ${pieces === 1 ? 'piece' : 'pieces'}`].filter(Boolean).join(', ') };
 }
 
+/** A Library card with nothing on the shelf, as a row Stock's side bar can open. */
+export const cardAsProduct = (entry: TeaCompassEntry): Product => ({
+  ...curateHoldingAsProduct({ entry: { id: entry.id }, stock_grams: 0, sample_grams: entry.sampleGrams ?? null, samples: [] } as unknown as SampleHolding, entry),
+  imageUrl: entry.photos?.find(Boolean) ?? '',
+});
+
 /** Every tea that needs a decision, once, on one side of Stock. `held` keeps the
  *  teas just answered where they were, so an answer can be undone. */
 export function needsYouRows({ entries, products, proposals, purchaseStatusFor, wares, held }: {
@@ -59,8 +65,7 @@ export function needsYouRows({ entries, products, proposals, purchaseStatusFor, 
     // Two records of one shelf tea stay two rows; only the first wears the shelf's own.
     const onShelf = productId && !taken.has(productId) ? shelf.get(productId) : undefined;
     if (onShelf) taken.add(onShelf.id);
-    const base = onShelf ?? { ...curateHoldingAsProduct({ entry: { id: entry.id }, stock_grams: 0, sample_grams: entry.sampleGrams ?? null, samples: [] } as unknown as SampleHolding, entry),
-      imageUrl: entry.photos?.find(Boolean) ?? '' };
+    const base = onShelf ?? cardAsProduct(entry);
     return [{ ...base, productName: base.productName || 'Unnamed tea', vendor: base.vendor || entry.vendorName || undefined, needs, needsEntryId: entry.id, ...amountOf(needs, entry, pending) } as NeedsProduct];
   });
   return { rows, count };

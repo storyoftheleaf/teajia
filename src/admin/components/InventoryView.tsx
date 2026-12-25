@@ -7,7 +7,7 @@ import { preparationHeadings, preparationHeadingText, stockQuantityLabel, summar
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { useSampleSteps } from './inventory/stock/StockSampleSteps';
 import { useOnTheWay, WAY_COLUMNS } from './inventory/stock/OnTheWay';
-import { useStockNeedsYou, NEEDS_COLUMNS } from './inventory/stock/StockNeedsYou';
+import { useStockNeedsYou, NEEDS_COLUMNS, NEEDS_TODO } from './inventory/stock/StockNeedsYou';
 import { StockTeaYours } from './inventory/stock/StockTeaYours';
 import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
@@ -804,6 +804,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // Needs you keeps the side bar's suppliers and groups the teas by what they wait for.
   const groupedProducts = useMemo(() => needs.on ? needs.group(rooms.active ? stockGroups?.find(group => group.key === rooms.active)?.items ?? [] : processedProducts) : stockGroups, [needs.on, needs.group, rooms.active, stockGroups, processedProducts]);
   const openRoom = needs.on ? null : rooms.active; // the one group the table is narrowed to
+  // Needs you's To do is of no tea or supplier, so it leaves while either narrows the list.
+  const todoListed = needs.on && !searchQuery?.trim() && !vendorFilter && !rooms.active;
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
     foldsByDefault: !isMobile && !way.on && !needs.on && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
@@ -2027,7 +2029,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         const stored = storedColumns.filter(column => columnOnSide(column, inventoryCategory) === key);
         (stored.length ? stored : [key]).forEach(toggleInventoryColumn);
       }} onEdit={phoneList || isEditMode || way.on || needs.on ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
-      fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])) } : undefined}
+      fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key), ...(todoListed ? [NEEDS_TODO] : [])])) } : undefined}
       filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : undefined}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
@@ -2369,7 +2371,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {/* On a phone this data-heavy table goes edge-to-edge: no side gutter, no
             card border, no rounding (those only chrome a narrow column on a small
             screen and steal width). Desktop keeps the bordered card. */}
-        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup) : phoneList ? (<>
+        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? <>{needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup, todoListed)}{todoListed && needs.todo(collapsedGroups, toggleCollapsedGroup)}</> : phoneList ? (<>
           <PhoneStockList
             emptyText={filterType === 'Samples' ? null : undefined}
             // Samples are drawn below as sample rows, bought ones included.
@@ -2588,6 +2590,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 );
               })}
               {filterType === 'Samples' && rejectedToggle}
+              {!phoneList && todoListed && needs.todo(collapsedGroups, toggleCollapsedGroup, { keys: (splitView ? renderSplitCols : renderCols).map(col => col.key), group: splitView ? renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />) : renderCols.map(renderColEl) })}
             </div>
           ) : (
             /* --- FLAT TABLE (with virtualization) --- */
@@ -2705,7 +2708,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               instead of being trapped underneath it. Resets to 0 on desktop. */}
           </div>
 
-          {processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && (
+          {processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && !(todoListed && needs.todoCount > 0) && (
             <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
               <Leaf size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
               <div className="font-display text-ui-17 text-tea-text">{way.empty ?? needs.empty ?? 'Nothing here yet'}</div>

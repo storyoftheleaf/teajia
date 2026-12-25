@@ -1192,8 +1192,8 @@
 .stock-view table.inv-tight{width:100%!important;min-width:0!important;max-width:100%!important}
 .stock-view table.inv-tight col{width:auto!important}
 .stock-view table.inv-tight col:first-child{width:25%!important}
-.stock-view tr[data-product-id]{height:38px!important;background:var(--tea-bg)}
-.stock-view tr[data-product-id] td{padding:3px 7px;position:static!important;background:transparent!important;min-width:0}
+.stock-view tr:is([data-product-id],[data-needs-todo]){height:38px!important;background:var(--tea-bg)}
+.stock-view tr:is([data-product-id],[data-needs-todo]) td{padding:3px 7px;position:static!important;background:transparent!important;min-width:0}
 .stock-view [data-stock-column=productName] button{font-size: var(--fs-ui-15)!important;line-height:1.12;white-space:normal;text-align:left}
 .stock-view [data-stock-column=productName]>div>span{font-size: var(--fs-ui-11)}
 .stock-view tr:has([data-stock-column=year]) [data-stock-column=productName] span.num{display:none}
@@ -1698,9 +1698,9 @@
   .stock-view table.inv-tight th { padding:8px 10px; font-size: var(--fs-ui-11); line-height:1.25; letter-spacing:.04em; background:var(--tea-bg); }
   .stock-view table.inv-tight th+th { border-left:1px solid var(--tea-border); }
   .stock-view table.inv-tight th.text-right>button { flex-direction:row-reverse; }
-  .stock-view tr[data-product-id]>td { padding:5px 10px; vertical-align:middle; border-right:1px solid var(--tea-border); }
-  .stock-view tr[data-product-id]>td:last-child { border-right:0; }
-  .stock-view tr[data-product-id]:not([aria-selected=true]):hover { background:var(--tea-accent-sub); }
+  .stock-view tr:is([data-product-id],[data-needs-todo])>td { padding:5px 10px; vertical-align:middle; border-right:1px solid var(--tea-border); }
+  .stock-view tr:is([data-product-id],[data-needs-todo])>td:last-child { border-right:0; }
+  .stock-view tr:is([data-product-id],[data-needs-todo]):not([aria-selected=true]):hover { background:var(--tea-accent-sub); }
   .stock-view [data-stock-column=productName]>div { gap:1px; }
   .stock-view [data-stock-column=productName]>div>button { font-size: var(--fs-ui-15); line-height:18px; }
   .stock-view [data-stock-column=productName]>div>span { font-size: var(--fs-ui-11); line-height:14px; color:var(--tea-text-dim); }
