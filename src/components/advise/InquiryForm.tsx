@@ -8,6 +8,7 @@ import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { fetchWithTimeout, getApiOrigin } from '../../lib/api';
+import { isEmailAddress } from '../../lib/checkoutDetails';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import {
   SERVICE_GUIDANCE, buildInquiryVision, guidanceAdvice, restoreGuidanceAnswers, serviceForInterest,
@@ -228,6 +229,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) newErrors.name = 'Name is required';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
+    else if (!isEmailAddress(formData.email)) newErrors.email = 'Check your email address';
     const vision = buildInquiryVision(service, guidanceAnswers, formData.vision);
     if (!vision) newErrors.vision = note ? 'A few words first' : 'Choose a service or add a short note';
     if (Object.keys(newErrors).length > 0) {

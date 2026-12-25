@@ -16978,26 +16978,22 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
   const name = typeof nameValue === 'string' ? nameValue.trim() : '';
   const contact = typeof contactValue === 'string' ? contactValue.trim() : '';
 
-  if (body.whatsapp_handoff !== undefined && typeof body.whatsapp_handoff !== 'boolean') {
-    return json({ error: 'WhatsApp handoff must be true or false.' }, 400);
-  }
-  const whatsappHandoff = body.whatsapp_handoff === true;
-  if (whatsappHandoff && source !== 'website') {
-    return json({ error: 'WhatsApp handoff is only available for website orders.' }, 400);
-  }
-  if (whatsappHandoff && body.whatsapp_confirmation_consent === true) {
-    return json({ error: 'Choose a WhatsApp handoff or an automatic confirmation, not both.' }, 400);
-  }
-  if (!name || (!contact && !whatsappHandoff)) {
-    return json({ error: 'Name and contact are required' }, 400);
-  }
+  // No request is saved without a way to answer it (Adrian, 2026-12-25). The
+  // old "send it from WhatsApp yourself" checkout saved orders with no contact;
+  // a page still open from before that change is told what to add.
+  if (!name) return json({ error: 'Name and contact are required' }, 400);
+  if (!contact) return json({ error: 'Enter your WhatsApp number or email so the shop can reply.' }, 400);
   const nameError = inquiryFieldTooLong('Name', name, INQUIRY_MAX_NAME);
   if (nameError) return json({ error: nameError }, 400);
   const contactError = inquiryFieldTooLong('Contact', contact, INQUIRY_MAX_CONTACT);
   if (contactError) return json({ error: contactError }, 400);
 
-  if (source === 'website' && contact && !inquiryEmail(contact) && !inquiryPhone(contact)) {
+  if (!inquiryEmail(contact) && !inquiryPhone(contact)) {
     return json({ error: 'Enter a valid email or phone number so the store can reply.' }, 400);
+  }
+  // A number without its country cannot be written to from another one.
+  if (source === 'website' && !inquiryEmail(contact) && !internationalWhatsAppNumber(contact)) {
+    return json({ error: 'Enter your WhatsApp number with + and its country code so the store can reply.' }, 400);
   }
 
   if (body.whatsapp_confirmation_consent !== undefined && typeof body.whatsapp_confirmation_consent !== 'boolean') {
@@ -17063,15 +17059,8 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     if (!store) return json({ error: 'Store not found' }, 404);
     const accountId = store.id;
     const personalSeller = store.personal_inventory_user_id;
-    if (personalSeller && (source !== 'website' || whatsappHandoff)) {
+    if (personalSeller && source !== 'website') {
       return restError(400, 'Use website checkout to order from this seller.', 'personal_store_checkout_required');
-    }
-    if (whatsappHandoff) {
-      const business = await env.DB.prepare('SELECT whatsapp_number FROM accounts WHERE id=?').bind(accountId).first<{ whatsapp_number: string | null }>();
-      const businessNumber = business?.whatsapp_number?.trim() || '';
-      if (!internationalWhatsAppNumber(businessNumber.startsWith('+') ? businessNumber : `+${businessNumber}`)) {
-        return json({ error: 'This store has not configured a valid WhatsApp number. Add your contact details to save an order instead.' }, 400);
-      }
     }
     const tokenHash = await sha256Hex(normalized.value.trackingToken);
     const location = typeof body.customer_location === 'string' ? body.customer_location.trim() : '';
@@ -17177,9 +17166,10 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         const addressErrors = validateUsShippingAddress(usAddress);
         if (Object.keys(addressErrors).length) return json({ error: Object.values(addressErrors)[0], fields: addressErrors }, 400);
       }
-      if (whatsappRecipient) {
+      const buyerNumber = internationalWhatsAppNumber(contact);
+      if (buyerNumber) {
         const business = await env.DB.prepare('SELECT whatsapp_number FROM accounts WHERE id=?').bind(accountId).first<{ whatsapp_number: string | null }>();
-        if (business?.whatsapp_number?.replace(/\D/g, '') === whatsappRecipient.slice(1)) {
+        if (business?.whatsapp_number?.replace(/\D/g, '') === buyerNumber.slice(1)) {
           return json({ error: 'Enter your own WhatsApp number, rather than the store’s number.' }, 400);
         }
       }
@@ -17205,7 +17195,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const payableTea = livePayPal && (usShippingRequested || pickupRequested);
       let checkout: { ownerId: string; lines: Awaited<ReturnType<typeof authorizeInvoiceLines>> } | null = null;
       // Unpriced, unknown-stock and mixed-owner baskets go through review.
-      if (!quoteFirst && (pickup || shipping || payableTea) && !whatsappHandoff &&
+      if (!quoteFirst && (pickup || shipping || payableTea) &&
           lines.length > 0 && lines.every(line => line.product_id && line.price_at_sale > 0)) {
         const owner = await env.DB.prepare(`SELECT a.owner_user_id FROM accounts a
           JOIN account_members m ON m.account_id=a.id AND m.user_id=a.owner_user_id
@@ -17238,8 +17228,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const buyerId=buyer?(knownBuyer?.id??`web_${accountId}_${buyer.userId}`):null;
       const requestId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
       const invoiceId = crypto.randomUUID();
-      const handoffNote = whatsappHandoff ? 'Customer will start the WhatsApp chat; not yet contacted.' : '';
-      const requestMessage = [location ? `Shipping location: ${location}` : '', handoffNote, notes].filter(Boolean).join('\n\n') || null;
+      const requestMessage = [location ? `Shipping location: ${location}` : '', notes].filter(Boolean).join('\n\n') || null;
       const customerPhone = inquiryPhone(phoneCandidate) || inquiryPhone(contact);
       const shippingTarget = env.SHIPPING_PAYMENT_NOTIFICATIONS_ENABLED === 'true' && env.SHIPPING_PAYMENT_NOTIFICATIONS_ACCOUNT_ID === accountId
         ? await prepareShippingNotificationTarget(env.DB, env, { accountId, inquiryId: requestId,
@@ -17266,7 +17255,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,'unpaid',?,?,?,?,?)`
           ).bind(invoiceId, accountId, invoiceNumber, name, customerPhone, normalized.value.currency,buyerId,buyerLibrary,
             shipping ? shipping.usd : 0, checkout && pickup ? PICKUP_DESTINATION : location || null,
-            deliveryAddress || null, shipping?.packedGrams ?? null, requestId, checkout ? 'Pending' : 'Draft', `From order request ${normalized.value.refNumber}. ${whatsappHandoff ? handoffNote : `Reply to: ${contact}.`} ${notes ? `Customer note: ${notes}. ` : ''}${checkout ? livePayPal ? 'Awaiting PayPal payment. Shipping quoted separately where applicable.' : 'Awaiting bank transfer.' : 'Review prices and availability before sending.'}`,
+            deliveryAddress || null, shipping?.packedGrams ?? null, requestId, checkout ? 'Pending' : 'Draft', `From order request ${normalized.value.refNumber}. Reply to: ${contact}. ${notes ? `Customer note: ${notes}. ` : ''}${checkout ? livePayPal ? 'Awaiting PayPal payment. Shipping quoted separately where applicable.' : 'Awaiting bank transfer.' : 'Review prices and availability before sending.'}`,
             personalSeller || checkout?.ownerId || null, personalSeller || checkout?.ownerId || null,
             pickupRequested ? 'bali_pickup' : usShippingRequested ? 'us_shipping' : null,
             pickupRequested ? null : 'requested', paymentDeadline),
@@ -32765,6 +32754,16 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   const customerPhone: string | null =
     (typeof body.contact_phone === 'string' && body.contact_phone.trim()) ||
     firstRecipient?.phone || null;
+  // A customer whose record holds a phone or email can be answered from it; anyone else must leave a number.
+  if (!inquiryPhone(customerPhone)) {
+    const known = customerId
+      ? await env.DB.prepare('SELECT email, phone, whatsapp FROM customers WHERE id = ? AND account_id = ?')
+        .bind(customerId, accountId).first<{ email: string | null; phone: string | null; whatsapp: string | null }>()
+      : null;
+    if (!inquiryEmail(known?.email || '') && !inquiryPhone(known?.phone) && !inquiryPhone(known?.whatsapp)) {
+      return json({ error: 'Enter your WhatsApp number so the shop can reply.' }, 400);
+    }
+  }
 
   // Validate picks against the collection's items. Only Active products. Pricing
   // scales with the recipient's chosen amount: the curator's recommended_price_usd

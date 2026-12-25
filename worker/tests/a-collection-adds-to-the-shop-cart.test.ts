@@ -35,7 +35,7 @@ function seed() {
 function order(db: SqliteD1, line: Record<string, unknown>) {
   const body = {
     source: 'website', store_slug: 'shop', tracking_token: TOKEN, ref_number: 'TJ-LINK',
-    customer_name: 'Daniel', customer_contact: '', whatsapp_handoff: true, customer_location: 'Ubud, Indonesia',
+    customer_name: 'Daniel', customer_contact: 'daniel@example.com', customer_location: 'Ubud, Indonesia',
     currency: 'USD', total_estimate_usd: 19,
     items: [{ id: 'private-tea', name: 'Liu Bao', category: 'tea', storeSlug: 'shop', quantityGrams: 100, packGrams: 100, packs: 1, pricePerGram: 0.19, totalPrice: 19, ...line }],
   };

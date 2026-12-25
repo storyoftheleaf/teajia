@@ -1,7 +1,11 @@
 import { usStateCode, validateUsShippingAddress } from './usShippingAddress';
+import { internationalWhatsAppNumber } from './whatsappContact';
 
 export type DeliveryChoice = 'bali-delivery' | 'bali-pickup' | 'indonesia' | 'international';
-export type ReplyChannel = 'whatsapp' | 'website' | 'whatsapp-chat';
+/** The same shape the server accepts (`inquiryEmail`). */
+export const isEmailAddress = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+export type ReplyChannel = 'whatsapp' | 'website';
 
 export interface CheckoutDetails {
   name: string;
@@ -60,9 +64,12 @@ export function validateCheckoutDetails(details: CheckoutDetails, channel: Reply
   if (!details.name.trim()) errors.name = 'Enter your name.';
   const contact = details.contact.trim();
   if (channel === 'website') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) errors.contact = 'Enter an email address so we can reply.';
-  } else if (channel === 'whatsapp' && (!/^\+?[\d\s().-]+$/.test(contact) || contact.replace(/\D/g, '').length < 7)) {
-    errors.contact = 'Enter your WhatsApp number, including the country code.';
+    if (!isEmailAddress(contact)) errors.contact = 'Enter an email address so we can reply.';
+  } else if (!contact) {
+    // No order is saved without a way to answer it (Adrian, 2026-12-25).
+    errors.contact = 'Enter your WhatsApp number so we can reply, or choose Email above.';
+  } else if (!internationalWhatsAppNumber(contact)) {
+    errors.contact = 'Check your WhatsApp number and choose its country.';
   }
   if (details.delivery !== 'bali-pickup' && !details.location.trim()) errors.location = 'Enter your town or area.';
   if (details.delivery === 'international' && details.country.trim().length < 2) errors.country = 'Enter the destination country.';

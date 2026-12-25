@@ -188,7 +188,12 @@ it('keeps Inward public but declines direct and name-based preparation until a c
       whatsapp_url: expect.stringContaining('https://wa.me/'),
       lines: [{ ...counted, grams: 50 }],
     });
-    expect(db.sqlite.prepare("SELECT COUNT(*) AS count FROM inquiries WHERE source = 'ai_prepared'").get()).toEqual({ count: 1 });
+    // The link works, but nothing the shop could not answer is saved.
+    const saved = () => db.sqlite.prepare("SELECT email, phone FROM inquiries WHERE source = 'ai_prepared'").all();
+    expect(await publicTool('prepare_order', { items: [{ id, grams: 50 }], phone: 'x', email: 'maria' })).toMatchObject({ reference: null });
+    expect(saved()).toEqual([]);
+    expect((await publicTool('prepare_order', { items: [{ id, grams: 50 }], phone: '+12015550123', email: 'maria' })).reference).toBeTruthy();
+    expect(saved()).toEqual([{ email: '', phone: '+12015550123' }]);
   } finally {
     db.close();
   }

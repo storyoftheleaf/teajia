@@ -12,7 +12,7 @@ type ProductFixture = {
 class ConfirmCollectionDb {
   insertedLine: { product_id: string | null; custom_name: string | null; quantity: number; price_at_sale: number } | null = null;
 
-  constructor(private fixture: ProductFixture) {}
+  constructor(private fixture: ProductFixture, private recipients = '[]', private customer: Record<string, string | null> | null = null) {}
 
   prepare(sql: string) {
     const normalized = sql.replace(/\s+/g, ' ').trim().toLowerCase();
@@ -32,11 +32,12 @@ class ConfirmCollectionDb {
       },
       first: async () => {
         if (normalized.includes('from collection_publications where slug = ?')) {
-          return { id: 'publication-1', collection_id: 'collection-1', unpublished_at: null, recipients_json: '[]' };
+          return { id: 'publication-1', collection_id: 'collection-1', unpublished_at: null, recipients_json: this.recipients };
         }
         if (normalized.includes('from collections where id = ?')) {
           return { id: 'collection-1', account_id: 'account-1', title: 'Test collection', status: 'active' };
         }
+        if (normalized.includes('from customers where id = ?')) return this.customer;
         if (normalized.startsWith('update accounts set invoice_seq')) {
           return { invoice_seq: 7, invoice_prefix: 'INV' };
         }
@@ -80,13 +81,38 @@ describe('collection confirmation invoice lines', () => {
     const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `test-${fixture.type}` },
-      body: JSON.stringify({ picks: [{ item_id: 'item-1', quantity: fixture.pickedQuantity }] }),
+      body: JSON.stringify({ contact_phone: '+12015550123', picks: [{ item_id: 'item-1', quantity: fixture.pickedQuantity }] }),
     }), { DB: db } as any);
 
     expect(response.status).toBe(201);
     const { total, ...expectedLine } = expected;
     expect(db.insertedLine).toMatchObject(expectedLine);
     expect(db.insertedLine!.quantity * db.insertedLine!.price_at_sale).toBe(total);
+  });
+
+  it('refuses picks from someone the shop could not answer', async () => {
+    const db = new ConfirmCollectionDb({ type: 'Oolong', recommendedQuantity: 50, recommendedPriceUsd: 12, pickedQuantity: 50 });
+    const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'test-no-contact' },
+      body: JSON.stringify({ contact_name: 'Guest', picks: [{ item_id: 'item-1', quantity: 50 }] }),
+    }), { DB: db } as any);
+    expect(response.status).toBe(400);
+    expect(db.insertedLine).toBeNull();
+  });
+
+  it.each([
+    ['no phone or email', { email: null, phone: null, whatsapp: null }, 400],
+    ['an email', { email: 'guest@example.com', phone: null, whatsapp: null }, 201],
+  ] as const)('answers a named customer from a record with %s', async (label, customer, status) => {
+    const db = new ConfirmCollectionDb({ type: 'Oolong', recommendedQuantity: 50, recommendedPriceUsd: 12, pickedQuantity: 50 },
+      JSON.stringify([{ customer_id: 'customer-1', name: 'Guest' }]), customer);
+    const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `test-named-${label}` },
+      body: JSON.stringify({ picks: [{ item_id: 'item-1', quantity: 50 }] }),
+    }), { DB: db } as any);
+    expect(response.status).toBe(status);
   });
 
   it('rejects a Draft product without creating an invoice line', async () => {
@@ -96,7 +122,7 @@ describe('collection confirmation invoice lines', () => {
     const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'test-draft' },
-      body: JSON.stringify({ picks: [{ item_id: 'item-1', quantity: 50 }] }),
+      body: JSON.stringify({ contact_phone: '+12015550123', picks: [{ item_id: 'item-1', quantity: 50 }] }),
     }), { DB: db } as any);
 
     expect(response.status).toBe(400);

@@ -1,3 +1,7 @@
+## 2026-12-25: No order is saved without a way to answer it
+
+An order (TJB-00017) arrived with a home address and no phone or email, because the WhatsApp choice let a buyer leave the number empty. Adrian: "if it doesn't require it, then I'm screwed." Checkout now needs a WhatsApp number with its country, or an email, and the server refuses any order request without one, including from pages opened before the change. See [WhatsApp orders](WHATSAPP_ORDER_SETUP.md#every-order-carries-a-contact).
+
 ## 2026-12-25: Your words can hold a subject, not only teas
 
 Adrian wants what he has said about tea kept privately on Your words, by subject. A note can now carry a subject and the short point it supports. The subject stands in the list by its name. Its points come first, marked as Claude's wording, and each leads to the words it came from, with their dates. The points are never given to Ask your words as his. Two empty columns on `notes`; no existing note changes. Check: `worker/tests/your-words.test.ts`. The first version hid the day under every name in the list; `newestAt` brings it back (`yourWords.test.ts`).

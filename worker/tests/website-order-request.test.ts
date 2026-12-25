@@ -71,94 +71,55 @@ async function trackedOrder(db: SqliteD1) {
 }
 
 describe('website order requests', () => {
-  it('saves a contact-free WhatsApp handoff as one pending request and draft invoice without a send', async () => {
+  it('never saves an order without a way to answer it, even from a page opened before the rule', async () => {
     const db = seed();
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='6281339712339' WHERE id='shop'");
+    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339' WHERE id='shop'");
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    const body = payload({ customer_contact: '', whatsapp_handoff: true, total_estimate_usd: 0 });
-    const response = await create(db, body);
-    expect(response.status).toBe(201);
-    const saved = await response.json() as any;
-    expect(saved).toMatchObject({ success: true, invoice_id: expect.any(String), invoice_number: expect.any(String), tracking_token: TOKEN });
-    const inquiry = db.sqlite.prepare('SELECT account_id, email, phone, status, message, converted_invoice_id FROM inquiries').get() as any;
-    expect(inquiry).toMatchObject({ account_id: 'shop', email: '', phone: null, status: 'new', converted_invoice_id: saved.invoice_id });
-    expect(inquiry.message).toContain('Customer will start the WhatsApp chat; not yet contacted.');
-    const invoice = db.sqlite.prepare('SELECT account_id, status, customer_whatsapp, inventory_deducted, notes FROM invoices').get() as any;
-    expect(invoice).toMatchObject({ account_id: 'shop', status: 'Draft', customer_whatsapp: null, inventory_deducted: 0 });
-    expect(invoice.notes).toContain('Customer will start the WhatsApp chat; not yet contacted.');
-    expect(invoice.notes).not.toContain('Reply to:');
-    expect(db.sqlite.prepare('SELECT quantity, price_at_sale FROM invoice_line_items').get()).toEqual({ quantity: 50, price_at_sale: 0.28 });
-    const replay = await create(db, body);
-    expect(replay.status).toBe(200);
-    expect(await replay.json()).toMatchObject({ idempotent: true, id: saved.id, invoice_id: saved.invoice_id });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 1 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_line_items').get()).toEqual({ n: 1 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM order_whatsapp_outbox').get()).toEqual({ n: 0 });
+    for (const fields of [
+      { customer_contact: '' }, { customer_contact: '   ' }, { customer_contact: undefined }, { customer_contact: 42 },
+      { customer_contact: '', whatsapp_handoff: true }, { customer_contact: '', whatsapp_handoff: true, whatsapp_confirmation_consent: false },
+      { customer_contact: '', source: 'whatsapp' }, { customer_contact: '', source: 'cart' },
+      { customer_contact: '', source: 'consult', vision: 'Tea please' },
+    ]) {
+      const response = await create(db, payload(fields as Record<string, unknown>), true);
+      expect(response.status, JSON.stringify(fields)).toBe(400);
+      expect(await response.json()).toMatchObject({ error: 'Enter your WhatsApp number or email so the shop can reply.' });
+    }
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
+    expect(db.sqlite.prepare("SELECT invoice_seq FROM accounts WHERE id='shop'").get()).toEqual({ invoice_seq: 0 });
     expect(fetch).not.toHaveBeenCalled();
-    expect((await trackedOrder(db)).order).toMatchObject({ invoice_id: saved.invoice_id, notification_status: null });
   });
 
-  it('emails the store about the pending chat without inventing a customer recipient', async () => {
+  it('refuses a contact nobody can write to, and a WhatsApp number without its country', async () => {
+    const db = seed();
+    for (const source of ['website', 'whatsapp', 'cart']) {
+      for (const customer_contact of ['not a contact', '@yarden', '12345', 'guest@example']) {
+        expect((await create(db, payload({ source, customer_contact }))).status, `${source} ${customer_contact}`).toBe(400);
+      }
+    }
+    const local = await create(db, payload({ customer_contact: '08123456789' }));
+    expect(local.status).toBe(400);
+    expect(await local.json()).toMatchObject({ error: expect.stringContaining('country code') });
+    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339' WHERE id='shop'");
+    expect((await create(db, payload({ customer_contact: '+62 813-3971-2339', whatsapp_confirmation_consent: false }))).status).toBe(400);
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
+  });
+
+  it('keeps the WhatsApp number on the order, the request and the store’s email', async () => {
     const db = seed();
     db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339', contact_email='owner@shop.test' WHERE id='shop'");
     const fetch = vi.fn(async () => new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetch);
-    const response = await create(db, payload({ customer_contact: '', whatsapp_handoff: true }), true);
-    expect(response.status).toBe(201);
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect((await create(db, payload({ customer_contact: '+12015550123' }), true)).status).toBe(201);
+    expect(db.sqlite.prepare('SELECT email, phone FROM inquiries').get()).toEqual({ email: '+12015550123', phone: '+12015550123' });
+    const invoice = db.sqlite.prepare('SELECT customer_whatsapp, notes FROM invoices').get() as any;
+    expect(invoice.customer_whatsapp).toBe('+12015550123');
+    expect(invoice.notes).toContain('Reply to: +12015550123.');
     const sent = JSON.parse(String((fetch.mock.calls[0] as any)[1].body));
     expect(sent.to).toBe('owner@shop.test');
-    expect(sent.html).toContain('Customer will start the WhatsApp chat; not yet contacted.');
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM order_whatsapp_outbox').get()).toEqual({ n: 0 });
-  });
-
-  it('requires explicit website handoff to omit contact and rejects handoff mixed with automated consent', async () => {
-    const db = seed();
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339' WHERE id='shop'");
-    for (const fields of [
-      {}, { whatsapp_handoff: false }, { whatsapp_handoff: 'true' }, { whatsapp_handoff: 1 }, { whatsapp_handoff: null },
-      { whatsapp_handoff: true, source: 'cart' }, { whatsapp_handoff: true, source: 'whatsapp' },
-      { whatsapp_handoff: true, source: 'consult', vision: 'Tea please' },
-      { whatsapp_handoff: true, whatsapp_confirmation_consent: true, customer_contact: '+628123456789' },
-      { whatsapp_handoff: true, whatsapp_confirmation_consent: 'false' },
-      { whatsapp_handoff: true, customer_contact: 'not a contact' },
-      { whatsapp_handoff: true, customer_name: '' },
-    ]) {
-      expect((await create(db, payload({ customer_contact: '', ...fields }))).status).toBe(400);
-    }
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM order_whatsapp_outbox').get()).toEqual({ n: 0 });
-  });
-
-  it('requires the selected store to have a valid WhatsApp number before saving a handoff', async () => {
-    const db = seed();
-    seedIdentity(db, { userId: 'other-owner', accountId: 'other-shop', bundles: ['sell'] });
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339' WHERE id='other-shop'");
-    for (const number of [null, '', '123', '08123456789', 'call 6281339712339', '+1234567890123456']) {
-      db.sqlite.prepare('UPDATE accounts SET whatsapp_number=? WHERE id=?').run(number, 'shop');
-      const response = await create(db, payload({ customer_contact: '', whatsapp_handoff: true }));
-      expect(response.status).toBe(400);
-      expect(await response.json()).toMatchObject({ error: expect.stringContaining('valid WhatsApp number') });
-    }
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+62 813-3971-2339' WHERE id='shop'");
-    expect((await create(db, payload({ customer_contact: '', whatsapp_handoff: true }))).status).toBe(201);
-  });
-
-  it('keeps handoff retries scoped to the original request and store', async () => {
-    const db = seed();
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281339712339' WHERE id='shop'");
-    const body = payload({ customer_contact: '', whatsapp_handoff: true });
-    expect((await create(db, body)).status).toBe(201);
-    expect((await create(db, { ...body, notes: 'Changed request' })).status).toBe(409);
-    seedIdentity(db, { userId: 'other-owner', accountId: 'other-shop', bundles: ['sell'] });
-    db.sqlite.exec("UPDATE accounts SET whatsapp_number='+6281111111111' WHERE id='other-shop'");
-    expect((await create(db, { ...body, store_slug: 'other-shop', items: [{ ...body.items[0], storeSlug: 'other-shop' }] })).status).toBe(409);
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
+    expect(sent.html).toContain('+12015550123');
   });
 
   it('returns only the saved order store’s public WhatsApp contact on the private tracking page', async () => {
