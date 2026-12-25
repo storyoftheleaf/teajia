@@ -376,7 +376,7 @@ const AdviseIndex: React.FC = () => {
       <article>
         <CoverBand
           underBar
-          media={<EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={COVER_PHOTO} />}
+          media={<EditablePhoto slot="cover-conversation" alt="" fill eager placeholderBg="var(--tj-read-bg)" defaultPhoto={COVER_PHOTO} />}
           kicker={<Link to={OFFERINGS_PATH} className="tap-target">{BAR_WORDS.offerings}</Link>}
           title="Open a"
           italic="tea space"

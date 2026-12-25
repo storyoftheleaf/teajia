@@ -27,6 +27,8 @@
   letter-spacing: 0.005em;
   color: rgb(var(--tea-text-rgb));
 }
+/* No paragraph ends on one stranded word. Zero weight, so any rule of its own wins. */
+:where(p, li) { text-wrap: pretty; }
 .subtitle {
   font-family: var(--font-body);
   font-weight: 400;

@@ -53,10 +53,10 @@ function AboutContent() {
       </div>
 
       <section className="mb-16 md:mb-20 space-y-6">
-        <p className="body-prose">
+        <p className="max-w-[60ch] body-prose">
           Teajia is a space to support people on their journey with tea, and to keep them connected wherever they are on the planet: in China, in the United States, or travelling between.
         </p>
-        <p className="body-light">
+        <p className="max-w-[60ch] body-light">
           People come together here around the love for tea. They spend time learning deeper, and they share the gifts they find along the way: a tea, a story, a table they sat at, a place worth sitting in.
         </p>
       </section>
@@ -94,7 +94,7 @@ function AboutContent() {
             <p className="font-display text-ui-20 leading-tight text-tea-text-sec">Rasmussen</p>
           </Card>
           <div className="flex flex-col justify-center space-y-4">
-            <p className="body-prose">Adrian keeps this space, between Bali and California.</p>
+            <p className="max-w-[60ch] body-prose">Adrian keeps this space, between Bali and California.</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <Link to={ADRIAN_PAGE} className="link-text inline-flex items-center gap-2 py-2.5 hover:text-tea-gold-lt transition-colors">
                 His page
@@ -124,7 +124,7 @@ function AboutContent() {
 
       {/* The AI connection. The explainer page had no link from anywhere. */}
       <section className="mb-16 md:mb-20 border-t border-tea-border pt-8">
-        <p className="body-light mb-4">
+        <p className="max-w-[60ch] body-light mb-4">
           A shop that runs on Teajia can connect an AI assistant to its own stock, sales and customers, and work them from a conversation.
         </p>
         <Link

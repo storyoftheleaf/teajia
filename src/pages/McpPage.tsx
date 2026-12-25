@@ -115,7 +115,7 @@ export default function McpPage() {
         {/* What it is */}
         <div className="max-w-3xl">
           <PageTop className="!mb-0 !pt-0" label="The Teajia connector" title="Run your tea shop from a conversation." />
-          <p className="body-prose mt-4 text-tea-text-sec">
+          <p className="max-w-[60ch] body-prose mt-4 text-tea-text-sec">
             Connect Claude, ChatGPT or your own agent to your Teajia shop. It works the same records you do:
             it brings a sample in, prices it, writes the invoice and sends the parcel. Every change is shown
             to you first and happens only when you say yes.

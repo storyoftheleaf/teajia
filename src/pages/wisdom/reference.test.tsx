@@ -1521,7 +1521,7 @@ describe('what carries the grouping', () => {
   it('holds the measure and the one left axis', () => {
     for (const path of [...INDEX_PAGES, ...DETAIL_PAGES]) {
       const html = render(path);
-      expect(html).toContain('max-w-[66ch]');
+      expect(html).toContain('max-w-[60ch]');
       expect(html).toContain('sm:grid-cols-[7.5rem_minmax(0,1fr)]');
       // The shell takes the width now. What holds a paragraph to a readable
       // line is the measure, which is a property of the text, and it is
@@ -1578,7 +1578,7 @@ describe('what the extra width is for', () => {
   it('keeps a front-door note under its name rather than in the fact column', () => {
     // A sentence in a column of two-word facts is not a fact.
     const html = render('/wisdom');
-    expect(html).toMatch(/text-ui-17[^"]*text-tea-text-sec max-w-\[66ch\] block mt-1\.5/);
+    expect(html).toMatch(/text-ui-17[^"]*text-tea-text-sec max-w-\[60ch\] block mt-1\.5/);
   });
 });
 
