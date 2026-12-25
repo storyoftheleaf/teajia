@@ -58,5 +58,3 @@ export const CompassIcon: React.FC<CompassIconProps> = ({ className = '', filled
     </svg>
   );
 };
-
-export default CompassIcon;

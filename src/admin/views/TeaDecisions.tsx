@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BookOpen, Camera, Check, ChevronRight, FileText, Fingerprint, List, PenLine, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Camera, Check, ChevronRight, Fingerprint, List, PenLine, Search } from 'lucide-react';
 import { TeaCard } from '../../components/tea/TeaCard';
 import { Button } from '../../components/shared/Button';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';

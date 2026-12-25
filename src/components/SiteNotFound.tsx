@@ -37,5 +37,3 @@ export const SiteNotFound: React.FC<{ onReturnHome?: () => void }> = ({ onReturn
     </div>
   );
 };
-
-export default SiteNotFound;

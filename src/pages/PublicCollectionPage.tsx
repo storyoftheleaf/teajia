@@ -9,7 +9,7 @@ import { useAppStore } from '../lib/store';
 import type { PublicCollectionResponse, PublicCollectionItem, InventoryItem } from '../types';
 import { authPagePath } from '../lib/authNavigation';
 import {
-  LinkTeaEntry, linkTeaInventoryItem, useLinkTeaWriting,
+  linkTeaInventoryItem,
   type LinkTeaDetailFields, type LinkTeaSource,
 } from '../components/shop/linkTea';
 import { LinkTeaPage } from '../components/shop/LinkTeaPage';
@@ -65,12 +65,6 @@ function getPickerMode(item: PublicCollectionItem): PickerMode {
   if (t === 'sheng' || t === 'shou' || t === 'dark') return 'cake-brick';
   return 'loose-leaf';
 }
-
-// Collection prices are quoted in USD; the tag keeps the amount unambiguous.
-const fmtUsd = (n: number) => {
-  const cents = Math.round(n * 100);
-  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
-};
 
 // ── Page shell ───────────────────────────────────────────────────────────────
 

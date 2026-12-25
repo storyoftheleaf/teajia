@@ -1,4 +1,3 @@
-import React from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 // Hoisted to module scope, defining this inside EditForm gave it a new

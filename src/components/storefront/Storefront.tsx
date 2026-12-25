@@ -10,7 +10,6 @@ import { TeawareCatalog } from '../TeawareCatalog';
 import { SectionSkeleton } from '../shared/SectionSkeleton';
 import { ShopRowsOutline } from '../shared/sectionOutlines';
 import { Icons } from '../Icons';
-import { api } from '../../lib/api';
 import { CONTACT_UNAVAILABLE, resolveContactChannels } from '../../lib/contact';
 import { Cover, Dek, GroupHead, IndexRow, Kicker, SplitName } from '../people/immersive';
 import { ContributorIdentityMark } from '../shared/ContributorIdentityMark';
@@ -391,21 +390,6 @@ const StorefrontShopSection: React.FC<StorefrontShopSectionProps> = ({
 
 // ─── Events section ────────────────────────────────────────────────────────
 
-function formatEventDate(iso: string): string {
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString(undefined, {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    });
-  } catch {
-    return iso;
-  }
-}
-
 const StorefrontEventsSection: React.FC<{ events: TeaEvent[] }> = ({ events }) => {
   const [filter, setFilter] = useState<'upcoming' | 'open-seats' | 'past'>('upcoming');
   const now = new Date();
@@ -604,5 +588,3 @@ const StorefrontContactSection: React.FC<{ store: Account }> = ({ store }) => {
     </div>
   );
 };
-
-export default Storefront;

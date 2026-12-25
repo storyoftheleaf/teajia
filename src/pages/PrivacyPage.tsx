@@ -1,5 +1,4 @@
 import { PageTop } from '../components/shared/PageTop';
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { TYPOGRAPHY_CLASSES as T } from '../designTokens';

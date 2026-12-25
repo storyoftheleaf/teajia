@@ -61,5 +61,3 @@ export const AddToSampleButton: React.FC<AddToSampleButtonProps> = ({
     </button>
   );
 };
-
-export default AddToSampleButton;

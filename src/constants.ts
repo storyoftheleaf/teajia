@@ -1,6 +1,6 @@
 
 
-import { ContentType, Story, Person, LearnModule, LearnPath, StarterSet } from './types';
+import { ContentType, LearnModule, StarterSet } from './types';
 
 // Import stories and people from content directory
 export { STORIES } from './content';
@@ -8,33 +8,6 @@ export { PEOPLE, PEOPLE_DIRECTORY } from './content/people';
 
 // Re-declare PEOPLE for use in this file's exports
 import { PEOPLE } from './content/people';
-
-// Navigation Configuration
-export const MAIN_NAV_ITEMS = [
-  { id: 'MAGAZINE', label: 'Read', icon: 'Book', hint: 'Editorial space: interviews, visual stories, contributor pieces' },
-  { id: 'OFFERINGS', label: 'Partner', icon: 'Sparkles', hint: 'For-hire services: tea sessions, design curation, circles' },
-  { id: 'SHOP', label: 'Shop', icon: 'Bag', hint: 'Product store: teas, teaware, and curated collections' },
-] as const;
-
-export const UTILITY_NAV = {
-  YOUR_TABLE: { id: 'YOUR_TABLE', label: 'Your Table', icon: 'User', position: 'topRight' },
-} as const;
-
-export const CENTER_NAV = {
-  id: 'HOME',
-  label: 'Teajia',
-  type: 'logo',
-} as const;
-
-export const NAV_ONBOARDING_MESSAGES = {
-  magazine: 'Read interviews, visual stories, and tea house building.',
-  learn: 'A toolkit for your tea practice — courses, glossary, videos, journeys, and shared wisdom.',
-  offerings: 'Book sessions, design services, or join circles.',
-  shop: 'Browse and purchase teas, teaware, and starter sets.',
-  center: 'Return to home and discover featured content.',
-  account: 'Manage your profile, preferences, and saved items.',
-} as const;
-
 
 export const LEARN_CURRICULUM: LearnModule[] = [
   {
@@ -188,32 +161,6 @@ export const LEARN_CURRICULUM: LearnModule[] = [
     ]
   }
 ];
-
-export const LEARN_PATHS: LearnPath[] = [
-  {
-    id: 'path-beginner',
-    title: 'Beginner',
-    description: 'Start here. The leaf, the water, and your first cup.',
-    icon: 'Leaf',
-    modules: ['m1', 'm4', 'm2']
-  },
-  {
-    id: 'path-brewing',
-    title: 'Brewing Mastery',
-    description: 'Master the technical craft of brewing.',
-    icon: 'Teapot',
-    modules: ['m1', 'm2', 'm5', 'm3']
-  },
-  {
-    id: 'path-community',
-    title: 'Community & Culture',
-    description: 'Tea culture, connection, and sharing.',
-    icon: 'Teapot',
-    modules: ['m6', 'm4', 'm3', 'm1']
-  }
-];
-
-export const LEARN_STORIES = [];
 
 // NEW: Separate Tea-focused and Teaware-focused Starter Sets
 export const STARTER_TEA_SETS: StarterSet[] = [

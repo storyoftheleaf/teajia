@@ -1,4 +1,3 @@
-import React from 'react';
 import type { InventoryItem } from '../../../types';
 import { fmtShopPrice } from '../../../utils/formatNumber';
 import { offeredSizes, quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -32,6 +31,21 @@ describe('cart controls inside checkout', () => {
     const buttons = render().match(/<button\b[^>]*>/g) ?? [];
     expect(buttons.length).toBeGreaterThanOrEqual(4);
     expect(buttons.every(button => button.includes('type="button"'))).toBe(true);
+  });
+});
+
+describe('a tea with little left', () => {
+  const line = (stockGrams?: number) => renderToStaticMarkup(
+    <MemoryRouter><CartItemRow item={item} stockGrams={stockGrams} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,
+  );
+  it('offers no more than the shop has, and says so when the line asks for more', () => {
+    expect(line(60)).toContain('60 g left. Choose a smaller amount.');
+    expect(line(60)).not.toContain('aria-label="100g pack');
+    expect(line(100)).not.toContain(' g left');
+  });
+  it('says nothing before the catalogue is read', () => {
+    expect(line()).not.toContain(' g left');
+    expect(line()).toContain('aria-label="100g pack');
   });
 });
 

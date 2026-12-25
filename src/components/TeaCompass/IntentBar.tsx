@@ -134,5 +134,3 @@ export const IntentBar: React.FC<IntentBarProps> = ({ entry, onApply }) => {
     </div>
   );
 };
-
-export default IntentBar;

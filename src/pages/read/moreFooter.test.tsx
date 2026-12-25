@@ -15,7 +15,6 @@
  * JOBC-2, prime-time audit 2026-09.
  */
 import { describe, expect, it, vi } from 'vitest';
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { MoreFooter, type MoreLink } from './immersive';

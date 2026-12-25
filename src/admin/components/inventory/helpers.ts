@@ -1,5 +1,4 @@
 import { hasProductName } from '../../../lib/productPublication';
-import type { Product } from '../../types';
 
 /**
  * ONE KEY OF THE ADDRESS, CHANGED. Everything else is left exactly as it stands.
@@ -47,19 +46,6 @@ export function withInventoryFold(params: URLSearchParams, collapsed: ReadonlySe
   if (values.length === 0) next.delete(INVENTORY_FOLD_PARAM);
   else next.set(INVENTORY_FOLD_PARAM, values.join(','));
   return next;
-}
-
-export function isFeaturedButHidden(product: Product): boolean {
-  if (!product.isFeatured) return false;
-  if (product.status !== 'Active') return true;
-  const isTeaware = product.type === 'Teaware';
-  if (isTeaware) return (product.quantityUnits ?? 0) <= 0;
-  return (product.stockGrams ?? 0) <= 0;
-}
-
-export function getRowBorderClass(product: Product): string {
-  if (product.isPersonal) return 'bg-tea-accent-sub';
-  return '';
 }
 
 /**

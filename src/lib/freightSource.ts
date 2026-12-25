@@ -51,8 +51,6 @@ export interface FreightDefaults {
   defaultServiceId?: string | null;
 }
 
-export const NO_ROUTES: Pick<FreightDefaults, 'services' | 'shipments'> = { services: {}, shipments: {} };
-
 export interface FreightAnswer {
   /** USD a kilo, or null when it cannot be priced today. */
   perKgUsd: number | null;

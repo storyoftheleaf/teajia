@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { InventoryReceipt } from '../../admin/types';
 import { IncomingReceiptsPanel } from '../../admin/components/inventory/IncomingReceiptsPanel';

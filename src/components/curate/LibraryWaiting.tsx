@@ -2,7 +2,7 @@ import '../../styles/manage-rooms.css';
 import { useRef, useState, type ReactNode } from 'react';
 import type { Product } from '../../admin/types';
 import type { TeaCompassEntry } from '../TeaCompass/types';
-import { GROUP_ORDER, GROUP_TITLES, type OtherGroupId, type WaitingGroupId } from '../../../shared/needsYou/kinds';
+import { GROUP_ORDER, GROUP_TITLES, type WaitingGroupId } from '../../../shared/needsYou/kinds';
 import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 import type { WaitingGroup } from './libraryWaiting';
 import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';

@@ -418,7 +418,7 @@ export function CardTop({ value, space, editing, onChange, onOpen, open, canSwit
       <span className="htc-shade" />
       {editing ? (
         <>
-          <input className="htc-area" name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
+          <input className={`htc-area${canSwitch ? '' : ' htc-area-wide'}`} name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
             readOnly={space?.theirs} onChange={event => onChange?.({ area: event.target.value })}
             onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
           {canSwitch && (
@@ -436,7 +436,7 @@ export function CardTop({ value, space, editing, onChange, onOpen, open, canSwit
         </>
       ) : (
         <>
-          {value.area.trim() && <span className="htc-area" data-testid={areaTestId}>{value.area.trim()}</span>}
+          {value.area.trim() && <span className="htc-area htc-area-wide" data-testid={areaTestId}>{value.area.trim()}</span>}
           <span className="htc-words">
             <span className="htc-name" role={pageTitle ? 'heading' : undefined} aria-level={pageTitle ? 1 : undefined}>{title}</span>
             {space && value.name.trim() && <span className="htc-at">at {space.name}</span>}

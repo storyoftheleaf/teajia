@@ -953,5 +953,3 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
     </div>
   );
 };
-
-export default VendorStrip;

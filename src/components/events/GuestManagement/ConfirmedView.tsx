@@ -128,7 +128,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         </div>
 
-        {/* Countdown. Once the table has ended (and the host has not yet saved who came) it no longer says "Session has begun". */}
+        {/* Countdown. Once the table has ended (and the host has not yet saved who came) it no longer says "The table has begun". */}
         {moment !== 'after' && <EventCountdown eventDate={event.eventDate} className="mb-8" />}
 
         {/* A tasting only: one button on the day, nothing otherwise (J8). */}
@@ -189,6 +189,13 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
                 Open in Maps
               </a>
             )}
+          </div>
+        )}
+
+        {!event.addressText && moment !== 'after' && (
+          <div className="mb-10 p-5 bg-tea-surface border border-tea-border rounded-md">
+            {event.areaHint && <p className="text-sm font-medium text-tea-text mb-1">{event.areaHint}</p>}
+            <p className="text-sm text-tea-text-sec">The address shows here once {event.host?.name || 'your host'} adds it.</p>
           </div>
         )}
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { LogoEmblem } from '../Logos';
 import { ALL_SECTIONS, type SectionId } from './TastingFlow';
 

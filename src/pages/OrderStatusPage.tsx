@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PageBack } from '../components/shared/PageBack';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import type { AgreedOrderItem } from '../lib/orderTrackingDomain';
 import type { TrackedOrder } from '../lib/orderTrackingTypes';
 import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { stampDay } from '../lib/serverStamp';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
@@ -64,8 +65,8 @@ const OrderStatusPage: React.FC = () => {
   const claimOrder = async () => {
     if (!trackingToken || claiming) return;
     if (!hasToken()) {
-      const selectedInvoice = invoiceId ? `?${new URLSearchParams({ invoice: invoiceId })}` : '';
-      navigate(authPagePath('signin', `/order/${encodeURIComponent(trackingToken)}${selectedInvoice}`));
+      const back = new URLSearchParams({ ...(invoiceId ? { invoice: invoiceId } : {}), keep: '1' });
+      navigate(authPagePath('signin', `/order/${encodeURIComponent(trackingToken)}?${back}`));
       return;
     }
     setClaiming(true); setClaimError(null);
@@ -73,6 +74,15 @@ const OrderStatusPage: React.FC = () => {
     catch (error) { setClaimError(error instanceof Error ? error.message : 'Could not add this order. Try again.'); }
     finally { setClaiming(false); }
   };
+
+  // Back from signing in to keep this order: finish what the button began.
+  const keepAsked = searchParams.get('keep') === '1';
+  const keepStarted = useRef(false);
+  useEffect(() => {
+    if (!keepAsked || keepStarted.current || !hasToken()) return;
+    keepStarted.current = true;
+    void claimOrder();
+  });
 
   // Above the loading early return, as every hook in this app must be. The
   // basket that produced this order was quoted in the reader's currency, so the
@@ -235,11 +245,7 @@ const OrderStatusPage: React.FC = () => {
                 journey block below, which is derived rather than typed. */}
             <div className="flex flex-wrap items-baseline gap-x-3 text-ui-12 text-tea-text-sec">
               <span>Placed{' '}
-                {new Date(inquiry?.created_at || Date.now()).toLocaleDateString(undefined, {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}</span>
+                {stampDay(inquiry.created_at)}</span>
               {(inquiry.order?.invoice_number || inquiry.invoice_number) &&
                 <span className="min-w-0 break-words">Invoice {inquiry.order?.invoice_number || inquiry.invoice_number}</span>}
             </div>

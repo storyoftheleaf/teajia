@@ -114,6 +114,16 @@ describe('a US quote precedes acceptance and the stock hold', () => {
     expect(db.sqlite.prepare('SELECT held_grams FROM stock_holds').all()).toEqual([{ held_grams: 75 }]);
   });
 
+  it('says on Your Table that a new US order needs a shipping price, until it is accepted', async () => {
+    const db = seed();
+    const receipt = await (await create(db)).json() as { invoice_id: string };
+    const row = async () => ((await (await shopRequest(db, 'attention')).json() as any).items as any[])
+      .find(item => item.invoice_id === receipt.invoice_id && 'needs_quote' in item);
+    expect(await row()).toMatchObject({ needs_quote: true });
+    expect((await shopRequest(db, 'invoices/' + receipt.invoice_id, { status: 'Pending', shipping_cost_usd: 6.25 })).status).toBe(200);
+    expect((await row())?.needs_quote ?? false).toBe(false);
+  });
+
   it.each([0, 6.25])('keeps a saved $%s quote private until acceptance and returns the complete total on retry', async amount => {
     const db = seed();
     const receipt = await (await create(db)).json() as { invoice_id: string; tracking_token: string };

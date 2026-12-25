@@ -33,7 +33,6 @@ import {
 } from '../components/people/immersive';
 import {
   coverKicker,
-  formatEventLong,
   galleryPlacement,
   instagramHref,
   ownLine,

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, X as XIcon } from 'lucide-react';
 import { motion } from 'framer-motion';

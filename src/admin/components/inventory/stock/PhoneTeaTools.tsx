@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import { useAppStore } from '../../../../lib/store';
 import type { Product } from '../../../../admin/types';

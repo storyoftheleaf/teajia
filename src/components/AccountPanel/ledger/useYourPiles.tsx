@@ -5,6 +5,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
+import { seatsTakenWord } from '../../../lib/seatsWord';
 import type { HostedTableDetail, HostedTableGuest } from '../../../lib/hostingApi';
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import type { MyNeedsYou } from '../../../lib/myNeedsYouTypes';
@@ -67,7 +68,7 @@ function TableLine({ table, to }: { table: HostedTableSummary; to: string }) {
         {tableTile(table)}
         <span className="min-w-0 flex-1">
           <span className="block break-words font-display text-ui-20 font-medium leading-tight text-tea-text">{table.title}</span>
-          <span className="block font-body text-ui-14 italic leading-snug text-tea-text-sec">{dayWords(table.event_date, table.timezone)} · {table.guests.confirmed} of {table.seats} seats taken</span>
+          <span className="block font-body text-ui-14 italic leading-snug text-tea-text-sec">{dayWords(table.event_date, table.timezone)} · {seatsTakenWord(table.seats_taken ?? table.guests.confirmed, table.seats)}</span>
         </span>
       </Link>
     </li>

@@ -1,7 +1,7 @@
 import { authPagePath } from '../lib/authNavigation';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';
 
 type Verdict = 'love' | 'like' | 'neutral' | 'pass';

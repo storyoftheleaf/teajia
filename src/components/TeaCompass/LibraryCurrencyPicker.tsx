@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useRates } from '../../admin/hooks/useAdminData';
 import { SHOP_CURRENCY_KEYS, isoCurrencyCode, rateToUsd } from '../../lib/currency';
 import { BottomSheet, SheetOption, SheetRow } from '../shared/BottomSheet';

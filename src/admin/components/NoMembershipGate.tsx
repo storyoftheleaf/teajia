@@ -61,5 +61,3 @@ export const NoMembershipGate: React.FC<Props> = ({ onLogout }) => {
     </div>
   );
 };
-
-export default NoMembershipGate;

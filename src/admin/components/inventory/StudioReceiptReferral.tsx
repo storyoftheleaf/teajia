@@ -1,6 +1,6 @@
 import '../../../styles/manage-rooms.css';
 import { stampMoment } from '../../../lib/serverStamp';
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
 import type { LogisticsShipment, LogisticsShipmentLine, StudioReceiptReferral } from '../../../lib/logisticsTypes';

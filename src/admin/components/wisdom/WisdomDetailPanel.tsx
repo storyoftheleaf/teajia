@@ -184,14 +184,6 @@ export const PublicLink: React.FC<{ href: string; children: React.ReactNode; cla
   </a>
 );
 
-/** A labelled prose block, used by the cultivar story sections. */
-export const LabelledBlock: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <div className="min-w-0">
-    <p className={`${WISDOM_TYPE.label} mb-1.5`}>{label}</p>
-    {children}
-  </div>
-);
-
 interface NavProps {
   /** One-based position of the open entry within the list behind the panel. */
   position: number;

@@ -1,5 +1,5 @@
 import { PageTop } from '../components/shared/PageTop';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Eye, KeyRound, LogIn, ShieldCheck, ShoppingBag, Undo2 } from 'lucide-react';

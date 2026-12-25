@@ -1,38 +1,28 @@
-import React from 'react';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
-import type { Currency } from '../../admin/types';
+import { useNewTeaFreight, useRates } from '../../admin/hooks/useAdminData';
 import { curateShelfPreview } from './curatePricing';
-
-// Currency options for teaware price input
-export const CURRENCIES: { value: Currency; label: string }[] = [
-  { value: 'NT', label: 'NT' },
-  { value: 'USD', label: 'USD' },
-  { value: 'Yuan', label: '\u00A5' },
-  { value: 'MYR', label: 'MYR' },
-  { value: 'IDR', label: 'IDR' },
-  { value: 'JPY', label: 'JPY' },
-  { value: 'HKD', label: 'HKD' },
-];
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
   NT: 'NT$', USD: '$', Yuan: 'CN¥', MYR: 'RM', IDR: 'Rp', JPY: 'JP¥', HKD: 'HK$', UNK: '?',
 };
 
 /** Shelf price preview: what one gram cost, and what it would sell for.
- *  Priced by the shop's own rates, freight and markup (see curatePricing.ts),
+ *  Priced by the shop's own rates, the freight a new tea travels by (the boat,
+ *  when that is the shop's default) and markup (see curatePricing.ts),
  *  so the figure at the vendor's table is the figure the shelf will charge.
  *  Shelf price in USD, the admin's display unit, like every other admin price. */
 export function RetailPricePreview({
-  costAmount, grams, currency, oneLine = false,
+  costAmount, grams, currency, form, oneLine = false,
 }: {
   costAmount: number;
   grams: number;
   currency: string;
+  /** The tea's shape: a cake packs smaller than loose leaf, so its boat freight differs. */
+  form?: string | null;
   /** 'flow': one line, the shelf price the emphasised part, the same numbers. */
   oneLine?: boolean;
 }) {
   const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
+  const shopFreight = useNewTeaFreight(form);
   const sym = CURRENCY_SYMBOLS[currency] || currency;
   const preview = curateShelfPreview({
     costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,

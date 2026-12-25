@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ATLAS_ROOT, AtlasFrame, AtlasLoadState, countLabel } from '../AtlasFrame';
 import { AtlasArticleRow } from '../AtlasArticleRow';

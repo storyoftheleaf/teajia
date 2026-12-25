@@ -13,7 +13,7 @@ const PRODUCT = {
 };
 async function fillUsAddress(page: Page) {
   await page.getByLabel('City', { exact: true }).fill('Los Angeles');
-  await page.getByLabel('State (two-letter code)', { exact: true }).fill('CA');
+  await page.getByLabel('State', { exact: true }).fill('CA');
   await page.getByLabel('ZIP code', { exact: true }).fill('90012');
   await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
 }
@@ -468,7 +468,7 @@ test.describe('guest public checkout', () => {
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
     await expect(page.getByRole('link', { name: /View order status/ })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     await expect(page.getByText('Keep your private order-status link.', { exact: false })).toBeVisible();
-    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
+    await expect(page.getByText('Order TJB-0001', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
   });
 
@@ -737,7 +737,7 @@ test.describe('guest public checkout', () => {
     expect(requests[0].whatsapp_confirmation_consent).toBe(true);
     expect(requests[0].whatsapp_handoff).toBe(false);
     await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByText('Draft invoice TJB-0001', { exact: true })).toBeVisible();
+    await expect(page.getByText('Order TJB-0001', { exact: true })).toBeVisible();
     await expect(page.getByText('Nothing is due now. You’ll pay once, including shipping.', { exact: true })).toBeVisible();
     await expect.poll(() => savedCart(page)).toEqual([]);
     expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
@@ -819,7 +819,7 @@ test.describe('guest public checkout', () => {
     await prepare(page);
     await beginOrder(page);
     // Start the next correction as soon as the missing fields appear.
-    const focus = await page.getByLabel('State (two-letter code)', { exact: true }).evaluate(state => {
+    const focus = await page.getByLabel('State', { exact: true }).evaluate(state => {
       const form = (state as HTMLInputElement).form!;
       return new Promise<string[]>(resolve => {
         const observer = new MutationObserver(() => {
@@ -840,7 +840,7 @@ test.describe('guest public checkout', () => {
     const requests = await prepare(page);
     await beginOrder(page);
     await expect(page.getByRole('radio', { name: 'US shipping quoted before payment', exact: true })).toBeChecked();
-    const state = page.getByLabel('State (two-letter code)', { exact: true });
+    const state = page.getByLabel('State', { exact: true });
     const zip = page.getByLabel('ZIP code', { exact: true });
     await expect(state).toBeVisible();
     await expect(zip).toBeVisible();

@@ -296,5 +296,3 @@ export const ArticleWisdomClaims: React.FC<{
     </section>
   );
 };
-
-export default ArticleWisdomClaims;

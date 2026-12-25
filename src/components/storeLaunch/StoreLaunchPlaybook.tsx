@@ -545,5 +545,3 @@ const ActionLink: React.FC<{
     </Link>
   );
 };
-
-export default StoreLaunchPlaybook;

@@ -10,6 +10,7 @@ import type { IconProps } from '@phosphor-icons/react';
 import { Stack } from '@phosphor-icons/react/dist/csr/Stack';
 import { useQuery } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
+import { seatsTakenWord } from '../../../lib/seatsWord';
 import { MY_SEATS_KEY, pastSeatPath, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
@@ -236,12 +237,13 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // ── Coming up ───────────────────────────────────────────────────────────
   const onTheirWay = openOrders.filter(order => !payOrders.some(pay => pay.id === order.id));
   const coming = [
-    ...myTables.slice(0, 3).map(table => (
+    // A table that has ended waits under Tables to be saved; it is not coming up as well.
+    ...myTables.filter(table => !(needsYou.data?.who_came ?? []).some(over => over.table_id === table.id)).slice(0, 3).map(table => (
       <LedgerLine
         key={`table-${table.id}`}
         tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
         title={table.title}
-        meta={['You host', dayWords(table.event_date, table.timezone), table.area_hint, `${table.guests.confirmed} of ${table.seats} seats taken`].filter(Boolean).join(' · ')}
+        meta={['You host', dayWords(table.event_date, table.timezone), table.area_hint, seatsTakenWord(table.seats_taken ?? table.guests.confirmed, table.seats)].filter(Boolean).join(' · ')}
         to={tablePath(table.id)}
       />
     )),

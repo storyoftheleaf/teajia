@@ -84,7 +84,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   expect(reads).toBe(2);
   await session.click();
   await expect(page).toHaveURL(`/event/${event.slug}`);
-  await expect(page.getByRole('button', { name: 'Join the waitlist' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Join the waiting list' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Find my seat' })).toBeVisible();
 });
 

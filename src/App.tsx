@@ -9,7 +9,7 @@ import { Routes, Route, Navigate, useLocation, useNavigate, type Location } from
 import { useRouteScroll } from './hooks/useRouteScroll';
 import { useFrontKey } from './lib/barFront';
 import { FollowRenamedPerson } from './pages/renamedPeople';
-import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
 import { PublicationCheck } from './pages/read/PublicationCheck';
@@ -182,7 +182,6 @@ const TeaTypePage = lazyWithRetry(() => import('./pages/wisdom/TeaTypePage'));
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchStore } from './lib/storefrontApi';
-import { LEARN_STORIES } from './constants';
 import { Story, ContentType, ViewState, Person, InventoryItem, Section } from './types';
 import type { Account } from './types';
 import { useAppStore } from './lib/store';
@@ -261,9 +260,6 @@ import { hostCreditOpen } from './lib/hostCredit';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from './lib/siteMeta';
 import { tabTitle } from './lib/tabTitle';
 import { MovedTo } from './components/shared/MovedTo';
-
-// View Transitions API feature detection (#46)
-const supportsViewTransitions = typeof document !== 'undefined' && 'startViewTransition' in document;
 
 const AccountRouteBridge: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   const openedRef = useRef(false);
