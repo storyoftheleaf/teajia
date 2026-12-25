@@ -11,7 +11,7 @@ import { useStepParam } from '../hooks/useStepParam';
 import { recapPath } from '../lib/publicSitConnections';
 import { sessionClock } from '../../shared/sessionClock';
 import { SitPiece } from '../components/teaTable/TablePieces';
-import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
+import { WhatThereIs, tableDoors, useSitsOnTheTable, useWhatThereIsLoading } from '../components/teaTable/WhatThereIs';
 
 /** With no table ahead, this many of the newest sits lead as whole pieces. */
 const LEAD_SITS = 3;
@@ -203,7 +203,11 @@ const EventsPage: React.FC = () => {
   // empty sentence go, and the page opens on what happened: the newest sits
   // as they stand on the Tea table, the rest of the past tables as rows, then
   // the rooms and the people. `?show=past` still opens, on the same page.
-  const settled = !isPending && !isError;
+  // With no table ahead the page is what there is instead, held until it is all
+  // here so nothing lands above what a reader has started on.
+  const fillerLoading = useWhatThereIsLoading(!isPending && !isError && upcoming.length === 0);
+  const opening = isPending || fillerLoading;
+  const settled = !opening && !isError;
   const quiet = settled && upcoming.length === 0;
   const isPastView = filter === 'past' || quiet;
   const led = quiet ? recaps.slice(0, LEAD_SITS) : [];
@@ -240,7 +244,7 @@ const EventsPage: React.FC = () => {
 
         {/* List */}
         <div className={`divide-y divide-tea-border ${led.length > 0 && visible.length > 0 ? 'mt-10' : ''}`}>
-          {isPending ? (
+          {opening ? (
             <div role="status">
               <span className="sr-only">Loading sessions</span>
               <EventRowSkeleton />
@@ -273,7 +277,7 @@ const EventsPage: React.FC = () => {
 
         {/* The join screen takes the six-digit code a host reads out at a
             session. It had no door; this is it. It waits for the list, so it never jumps. */}
-        {!isPending && <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
+        {!opening && <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
           At a table?{' '}
           <Link to="/join" className="inline-block py-3 -my-3 text-tea-gold hover:text-tea-gold-lt transition-colors">
             Enter its code

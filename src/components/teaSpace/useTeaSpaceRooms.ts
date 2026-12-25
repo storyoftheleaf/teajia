@@ -12,5 +12,7 @@ export function useTeaSpaceRooms(wanted = true) {
     /** Teajia's work at houses of their own (Intaaya first). */
     work: shown.filter(isTeajiaWork),
     settled: spaces.isFetched,
+    /** The first read is on its way; false once a try has failed, or when it is off or not wanted. */
+    loading: spaces.isLoading && !spaces.isFetched && spaces.failureCount === 0,
   };
 }
