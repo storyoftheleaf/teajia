@@ -195,8 +195,8 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await page.getByRole('button', { name: 'Print labels' }).click();
     await expect(page.getByText('Print labels', { exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'Open in Curate to taste' }).click();
-    await expect(page).toHaveURL(/\/admin\/compass\?entry=compass-tea-1/);
+    await page.getByRole('button', { name: 'Open to taste' }).click();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples&panel=curate%3Acompass-tea-1/);
 
     await page.goto(`/admin/samples?set=${encodeURIComponent(identity.setId)}`);
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();

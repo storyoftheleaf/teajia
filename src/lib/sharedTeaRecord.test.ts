@@ -16,7 +16,7 @@ describe('the same durable tea record from Inventory', () => {
   it('leaves an unlinked product unlinked', () => {
     expect(sharedTeaRecordId({ id: 'stock-1' }, [{ id: 'tea-1', draftProductId: 'stock-2' }])).toBeUndefined();
   });
-  it('opens Library with an encoded record ID', () => {
+  it('opens the record in Stock with an encoded ID', () => {
     expect(sharedTeaRecordHref('tea/?1')).toBe('/admin/stock?view=samples&panel=curate%3Atea%2F%3F1');
   });
 });

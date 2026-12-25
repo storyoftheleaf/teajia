@@ -4,6 +4,9 @@ import type { Product } from '../../types';
 import { withParam } from './helpers';
 import { isCurateRow } from './sampleRows';
 
+/** Goes with a link that opens a record from inside Stock: closing it steps back to where it was opened. */
+export const OPENED_HERE = { state: { panelOpenedHere: true } } as const;
+
 /**
  * Stock's open record, kept in the address (?panel=) so the browser's back
  * closes it and forward reopens it (Adrian, 2026-11-25: back did nothing in the

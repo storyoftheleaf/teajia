@@ -456,7 +456,7 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
         <button
           onClick={() => onTaste?.(sample.compassEntryId!)}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-gold transition-colors"
-          title="Open in Curate to taste"
+          title="Open to taste"
         >
           <Compass size={14} />
         </button>

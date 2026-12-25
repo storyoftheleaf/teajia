@@ -58,7 +58,7 @@ test('Stock opens as a Sheet and remembers a deliberately selected layout', asyn
   if (!desktop) await page.setViewportSize(initialSize);
   await page.getByRole('button', { name: 'Close product panel' }).click();
   await page.getByTestId('stock-card-test-product-4').getByRole('button', { name: 'Develop tea' }).click();
-  await expect(page).toHaveURL(/\/admin\/compass\?/);
+  await expect(page).toHaveURL(/\/admin\/stock\?.*panel=test-product-4/);
   await page.goto('/admin/stock?fold=-');
   if (!desktop) await options.click();
   await tableButton.click();

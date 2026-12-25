@@ -242,5 +242,8 @@ test('Inventory opens the same source record through the Library route', async (
   await openRecordSection(page, 'Story & description');
   await expect(descriptionText(page)).toHaveText(sourceEntry.description);
   await noOverflow(page);
+  // Closing the record returns to the tea it was opened from.
+  await page.getByRole('button', { name: 'Close', exact: true }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(new RegExp(`panel=${productId}`));
   await expectNoUnhandledCompassApi(page);
 });

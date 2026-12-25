@@ -41,7 +41,7 @@ const STATUS_FLOW: SampleStatus[] = ['untasted', 'tasted', 'favorite', 'ordering
 export function sampleCurateHref(sample: Pick<TeaSample, 'compassEntryId'>): string {
   return sample.compassEntryId
     ? sharedTeaRecordHref(sample.compassEntryId)
-    : '/admin/stock?view=samples';
+    : '/admin/stock?bring=1';
 }
 
 const SamplePage: React.FC = () => {

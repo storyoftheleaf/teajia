@@ -59,8 +59,7 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
 /** Tea chest · Shop · Published, three words that narrow Stock to one place
  *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
  *  open one again shows every tea. The 'path' placement is the far left of
- *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
- *  until its teas sit in this grid. 'line' is the phone's own line;
+ *  Stock's top row (2026-12-19), with Samples first: it opens Stock's Samples view. 'line' is the phone's own line;
  *  'tabs' is the desktop list's folder tabs, each with its count. */
 /** Stock's Samples view, shown as its own tab: on when that view is open. The
  *  tab is a step in the address (?view=samples); `leave` drops a remembered

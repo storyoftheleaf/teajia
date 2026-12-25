@@ -6,6 +6,7 @@ import { INVENTORY_FOLD_ALL_OPEN, INVENTORY_FOLD_PARAM, readInventoryFold, withI
 import { glideTeas, measureTeas } from './stockGlide';
 import { effectivePurpose, type InventoryStage } from '../domain';
 import type { Product } from '../../../types';
+import { OPENED_HERE } from '../usePanelInAddress';
 import { sharedTeaRecordHref } from '../../../../lib/sharedTeaRecord';
 
 export function useStockLayout() {
@@ -40,7 +41,7 @@ export function useStockNextStep(onOpen: (product: Product) => void, onListingRe
     }
     if (stage === 'needs_preparation') {
       // Its record, or the tea itself, whose page says what is still missing.
-      if (product.sourceCompassEntryId) navigate(sharedTeaRecordHref(product.sourceCompassEntryId));
+      if (product.sourceCompassEntryId) navigate(sharedTeaRecordHref(product.sourceCompassEntryId), OPENED_HERE);
       else onOpen(product);
       return;
     }

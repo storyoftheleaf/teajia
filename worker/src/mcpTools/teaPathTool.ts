@@ -1,6 +1,7 @@
 import { holdsText } from '../textSearch';
 import type { ToolModule, ToolHandler } from './registry';
 import { parseShortCode, teaShortCode } from '../../../src/lib/shortCodes';
+import { sharedTeaRecordHref } from '../../../shared/teaRecordLink';
 import { teaPath, type TeaPathStepId } from '../../../shared/needsYou/teaPath';
 import { curateManagerAccess, str, TEA_VENDOR_CODE } from './curateIntake';
 import { hasWisdomEntry } from '../wisdomEntryPrompt';
@@ -21,12 +22,12 @@ type Row = Record<string, any>;
 
 const ACTIVE = 'deleted_at IS NULL AND archived_at IS NULL AND merged_into_id IS NULL';
 
-/** What does each step, for an agent and on the site. `{tea}` is the Curate id, `{product}` the Stock id. */
+/** What does each step, for an agent and on the site. `{record}` is the tea's own record, `{product}` the Stock id. */
 const HOW: Record<TeaPathStepId, { tools: string[]; screen: string; say: string }> = {
-  arrival: { tools: ['curate_list_arrivals', 'curate_approve_arrival'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Approve what arrived, line by line.' },
-  taste: { tools: ['set_tasting'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Taste it: score, words, a note.' },
-  decide: { tools: ['curate_update_tea'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Want it or reject it.' },
-  stock: { tools: ['curate_update_tea (bought: received)', 'curate_promote_tea'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Bring it into Stock: bought and here, or a private draft first.' },
+  arrival: { tools: ['curate_list_arrivals', 'curate_approve_arrival'], screen: '{record}', say: 'Approve what arrived, line by line.' },
+  taste: { tools: ['set_tasting'], screen: '{record}', say: 'Taste it: score, words, a note.' },
+  decide: { tools: ['curate_update_tea'], screen: '{record}', say: 'Want it or reject it.' },
+  stock: { tools: ['curate_update_tea (bought: received)', 'curate_promote_tea'], screen: '{record}', say: 'Bring it into Stock: bought and here, or a private draft first.' },
   amount: { tools: ['count_stock', 'add_stock'], screen: '/admin/stock?panel={product}', say: 'Say how much is there and where it is kept.' },
   cost: { tools: ['update_tea_pricing'], screen: '/admin/stock?panel={product}', say: 'What it cost, in its currency, and how much that bought.' },
   writeup: { tools: ['update_tea_catalog', 'tea-story skill'], screen: '/admin/stock?panel={product}&part=story', say: 'Write it up: the lot facts and his words.' },
@@ -47,7 +48,7 @@ const STOP_OF: Record<TeaPathStepId, number> = {
 const stopOf = (id: TeaPathStepId) => ({ stop: STOP_OF[id], stop_name: STOPS[STOP_OF[id] - 1] });
 
 const fill = (path: string, teaId: string | null, productId: string | null) =>
-  path.replace('{tea}', encodeURIComponent(teaId ?? '')).replace('{product}', encodeURIComponent(productId ?? ''));
+  path.replace('{record}', sharedTeaRecordHref(teaId ?? '')).replace('{product}', encodeURIComponent(productId ?? ''));
 
 async function findEntry(env: { DB: D1Database }, accountId: string, query: string): Promise<{ entry: Row | null; product: Row | null; candidates?: Row[] }> {
   const code = parseShortCode(query);
@@ -159,7 +160,7 @@ const handler: ToolHandler = async (env, auth, args) => {
   const code = entry ? teaShortCode(entry.vendor_code, entry.vendor_tea_number == null ? null : Number(entry.vendor_tea_number), entry.category) : null;
   const before: string[] = [];
   if (!vendor) before.push(teaId
-    ? `Whose tea is it: send the faces, https://www.teajia.com/admin/stock?view=samples&panel=curate:${encodeURIComponent(teaId)}&whose=1`
+    ? `Whose tea is it: send the faces, https://www.teajia.com${sharedTeaRecordHref(teaId)}&whose=1`
     : 'Whose tea is it: set the vendor with curate_set_product_vendor.');
 
   return {
