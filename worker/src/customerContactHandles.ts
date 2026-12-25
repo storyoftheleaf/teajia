@@ -87,6 +87,14 @@ export function customerTagList(raw: unknown): string[] {
   return text.split(',').map((t) => t.trim()).filter(Boolean);
 }
 
+/** The list with one tag renamed (or dropped, when `to` is null), each word once. Null when the tag is not on it. */
+export function renameInTagList(raw: unknown, from: string, to: string | null): string[] | null {
+  const tags = customerTagList(raw);
+  if (!tags.some((t) => t.trim().toLowerCase() === from)) return null;
+  const next = tags.flatMap((t) => (t.trim().toLowerCase() === from ? (to ? [to] : []) : [t]));
+  return [...new Set(next)];
+}
+
 /** Tags as the column stores them: a JSON array. */
 export function customerTagsForStore(raw: unknown): string {
   return JSON.stringify(customerTagList(raw));

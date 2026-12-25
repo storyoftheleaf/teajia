@@ -65,7 +65,7 @@ async function install(page: Page) {
 test('synthetic contributor and article publish through the complete workflow', async ({ page }) => {
   const network = await install(page);
   await page.goto('/admin/contributors');
-  await page.getByRole('button', { name: 'Create contributor' }).last().click();
+  await page.getByRole('button', { name: 'New host' }).last().click();
   await page.getByLabel('Page address').fill(contributorFixture.id);
   // The card: what the top of the page needs, asked as the person would be asked.
   await page.getByLabel('Your name').fill(contributorFixture.display_name);
@@ -95,7 +95,7 @@ test('synthetic contributor and article publish through the complete workflow', 
   await page.getByLabel('Private contact').focus();
   await page.getByLabel('Private contact').selectOption('fixture-contact');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Publish contributor' }).click();
+  await page.getByRole('button', { name: 'Publish host' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByText(contributorFixture.display_name)).toBeVisible();
 

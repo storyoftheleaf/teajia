@@ -159,7 +159,7 @@ const WALKTHROUGHS: Walkthrough[] = [
     steps: [
       { text: 'Build the collection (pick the teas, the order, the framing).', to: '/admin/collections', goLabel: 'Collections' },
       { text: 'Publish it as an editorial band and check it on the storefront.', to: '/shop', goLabel: 'Shop' },
-      { text: 'Share it to a contact or a tagged group, and confirm the share lands (no duplicate sends).', to: '/admin/people?tab=tags', goLabel: 'Tags' },
+      { text: 'Share it to a contact or a tagged group, and confirm the share lands (no duplicate sends).', to: '/admin/people', goLabel: 'People' },
     ],
   },
   {

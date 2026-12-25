@@ -29,8 +29,8 @@ describe('the Manage rooms', () => {
     expect(settings.children).toBeUndefined();
   });
 
-  it('show Hosts under Publish only to an owner', () => {
-    const labels = (f: typeof OWNER) => buildManageItems(f).find(r => r.id === 'publish')!.children!.map(c => c.label);
+  it('show Hosts under People only to an owner', () => {
+    const labels = (f: typeof OWNER) => buildManageItems(f).find(r => r.id === 'people')!.children!.map(c => c.label);
     expect(labels(OWNER)).toContain('Hosts');
     expect(labels({ ...OWNER, isOwnerTier: false })).not.toContain('Hosts');
   });

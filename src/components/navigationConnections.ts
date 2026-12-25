@@ -1,5 +1,5 @@
 export const ADMIN_CONNECTION_ROUTES = {
-  teaMasters: '/admin/contributors',
+  teaMasters: '/admin/people?tab=hosts',
   wisdom: '/admin/wisdom',
 } as const;
 

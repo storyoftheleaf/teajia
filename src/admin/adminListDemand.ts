@@ -4,7 +4,7 @@ export function adminListDemand(pathname: string, search: string) {
   if (path === '/admin/events' || path === '/admin/tasting-events/new') return 'events';
   if (path === '/admin/people') {
     const tab = new URLSearchParams(search).get('tab');
-    if (!tab || tab === 'customers' || tab === 'sources') return 'customers';
+    if (!tab || tab === 'customers' || tab === 'sources' || tab === 'tags') return 'customers';
   }
   return null;
 }
