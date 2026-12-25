@@ -138,7 +138,7 @@ import { TeaDescriptionError } from './curateTeaDescription';
 import { promoteCompassEntry, CompassPromotionError } from './curatePromotion';
 import { applySupplierRename, cleanSupplierName, listSupplierFreight, previewSupplierRename, SupplierRenameRefusal } from './supplierRename';
 import { capturedHoldingFields, recordedImageKey, capturedRetailUsd } from './capturedHolding';
-import { invoiceRefundTotals } from './refundDomain';
+import { invoiceRefundTotals, latePayPalByInvoice } from './refundDomain';
 import { arriveFromTheWay, readArriveInput, readArrivedLately, setArrivalStep } from './onTheWay';
 import { PLACED_PURCHASE_STATUSES, placePurchaseReceipt, preparePurchaseReceipt, updatePurchaseReceiptStatus } from './purchaseContinuity';
 import { authPagePath } from '../../src/lib/authNavigation';
@@ -5883,6 +5883,15 @@ async function handlePayPalPayment(request: Request, env: Env, params: Record<st
       },
       settle: async receipt => {
         const invoice = await loadLedgerInvoice(env, invoiceId, inquiry.account_id);
+        if (live && invoice?.status === 'Void') {
+          // The money arrived after the cancellation. It cannot settle the order, so it is owed back.
+          const totals = await invoiceRefundTotals(env, inquiry.account_id, invoiceId);
+          const flagged = await env.DB.prepare("UPDATE invoices SET refund_required=? WHERE id=? AND account_id=? AND status='Void' AND COALESCE(refund_required,0)!=?")
+            .bind(totals.refund_required ? 1 : 0, invoiceId, inquiry.account_id, totals.refund_required ? 1 : 0).run();
+          if (totals.refund_required && Number(flagged.meta?.changes || 0) > 0) await buildActivityLog(env, 'PAYPAL_PAID_AFTER_CANCELLATION',
+            `PayPal took ${receipt.amount_usd.toFixed(2)} USD after order ${invoice.invoice_number ?? invoiceId} was cancelled. Refund due.`, 'paypal', 'invoice', invoiceId, inquiry.account_id).run();
+          return { order_cancelled: true, ...totals };
+        }
         if (!invoice || invoice.status === 'Void') throw new Error('sandbox_invoice_unavailable');
         await reconcileLedgerWithColumn(env, invoice);
         const recorded = await insertInvoicePayment(env, { invoice, amount: receipt.amount_usd,
@@ -6651,7 +6660,8 @@ const handleGetInvoices: Handler = async (request, env) => {
   })));
   const refundRows=await env.DB.prepare('SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE account_id=? GROUP BY invoice_id').bind(accountId).all();
   const refundMap=new Map((refundRows.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
-  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)-refunded_usd)):0};}));
+  const latePayPal=await latePayPalByInvoice(env,rows.filter(row=>row.status==='Void').map(row=>row.id as string));
+  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)+(latePayPal.get(row.id)||0)-refunded_usd)):0};}));
 };
 
 // Canonical invoice-number formatter. ONE source of truth shared across
@@ -27401,6 +27411,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
 
   const refunds=rows.length?await env.DB.prepare(`SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE invoice_id IN ${ID_LIST} GROUP BY invoice_id`).bind(idList(rows.map(row=>row.id))).all():{results:[]};
   const refundMap=new Map((refunds.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
+  const latePayPal=await latePayPalByInvoice(env,rows.filter(row=>row.status==='Void').map(row=>row.id as string));
   const orders = rows.map(r => ({
     id: r.id as string,account_id:r.account_id,
     invoice_number: r.invoice_number as string,
@@ -27412,7 +27423,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     line_items_count: Number(r.line_count || 0),
     payment: r.quote_before_payment ? null : payments.get(r.id as string) ?? null,
     journey: journeys.get(r.id as string) ?? null,
-    refunded_usd:refundMap.get(r.id)||0,refund_due_usd:r.status==='Void'?Math.max(0,roundUsd(Number(payments.get(r.id)?.paid_usd||0)-(refundMap.get(r.id)||0))):0,refund_required:Boolean(r.refund_required),cancelled_at:r.cancelled_at,shipping_destination:r.shipping_destination,tracking_number:r.tracking_number,
+    refunded_usd:refundMap.get(r.id)||0,refund_due_usd:r.status==='Void'?Math.max(0,roundUsd(Number(payments.get(r.id)?.paid_usd||0)+(latePayPal.get(r.id)||0)-(refundMap.get(r.id)||0))):0,refund_required:Boolean(r.refund_required),cancelled_at:r.cancelled_at,shipping_destination:r.shipping_destination,tracking_number:r.tracking_number,
   }));
 
   return orders;
