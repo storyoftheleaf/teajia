@@ -13,7 +13,8 @@ name: Playwright
 # `checks` is that gate: tsc, the color lint, the unit tests, the China and
 # platform scans, the production build and the worker suite, on every pull
 # request and on every push to main that no pull request already proved.
-# `mobile` covers the phone account pages and the admin journeys in a browser.
+# `checks` also runs the admin journeys in a browser; `mobile` covers the phone
+# account pages.
 #
 # Pull requests run only the browser specs they changed (`e2e-changed`;
 # Playwright's --only-changed follows each spec's imports, so a change to
@@ -157,9 +158,11 @@ jobs:
         run: npm run lint:colors
 
   build:
-    # The production build, beside the static lane instead of after it: it
-    # was the last minute of a 3 minute serial job (2026-11-27). Same command,
-    # same bundle Cloudflare Pages produces; `checks` still requires it.
+    # The production build, the same bundle Cloudflare Pages produces, then the
+    # admin journeys (vitest files that launch Chromium themselves). They share
+    # this machine because the build leaves it free after a minute and a half;
+    # behind the phone pages in `mobile` they made that the longest lane, 5
+    # minutes (2026-12-25). `checks` requires both.
     runs-on: ubuntu-latest
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
@@ -177,6 +180,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Install Chromium
+        uses: ./.github/actions/install-chromium
+
+      - name: Admin component browser journeys
+        run: npm run test:admin-behavior
 
   worker-tests:
     # Six shards until 2026-12-25, when each test began copying one built
@@ -249,9 +258,7 @@ jobs:
           if-no-files-found: error
 
   mobile:
-    # The phone account pages, then the admin journeys (vitest files that
-    # launch Chromium themselves). Three machines until 2026-12-25; both
-    # suites now run several tests at once on one.
+    # The phone account pages, in a browser.
     runs-on: ubuntu-latest
     needs: gate
     if: "!cancelled() && needs.gate.outputs.run != 'false' && github.event_name != 'schedule'"
@@ -272,9 +279,6 @@ jobs:
 
       - name: Mobile regression suite
         run: npm run test:mobile
-
-      - name: Admin component browser journeys
-        run: npm run test:admin-behavior
 
       - name: Record the proven tree
         run: echo '{"run":${{ github.run_id }}}' > "$RUNNER_TEMP/mobile-passed.json"
