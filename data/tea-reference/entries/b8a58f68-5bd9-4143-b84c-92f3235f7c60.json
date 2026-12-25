@@ -26,7 +26,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "This [Taiwan oolong](taiwan-oolong:definition) dates from 1970, which makes it {age 1970} years old. The island has a tradition of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea: leaf is put away well roasted and dry, then roasted again at low heat from time to time to drive out the moisture it takes in, and stored cool, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it somewhere between ten and thirty years, and this tea has gone well past both."
+        "text": "This [Taiwan oolong](taiwan-oolong:definition) dates from 1970, which makes it {age 1970} years old. The island has a tradition of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea: leaf is put away well roasted and dry, then often roasted again at low heat to drive out the moisture it takes in, and stored cool, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it somewhere between ten and thirty years, and this tea has gone well past both."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:history",

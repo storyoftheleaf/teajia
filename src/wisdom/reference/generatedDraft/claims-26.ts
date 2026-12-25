@@ -5,958 +5,980 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "menghai-county:peoples",
-    "pageId": "menghai-county",
-    "sectionKey": "peoples",
-    "label": "Who tends the mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "liu-bao:making-factory-why",
+    "pageId": "liu-bao",
+    "sectionKey": "making-factory-why",
+    "label": "What piling does to the taste",
+    "axis": "process",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "menghai"
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
       ]
     },
-    "terms": [
-      {
-        "original": "布朗族",
-        "pinyin": "Bùlǎngzú",
-        "gloss": "Bulang people"
-      },
-      {
-        "original": "拉祜族",
-        "pinyin": "Lāhùzú",
-        "gloss": "Lahu people"
-      },
-      {
-        "original": "哈尼族",
-        "pinyin": "Hānízú",
-        "gloss": "Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
-    "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
-        "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:ripe-origins",
-    "pageId": "menghai-county",
-    "sectionKey": "ripe-origins",
-    "label": "Where ripe pu’er began",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {},
     "terms": [],
     "rev": 2,
-    "scope": "Menghai County",
-    "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year it was first made, 7 for the main leaf grade in the blend, 2 for Menghai.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific is in the research note's agreed list: ripe pu'er by wet piling in the early 1970s, Menghai Tea Factory among the first to make it, 7572 as the ripe cake others are compared with, and the 75/7/2 reading. It keeps the hedged forms the note asks for ('the year the recipe began', 'main leaf grade'), follows rules 1 to 3 and matches Adrian's own worked example.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:ripe-origins-history",
-    "pageId": "menghai-county",
-    "sectionKey": "ripe-origins-history",
-    "label": "A factory before a name",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "A factory before a name",
-    "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+    "scope": "What piling changes",
+    "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
     "sourceIds": [
-      "menghai-factory-zhwiki",
-      "menghai-factory-zhwiki-wetpile",
-      "wodui-menghai-enwiki"
+      "liupao-piling-du-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "A factory before a name",
-        "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+        "scope": "What piling changes",
+        "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
         "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Chinese Wikipedia None, Chinese Wikipedia None, English Wikipedia None).",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
         "evidenceIds": [
-          "EVIDENCE-82D63DD77B6FB343677C886E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:scope",
-    "pageId": "menghai-county",
-    "sectionKey": "scope",
-    "label": "Western Xishuangbanna",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 2,
-    "scope": "Menghai County",
-    "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Menghai County anchors much of western Xishuangbanna’s Pu’er landscape. Names such as Nannuo, Bulang, Mengsong, Hekai, Pasha, and Bada describe distinct mountain areas within the county rather than interchangeable synonyms for Menghai.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
         ]
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "What piling changes",
+        "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
         "evidenceIds": [
-          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "menghai-county:why-people-value-it",
-    "pageId": "menghai-county",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Menghai",
-    "axis": "place",
+    "claimId": "liu-bao:making-traditional",
+    "pageId": "liu-bao",
+    "sectionKey": "making-traditional",
+    "label": "The farmhouse way",
+    "axis": "process",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "menghai"
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
       ]
     },
     "terms": [
       {
-        "original": "勐海",
-        "pinyin": "Měnghǎi",
-        "gloss": "Menghai"
+        "original": "篓装",
+        "pinyin": "lǒu zhuāng",
+        "gloss": "basket packing"
       }
     ],
-    "rev": 2,
-    "scope": "Menghai County",
-    "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+    "rev": 1,
+    "scope": "Liu Bao tea",
+    "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Menghai County",
-        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in warm, wet hills, and many of the trees are centuries old. That old-tree leaf is what tea people mean by Menghai’s mountain character: a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan, most of all on Bulang, while Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Liu Bao tea",
+        "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:nanyang-trade",
+    "pageId": "liu-bao",
+    "sectionKey": "nanyang-trade",
+    "label": "Who drank it, and why",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade held that it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Menghai County",
-        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific in the section is in the research note's agreed list: old gardens in and beside forest, a warm wet climate, centuries-old trees, Bulang's bitterness turning quickly sweet (huigan) and Nannuo being softer and more floral. It follows rule 1 by answering why people value Menghai, with history given as the reason the name is known. It has no stray numbers and keeps Bulang and Nannuo apart as places.",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24; one word changed after approval (held to believed) because held is a reserved review word",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "menghai-tea-mountain-circuit:editorial-boundary",
-    "pageId": "menghai-tea-mountain-circuit",
-    "sectionKey": "editorial-boundary",
-    "label": "An itinerary, not an origin",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
+    "claimId": "liu-bao:nanyang-trade-history",
+    "pageId": "liu-bao",
+    "sectionKey": "nanyang-trade-history",
+    "label": "Tea for the tin mines",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
     "terms": [],
     "rev": 1,
-    "scope": "Menghai Tea Mountain Circuit",
-    "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+    "scope": "Tea for the tin mines",
+    "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
     "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
+      "global-tea-hut-2017-12-p29"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Menghai Tea Mountain Circuit",
-        "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Tea for the tin mines",
+        "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
-          "EVIDENCE-17B9BF842F4540ED9693D09D"
+          "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
         ]
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
-    "claimId": "menghai-tea-mountain-circuit:reading-the-circuit",
-    "pageId": "menghai-tea-mountain-circuit",
-    "sectionKey": "reading-the-circuit",
-    "label": "Reading the circuit",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Mountain Circuit",
-    "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
-    "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai Tea Mountain Circuit",
-        "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-4FD67B451554ADAAE0FEBF68"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "menghai-tea-mountain-circuit:seven-mountain-route",
-    "pageId": "menghai-tea-mountain-circuit",
-    "sectionKey": "seven-mountain-route",
-    "label": "Seven mountain stops",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Mountain Circuit",
-    "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
-    "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai Tea Mountain Circuit",
-        "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-17B9BF842F4540ED9693D09D"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:definition",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "definition",
-    "label": "What Mengku large leaf is",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "liu-bao:notice-aged",
+    "pageId": "liu-bao",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Liu Bao",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
     },
     "terms": [
       {
-        "original": "勐库大叶茶",
-        "pinyin": "meng ku da ye cha",
-        "gloss": "Mengku large-leaf tea"
-      },
-      {
-        "original": "双江勐库种",
-        "pinyin": "shuang jiang meng ku zhong",
-        "gloss": "Shuangjiang Mengku kind"
+        "original": "槟榔香",
+        "pinyin": "bīng láng xiāng",
+        "gloss": "betel nut aroma"
       }
     ],
     "rev": 1,
-    "scope": "What it is and where it comes from.",
-    "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
-    "sourceIds": [
-      "mengku-daye-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What it is and where it comes from.",
-        "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
-        "evidenceIds": [
-          "EVIDENCE-519B3E7C3C210B42BB8B8812",
-          "EVIDENCE-0172A7998640B3B468A87FF6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:notice",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of raw pu'er from Mengku large leaf.",
-    "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
+    "scope": "Liu Bao of ten years and more",
+    "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions of raw pu'er from Mengku large leaf.",
-        "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions, agreed in the note; Bingdao note matches its live page.",
+        "scope": "Liu Bao of ten years and more",
+        "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengku-da-ye-zhong:origin",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "origin",
-    "label": "The Bingdao gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The traditional account of the source gardens.",
-    "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
-    "sourceIds": [
-      "mengku-daye-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The traditional account of the source gardens.",
-        "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the live Bingdao page; the chief story is told as told.",
-        "evidenceIds": [
-          "EVIDENCE-2F5EBF0113A44FFA89B7FD47"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:plant",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "plant",
-    "label": "The plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit, leaf, spread and uses.",
-    "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
-    "sourceIds": [
-      "mengku-daye-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit, leaf, spread and uses.",
-        "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; blistered blade line removed as uncited.",
-        "evidenceIds": [
-          "EVIDENCE-8CD0C4E3808D56790E6B165F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:relatives",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "relatives",
-    "label": "Names around it",
-    "axis": "plant",
+    "claimId": "liu-bao:old-stock",
+    "pageId": "liu-bao",
+    "sectionKey": "old-stock",
+    "label": "Old stock",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "回流",
+        "pinyin": "huí liú",
+        "gloss": "returned"
+      }
+    ],
     "rev": 1,
-    "scope": "Sister populations, village names and wild trees.",
-    "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao that is several decades old is mostly stock that sat in Malaysia or Hong Kong after the mining trade ended. It is prized and hard to date, so the trade reads its age from the basket, the labels and the papers packed with it, and the place it was stored gives each lot its own character.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sister populations, village names and wild trees.",
-        "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the Chinese entries and live Bingdao and Da Xue Shan pages.",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao that is several decades old is mostly stock that sat in Malaysia or Hong Kong after the mining trade ended. It is prized and hard to date, so the trade reads its age from the basket, the labels and the papers packed with it, and the place it was stored gives each lot its own character.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengku-da-ye-zhong:spread-why",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "spread-why",
-    "label": "A trail in the genome",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Population genomics of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Population genomics of Lincang tea.",
-        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; spread from Shuangjiang confirmed in the discussion.",
-        "evidenceIds": [
-          "EVIDENCE-FEDCD8A2FEC118CD0D3BFAD1",
-          "EVIDENCE-FD5C58E53C0975AAA5E53D01"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-township-lincang:land",
-    "pageId": "mengku-township-lincang",
+    "claimId": "liubao-town:land",
+    "pageId": "liubao-town",
     "sectionKey": "land",
-    "label": "Warmth, rain and soil",
+    "label": "Fog, sandy slopes and streams",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "mengku"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Township climate and soil.",
-    "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
-    "sourceIds": [
-      "ancient-tea-plantations-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Township climate and soil.",
-        "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-52F8896814850402B051D5E3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-township-lincang:large-leaf",
-    "pageId": "mengku-township-lincang",
-    "sectionKey": "large-leaf",
-    "label": "The Mengku large leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengku"
+        "liubao"
       ]
     },
     "terms": [
       {
-        "original": "勐库大叶种",
-        "pinyin": "Měngkù dàyè zhǒng",
-        "gloss": "Mengku large-leaf variety"
+        "original": "田心茶",
+        "pinyin": "tián xīn chá",
+        "gloss": "tea from the middle of the fields"
       }
     ],
     "rev": 1,
-    "scope": "The variety, as distinct from the township.",
-    "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+    "scope": "Soil, weather and slope",
+    "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
     "sourceIds": [
-      "mengku-daye-zhwiki"
+      "global-tea-hut-2017-12-p15"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The variety, as distinct from the township.",
-        "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+        "scope": "Soil, weather and slope",
+        "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, fog and slope quotes checked; now cited throughout",
         "evidenceIds": [
-          "EVIDENCE-2F5EBF0113A44FFA89B7FD47",
-          "EVIDENCE-7CE319DD6BD648FD31BA6336"
+          "EVIDENCE-B77B0DB1F46F65087326BE56",
+          "EVIDENCE-C15CE1382CE88059FC6209B6"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengku-township-lincang:old-gardens-why",
-    "pageId": "mengku-township-lincang",
-    "sectionKey": "old-gardens-why",
-    "label": "Why old gardens differ underground",
+    "claimId": "liubao-town:named-places",
+    "pageId": "liubao-town",
+    "sectionKey": "named-places",
+    "label": "The names on old baskets",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "mengku"
+        "liubao"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "黑石",
+        "pinyin": "Hēishí",
+        "gloss": "black stone"
+      },
+      {
+        "original": "蘆荻",
+        "pinyin": "Lúdí",
+        "gloss": "reeds"
+      },
+      {
+        "original": "恭州",
+        "pinyin": "Gōngzhōu",
+        "gloss": "old name of eastern Yatang"
+      },
+      {
+        "original": "蝦鬥茶",
+        "pinyin": "xiā dòu chá",
+        "gloss": "shrimp fight tea"
+      },
+      {
+        "original": "下頭茶",
+        "pinyin": "xià tóu chá",
+        "gloss": "tea from down below"
+      },
+      {
+        "original": "双髻山",
+        "pinyin": "Shuāngjì shān",
+        "gloss": "Double Topknot Mountain"
+      }
+    ],
     "rev": 1,
-    "scope": "One study of five Mengku sites, fresh leaf only.",
-    "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+    "scope": "Named growing spots inside the town",
+    "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
     "sourceIds": [
-      "ancient-tea-plantations-2022"
+      "global-tea-hut-2017-12-p15",
+      "global-tea-hut-2017-12-p29"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "One study of five Mengku sites, fresh leaf only.",
-        "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+        "scope": "Named growing spots inside the town",
+        "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked against the full paper; both excerpts replaced with exact words.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Place names and the shrimp fight story checked in two opened articles",
         "evidenceIds": [
-          "EVIDENCE-EC5CAD280B4A08821FABBB88",
-          "EVIDENCE-615EAEFD4051431223E4DFF2",
-          "EVIDENCE-968B7A4C9417D72F6C1BFBA4",
-          "EVIDENCE-219862457A4E0C44714DB8E4"
+          "EVIDENCE-2E74B558BAE1FA46C0BB6B3A",
+          "EVIDENCE-612C4B5B3978E36A3D675C69"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengku-township-lincang:two-halves",
-    "pageId": "mengku-township-lincang",
-    "sectionKey": "two-halves",
-    "label": "East half and west half",
+    "claimId": "liubao-town:old-population",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population",
+    "label": "The original Liubao bush",
     "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "原种六堡茶",
+        "pinyin": "yuánzhǒng Liùbǎo chá",
+        "gloss": "original Liubao tea plant"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qúntǐ zhǒng",
+        "gloss": "seed-grown population"
+      },
+      {
+        "original": "槠叶",
+        "pinyin": "zhūyè",
+        "gloss": "the Hunan bush some say it came from"
+      }
+    ],
+    "rev": 1,
+    "scope": "The native landrace and its disputed origin",
+    "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p17",
+      "global-tea-hut-2017-12-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The native landrace and its disputed origin",
+        "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Plant description and both origin accounts checked",
+        "evidenceIds": [
+          "EVIDENCE-03F483EDF6EE618A6036FA8D",
+          "EVIDENCE-5AFD8A8BD5E27C5F08ABF834"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liubao-town:old-population-why",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population-why",
+    "label": "A borrowed set of genes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "突肋茶",
+        "pinyin": "tūlèi chá",
+        "gloss": "Camellia costata"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the Liubao tea population",
+    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
+    "sourceIds": [
+      "yao-liupao-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of the Liubao tea population",
+        "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened; every number and the direction of the cross checked",
+        "evidenceIds": [
+          "EVIDENCE-34DA35BFEC7AFF75BADD9C4C",
+          "EVIDENCE-DD11AC2A3E389A8EF3E361D0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liubao-town:tea-street-history",
+    "pageId": "liubao-town",
+    "sectionKey": "tea-street-history",
+    "label": "Hekou Street",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nèi fēi",
+        "gloss": "inner ticket naming the maker"
+      },
+      {
+        "original": "茶庄",
+        "pinyin": "cházhuāng",
+        "gloss": "tea trading house"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trading town up to the war",
+    "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p43",
+      "global-tea-hut-2017-12-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trading town up to the war",
+        "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1938, 1945 and the price checked in the opened article; no tea house named",
+        "evidenceIds": [
+          "EVIDENCE-80F6B315B0A802B7BABA0280",
+          "EVIDENCE-BD4AD93AE4C76CFE7ED2885A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liubao-town:where-it-is",
+    "pageId": "liubao-town",
+    "sectionKey": "where-it-is",
+    "label": "A town of many villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "six forts"
+      },
+      {
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "the river landing where streams meet"
+      }
+    ],
+    "rev": 1,
+    "scope": "The villages and their two kinds of land",
+    "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p15",
+      "wiki-liubao-town-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The villages and their two kinds of land",
+        "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village list and terrain checked in two opened sources",
+        "evidenceIds": [
+          "EVIDENCE-A962302E6E8267E60F0C722E",
+          "EVIDENCE-C70B300BB92C9C6B58E16273"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:bushes",
+    "pageId": "longjing",
+    "sectionKey": "bushes",
+    "label": "Old seed bushes and Number 43",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "mengku"
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
       ]
     },
     "terms": [
       {
-        "original": "东半山",
-        "pinyin": "dōng bànshān",
-        "gloss": "East Half Mountain"
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "the mixed seed grown population"
       },
       {
-        "original": "西半山",
-        "pinyin": "xī bànshān",
-        "gloss": "West Half Mountain"
-      },
-      {
-        "original": "南勐河",
-        "pinyin": "Nánměng Hé",
-        "gloss": "Nanmeng River"
+        "original": "龙井43",
+        "pinyin": "Longjing sishisan",
+        "gloss": "Longjing Number 43"
       }
     ],
     "rev": 1,
-    "scope": "The two sides of the Mengku valley.",
-    "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
+    "scope": "West Lake cultivars",
+    "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The two sides of the Mengku valley.",
-        "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places agree; Bingdao worded as the old village because its hamlets lie on both sides.",
+        "scope": "West Lake cultivars",
+        "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on five of six places; the genome citation proved none of this and went",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengku-township-lincang:where",
-    "pageId": "mengku-township-lincang",
-    "sectionKey": "where",
-    "label": "Where Mengku is",
-    "axis": "place",
+    "claimId": "longjing:chestnut-why",
+    "pageId": "longjing",
+    "sectionKey": "chestnut-why",
+    "label": "Where the chestnut smell comes from",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "mengku"
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
       ]
     },
     "terms": [
       {
-        "original": "勐库",
-        "pinyin": "Měngkù",
-        "gloss": "Mengku, a township of Shuangjiang County"
-      },
-      {
-        "original": "双江",
-        "pinyin": "Shuāngjiāng",
-        "gloss": "Shuangjiang, the county"
+        "original": "板栗香",
+        "pinyin": "banli xiang",
+        "gloss": "chestnut aroma"
       }
     ],
     "rev": 1,
-    "scope": "The township and what sits inside it.",
-    "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+    "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+    "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
     "sourceIds": [
-      "ancient-tea-plantations-2022"
+      "longjing-flat-aroma-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The township and what sits inside it.",
-        "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location checked in the soil study; sub places match live pages.",
+        "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+        "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened and matched",
         "evidenceIds": [
-          "EVIDENCE-4DC3597D0B0B8B98801BBF2E"
+          "EVIDENCE-2A4A370E3A77BE23DE362036"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengsong:baotang",
-    "pageId": "mengsong",
-    "sectionKey": "baotang",
-    "label": "Baotang, old and new",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "longjing:common-impressions",
+    "pageId": "longjing",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "mengsong"
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Baotang village, Menghai Mengsong",
-    "text": "Baotang is the village most often named for Mengsong's old tea. Around twenty Lahu families live in Old Baotang, high on the southern slope, among well spaced trees in forest that they climb to pick. About a kilometre below is New Baotang, a Han village of traders' descendants who came in the reign of the Guangxu emperor. Old tea covers the ground between the two.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p25"
-    ],
+    "scope": "West Lake and Zhejiang Longjing",
+    "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Baotang village, Menghai Mengsong",
-        "text": "Baotang is the village most often named for Mengsong's old tea. Around twenty Lahu families live in Old Baotang, high on the southern slope, among well spaced trees in forest that they climb to pick. About a kilometre below is New Baotang, a Han village of traders' descendants who came in the reign of the Guangxu emperor. Old tea covers the ground between the two.",
+        "scope": "West Lake and Zhejiang Longjing",
+        "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Families, distance and reign read in the source",
-        "evidenceIds": [
-          "EVIDENCE-0C08D7BB36646EEC9804375F"
-        ]
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengsong:height",
-    "pageId": "mengsong",
-    "sectionKey": "height",
-    "label": "Bare rock above, gardens below",
-    "axis": "place",
+    "claimId": "longjing:definition",
+    "pageId": "longjing",
+    "sectionKey": "definition",
+    "label": "What Longjing is",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Land use by height on Huazhu Liangzi as one field report describes it",
-    "text": "Height sorts the mountain into bands. The top of the ridge is stony ground where hardly anything grows. Below about 2,100 metres come tea gardens planted in the middle and late 1970s, mostly large leaf raised from seed and set in rows. Lower again the slopes turn green and mixed, and this is where most of the old tea trees stand. Cloud and mist wrap the mountain for much of the year.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Land use by height on Huazhu Liangzi as one field report describes it",
-        "text": "Height sorts the mountain into bands. The top of the ridge is stony ground where hardly anything grows. Below about 2,100 metres come tea gardens planted in the middle and late 1970s, mostly large leaf raised from seed and set in rows. Lower again the slopes turn green and mixed, and this is where most of the old tea trees stand. Cloud and mist wrap the mountain for much of the year.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-0C6C48364B891D8675CE3028"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:height-why",
-    "pageId": "mengsong",
-    "sectionKey": "height-why",
-    "label": "What height does to the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
-    "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
-        "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Serious error fixed: the study did sample this Mengsong, at Baotang and Banglong",
-        "evidenceIds": [
-          "EVIDENCE-29CF90135B7436F395C51AD2",
-          "EVIDENCE-70F58A0BF5EF956487D47727",
-          "EVIDENCE-3B62FE5113DAA4DA689FE2D4",
-          "EVIDENCE-9A70A676D73EF983FFAF321C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:known-for",
-    "pageId": "mengsong",
-    "sectionKey": "known-for",
-    "label": "Fragrance more than force",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common character of Mengsong raw tea",
-    "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common character of Mengsong raw tea",
-        "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Character and blending cited; line about cakes cut",
-        "evidenceIds": [
-          "EVIDENCE-44053C77FA154FA2AC61BF8F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:people-history",
-    "pageId": "mengsong",
-    "sectionKey": "people-history",
-    "label": "Traders and a wartime factory",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Twentieth century trade in Mengsong",
-    "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Twentieth century trade in Mengsong",
-        "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates and areas read in the source",
-        "evidenceIds": [
-          "EVIDENCE-98A17DB70D7DF5C2349A464A",
-          "EVIDENCE-D26E33728CCA853A1066EFD4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:three-sides",
-    "pageId": "mengsong",
-    "sectionKey": "three-sides",
-    "label": "Three sides of one mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
       ]
     },
     "terms": [
       {
-        "original": "滑竹梁子",
-        "pinyin": "Huazhu Liangzi",
-        "gloss": "the peak above Mengsong, named for a smooth bamboo"
+        "original": "龙井",
+        "pinyin": "long jing",
+        "gloss": "dragon well"
       },
       {
-        "original": "保塘",
-        "pinyin": "Baotang",
-        "gloss": "a village on the southern slope"
+        "original": "西湖龙井",
+        "pinyin": "Xihu Longjing",
+        "gloss": "West Lake Longjing"
       }
     ],
     "rev": 1,
-    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
-    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+    "scope": "The type and the reach of its name",
+    "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
     "sourceIds": [
-      "global-tea-hut-2018-03-p15"
+      "wiki-longjing-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
-        "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+        "scope": "The type and the reach of its name",
+        "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three groups read in the source; the namesake is in the 2026 study's sample list",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three areas checked on the Chinese page",
         "evidenceIds": [
-          "EVIDENCE-F5E2C1B6E8FA6F6D9E0115C8"
+          "EVIDENCE-E250514E0F1BFC4541AE577B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:history",
+    "pageId": "longjing",
+    "sectionKey": "history",
+    "label": "Temple tea to tribute",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "十八棵御茶",
+        "pinyin": "shiba ke yu cha",
+        "gloss": "the eighteen imperial bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the name; the 18 bushes as legend",
+    "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "wiki-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History of the name; the 18 bushes as legend",
+        "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources opened; bush age now given as the source gives it",
+        "evidenceIds": [
+          "EVIDENCE-8CDF1D8D21471C46FAFCC2ED",
+          "EVIDENCE-1F50892872E61ECA97B41995"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:making",
+    "pageId": "longjing",
+    "sectionKey": "making",
+    "label": "One pan, no rolling",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青锅",
+        "pinyin": "qing guo",
+        "gloss": "the first, fixing pan"
+      },
+      {
+        "original": "辉锅",
+        "pinyin": "hui guo",
+        "gloss": "the finishing pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional and machine pan shaping",
+    "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Traditional and machine pan shaping",
+        "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Now cited to the page that describes the three stages",
+        "evidenceIds": [
+          "EVIDENCE-465F371A41B8622236064D54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:bushes",
+    "pageId": "luan-guapian",
+    "sectionKey": "bushes",
+    "label": "The bushes behind it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "seed grown local population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three kinds of bush compared in one study",
+    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+    "sourceIds": [
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Three kinds of bush compared in one study",
+        "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three varieties and their notes quoted from the abstract",
+        "evidenceIds": [
+          "EVIDENCE-FF506E29DAA0548E255DC328"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:common-impressions",
+    "pageId": "luan-guapian",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024",
+      "guapian-roasting-2026",
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas of this type, no one lot",
+        "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Roasted and mellow in two studies; chestnut in the opened Global Tea Hut article",
+        "evidenceIds": [
+          "EVIDENCE-BE39001E5FA61E51BEFE15DB",
+          "EVIDENCE-7206A176F8F8B846B2ED58C6",
+          "EVIDENCE-FF506E29DAA0548E255DC328",
+          "EVIDENCE-2E982AE735FA616D1DEC0787"
         ]
       }
     ],

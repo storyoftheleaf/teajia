@@ -3,6 +3,927 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dong-ding:competition-history",
+    "pageId": "dong-ding",
+    "sectionKey": "competition-history",
+    "label": "The contest that set the taste",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红水",
+        "pinyin": "hongshui",
+        "gloss": "red water"
+      }
+    ],
+    "rev": 1,
+    "scope": "competitions and changing style",
+    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "global-tea-hut-2022-12-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:definition",
+    "pageId": "dong-ding",
+    "sectionKey": "definition",
+    "label": "A hill's oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冻顶乌龙",
+        "pinyin": "Dongding wulong",
+        "gloss": "Dong Ding oolong"
+      },
+      {
+        "original": "青心乌龙",
+        "pinyin": "qingxin wulong",
+        "gloss": "Green Heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity and bushes",
+    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:name",
+    "pageId": "dong-ding",
+    "sectionKey": "name",
+    "label": "Frozen peak, or just the top",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "崠顶",
+        "pinyin": "dongding",
+        "gloss": "mountain summit, older spelling"
+      },
+      {
+        "original": "冻脚",
+        "pinyin": "dongjiao",
+        "gloss": "frozen feet"
+      }
+    ],
+    "rev": 1,
+    "scope": "the place name and its early spelling",
+    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:notice",
+    "pageId": "dong-ding",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:roast-why",
+    "pageId": "dong-ding",
+    "sectionKey": "roast-why",
+    "label": "What the roast adds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "beihuo",
+        "gloss": "roasting over heat"
+      }
+    ],
+    "rev": 1,
+    "scope": "roast chemistry and key aroma compounds",
+    "text": "A 2023 study compared 153 oolongs and found that compounds with ring structures and roasted smells turned up only in the roasted ones, while unroasted teas were marked by fresh-smelling alcohols. A second team took 27 Dong Ding teas apart and picked out three pyrazines, roast compounds, behind their caramel smell: leaving them out of a rebuilt aroma weakened it. Only about a third of the teas smelled clearly of caramel. The teas graded higher contained more of those pyrazines. The middle grades had more of the flowery compounds nerolidol, linalool and geraniol. Floral notes come from the leaf and its shaking, and the caramel from the fire.",
+    "sourceIds": [
+      "dongding-aroma-2023",
+      "roast-volatiles-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:rolling",
+    "pageId": "dong-ding",
+    "sectionKey": "rolling",
+    "label": "Cloth rolling arrives from Anxi",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "热团揉",
+        "pinyin": "re tuanrou",
+        "gloss": "warm ball rolling"
+      },
+      {
+        "original": "王友泰",
+        "pinyin": "Wang Youtai",
+        "gloss": "Anxi tea maker"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the balled shape",
+    "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:genes-why",
+    "pageId": "fengqing",
+    "sectionKey": "genes-why",
+    "label": "What the genomes say about Fengqing",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "锦秀",
+        "pinyin": "Jǐnxiù",
+        "gloss": "Jinxiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "One genetic study of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
+    "sourceIds": [
+      "lincang-genomes-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:history",
+    "pageId": "fengqing",
+    "sectionKey": "history",
+    "label": "A cup in 1639",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "徐霞客",
+        "pinyin": "Xú Xiákè",
+        "gloss": "Ming traveller and diarist"
+      },
+      {
+        "original": "太华茶",
+        "pinyin": "Tàihuá chá",
+        "gloss": "Taihua tea"
+      },
+      {
+        "original": "冯绍裘",
+        "pinyin": "Féng Shàoqiú",
+        "gloss": "tea technician"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two dated episodes, 1639 and 1938.",
+    "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
+    "sourceIds": [
+      "zhwiki-fengqing-large-leaf-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:jinxiu-tree",
+    "pageId": "fengqing",
+    "sectionKey": "jinxiu-tree",
+    "label": "The great tree at Xiangzhuqing",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "香竹箐",
+        "pinyin": "Xiāngzhúqìng",
+        "gloss": "Xiangzhuqing, site of the tree"
+      },
+      {
+        "original": "锦秀",
+        "pinyin": "Jǐnxiù",
+        "gloss": "Jinxiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Size and inferred age of one tree.",
+    "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
+    "sourceIds": [
+      "zhwiki-fengqing-county-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:large-leaf",
+    "pageId": "fengqing",
+    "sectionKey": "large-leaf",
+    "label": "The Fengqing large leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤庆大叶种",
+        "pinyin": "Fèngqìng dàyè zhǒng",
+        "gloss": "Fengqing large-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Fengqing large-leaf variety.",
+    "text": "The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too.",
+    "sourceIds": [
+      "zhwiki-fengqing-large-leaf-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:where",
+    "pageId": "fengqing",
+    "sectionKey": "where",
+    "label": "Where Fengqing is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤庆",
+        "pinyin": "Fèngqìng",
+        "gloss": "Fengqing County"
+      },
+      {
+        "original": "顺宁",
+        "pinyin": "Shùnníng",
+        "gloss": "Shunning, the older name"
+      },
+      {
+        "original": "滇红",
+        "pinyin": "Diān Hóng",
+        "gloss": "Yunnan red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The county and its older name.",
+    "text": "Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. South of the river the mountains belong to the Nu range, north of it to the Yunling range. The county was called Shunning until 1954. Tea and walnuts are its chief crops. It is known above all as the home of Dian Hong, Yunnan's red tea.",
+    "sourceIds": [
+      "zhwiki-fengqing-county-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:definition",
+    "pageId": "fo-shou",
+    "sectionKey": "definition",
+    "label": "The big leaf named for a citron",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [
+      {
+        "original": "佛手",
+        "pinyin": "fo shou",
+        "gloss": "Buddha's hand"
+      },
+      {
+        "original": "香橼种",
+        "pinyin": "xiang yuan zhong",
+        "gloss": "citron strain, another name for the bush"
+      },
+      {
+        "original": "永春",
+        "pinyin": "Yongchun",
+        "gloss": "the home county, in Quanzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home and kind of plant",
+    "text": "Fo Shou, Buddha's Hand, is an oolong cultivar whose home is Yongchun County in southern Fujian. Its name comes from the Buddha's hand citron, a fragrant fruit that splits into lobes like fingers. The leaf is very large, but large leaf here describes the look of the plant: botanically it belongs to the Chinese variety of tea, not to the Assam kind. It is also grown in the Wuyi mountains and in Taiwan.",
+    "sourceIds": [
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:history",
+    "pageId": "fo-shou",
+    "sectionKey": "history",
+    "label": "The grafting monk",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Origin legend and unknown parentage",
+    "text": "The story told in Yongchun is that a monk grafted a tea shoot onto a Buddha's hand citron, and the leaves took on the fruit's shape and scent. It is a legend. Tea and citron belong to unrelated plant families, so the story explains a name and not a pedigree. Where the cultivar first arose, and from which parents, is not known.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:lookalikes",
+    "pageId": "fo-shou",
+    "sectionKey": "lookalikes",
+    "label": "The fruit that is also called tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [
+      {
+        "original": "佛手柑",
+        "pinyin": "fo shou gan",
+        "gloss": "Buddha's hand citron"
+      }
+    ],
+    "rev": 1,
+    "scope": "The citron fruit preparation",
+    "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
+    "sourceIds": [
+      "doaj-foshou-fruit-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:making",
+    "pageId": "fo-shou",
+    "sectionKey": "making",
+    "label": "Two homes, two shapes of tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [
+      {
+        "original": "坪林",
+        "pinyin": "Pinglin",
+        "gloss": "a tea district in the hills of northern Taiwan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Regional makings",
+    "text": "In Yongchun the leaf is made into an oolong under a protected place name. In Taiwan it is grown around Pinglin, where one winter tea of 2014 was roasted for sixty hours to bring out its nutty, fruity and lasting floral notes. Wuyi growers make it as a twisted rock oolong. The same bush therefore reaches the cup in quite different forms, and the place and the roast are worth reading along with the name.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p3",
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:notice",
+    "pageId": "fo-shou",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly noticed traits of Fo Shou oolong",
+    "text": "Very large opened leaves, an orange yellow liquor, a mellow taste, and a strong, lasting fragrance of flowers and fruit.",
+    "sourceIds": [
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:plant",
+    "pageId": "fo-shou",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits",
+    "text": "The bush spreads wide, and its leaves can approach the size of a palm. They are thick, with a wavy surface, very unlike the small narrow leaves of most oolong bushes around it. Growers raise it from cuttings, which keeps each bush the same as its parent. The hand shaped leaf sets it apart at a glance, both in the garden and when the finished tea opens.",
+    "sourceIds": [
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fo-shou:season-why",
+    "pageId": "fo-shou",
+    "sectionKey": "season-why",
+    "label": "Spring flowers, autumn flowers",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemistry of 40 competition teas from Yongchun",
+    "text": "A 2025 study took 40 Yongchun Fo Shou teas from the county's spring and autumn championships of 2023 and measured what was in them. Season drove most of the compounds more than competition grade did, while grade mattered most for free amino acids, part of the savoury sweet side of a tea. The floral note itself changed hands. In spring teas it was marked by linalool. In autumn teas it was marked by alpha-ionone, which smells of violets and wood. So two honest teas from one garden can carry different flowers, and the reason is the time of picking.",
+    "sourceIds": [
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:definition",
+    "pageId": "fu-brick",
+    "sectionKey": "definition",
+    "label": "What sets Fu brick apart",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [
+      {
+        "original": "茯砖",
+        "pinyin": "fu zhuan",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fu brick as a style",
+    "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
+    "sourceIds": [
+      "xiang-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:notice",
+    "pageId": "fu-brick",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fu brick in general; flower notes are on the golden flower page",
+    "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
+    "sourceIds": [
+      "xiao-2022",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:raw-leaf-why",
+    "pageId": "fu-brick",
+    "sectionKey": "raw-leaf-why",
+    "label": "Why the raw leaf matters to the flower",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "one controlled 2025 experiment",
+    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
+    "sourceIds": [
+      "zhao-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:where-made",
+    "pageId": "fu-brick",
+    "sectionKey": "where-made",
+    "label": "Not only one province",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "comparison of bricks from five provinces",
+    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
+    "sourceIds": [
+      "xiao-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:da-hao",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "da-hao",
+    "label": "Its neighbour, Fuding Da Hao",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福鼎大毫茶",
+        "pinyin": "Fuding Da Hao Cha",
+        "gloss": "Fuding big down tea"
+      },
+      {
+        "original": "汪家洋村",
+        "pinyin": "Wangjiayang cun",
+        "gloss": "Wangjiayang village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fuding Da Hao, chromosome sets and origin",
+    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:definition",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "definition",
+    "label": "What Fuding Da Bai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福鼎大白茶",
+        "pinyin": "Fuding Da Bai Cha",
+        "gloss": "Fuding big white tea"
+      },
+      {
+        "original": "柏柳村",
+        "pinyin": "Bailiu cun",
+        "gloss": "Bailiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, plant type, home",
+    "text": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
+    "sourceIds": [
+      "fuding-chloroplast-2023",
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:down-why",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "down-why",
+    "label": "What the down carries",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "aroma compounds in bud hairs of white tea",
+    "text": "The white down on the buds is made of fine single hairs, and it carries scent. A 2025 study took six white teas, silver needles and white peonies from Fuding Da Bai, Fuding Da Hao and Fu'an Da Bai, and separated the hairs from the leaf beneath. The same key aromas turned up in both, among them beta-ionone, beta-damascone and linalool. Most of the important ones were stronger in the hairs than in the body of the leaf, and they were the fruity, floral, sweet and green ones. The rule was not perfect: in the silver needle from Fuding Da Bai the leaf body had more scent in total.",
+    "sourceIds": [
+      "trichome-white-tea-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:first-bush-history",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "first-bush-history",
+    "label": "The first bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "绿雪芽",
+        "pinyin": "lu xue ya",
+        "gloss": "green snow bud"
+      },
+      {
+        "original": "陈焕",
+        "pinyin": "Chen Huan",
+        "gloss": "the villager in the story"
+      },
+      {
+        "original": "太姥山",
+        "pinyin": "Taimu Shan",
+        "gloss": "Taimu Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin story, told as a story",
+    "text": "The story told in Fuding begins on Taimu Mountain, where an old bush called Lu Xue Ya, green snow bud, grows by Hongxue Cave and is honoured as the ancestor of white tea. A villager of Bailiu named Chen Huan is said to have carried a plant from the mountain down to his home, and his neighbours raised their own from it. Some date this to 1857 and others to the Guangxu reign, which began in 1875. It is a legend, and no one has shown that the bush on the mountain and the cultivar are the same plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:genome-why",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "genome-why",
+    "label": "Two copies that differ",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genome structure and what it means for seedlings",
+    "text": "A tea bush carries two copies of its genome, one from each parent, and in tea the two can be strikingly unlike. A 2026 study in Nature Communications separated the two copies in Fuding Da Bai, with help from the DNA of 107 single sperm cells. Stretches that were inserted, lost, doubled or flipped in one copy and not the other covered 23.8% of the genome, about twice the difference usually found between one tea plant and another. Tea also tends to refuse its own pollen, so a seed nearly always brings in a second parent and reshuffles the mix. A seedling of Fuding Da Bai is a new plant. Only a cutting is Fuding Da Bai.",
+    "sourceIds": [
+      "fddb-genome-2026",
+      "tea-self-incompatibility-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:notice",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "white tea from Fuding Da Bai, not one lot",
+    "text": "In white tea from Fuding Da Bai people often notice a pale yellow liquor, a floral and fruity smell, and a sweet, savoury cup, with the budded grades the sweetest.",
+    "sourceIds": [
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:parentage",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "parentage",
+    "label": "Parents and children",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "what DNA says about its parents and offspring",
+    "text": "The parents of Fuding Da Bai are not known. One clue comes from the chloroplast, the small set of genes a tea plant normally takes from its mother. In a 2023 study that set was identical in Fuding Da Bai and in a tea from Anhua in Hunan, so the authors think the two may share a maternal line. Its children are easier to trace. DNA work on Chinese cultivars finds it to be one of the parents breeders have used most often.",
+    "sourceIds": [
+      "fddb-genome-2026",
+      "fuding-chloroplast-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:plant",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "plant",
+    "label": "How it grows and where it went",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "plant habit, budding, spread and uses",
+    "text": "It is a small tree with medium-sized leaves, and it wakes early. Around Fuding the buds open in the first half of March, and by early April the shoots carry a bud and three leaves, plump, yellow-green and thick with down. It was spread through eastern Fujian from 1950 and into eight more provinces from 1960, from Zhejiang to Sichuan and Guizhou. It suits green and red tea as well as white. In Guizhou in 2000 it was the leaf behind 17 of the province's 36 named teas, so the cultivar on its own does not place a tea in Fuding.",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding:inside-fuding",
+    "pageId": "fuding",
+    "sectionKey": "inside-fuding",
+    "label": "Taimu, Bailin and the other districts",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎",
+        "pinyin": "fúdǐng",
+        "gloss": "Fuding, county-level city in north-east Fujian"
+      },
+      {
+        "original": "太姥山",
+        "pinyin": "tàimǔ shān",
+        "gloss": "Taimu Mountain"
+      },
+      {
+        "original": "白琳",
+        "pinyin": "báilín",
+        "gloss": "Bailin, a growing district in Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Named districts within Fuding; no agreed difference between them is claimed",
+    "text": "Taimu Mountain and Bailin are the two places inside Fuding that the trade names most. Taimu is tied to the first famous bud tea and to the mother tree of the Fuding bush. Bailin is tied to an early bud tea of its own, known as white down tea. Diantou, Panxi and Guanyang are also named as main growing districts. Sellers say tea from higher and cooler ground is lighter and cleaner, and that each district differs in scent, body and sweetness, but too few places agree on how to tell them apart to treat any of that as settled. The year and the maker change the cup as much as the district does.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding:known-for",
+    "pageId": "fuding",
+    "sectionKey": "known-for",
+    "label": "What Fuding is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎",
+        "pinyin": "fúdǐng",
+        "gloss": "Fuding, county-level city in north-east Fujian"
+      }
+    ],
+    "rev": 2,
+    "scope": "Fuding's standing as the home of white tea and its main bushes; grades and styles are on the white tea pages",
+    "text": "Fuding is known as the home of white tea. Zhenghe, Jianyang and Songxi make it too, among others in Fujian, and Fuding is the one most often named as its origin. Its way of making white tea, a long natural wither without any frying or rolling, is listed as national cultural heritage in China. The leaf comes mostly from two local bushes, Fuding Da Bai and Fuding Da Hao, which together make up nearly all the tea grown there. What the types and grades of white tea are, and how Fuding and Zhenghe compare, is covered on the white tea pages.",
+    "sourceIds": [
+      "baimudan-origin-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding:on-a-label",
+    "pageId": "fuding",
+    "sectionKey": "on-a-label",
+    "label": "Fuding on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎",
+        "pinyin": "fúdǐng",
+        "gloss": "Fuding, county-level city in north-east Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the protected name Fuding white tea says about place, and what it does not",
+    "text": "Fuding white tea is a protected origin name in China, recognised since 2009. On a label it means that the leaf grew and was made inside Fuding, which is a claim about place only. It does not say which grade the tea is, which year it was picked or how long it has aged. Taimu and Bailin are narrower names inside it, and a label rarely proves which of them is meant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding:where-it-is",
     "pageId": "fuding",
     "sectionKey": "where-it-is",
@@ -26,919 +947,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Where Fuding sits and its main landmark",
     "text": "Fuding is a county-level city in the north-east corner of Fujian, on the coast and against the Zhejiang border. Mountains close it in on three sides and the East China Sea lies to the east. It is hilly almost everywhere, and Taimu Mountain, a scenic and geopark area, is its best known peak.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:why-it-matters",
-    "pageId": "fuding",
-    "sectionKey": "why-it-matters",
-    "label": "Why people value Fuding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "The landscape and climate people cite as the reason for Fuding tea; general, not a rule for every tea",
-    "text": "Fuding is where mountain and sea meet, and that is the reason most often given for its tea. Hills and mountains cover most of the land and forest covers well over half of it, so the gardens sit on terraced mid-slopes with forest above them. The climate is mild, humid and often misty, with sea air moving up the valleys, and the soil is acidic red and yellow earth. The trade ties this to the plump, downy buds that white tea needs, and to a tea that is usually described as fresh, sweet and floral. Many gardens are also grown with other plants and animals around the bushes, which the region now presents as a farming heritage in its own right.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:ageing",
-    "pageId": "fujian-white",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Fujian white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "一年茶，三年药，七年宝",
-        "pinyin": "yī nián chá, sān nián yào, qī nián bǎo",
-        "gloss": "one year tea, three years medicine, seven years treasure"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "The trade says white tea is tea in its first year, medicine at three years and a treasure at seven; it is a saying, not a tested claim, and no agreed number of years makes a tea aged. With age it moves from fresh and sweet toward jujube, dried fruit, honey, wood and herbs, with a deeper, redder liquor and a rounder body. Keep it dry, clean and aired, away from strong smells and sunlight.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:brewing",
-    "pageId": "fujian-white",
-    "sectionKey": "brewing",
-    "label": "Brewing Fujian white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Fujian white style kit",
-    "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:cakes",
-    "pageId": "fujian-white",
-    "sectionKey": "cakes",
-    "label": "White tea cakes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶饼",
-        "pinyin": "báichá bǐng",
-        "gloss": "white tea cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Pressed white tea is new. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf. A cake is made from one of several grades, White Peony, Gong Mei or Shou Mei, so its grade has to be read from its own description. Some cakes are pressed from leaf already aged loose for a few years, so the year on a cake can be the year it was pressed rather than picked.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:common-impressions",
-    "pageId": "fujian-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "In young Fuding tea: a sweet cup, floral, fresh and brisk, with the scent of the down. Zhenghe tea is most often called thick and full.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:cultivars",
-    "pageId": "fujian-white",
-    "sectionKey": "cultivars",
-    "label": "The bushes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎大白",
-        "pinyin": "fúdǐng dàbái",
-        "gloss": "Fuding Da Bai"
-      },
-      {
-        "original": "福鼎大毫",
-        "pinyin": "fúdǐng dàháo",
-        "gloss": "Fuding Da Hao"
-      },
-      {
-        "original": "政和大白",
-        "pinyin": "zhènghé dàbái",
-        "gloss": "Zhenghe Da Bai"
-      },
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:definition",
-    "pageId": "fujian-white",
-    "sectionKey": "definition",
-    "label": "What Fujian white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎白茶",
-        "pinyin": "fúdǐng báichá",
-        "gloss": "Fuding white tea"
-      },
-      {
-        "original": "政和白茶",
-        "pinyin": "zhènghé báichá",
-        "gloss": "Zhenghe white tea"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:fuding-and-zhenghe",
-    "pageId": "fujian-white",
-    "sectionKey": "fuding-and-zhenghe",
-    "label": "Fuding and Zhenghe",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding buds are plumper and downier than Zhenghe's. In the cup, Fuding is most often called the lighter, fresher, more floral style, and Zhenghe the fuller, thicker, mellower one. That is the trade's comparison of the two places, not a rule for every tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:grades",
-    "pageId": "fujian-white",
-    "sectionKey": "grades",
-    "label": "Grades",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫银针",
-        "pinyin": "báiháo yínzhēn",
-        "gloss": "Silver Needle"
-      },
-      {
-        "original": "白牡丹",
-        "pinyin": "bái mǔdān",
-        "gloss": "White Peony"
-      },
-      {
-        "original": "贡眉",
-        "pinyin": "gòngméi",
-        "gloss": "Gong Mei"
-      },
-      {
-        "original": "寿眉",
-        "pinyin": "shòuméi",
-        "gloss": "Shou Mei"
-      },
-      {
-        "original": "新工艺白茶",
-        "pinyin": "xīn gōngyì báichá",
-        "gloss": "new-craft white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:history",
-    "pageId": "fujian-white",
-    "sectionKey": "history",
-    "label": "How Fujian white began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:making",
-    "pageId": "fujian-white",
-    "sectionKey": "making",
-    "label": "How Fujian white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:notice-aged",
-    "pageId": "fujian-white",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Fujian white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:areas",
-    "pageId": "fujian",
-    "sectionKey": "areas",
-    "label": "The four areas, and how they differ",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "武夷山",
-        "pinyin": "Wǔyíshān",
-        "gloss": "Wuyi Mountains"
-      },
-      {
-        "original": "安溪",
-        "pinyin": "Ānxī",
-        "gloss": "Anxi"
-      },
-      {
-        "original": "福鼎",
-        "pinyin": "Fúdǐng",
-        "gloss": "Fuding"
-      },
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      }
-    ],
-    "rev": 1,
-    "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
-    "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:history",
-    "pageId": "fujian",
-    "sectionKey": "history",
-    "label": "Where black tea and oolong began",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "Lapsang Souchong"
-      },
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
-    "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:known-for",
-    "pageId": "fujian",
-    "sectionKey": "known-for",
-    "label": "What Fujian is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌龙茶",
-        "pinyin": "wūlóngchá",
-        "gloss": "oolong tea"
-      },
-      {
-        "original": "白茶",
-        "pinyin": "báichá",
-        "gloss": "white tea"
-      },
-      {
-        "original": "红茶",
-        "pinyin": "hóngchá",
-        "gloss": "red tea, the Chinese name for black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The teas Fujian is best known for, as a list of separate teas and not a description of any one",
-    "text": "Fujian is known for oolong, white tea and black tea, and it also makes green tea and scented tea. The best-known names are Wuyi rock oolong such as Da Hong Pao, Tieguanyin from Anxi, Fuding and Zhenghe white tea, Lapsang Souchong from Wuyi, and jasmine tea from Fuzhou. Smaller oolong traditions sit beside them, such as the pressed square cakes of Zhangping and Yongchun Fo Shou. These are different teas from different hands, so one of them is never a description of the whole province.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:on-a-label",
-    "pageId": "fujian",
-    "sectionKey": "on-a-label",
-    "label": "Fujian on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Fujian on a label as a province name, not a style or an area",
-    "text": "Fujian on a label is a province, not a style. It can sit on oolong, white, black, green or scented tea, and the teas differ in leaf, roast, oxidation and price. It also does not say which of the main areas the tea came from. For that, look for Wuyi, Anxi, Fuding or Zhenghe, and for the tea's own name. A white tea that names Fujian only may come from either of the two white tea counties, or from another county that makes it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:where-it-is",
-    "pageId": "fujian",
-    "sectionKey": "where-it-is",
-    "label": "Where Fujian is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福建",
-        "pinyin": "Fújiàn",
-        "gloss": "Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian as a province, its capital and the four tea areas that have their own pages",
-    "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:why-diverse",
-    "pageId": "fujian",
-    "sectionKey": "why-diverse",
-    "label": "Why so many teas come from one province",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
-    "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:word-tea",
-    "pageId": "fujian",
-    "sectionKey": "word-tea",
-    "label": "The word tea",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶",
-        "pinyin": "chá",
-        "gloss": "tea; the Mandarin word"
-      },
-      {
-        "original": "茶",
-        "pinyin": "tê",
-        "gloss": "tea; the southern Fujian pronunciation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The southern Fujian origin of the English word tea",
-    "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:brewing",
-    "pageId": "gaba",
-    "sectionKey": "brewing",
-    "label": "Brewing GABA oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "GABA oolong process kit",
-    "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:common-impressions",
-    "pageId": "gaba",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:definition",
-    "pageId": "gaba",
-    "sectionKey": "definition",
-    "label": "What GABA oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [
-      {
-        "original": "佳葉龍茶",
-        "pinyin": "jiāyèlóng chá",
-        "gloss": "Jiayelong tea"
-      },
-      {
-        "original": "γ-氨基丁酸",
-        "pinyin": "γ ānjī dīngsuān",
-        "gloss": "gamma-aminobutyric acid"
-      }
-    ],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:history",
-    "pageId": "gaba",
-    "sectionKey": "history",
-    "label": "How GABA tea began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:making",
-    "pageId": "gaba",
-    "sectionKey": "making",
-    "label": "How GABA oolong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厭氧",
-        "pinyin": "yànyǎng",
-        "gloss": "without oxygen"
-      }
-    ],
-    "rev": 2,
-    "scope": "GABA oolong process kit",
-    "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:threshold",
-    "pageId": "gaba",
-    "sectionKey": "threshold",
-    "label": "The 150 milligram line",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:history-history",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "history-history",
-    "label": "The market at Niuguntang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "牛滚塘",
-        "pinyin": "Niúgǔntáng",
-        "gloss": "buffalo wallow pond, an old market village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Trade history of Mangzhi and its neighbours",
-    "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:mountain-taste-why",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "mountain-taste-why",
-    "label": "Can you taste a mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A study of Pu'er City mountains, not these two",
-    "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:tea-king-tree",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "tea-king-tree",
-    "label": "The king trees of Gedeng",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      },
-      {
-        "original": "阮福",
-        "pinyin": "Ruǎn Fú",
-        "gloss": "Ruan Fu, Qing writer on Pu'er tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Qing record of the Gedeng tea trees",
-    "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:the-tea",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "the-tea",
-    "label": "The trees and the tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trees and reputation of both mountains",
-    "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:where-it-is",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "where-it-is",
-    "label": "Two neighbours",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "革登",
-        "pinyin": "Gédēng",
-        "gloss": "Gedeng"
-      },
-      {
-        "original": "莽枝",
-        "pinyin": "Mǎngzhī",
-        "gloss": "Mangzhi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Both mountains, location and names",
-    "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p9"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:chemistry-why",
-    "pageId": "golden-flower",
-    "sectionKey": "chemistry-why",
-    "label": "Why it changes the tea",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "菌花香",
-        "pinyin": "jūn huā xiāng",
-        "gloss": "fungal flower aroma"
-      },
-      {
-        "original": "茶多酚",
-        "pinyin": "chá duōfēn",
-        "gloss": "tea polyphenols"
-      }
-    ],
-    "rev": 1,
-    "scope": "Studies of Fu brick, not other flowered teas",
-    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
-    "sourceIds": [
-      "hu-2024",
-      "ma-2026",
-      "yan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:definition",
-    "pageId": "golden-flower",
-    "sectionKey": "definition",
-    "label": "What golden flowers are",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "金花",
-        "pinyin": "jīn huā",
-        "gloss": "golden flower"
-      },
-      {
-        "original": "茯砖",
-        "pinyin": "fú zhuān",
-        "gloss": "Fu brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the specks are and which teas carry them",
-    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
-    "sourceIds": [
-      "ge-2016",
-      "global-tea-hut-2015-12-p11"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:flowering",
-    "pageId": "golden-flower",
-    "sectionKey": "flowering",
-    "label": "How the flowering is raised",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "发花",
-        "pinyin": "fā huā",
-        "gloss": "raising the flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "Conditions for flowering",
-    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
-    "sourceIds": [
-      "ge-2016",
-      "yan-2026"
-    ],
     "reviewState": "approved"
   }
 ];

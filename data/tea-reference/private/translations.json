@@ -1654,6 +1654,40 @@
               "section_key": "aged-why"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5AD2ED99D4544AB0BB1A0AAD",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5ad2ed99d4544ab0bb1a0aad155c640867fed45eaac276f2650036f9175701c5",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "taste-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-73535148F67AA161023EEE30",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "73535148f67aa161023eee3028ff5e20809d29dad565a519e1a04cf0c6a53bb3",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "taste-why"
+            }
+          ]
         }
       ]
     },
@@ -2255,6 +2289,23 @@
               "section_key": "hengzhou-jasmine-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5DDDBDC57A75160006A9E37F",
+          "locator": {
+            "heading": "Economy",
+            "section": "Economy",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5dddbdc57a75160006a9e37fd4cf96a00e2d3958dda2fdd026c8a0e60bc3aafc",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "two-homes"
+            }
+          ]
         }
       ]
     },
@@ -2366,6 +2417,23 @@
             {
               "page_id": "lincang",
               "section_key": "common-character-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7B4C81772AA8EB13AFDE6992",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7b4c81772aa8eb13afde6992818cfd9fa8d7960428a4e0aadc2f6035bff89ee4",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "soil-mark"
             }
           ]
         }
@@ -2543,6 +2611,44 @@
             {
               "page_id": "menghai-county",
               "section_key": "ripe-origins-history"
+            },
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3DBDB88907F397C674235AC6",
+          "locator": {
+            "heading": "History, return to work",
+            "section": "History, return to work",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3dbdb88907f397c674235ac67ea7fa973228dadd6652321939d287d2eb3aeccc",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6AFB95BFD6F96FE9174270DA",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6afb95bfd6f96fe9174270dac32844499c2fd36c203f69f1ebb55baa1aeac1d7",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "state-era"
             }
           ]
         }
@@ -3648,6 +3754,10 @@
             {
               "page_id": "da-li-cha",
               "section_key": "parentage-why"
+            },
+            {
+              "page_id": "yongde",
+              "section_key": "wild-cousin"
             }
           ]
         }
@@ -3763,6 +3873,40 @@
             {
               "page_id": "liubao-town",
               "section_key": "tea-street-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5F0FAEE4C6482F9DA1BE39C9",
+          "locator": {
+            "heading": "Qing Dynasty Liu Bao Production",
+            "section": "Qing Dynasty Liu Bao Production",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5f0faee4c6482f9da1be39c9c500f963884effb5eb21c1a9ef4bd399815c75a9",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "who"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-937E596FF5303547B3C5B1BD",
+          "locator": {
+            "heading": "Qing Dynasty Liu Bao Production",
+            "section": "Qing Dynasty Liu Bao Production",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "937e596ff5303547b3c5b1bdc1923df86c6697bdb0ca45cd4ca4c5177bbfaeaa",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "state-era"
             }
           ]
         }
@@ -9982,6 +10126,57 @@
               "section_key": "notice"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-84F5A2467EA903A8D483E629",
+          "locator": {
+            "heading": "Results, sensory evaluation",
+            "section": "Results, sensory evaluation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "84f5a2467ea903a8d483e6290fda97206045548bb110a0a93266f87c8c656625",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "quiet-cup-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-48C4A746FEFA9429010AA1FB",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "48c4a746fefa9429010aa1fb179b1a830061e7f13210428a435b01a7e5763e41",
+          "uses": [
+            {
+              "page_id": "bai-mu-dan",
+              "section_key": "leaf-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2C199EC9D1F512DC94DCA475",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2c199ec9d1f512dc94dca475108aedcb7b22ab948efbbeaf35008f284c0611ac",
+          "uses": [
+            {
+              "page_id": "shou-mei",
+              "section_key": "leaf-why"
+            }
+          ]
         }
       ]
     },
@@ -10913,6 +11108,23 @@
           "uses": [
             {
               "page_id": "golden-flower",
+              "section_key": "notice"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7AA4822C3F56ED053298E43E",
+          "locator": {
+            "heading": "Text",
+            "section": "Text",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7aa4822c3f56ed053298e43e1542f0dc2464b900a14e0ed75036745b1d1a46ee",
+          "uses": [
+            {
+              "page_id": "fu-brick",
               "section_key": "notice"
             }
           ]
@@ -12536,6 +12748,57 @@
             {
               "page_id": "huang-pian",
               "section_key": "sorting"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-99FCB9C8503E75B420DC8589",
+          "locator": {
+            "heading": "page 7",
+            "section": "page 7",
+            "page": 7,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "99fcb9c8503e75b420dc8589e92cfd55e8dc10b45f52442832317a33493ea77b",
+          "uses": [
+            {
+              "page_id": "tian-jian",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EB4E2929C573B33E86301E8D",
+          "locator": {
+            "heading": "page 8",
+            "section": "page 8",
+            "page": 8,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "eb4e2929c573b33e86301e8d8e2e0d1fdd9d2976c64cd09e1f8c2d3b80f0ffe4",
+          "uses": [
+            {
+              "page_id": "tian-jian",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F29C2644CF28EF92F42B380B",
+          "locator": {
+            "heading": "page 8",
+            "section": "page 8",
+            "page": 8,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f29c2644cf28ef92f42b380b7adf83cdeff99715e1b5dfbac22f27ee4c2d1852",
+          "uses": [
+            {
+              "page_id": "tian-jian",
+              "section_key": "leaf"
             }
           ]
         }
@@ -16448,6 +16711,40 @@
             {
               "page_id": "mengku-da-ye-zhong",
               "section_key": "spread-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-280FC54F9A5C3B1291090C9E",
+          "locator": {
+            "heading": "Materials and methods",
+            "section": "Materials and methods",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "280fc54f9a5c3b1291090c9e1d9c4a346ae3414a6d79ca5ef06d782440e4953e",
+          "uses": [
+            {
+              "page_id": "yongde",
+              "section_key": "genes-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2AF679DC8C679EC58FB4B790",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2af679dc8c679ec58fb4b7901ded4a4fb46426ac8e46ffa78e7f14ad99a3272c",
+          "uses": [
+            {
+              "page_id": "yongde",
+              "section_key": "genes-why"
             }
           ]
         }
@@ -20629,6 +20926,176 @@
               "section_key": "dating-why"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8A1C953A12963C3E08089C7C",
+          "locator": {
+            "heading": "The Masterpiece Era",
+            "section": "The Masterpiece Era",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8a1c953a12963c3e08089c7c6adf83e36ae7a491d3e8348027f8ff07b6b2ba36",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "what-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FAF061B78D0A839E55F362C1",
+          "locator": {
+            "heading": "The Masterpiece Era",
+            "section": "The Masterpiece Era",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "faf061b78d0a839e55f362c1b1b45457d45006ae69dadf3abecc3b6f3dbe57e5",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "zhong-cha-mark"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E09ADA10A363CB4E5A9BFF75",
+          "locator": {
+            "heading": "The Seven Sons Era",
+            "section": "The Seven Sons Era",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e09ada10a363cb4e5a9bff75390a03a192bbb5a51aaefe11060d94b1819f7d14",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "many-factories"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-51BF753D5B8142E5D28113BB",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "51bf753d5b8142e5d28113bbfbbac851b8062d2af2af426f38f63335dae3284c",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "seal-names-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CCE9DB690368FD43E1B94089",
+          "locator": {
+            "heading": "Factory Codes",
+            "section": "Factory Codes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cce9db690368fd43e1b9408987290266acdbec34e5018ab0aff2e5be9e5449a6",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "reading-the-name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-96BEEE8E8458DFDF95701583",
+          "locator": {
+            "heading": "The Seven Sons Era",
+            "section": "The Seven Sons Era",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "96beee8e8458dfdf95701583305fd4c4f1d01a77cb55d3af656f10ec4b0bd37c",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9DC1C13D21530A66D8E8B9F0",
+          "locator": {
+            "heading": "Factory Codes",
+            "section": "Factory Codes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9dc1c13d21530a66d8e8b9f0b4824c30efa50428d4e948246c9a13a236634c21",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "reading-the-name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D5CA54D01149E37E381486A5",
+          "locator": {
+            "heading": "The Masterpiece Era",
+            "section": "The Masterpiece Era",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d5ca54d01149e37e381486a527a2f15ff771a252491cc66f6202d77e3f95f2d4",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "original-era"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F1A38544CDF49A25F9A8BD70",
+          "locator": {
+            "heading": "Factory Codes",
+            "section": "Factory Codes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f1a38544cdf49a25f9a8bd705ad92c5e056de04d1623a45a096774f0baadd04b",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "house-style-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1E734B8A783BEAD461889F24",
+          "locator": {
+            "heading": "Factory Codes",
+            "section": "Factory Codes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1e734b8a783bead461889f24e32ab7a07f88e0aa712ed5e108a395219580bb07",
+          "uses": [
+            {
+              "page_id": "yi-ji",
+              "section_key": "other-meanings"
+            }
+          ]
         }
       ]
     },
@@ -20993,6 +21460,23 @@
             {
               "page_id": "wenshan-baozhong",
               "section_key": "name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1F57A2367D5D295438A795B6",
+          "locator": {
+            "heading": "Cloth rolling",
+            "section": "Cloth rolling",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1f57a2367d5d295438a795b66fb5c5720210eb605694cb779604b338c7cf96b7",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "songbai-history"
             }
           ]
         }
@@ -21426,6 +21910,74 @@
             {
               "page_id": "tuo-cha",
               "section_key": "xiaguan-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E899DB1473B133452136E978",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e899db1473b133452136e9780089024c2dae7d0c51e75e60fdeb38b5d532380f",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2650085FD306097F70D8D409",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2650085fd306097f70d8d409ecfe86725fc5fa01b93d4d36a3dcc73d170980b5",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "state-era"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3F5DD5C5BDB4B737569A86B6",
+          "locator": {
+            "heading": "Lead",
+            "section": "Lead",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f5dd5c5bdb4b737569a86b6d4611f8b09168bd557cf1dce8e4c770473c37a5a",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "house-style-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-63669A0D58FDC178E4C38A6E",
+          "locator": {
+            "heading": "Products",
+            "section": "Products",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "63669a0d58fdc178e4c38a6e3dbe2006af2547e02ba41c5fc4a77e5dce7d5b40",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "reading-the-name"
             }
           ]
         }
@@ -23718,6 +24270,40 @@
               "section_key": "sizes"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D8D9D719AAB60333217D1439",
+          "locator": {
+            "heading": "Refining",
+            "section": "Refining",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8d9d719aab60333217d1439d189c11cf6f6f210088f0e5aaf867bf9987cf078",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "piling-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-805769F6802A9F730D8A344A",
+          "locator": {
+            "heading": "Refining",
+            "section": "Refining",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "805769f6802a9f730d8a344a8ae55efa9056ce3252566f41abe0e9cf00741280",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "piling-why"
+            }
+          ]
         }
       ]
     },
@@ -24482,6 +25068,23 @@
               "section_key": "protection-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FC37AE4FA88C14D3E059BB6F",
+          "locator": {
+            "heading": "Table of sampled populations",
+            "section": "Table of sampled populations",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fc37ae4fa88c14d3e059bb6fe8a1a474e5b2c4e0a4faa7d738890e758a7b71d5",
+          "uses": [
+            {
+              "page_id": "yongde",
+              "section_key": "wild-cousin"
+            }
+          ]
         }
       ]
     },
@@ -25112,6 +25715,57 @@
               "section_key": "farming"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4D15D7DE7560AC46803A29DC",
+          "locator": {
+            "heading": "page 62",
+            "section": "page 62",
+            "page": 62,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4d15d7de7560ac46803a29dcfd34a03a8aef9744032b56e98d3c9a24be302ac7",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "working-tea-country"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EB8E4A6D77C9F4EDB01E0228",
+          "locator": {
+            "heading": "page 67",
+            "section": "page 67",
+            "page": 67,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "eb8e4a6d77c9f4edb01e0228942f3d06eddbf9a4b367630ec88f15eb3b1fc848",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "conversion"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5C7FCB7547D5D2012FD6AB91",
+          "locator": {
+            "heading": "page 62",
+            "section": "page 62",
+            "page": 62,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5c7fcb7547d5d2012fd6ab91f3f344f9708fbbd8559cff84f14ee059acc1f65a",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "neighbour-words"
+            }
+          ]
         }
       ]
     },
@@ -25243,6 +25897,40 @@
             {
               "page_id": "huangshan",
               "section_key": "village-making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-60DFA37187E74EC473CA6514",
+          "locator": {
+            "heading": "Making Maofeng Tea",
+            "section": "Making Maofeng Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "60dfa37187e74ec473ca6514768f31c3459f6db9cf3c2e7844256ba7ca9262f7",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-27A82D3E70B69B729CEBD8F0",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "27a82d3e70b69b729cebd8f005b052619cebfdb213bd12c9f414aeb8f5f93730",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "common-impressions"
             }
           ]
         }
@@ -25388,6 +26076,10 @@
             {
               "page_id": "huangshan",
               "section_key": "houkui"
+            },
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "history"
             }
           ]
         },
@@ -25405,6 +26097,23 @@
             {
               "page_id": "huangshan",
               "section_key": "houkui"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-86DBBAA1B4D1330A68580583",
+          "locator": {
+            "heading": "Body",
+            "section": "Body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "86dbbaa1b4d1330a685805834f9ece510ada2862ae9e31ef4d337452058214fb",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "bush"
             }
           ]
         }
@@ -25438,6 +26147,57 @@
             {
               "page_id": "huangshan",
               "section_key": "houkui"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-88B323B9702059E0E5263D1C",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "88b323b9702059e0e5263d1c1bf3aafb703eebc4dace81c26a89e9678a34114c",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FE55ABE404E9D8F7E815C6A1",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fe55abe404e9d8f7e815c6a1e528084c9339acb410228aee0391f7e262fbdcea",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "orchid-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2A5927835CA5EFD85463BF46",
+          "locator": {
+            "heading": "Materials",
+            "section": "Materials",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2a5927835ca5efd85463bf4608f5c2e93fd2fa17e86a0c40d0e3bf9893f2c0f7",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "bush"
             }
           ]
         }
@@ -26132,6 +26892,57 @@
               "section_key": "xinyang-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F3ED2C32A3A43C4726CC215B",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f3ed2c32a3a43c4726cc215bb0537197ee95268c44a213da2eee233497c87f0a",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA5AE42D899BD0098CDAAFC8",
+          "locator": {
+            "heading": "Hand process",
+            "section": "Hand process",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca5ae42d899bd0098cdaafc846986d86e1badcc197295c3d7b930f4129f20799",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-532294D18A3D473081DD6424",
+          "locator": {
+            "heading": "Characteristics",
+            "section": "Characteristics",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "532294d18a3d473081dd6424d315edfe7e95bd5dca3afdc3b97ca50e2a7576e8",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "common-impressions"
+            }
+          ]
         }
       ]
     },
@@ -26411,6 +27222,10 @@
             {
               "page_id": "mengding-mountain-ya-an",
               "section_key": "many-teas"
+            },
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "definition"
             }
           ]
         },
@@ -26428,6 +27243,57 @@
             {
               "page_id": "yellow",
               "section_key": "mengding-huoshan"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-72770143D843873F25E5F4FD",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "72770143d843873f25e5f4fd9fc94511d2b5b2db5633304331d7265ce6517ef6",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C738F0579AAFE87087FC9387",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c738f0579aafe87087fc9387bc7817eca8c88d3f53fdc6248d1c062734479df2",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-30FE294896581C498820235A",
+          "locator": {
+            "heading": "Results, sensory evaluation",
+            "section": "Results, sensory evaluation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30fe294896581c498820235a34533f9cbf26a2b75bbe0689417874c8400e2395",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "sweetness-why"
             }
           ]
         }
@@ -26595,6 +27461,40 @@
             {
               "page_id": "qi-zi-bing",
               "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-76E8BEBEB25FC99C4A24ABB6",
+          "locator": {
+            "heading": "Categories",
+            "section": "Categories",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "76e8bebeb25fc99c4a24abb616e7e8343c8b7686b3b2e8f8140e2f81f0e85a43",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2705E71D05968D4676792445",
+          "locator": {
+            "heading": "Categories",
+            "section": "Categories",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2705e71d05968d4676792445aa215a2154de15e3c74374d950950109b7156964",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "seasons"
             }
           ]
         }
@@ -26877,6 +27777,23 @@
             {
               "page_id": "tribute-tea",
               "section_key": "song-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0002C613AAB950E9C6224664",
+          "locator": {
+            "heading": "Various Scented Teas, Other Flowers",
+            "section": "Various Scented Teas, Other Flowers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0002c613aab950e9c6224664cf29db0ed960797458243e75a87784058554caa1",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "history"
             }
           ]
         }
@@ -28637,6 +29554,10 @@
             {
               "page_id": "yellow",
               "section_key": "junshan"
+            },
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "definition"
             }
           ]
         },
@@ -28654,6 +29575,74 @@
             {
               "page_id": "yellow",
               "section_key": "junshan"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-ED70AF03BB02A58819B5965C",
+          "locator": {
+            "heading": "Making",
+            "section": "Making",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ed70af03bb02a58819b5965ce10168b0bb2644a96de556874925b70adb162433",
+          "uses": [
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "picking"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-02C4692B0B4E5C25BC639E68",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "02c4692b0b4e5c25bc639e68d508a322f69f219b66395322bf9f4923d765b4cb",
+          "uses": [
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "notice"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AD5702C111A8471A707FF651",
+          "locator": {
+            "heading": "Making",
+            "section": "Making",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ad5702c111a8471a707ff651f4d8cbda7aa5360655a1631e362f4e49ac17ca0e",
+          "uses": [
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A7AE179A354D71EFF70D7F12",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a7ae179a354d71eff70d7f1230bcbbaf08f761bd1b1d97e86123fd7286eca451",
+          "uses": [
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "tribute-history"
             }
           ]
         }
@@ -28686,6 +29675,40 @@
             {
               "page_id": "yellow",
               "section_key": "mengding-huoshan"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E00B0EC9A47B909E9B0AE9AC",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e00b0ec9a47b909e9b0ae9acce9167e596b6a57013dc098c217db2a4ef770fd6",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6699B93D4AA5CE4896146CF5",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6699b93d4aa5ce4896146cf5e057ac60e2f49bf09c68b1cc827d07e1bb79498a",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "history"
             }
           ]
         }
@@ -28734,6 +29757,57 @@
           "uses": [
             {
               "page_id": "yellow",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FCAF9F9A34D6F41D2ED8DBA7",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fcaf9f9a34d6f41d2ed8dba72c8b6641f40fd36c7634f78f7b1b92cc02b10612",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B1625F5E4C58E24DA3DCB29C",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1625f5e4c58e24da3dcb29ca90e81c63d9165d7ab962dd0c9676fb29b2d397f",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "notice"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2FFBD8DCF02D9242093C0D81",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2ffbd8dcf02d9242093c0d815fa557b845613c6e93d9f51f1fa767b5f14a33ca",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
               "section_key": "history"
             }
           ]
@@ -28848,6 +29922,23 @@
             {
               "page_id": "zhejiang",
               "section_key": "known-for"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B1513CF942F77B6C2AC1D170",
+          "locator": {
+            "heading": "Lead",
+            "section": "Lead",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1513cf942f77b6c2ac1d17094c36ce8a54dfcc38277df55680486f39243e74b",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "origin-history"
             }
           ]
         }
@@ -29205,6 +30296,3713 @@
             {
               "page_id": "zhenghe",
               "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2013-11-p5",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Aged and Aging Oolong",
+        "url": "https://globalteahut.org",
+        "author": "Lindsey Goodwin",
+        "published_date": "2013-11"
+      },
+      "original_title": "Aged and Aging Oolong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BAE8D962F3FC7850D63CFCB9",
+          "locator": {
+            "heading": "page 5",
+            "section": "page 5",
+            "page": 5,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bae8d962f3fc7850d63cfcb99d668e534c9655f7292a284d7a395860991008d5",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DD61E60A63489C0094335C6B",
+          "locator": {
+            "heading": "page 5",
+            "section": "page 5",
+            "page": 5,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dd61e60a63489c0094335c6b0c83ed21e81c36387e7e755abb41af3691555a97",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A549150283AFA7A60D40D427",
+          "locator": {
+            "heading": "page 5",
+            "section": "page 5",
+            "page": 5,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a549150283afa7a60d40d4274810dd19718e5db183754270dd75c1e25d337102",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "re-roast"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A7513491AE316B38E12447A0",
+          "locator": {
+            "heading": "page 5",
+            "section": "page 5",
+            "page": 5,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a7513491ae316b38e12447a025d77bebaee189ba00b701ebbb7e9b56d04ba820",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "re-roast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "kuo-2011",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of the Science of Food and Agriculture",
+        "publisher_role_label": "Original research",
+        "title": "Changes in volatile compounds upon aging and drying in oolong tea production",
+        "url": "https://europepmc.org/article/MED/20945506",
+        "author": "Kuo et al.",
+        "published_date": "2011"
+      },
+      "original_title": "Changes in volatile compounds upon aging and drying in oolong tea production",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-418032B91FA76A8B9C92B082",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "418032b91fa76a8b9c92b0825cc410adfed96560303c6ff7681a7316c8a9ca69",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "smell-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8DB45F9F3D717D3860BBC911",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8db45f9f3d717d3860bbc911622f93ad352b7ecf04ea305dba502780cd2d6305",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "smell-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liu-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Comprehensive Reviews in Food Science and Food Safety",
+        "publisher_role_label": "Original research",
+        "title": "The Chemistry of Time: Flavor Evolution and Functional Health Benefits in Aged Tea",
+        "url": "https://europepmc.org/article/MED/42563210",
+        "author": "Liu et al.",
+        "published_date": "2026"
+      },
+      "original_title": "The Chemistry of Time: Flavor Evolution and Functional Health Benefits in Aged Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-693EF71B70C254BA68157792",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "693ef71b70c254ba68157792308e2095d3fcf966f0a8325a4fd3852c4308eae4",
+          "uses": [
+            {
+              "page_id": "aged-oolong",
+              "section_key": "taste-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "anji-bai-cha-wikipedia-zh",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Anji white tea (Chinese Wikipedia)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E7%99%BD%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "Anji white tea (Chinese Wikipedia)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D8E66233E4ECEE0AAD988367",
+          "locator": {
+            "heading": "Characteristics",
+            "section": "Characteristics",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8e66233e4ecee0aad9883677421fdf5af487242fdd5f9e65a4664f63a753592",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5DBEE76DB445DFCC78309B57",
+          "locator": {
+            "heading": "Characteristics",
+            "section": "Characteristics",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5dbee76db445dfcc78309b57af33cbc38f30cdcda329cca822ca8c2fcf0e3e8d",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "season"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1BC9C96F123CA8158D740DD8",
+          "locator": {
+            "heading": "Characteristics",
+            "section": "Characteristics",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1bc9c96f123ca8158d740dd83e801abf8131a1fea73d4429e5608f6a3810be3a",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "origin-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2019-07-p31",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Anji and Jing Mountain",
+        "url": "https://globalteahut.org",
+        "author": "Mascha Coetzee, Katrine Friis Olsen",
+        "published_date": "2019-07"
+      },
+      "original_title": "Anji and Jing Mountain",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6904B935DF3F657B126F61E6",
+          "locator": {
+            "heading": "Page 31",
+            "section": "Page 31",
+            "page": 31,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6904b935df3f657b126f61e660b05830a43a340cf6c52c292c37cc9d6fa875a8",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "origin-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "li-white-leaf-proteome-2011",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Proteome Science",
+        "publisher_role_label": "Original research",
+        "title": "Proteomic analysis of young leaves at three developmental stages in an albino tea cultivar",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3162873/",
+        "author": "Li Qin and others",
+        "published_date": "2011"
+      },
+      "original_title": "Proteomic analysis of young leaves at three developmental stages in an albino tea cultivar",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8D759E6E1F8C512DDEDEAD77",
+          "locator": {
+            "heading": "Background",
+            "section": "Background",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8d759e6e1f8c512ddedead77f6be1d8eaa32943470813c729db9ad42395900df",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "season"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8845CB7CA82465B9948DECB6",
+          "locator": {
+            "heading": "Discussion",
+            "section": "Discussion",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8845cb7ca82465b9948decb615cbc0c0a643295ea726d74658b0c1534bf159c2",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "albino-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "li-anji-metabolites-2015",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "PLOS ONE",
+        "publisher_role_label": "Original research",
+        "title": "Differential metabolic profiles during the albescent stages of Anji Baicha",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622044/",
+        "author": "Li Chunfang and others",
+        "published_date": "2015"
+      },
+      "original_title": "Differential metabolic profiles during the albescent stages of Anji Baicha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-606D5FC498CA61BD61260D03",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "606d5fc498ca61bd61260d031ed49479863e2a929cd8f89bc3f05b8790cc5701",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "albino-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8398C4968D60CDC3174ABD0A",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8398c4968d60cdc3174abd0a009e8521b8a0ced56b130dbb5505e40cee6e61d2",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xu-anji-acetylome-2017",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Plant Science",
+        "publisher_role_label": "Original research",
+        "title": "Proteome and acetyl-proteome profiling of Camellia sinensis Anji Baicha during periodic albinism",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5732353/",
+        "author": "Xu Yanxia and others",
+        "published_date": "2017"
+      },
+      "original_title": "Proteome and acetyl-proteome profiling of Camellia sinensis Anji Baicha during periodic albinism",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BCEFC7A6FBC40492F3424D30",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bcefc7a6fbc40492f3424d306b49bb6764f9d6f9984eecfc4d5b187718f6e199",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-539368E681C9582F3F82769B",
+          "locator": {
+            "heading": "Discussion",
+            "section": "Discussion",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "539368e681c9582f3f82769b3c4d96d528932ae102568a56bbb10da3c10e586c",
+          "uses": [
+            {
+              "page_id": "anji-bai-cha",
+              "section_key": "albino-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-baihao-yinzhen-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Baihao Yinzhen",
+        "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen",
+        "published_date": "2026"
+      },
+      "original_title": "Baihao Yinzhen",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0754C8F484D3AA5748A3F4E2",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0754c8f484d3aa5748a3f4e28738b47ee8df531152107eb75800cfe7bdf8733f",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FDE1CF10B352396098C1CF36",
+          "locator": {
+            "heading": "Production",
+            "section": "Production",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fde1cf10b352396098c1cf3648bd3a8f14ba564351d9d6f88e796e56170ad22e",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "picking"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B1236B237D494C9D97A78D15",
+          "locator": {
+            "heading": "Possible origins",
+            "section": "Possible origins",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1236b237d494c9d97a78d152dc90180b516f96afbccd0748c9d5ebea37f20db",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A53BC3EDE9935CCD6426EDCC",
+          "locator": {
+            "heading": "Production",
+            "section": "Production",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a53bc3ede9935ccd6426edccfa66ca59b90f1a9d8ec9e259a13c24df1493b607",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "two-styles"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4107EADDB82FB04F522D5AC1",
+          "locator": {
+            "heading": "Brewing",
+            "section": "Brewing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4107eaddb82fb04f522d5ac14da86cbe58538a0592b9bd79e0015aa5b6d0a446",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "fuding-white-infusions-2018",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Science and Biotechnology",
+        "publisher_role_label": "Original research",
+        "title": "Comparison of the main compounds in Fuding white tea infusions from various tea types",
+        "url": "https://europepmc.org/article/MED/30319839",
+        "author": "Pan J, Jiang Y, Lv Y, et al.",
+        "published_date": "2018"
+      },
+      "original_title": "Comparison of the main compounds in Fuding white tea infusions from various tea types",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F15396A5A216BF6BC8380E74",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f15396a5a216bf6bc8380e749fe22eeb4d779c78feb8a321d7e36cf42d7e87ed",
+          "uses": [
+            {
+              "page_id": "bai-hao-yin-zhen",
+              "section_key": "quiet-cup-why"
+            },
+            {
+              "page_id": "shou-mei",
+              "section_key": "leaf-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-baimudan-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Baimudan tea",
+        "url": "https://en.wikipedia.org/wiki/Baimudan_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Baimudan tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C05324D6B4BE14681D189C9B",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c05324d6b4be14681d189c9bb4273922763cf74e8229b09c6632e34d5d99b584",
+          "uses": [
+            {
+              "page_id": "bai-mu-dan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-89E973EB53F9935F0AC0EAA1",
+          "locator": {
+            "heading": "Production and processing",
+            "section": "Production and processing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "89e973eb53f9935f0ac0eaa16d70e4cd39b11ac7a32c9128ffb5f82abc9d41a8",
+          "uses": [
+            {
+              "page_id": "bai-mu-dan",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EBB414687319D231A25BD0A2",
+          "locator": {
+            "heading": "Tasting and brewing",
+            "section": "Tasting and brewing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ebb414687319d231a25bd0a2aca9d0a8154beaee4a476235b312573d27a11cda",
+          "uses": [
+            {
+              "page_id": "bai-mu-dan",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "zhenghe-peony-storage-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "npj Science of Food",
+        "publisher_role_label": "Original research",
+        "title": "Volatile flavoromics and metabolomics reveal quality evolution mechanism of Zhenghe white peony tea during storage",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720022/",
+        "author": "Li Wenlong et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Volatile flavoromics and metabolomics reveal quality evolution mechanism of Zhenghe white peony tea during storage",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-79629DE662AAFC9C65F5A36E",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "79629de662aafc9c65f5a36e4cb9997e180fe7965d858239e74a7932b40ee64c",
+          "uses": [
+            {
+              "page_id": "bai-mu-dan",
+              "section_key": "ageing-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-chinatea-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "China Tea Co., Ltd.",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8",
+        "published_date": "2026"
+      },
+      "original_title": "China Tea Co., Ltd.",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6FAB8791B1BB817B27E364DC",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6fab8791b1bb817b27e364dc11334a51f481cd661afa36c7890291f579056d93",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "what-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A37A8F29F6EAF9B109D1242F",
+          "locator": {
+            "heading": "Lead and history",
+            "section": "Lead and history",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a37a8f29f6eaf9b109d1242fd63b0f23dc31ba8cc76cf84eed28b977f4885877",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "zhong-cha-mark"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-06F96B578691D6EB4C841BB5",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "06f96b578691d6eb4c841bb58695ce9d1c501b53e180febb1ceaddb0b41e8c94",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "today"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-11-p19",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "A Shou Puerh Journal",
+        "url": "https://globalteahut.org",
+        "author": "Ho King Shing",
+        "published_date": "2017-11"
+      },
+      "original_title": "A Shou Puerh Journal",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-414BD3385D7E5FC9B630FB54",
+          "locator": {
+            "heading": "The Basics of Shou",
+            "section": "The Basics of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "414bd3385d7e5fc9b630fb54c9287422fdfd97f5f74df843217435b5e63f9f85",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "what-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6FE56AEFD38F1840F6385CCF",
+          "locator": {
+            "heading": "The Basics of Shou",
+            "section": "The Basics of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6fe56aefd38f1840f6385ccf8661fa2c7ab33694e883ca55a4e0d71486a36d81",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-660C25FCBBDDBE1EAF0265AE",
+          "locator": {
+            "heading": "The Basics of Shou",
+            "section": "The Basics of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "660c25fcbbddbe1eaf0265ae4187f2e4ab3e2a48d7b6ed721332171f71e94f80",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "who-first"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AE269A0D5FE51A8D56DA0614",
+          "locator": {
+            "heading": "The Basics of Shou",
+            "section": "The Basics of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ae269a0d5fe51a8d56da0614dd9a9663e9e4b38a787a0a2db43878352be5e709",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "piling-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B044E302E33442B7A3928BCD",
+          "locator": {
+            "heading": "The Basics of Shou",
+            "section": "The Basics of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b044e302e33442b7a3928bcdfec0bd7e763445aef5af40bbea849f84bb2bec9a",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-11-p23",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "The Art of Fermentation",
+        "url": "https://globalteahut.org",
+        "author": "Chen Jr-Tung",
+        "published_date": "2017-11"
+      },
+      "original_title": "The Art of Fermentation",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FCFA1DEBFF78654E14641210",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fcfa1debff78654e146412105817254a72e4d6458e62bcd6ae967cf3f027c14c",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "many-factories"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-825F4181BD2D89BCAE2F8D86",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "825f4181bd2d89bcae2f8d86939d09d9e06101d241782439bd8ea7c8e74bc62f",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "ripe-pu-er"
+            },
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-26BE7A4EAA3FD62DA420EAF4",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "26be7a4eaa3fd62da420eaf48b71c5b29ce24644053a0ef8f8e55e710f4e7b30",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "who-first"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0B07F60A6D40D65EC6C87731",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0b07f60a6d40d65ec6c87731b15e5bed5061ebf5b976a9a5034b79887d27c2de",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "piling-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0A638083CE3EAFA5B9638B4E",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0a638083ce3eafa5b9638b4e6fe82deec4b0db244b591368d0c46464690da330",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-48CD4864831EFF986DB1B510",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "48cd4864831eff986db1b510cebfc152a301adbe156b45798fb25c9fd61ae7cd",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "piling-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2018-12-p43",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Masterpiece Era: Red Mark",
+        "url": "https://globalteahut.org",
+        "author": "Chen Zhitong",
+        "published_date": "2018-12"
+      },
+      "original_title": "Masterpiece Era: Red Mark",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D8A3DF053BF067521864E32E",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8a3df053bf067521864e32ece7e13abccdc9b0b40611fce0da9a9bdb27da9d9",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "seal-names-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FEDEE379DFE57203AA69398A",
+          "locator": {
+            "heading": "Estimating Vintage: Approach Two",
+            "section": "Estimating Vintage: Approach Two",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fedee379dfe57203aa69398a2ab727be9373b71c0140b9ef9a96a9a17dc4fbb4",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-66ADA85BEE934BB6C838451E",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "66ada85bee934bb6c838451e1349caed09a260c9212f5af6acf83311318ecf39",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0BC86EE2AB2241323EB492C2",
+          "locator": {
+            "heading": "Estimating Vintage: Approach Two",
+            "section": "Estimating Vintage: Approach Two",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0bc86ee2ab2241323eb492c2eff410b8534a3247a6652a766dfd551093d9d802",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "original-era"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-56CE7569056903904631C3B5",
+          "locator": {
+            "heading": "Mid and Late Red Mark",
+            "section": "Mid and Late Red Mark",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "56ce7569056903904631c3b50c9636e08c3821bdbe71f53ba26c82df2de9a8f9",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "wrapper-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D79649546AD93F1481A80CD1",
+          "locator": {
+            "heading": "Estimating Vintage: Approach Two",
+            "section": "Estimating Vintage: Approach Two",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d79649546ad93f1481a80cd160252b0550c39de10019b88a186b83296373ef2b",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "reading-the-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xiang-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Microbiology",
+        "publisher_role_label": "Original research",
+        "title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264",
+        "author": "Xiang et al.",
+        "published_date": "2022"
+      },
+      "original_title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2F62F9BE7AEE404361CDC9AF",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2f62f9be7aee404361cdc9afbee68e7838f321c4b635159790f52746fb1385cc",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8259E8071E517E11F926ADE7",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8259e8071e517e11f926ade7486c7237a0b3d78ba5bd90ff8bbb00a97ce4dd45",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "zhao-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Original research",
+        "title": "Substrate-Mediated Raw Material Grade Affects Sensory Quality, Chemical Composition, and Fungal Community of Fu Brick Tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785393",
+        "author": "Zhao et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Substrate-Mediated Raw Material Grade Affects Sensory Quality, Chemical Composition, and Fungal Community of Fu Brick Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-657147638809E5303D4C8C01",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "657147638809e5303d4c8c01ea7f9c33124f5f90653bdff146535a338e545b95",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "raw-leaf-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5B2367C78988D38EAD7D20E3",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5b2367c78988d38ead7d20e3b4adead172233d2d9796e4d108e7405af6c4e702",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "raw-leaf-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xiao-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Current Research in Food Science",
+        "publisher_role_label": "Original research",
+        "title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576573",
+        "author": "Xiao et al.",
+        "published_date": "2022"
+      },
+      "original_title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-180E54DE057993DE0858AFA3",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "180e54de057993de0858afa395246ad107cd349fe63a659c79a772d1fab05218",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "where-made"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3B69463935ADDBA32B8D4C0F",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3b69463935addba32b8d4c0fc0d6a04fa3b4ad60ff02ef80fb1726d53c818cae",
+          "uses": [
+            {
+              "page_id": "fu-brick",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "stavrianidi-2018",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Natural Product Research",
+        "publisher_role_label": "Original research",
+        "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
+        "url": "https://europepmc.org/article/MED/29251993",
+        "author": "Stavrianidi et al.",
+        "published_date": "2018"
+      },
+      "original_title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-57A5CFDB8C85F4632363B27F",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "57a5cfdb8c85f4632363b27fc279e8f48bcd5e959185ec5e566dfa10e42fc733",
+          "uses": [
+            {
+              "page_id": "ginseng-oolong",
+              "section_key": "sweetness-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6B83FEAF68F03F064CBE6A6B",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6b83feaf68f03f064cbe6a6bfb2356ce06e8fc10f145ee8cb6d35cf49f4e5cb2",
+          "uses": [
+            {
+              "page_id": "ginseng-oolong",
+              "section_key": "sweetness-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sandasi-2016",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Molecules",
+        "publisher_role_label": "Original research",
+        "title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312",
+        "author": "Sandasi et al.",
+        "published_date": "2016"
+      },
+      "original_title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8F84B9C38F0E15C08D861139",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8f84b9c38f0e15c08d861139866d8d1ad6c2d0f64781b7670d4a9e400455a2ff",
+          "uses": [
+            {
+              "page_id": "ginseng-oolong",
+              "section_key": "ginseng-name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA3D635661272DC4B4A0191D",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca3d635661272dc4b4a0191d509ee308c9ffafd581fce288630f998724389b44",
+          "uses": [
+            {
+              "page_id": "ginseng-oolong",
+              "section_key": "ginseng-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "li-amino-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Research International",
+        "publisher_role_label": "Original research",
+        "title": "Composition characteristics of amino acids in Chinese teas based on large-scale samples: Origin, tea category, and harvest season",
+        "url": "https://europepmc.org/article/MED/41267237",
+        "author": "Li et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Composition characteristics of amino acids in Chinese teas based on large-scale samples: Origin, tea category, and harvest season",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B17C180FA53117B40CFA42A6",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b17c180fa53117b40cfa42a62434ddd960ef15f461066c24832df859cd1b70a7",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "season-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "huang-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Original research",
+        "title": "Effect of Harvest Seasons on Biochemical Components and Volatile Compounds in White Teas from Two Cultivars",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12110806",
+        "author": "Huang et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Effect of Harvest Seasons on Biochemical Components and Volatile Compounds in White Teas from Two Cultivars",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F1C44E0356B8FCFA36E836BB",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f1c44e0356b8fcfa36e836bb937b9072a41465d9f03e6a3961543f09206f7ebc",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "season-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E2599DCF7735FE7CC41CC0E4",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e2599dcf7735fe7cc41cc0e4b63ffeb96ca7d1b40e81345f06085552c821802d",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "season-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-huangshan-maofeng-zh-zh",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Huangshan Maofeng",
+        "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0",
+        "published_date": "2026-12"
+      },
+      "original_title": "Huangshan Maofeng",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C4FB96B67A8040EFA4AD7A48",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c4fb96b67a8040efa4ad7a482bdb4db5703b374a2062b75ea1c4bc9e9c38e7d5",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E87256053CD49D1599ED8EAD",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e87256053cd49d1599ed8ead6e2691e50af5f1e34fa5a16cb174fd957ab6afe6",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-04FCC6D7AF59BA1A99474A9A",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "04fcc6d7af59ba1a99474a9a8e07ca413e980d65761369938b10037810bdff76",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-huangshan-maofeng-en",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Huangshan Maofeng",
+        "url": "https://en.wikipedia.org/wiki/Huangshan_Maofeng",
+        "published_date": "2026-12"
+      },
+      "original_title": "Huangshan Maofeng",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5F848C1FE7F3C6CCCC8BFD88",
+          "locator": {
+            "heading": "Lead",
+            "section": "Lead",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5f848c1fe7f3c6cccc8bfd88d0b083e9af55f5621163ca6925d99d8afb793fa4",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hsmf-volatiles-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry",
+        "publisher_role_label": "Original research",
+        "title": "Characteristic and enantiomeric distribution of volatile components in Huangshan Maofeng and Zhejiang baked green teas",
+        "url": "https://europepmc.org/article/MED/39581079",
+        "author": "Zhang Y. H. et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Characteristic and enantiomeric distribution of volatile components in Huangshan Maofeng and Zhejiang baked green teas",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-22D4091A6088BFD7D5A1D992",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "22d4091a6088bfd7d5a1d992a8908b4b3a6b30c7351982027df8672099e2860c",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "aroma-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9709E2B354CA109C920EF95C",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9709e2b354ca109c920ef95c72e45d025ca67adf3cbfecc8a9bb3196499518d4",
+          "uses": [
+            {
+              "page_id": "huangshan-maofeng",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-huoshan-huangya-en",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Huoshan Huangya tea",
+        "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Huoshan Huangya tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1A40F97CB055663040F5841B",
+          "locator": {
+            "heading": "Lead",
+            "section": "Lead",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1a40f97cb055663040f5841bc34184c4cc7ff97b704728e7e17f86973fd50c3c",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0545B72291CF772B1889E88B",
+          "locator": {
+            "heading": "Lead",
+            "section": "Lead",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0545b72291cf772b1889e88b482c9aed5a6beb66bebdf28807418dfe33718e78",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "zhai-twelve-yellow-teas-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805769/",
+        "published_date": "2024"
+      },
+      "original_title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-339C58612D3C33A62E2EE778",
+          "locator": {
+            "heading": "Materials and results",
+            "section": "Materials and results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "339c58612d3c33a62e2ee7783099c51b91613ab49b4fb5762d59110667ed4a0a",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "cousin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "pingyang-yellowing-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Optimization of sealed yellowing and cultivar suitability for Pingyang Huangtang tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173723/",
+        "published_date": "2025"
+      },
+      "original_title": "Optimization of sealed yellowing and cultivar suitability for Pingyang Huangtang tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F9B8F0B30FBA4605B30601F5",
+          "locator": {
+            "heading": "Discussion of sealed yellowing",
+            "section": "Discussion of sealed yellowing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f9b8f0b30fba4605b30601f58d8140bbb6d59ead0dcba4efec4213c77299bdb6",
+          "uses": [
+            {
+              "page_id": "huoshan-huangya",
+              "section_key": "yellowing-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0B109461134864B6D69433D4",
+          "locator": {
+            "heading": "Results, mechanism",
+            "section": "Results, mechanism",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0b109461134864b6d69433d476f2533f657f29a1d246294b97f7e159e04ffdb2",
+          "uses": [
+            {
+              "page_id": "junshan-yinzhen",
+              "section_key": "yellow-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-jasmine-tea-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jasmine tea",
+        "url": "https://en.wikipedia.org/wiki/Jasmine_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Jasmine tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F3572B65DFE9E06C8841BED7",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f3572b65dfe9e06c8841bed76ff516db5b78765f235908a0ad8e11e2fe40546d",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C1C7EAA5617C523440D92848",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c1c7eaa5617c523440d92848b88c7b16c57eeeda4268dbd26d70cdbd1c1b2f58",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A42F895007ACE0442AC8DCEE",
+          "locator": {
+            "heading": "Fuzhou jasmine tea",
+            "section": "Fuzhou jasmine tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a42f895007ace0442ac8dceeb179a5bc6059ed8fb2f09e063d9f47ed3ba0168a",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "two-homes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jasmine-stages-2017",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Molecules",
+        "publisher_role_label": "Original research",
+        "title": "Volatiles Emitted at Different Flowering Stages of Jasminum sambac and Expression of Genes Related to alpha-Farnesene Biosynthesis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6154332/",
+        "author": "Yu Ying, Lyu Shiheng, Chen Dan, et al.",
+        "published_date": "2017"
+      },
+      "original_title": "Volatiles Emitted at Different Flowering Stages of Jasminum sambac and Expression of Genes Related to alpha-Farnesene Biosynthesis",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7A15173E96521AEC5129B945",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7a15173e96521aec5129b9453d3f4b9dbfafa630cae499c4c0cf8457a3a36649",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "night-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jasmine-rounds-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Original research",
+        "title": "Volatilomics Analysis of Jasmine Tea during Multiple Rounds of Scenting Processes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9956320/",
+        "author": "Zhang C, Zhou C, Tian C, et al.",
+        "published_date": "2023"
+      },
+      "original_title": "Volatilomics Analysis of Jasmine Tea during Multiple Rounds of Scenting Processes",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-58A0F0F72F778E32F3129B60",
+          "locator": {
+            "heading": "Results, sensory evaluation",
+            "section": "Results, sensory evaluation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "58a0f0f72f778e32f3129b609affb73759bd34e4863a8598508331cfc36c2ee2",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "rounds"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B193A307886DF6F0400CB038",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b193a307886df6f0400cb038de937c4a40dc5fbce5e8cfcd4b8368aebec1570a",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-jasmine-tea-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jasmine tea",
+        "url": "https://zh.wikipedia.org/wiki/%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "Jasmine tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-25976AAC0CECDF5D25EABEB2",
+          "locator": {
+            "heading": "FAO section",
+            "section": "FAO section",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "25976aac0cecdf5d25eabeb2da3fa93d52fe3e6ab20e695e3860436c95d75a45",
+          "uses": [
+            {
+              "page_id": "jasmine-tea",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-jianyang-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jianyang District",
+        "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA",
+        "published_date": "2026"
+      },
+      "original_title": "Jianyang District",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3690F08AF504264B371C7EC8",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3690f08af504264b371c7ec845e3845b50305277768207ca00eb3189d839722a",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BEEF344F795D44CF238EE698",
+          "locator": {
+            "heading": "Tea",
+            "section": "Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "beef344f795d44cf238ee69809136b4bec4b4d0661eefdd93fca29a3c1ccb14e",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "shui-xian-home"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-82C0D2E1F0F07F75C4EE71B8",
+          "locator": {
+            "heading": "Local products",
+            "section": "Local products",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "82c0d2e1f0f07f75c4ee71b83a6238439f9f6d02a29c8fa8e4b6f1335fc097d0",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "zhangdun-gong-mei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2018-05-p25",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tianmu Kilns in Fujian",
+        "url": "https://globalteahut.org",
+        "author": "Li Jian'an",
+        "published_date": "2018-05"
+      },
+      "original_title": "Tianmu Kilns in Fujian",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EDE81F455A08EBB5437834B1",
+          "locator": {
+            "heading": "The Minbei region",
+            "section": "The Minbei region",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ede81f455a08ebb5437834b1afa81451f2c62cab77ba04f3ae73ee51e6a3e94a",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "jian-ware"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-25A867FF80912FE68CDEF340",
+          "locator": {
+            "heading": "page 26",
+            "section": "page 26",
+            "page": 26,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "25a867ff80912fe68cdef3408073e0ea030ce3b69852ea2b9f4583ad2052135e",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "jian-ware"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-jian-ware-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jian ware",
+        "url": "https://en.wikipedia.org/wiki/Jian_ware",
+        "published_date": "2026"
+      },
+      "original_title": "Jian ware",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-948737E400C0512A7D88AF25",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "948737e400c0512a7d88af2588b013ee1b64d8ebe6a0cdf7b4453f87de8c2ea9",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "jian-ware"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6422B485B3AF5FE912B47427",
+          "locator": {
+            "heading": "Characteristics",
+            "section": "Characteristics",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6422b485b3af5fe912b4742792e89026bf1f0a2eaebe099044820e2f1e3042a1",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "hares-fur-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-04A9F3815530139B74CFF4D2",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "04a9f3815530139b74cff4d257b8d7f02279d87920564ca1080dec467cce5951",
+          "uses": [
+            {
+              "page_id": "jianyang",
+              "section_key": "hares-fur-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-jinggu-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jinggu Dai and Yi Autonomous County",
+        "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF",
+        "published_date": "2026"
+      },
+      "original_title": "Jinggu Dai and Yi Autonomous County",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4ECE05873C76CB50D19878DB",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4ece05873c76cb50d19878dba256175d947a67fd74c4bb16d25d4354763fcdc9",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "where-it-is"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jinggu-white-aroma-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Sensory-directed flavor analysis of Jinggu white tea",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11626070/",
+        "author": "Huang et al.",
+        "published_date": "2024"
+      },
+      "original_title": "Sensory-directed flavor analysis of Jinggu white tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1340F4D341A4A317050D0A65",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1340f4d341a4a317050d0a65bc8234fc1276c22b459142be56ca9425d90953e4",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "yang-ta-white"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C5F05C533F590DE4BB424C34",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c5f05c533f590de4bb424c34260af16845dc3dd652a2c6e3dd594c3dbd3f856a",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "aroma-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-kunming-factory-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Kunming Tea Factory",
+        "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82",
+        "published_date": "2026"
+      },
+      "original_title": "Kunming Tea Factory",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F919930A9DC9854AD503D699",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f919930a9dc9854ad503d699fad9fef465cef2d4fe7f944159348434da5c22a5",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "24998c6ac93ca53ff39f4dd81b9802c0dbe08d81f4e5a1dad15c446b3abb5edf",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3AA20C9C5198217AD972F126",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3aa20c9c5198217ad972f126ac6ac42db7dbc871fac43d4ba2feb6df6ab8e4d8",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "piling-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-003D7F0CDB319282BCB294B0",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "003d7f0cdb319282bcb294b0c068972eb3e0bafc9a22506b756f5e9f9f2c6a6d",
+          "uses": [
+            {
+              "page_id": "kunming-tea-factory",
+              "section_key": "reading-the-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "guapian-germplasm-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "BMC Plant Biology",
+        "publisher_role_label": "Original research",
+        "title": "Genetic diversity analysis and core germplasm construction of tea plants in Lu'an",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853565/",
+        "author": "Wang Y. et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Genetic diversity analysis and core germplasm construction of tea plants in Lu'an",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C638E577EE787CF8EB647F81",
+          "locator": {
+            "heading": "Background",
+            "section": "Background",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c638e577ee787cf8eb647f81760136dbc5489407b0647ac01a1a7db8d53fa9f4",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "guapian-grain-rain-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Quality of Lu'an Guapian tea during the Grain Rain period",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11283131/",
+        "author": "Wu Y. et al.",
+        "published_date": "2024"
+      },
+      "original_title": "Quality of Lu'an Guapian tea during the Grain Rain period",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2378BB10FAB51132E2386370",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2378bb10fab51132e2386370f654cdfecc1933727f55cd2bc2cb92c7e7061abc",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "picking"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BE39001E5FA61E51BEFE15DB",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "be39001e5fa61e51befe15dbfa8a26e51c34e195986f5e12aaa4bafbd9559709",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "guapian-roasting-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Phenylpropanoid volatile synthesis during sequential roasting of Lu'an Guapian green tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12860654/",
+        "author": "Chen M. et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Phenylpropanoid volatile synthesis during sequential roasting of Lu'an Guapian green tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FCFA257692ABD1A163DFEFB9",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fcfa257692abd1a163dfefb9cb4116e7f211d481f14ebbc1b77f495335b299bd",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "roast-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7206A176F8F8B846B2ED58C6",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7206a176f8f8b846b2ed58c6688093749c3190ca572c77bb999edf0cf0fffd96",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "common-impressions"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6CF97176C2D9106CF959039D",
+          "locator": {
+            "heading": "Sample preparation",
+            "section": "Sample preparation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6cf97176c2d9106cf959039d2a39f3c4fd4a1a34cf9cfa320e6133e4aaad49b7",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "making"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-luan-guapian-zh",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Lu'an Guapian",
+        "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87",
+        "published_date": "2026-12"
+      },
+      "original_title": "Lu'an Guapian",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-71CC280F96C968715733FD38",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "71cc280f96c968715733fd38a9406f811dd0f5efa83fa54f83145486042a4c4d",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6B9A8E9797C5462965EE4517",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6b9a8e9797c5462965ee4517d401ec346bf86d3618bf0b04e00685ff8fadddb3",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "guapian-varieties-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Effect of different tea varieties on the quality of Lu'an Guapian tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192980/",
+        "author": "Feng W. et al.",
+        "published_date": "2024"
+      },
+      "original_title": "Effect of different tea varieties on the quality of Lu'an Guapian tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FF506E29DAA0548E255DC328",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ff506e29daa0548e255dc3283e3d602504d19ddf2f4ed46f092a1fefa0a9903e",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "bushes"
+            },
+            {
+              "page_id": "luan-guapian",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-03-p31",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "A Look at Liu An's Names",
+        "url": "https://globalteahut.org",
+        "author": "Lu Tungjun",
+        "published_date": "2017-03"
+      },
+      "original_title": "A Look at Liu An's Names",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2E732F6A8BBE983C5F9BF24D",
+          "locator": {
+            "heading": "Liu An Melon Seed",
+            "section": "Liu An Melon Seed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2e732f6a8bbe983c5f9bf24d322b8dc078b478fa63d8c4bad54fca66af3c388d",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D46239754AA667063BE7DE82",
+          "locator": {
+            "heading": "Liu An Melon Seed",
+            "section": "Liu An Melon Seed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d46239754aa667063be7de82a78f487b862f00ce3b3f339f4336f64dbac81ec8",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "picking"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2E982AE735FA616D1DEC0787",
+          "locator": {
+            "heading": "Liu An Melon Seed",
+            "section": "Liu An Melon Seed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2e982ae735fa616d1dec0787c7859ffe0aca9f418f7c9c153a583aaee68cb620",
+          "uses": [
+            {
+              "page_id": "luan-guapian",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "mengding-bud-yellow-aroma-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "npj Science of Food",
+        "publisher_role_label": "Original research",
+        "title": "Key sweet-aroma compounds and formation mechanisms in Mengding bud yellow tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966439/",
+        "author": "Xu Jingyi and others",
+        "published_date": "2026"
+      },
+      "original_title": "Key sweet-aroma compounds and formation mechanisms in Mengding bud yellow tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3C3F14DBFA80A3537EE15BFB",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3c3f14dbfa80a3537ee15bfb24ad936e8a0daf8b5867d16dd6a1fa04a709fbf5",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2D7CDE88EE024C99689D9188",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2d7cde88ee024c99689d91881b2bd5544d7ae2e37e6eac8174a3349e4b01d51a",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7E4EA78576F55C4D5BD02586",
+          "locator": {
+            "heading": "Results, aroma",
+            "section": "Results, aroma",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7e4ea78576f55c4d5bd025860c94aa5074fdc89428f80ce344f8a7a0a6adc196",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "sweetness-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-921E1B5FA0B8BAA6F36F3B26",
+          "locator": {
+            "heading": "Results, aroma",
+            "section": "Results, aroma",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "921e1b5fa0b8baa6f36f3b267478963b37fad76be462e5790fcdc5d1d91e779f",
+          "uses": [
+            {
+              "page_id": "mengding-huangya",
+              "section_key": "notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-mingjian-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Mingjian Township",
+        "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89",
+        "published_date": "2026"
+      },
+      "original_title": "Mingjian Township",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9E364505466162F8F4A2EC38",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9e364505466162f8f4a2ec388c76710b621ddbfd88977f6aeba5e76928660f3b",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-320C9298902A2F4B627486CE",
+          "locator": {
+            "heading": "Farming",
+            "section": "Farming",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "320c9298902a2f4b627486ce7cb96ea3d5ddb565de49a0fc92c6f8f490cdf77c",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "where-it-is"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-04-p03",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tea of the Month: Heavenly Blossom, green tea and blossoms from Mingjian",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-04"
+      },
+      "original_title": "Tea of the Month: Heavenly Blossom, green tea and blossoms from Mingjian",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BAEEF361787D66C6EAB53691",
+          "locator": {
+            "heading": "Heavenly Blossom",
+            "section": "Heavenly Blossom",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "baeef361787d66c6eab5369151f783e7d3367657cb9e12ac46637549bf8b63c6",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "working-tea-country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2016-11-p03",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tea of the Month: Calm Fragrance, honey fragrance oolong from Mingjian",
+        "url": "https://globalteahut.org",
+        "published_date": "2016-11"
+      },
+      "original_title": "Tea of the Month: Calm Fragrance, honey fragrance oolong from Mingjian",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-27142C0EA8A83D9C58DC4628",
+          "locator": {
+            "heading": "page 5",
+            "section": "page 5",
+            "page": 5,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "27142c0ea8a83d9c58dc462858983669e21e48e4b31f63df6c65ac37c260110e",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "working-tea-country"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-541073D6A2265D87745B46EF",
+          "locator": {
+            "heading": "page 7",
+            "section": "page 7",
+            "page": 7,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "541073d6a2265d87745b46ef2b4faf18f1b2c000cc9469437914830ce75a0b82",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "summer-leaf-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-19A8A12CCD687D980535F1A8",
+          "locator": {
+            "heading": "page 7",
+            "section": "page 7",
+            "page": 7,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "19a8a12ccd687d980535f1a83f9a185d3d92ef3df88229e2ce521dab5a0edf0f",
+          "uses": [
+            {
+              "page_id": "mingjian-township-nantou",
+              "section_key": "summer-leaf-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "dajianshan-organic-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Quality analysis and characteristic difference identification of organic tea and conventional planting tea based on ICP, HPLC and machine algorithm",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11914277",
+        "author": "Zhou et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Quality analysis and characteristic difference identification of organic tea and conventional planting tea based on ICP, HPLC and machine algorithm",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CD02D31C7F1C0F1C7749B10A",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cd02d31c7f1c0f1c7749b10a49c7a571b50d2d4c6b39c15b7ddf2f7d2c78eb83",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0988A71C286DC326AF76F59A",
+          "locator": {
+            "heading": "Methods",
+            "section": "Methods",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0988a71c286dc326af76f59ab2c51f35106474903857dac60793f6ab65224fb4",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2018-09-p17",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Pure and Organic Clean Tea",
+        "url": "https://globalteahut.org",
+        "published_date": "2018-09"
+      },
+      "original_title": "Pure and Organic Clean Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1B64588C0F7EF831ACAFAAAE",
+          "locator": {
+            "heading": "page 19",
+            "section": "page 19",
+            "page": 19,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1b64588c0f7ef831acafaaae8fcedbb2b54146d21b7aa9d9246c5a11260bd851",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "testing-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CFAA60D5FA2A9C909DBFD003",
+          "locator": {
+            "heading": "page 19",
+            "section": "page 19",
+            "page": 19,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cfaa60d5fa2a9c909dbfd0035cbe5a14e873330471bec14732f4c1d8e958c298",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "conversion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "li-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Agricultural and Food Chemistry",
+        "publisher_role_label": "Original research",
+        "title": "Large-Scale Stable Isotope Distribution and Characteristics of Organic Tea with d15N Signature of the Conversion Period in China",
+        "url": "https://europepmc.org/article/MED/42715959",
+        "author": "Li et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Large-Scale Stable Isotope Distribution and Characteristics of Organic Tea with d15N Signature of the Conversion Period in China",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-17FECC2E0578A24CF493B079",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "17fecc2e0578a24cf493b079896f9d30e03d93656bac7437a5fdc489b5a28463",
+          "uses": [
+            {
+              "page_id": "organic",
+              "section_key": "testing-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "feng-2020",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Scientific Reports",
+        "publisher_role_label": "Original research",
+        "title": "Chemical profile changes during pile fermentation of Qingzhuan tea affect inhibition of alpha-amylase and lipase",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7044205",
+        "author": "Feng et al.",
+        "published_date": "2020"
+      },
+      "original_title": "Chemical profile changes during pile fermentation of Qingzhuan tea affect inhibition of alpha-amylase and lipase",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D34B4E52236240A875F68CD7",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d34b4e52236240a875f68cd7f80c1f1f6f3a0cc41ada087fdaa10ce80a83bf0a",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA2335ED642059F7F710DCE0",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca2335ed642059f7f710dce02575e1331cc908aa585a60bae9b7d65669d851cd",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "making"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8E53A895444B3A7947883CA4",
+          "locator": {
+            "heading": "Discussion",
+            "section": "Discussion",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8e53a895444b3a7947883ca4b3186c7bae786d978c5c9d33c359fd2b59494ef0",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "pile-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "feng-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Original research",
+        "title": "Microbial Diversity and Characteristic Quality Formation of Qingzhuan Tea as Revealed by Metagenomic and Metabolomic Analysis during Pile Fermentation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10572444",
+        "author": "Feng et al.",
+        "published_date": "2023"
+      },
+      "original_title": "Microbial Diversity and Characteristic Quality Formation of Qingzhuan Tea as Revealed by Metagenomic and Metabolomic Analysis during Pile Fermentation",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5DEB2EA22986C81500E867DC",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5deb2ea22986c81500e867dc407c8caf3dee78f3f80e9fb8aa9889ebcb90d2be",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "pile-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8119D4927B9E83732CABB49F",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8119d4927b9e83732cabb49f4820187e22dbc3e36b173f4498fd381c563b2c55",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "pile-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "zh-wikipedia-yangloudong-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Yangloudong",
+        "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E6%A5%BC%E6%B4%9E"
+      },
+      "original_title": "Yangloudong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-843B0D56320D6EE3D25826B9",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "843b0d56320d6ee3d25826b941eb3d17aa88789be94c1c63e29067c146ae27a3",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AE8A346CC003B720A9E9D462",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ae8a346cc003b720a9e9d462e416cc3cc56fbe007b6c53039c71b85503d76acf",
+          "uses": [
+            {
+              "page_id": "qing-zhuan",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-yinji",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Mark-era teas (Yinji cha)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E7%BA%A7%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "Mark-era teas (Yinji cha)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5E842CEF59D37EED2A0C8E74",
+          "locator": {
+            "heading": "Red Mark",
+            "section": "Red Mark",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e842cef59d37eed2a0c8e748c1ac5c2c9650246dc8b7193da6319b3a3108e24",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B1582929242F7F2EBDE3E552",
+          "locator": {
+            "heading": "Red Mark",
+            "section": "Red Mark",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1582929242f7f2ebde3e552c1c591f526f5e2dbe43d5af6026cecde17b49155",
+          "uses": [
+            {
+              "page_id": "red-seal",
+              "section_key": "reading-the-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-shoumei-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Shoumei tea",
+        "url": "https://en.wikipedia.org/wiki/Shoumei_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Shoumei tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D6628D96B956FA420DEF76F4",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d6628d96b956fa420def76f4785281be07eac4bdea1a84e483e788471f655e5e",
+          "uses": [
+            {
+              "page_id": "shou-mei",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hangzhou-gongmei-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Original research",
+        "title": "Metabolite Analysis of Hangzhou Gongmei White Tea of Different Varieties",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12071660/",
+        "author": "Ao C, Niu X, Huang H, et al.",
+        "published_date": "2025"
+      },
+      "original_title": "Metabolite Analysis of Hangzhou Gongmei White Tea of Different Varieties",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-103745C2C20DDBD0A963ED44",
+          "locator": {
+            "heading": "Materials and Methods, tea sample preparation",
+            "section": "Materials and Methods, tea sample preparation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "103745c2c20ddbd0a963ed4443d95fbf3275b329905092de71aa65532c60c145",
+          "uses": [
+            {
+              "page_id": "shou-mei",
+              "section_key": "gong-mei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "shoumei-storage-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry",
+        "publisher_role_label": "Original research",
+        "title": "Investigation of the effect of storage duration on aroma transformation in Shoumei white tea",
+        "url": "https://europepmc.org/article/MED/42561853",
+        "author": "Lin Z, Yan H, Guo L, et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Investigation of the effect of storage duration on aroma transformation in Shoumei white tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2BF732A0E2160F1EED70F7E0",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2bf732a0e2160f1eed70f7e079b8cd994f568896d0126a8e45dffd664339979e",
+          "uses": [
+            {
+              "page_id": "shou-mei",
+              "section_key": "ageing-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "shoumei-microbes-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Research International",
+        "publisher_role_label": "Original research",
+        "title": "Microbial-enzymatic associations with a U-shaped sweet aroma trajectory and the progressive development of woody, herbal, and aged notes during long-term aging of Shoumei white tea",
+        "url": "https://europepmc.org/article/MED/42632730",
+        "author": "Long X, Wen B, Liu X, et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Microbial-enzymatic associations with a U-shaped sweet aroma trajectory and the progressive development of woody, herbal, and aged notes during long-term aging of Shoumei white tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2FA556ECC68F3AE419B6F37C",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2fa556ecc68f3ae419b6f37c7190f711f1273a31fbdb18173038547770fa8ca3",
+          "uses": [
+            {
+              "page_id": "shou-mei",
+              "section_key": "ageing-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-taiping-houkui-zh",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia (Chinese)",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Taiping Houkui",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81",
+        "published_date": "2026-12"
+      },
+      "original_title": "Taiping Houkui",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B0C9923986FE5CEE288E708E",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b0c9923986fe5cee288e708eef23627616a999d84861727eb352f0ebb3d25aae",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-714896B541E06BB633643DBD",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "714896b541e06bb633643dbdd7f7d1fff7af12db8151f73fcd6b44eb0acbff1f",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-26FC413B33EC87B152C47682",
+          "locator": {
+            "heading": "Article body",
+            "section": "Article body",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "26fc413b33ec87b152c47682f43326dabf4e30b3fcc396be5255f907fef3d1aa",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "houkui-floral-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Key odorants driving floral differentiation in three Anhui green teas",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13153592/",
+        "author": "Yu J. et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Key odorants driving floral differentiation in three Anhui green teas",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-63B556C66BE451C72C0C6126",
+          "locator": {
+            "heading": "Discussion",
+            "section": "Discussion",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "63b556c66be451c72c0c6126ef1be42df9c16f627c2114f7e2d6c9d0ae33e25b",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "orchid-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-628C45D895FA0F42E81641AA",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "628c45d895fa0f42e81641aaf7a8e0439077874e5fecd473cd19dcd4f9ec582b",
+          "uses": [
+            {
+              "page_id": "taiping-houkui",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "yu-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "LWT",
+        "publisher_role_label": "Original research",
+        "title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
+        "url": "https://europepmc.org/article/AGR/IND609455143",
+        "author": "Yu et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-38D69A96D3FE72B611853CE7",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "38d69a96d3fe72b611853ce785e45f9851acd0a94d7794a037d36542abb2534e",
+          "uses": [
+            {
+              "page_id": "tian-jian",
+              "section_key": "piling-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F74332916963B0CAF7D5CFDC",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f74332916963b0caf7d5cfdcfa41ff8be5f11880d4e30d27e0b119de91ad3175",
+          "uses": [
+            {
+              "page_id": "tian-jian",
+              "section_key": "piling-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2016-12-p21",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Modern Liu Bao Tea",
+        "url": "https://globalteahut.org",
+        "author": "Wuzhou City Agricultural Bureau",
+        "published_date": "2016-12"
+      },
+      "original_title": "Modern Liu Bao Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-98D48C894263C24BBC6A114B",
+          "locator": {
+            "heading": "Production in Wuzhou City",
+            "section": "Production in Wuzhou City",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "98d48c894263c24bbc6a114b1484aab665b49d8adba7e04c5d492da1a1125663",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "who"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D4EB882302E7BA5029E4A83A",
+          "locator": {
+            "heading": "Major Manufacturers and Brands",
+            "section": "Major Manufacturers and Brands",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d4eb882302e7ba5029e4a83ad233e40040098df2ab3d273267ac900917ea4c4e",
+          "uses": [
+            {
+              "page_id": "wuzhou-tea-factory",
+              "section_key": "on-a-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-11-p39",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "The Ways of Ripening Puerh",
+        "url": "https://globalteahut.org",
+        "author": "Liao Yirong",
+        "published_date": "2017-11"
+      },
+      "original_title": "The Ways of Ripening Puerh",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D2544546BECDF05B056AD025",
+          "locator": {
+            "heading": "The Beginnings of Shou",
+            "section": "The Beginnings of Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d2544546becdf05b056ad0257aab5c6cf9721cd0f54554060c5f5184ef6e9dbe",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "ripe-pu-er"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinyang-population-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Plant Science",
+        "publisher_role_label": "Original research",
+        "title": "Transcriptome-based variations in the Xinyang Maojian tea population",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986275/",
+        "author": "Cheng L. et al.",
+        "published_date": "2023"
+      },
+      "original_title": "Transcriptome-based variations in the Xinyang Maojian tea population",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A99E3D96812627ED43D87DCF",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a99e3d96812627ed43d87dcf7abb9e4754cd667cb707f73391dd2afda0a90633",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "land"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C1F443A621D709C4BB89F9A9",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c1f443a621d709c4bb89f9a995af88d1ca93002aa0a639d4624ba8f1ea28a8b6",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "bushes"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-007F10C3F9869A09F4FCFB18",
+          "locator": {
+            "heading": "Results",
+            "section": "Results",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "007f10c3f9869a09f4fcfb18c7af931f30df92abecf2a813405a0158ca0f2433",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "bushes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinyang-shaping-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/",
+        "author": "Luo J. et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-76CAE9D0AC40CD9BF99A3D64",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "76cae9d0ac40cd9bf99a3d64b6e2326f497991ad316e322687ed676f628e6764",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "common-impressions"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3DBFF34CA9B0D3487549F890",
+          "locator": {
+            "heading": "Results and discussion",
+            "section": "Results and discussion",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3dbff34ca9b0d3487549f8902de0e4b22a6d4ec0a14cc7b8c5e499d68f5a6758",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "shaping-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinyang-compare-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of the Science of Food and Agriculture",
+        "publisher_role_label": "Original research",
+        "title": "Distinct sensory quality of Xinyang Maojian against five premium green teas",
+        "url": "https://europepmc.org/article/MED/42995392",
+        "author": "Peng L. et al.",
+        "published_date": "2026"
+      },
+      "original_title": "Distinct sensory quality of Xinyang Maojian against five premium green teas",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0A6A043740AF540451809462",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0a6a043740af540451809462967d94975a1cde57110e53b0dc8f9a0dd82f4258",
+          "uses": [
+            {
+              "page_id": "xinyang-maojian",
+              "section_key": "common-impressions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "food-chemistry-x-fu-brick-grade-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Raw material grade shapes the dynamic evolution of taste-active compounds during the flowering of Fu brick tea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13832406/",
+        "author": "Liu Y. et al.",
+        "published_date": "2026-11"
+      },
+      "original_title": "Raw material grade shapes the dynamic evolution of taste-active compounds during the flowering of Fu brick tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E47EFE13B32B1CA50461B217",
+          "locator": {
+            "heading": "2.1 Tea samples and reagents",
+            "section": "2.1 Tea samples and reagents",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e47efe13b32b1ca50461b217cba7692f19a91e3879837eeec60d209cb09aedee",
+          "uses": [
+            {
+              "page_id": "yi-ji",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-897D9352D87C6B1FCFAC557D",
+          "locator": {
+            "heading": "2.1 Tea samples and reagents",
+            "section": "2.1 Tea samples and reagents",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "897d9352d87c6b1fcfac557d1d2d246788c764a6b9d81b86b4797477ae500720",
+          "uses": [
+            {
+              "page_id": "yi-ji",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F71B2F957F67C84C82B72732",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f71b2f957f67c84c82b72732b149091108da38c8e77ce4592a13f750a6aeebb3",
+          "uses": [
+            {
+              "page_id": "yi-ji",
+              "section_key": "grade-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-yongde-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Yongde County",
+        "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF",
+        "published_date": "2026"
+      },
+      "original_title": "Yongde County",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-AC7ABF9F13F07B717D8D657C",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ac7abf9f13f07b717d8d657c922bfbeed353d879fae1b89cacd27eedf5e0c1bd",
+          "uses": [
+            {
+              "page_id": "yongde",
+              "section_key": "where-it-is"
             }
           ]
         }
@@ -32964,6 +37762,873 @@
       },
       "original": "政和五年（1115年），因进贡白毫银针茶，关隶县改名为政和县。",
       "english": "In 1115, because of tribute of silver needle tea, Guanli county was renamed Zhenghe county.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-D8E66233E4ECEE0AAD988367",
+      "source_id": "anji-bai-cha-wikipedia-zh",
+      "locator": {
+        "heading": "Characteristics",
+        "section": "Characteristics",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "采幼嫩芽叶经适度摊放、杀青、摊凉、初烘、复烘制成。",
+      "english": "Young shoots are spread, fixed, cooled, then dried twice.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-5DBEE76DB445DFCC78309B57",
+      "source_id": "anji-bai-cha-wikipedia-zh",
+      "locator": {
+        "heading": "Characteristics",
+        "section": "Characteristics",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其采摘期只有30天",
+      "english": "Its picking window is only 30 days.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-1BC9C96F123CA8158D740DD8",
+      "source_id": "anji-bai-cha-wikipedia-zh",
+      "locator": {
+        "heading": "Characteristics",
+        "section": "Characteristics",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当地农业人员在[[安吉县]][[天荒坪镇]]大溪村桂家场发现了单株野生白茶树",
+      "english": "Local agricultural staff found a single wild white tea bush at Guijiachang, Daxi village, Tianhuangping, Anji.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-6FAB8791B1BB817B27E364DC",
+      "source_id": "wikipedia-zh-chinatea-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "中国茶叶股份有限公司的前身是成立于1949年的中国茶业公司",
+      "english": "The company grew out of the China Tea Company founded in 1949.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-A37A8F29F6EAF9B109D1242F",
+      "source_id": "wikipedia-zh-chinatea-2026",
+      "locator": {
+        "heading": "Lead and history",
+        "section": "Lead and history",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其中“中茶”商标自1951年开始使用，是中华人民共和国建国后最早的商标之一。",
+      "english": "The Zhong Cha mark has been used since 1951 and is one of the earliest trademarks of the People's Republic.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-06F96B578691D6EB4C841BB5",
+      "source_id": "wikipedia-zh-chinatea-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "中茶公司旗下品牌有中茶、蝴蝶、海堤、猴王及沙漠之舟等。",
+      "english": "The company's brands include Zhong Cha, Butterfly, Sea Dyke, Monkey King and Ship of the Desert.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-76E8BEBEB25FC99C4A24ABB6",
+      "source_id": "wikipedia-zh-puer",
+      "locator": {
+        "heading": "Categories",
+        "section": "Categories",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "秋茶称为谷花。",
+      "english": "Autumn tea is called gu hua.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-2705E71D05968D4676792445",
+      "source_id": "wikipedia-zh-puer",
+      "locator": {
+        "heading": "Categories",
+        "section": "Categories",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "初制毛茶分为春、夏、秋三个规格。春茶又分春尖、春中、春尾三个等级；夏茶又称二水；秋茶称为谷花。普洱茶中以春尖和谷花艺制作而成的普洱茶，香味浓郁，耐泡",
+      "english": "Rough tea is divided into spring, summer and autumn. Spring tea is split into early, middle and late; summer tea is also called er shui; autumn tea is called gu hua. Pu'er made from early spring and gu hua leaf is richly fragrant and lasts through many infusions",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-C4FB96B67A8040EFA4AD7A48",
+      "source_id": "wikipedia-huangshan-maofeng-zh-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "成茶外形細嫩扁曲，多毫有鋒，色澤油潤光滑",
+      "english": "The finished tea is fine, flattish and curved, with much down and sharp points, glossy and smooth.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-E87256053CD49D1599ED8EAD",
+      "source_id": "wikipedia-huangshan-maofeng-zh-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "带领家人照料茶园，采摘鲜叶，精心制作了一批形状如雀舌的茶叶，并运往上海销售",
+      "english": "He led his family in tending the tea garden, picked fresh leaf, carefully made a batch of tea shaped like sparrows' tongues and shipped it to Shanghai to sell.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-04FCC6D7AF59BA1A99474A9A",
+      "source_id": "wikipedia-huangshan-maofeng-zh-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "滋味醇甜，鮮香持久",
+      "english": "The taste is mellow and sweet, the fresh fragrance lasting.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-FCAF9F9A34D6F41D2ED8DBA7",
+      "source_id": "wiki-huoshan-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "该茶条形紧密，形如雀舌，颜色金黄，白毫显露",
+      "english": "Tightly made strips shaped like a sparrow's tongue, golden, with white down showing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-B1625F5E4C58E24DA3DCB29C",
+      "source_id": "wiki-huoshan-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "汤色黄绿，香醇浓郁，有板栗香气。",
+      "english": "The liquor is yellow green, mellow and rich, with a chestnut aroma.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-2FFBD8DCF02D9242093C0D81",
+      "source_id": "wiki-huoshan-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "唐[[李肇]]《国史补》把寿州霍山黄芽列为十四品目贡品名茶之一。",
+      "english": "In the Tang, Li Zhao listed the Huoshan yellow buds of Shouzhou as one of fourteen noted tribute teas.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-25976AAC0CECDF5D25EABEB2",
+      "source_id": "wikipedia-zh-jasmine-tea-2026",
+      "locator": {
+        "heading": "FAO section",
+        "section": "FAO section",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2014年4月29日，在意大利罗马举行的联合国粮农组织全球重要农业遗产理事会和研讨会上，福州茉莉花种植及茶文化系统入选全球重要农业文化遗产。",
+      "english": "On 29 April 2014, at the FAO GIAHS meeting in Rome, the Fuzhou jasmine growing and tea culture system was selected as a Globally Important Agricultural Heritage System.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-5DDDBDC57A75160006A9E37F",
+      "source_id": "hengzhou-zhwiki",
+      "locator": {
+        "heading": "Economy",
+        "section": "Economy",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茉莉花茶产量占全中国80%，居全国第一位。",
+      "english": "Its jasmine tea output is 80 percent of China's, first in the country.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-3690F08AF504264B371C7EC8",
+      "source_id": "wikipedia-zh-jianyang-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "建城于公元205年，迄今1800多年，是福建省最早的县邑之一",
+      "english": "The county town was set up in 205, over 1,800 years ago, one of the earliest counties of Fujian.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-BEEF344F795D44CF238EE698",
+      "source_id": "wikipedia-zh-jianyang-2026",
+      "locator": {
+        "heading": "Tea",
+        "section": "Tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "水仙茶树的原产和水仙白的首制均在建阳。",
+      "english": "Both the origin of the Shui Xian bush and the first making of Shui Xian white were in Jianyang.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-82C0D2E1F0F07F75C4EE71B8",
+      "source_id": "wikipedia-zh-jianyang-2026",
+      "locator": {
+        "heading": "Local products",
+        "section": "Local products",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "漳敦白茶",
+      "english": "Zhangdun white tea",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-4ECE05873C76CB50D19878DB",
+      "source_id": "wikipedia-zh-jinggu-2026",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "位于澜沧江支流威远江流域，横断山脉无量山西南段。",
+      "english": "In the basin of the Weiyuan River, a tributary of the Lancang, at the south western section of the Wuliang range.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-ED70AF03BB02A58819B5965C",
+      "source_id": "wiki-junshan-zh",
+      "locator": {
+        "heading": "Making",
+        "section": "Making",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "素有“九不采”：雨天不采、风霜不采、开口不采、发紫不采、空心不采、弯曲不采、虫伤不采、细瘦不采、不合尺寸不采。每斤君山银针约需四万个壮实挺直、长短粗细均匀的茶芽",
+      "english": "The nine refusals: rain, wind and frost, open, purple, hollow, bent, insect damaged, thin, off size. Each jin needs about 40,000 sound buds.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-02C4692B0B4E5C25BC639E68",
+      "source_id": "wiki-junshan-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在杯中根根直立不倒,如同“刀山剑硭”，并上下运动。芽片很嫩，喝完茶后残茶可以吃。",
+      "english": "The buds stand upright in the cup and move up and down; they are tender enough to eat afterwards.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-AD5702C111A8471A707FF651",
+      "source_id": "wiki-junshan-zh",
+      "locator": {
+        "heading": "Making",
+        "section": "Making",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用牛皮纸包好放入箱中发酵，闷至芽现黄后复烘至八成干，摊凉后再用牛皮纸包好放入箱中发酵，闷至茶芽色泽金黄、香气浓郁后火焙至足干。",
+      "english": "Wrapped in kraft paper and boxed until the buds show yellow, dried again to eight tenths, cooled, wrapped and boxed again until golden and fragrant, then fired dry.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-A7AE179A354D71EFF70D7F12",
+      "source_id": "wiki-junshan-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“尖茶”如茶剑，白毛茸然，纳为贡茶，素称“贡尖”。",
+      "english": "The pointed tea, like a tea sword with white down, was taken as tribute and known as tribute tips.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-F919930A9DC9854AD503D699",
+      "source_id": "wikipedia-zh-kunming-factory-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1992年，因成本考虑、茶菁调拨等因素，昆明茶厂停止生产。1994年将库存销售清理完毕，茶厂正式结束营业",
+      "english": "In 1992 the factory stopped production; in 1994 its stock was cleared and it closed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+      "source_id": "wikipedia-zh-kunming-factory-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时云南省率领昆明茶厂吴启英、安增荣、李桂英三人，勐海茶厂邹炳良、曹振兴两人，还有下关茶厂的两个人科技人员到广东省进行渥堆发酵技术的考察",
+      "english": "Technicians from Kunming, Menghai and Xiaguan were taken to Guangdong to study wet piling.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-3AA20C9C5198217AD972F126",
+      "source_id": "wikipedia-zh-kunming-factory-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由下关茶厂完成初步熟化技术，由昆明茶厂再加湿加温，完成潮水渥堆",
+      "english": "Xiaguan completed the first ripening technique, and Kunming added moisture and heat to complete wet piling.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-003D7F0CDB319282BCB294B0",
+      "source_id": "wikipedia-zh-kunming-factory-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "然而1994年之后仍有号称7581昆明砖出现在市面，均由小作坊生产",
+      "english": "After 1994 bricks calling themselves 7581 Kunming bricks still appeared, all made by small workshops.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-71CC280F96C968715733FD38",
+      "source_id": "wikipedia-luan-guapian-zh",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "但至少可以确定“六安瓜片”一名出现于清末民初",
+      "english": "At least it is certain that the name Lu'an Guapian appears in the late Qing and early Republic.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-6B9A8E9797C5462965EE4517",
+      "source_id": "wikipedia-luan-guapian-zh",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "明朝初年，六安地区开始向朝廷进贡茶叶",
+      "english": "In the early Ming the Lu'an area began sending tribute tea to the court.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-E00B0EC9A47B909E9B0AE9AC",
+      "source_id": "wiki-mengding-huangya-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "形状扁秀，芽匀整多毫，色泽嫩黄。",
+      "english": "Flat and fine in shape, the buds even and downy, tender yellow in colour.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-6699B93D4AA5CE4896146CF5",
+      "source_id": "wiki-mengding-huangya-zh",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "民国初年以生产黄芽为主，蒙顶黄芽就成为[[蒙顶茶]]的代表。",
+      "english": "In the early Republic yellow bud was the main production, and Mengding Huangya became the representative of Mengding tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-3DBDB88907F397C674235AC6",
+      "source_id": "menghai-factory-zhwiki",
+      "locator": {
+        "heading": "History, return to work",
+        "section": "History, return to work",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1964年，开始渥堆发酵测试，并于1966年完成基本渥堆工艺",
+      "english": "Wet pile fermentation tests began in 1964 and the basic process was completed in 1966.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-6AFB95BFD6F96FE9174270DA",
+      "source_id": "menghai-factory-zhwiki",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2004年10月25日，改制为民营企业",
+      "english": "On 25 October 2004 it was converted into a private company.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-9E364505466162F8F4A2EC38",
+      "source_id": "wikipedia-zh-mingjian-2026",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "西以彰化縣八卦山斷崖為界",
+      "english": "Bounded on the west by the Baguashan scarp of Changhua County.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-320C9298902A2F4B627486CE",
+      "source_id": "wikipedia-zh-mingjian-2026",
+      "locator": {
+        "heading": "Farming",
+        "section": "Farming",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "旱田種植以茶為大宗",
+      "english": "In the dry fields tea is the main crop.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-843B0D56320D6EE3D25826B9",
+      "source_id": "zh-wikipedia-yangloudong-2026",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "羊楼洞在明清和民国时期曾是湖北省最著名的砖茶集散地",
+      "english": "In the Ming, Qing and Republican periods Yangloudong was the best known distribution centre for brick tea in Hubei.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-AE8A346CC003B720A9E9D462",
+      "source_id": "zh-wikipedia-yangloudong-2026",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "羊楼洞繁盛时人口4万，超过县城，号称“小汉口”",
+      "english": "At its height Yangloudong had 40,000 people, more than the county seat, and was called Little Hankou.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-5E842CEF59D37EED2A0C8E74",
+      "source_id": "wikipedia-zh-yinji",
+      "locator": {
+        "heading": "Red Mark",
+        "section": "Red Mark",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其“茶”字为红色印刷，整个外包装均为红色",
+      "english": "Its tea character is printed in red and the whole outer wrapper is red.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-B1582929242F7F2EBDE3E552",
+      "source_id": "wikipedia-zh-yinji",
+      "locator": {
+        "heading": "Red Mark",
+        "section": "Red Mark",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "受到香港早年仓储与销售习惯影响，将包装纸剥除以储存销售",
+      "english": "Following early Hong Kong storage and sales habits, the wrapper was stripped off for storage and sale.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-B0C9923986FE5CEE288E708E",
+      "source_id": "wikipedia-taiping-houkui-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "屬[[綠茶]]類的[[尖茶]]，被譽為中國的“尖茶之冠”",
+      "english": "It belongs to the pointed teas among green teas.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-714896B541E06BB633643DBD",
+      "source_id": "wikipedia-taiping-houkui-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "太平猴魁始創於1900年。產於黃山區（原太平縣）新明鄉猴坑一帶",
+      "english": "Taiping Houkui was first made in 1900, in the Houkeng area of Xinming township, Huangshan District.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-26FC413B33EC87B152C47682",
+      "source_id": "wikipedia-taiping-houkui-zh",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "太平猴魁滋味鮮爽醇厚，回味甘甜",
+      "english": "The taste is fresh, brisk and mellow with a sweet aftertaste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-E899DB1473B133452136E978",
+      "source_id": "wikipedia-zh-xiaguan-tuocha-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1941年，蒙藏委员会派任桑泽仁与云南中国茶叶贸易股份有限公司商定，共同在大理下关合资创办康藏茶厂，主要加工紧茶、饼茶销西藏地区，加工沱茶销四川。",
+      "english": "In 1941 the Kangzang Tea Factory was set up at Xiaguan as a joint venture, making tight tea and cakes for Tibet and tuo for Sichuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-2650085FD306097F70D8D409",
+      "source_id": "wikipedia-zh-xiaguan-tuocha-2026",
+      "locator": {
+        "heading": "History",
+        "section": "History",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1952年，中国茶叶公司所属系统内统一使用“中茶牌”商标。1955年，下关地区历史悠久的私人制茶商号全部纳入下关茶厂。",
+      "english": "In 1952 the Zhong Cha mark was adopted across the system; in 1955 the private tea firms of Xiaguan joined the factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-3F5DD5C5BDB4B737569A86B6",
+      "source_id": "wikipedia-zh-xiaguan-tuocha-2026",
+      "locator": {
+        "heading": "Lead",
+        "section": "Lead",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "主要以紧茶与沱茶为特色产品。",
+      "english": "Its specialities are tight tea and tuo cha.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-63669A0D58FDC178E4C38A6E",
+      "source_id": "wikipedia-zh-xiaguan-tuocha-2026",
+      "locator": {
+        "heading": "Products",
+        "section": "Products",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "下关方茶（边销茶）",
+      "english": "Xiaguan square tea, for the border trade.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-F3ED2C32A3A43C4726CC215B",
+      "source_id": "wikipedia-zh-xinyang",
+      "locator": {
+        "heading": "Article body",
+        "section": "Article body",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "产于[[河南省]][[信阳市]]的西南山区，如：车云山、连云山、集云山、天云山、云雾山、白龙潭、黑龙潭、何家寨等",
+      "english": "Xinyang Maojian is produced in the south western hills of Xinyang, such as Cheyun, Lianyun, Jiyun, Tianyun and Yunwu mountains, White Dragon Pool, Black Dragon Pool and Hejiazhai.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-CA5AE42D899BD0098CDAAFC8",
+      "source_id": "wikipedia-zh-xinyang",
+      "locator": {
+        "heading": "Hand process",
+        "section": "Hand process",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "信阳毛尖传统的手工炒制工艺分生锅、熟锅、烘培三大工序。",
+      "english": "The traditional hand process has three stages: raw pan, ripe pan and baking.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-532294D18A3D473081DD6424",
+      "source_id": "wikipedia-zh-xinyang",
+      "locator": {
+        "heading": "Characteristics",
+        "section": "Characteristics",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香气鲜浓持久、有熟板栗香，滋味鲜浓、爽口、回甘生津",
+      "english": "The aroma is fresh, strong and lasting with cooked chestnut; the taste fresh and full, with a sweet return.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-AC7ABF9F13F07B717D8D657C",
+      "source_id": "wikipedia-zh-yongde-2026",
+      "locator": {
+        "heading": "Introduction",
+        "section": "Introduction",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "永德县是中华人民共和国云南省临沧市下属的一个县。",
+      "english": "Yongde is a county under Lincang City, Yunnan Province.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

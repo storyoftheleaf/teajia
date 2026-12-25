@@ -5,6 +5,224 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "anhua-dark:family",
+    "pageId": "anhua-dark",
+    "sectionKey": "family",
+    "label": "The family of Anhua teas",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "天尖",
+        "pinyin": "tiānjiān",
+        "gloss": "heavenly tip"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip"
+      },
+      {
+        "original": "生尖",
+        "pinyin": "shēngjiān",
+        "gloss": "raw tip"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fúzhuān",
+        "gloss": "Fu brick"
+      },
+      {
+        "original": "千两茶",
+        "pinyin": "qiānliǎng chá",
+        "gloss": "thousand-liang tea"
+      },
+      {
+        "original": "百两茶",
+        "pinyin": "bǎiliǎng chá",
+        "gloss": "hundred-liang tea"
+      },
+      {
+        "original": "花卷茶",
+        "pinyin": "huājuǎn chá",
+        "gloss": "flower roll tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua teas come in three shapes. The three tips are loose teas, lightly pressed into bamboo baskets: Tianjian from the most tender leaf, Gongjian in the middle, and Shengjian, the coarsest, with the most stalk. The pressed bricks are Fu, Hei and Hua brick; Fu brick is the one grown on purpose with golden flower, in a warm, humid room for some weeks before it is dried hard. The flower rolls are tall columns pressed by hand inside a woven bamboo basket lined with leaf, named by their old weight in liang: Qianliang, a thousand, Bailiang, a hundred, and Shiliang, ten. Huajuan, flower roll, names the whole family and is also a nickname of Qianliang.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Anhua teas come in three shapes. The three tips are loose teas, lightly pressed into bamboo baskets: Tianjian from the most tender leaf, Gongjian in the middle, and Shengjian, the coarsest, with the most stalk. The pressed bricks are Fu, Hei and Hua brick; Fu brick is the one grown on purpose with golden flower, in a warm, humid room for some weeks before it is dried hard. The flower rolls are tall columns pressed by hand inside a woven bamboo basket lined with leaf, named by their old weight in liang: Qianliang, a thousand, Bailiang, a hundred, and Shiliang, ten. Huajuan, flower roll, names the whole family and is also a nickname of Qianliang.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:grades",
+    "pageId": "anhua-dark",
+    "sectionKey": "grades",
+    "label": "Grades",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "一级",
+        "pinyin": "yījí",
+        "gloss": "first grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "The raw leaf is sorted into numbered grades, and each finished tea is made from the grade that suits it, the most tender leaf going into the finest loose tips.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "The raw leaf is sorted into numbered grades, and each finished tea is made from the grade that suits it, the most tender leaf going into the finest loose tips.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:history",
+    "pageId": "anhua-dark",
+    "sectionKey": "history",
+    "label": "How the Anhua trade grew",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:making",
+    "pageId": "anhua-dark",
+    "sectionKey": "making",
+    "label": "How Anhua tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黑毛茶",
+        "pinyin": "hēi máochá",
+        "gloss": "dark raw tea"
+      },
+      {
+        "original": "松烟香",
+        "pinyin": "sōngyān xiāng",
+        "gloss": "pine-smoke aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:notice-aged",
+    "pageId": "anhua-dark",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Anhua tea kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anhua-dark:rolls",
     "pageId": "anhua-dark",
     "sectionKey": "rolls",
@@ -460,6 +678,194 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "anji-bai-cha:albino-why",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "albino-why",
+    "label": "Why the leaf turns white",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Mechanism of periodic albinism in Bai Ye No. 1",
+    "text": "In the cold the young leaf cannot finish building its chloroplasts, the green bodies that carry chlorophyll. A 2011 study looked inside the cells at the white stage. The etioplast, the pale forerunner, had stalled on its way to becoming a chloroplast, and the stacked membranes where most chlorophyll sits were damaged. Enzymes that break down protein grew more active, which the authors suggest may be why free amino acids pile up. Warmth lets the chloroplasts recover and the green returns, and a 2017 study found free amino acids, theanine among them, falling as it did.",
+    "sourceIds": [
+      "li-anji-metabolites-2015",
+      "li-white-leaf-proteome-2011",
+      "xu-anji-acetylome-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mechanism of periodic albinism in Bai Ye No. 1",
+        "text": "In the cold the young leaf cannot finish building its chloroplasts, the green bodies that carry chlorophyll. A 2011 study looked inside the cells at the white stage. The etioplast, the pale forerunner, had stalled on its way to becoming a chloroplast, and the stacked membranes where most chlorophyll sits were damaged. Enzymes that break down protein grew more active, which the authors suggest may be why free amino acids pile up. Warmth lets the chloroplasts recover and the green returns, and a 2017 study found free amino acids, theanine among them, falling as it did.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All three studies opened; protein breakdown kept as the authors suggestion",
+        "evidenceIds": [
+          "EVIDENCE-8845CB7CA82465B9948DECB6",
+          "EVIDENCE-606D5FC498CA61BD61260D03",
+          "EVIDENCE-539368E681C9582F3F82769B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:definition",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "definition",
+    "label": "A white leaf, a green tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "白叶一号",
+        "pinyin": "Bai Ye Yi Hao",
+        "gloss": "White Leaf No. 1"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and the name",
+    "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
+    "sourceIds": [
+      "anji-bai-cha-wikipedia-zh",
+      "xu-anji-acetylome-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and the name",
+        "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study gives the cultivar name and green tea use; process quoted from encyclopedia",
+        "evidenceIds": [
+          "EVIDENCE-D8E66233E4ECEE0AAD988367",
+          "EVIDENCE-BCEFC7A6FBC40492F3424D30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:notice",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory character and amino acids",
+    "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour.",
+    "sourceIds": [
+      "li-anji-metabolites-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory character and amino acids",
+        "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2015 study ties brisk taste to high amino acids",
+        "evidenceIds": [
+          "EVIDENCE-8398C4968D60CDC3174ABD0A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:origin-history",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "origin-history",
+    "label": "One wild bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Discovery and mother tree",
+    "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement.",
+    "sourceIds": [
+      "anji-bai-cha-wikipedia-zh",
+      "global-tea-hut-2019-07-p31",
+      "wikipedia-en-anji-bai-cha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Discovery and mother tree",
+        "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three accounts opened; date dispute and age claim both stated plainly",
+        "evidenceIds": [
+          "EVIDENCE-B1513CF942F77B6C2AC1D170",
+          "EVIDENCE-1BC9C96F123CA8158D740DD8",
+          "EVIDENCE-6904B935DF3F657B126F61E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:season",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "season",
+    "label": "A short white spring",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Temperature and picking window",
+    "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring.",
+    "sourceIds": [
+      "anji-bai-cha-wikipedia-zh",
+      "li-white-leaf-proteome-2011"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Temperature and picking window",
+        "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Temperatures and two weeks quoted from the 2011 study",
+        "evidenceIds": [
+          "EVIDENCE-5DBEE76DB445DFCC78309B57",
+          "EVIDENCE-8D759E6E1F8C512DDEDEAD77"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anxi:history",
     "pageId": "anxi",
     "sectionKey": "history",
@@ -530,436 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anxi:known-for",
-    "pageId": "anxi",
-    "sectionKey": "known-for",
-    "label": "What Anxi is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄金桂",
-        "pinyin": "Huángjīnguì",
-        "gloss": "Golden Osmanthus, an Anxi cultivar"
-      },
-      {
-        "original": "本山",
-        "pinyin": "Běnshān",
-        "gloss": "Benshan, an Anxi cultivar"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "Máoxiè",
-        "gloss": "Hairy Crab, an Anxi cultivar"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "Méizhàn",
-        "gloss": "Meizhan, an Anxi cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
-    "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
-        "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anxi:on-a-label",
-    "pageId": "anxi",
-    "sectionKey": "on-a-label",
-    "label": "Anxi on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What Anxi means on a label; place only, not style or grade",
-    "text": "Anxi Tieguanyin is a protected name, and Anxi on a label is a statement about where the leaf grew. It says nothing about the style, which can be light and green or roasted, and nothing about the grade. Not every tea sold as Tieguanyin comes from Anxi: some is grown elsewhere, and some is made from other cultivars under the name. A township on a label, such as Xiping or Xianghua, is a narrower claim than Anxi, and a label rarely proves it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Anxi means on a label; place only, not style or grade",
-        "text": "Anxi Tieguanyin is a protected name, and Anxi on a label is a statement about where the leaf grew. It says nothing about the style, which can be light and green or roasted, and nothing about the grade. Not every tea sold as Tieguanyin comes from Anxi: some is grown elsewhere, and some is made from other cultivars under the name. A township on a label, such as Xiping or Xianghua, is a narrower claim than Anxi, and a label rarely proves it.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anxi:townships",
-    "pageId": "anxi",
-    "sectionKey": "townships",
-    "label": "Xiping, Xianghua, Gande and the others",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西坪",
-        "pinyin": "Xīpíng",
-        "gloss": "Xiping, the township where Tieguanyin is said to have begun"
-      },
-      {
-        "original": "祥华",
-        "pinyin": "Xiánghuá",
-        "gloss": "Xianghua township"
-      },
-      {
-        "original": "感德",
-        "pinyin": "Gǎndé",
-        "gloss": "Gande township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named Anxi townships and the styles trade writing links them with; a pointer, not a grade or a guarantee",
-    "text": "Trade writing treats a few Anxi townships as names in their own right. Xiping, in the west, is where Tieguanyin is said to have begun, and its teas are usually described as the traditional kind, more oxidised and often roasted. Xianghua is high and often in cloud, and its tea is known for a strong, lasting taste. Gande is the newest of the three, lower, with younger bushes, and is tied to the lighter, greener style. Changkeng is often named as a fourth. Away from Tieguanyin, Daping is linked to Maoxie, Huqiu to Huangjingui and Lutian to Meizhan. A township is a pointer to the style of tea you may meet and is not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Named Anxi townships and the styles trade writing links them with; a pointer, not a grade or a guarantee",
-        "text": "Trade writing treats a few Anxi townships as names in their own right. Xiping, in the west, is where Tieguanyin is said to have begun, and its teas are usually described as the traditional kind, more oxidised and often roasted. Xianghua is high and often in cloud, and its tea is known for a strong, lasting taste. Gande is the newest of the three, lower, with younger bushes, and is tied to the lighter, greener style. Changkeng is often named as a fourth. Away from Tieguanyin, Daping is linked to Maoxie, Huqiu to Huangjingui and Lutian to Meizhan. A township is a pointer to the style of tea you may meet and is not a grade.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anxi:where-it-is",
-    "pageId": "anxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Anxi is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County as a place: location and landscape",
-    "text": "Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anxi County as a place: location and landscape",
-        "text": "Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anxi:why-tea",
-    "pageId": "anxi",
-    "sectionKey": "why-tea",
-    "label": "Why tea does well here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County: climate, soil and gardens, as the trade describes them in general; not any one garden",
-    "text": "Anxi is warm, wet and misty, with mild winters and rain through most of the year. The mountains are weathered granite, which breaks down into acidic, free-draining red and yellow soil, the kind tea likes. Farmers build terraced gardens on the slopes, keep forest on the ridges above, and farm the foothills and river valleys below. The higher gardens have cooler nights, more fog and slower growth, and sellers connect that with a more concentrated, more fragrant leaf. The soil is not strongly mineral the way Wuyi rock is, so Anxi tea is usually described through its cultivar and its making more than through its ground.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anxi County: climate, soil and gardens, as the trade describes them in general; not any one garden",
-        "text": "Anxi is warm, wet and misty, with mild winters and rain through most of the year. The mountains are weathered granite, which breaks down into acidic, free-draining red and yellow soil, the kind tea likes. Farmers build terraced gardens on the slopes, keep forest on the ridges above, and farm the foothills and river valleys below. The higher gardens have cooler nights, more fog and slower growth, and sellers connect that with a more concentrated, more fragrant leaf. The soil is not strongly mineral the way Wuyi rock is, so Anxi tea is usually described through its cultivar and its making more than through its ground.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:africa",
-    "pageId": "assam",
-    "sectionKey": "africa",
-    "label": "The seed that went to Africa",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "African cultivars",
-    "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
-    "sourceIds": [
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "African cultivars",
-        "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1904 to 1912 removed: only one modelled scenario; shares taken from the study",
-        "evidenceIds": [
-          "EVIDENCE-2A9F08CE68F23276306A6F32"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:cambod-why",
-    "pageId": "assam",
-    "sectionKey": "cambod-why",
-    "label": "Why Cambod is a mixture",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic make-up of Cambod type tea",
-    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "genetic make-up of Cambod type tea",
-        "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Six-sample limit and the disagreement over parents added",
-        "evidenceIds": [
-          "EVIDENCE-4072FE5102E68EAE41C1372B",
-          "EVIDENCE-FCF1C8E104AE36755EA1F49A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:definition",
-    "pageId": "assam",
-    "sectionKey": "definition",
-    "label": "The big-leaf tea of Assam",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "阿萨姆",
-        "pinyin": "Asamu",
-        "gloss": "Assam"
-      },
-      {
-        "original": "大叶种",
-        "pinyin": "dayezhong",
-        "gloss": "large-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, leaf and use",
-    "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "hu-tea-germplasm-2014",
-      "wikipedia-assam"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "identity, leaf and use",
-        "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf, flavanols and the 2025 proposal read in the sources",
-        "evidenceIds": [
-          "EVIDENCE-E0E6DB787610D5DD53ECD2A1",
-          "EVIDENCE-8554D6ED643B9917210B4C74",
-          "EVIDENCE-F8BAA1DA5206675E65E44A94"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:history",
-    "pageId": "assam",
-    "sectionKey": "history",
-    "label": "How the British met it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "景颇族",
-        "pinyin": "Jingpo zu",
-        "gloss": "the Singpho or Jingpo people"
-      }
-    ],
-    "rev": 1,
-    "scope": "recognition and early British cultivation",
-    "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
-    "sourceIds": [
-      "wikipedia-assam",
-      "wikipedia-zh-assam"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition and early British cultivation",
-        "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1823, Wallich and January 1839 read",
-        "evidenceIds": [
-          "EVIDENCE-F48A827E5A68163552577660",
-          "EVIDENCE-807289F7DC59F27BF696350A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:mixing",
-    "pageId": "assam",
-    "sectionKey": "mixing",
-    "label": "China seed in Indian gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "hybridisation in India",
-    "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
-    "sourceIds": [
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "hybridisation in India",
-        "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shares of hybrids and the authors reading matched",
-        "evidenceIds": [
-          "EVIDENCE-6A1D83BF503820677383C308",
-          "EVIDENCE-F82C5F333DE9376C28356721"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:notice",
-    "pageId": "assam",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wikipedia-assam"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shortened to one look and one caution",
-        "evidenceIds": [
-          "EVIDENCE-551314ECA3964C916CF0CD04",
-          "EVIDENCE-690762BAFD7D06C7ED1191F0"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -1,0 +1,12 @@
+{
+  "id": "jianyang",
+  "name": "Jianyang",
+  "country": "China",
+  "province": "Fujian",
+  "altitude": null,
+  "climate": null,
+  "description": "A district of Nanping in northern Fujian, just south of Wuyi, known for Shui Xian, Gong Mei white tea and Jian tea bowls.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

@@ -8,11 +8,11 @@
     "contact": "hello@teajia.com",
     "counts": {
       "cultivars": 84,
-      "regions": 201,
+      "regions": 203,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
-      "marks": 50,
+      "marks": 55,
       "namedTeas": 22,
       "vocabulary": 25,
       "researchSources": 1,
@@ -736,12 +736,22 @@
       "description": "A border county of Pu'er City beside Laos and Vietnam, just north of the Yiwu tea mountains."
     },
     {
+      "id": "jianyang",
+      "name": "Jianyang",
+      "country": "China",
+      "province": "Fujian",
+      "altitude": null,
+      "climate": null,
+      "description": "A district of Nanping in northern Fujian, just south of Wuyi, known for Shui Xian, Gong Mei white tea and Jian tea bowls."
+    },
+    {
       "id": "jinggu",
       "name": "Jinggu",
       "country": "China",
-      "province": null,
+      "province": "Yunnan",
       "altitude": null,
-      "climate": null
+      "climate": null,
+      "description": "A large county of Pu'er City in southern Yunnan, home of the Jinggu Da Bai bush and its white tea."
     },
     {
       "id": "jingmai",
@@ -1046,8 +1056,9 @@
       "name": "Mingjian Township, Nantou",
       "country": "Taiwan",
       "province": "Nantou",
-      "altitude": "200-800m",
-      "climate": "Lower altitude area for commercial tea production"
+      "altitude": null,
+      "climate": "Low and sunny, with up to six flushes of leaf a year.",
+      "description": "A low township in the west of Nantou, Taiwan, that grows oolong at scale around Songboling."
     },
     {
       "id": "miyazaki-prefecture",
@@ -1681,6 +1692,15 @@
       "climate": "Historic Pu-erh tea region with ancient tea trees"
     },
     {
+      "id": "yongde",
+      "name": "Yongde",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "A county of Lincang in western Yunnan, with old village gardens such as Mangfei and its own Da Xue Shan."
+    },
+    {
       "id": "yu-an-district-lu-an",
       "name": "Yu'an District, Lu'an",
       "country": "China",
@@ -1775,31 +1795,27 @@
     {
       "id": "anji-bai-cha",
       "name": "Anji Bai Cha",
-      "chineseName": "安吉白茶",
+      "chineseName": "白叶一号",
       "altNames": [
-        "Anji White Leaf",
-        "Bai Ye No. 1"
+        "Anji Bai Cha",
+        "Baiye 1",
+        "White Leaf No. 1",
+        "安吉白茶"
       ],
       "originCountry": "China",
-      "originRegion": "Anji (Zhejiang)",
-      "developedYear": 1982,
-      "parentage": "A natural pale leaf mutant, propagated by cuttings from one old bush.",
-      "description": "'Anji White Tea'. A green tea plant in spite of its name. In a cool spring the young leaves come out pale, almost white, and turn green as the weather warms. It was found as a single old bush in Anji, and cuttings were taken in the early 1980s, because its seedlings grow up with ordinary green leaves.",
+      "originRegion": "Anji, Zhejiang",
+      "developedYear": null,
+      "parentage": null,
+      "description": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "china": [
-          "Zhejiang Province (Anji County)"
-        ]
-      },
+      "distribution": null,
       "expressions": {
-        "Green Tea": {
-          "Anji Bai Cha": "A green tea made from the pale spring leaf."
-        }
+        "Green Tea": {}
       },
       "sensory": null,
       "authorshipRung": "drafted"
@@ -6984,17 +7000,19 @@
         "Zhong Cha",
         "中茶",
         "Zhongcha",
-        "China Tea Corporation"
+        "China Tea Corporation",
+        "China Tea",
+        "中茶公司"
       ],
       "kind": "brand",
       "country": "China",
-      "region": "Yunnan",
+      "founded": 1949,
       "notableMarks": [
         "Zhong Cha trademark (中茶牌)",
         "Red Seal (紅印)",
         "Blue Seal Green Label (蓝印绿标)"
       ],
-      "description": "State tea trading corporation whose Zhong Cha trademark, the eight-pointed 'zhong' character in a red circle, appeared on pu-erh produced by multiple state-run and later privatized Yunnan factories across decades. The colored-seal classifications (Red Seal, Blue Seal) it used to grade production batches are among the most collected designations in pu-erh history."
+      "description": "The state tea company founded in 1949, whose ring of eight red characters around a green one marks the pu'er of Yunnan's state factories."
     },
     {
       "id": "hengfengyuan",
@@ -7007,18 +7025,22 @@
       "notableMarks": [
         "Golden Bull (金牛)"
       ],
-      "description": "Named only in one sample product's title (Golden Bull Hengfengyuan Shou Cha). That product carries no prose body, so nothing beyond the name and its Golden Bull grade mark is confirmed by the source material."
+      "description": "The maker's name on a ripe pu'er sold as Golden Bull."
     },
     {
       "id": "kunming-tea-factory",
       "name": "Kunming Tea Factory",
       "chineseName": "昆明茶厂",
-      "altNames": [],
+      "altNames": [
+        "Fuxing Tea Factory",
+        "复兴茶厂"
+      ],
       "kind": "factory",
       "country": "China",
       "region": "Yunnan",
+      "founded": 1938,
       "notableMarks": [],
-      "description": "State-run Yunnan factory credited, per this collection's own write-up, with developing wo dui (wet-piling) fermentation for shou pu-erh in 1973. Referenced as historical context in one product's write-up rather than confirmed as that product's own producer."
+      "description": "A state factory in Kunming, closed in 1994, that was the first in Yunnan to produce and export ripe pu'er bricks."
     },
     {
       "id": "liao-fu",
@@ -7035,7 +7057,7 @@
         "Jia Ji (甲级)",
         "Wan Yan AAA (万言AAA)"
       ],
-      "description": "A Hong Kong tea house, Liao Fu San (廖福山), that first imported tea from Vietnam in the 1960s. The Liao Fu name denotes this Hong Kong trading house and the Vietnamese wild-leaf puer it brought in — not a Guangxi producer. Leaf is grown on wild tea trees in the north of Vietnam and aged (notably 1980s material). The house's line spans grades from standard loose leaf to a premium Wan Yan AAA classification."
+      "description": "A Hong Kong tea house that began importing tea from Vietnam in the 1960s, made from trees in the north of the country."
     },
     {
       "id": "menghai-tea-factory",
@@ -7044,7 +7066,9 @@
       "altNames": [
         "Dayi",
         "Taetea",
-        "大益"
+        "大益",
+        "Fohai Tea Factory",
+        "佛海茶厂"
       ],
       "kind": "factory",
       "country": "China",
@@ -7053,7 +7077,7 @@
       "notableMarks": [
         "7572"
       ],
-      "description": "State-founded pu-erh factory in Menghai county, Xishuangbanna, Yunnan, drawing leaf from gardens across the region since the 1940s. Now privatized and sold under the Dayi/Taetea brand. The 7572 shou recipe (1975 formula, grade 7 leaf, factory number 2) is its benchmark product."
+      "description": "A pu'er factory founded in Fohai, now Menghai, in 1940, known for its numbered recipes and its Dayi brand."
     },
     {
       "id": "qiaorui",
@@ -7066,7 +7090,7 @@
       "notableMarks": [
         "Gong Jin (贡金)"
       ],
-      "description": "Named in one product's title (Qiaorui Gong Jin), paired with a tribute-grade 'gong jin' (gold brick) designation. The product's prose describes the grade classification generically without confirming Qiaorui's own identity as factory, house, or brand."
+      "description": "The maker's name on a Yunnan tea called Gong Jin."
     },
     {
       "id": "tongqinghao",
@@ -7080,7 +7104,7 @@
       "country": "China",
       "region": "Yunnan",
       "notableMarks": [],
-      "description": "One of the oldest known pu'erh houses, with origins traced to the late Qing dynasty in Yiwu. Original antique Tongqinghao cakes from the early 1900s are among the most expensive teas ever sold at auction. Whether this 1980 production maintains the original Yiwu sourcing is uncertain."
+      "description": "One of the old family tea houses of Yiwu, making pu'er cakes since the late Qing. The name has since been used again by later makers."
     },
     {
       "id": "wuzhou-tea-factory",
@@ -7094,12 +7118,11 @@
       "kind": "factory",
       "country": "China",
       "region": "Wuzhou",
-      "founded": 1953,
       "notableMarks": [
         "San He (Three Cranes",
         "三鹤)"
       ],
-      "description": "Guangxi factory producing liu bao dark tea since 1953, sited along the Xijiang river in Wuzhou. Its San He (Three Cranes) brand is the most recognized name in liu bao and is known for a cleaner, more refined fermentation profile than village-produced liu bao."
+      "description": "A Liu Bao factory in the city of Wuzhou, known by its Three Cranes brand."
     },
     {
       "id": "xiaguan-tea-factory",
@@ -7107,14 +7130,16 @@
       "chineseName": "下关茶厂",
       "altNames": [
         "Xiaguan",
-        "下關茶廠"
+        "下關茶廠",
+        "Kangzang Tea Factory",
+        "康藏茶厂"
       ],
       "kind": "factory",
       "country": "China",
       "region": "Dali",
       "founded": 1941,
       "notableMarks": [],
-      "description": "One of Yunnan's oldest and most important tea factories, based in Dali. Known primarily for tuo cha and tightly compressed iron cakes, with a house style favoring firm compression and an assertive, smoke-tinged character that starts aggressive and opens up with age."
+      "description": "A Dali factory founded in 1941 to press tight tea and cakes for Tibet and tuo cha for Sichuan."
     },
     {
       "id": "xinghai-tea-factory",
@@ -7128,7 +7153,7 @@
       "country": "China",
       "region": "Yunnan",
       "notableMarks": [],
-      "description": "Named only in one product's title (Xinghai Aged Sheng Cha). That product's write-up body is empty, so nothing beyond the name is confirmed by Teajia's own source material."
+      "description": "A pu'er maker in Yunnan."
     }
   ],
   "styles": [
@@ -7328,7 +7353,7 @@
       "appliesToTypes": [
         "Sheng"
       ],
-      "description": "A colored seal and label designation used by the China National Tea Corporation to classify pu-erh production batches during the era of state-controlled production."
+      "description": "A collectors' name for a state-era pu'er wrapper, after the colours printed on it."
     },
     {
       "id": "bullet-tuo",
@@ -7374,6 +7399,22 @@
       ],
       "appliesToTypes": [],
       "description": "Oolong given its finishing roast slowly over charcoal embers."
+    },
+    {
+      "id": "fu-brick",
+      "name": "Fu brick",
+      "chineseName": "茯砖茶",
+      "altNames": [
+        "Fu Zhuan",
+        "Fuzhuan",
+        "Fu Cha",
+        "茯砖",
+        "茯茶"
+      ],
+      "appliesToTypes": [
+        "Dark"
+      ],
+      "description": "A pressed dark tea brick in which the golden flower fungus is grown on purpose."
     },
     {
       "id": "tai-di-cha",
@@ -7470,6 +7511,24 @@
       "description": "A grade word for loose basket dark tea, naming how tender the leaf is. On Anhua tea it is the middle of the three tips, between Tianjian and Shengjian; on An Cha from Qimen it sits above Maojian and below Tegong."
     },
     {
+      "id": "gu-hua-cha",
+      "name": "Gu hua, autumn pu'er",
+      "chineseName": "谷花茶",
+      "altNames": [
+        "Gu Hua",
+        "Guhua",
+        "谷花",
+        "穀花",
+        "Gu Hua Cha",
+        "Grain Flower Tea"
+      ],
+      "appliesToTypes": [
+        "Sheng",
+        "Shou"
+      ],
+      "description": "The Yunnan name for pu'er leaf picked in autumn."
+    },
+    {
       "id": "gushu",
       "name": "Gushu",
       "chineseName": "古树",
@@ -7564,6 +7623,37 @@
       "description": "Pu'er pressed very hard into a flat disc in a metal mould, with no cloth bag."
     },
     {
+      "id": "jasmine-tea",
+      "name": "Jasmine tea",
+      "chineseName": "茉莉花茶",
+      "altNames": [
+        "Jasmine Scented",
+        "Jasmine-Scented",
+        "Jasmine Green",
+        "Jasmine White",
+        "Jasmine Pearl",
+        "Jasmine Dragon",
+        "Dragon Pearl Jasmine",
+        "Jasmine Silver Needle",
+        "Mo Li Hua Cha",
+        "Moli Hua Cha",
+        "Molihua Cha",
+        "茉莉绿茶",
+        "茉莉綠茶",
+        "茉莉白茶",
+        "茉莉龙珠",
+        "茉莉龍珠",
+        "茉莉银针",
+        "茉莉銀針",
+        "茉莉香片",
+        "Jasmine Scented Tea",
+        "Xiang Pian",
+        "香片"
+      ],
+      "appliesToTypes": [],
+      "description": "Finished tea, most often green, scented with fresh jasmine blossoms that are then sifted out."
+    },
+    {
       "id": "jia-ji",
       "name": "Jia Ji",
       "chineseName": "甲级",
@@ -7647,6 +7737,17 @@
       "description": "Stalks sorted out of tea and kept for years, from any family of tea."
     },
     {
+      "id": "organic",
+      "name": "Organic",
+      "chineseName": "有机",
+      "altNames": [
+        "有機",
+        "You Ji"
+      ],
+      "appliesToTypes": [],
+      "description": "Grown and made without synthetic pesticides, fertilisers or additives, and approved by a certifying body."
+    },
+    {
       "id": "osmanthus-scented",
       "name": "Osmanthus scented tea",
       "chineseName": "桂花茶",
@@ -7700,14 +7801,17 @@
       "name": "Red Seal",
       "chineseName": "紅印",
       "altNames": [
+        "Red Mark",
+        "Hong Yin",
         "Hongyin",
-        "Hong Yin"
+        "红印",
+        "紅印圓茶"
       ],
       "producerId": "china-national-tea-corporation",
       "appliesToTypes": [
         "Sheng"
       ],
-      "description": "One of the most revered designations in pu-erh history, originally referring to cakes marked with a red seal on the wrapper by the China National Tea Corporation. The name persisted for high-grade productions after the original Red Seal era passed."
+      "description": "A collectors' name for the state tea company's early round cakes of raw pu'er, taken from a wrapper printed entirely in red."
     },
     {
       "id": "qi-zi-bing",
@@ -7824,6 +7928,21 @@
         "Dark"
       ],
       "description": "The most recognized liu bao brand, produced by the Wuzhou Tea Factory in Guangxi since 1953. Known for a cleaner, more refined fermentation profile than village-produced liu bao."
+    },
+    {
+      "id": "tian-jian",
+      "name": "Tianjian",
+      "chineseName": "天尖",
+      "altNames": [
+        "Tian Jian",
+        "湘尖1号",
+        "湘尖一号",
+        "Heavenly Tip"
+      ],
+      "appliesToTypes": [
+        "Dark"
+      ],
+      "description": "The most tender of the three loose, basket-packed dark teas of Anhua in Hunan."
     },
     {
       "id": "tribute-tea",
@@ -7944,12 +8063,14 @@
       "name": "Yi Ji",
       "chineseName": "一级",
       "altNames": [
+        "Yiji",
+        "一級",
         "First Grade"
       ],
       "appliesToTypes": [
         "Dark"
       ],
-      "description": "A first-grade classification referring to leaf size and quality, indicating the finest, most tender material, typically from spring harvests."
+      "description": "First grade raw leaf in Anhua dark tea, a tender picking that sits just below the premium grade."
     },
     {
       "id": "zhen-pin",

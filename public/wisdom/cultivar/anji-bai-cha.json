@@ -1,31 +1,27 @@
 {
   "id": "anji-bai-cha",
   "name": "Anji Bai Cha",
-  "chineseName": "安吉白茶",
+  "chineseName": "白叶一号",
   "altNames": [
-    "Anji White Leaf",
-    "Bai Ye No. 1"
+    "Anji Bai Cha",
+    "Baiye 1",
+    "White Leaf No. 1",
+    "安吉白茶"
   ],
   "originCountry": "China",
-  "originRegion": "Anji (Zhejiang)",
-  "developedYear": 1982,
-  "parentage": "A natural pale leaf mutant, propagated by cuttings from one old bush.",
-  "description": "'Anji White Tea'. A green tea plant in spite of its name. In a cool spring the young leaves come out pale, almost white, and turn green as the weather warms. It was found as a single old bush in Anji, and cuttings were taken in the early 1980s, because its seedlings grow up with ordinary green leaves.",
+  "originRegion": "Anji, Zhejiang",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Zhejiang Province (Anji County)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Anji Bai Cha": "A green tea made from the pale spring leaf."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

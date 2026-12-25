@@ -245,7 +245,7 @@ export default function TeaTablePage() {
         )}
         </>}
 
-        <TableFoot questions={questions && !asideOpen} onAsk={() => setAsking('1')} />
+        {!page.isPending && <TableFoot questions={questions && !asideOpen} onAsk={() => setAsking('1')} />}
       </div>
     </TeaSpaceRoot>
   );

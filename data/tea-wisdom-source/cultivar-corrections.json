@@ -1,32 +1,32 @@
 {
   "anji-bai-cha": {
-    "why": "Dropped the comparison with every other green tea and machine written style notes; 1982 kept as the cuttings date in Anji accounts.",
+    "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "chineseName": "白叶一号",
     "altNames": [
-      "Anji White Leaf",
-      "Bai Ye No. 1"
+      "Anji Bai Cha",
+      "Baiye 1",
+      "White Leaf No. 1",
+      "安吉白茶"
     ],
-    "parentage": "A natural pale leaf mutant, propagated by cuttings from one old bush.",
+    "originCountry": "China",
+    "originRegion": "Anji, Zhejiang",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Anji White Tea",
     "story": {
-      "description": "'Anji White Tea'. A green tea plant in spite of its name. In a cool spring the young leaves come out pale, almost white, and turn green as the weather warms. It was found as a single old bush in Anji, and cuttings were taken in the early 1980s, because its seedlings grow up with ordinary green leaves.",
+      "description": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "china": [
-          "Zhejiang Province (Anji County)"
-        ]
-      },
+      "distribution": null,
       "expressions": {
-        "Green Tea": {
-          "Anji Bai Cha": "A green tea made from the pale spring leaf."
-        }
+        "Green Tea": {}
       },
       "sensory": null
-    },
-    "meaning": "Anji White Tea"
+    }
   },
   "asahi": {
     "why": "Year 1950 corrected to 1954 and breeder added from the Kyoto Prefecture tea institute page; superlatives and shading figure dropped.",

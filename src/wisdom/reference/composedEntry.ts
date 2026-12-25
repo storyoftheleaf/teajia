@@ -27,6 +27,7 @@ function pageRoute(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey'>): 
     case 'tea_type': return { path: `/wisdom/type/${id}`, anchors: true };
     case 'leaf_grade': return { path: `/wisdom/grade/${id}`, anchors: true };
     case 'cultivar': return { path: `/wisdom/cultivar/${id}`, anchors: true };
+    case 'producer': return { path: `/wisdom/producer/${id}`, anchors: false };
     case 'major_region':
     case 'tea_area': return { path: `/wisdom/region/${id}`, anchors: false };
     case 'named_tea': return { path: `/wisdom/named/${id}`, anchors: false };

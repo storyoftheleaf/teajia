@@ -1,29 +1,36 @@
 ---
 id: china-national-tea-corporation
 slug: china-national-tea-corporation
-kind: reference_topic
-parent: none
+kind: producer
 label: China National Tea Corporation
 native_name: 中国茶叶公司
-visibility: draft
+parent: none
+leaf: sheng
+visibility: public
+source_ids:
+  - global-tea-hut-2014-09-p29
+  - global-tea-hut-2017-11-p19
+  - global-tea-hut-2017-11-p23
+  - global-tea-hut-2018-12-p43
+  - wikipedia-zh-chinatea-2026
 ---
 
 ## What the company is {#what-it-is}
 
-China National Tea Corporation, known in pu’er circles as Zhong Cha, CNNP or China Tea, began in 1949 as the state’s national tea trading company, set up soon after the People’s Republic was founded. It organised tea production, export and sales across the country, and in Yunnan it stood above the big state factories. The name has changed with the state’s trade bodies over the years, and the sources do not agree on every step, so this page does not try to give one clean chain of names.
+China National Tea Corporation is the state tea company founded in 1949, soon after the People's Republic. [cite:wikipedia-zh-chinatea-2026] Its Yunnan branch was set up to steady and control the province's tea, and the state factories pressed cakes under its mark. [cite:global-tea-hut-2014-09-p29] Until 1985 growing, making and selling all ran on a yearly schedule set by the corporation, which divided Yunnan's pressed tea three ways: for the border regions, for the rest of China and for export. [cite:global-tea-hut-2017-11-p19]
 
-## The Zhong Cha mark {#zhong-cha-mark}
+## The eight zhong mark {#zhong-cha-mark}
 
-The Zhong Cha trademark is a green character for tea, cha, ringed by eight red characters for zhong, which is why the trade also calls it the “eight zhong” mark. It dates from the early 1950s. Sources give 1951 for the trademark and 1952 for the finished look of the logo, so the exact year is not settled. It is one of the oldest tea marks in China and is the sign most people mean when they say a pu’er is “Zhong Cha”.
+The mark is a green character for tea inside a ring of eight red characters for zhong, the first half of the Chinese name for China. The picture is of Chinese tea going out in all eight directions. [cite:wikipedia-zh-chinatea-2026] [cite:global-tea-hut-2014-09-p29] It has been in use since the early 1950s, which makes it one of the oldest trademarks of the People's Republic, [cite:wikipedia-zh-chinatea-2026] and it sits at the centre of the wrappers of the state era. [cite:global-tea-hut-2014-09-p29]
 
 ## Many factories, one mark {#many-factories}
 
-Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.
+The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. [cite:global-tea-hut-2014-09-p29] That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake. [cite:global-tea-hut-2017-11-p23]
 
-## Reading the mark on a tea {#mark-and-tea}
+## Why the old cakes have colour names {#seal-names-why}
 
-A Zhong Cha label says who sold the tea. It does not say which factory made it, which leaf went in, or how good it is, and teas under the mark vary a great deal from one era and one maker to the next. A factory’s history is not a fact about every tea under this name. What a given cake is, and what its own designation such as Red Seal or Blue Seal Green Label means, belongs on that tea’s own page, not here.
+Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. [cite:global-tea-hut-2014-09-p29] Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. [cite:global-tea-hut-2018-12-p43] Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. [cite:global-tea-hut-2014-09-p29] A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.
 
 ## Where the company stands now {#today}
 
-The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled.
+The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. [cite:wikipedia-zh-chinatea-2026] The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.
