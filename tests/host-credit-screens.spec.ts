@@ -201,6 +201,7 @@ for (const firstResponse of [422, 502]) {
     await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
     await openCart(page);
     await fillOrder(page);
+    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
     const credit = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
     const submit = page.getByRole('button', { name: 'Place order request', exact: true });
     await credit.check();
@@ -239,15 +240,35 @@ for (const size of SIZES) {
       await assertNoOverflow(page);
     });
 
-    test('checkout offers one plain choice, sends no amount, and the WhatsApp message says credit was asked for', async ({ page }) => {
+    test('switching from pickup to US shipping defers credit and sends no request to hold it', async ({ page }) => {
+      const { sent, uses } = await asHost(page);
+      await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
+      await openCart(page);
+      await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+      const choice = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
+      await choice.check();
+      await page.getByRole('radio', { name: /US shipping/ }).check();
+      await expect(choice).toHaveCount(0);
+      await expect(page.getByText(/Your Table under Tea credit/)).toBeVisible();
+      await fillOrder(page);
+      await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+      const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+      await expect(receipt).toContainText('Nothing is due now');
+      await expect(receipt).not.toContainText('You asked to use');
+      expect(sent).toHaveLength(1);
+      expect(uses).toHaveLength(0);
+    });
+
+    test('pickup offers one plain choice, sends no amount, and the WhatsApp message says credit was asked for', async ({ page }) => {
       const { sent, reads, uses } = await asHost(page);
       await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
       await openCart(page);
+      await fillOrder(page);
+      await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
       const choice = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
       await expect(choice).toBeVisible();
       await expect(page.getByText('You have $12.00. The shop approves it by hand.')).toBeVisible();
       expect(reads).toContain('?store=teajia-bali');
-      await fillOrder(page);
       await choice.check();
       await assertNoOverflow(page);
       await page.getByRole('button', { name: 'Place order request', exact: true }).click();

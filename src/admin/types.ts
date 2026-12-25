@@ -247,6 +247,8 @@ export interface Invoice {
   source_inquiry_id?: string | null;
   website_order_reference?: string | null;
   fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
+  /** The shop must save shipping separately before accepting this website draft. */
+  quote_before_payment?: boolean;
   shipping_quote_status?: 'requested' | 'confirmed' | null;
   shipping_quote_revision?: number;
   notification_status?: string | null;

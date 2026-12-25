@@ -74,6 +74,22 @@ describe('shipping payment notifications',()=>{
   const [url,init]=f.fetcher.mock.calls.at(-1) as any;expect(url).toBe('https://api.resend.com/emails');expect(JSON.parse(init.body).to).toBe('buyer@example.test');
   expect(await getShippingQuoteNotificationStatus(f.db as any,'shop','invoice')).toMatchObject({state:'accepted',channel:'email'});
  });
+ it('does not fall back to email if the hold ends during WhatsApp approval lookup', async () => {
+  const f = await fixture(true);
+  f.db.exec(`UPDATE accounts SET slug='teajia-bali' WHERE id='shop';
+   UPDATE inquiries SET source='website';
+   DELETE FROM invoice_payments;
+   UPDATE invoices SET payment_status='unpaid',order_payment_deadline=datetime('now','+1 hour');
+   DELETE FROM shipping_whatsapp_approval;`);
+  f.fetcher.mockImplementationOnce(async () => {
+   f.db.exec("UPDATE invoices SET order_payment_deadline=datetime('now','-1 second')");
+   return new Response(null, { status: 403 });
+  });
+  expect(await f.process()).toMatchObject({ suppressed: 1, accepted: 0 });
+  expect(f.fetcher).toHaveBeenCalledTimes(1);
+  expect(f.fetcher).toHaveBeenCalledWith(expect.stringContaining('/message_templates'), expect.anything());
+  expect(f.row()).toMatchObject({ state: 'suppressed', code: 'invoice_hold_expired', attempts: 0 });
+ });
  it('sends a real retry before ten older notices stuck waiting on setup or contact',async()=>{
   const f=await fixture();
   for(let i=0;i<10;i++)f.db.sqlite.prepare("INSERT INTO shipping_payment_notifications(id,account_id,invoice_id,quote_revision,quote_usd,state,code,created_at) VALUES(?,'shop','invoice',?,8,?,'whatsapp_setup_required','2020-01-01 00:00:00')").run('stuck-'+i,100+i,i%2?'config_required':'needs_contact');

@@ -24,6 +24,23 @@ export async function loadTrackingRequest<T>(load: () => Promise<T | null>): Pro
   } catch { return { status: 'unavailable' }; }
 }
 
+// Shared with the worker that prices each requested pack and names the invoice line.
+export function inquiryPacking(item: Record<string, any>): { packGrams: number; packs: number } | null {
+  const packGrams = item.packGrams ?? item.quantityGrams ?? item.qty;
+  const packs = item.packs ?? 1;
+  if (!Number.isInteger(packGrams) || packGrams <= 0 || packGrams > 9999
+    || !Number.isInteger(packs) || packs < 1 || packs > 99
+    || (item.quantityGrams != null && packGrams * packs !== item.quantityGrams)) return null;
+  return { packGrams, packs };
+}
+
+export function inquiryPackingLabel(item: Record<string, any>): string {
+  const packing = inquiryPacking(item);
+  if (!packing) return '';
+  const amount = item.category === 'ware' ? `${packing.packGrams} pcs` : `${packing.packGrams} g`;
+  return packing.packs > 1 ? `${packing.packs} × ${amount}` : amount;
+}
+
 export function trackingItemQuantity(item: { category?: string; quantityGrams?: number; packGrams?: number; packs?: number }): string {
   if (item.category !== 'tea') return `×${item.quantityGrams}`;
   const packs = Number(item.packs);
@@ -105,8 +122,31 @@ export function orderDisplayItems(inquiry: {
   } catch { return []; }
 }
 
-export function refundProgress(order: { status?: string; refund_required?: boolean | number; refunded_usd?: number } | null | undefined): string | null {
+// The invoice adds its pack to the name. Only drop the second copy of the
+// basket when every line, pack and amount still matches the saved request.
+export function matchesOrderRequest(
+  requested: ReturnType<typeof orderDisplayItems>,
+  agreed: ReturnType<typeof orderDisplayItems>,
+): boolean {
+  return requested.length === agreed.length && requested.every((item, index) => {
+    const sale = agreed[index];
+    const quantity = trackingItemQuantity(item);
+    const isTea = item.category === 'tea';
+    const suffix = inquiryPackingLabel(item);
+    return item.id === sale.id && item.quantityGrams === sale.quantityGrams &&
+      isTea === (sale.category === 'tea') && item.totalPrice === sale.totalPrice &&
+      ((suffix !== '' && sale.name === `${item.name} (${suffix})`) || (item.name === sale.name && quantity === trackingItemQuantity(sale)));
+  });
+}
+
+export function refundProgress(
+  order: { status?: string; refund_required?: boolean | number; refunded_usd?: number } | null | undefined,
+  journey?: { stage: string } | null,
+): string | null {
   if (order?.status !== 'Void') return null;
   if (order.refund_required) return Number(order.refunded_usd) > 0 ? 'Cancelled · refund in progress' : 'Cancelled · refund due';
-  return Number(order.refunded_usd) > 0 ? 'Cancelled · refunded' : 'Cancelled';
+  if (Number(order.refunded_usd) > 0) return 'Cancelled · refunded';
+  // The buyer's closed stage already names the cancellation. Staff and old
+  // receipts without a journey still need a visible status.
+  return journey?.stage === 'closed' ? null : 'Cancelled';
 }

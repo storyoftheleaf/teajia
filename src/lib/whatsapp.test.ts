@@ -16,6 +16,12 @@ describe('personal order messages', () => {
     expect(message).not.toContain('25g × $8');
   });
 
+  it('uses the confirmed shipping and invoice total when discussing an accepted order', () => {
+    const message = buildOrderMessage({ ...order, invoiceNumber: 'TJB-00123', shipping: '$4' });
+    expect(message).toContain('Tea subtotal: $16\nShipping: $4\nInvoice total: $20');
+    expect(message).not.toContain('will be confirmed');
+  });
+
   it('carries the private status link only when supplied', () => {
     const trackingUrl = `https://teajia.com/order/${'q'.repeat(43)}`;
     expect(buildOrderMessage({ ...order, trackingUrl })).toContain(`Your private order link: ${trackingUrl}`);

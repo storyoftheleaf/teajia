@@ -1,3 +1,4 @@
+import { restoreLegacyShipping } from './helpers/legacyShipping';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
@@ -122,7 +123,7 @@ async function reviewedOrderForSplit() {
   body.items.push({ ...body.items[0], id: 'tea-second' }, { ...body.items[0], id: 'tea-third' });
   const id = (await create(db, body)).result.invoice_id as string;
   const acceptedAt = Date.now();
-  expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+  expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
   const lines = db.sqlite.prepare('SELECT id, product_id FROM invoice_line_items WHERE invoice_id=? ORDER BY product_id').all(id);
   const hold = () => db.sqlite.prepare('SELECT id, invoice_id, product_id, held_grams, expires_at FROM stock_holds ORDER BY product_id').all();
   const seq = () => db.sqlite.prepare("SELECT invoice_seq FROM accounts WHERE id='shop-a'").get()!;
@@ -160,14 +161,15 @@ describe('website order lifecycle', () => {
     expect(await readLine()).toEqual({ ...sold, public_store_slug: null });
   });
 
-  it.each(['Bali', 'US'])('takes tea payment before the %s shipping quote, then charges shipping without another stock deduction', async destination => {
+  it.each(['Bali', 'US'])('keeps tea-first payment for previously accepted %s orders, then charges shipping without another stock deduction', async destination => {
     const db = seed('migrations');
     const body = orderPayload('shop-a', 'later@example.test', destination === 'US' ? { delivery_country: 'US' } : {});
     const { result } = await create(db, body);
     const id = result.invoice_id;
     expect(result).toMatchObject({ shipping_quote_requested: true });
     expect(invoice(db, id)).toMatchObject({ shipping_cost_usd: 0, shipping_quote_status: 'requested' });
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
+    restoreLegacyShipping(db, id);
     const deadline = invoice(db, id).order_payment_deadline;
     expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14, method_label: 'Test transfer' })).status).toBe(201);
     const receipt = await (await buyerRequest(db, `/api/inquiries/${body.tracking_token}`)).json() as any;
@@ -182,7 +184,11 @@ describe('website order lifecycle', () => {
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 6 }, 'PUT')).status).toBe(200);
     expect(invoice(db, id)).toMatchObject({ shipping_quote_status: 'confirmed', order_payment_deadline: deadline });
+    // A shipping balance on tea already taken from stock outlives its original hold.
+    db.sqlite.prepare("UPDATE invoices SET order_payment_deadline=datetime('now','-1 day') WHERE id=?").run(id);
     const balance = await (await buyerRequest(db, `/api/inquiries/${body.tracking_token}`)).json() as any;
+    expect(balance.order).not.toHaveProperty('order_payment_deadline');
+    expect(balance.payment).not.toHaveProperty('hold_expired');
     expect(balance.payment).toMatchObject({ paid_usd: 14, outstanding_usd: 6 });
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 6, request_id: 'later_shipping_test', method_label: 'Test transfer' })).status).toBe(201);
@@ -210,7 +216,8 @@ describe('website order lifecycle', () => {
 
   it('an explicit zero confirms free shipping after tea payment without treating unknown shipping as free', async () => {
     const db = seed('migrations'); const { result } = await create(db); const id = result.invoice_id;
-    await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+    await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT');
+    restoreLegacyShipping(db, id);
     await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14 });
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
@@ -220,7 +227,8 @@ describe('website order lifecycle', () => {
 
   it('ships a paid order whose stock is out even when it never left Draft', async () => {
     const db = seed('migrations'); const { result } = await create(db); const id = result.invoice_id;
-    await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+    await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT');
+    restoreLegacyShipping(db, id);
     await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14 });
     await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 0 }, 'PUT');
     expect(invoice(db, id).inventory_deducted).toBe(1);
@@ -325,9 +333,9 @@ describe('website order lifecycle', () => {
     expect(invoice(db, result.invoice_id)).toMatchObject({ status: 'Draft', shipping_cost_usd: 0, checkout_shipping_grams: null, shipping_quote_status: 'requested' });
     const replay = await publicOrder(db, body, undefined, { ...config, SHOP_US_SHIPPING_USD_PER_KG: '70' });
     expect(await replay.json()).toMatchObject({ invoice_id: result.invoice_id, shipping_quote_requested: true, idempotent: true });
-    expect((await admin(db, 'shop-a', `/api/invoices/${result.invoice_id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${result.invoice_id}`, { status: 'Pending' }, 'PUT')).status).toBe(409);
     const view = await (await buyerRequest(db, `/api/inquiries/${body.tracking_token}`)).json() as any;
-    expect(view.payment.total_usd).toBe(14); expect(view.order.shipping_quote_status).toBe('requested');
+    expect(view.payment).toBeNull(); expect(view.order.shipping_quote_status).toBe('requested');
   });
 
   it('keeps pickup in review when a bank transfer method is unavailable', async () => {
@@ -478,7 +486,7 @@ describe('website order lifecycle', () => {
     };
     const ids = await Promise.all([create75('first@example.test'), create75('second@example.test')]);
     const available = async () => (await admin(db, 'shop-a', '/api/stock/available?product_id=tea-a', undefined, 'GET')).json();
-    const accept = (id: string) => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+    const accept = (id: string) => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT');
     const holds = () => db.sqlite.prepare('SELECT id, invoice_id, held_grams, expires_at FROM stock_holds ORDER BY id').all();
     expect(await available()).toEqual({ stock_grams: 100, held_grams: 0, available_grams: 100 });
 
@@ -533,7 +541,7 @@ describe('website order lifecycle', () => {
       `);
       const id = (await create(db)).result.invoice_id as string;
       const reserve = () => admin(db, 'shop-a', '/api/rpc/reserve-stock', { invoice_id: id });
-      const accept = () => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+      const accept = () => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT');
       const hold = () => db.sqlite.prepare('SELECT product_id, held_grams, expires_at FROM stock_holds WHERE invoice_id=?').all(id);
       const edit = async (productId: string) => {
         if (action === 'legacy reserve') return reserve();
@@ -765,7 +773,7 @@ describe('website order lifecycle', () => {
     });
   });
 
-  it('accepts the tea total before a US shipping quote and keeps shipping separate', async () => {
+  it('requires the confirmed US quote before acceptance, including free delivery', async () => {
     const db = seed('migrations');
     const { result } = await create(db, orderPayload('shop-a', 'us@example.test', {
       us_shipping_postcode: '90012', delivery_address: '12 Synthetic Lane',
@@ -775,10 +783,10 @@ describe('website order lifecycle', () => {
     expect(result).not.toHaveProperty('shipping_checkout');
     const id = result.invoice_id;
     const pending = await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
-    expect(pending.status).toBe(200);
-    expect(invoice(db, id)).toMatchObject({ status: 'Pending', shipping_quote_status: 'requested' });
+    expect(pending.status).toBe(409);
+    expect(invoice(db, id)).toMatchObject({ status: 'Draft', shipping_quote_status: 'requested' });
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 6 }, 'PUT')).status).toBe(200);
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', expected_shipping_quote_revision: 1, expected_order_total_usd: result.total_estimate_usd + 6 }, 'PUT')).status).toBe(200);
     expect(invoice(db, id)).toMatchObject({ shipping_cost_usd: 6, shipping_quote_status: 'confirmed', fulfillment_method: 'us_shipping' });
     const { result: free } = await create(db, orderPayload('shop-a', 'free@example.test', { delivery_country: 'US' }));
     expect(free).toMatchObject({ shipping_quote_requested: true });
@@ -844,7 +852,7 @@ describe('website order lifecycle', () => {
     for (const body of [first, second]) body.items[0] = { ...body.items[0], quantityGrams: 75, packs: 3 };
     const firstId = (await create(db, first)).result.invoice_id;
     const secondId = (await create(db, second)).result.invoice_id;
-    const accept = (id: string) => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+    const accept = (id: string) => admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT');
     const available = async () => (await admin(db, 'shop-a', '/api/stock/available?product_id=tea-a', undefined, 'GET')).json();
     expect((await accept(firstId)).status).toBe(200);
     expect((await accept(secondId)).status).toBe(409);
@@ -954,7 +962,7 @@ describe('website order lifecycle', () => {
     const db = seed();
     const { result } = await create(db);
     const id = result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
     const part = await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 6, method_label: 'Cash' });
     expect(part.status).toBe(201);
@@ -1076,7 +1084,7 @@ describe('website order lifecycle', () => {
   it('unpaid cancellation releases holds, while paid cancellation preserves money and marks a refund', async () => {
     const db = seed();
     const unpaid = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${unpaid}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${unpaid}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM stock_holds WHERE invoice_id = ?').get(unpaid)).toEqual({ n: 1 });
     const declined = await admin(db, 'shop-a', '/api/rpc/cancel-invoice', { invoice_id: unpaid });
     expect(declined.status).toBe(200);
@@ -1087,7 +1095,7 @@ describe('website order lifecycle', () => {
     expect((await admin(db, 'shop-a', '/api/rpc/cancel-invoice', { invoice_id: unpaid })).status).toBe(200);
 
     const paidId = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${paidId}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${paidId}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     expect((await admin(db, 'shop-a', `/api/invoices/${paidId}/payments`, { amount_usd: 14, method_label: 'Cash' })).status).toBe(201);
     expect(stock(db)).toBe(950);
     const cancelled = await admin(db, 'shop-a', '/api/rpc/cancel-invoice', { invoice_id: paidId });
@@ -1102,7 +1110,7 @@ describe('website order lifecycle', () => {
   it('keeps confirmed payment when stock becomes unavailable and supports one safe stock retry', async () => {
     const db = seed();
     const id = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     db.sqlite.prepare('UPDATE products SET stock_grams = 10 WHERE id = ?').run('tea-a');
     const payment = await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14, method_label: 'Cash' });
     expect(payment.status).toBe(201);
@@ -1124,7 +1132,7 @@ describe('website order lifecycle', () => {
   it('settles a paid order whose stock was already taken out by hand, without taking it again', async () => {
     const db = seed();
     const id = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     // The seller counted the tea out by hand before the money came (Max, TJB-00008).
     db.sqlite.prepare('UPDATE products SET stock_grams = 10 WHERE id = ?').run('tea-a');
     expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14, method_label: 'Wise tag' })).status).toBe(201);
@@ -1196,7 +1204,7 @@ describe('website order lifecycle', () => {
   it('uses a manual payment request ID once across concurrent calls and a fresh request context', async () => {
     const db = seed();
     const id = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     const body = { amount_usd: 14, method_label: 'Cash', request_id: 'order-payment-once-001' };
     const responses = await Promise.all([
       admin(db, 'shop-a', `/api/invoices/${id}/payments`, body),
@@ -1220,7 +1228,7 @@ describe('website order lifecycle', () => {
   it('resumes paid stock deduction on the same payment request ID after a shortage', async () => {
     const db = seed();
     const id = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     db.sqlite.prepare('UPDATE products SET stock_grams = 10 WHERE id = ?').run('tea-a');
     const body = { amount_usd: 14, method_label: 'Cash', request_id: 'stock-recovery-payment-001' };
     const first = await admin(db, 'shop-a', `/api/invoices/${id}/payments`, body);
@@ -1250,7 +1258,7 @@ describe('website order lifecycle', () => {
     const db = seed();
     const { body, result } = await create(db);
     const id = result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     const claimed = await worker.fetch(new Request(`https://app.test/api/orders/${body.tracking_token}/payment-claim`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.211' },
       body: JSON.stringify({ amount: 14, currency: 'USD', method: 'Bank transfer' }),
@@ -1267,7 +1275,7 @@ describe('website order lifecycle', () => {
     })).status).toBe(409);
 
     const racingId = (await create(db)).result.invoice_id;
-    expect((await admin(db, 'shop-a', `/api/invoices/${racingId}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    expect((await admin(db, 'shop-a', `/api/invoices/${racingId}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
     const [payment, cancellation] = await Promise.all([
       admin(db, 'shop-a', `/api/invoices/${racingId}/payments`, {
         amount_usd: 14, method_label: 'Cash', request_id: 'racing-payment-001',

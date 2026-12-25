@@ -32,7 +32,7 @@ import { SendActions } from './SendSheet';
 import { SendNextMove } from './SendNextMove';
 import { SentLinks } from './SentLinks';
 import { canRemove, copiesOf, earlierViews, keyOf, sentDay } from './sendStates';
-import { canShip, canShipNoChargeOrder, orderOwed, orderPlace, orderTotal, orderWords, sendFromOrder, type OrderPlace } from './orderRows';
+import { canShip, canShipNoChargeOrder, isQuoteDraft, orderOwed, orderPlace, orderTotal, orderWords, quoteAcceptance, sendFromOrder, type OrderPlace } from './orderRows';
 import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { CapsTabs } from '../../components/shared/CapsTabs';
@@ -105,7 +105,7 @@ function stockLabel(order: Pick<DbOrder, 'inventory_deducted' | 'status' | 'stoc
 }
 
 function notificationLabel(order: DbOrder): string | null {
-  if (!order.source_inquiry_id) return null;
+  if (!order.source_inquiry_id || isQuoteDraft(order)) return null;
   if (order.notification_purpose === 'owner_notification') return 'This order used the earlier owner-alert flow. No customer confirmation was requested.';
   switch (order.notification_status) {
     case 'config_required': return 'Automatic WhatsApp is not connected. The order is saved; contact the customer directly.';
@@ -380,8 +380,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     });
   };
 
-  const refreshEditedInvoice = async () => {
-    const id = editInvoice?.id;
+  const refreshEditedInvoice = async (id = editInvoice?.id) => {
     const result = await refetch();
     const updated = result.data?.find(order => order.id === id);
     if (updated && openingInvoice.current === id) await handleView(updated);
@@ -390,18 +389,39 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
   // Promote a Draft (e.g. created from a collection recipient's confirmed picks)
   // into a normal Pending order, so it can be edited and fulfilled.
   const acceptDraft = async (invoice: DbOrder, allowUnpriced = false) => {
+    const review = quoteAcceptance(invoice);
+    if (isQuoteDraft(invoice) && (!review || invoice.id !== shownId || invoice.id !== viewingInvoice?.id)) return;
     try {
-      await api.invoices.update(invoice.id, {
+      const result = await api.invoices.update(invoice.id, {
         status: 'Pending',
+        ...(review ? { expected_shipping_quote_revision: review.revision, expected_order_total_usd: review.total } : {}),
         ...(allowUnpriced ? { allow_unpriced_lines: true } : {}),
       });
-      setViewingInvoice((prev) => prev ? { ...prev, status: 'Pending' } : null);
+      setViewingInvoice((prev) => prev?.id === invoice.id ? { ...prev, status: 'Pending' } : prev);
       setConfirmState(null);
-      refetch();
+      void refetch();
+      if (review) {
+        void queryClient.invalidateQueries({ queryKey: ['invoices-pending-summary'] });
+        void queryClient.invalidateQueries({ queryKey: ['products'] });
+        showToast(result?.idempotent
+          ? `Order ${invoice.invoice_number} was already accepted. The original deadline still applies.`
+          : `Order ${invoice.invoice_number} accepted. Stock held for 24 hours.`, 'success');
+        return;
+      }
       showToast(Number(invoice.computed_total) + Number(invoice.shipping_cost_usd || 0) === 0
         ? `No-charge order ${invoice.invoice_number} accepted. Review stock before shipping.`
         : `Order ${invoice.invoice_number} accepted. Review payment before shipping.`, 'success');
     } catch (err: any) {
+      if (review && ['shipping_quote_changed', 'shipping_quote_required', 'invoice_edit_conflict', 'invoice_hold_expired'].includes(err?.data?.code)) {
+        setConfirmState(null);
+        if (err.data.code === 'invoice_edit_conflict') {
+          // A line edit can change the total without changing the quote revision.
+          await Promise.all([
+            refreshEditedInvoice(invoice.id),
+            queryClient.invalidateQueries({ queryKey: ['send-record', 'invoice', invoice.id] }),
+          ]);
+        } else await refreshViewedInvoice();
+      }
       // A line still at no price is a question, not a fault. Converting leaves
       // a retired tea at zero on purpose, so the operator is the one who knows
       // whether it is meant to be free.
@@ -575,12 +595,18 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
   const viewedSend = viewingInvoice && sendFromOrder(viewingInvoice, sendById.get(viewingInvoice.id));
   const unlinked = (viewingInvoice?.items ?? []).some(item => !item.product_id);
   const viewedWords = viewingInvoice ? orderWords(viewingInvoice, sendById.get(viewingInvoice.id) ?? null) : [];
+  const quoteDraft = viewingInvoice && isQuoteDraft(viewingInvoice);
 
-  const sheet = viewingInvoice && viewedSend ? (
+  const sheet = viewingInvoice && viewedSend && (!quoteDraft || viewingInvoice.id === shownId) ? (
     <Sheet
       label="Order details"
       kind="Invoice"
-      refText={viewingInvoice.invoice_number}
+      refText={
+        <span className="relative block pr-12 lg:pr-0">
+          <span className="[overflow-wrap:anywhere]">{viewingInvoice.invoice_number}</span>
+          <ActionWord className="absolute -right-4 top-1/2 min-w-tap -translate-y-1/2 justify-center lg:hidden" aria-label="Close" onClick={closeInvoice}><X size={18} /></ActionWord>
+        </span>
+      }
       refIsFigure
       title={viewingInvoice.customer_name || 'No name'}
       titleLink={{ title: 'Open their page', onClick: () => openCustomer(viewingInvoice) }}
@@ -592,7 +618,17 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         viewingInvoice.website_order_reference ? `Website order ${viewingInvoice.website_order_reference}` : null,
       ].filter(Boolean).map((word, index) => <React.Fragment key={index}>{index > 0 && <Dot />}{word}</React.Fragment>)}
     >
-      <ActionWord className="absolute right-2 top-1 lg:hidden" aria-label="Close" onClick={closeInvoice}><X size={18} /></ActionWord>
+      {quoteDraft && (
+        <SheetSection label="Shipping" trailing={viewingInvoice.computed_total != null && <Figure>Subtotal {usd(viewingInvoice.computed_total)}</Figure>}>
+          <OrderShipping key={viewingInvoice.id} order={viewingInvoice}
+            focusQuote={invoiceParam === viewingInvoice.id}
+            onChanged={async () => {
+              await refreshViewedInvoice(true);
+              void queryClient.invalidateQueries({ queryKey: ['invoices-pending-summary'] });
+            }}
+            onAccept={() => acceptDraft(viewingInvoice)} />
+        </SheetSection>
+      )}
 
       {notificationLabel(viewingInvoice) && <p role="status" className={`${NOTE} mt-2 text-ui-13`}>{notificationLabel(viewingInvoice)}</p>}
 
@@ -608,7 +644,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       )}
 
       {/* The teas, the money and what the person did, as the invoice itself reads. */}
-      <SendRecordPanel kind="invoice" id={viewingInvoice.id} shippingQuoteRevision={viewingInvoice.shipping_quote_revision} plain className="mt-6" />
+      <SendRecordPanel kind="invoice" id={viewingInvoice.id} shippingQuoteRevision={viewingInvoice.shipping_quote_revision} hideMoney={!!quoteDraft} plain className="mt-6" />
 
       {/* Notes */}
       {viewingInvoice.notes && (
@@ -638,7 +674,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       )}
 
       <div className="mt-6 border-t border-tea-border pt-2">
-        {viewingInvoice.status === 'Draft' && (
+        {!quoteDraft && viewingInvoice.status === 'Draft' && (
           <div className="flex flex-wrap items-center gap-2 py-1">
             <span className="mr-auto min-w-0 text-ui-13 text-tea-text-sec">Not accepted yet, so no stock is held</span>
             <Button size="sm" variant="secondary" icon={<Check size={15} />} onClick={() => acceptDraft(viewingInvoice)}>Accept &amp; Make Order</Button>
@@ -650,17 +686,17 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
             {shipButton(viewingInvoice, 'secondary')}
           </div>
         )}
-        {orderPlace(viewingInvoice) !== 'void' && orderTotal(viewingInvoice) > 0 && viewingInvoice.payment_status !== 'paid' && (
+        {!quoteDraft && orderPlace(viewingInvoice) !== 'void' && orderTotal(viewingInvoice) > 0 && viewingInvoice.payment_status !== 'paid' && (
           <div className="py-1"><SendNextMove key={viewedSend.id} send={viewedSend} /></div>
         )}
         {viewedSend.live
-          ? <SendActions send={viewedSend} onEdit={() => setEditInvoice(viewingInvoice)} onRemove={() => setRemoving(viewingInvoice.id)} />
+          ? <SendActions send={viewedSend} canShare={!quoteDraft} onEdit={() => setEditInvoice(viewingInvoice)} onRemove={() => setRemoving(viewingInvoice.id)} />
           : <div className="flex justify-end"><ActionWord onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete record</ActionWord></div>}
       </div>
 
       {/* Everything an order can still need, each put away under one word that says how it stands. */}
       <div className="mt-4 border-t border-tea-border" key={viewingInvoice.id}>
-        <SheetFold
+        {!quoteDraft && <SheetFold
           label="Payments"
           note={claimsOf(viewingInvoice) > 0 ? <Waits>Reported, check it</Waits> : paymentLabel(viewingInvoice)}
           startOpen={viewingInvoice.status === 'Void' && Boolean(viewingInvoice.refund_required)}
@@ -689,15 +725,15 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
               className="mt-3"
             />
           )}
-        </SheetFold>
-        <SheetFold
+        </SheetFold>}
+        {!quoteDraft && <SheetFold
           label="Shipping"
           note={viewingInvoice.shipping_quote_status === 'requested' ? <Waits>Quote needed</Waits>
             : viewingInvoice.tracking_number || (Number(viewingInvoice.shipping_cost_usd) > 0 ? usd(Number(viewingInvoice.shipping_cost_usd)) : viewingInvoice.shipping_destination || undefined)}
           startOpen={viewingInvoice.shipping_quote_status === 'requested' && viewingInvoice.status !== 'Void'}
         >
           <OrderShipping order={viewingInvoice} onChanged={() => refreshViewedInvoice(true)} />
-        </SheetFold>
+        </SheetFold>}
         <SheetFold label="Lines and stock" note={unlinked && viewingInvoice.status !== 'Void' ? <Waits>Not linked to stock</Waits> : stockLabel(viewingInvoice)}>
           <ul>
             {viewingInvoice.items?.map((item, i) => (
@@ -730,7 +766,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         </SheetFold>
         <SheetFold label="More">
           <div className="flex flex-wrap items-center gap-x-5">
-        {viewingInvoice.customer_whatsapp && viewingInvoice.status !== 'Void' && (
+        {!quoteDraft && viewingInvoice.customer_whatsapp && viewingInvoice.status !== 'Void' && (
           <ActionWord
             onClick={() => {
               const customerPhone = viewingInvoice.customer_whatsapp;
@@ -805,6 +841,8 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
 
   const row = (order: DbOrder) => {
     const isVoid = order.status === 'Void';
+    const needsReview = isQuoteDraft(order);
+    const savedQuote = quoteAcceptance(order);
     const claims = claimsOf(order);
     const isOpen = invoiceParam === order.id;
     const send = sendById.get(order.id) ?? null;
@@ -819,36 +857,41 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         caption={sentDay(order.created_at)}
         ground="Oolong"
         name={order.customer_name || 'No name'}
-        after={order.invoice_number}
+        after={order.notes ? (
+          <span className="inline-flex max-w-full items-center gap-1">
+            <span className="min-w-0">{order.invoice_number}</span>
+            <span title={order.notes} className="shrink-0"><StickyNote size={10} aria-label="Has a note" /></span>
+          </span>
+        ) : order.invoice_number}
         afterIsFigure
         wrapReference
-        noteOneLine
+        noteOneLine={!needsReview}
         note={<>
           {line.map((word, index) => <React.Fragment key={word}>{index > 0 && <Dot />}{word}</React.Fragment>)}
           {isCopy && <>{line.length > 0 && <Dot />}<Waits>Looks like a copy</Waits></>}
         </>}
         extra={(send && earlierViews(send)) || undefined}
-        figure={<Figure>{usd(orderTotal(order))}</Figure>}
-        state={isVoid ? <Settled dim>Void</Settled>
+        figure={<Figure>{usd(savedQuote?.total ?? orderTotal(order))}</Figure>}
+        state={needsReview ? <Waits>{savedQuote ? 'Total' : 'Subtotal'}</Waits>
+          : isVoid ? <Settled dim>Void</Settled>
           : claims > 0 ? <span title={claims === 1 ? 'The customer reported one payment. It is not confirmed yet.' : `The customer reported ${claims} payments. They are not confirmed yet.`}><Waits>Awaiting confirmation</Waits></span>
           : order.payment_status === 'paid' ? <Settled>Paid</Settled>
           : orderTotal(order) === 0 ? <Settled>No charge</Settled> : <Waits>{paymentLabel(order)}</Waits>}
-        press={canShip(order) || canShipNoChargeOrder(order) ? shipButton(order, 'quiet')
+        press={needsReview ? <Button size="sm" variant="quiet" onClick={() => {
+          if (!isOpen) setInvoiceParam(order.id);
+          else document.getElementById('shipping-quote')?.focus();
+        }}>{savedQuote ? 'Review' : 'Shipping'}</Button>
+          : canShip(order) || canShipNoChargeOrder(order) ? shipButton(order, 'quiet')
           : order.status === 'Draft' ? <Button size="sm" variant="quiet" icon={<Check size={15} />} onClick={() => acceptDraft(order)}>Accept</Button>
           : canMarkPaid ? <MarkPaidButton invoiceId={order.id} variant="quiet" /> : undefined}
         pressUnder
-        aside={(order.source_event_title || order.notes) ? (
-          <>
-            {order.source_event_title && (
-              <Button
-                variant="plain"
-                onClick={() => navigate(order.source_event_id ? `/admin/events/${encodeURIComponent(order.source_event_id)}` : `/admin/events?search=${encodeURIComponent(order.source_event_title ?? '')}`)}
-                className={`${MICRO} text-tea-text-sec hover:text-tea-gold-lt transition-colors`}
-                title={`Attributed to: ${order.source_event_title}`}
-              >{order.source_event_title}</Button>
-            )}
-            {order.notes && <span className="text-tea-text-dim" title={order.notes}><StickyNote size={10} aria-label="Has a note" /></span>}
-          </>
+        aside={order.source_event_title ? (
+          <Button
+            variant="plain"
+            onClick={() => navigate(order.source_event_id ? `/admin/events/${encodeURIComponent(order.source_event_id)}` : `/admin/events?search=${encodeURIComponent(order.source_event_title ?? '')}`)}
+            className={`${MICRO} text-tea-text-sec hover:text-tea-gold-lt transition-colors`}
+            title={`Attributed to: ${order.source_event_title}`}
+          >{order.source_event_title}</Button>
         ) : undefined}
         onToggle={() => toggleInvoice(order)}
         open={isOpen}

@@ -3,6 +3,7 @@ import { Pencil, Loader2, Plus, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useProducts } from '../hooks/useAdminData';
 import { OrderPayLink } from './OrderPayLink';
+import { isQuoteDraft, quoteAcceptance } from './orderRows';
 import { enteredNumber } from '../productUpdatePayload';
 import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 import { Modal } from '../../components/shared/Modal';
@@ -76,6 +77,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const picking = usePickStep('line_tea');
   const productById = useMemo(() => new Map<string, Product>(products.map(product => [product.id, product])), [products]);
   const status = String(invoice?.status ?? '');
+  const quoteDraft = !!invoice && isQuoteDraft(invoice);
   const itemsLocked = (status !== '' && !['Draft', 'Pending'].includes(status))
     || (invoice?.payment_status && invoice.payment_status !== 'unpaid') || !!invoice?.inventory_deducted;
 
@@ -88,7 +90,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
     setFetching(true);
     setCustomerName(invoice.customer_name || '');
     setInvoiceDate(dayOf(invoice.created_at));
-    setShippingCost(invoice.shipping_cost_usd == null ? '0' : String(invoice.shipping_cost_usd));
+    setShippingCost(quoteDraft ? '' : invoice.shipping_cost_usd == null ? '0' : String(invoice.shipping_cost_usd));
     setShippingDestination(invoice.shipping_destination || '');
     setTrackingNumber(invoice.tracking_number || '');
     setNotes(invoice.notes || '');
@@ -169,8 +171,9 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const discountValue = discount.trim() === '' ? 0 : enteredNumber(discount);
   const discountOk = discountValue !== null && discountValue >= 0 && discountValue < 100 && Math.round(discountValue * 10) / 10 === discountValue;
   const discountUsd = discountOk && discountValue ? Math.round(Math.round(subtotal * 100) * discountValue / 100) / 100 : 0;
-  const shippingValue = enteredNumber(shippingCost);
-  const total = subtotal - discountUsd + (shippingValue ?? 0);
+  // Only the Shipping form can confirm or revise a website draft's quote.
+  const shippingValue = quoteDraft ? quoteAcceptance(invoice)?.shipping ?? null : enteredNumber(shippingCost);
+  const total = shippingValue === null ? subtotal - discountUsd : subtotal - discountUsd + shippingValue;
   const blankLine = items.find(item => enteredNumber(item.quantity) === null || enteredNumber(item.price_at_sale) === null);
 
   const handleSave = async () => {
@@ -181,7 +184,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
       if (blankLine) { showToast(`Give ${blankLine.given_name || blankLine.product_name || blankLine.custom_name || 'each line'} an amount and a price`, 'error'); return; }
       if (!discountOk) { showToast('The discount is a percent from 0 to 99.9', 'error'); return; }
     }
-    if (shippingValue === null || shippingValue < 0) { showToast('Shipping is a number, 0 for none', 'error'); return; }
+    if (!quoteDraft && (shippingValue === null || shippingValue < 0)) { showToast('Shipping is a number, 0 for none', 'error'); return; }
     setLoading(true);
     try {
       const details: { customer_name?: string; notes?: string | null; invoice_date?: string } = {};
@@ -201,16 +204,16 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           // was not a catalogue product.
           ...(item.product_id ? {} : { custom_name: item.custom_name ?? undefined }),
         })),
-        shipping_cost_usd: shippingValue,
+        ...(!quoteDraft && shippingValue !== null ? { shipping_cost_usd: shippingValue } : {}),
         // The discount is written again from the new lines, so it always matches them.
         discount_percent: discountValue as number,
       });
       const shippingChanges: Record<string, unknown> = {};
-      if (itemsLocked && shippingValue !== Number(invoice.shipping_cost_usd ?? 0)) shippingChanges.shipping_cost_usd = shippingValue;
+      if (!quoteDraft && itemsLocked && shippingValue !== Number(invoice.shipping_cost_usd ?? 0)) shippingChanges.shipping_cost_usd = shippingValue;
       if ((shippingDestination.trim() || null) !== (invoice.shipping_destination || null)) shippingChanges.shipping_destination = shippingDestination.trim() || null;
       if ((trackingNumber.trim() || null) !== (invoice.tracking_number || null)) shippingChanges.tracking_number = trackingNumber.trim() || null;
       if (Object.keys(shippingChanges).length > 0) await api.invoices.update(invoice.id, shippingChanges);
-      showToast('Invoice saved. Its link shows the change.', 'success');
+      showToast(quoteDraft ? 'Draft updated. Review shipping in Orders.' : 'Invoice saved. Its link shows the change.', 'success');
       onSuccess();
       onClose();
     } catch (err: any) {
@@ -325,10 +328,10 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                   <label htmlFor="invoice-edit-discount" className="block label-caps text-tea-text-sec mb-1.5">Discount %</label>
                   <input id="invoice-edit-discount" type="number" inputMode="decimal" min={0} max={99.9} step={0.1} placeholder="0" value={discount} disabled={itemsLocked} onChange={e => setDiscount(e.target.value)} className={`${field} num`} />
                 </div>
-                <div>
+                {!quoteDraft && <div>
                   <label htmlFor="invoice-edit-shipping" className="block label-caps text-tea-text-sec mb-1.5">Shipping (USD)</label>
                   <input id="invoice-edit-shipping" type="number" inputMode="decimal" min={0} step={0.01} value={shippingCost} onChange={e => setShippingCost(e.target.value)} className={`${field} num`} />
-                </div>
+                </div>}
               </div>
 
               <div className="border-t border-tea-border pt-3 space-y-1 text-ui-14">
@@ -336,9 +339,9 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                 {(discountUsd > 0 || loadedDiscount > 0) && (
                   <div className="flex justify-between text-tea-text-sec"><span>Discount {discountOk ? discountValue : '?'}%</span><span className="num">-{money(discountUsd)}</span></div>
                 )}
-                {(shippingValue ?? 0) > 0 && <div className="flex justify-between text-tea-text-sec"><span>Shipping</span><span className="num">{money(shippingValue ?? 0)}</span></div>}
+                {shippingValue !== null && (shippingValue > 0 || quoteDraft) && <div className="flex justify-between text-tea-text-sec"><span>Shipping</span><span className="num">{money(shippingValue)}</span></div>}
                 <div className="flex justify-between items-center pt-1">
-                  <span className="label-caps text-tea-text-sec">Total</span>
+                  <span className="label-caps text-tea-text-sec">{shippingValue === null ? 'Before shipping' : 'Total'}</span>
                   <span className="text-ui-20 font-serif text-tea-text num">{money(total)}</span>
                 </div>
               </div>
@@ -365,11 +368,11 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                 </div>
               </div>
 
-              <OrderPayLink
+              {!quoteDraft && <OrderPayLink
                 payment={invoice?.payment}
                 invoiceNumber={invoice?.invoice_number}
                 layout="block"
-              />
+              />}
             </div>
           )}
         </div>
