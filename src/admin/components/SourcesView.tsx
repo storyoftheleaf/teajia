@@ -25,7 +25,7 @@ import { resolveTermLabel, flattenTastingNotes, LIQUOR_COLORS } from '../../data
 import { useLedgerStore, type LedgerTransaction, type LedgerLineItem } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { useSampleStore } from '../../samples/sampleStore';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import type { Currency } from '../types';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { Button } from '../../components/shared/Button';

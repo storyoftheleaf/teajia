@@ -1,14 +1,10 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims } from '../lib/api';
+import { api, getTokenClaims } from '../lib/api';
 import type { SavedCollectionRow } from '../types';
+import { subscribeToToken } from './useMayHost';
 
 export const MY_COLLECTIONS_KEY = ['my-collections'] as const;
-
-function subscribeToSession(onChange: () => void) {
-  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-}
 
 function getCollectionOwner() {
   return getTokenClaims()?.sub ?? null;
@@ -16,7 +12,7 @@ function getCollectionOwner() {
 
 /** Who the collection shelf belongs to: the signed-in person, or null for a guest. */
 export const useCollectionOwner = (): string | null =>
-  React.useSyncExternalStore(subscribeToSession, getCollectionOwner, () => null);
+  React.useSyncExternalStore(subscribeToToken, getCollectionOwner, () => null);
 
 /**
  * The one read of a person's collection shelf (made, saved and received),

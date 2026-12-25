@@ -35,15 +35,6 @@ export function vendorFacePhoto(vendor: VendorPhotoFields | null | undefined): s
   return vendor.face_photo || vendor.storefront_photo || vendor.business_card_photo || undefined;
 }
 
-/** Two-letter initials for a vendor with no photo at all. */
-export function vendorInitials(name: string | undefined): string {
-  if (!name) return '·';
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '·';
-  if (parts.length === 1) return Array.from(parts[0]).slice(0, 2).join('').toUpperCase();
-  return (Array.from(parts[0])[0] + Array.from(parts[parts.length - 1])[0]).toUpperCase();
-}
-
 /** One vendor as the face views need it. */
 export interface FaceVendor {
   id?: string;

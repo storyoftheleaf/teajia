@@ -19,7 +19,7 @@ import { TeaMessageModal } from './TeaMessageModal';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { ContactTagEditor } from './contactTags/ContactTagEditor';
 import { OrderPayRecipientLine } from './OrderPayLink';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import { THREADS, threadsFromStored } from '../../components/TeaDiscovery/threads';
 import { StatusPill } from './StatusPill';
 

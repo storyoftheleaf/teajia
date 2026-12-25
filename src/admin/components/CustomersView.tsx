@@ -13,7 +13,7 @@ import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../..
 import { Customer, CustomerTag, ContactType, ContactChannel, ContactEntry, ContactRelationshipKind, Product, Invoice } from '../types';
 import { useSampleStore } from '../../samples/sampleStore';
 import { SAMPLE_STATUS_CONFIG } from '../../samples/types';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import { ConfirmModal } from './ConfirmModal';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import { StockPickDialog } from './StockPickDialog';

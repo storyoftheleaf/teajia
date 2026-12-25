@@ -31,7 +31,7 @@ import { ArrowLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { api, type PurchaseOrder, type VendorProductSale } from '../../lib/api';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useRates } from '../hooks/useAdminData';
-import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
+import type { StatusPillVariant } from '../constants';
 import type { InventoryReceipt } from '../types';
 import { recordedCost, vendorEconomics, vendorPurchaseOrders, vendorReceipts, type PricedVendorProductRow } from './vendorProfileData';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
