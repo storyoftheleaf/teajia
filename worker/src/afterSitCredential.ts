@@ -1,4 +1,5 @@
 import { toHex } from './secretText';
+import { sha256Hex } from './inquiryDomain';
 
 export const afterSitCredentialFormat = /^[a-f0-9]{64}$/;
 
@@ -7,7 +8,7 @@ export function createAfterSitCredential() {
 }
 
 export async function hashAfterSitCredential(credential: string) {
-  return toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(credential))));
+  return sha256Hex(credential);
 }
 
 // Recheck this in each durable operation. Possession of this credential alone

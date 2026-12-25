@@ -14,7 +14,7 @@
  */
 import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
 import type { FamilyFilm } from '../../src/lib/familyContract';
-import { toHex } from './secretText';
+import { toHex, sameSecret } from './secretText';
 
 const MEDIA_PREFIX = 'https://media.teajia.co/';
 export const FAMILY_PHOTO_KEY_PREFIX = 'family-photos/';
@@ -52,10 +52,7 @@ async function validSignature(secret: string | undefined, key: string, params: U
   const sig = params.get('sig');
   if (!secret || !sig || !Number.isFinite(exp) || exp * 1000 < now) return false;
   const expected = await mac(secret, key, exp);
-  if (expected.length !== sig.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
-  return diff === 0;
+  return sameSecret(expected, sig);
 }
 
 /**

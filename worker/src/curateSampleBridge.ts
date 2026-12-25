@@ -1,4 +1,5 @@
 import { captureCurateSampleGuards, type CurateRecordedChange, type CurateGuard } from './curateMutations';
+import { sha256Hex } from './inquiryDomain';
 /** Statement builders: callers batch these with the originating Curate/sample write. */
 export type CompassSampleState = 'requested' | 'received' | 'tasted';
 const SAMPLE_STATES = new Set(['requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed']);
@@ -8,8 +9,7 @@ export function compassStateForSample(status: string): CompassSampleState {
   return status === 'requested' ? 'requested' : status === 'received' || status === 'untasted' ? 'received' : 'tasted';
 }
 async function stableId(kind: string, parts: string[]) {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(parts)));
-  return `${kind}-${Array.from(new Uint8Array(digest)).map(n => n.toString(16).padStart(2, '0')).join('')}`;
+  return `${kind}-${await sha256Hex(JSON.stringify(parts))}`;
 }
 /** Read real column defaults rather than assuming schema.sql matches the live
  * ledger (sample tea_key and set panel_account_ids have differed in the past). */

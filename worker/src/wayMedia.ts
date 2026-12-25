@@ -19,7 +19,7 @@
 
 import { sessionHasEnded, sitWayOpen } from '../../shared/sessionEnd';
 import { approvedSeatSourceSql } from './seatRequest';
-import { toHex } from './secretText';
+import { toHex, sameSecret } from './secretText';
 
 export const WAY_MEDIA_ORIGIN = 'https://media.teajia.co/';
 export const WAY_SIGNED_SECONDS = 60 * 60;
@@ -143,10 +143,7 @@ async function validSignature(secret: string | undefined, key: string, params: U
   const holder = params.get('for');
   if (!secret || !sig || !holder || !Number.isFinite(exp) || exp * 1000 < now) return null;
   const expected = await mac(secret, key, exp, holder);
-  if (expected.length !== sig.length) return null;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
-  return diff === 0 ? holder : null;
+  return sameSecret(expected, sig) ? holder : null;
 }
 
 export type WayMediaVerdict = 'not-step' | 'signed' | 'refused';

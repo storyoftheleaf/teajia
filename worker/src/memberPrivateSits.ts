@@ -1,5 +1,6 @@
 import { privateLinkJson } from './privateJson';
 import { toHex } from './secretText';
+import { sha256Hex } from './inquiryDomain';
 
 interface PrivateSitEnv {
   DB: D1Database;
@@ -46,11 +47,6 @@ function dateOnly(value: unknown): string | null {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(value);
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value ? value : null;
-}
-
-async function hashInvite(token: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-  return toHex(new Uint8Array(digest));
 }
 
 export function memberPrivateSitAccessPredicate(viewer: string) {
@@ -125,7 +121,7 @@ async function acceptInvite(request: Request, db: D1Database, userId: string): P
   const body = await readObject(request);
   const token = body?.token;
   if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return missingSit();
-  const hash = await hashInvite(token);
+  const hash = await sha256Hex(token);
   const now = Math.floor(Date.now() / 1000);
   await db.prepare(`
     UPDATE member_private_sit_invites AS invite SET accepted_by_user_id = ?1
@@ -151,7 +147,7 @@ async function changeInvite(request: Request, db: D1Database, sitId: string): Pr
     return privateLinkJson({ revoked: true });
   }
   const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
-  const hash = await hashInvite(token);
+  const hash = await sha256Hex(token);
   const expiresAt = now + 7 * 24 * 60 * 60;
   await db.batch([
     revoke,

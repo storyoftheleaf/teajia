@@ -1,5 +1,6 @@
 import entries from './wisdomWordingEntries.json';
 import packets from './wisdomWordingReview.json';
+import { sha256Hex } from './inquiryDomain';
 
 const repairLots = new Set(packets.filter(packet => packet.wasLive).map(packet => packet.id));
 
@@ -21,11 +22,6 @@ export function reviewedDescription<T>(productId: unknown, stored: T): T | strin
   return probe.description as T | string | null;
 }
 
-async function contentRevision(text: string) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
-}
-
 export async function serveWisdomWordingReview(request: Request, accessStatus: () => Promise<number>) {
   const headers = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers });
@@ -33,7 +29,7 @@ export async function serveWisdomWordingReview(request: Request, accessStatus: (
   if (status !== 200 || request.method === 'HEAD') return new Response(null, { status, headers });
   const rows = await Promise.all(packets.map(async ({ approvedRevision, ...packet }) => {
     const proposed = wording[packet.id] ?? null;
-    const revision = proposed === null ? null : await contentRevision(proposed);
+    const revision = proposed === null ? null : await sha256Hex(proposed);
     return { ...packet, proposed, revision, approved: revision === approvedRevision };
   }));
   return Response.json(rows, { headers });

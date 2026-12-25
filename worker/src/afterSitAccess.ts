@@ -18,6 +18,7 @@ import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
 import { journalTeasOf } from './sessionTasting';
 import { broughtTeasFor } from './gatheringPourers';
 import { sitDoors } from './sitDoors';
+import { toHex } from './secretText';
 
 type AfterSitEnv = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; FIRST_TABLE_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 type LinkInput = GuestBookPhotoInput & { credential?: unknown; note?: unknown; photo?: unknown; teaId?: unknown; publicRecap?: unknown };
@@ -40,7 +41,7 @@ type RecapTea = { id: string; name: string; path?: string | null; kept?: boolean
 /** A short random reference for a session's thank-you links. Never a guest's secret. */
 function newThanksRef() {
   const bytes = crypto.getRandomValues(new Uint8Array(9));
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return toHex(bytes);
 }
 
 export async function thanksRefFor(db: D1Database, eventId: string, accountId: string) {

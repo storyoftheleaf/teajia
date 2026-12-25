@@ -1,4 +1,5 @@
 import { moveClaimUsesWithBlocks } from './articleWisdomClaimUses';
+import { sha256Hex } from './inquiryDomain';
 export const WORDFORGE_DRAFT_MAX_BYTES = 256 * 1024;
 
 type JsonObject = Record<string, unknown>;
@@ -199,8 +200,7 @@ function canonicalJson(value: unknown): string {
 async function verifySourceHash(payload: TeajiaWordforgeDraftV1) {
   const { system, id, content_hash } = payload.source;
   const body = canonicalJson({ schema_version: payload.schema_version, source: { system, id }, article: payload.article });
-  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body)));
-  const digest = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  const digest = await sha256Hex(body);
   if (digest !== content_hash) {
     throw new WordforgeDraftError('WordForge content hash does not match the article', 400, 'wordforge_content_hash_mismatch');
   }

@@ -136,7 +136,7 @@ import {
   assertInvoiceCustomerBelongsToAccount,
   releaseInvoiceLinkLease,
 } from './invoiceDomain';
-import { inquiryEmail, inquiryPhone } from './inquiryDomain';
+import { inquiryEmail, inquiryPhone, sha256Hex } from './inquiryDomain';
 import type {
   InvoiceLedgerTotals,
   InvoiceMoney,
@@ -290,11 +290,6 @@ function authenticationDependencyFailure(error: unknown): Response {
     id: null,
     error: { code, message, data: { reason: kind } },
   }, 503);
-}
-
-async function sha256Hex(input: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function b64decodeUtf8(b64: string): string {

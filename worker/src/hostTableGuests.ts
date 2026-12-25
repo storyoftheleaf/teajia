@@ -16,6 +16,7 @@ import { serveGuestBookReview } from './sessionGuestBook';
 import { reviewGuestBookPhotos } from './sessionGuestBookPhotos';
 import { isAreaRefusal, readTableArea } from './hostTableArea';
 import { tableInstant } from './hostTable';
+import { toHex } from './secretText';
 
 export type HostedTableDoor = 'request' | 'link' | 'open';
 
@@ -382,7 +383,7 @@ export async function addGuestWhoCame(db: D1Database, table: OwnHostedTable, inp
     return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
   }
   const id = crypto.randomUUID();
-  const token = [...crypto.getRandomValues(new Uint8Array(24))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const token = toHex(crypto.getRandomValues(new Uint8Array(24)));
   // INSERT OR IGNORE: a second tap with the same number lands on the unique
   // (event, number) and is told so, never a failure.
   const inserted = await db.prepare(

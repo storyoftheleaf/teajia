@@ -32,6 +32,7 @@ import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
 import { orderTeaKey } from '../../shared/orderAgain';
 import { readBuyerWords } from './buyerWords';
 import { isDiscountLine } from './invoiceDiscount';
+import { toHex } from './secretText';
 
 type Db = { DB: D1Database };
 type Row = Record<string, any>;
@@ -63,7 +64,7 @@ export async function visitorKey(request: Request, viewerUserId: string | null, 
   const agent = request.headers.get('User-Agent') || '';
   const bytes = new TextEncoder().encode(`${linkSalt}|${from}|${agent}`);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  return `a:${[...digest.slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('')}`;
+  return `a:${toHex(digest.slice(0, 8))}`;
 }
 
 /** The shop's own people on an account (bind the account id), whose looks and saves are never the person's. */

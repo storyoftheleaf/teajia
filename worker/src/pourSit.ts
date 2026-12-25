@@ -19,7 +19,7 @@
 // what the shelf holds and the row keeps both numbers.
 
 import { accountFreightDefaults, addPricingFields } from './productPricing';
-import { issueAfterSitLink } from './afterSitAccess';
+import { issueAfterSitLink, privateResponse } from './afterSitAccess';
 import { tableSlug } from './hostTable';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
@@ -95,13 +95,7 @@ export const POUR_GRAMS_MAX = 2000;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const newSitCode = () => toHex(crypto.getRandomValues(new Uint8Array(12)));
 
-function reply(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('Referrer-Policy', 'no-referrer');
-  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-  return response;
-}
+const reply = (value: unknown, status = 200) => privateResponse(Response.json(value, { status }));
 const refuse = (error: string, code: string, status = 400) => reply({ error, code }, status);
 const gone = () => refuse('This sit could not be found.', 'sit_not_found', 404);
 
