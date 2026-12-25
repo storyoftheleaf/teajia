@@ -18,6 +18,7 @@ import { hostTokensOpen } from '../lib/hostTokens';
 import { doorOf } from '../components/host/hostTableParts';
 import { ShareLinkRow } from '../components/shared/ShareLinkRow';
 import { HostWalk, walkDoors } from '../components/host/HostWalk';
+import { useHostTables } from '../components/host/useHostTables';
 import StoryEditorBar from './read/StoryEditorBar';
 import { StoryEditProvider } from './read/storyEdit';
 import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
@@ -25,7 +26,7 @@ import {
   TableCardEditor, TableCardSealed, WrittenLink, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
 import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
-import { dayWords, tableClock } from '../lib/tableWords';
+import { dayWords, tableClock, inviteWords } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { PageBack } from '../components/shared/PageBack';
@@ -68,10 +69,7 @@ function HostingAccess() {
     ...PART_QUERY,
   });
   const view = partView(hosting);
-  const tables = useQuery({
-    queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0,
-    enabled: signedIn && isSessionReady,
-  });
+  const tables = useHostTables(signedIn && isSessionReady);
   const list = tables.data?.tables;
   const [walk, setWalk] = useStepParam('walk');
 
@@ -82,7 +80,9 @@ function HostingAccess() {
   // Someone who has never set a table meets the walk first; its button, and any
   // address that names a step of this page, opens the card.
   const mayMake = view.state === 'ready' && isSessionReady && !view.data.stopped && !!view.data.doors?.length;
-  const readingTables = mayMake && (!search || !!walk) && tables.isPending;
+  // `isFetched`, not `isPending`: a failed list is asked for again by the card under
+  // it, which would read as pending, take the card away, and start over.
+  const readingTables = mayMake && (!search || !!walk) && !tables.isFetched;
   const walking = mayMake && !!list && (!!walk || (!search && list.length === 0));
 
   let content: ReactNode;
@@ -146,7 +146,7 @@ function HostingAccess() {
  */
 function HostFoot({ record, hasPersonalAccount, onWalk }: { record: boolean; hasPersonalAccount: boolean; onWalk?: () => void }) {
   const { user } = useAuth();
-  const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
+  const tables = useHostTables();
   const history = partView(tables, data => Array.isArray(data?.tables));
   const [, setCircleStep] = useStepParam('circle');
   const list = history.state === 'ready' ? history.data.tables : [];
@@ -219,7 +219,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   const queryClient = useQueryClient();
   const saving = useRef(false);
   const { user } = useAuth();
-  const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
+  const tables = useHostTables();
   const places = useQuery({
     queryKey: ['your-table', user?.email], queryFn: () => api.hosting.yourTable(), retry: false,
     enabled: yourTablePlaceOpen(),
@@ -387,7 +387,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
       {!waiting && (
         <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
           <WrittenLink url={link} label="Table link" />
-          <ShareLinkRow linkShown className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+          <ShareLinkRow linkShown className="mt-3" url={link} message={inviteWords(value.date)} />
         </div>
       )}
       {waiting && ask.status !== 'withdrawn' && (

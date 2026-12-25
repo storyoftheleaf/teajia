@@ -253,3 +253,16 @@ test('a host with a table opens on the card and finds the walk at the foot, each
   await page.goBack();
   await expect(page.getByTestId('make-table')).toBeVisible();
 });
+
+test('a tables list that fails leaves the card standing, not reading over and over', async ({ page }) => {
+  await mockSite(page);
+  let asked = 0;
+  await page.route('**/api/me/tables', route => { asked += 1; return route.fulfill({ status: 500, json: { error: 'down' } }); });
+  await page.goto(hostPath);
+  await expect(page.getByText('We could not open your hosted tables just now.')).toBeVisible();
+  await expect(page.getByTestId('make-table')).toBeVisible();
+  const settled = asked;
+  await page.waitForTimeout(1500);
+  expect(asked, 'no further reads once the page has settled').toBeLessThanOrEqual(settled + 1);
+  await expect(page.getByTestId('make-table')).toBeVisible();
+});

@@ -143,10 +143,10 @@
   --fs-band-body: clamp(15px, 1.25vw, 17px);    /* a band's words */
   --fs-band-action: clamp(42px, 5.6vw, 76px);   /* the closing action's title */
   --fs-band-row: 20px;                          /* a row title in a band list */
-  --fs-band-kicker: 12.5px;
+  --fs-band-kicker: 12.5px;                       /* spaced gold capitals */
   /* The walk for a new host (HostWalk): its opening title and its steps. */
   --fs-host-walk-title: clamp(44px, 4.8vw, 60px);
-  --fs-host-walk-step: clamp(34px, 3.4vw, 42px);                       /* spaced gold capitals */
+  --fs-host-walk-step: clamp(34px, 3.4vw, 42px);
   --ls-band-kicker: 0.24em;
   --lh-band-heading: 1.06;
   --lh-band-lede: 1.45;

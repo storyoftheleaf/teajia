@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import EditablePhoto from '../../pages/read/EditablePhoto';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import type { HostedTableSummary } from '../../lib/hostingApi';
-import { dayWords, tableClock } from '../../lib/tableWords';
+import { inviteWords, tableClock } from '../../lib/tableWords';
 import { sessionMoment } from '../../../shared/sessionEnd';
 import './hostWalk.css';
 
@@ -67,7 +67,7 @@ export function walkDoors(tables: HostedTableSummary[], now = Date.now()): Parti
   // At someone else's tea space the link opens only on the owner's yes.
   const sendable = next && (!next.space_ask || next.space_ask === 'yes') ? next : undefined;
   return {
-    ...(sendable && { link: buildWhatsAppUrl('', `Join my tea table on ${dayWords(tableClock(sendable.event_date, sendable.timezone).date)}. ${sendable.link}`) }),
+    ...(sendable && { link: buildWhatsAppUrl('', `${inviteWords(tableClock(sendable.event_date, sendable.timezone).date)} ${sendable.link}`) }),
     ...(next && { way: at(next, 'part=way') }),
     ...((next ?? ended) && { teas: at((next ?? ended)!, 'part=teas') }),
     ...(ended && { thanks: at(ended, 'part=came') }),
