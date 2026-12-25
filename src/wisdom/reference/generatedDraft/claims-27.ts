@@ -5,36 +5,226 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "luan-guapian:definition",
-    "pageId": "luan-guapian",
-    "sectionKey": "definition",
-    "label": "A green tea with no bud",
-    "axis": "type",
+    "claimId": "jinuo-mountain:land",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "land",
+    "label": "Above the rubber",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "guapian",
-        "gua",
-        "melon"
-      ],
       "origin_includes": [
-        "anhui"
+        "jinuo"
       ]
     },
     "terms": [
       {
-        "original": "瓜片",
-        "pinyin": "gua pian",
-        "gloss": "melon seed slice"
+        "original": "龙帕",
+        "pinyin": "Lóngpà",
+        "gloss": "Longpa village, Yanuo"
+      },
+      {
+        "original": "亚诺",
+        "pinyin": "Yànuò",
+        "gloss": "Yanuo"
       }
     ],
     "rev": 1,
-    "scope": "The tea as a type",
-    "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+    "scope": "Where the old trees are",
+    "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
     "sourceIds": [
-      "global-tea-hut-2017-03-p31",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the old trees are",
+        "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes and villages checked in the opened article",
+        "evidenceIds": [
+          "EVIDENCE-E0D5B0741F0D5BA2C7CD5762"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:orchids-why",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "orchids-why",
+    "label": "Why orchids grow on old tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      },
+      {
+        "original": "兰科",
+        "pinyin": "lánkē",
+        "gloss": "the orchid family"
+      }
+    ],
+    "rev": 1,
+    "scope": "A survey of three old tea gardens, Jinuo among them",
+    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+    "sourceIds": [
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A survey of three old tea gardens, Jinuo among them",
+        "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: New section: abstract opened, Jinuo is one of the three gardens; replaces the maize trial",
+        "evidenceIds": [
+          "EVIDENCE-EC6EDA29431BD1CF3F59E509",
+          "EVIDENCE-911EC7166DE690BE1FD68AD9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:people",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "people",
+    "label": "The Jino and their tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺族",
+        "pinyin": "Jīnuò zú",
+        "gloss": "the Jino people"
+      },
+      {
+        "original": "凉拌茶",
+        "pinyin": "liángbàn chá",
+        "gloss": "fresh tea leaf salad"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jino people and tea",
+    "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Jino people and tea",
+        "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every line checked in three opened articles",
+        "evidenceIds": [
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-7D4EC4BBB1F89DE76CFF467B",
+          "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mountain and its two names",
+        "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four opened articles agree on place and names",
+        "evidenceIds": [
+          "EVIDENCE-401B5D3E58159FD025637BEB",
+          "EVIDENCE-396B2E836B74DF69CB27EF84",
+          "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
       "guapian-germplasm-2025"
     ],
     "reviewState": "approved",
@@ -42,923 +232,722 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The tea as a type",
-        "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+        "scope": "Place of Jinzhai in Guapian production.",
+        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study and specialist article opened; Liu An split matches live pages",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
         "evidenceIds": [
-          "EVIDENCE-C638E577EE787CF8EB647F81",
-          "EVIDENCE-2E732F6A8BBE983C5F9BF24D"
+          "EVIDENCE-033575E16C44B371CCCE2E03",
+          "EVIDENCE-0C4C7493E66F54771B288604"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "luan-guapian:history",
-    "pageId": "luan-guapian",
-    "sectionKey": "history",
-    "label": "A name about a century old",
-    "axis": "type",
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "guapian",
-        "gua",
-        "melon"
-      ],
       "origin_includes": [
-        "anhui"
+        "jinzhai"
       ]
     },
-    "terms": [
-      {
-        "original": "瓜子片",
-        "pinyin": "gua zi pian",
-        "gloss": "seed pieces, the early name"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "History of the name and its origin stories",
-    "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
     "sourceIds": [
-      "wikipedia-luan-guapian-zh"
+      "guapian-germplasm-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "History of the name and its origin stories",
-        "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in full; first story corrected, it is a tea firm and sunflower seed shape",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
         "evidenceIds": [
-          "EVIDENCE-71CC280F96C968715733FD38",
-          "EVIDENCE-6B9A8E9797C5462965EE4517"
+          "EVIDENCE-BA35EF702D21599780B2AB7E",
+          "EVIDENCE-0847AF00654521AD50854E60",
+          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "luan-guapian:making",
-    "pageId": "luan-guapian",
+    "claimId": "jinzhai-county-lu-an:where-it-is",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "where-it-is",
+    "label": "The Dabie mountains corner of Anhui",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大别山",
+        "pinyin": "Dabie Shan",
+        "gloss": "the Dabie mountains"
+      },
+      {
+        "original": "天堂寨",
+        "pinyin": "Tiantangzhai",
+        "gloss": "the main peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+    "sourceIds": [
+      "wiki-jinzhai-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and terrain.",
+        "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, peak and reservoir read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-D8738DC6867D7BEA56404CBC",
+          "EVIDENCE-76C600757B2678BA4593635D",
+          "EVIDENCE-5D45DDC7B64BE99E7C4C1600"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ju-duo-zai:definition",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "definition",
+    "label": "What Ju Duo Zai is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "锯朵仔",
+        "pinyin": "ju duo zai",
+        "gloss": "little saw leaf"
+      },
+      {
+        "original": "杏仁香",
+        "pinyin": "xing ren xiang",
+        "gloss": "almond fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf trait and scent family.",
+    "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, leaf trait and scent family.",
+        "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places and the live almond page agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ju-duo-zai:dna-why",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen, and the study did not look at scent, so it cannot say where the almond comes from.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study.",
+        "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen, and the study did not look at scent, so it cannot say where the almond comes from.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 opened; same finding as live almond page",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-0D43687924C613D68073A2F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ju-duo-zai:naming",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "naming",
+    "label": "Named by the leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
+    "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
+        "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 opened, counts read there",
+        "evidenceIds": [
+          "EVIDENCE-AA96104C7F2DAA7AF43D4DA4",
+          "EVIDENCE-1B89AA98B606F4E89B8A58A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-island-hunan:river-goddesses-history",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "river-goddesses-history",
+    "label": "Named for two river goddesses",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湘妃",
+        "pinyin": "Xiang Fei",
+        "gloss": "consorts of the Xiang river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old names and legend.",
+    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old names and legend.",
+        "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend read in the island article and called one",
+        "evidenceIds": [
+          "EVIDENCE-0662559BB5A23D1097BE6D24",
+          "EVIDENCE-675689130EADB73BC49D4B5B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-island-hunan:where-it-is",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "where-it-is",
+    "label": "An island in Dongting Lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "jun shan yin zhen",
+        "gloss": "Junshan Silver Needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and size.",
+    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and size.",
+        "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Island facts opened; the tea agrees with the live Junshan Yinzhen page",
+        "evidenceIds": [
+          "EVIDENCE-498EDDCB2CAA45FED7F55504",
+          "EVIDENCE-B8729AA2C5AC2D2901CDFBD2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:definition",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "definition",
+    "label": "Buds from one island",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山",
+        "pinyin": "Junshan",
+        "gloss": "the island in Dongting Lake"
+      },
+      {
+        "original": "银针",
+        "pinyin": "yinzhen",
+        "gloss": "silver needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and name",
+        "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry says each part; agrees with the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-52AC5F971BD0E90050E29DAC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:making",
+    "pageId": "junshan-yinzhen",
     "sectionKey": "making",
-    "label": "Three fires, the last one fierce",
+    "label": "Wrapped twice in paper",
     "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
+      "type": "Yellow",
       "name_any": [
-        "guapian",
-        "gua",
-        "melon"
+        "junshan",
+        "yinzhen"
       ],
       "origin_includes": [
-        "anhui"
+        "hunan"
       ]
     },
     "terms": [
       {
-        "original": "拉老火",
-        "pinyin": "la lao huo",
-        "gloss": "the final strong fire"
-      }
-    ],
-    "rev": 1,
-    "scope": "The traditional method as followed for one study batch",
-    "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
-    "sourceIds": [
-      "guapian-roasting-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The traditional method as followed for one study batch",
-        "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All figures read in the sample preparation section",
-        "evidenceIds": [
-          "EVIDENCE-6CF97176C2D9106CF959039D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luan-guapian:picking",
-    "pageId": "luan-guapian",
-    "sectionKey": "picking",
-    "label": "Waiting for Grain Rain",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "guapian",
-        "gua",
-        "melon"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "谷雨",
-        "pinyin": "gu yu",
-        "gloss": "Grain Rain, the solar term from about 20 April"
-      }
-    ],
-    "rev": 1,
-    "scope": "Harvest time and picking standard",
-    "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p31",
-      "guapian-grain-rain-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Harvest time and picking standard",
-        "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Season and preference quoted from the 2024 study",
-        "evidenceIds": [
-          "EVIDENCE-2378BB10FAB51132E2386370",
-          "EVIDENCE-D46239754AA667063BE7DE82"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luan-guapian:roast-why",
-    "pageId": "luan-guapian",
-    "sectionKey": "roast-why",
-    "label": "What the fire changes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "guapian",
-        "gua",
-        "melon"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白霜",
-        "pinyin": "bai shuang",
-        "gloss": "white frost on the dry leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study batch followed through the three fires",
-    "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
-    "sourceIds": [
-      "guapian-roasting-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study batch followed through the three fires",
-        "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Results and abstract opened; origin of aromas worded as can form",
-        "evidenceIds": [
-          "EVIDENCE-FCFA257692ABD1A163DFEFB9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lugu:dong-ding-and-dalunshan",
-    "pageId": "lugu",
-    "sectionKey": "dong-ding-and-dalunshan",
-    "label": "Dong Ding and the higher gardens",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凍頂",
-        "pinyin": "Dòngdǐng",
-        "gloss": "Dong Ding; frozen peak"
+        "original": "初包",
+        "pinyin": "chu bao",
+        "gloss": "first wrapping"
       },
       {
-        "original": "大崙山",
-        "pinyin": "Dàlùnshān",
-        "gloss": "Dalunshan"
+        "original": "复包",
+        "pinyin": "fu bao",
+        "gloss": "second wrapping"
       }
     ],
     "rev": 1,
-    "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
-    "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
-    "sourceIds": [],
+    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
-        "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+        "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Added from the opened entry, which details each step; live yellow page only names the two boxings",
+        "evidenceIds": [
+          "EVIDENCE-AD5702C111A8471A707FF651"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lugu:history",
-    "pageId": "lugu",
-    "sectionKey": "history",
-    "label": "How tea came to Lugu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "林鳳池",
-        "pinyin": "Lín Fèngchí",
-        "gloss": "Lin Fengchi, the man credited with bringing the bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
-    "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
-        "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lugu:known-for",
-    "pageId": "lugu",
-    "sectionKey": "known-for",
-    "label": "Why people value Lugu tea",
+    "claimId": "junshan-yinzhen:notice",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
       "origin_includes": [
-        "lugu"
+        "hunan"
       ]
     },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂烏龍",
-        "pinyin": "Dòngdǐng wūlóng",
-        "gloss": "Dong Ding oolong"
-      }
+    "terms": [],
+    "rev": 1,
+    "scope": "Appearance in the glass",
+    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+    "sourceIds": [
+      "wiki-junshan-zh"
     ],
-    "rev": 2,
-    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
-    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-        "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-        "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
+        "scope": "Appearance in the glass",
+        "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
         "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each point is in the opened entry; matches the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-02C4692B0B4E5C25BC639E68"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lugu:on-a-label",
-    "pageId": "lugu",
-    "sectionKey": "on-a-label",
-    "label": "Lugu on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "junshan-yinzhen:picking",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "picking",
+    "label": "Nine reasons to leave a bud",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
       "origin_includes": [
-        "lugu"
+        "hunan"
       ]
     },
     "terms": [
       {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂",
-        "pinyin": "Dòngdǐng",
-        "gloss": "Dong Ding; frozen peak"
+        "original": "九不采",
+        "pinyin": "jiu bu cai",
+        "gloss": "the nine things not picked"
       }
     ],
     "rev": 1,
-    "scope": "What the word Lugu on a tea record does and does not establish",
-    "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the word Lugu on a tea record does and does not establish",
-        "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lugu:where-it-is",
-    "pageId": "lugu",
-    "sectionKey": "where-it-is",
-    "label": "Where Lugu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu; literally deer valley"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
-    "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
-        "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:land-and-river",
-    "pageId": "luxi",
-    "sectionKey": "land-and-river",
-    "label": "River, forest and tea ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Luxi village and its river valley",
-    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
+    "scope": "Picking standard",
+    "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
     "sourceIds": [
-      "global-tea-hut-2017-03-p15"
+      "wiki-junshan-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Luxi village and its river valley",
-        "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landscape and land use opened in the 2017 village account; riverside silt claim removed",
-        "evidenceIds": [
-          "EVIDENCE-CF07BE4FA89AD3EA4ADDDF54"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:lost-and-revived",
-    "pageId": "luxi",
-    "sectionKey": "lost-and-revived",
-    "label": "The lost decades and the return",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江南春",
-        "pinyin": "Jiang Nan Chun",
-        "gloss": "an An Cha works founded in 1992"
-      }
-    ],
-    "rev": 1,
-    "scope": "Revival of An Cha in Luxi",
-    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Revival of An Cha in Luxi",
-        "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates 1983, 1992 and 1997 opened",
-        "evidenceIds": [
-          "EVIDENCE-37E1C72A38F5909D67443A42",
-          "EVIDENCE-3F7AE4C2ED5D68E6AE11E66E",
-          "EVIDENCE-2E28BE862D56D3C3B045C846",
-          "EVIDENCE-785EBDC7EFE021B1E58DCA93"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:river-history",
-    "pageId": "luxi",
-    "sectionKey": "river-history",
-    "label": "A port on the way south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙义顺",
-        "pinyin": "Sun Yi Shun",
-        "gloss": "an old An Cha firm"
-      },
-      {
-        "original": "向阳春",
-        "pinyin": "Xiang Yang Chun",
-        "gloss": "an old An Cha firm"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi as a river trading place, Ming and Qing onward",
-    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi as a river trading place, Ming and Qing onward",
-        "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Goods, firm names and decline opened in the 2017 village account",
-        "evidenceIds": [
-          "EVIDENCE-9BC0D99BB19B3240A9368A70",
-          "EVIDENCE-E4A48352A42A8D23E3CAC66C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:river-why",
-    "pageId": "luxi",
-    "sectionKey": "river-why",
-    "label": "Why a village tea was known far away",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why the trade from Luxi faced south",
-    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why the trade from Luxi faced south",
-        "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Boats, docks, southern drinkers and the basket opened; basket as pattern corrected to basket as request",
-        "evidenceIds": [
-          "EVIDENCE-F8B951AA6859A3B12C9A70B1",
-          "EVIDENCE-CE51BABF0021EE89D3F99085",
-          "EVIDENCE-FB0F83D02D4B6FB04ECE4F1C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:tea-and-bushes",
-    "pageId": "luxi",
-    "sectionKey": "tea-and-bushes",
-    "label": "One bush, several teas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "槠叶种",
-        "pinyin": "zhu ye zhong",
-        "gloss": "the local Qimen tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea made in Luxi",
-    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea made in Luxi",
-        "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Bush, three teas and half year making opened in two articles",
-        "evidenceIds": [
-          "EVIDENCE-2A588CABC43CEEE21E07C90A",
-          "EVIDENCE-16D45652E71C2A00A53DFB2C",
-          "EVIDENCE-90A17C962803596571DC1A34"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:where-it-is",
-    "pageId": "luxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Luxi is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芦溪乡",
-        "pinyin": "Luxi xiang",
-        "gloss": "reed stream township"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "an cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi township, Qimen County",
-    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi township, Qimen County",
-        "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Villages, river and An Cha link each opened; direction taken from the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-3A803778A491862A1F50B74E",
-          "EVIDENCE-596E14410781C72E36BAC2CE",
-          "EVIDENCE-F31818931E26AB889301C1F8",
-          "EVIDENCE-4DC05E0740AFF22C687F1B23"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei-gushu-red:tea-name",
-    "pageId": "mahei-gushu-red",
-    "sectionKey": "tea-name",
-    "label": "Reading the tea’s name",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "mahei-gushu-red"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-        "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-D2D75741CFD44DE469A12F65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:village-road-and-harvest",
-    "pageId": "mahei",
-    "sectionKey": "village-road-and-harvest",
-    "label": "The road through Mahei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei",
-        "yiwu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The documented Mahei road and one grower’s 2024 field account.",
-    "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The documented Mahei road and one grower’s 2024 field account.",
-        "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-44151BAAF5BCA58F985D91EE",
-          "EVIDENCE-80742578E49E9441F6CC59CF",
-          "EVIDENCE-7D86F61C923CB5E76CC2CCD4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:returned",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "returned",
-    "label": "Why the tea is called “returned”",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Meaning of the trade name.",
-    "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "teajia-malaysian-returned"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the trade name.",
-        "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-25C675AC1B3373D804FFE518",
-          "EVIDENCE-3D052B7C680B4561B8BEB047"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:river-trade",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "river-trade",
-    "label": "The river route to Malaya",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The commercial route in the 1951 trade account.",
-    "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The commercial route in the 1951 trade account.",
-        "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-94FBED6771030379C4352AC1",
-          "EVIDENCE-374E11CAC771CEE17ACA52B9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:tea-came-back",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "tea-came-back",
-    "label": "How older tea found its way back",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
-    "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
-        "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-A3F7299E9399CE865CCF9A5D",
-          "EVIDENCE-3D052B7C680B4561B8BEB047"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:known-for",
-    "pageId": "mansong",
-    "sectionKey": "known-for",
-    "label": "Gentle, and much imitated",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character attributed to Mansong and the scarcity of old leaf",
-    "text": "Among pu'er drinkers Mansong stands for a gentle cup: sweet, fragrant, with little bitterness or astringency. That is close to the general character of Yibang's small leaf, which is liked for fragrance, a delicate liquor and a fresh lingering taste. Because old tree leaf is scarce and costly, the name is used very freely. A garden, a harvest and a maker say more than the name on a wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Character attributed to Mansong and the scarcity of old leaf",
-        "text": "Among pu'er drinkers Mansong stands for a gentle cup: sweet, fragrant, with little bitterness or astringency. That is close to the general character of Yibang's small leaf, which is liked for fragrance, a delicate liquor and a fresh lingering taste. Because old tree leaf is scarce and costly, the name is used very freely. A garden, a harvest and a maker say more than the name on a wrapper.",
+        "scope": "Picking standard",
+        "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang character cited; Mansong's in four of six places",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All nine and the figure read in the opened entry",
         "evidenceIds": [
-          "EVIDENCE-FC0F16308EDEC63232F177EF"
+          "EVIDENCE-ED70AF03BB02A58819B5965C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:tribute-history",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "tribute-history",
+    "label": "Tribute tips and downy tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gongjian",
+        "gloss": "tribute tips"
+      },
+      {
+        "original": "茸茶",
+        "pinyin": "rongcha",
+        "gloss": "downy tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing grading, earlier tribute claim, heritage listing",
+    "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing grading, earlier tribute claim, heritage listing",
+        "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry; Tang claim told as tradition with the same caution as the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-A7AE179A354D71EFF70D7F12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:yellow-why",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "yellow-why",
+    "label": "Where the green goes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Color chemistry of sealed yellowing, measured on Pingyang Huangtang",
+    "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share.",
+    "sourceIds": [
+      "pingyang-yellowing-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Color chemistry of sealed yellowing, measured on Pingyang Huangtang",
+        "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text opened, sections on pigments and mechanism; limits stated in the text",
+        "evidenceIds": [
+          "EVIDENCE-0B109461134864B6D69433D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kagoshima-prefecture:cultivars",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "cultivars",
+    "label": "Bushes chosen for the south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "abundant green"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars tied to Kagoshima by the sources",
+    "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars tied to Kagoshima by the sources",
+        "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-04BD201D190245B2E10B8217",
+          "EVIDENCE-9BC85E85FBBCE18BFA3041B9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kagoshima-prefecture:early-spring",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "early-spring",
+    "label": "An early spring",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新茶",
+        "pinyin": "shincha",
+        "gloss": "the new tea of spring"
+      }
+    ],
+    "rev": 1,
+    "scope": "Climate and harvest timing",
+    "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p13",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and harvest timing",
+        "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; 18.4 against 16.3 degrees",
+        "evidenceIds": [
+          "EVIDENCE-8107203531A1522EEB4E4FDE",
+          "EVIDENCE-AF54AE7BD12FA5823B1D99ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kagoshima-prefecture:where-it-is",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Kagoshima is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "shaded leaf dried flat, ground into matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kagoshima Prefecture",
+    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+    "sourceIds": [
+      "wikipedia-en-kagoshima-prefecture-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kagoshima Prefecture",
+        "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; 2024 and 2025 lead added from an opened entry",
+        "evidenceIds": [
+          "EVIDENCE-6AA17F998F212F8BC6889162",
+          "EVIDENCE-3103E46DF544A6C98C6F6773",
+          "EVIDENCE-CE097FBDA5886CCE0C8F1D27"
         ]
       }
     ],

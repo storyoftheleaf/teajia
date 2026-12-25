@@ -5,935 +5,975 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "zhenghe-da-bai:white-tea-why",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "white-tea-why",
-    "label": "Why its white tea runs darker",
-    "axis": "plant",
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
     "rev": 1,
-    "scope": "cultivar comparison in white tea, one study",
-    "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
     "sourceIds": [
-      "fujian-white-cultivars-2026"
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "cultivar comparison in white tea, one study",
-        "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open study read; mineral link is reported as the authors' suggestion",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
         "evidenceIds": [
-          "EVIDENCE-B18425928362AA0990C2BE4E",
-          "EVIDENCE-51BADF3DAC469E903FCEDAFE"
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:history",
-    "pageId": "zhenghe",
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "copies and reuse of the name",
+        "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Copies confirmed in the opened entry; reuse of the name in the article",
+        "evidenceIds": [
+          "EVIDENCE-5AFF157249E7095ED2861D60",
+          "EVIDENCE-B9ED84C4A941DFD11B8A813C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
+      }
+    ],
+    "rev": 1,
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the burden of tribute as described in a Ming memorial",
+        "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2D3826A7FC32A3C87D22DFD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the historical institution of tribute tea in China",
+        "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-7CE77D4DF6E0A0E35D895F45",
+          "EVIDENCE-B6EE514DCDC4BB168E9443FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:ming-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "ming-history",
+    "label": "The order to stop the cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the Ming decrees of 1375 and 1391",
+    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the Ming decrees of 1375 and 1391",
+        "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C92A6C310569C59313CAAAFC",
+          "EVIDENCE-D8DD87352A0FBD0D41E26D42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:on-a-label",
+    "pageId": "tribute-tea",
+    "sectionKey": "on-a-label",
+    "label": "What the word on a label means now",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word on modern labels",
+    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word on modern labels",
+        "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-95418E710F24D6F4977DEB3F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:puer-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "puer-history",
+    "label": "Pu'er on the road to Beijing",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yi Bang",
+        "gloss": "Yibang mountain"
+      },
+      {
+        "original": "曹当斋",
+        "pinyin": "Cao Dangzhai",
+        "gloss": "local official put in charge in 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+        "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4E6B492DC641C28472DAA603",
+          "EVIDENCE-73CB6CDEFD26BC610E2F30A2",
+          "EVIDENCE-C98F546F24B16B2D5EE5AD7F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:song-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "song-history",
+    "label": "The cakes of Beiyuan",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park, the Song imperial tea gardens"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+        "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-EC0F8D6F30194236F68C3BC5",
+          "EVIDENCE-40959DCD498F9B2592D8E106"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:ageing",
+    "pageId": "tuo-cha",
+    "sectionKey": "ageing",
+    "label": "How the dome ages",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compression and ageing of pressed pu'er.",
+    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Compression and ageing of pressed pu'er.",
+        "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened sources agree on slower ageing; the small-ages-fast point on the live sheng page is reconciled",
+        "evidenceIds": [
+          "EVIDENCE-AC21893F933DA8D06BBAE7CB",
+          "EVIDENCE-AF851E9425CB8F0FA28A3073",
+          "EVIDENCE-D31AC69F0D475F09FB9FCC1D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:definition",
+    "pageId": "tuo-cha",
+    "sectionKey": "definition",
+    "label": "What a tuo cha is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "nest-shaped tea"
+      },
+      {
+        "original": "小沱茶",
+        "pinyin": "xiao tuo cha",
+        "gloss": "mini tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shape, sizes and makers.",
+    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "liu-2019",
+      "luo-2025",
+      "wikipedia-compressed-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Shape, sizes and makers.",
+        "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All four sources opened; sizes match; class changed to any because Chongqing tuo is not pu'er",
+        "evidenceIds": [
+          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
+          "EVIDENCE-9A8E1B115C91709DDE224E47",
+          "EVIDENCE-E87E26A82789637CF7E8EF94",
+          "EVIDENCE-109075A8936A9FBEA78B77F1",
+          "EVIDENCE-E298AC2A2F28E6AE201C7CD2",
+          "EVIDENCE-E2248F7C67B5C901448A7B30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:drying-why",
+    "pageId": "tuo-cha",
+    "sectionKey": "drying-why",
+    "label": "Why the order of drying matters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of Chongqing raw tuo cha.",
+    "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
+    "sourceIds": [
+      "luo-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One study of Chongqing raw tuo cha.",
+        "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; numbers match; claims about the hollow and trapped moisture removed",
+        "evidenceIds": [
+          "EVIDENCE-A9C6C08FEFC3E8B83985B27F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:xiaguan-history",
+    "pageId": "tuo-cha",
+    "sectionKey": "xiaguan-history",
+    "label": "A Xiaguan shape",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "下关",
+        "pinyin": "Xiaguan",
+        "gloss": "the town in Dali"
+      },
+      {
+        "original": "永昌祥",
+        "pinyin": "Yongchangxiang",
+        "gloss": "the trading firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where and when the shape took its modern form.",
+    "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
+    "sourceIds": [
+      "wikipedia-puer",
+      "wikipedia-zh-tuocha",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where and when the shape took its modern form.",
+        "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Entries opened; 1902 told as the usual date so it agrees with the live Dali page",
+        "evidenceIds": [
+          "EVIDENCE-D68A471A4530361C144C0562",
+          "EVIDENCE-C81458CA2226D564172520CC",
+          "EVIDENCE-4132C1ED2A6543FE512ADDA9",
+          "EVIDENCE-E5E477DC1B36E001E3830EB8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "uji:history",
+    "pageId": "uji",
     "sectionKey": "history",
-    "label": "How Zhenghe's tea story is told",
+    "label": "How Uji became the true tea",
     "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "zhenghe"
+        "uji"
       ]
     },
     "terms": [
       {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
+        "original": "本茶",
+        "pinyin": "honcha",
+        "gloss": "true tea"
       }
     ],
-    "rev": 2,
-    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-    "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+    "rev": 1,
+    "scope": "Medieval history of Uji tea",
+    "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
     "sourceIds": [
-      "wikipedia-zh-zhenghe-2026"
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-en-uji-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-        "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-        "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+        "scope": "Medieval history of Uji tea",
+        "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
         "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; dates 1383, 1460 and 1500s confirmed",
         "evidenceIds": [
-          "EVIDENCE-8CF82DB21426ECA6AF01BDF0"
+          "EVIDENCE-4A7375F068650AE3FE295C41",
+          "EVIDENCE-C644AF97659F1547DA5FA4E2"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:known-for",
-    "pageId": "zhenghe",
-    "sectionKey": "known-for",
-    "label": "What Zhenghe is known for",
+    "claimId": "uji:shade-and-sencha",
+    "pageId": "uji",
+    "sectionKey": "shade-and-sencha",
+    "label": "Shade and the rolled leaf",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "zhenghe"
+        "uji"
       ]
     },
     "terms": [
       {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
+        "original": "覆下栽培",
+        "pinyin": "oishita saibai",
+        "gloss": "growing under a roof"
       },
       {
-        "original": "政和大白茶",
-        "pinyin": "Zhènghé Dàbáichá",
-        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "jade dew"
       }
     ],
     "rev": 1,
-    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
-    "sourceIds": [],
+    "scope": "Techniques originating in the Uji area",
+    "text": "Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
+    "sourceIds": [
+      "wikipedia-en-uji-tea-2026"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-        "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "Techniques originating in the Uji area",
+        "text": "Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-27FE528137F24644587FF331",
+          "EVIDENCE-B6766F582883DB24A4529D4E"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe:where-it-is",
-    "pageId": "zhenghe",
+    "claimId": "uji:shade-why",
+    "pageId": "uji",
+    "sectionKey": "shade-why",
+    "label": "Why shade sweetens the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "uji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "テアニン",
+        "pinyin": "teanin",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shading chemistry in tea generally",
+    "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Shading chemistry in tea generally",
+        "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 Molecules review opened; mechanism matches its matcha section",
+        "evidenceIds": [
+          "EVIDENCE-41E18B9FA6B7BD131A7E792A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "uji:where-it-is",
+    "pageId": "uji",
     "sectionKey": "where-it-is",
-    "label": "Where Zhenghe is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-    "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-        "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:zhenghe-and-fuding",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-and-fuding",
-    "label": "Zhenghe and Fuding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "福鼎",
-        "pinyin": "Fúdǐng",
-        "gloss": "Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-        "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:zhenghe-gongfu",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-gongfu",
-    "label": "Zhenghe Gongfu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和工夫",
-        "pinyin": "Zhènghé Gōngfū",
-        "gloss": "Zhenghe gongfu black tea"
-      },
-      {
-        "original": "闽红",
-        "pinyin": "Mǐnhóng",
-        "gloss": "Fujian black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-        "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:definition",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "definition",
-    "label": "What Zhengyan means",
+    "label": "Where Uji is",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "zhengyan"
+        "uji"
       ]
     },
     "terms": [
       {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      },
-      {
-        "original": "洲茶",
-        "pinyin": "zhōu chá",
-        "gloss": "river flat tea"
-      },
-      {
-        "original": "外山",
-        "pinyin": "wài shān",
-        "gloss": "outer mountain"
+        "original": "宇治茶",
+        "pinyin": "Uji-cha",
+        "gloss": "Uji tea"
       }
     ],
     "rev": 1,
-    "scope": "The meaning of the word",
-    "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
+    "scope": "The city and the Uji tea name",
+    "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "ye-rock-zones-2024"
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-zh-uji-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The meaning of the word",
-        "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2024 study opened; superlative about price replaced by the figure",
-        "evidenceIds": [
-          "EVIDENCE-E6A1B672577057AAFA145A70",
-          "EVIDENCE-208C7DB32E87F955B15EF264"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "pits-and-gullies",
-    "label": "Three pits and two streams",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      },
-      {
-        "original": "倒水坑",
-        "pinyin": "Dàoshuǐ Kēng",
-        "gloss": "pouring water ravine"
-      },
-      {
-        "original": "流香涧",
-        "pinyin": "Liúxiāng Jiàn",
-        "gloss": "flowing fragrance stream"
-      },
-      {
-        "original": "悟源涧",
-        "pinyin": "Wùyuán Jiàn",
-        "gloss": "awakening to the source stream"
-      },
-      {
-        "original": "竹窠",
-        "pinyin": "Zhú Kē",
-        "gloss": "bamboo hollow"
-      },
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named sites inside the core",
-    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The named sites inside the core",
-        "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut geography article opened for the list; matches the live Wuyi page",
-        "evidenceIds": [
-          "EVIDENCE-F0BD2813971DE29078BEA6F6",
-          "EVIDENCE-F40F8BA54036CC821E047C68"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:same-hand-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "same-hand-why",
-    "label": "The same maker, four places",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study of two cultivars across four areas",
-    "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study of two cultivars across four areas",
-        "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: one maker, order of areas and 680 compounds checked",
-        "evidenceIds": [
-          "EVIDENCE-E61D6DB65C1F1EA6B23BA4CE",
-          "EVIDENCE-98487BD272491308D522A212"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:soil-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "soil-why",
-    "label": "What the soil studies find",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil and leaf chemistry by zone",
-    "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
-    "sourceIds": [
-      "jia-rhizosphere-2025",
-      "lin-elements-2026",
-      "ye-rock-zones-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Soil and leaf chemistry by zone",
-        "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; the disagreement is real and told once; wrong title of the 2025 paper corrected",
-        "evidenceIds": [
-          "EVIDENCE-94C252C1FBAC5E13F8113DA7",
-          "EVIDENCE-42F2B769BBEE78BF2F0D2F5C",
-          "EVIDENCE-F37E4AE7ACF35B845CC52FF2",
-          "EVIDENCE-93B65EE7F27B4FA175857C7B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-ground",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-ground",
-    "label": "Cliffs, gravel and shade",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "坑",
-        "pinyin": "keng",
-        "gloss": "ravine"
-      },
-      {
-        "original": "涧",
-        "pinyin": "jian",
-        "gloss": "gully stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "Landform, soil, light and water of the core",
-    "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Landform, soil, light and water of the core",
-        "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles opened; wording kept to what they say",
-        "evidenceIds": [
-          "EVIDENCE-40D7823E50CBE7E65E343E3A",
-          "EVIDENCE-479604E9E7E4A4B4013D927C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-line",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-line",
-    "label": "Where the line runs",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the boundary is drawn",
-    "text": "The edge of the core has moved. About 2016, by Global Tea Hut's account, the local government redrew the line, so that everything inside the road around the park counts as zheng yan, including gardens that used to be sold as half rock. The park covers about 70 square kilometres, and the pits and streams are only a small part of it. Some gardens just outside the line give better tea than the poorer ones inside, among them those beside the busy visitor paths. The name of a ravine therefore tells you more than the word zheng yan does.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the boundary is drawn",
-        "text": "The edge of the core has moved. About 2016, by Global Tea Hut's account, the local government redrew the line, so that everything inside the road around the park counts as zheng yan, including gardens that used to be sold as half rock. The park covers about 70 square kilometres, and the pits and streams are only a small part of it. Some gardens just outside the line give better tea than the poorer ones inside, among them those beside the busy visitor paths. The name of a ravine therefore tells you more than the word zheng yan does.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both articles opened: three years before the September 2019 issue, seventy square kilometres",
-        "evidenceIds": [
-          "EVIDENCE-FA07A6FDDABAA1C3D36B898A",
-          "EVIDENCE-BA52A52F5EA7CD75E3839E8D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhi-lan-xiang:definition",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "definition",
-    "label": "A scent, not one bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name covers",
-    "text": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name covers",
-        "text": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Scholar of the mountain says the groups hold many subtypes; matches the rule that aroma is not ancestry",
-        "evidenceIds": [
-          "EVIDENCE-714B2DCC9AB172A4FBC64197"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhi-lan-xiang:notice",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the scent group, not of one lot",
-    "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the scent group, not of one lot",
-        "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree; worded to match the live Dancong page",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhi-lan-xiang:orchid-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "orchid-why",
-    "label": "What makes the orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compounds reported in Zhi Lan samples",
-    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "he-shaking-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Compounds reported in Zhi Lan samples",
-        "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2026 abstract opened on DOAJ; 2020 paper opened, ocimene found in both and nerolidol lowest",
-        "evidenceIds": [
-          "EVIDENCE-11CB2ECC86A73C2C910CC88F",
-          "EVIDENCE-72BB85318DD6F02FA9137FE8",
-          "EVIDENCE-0DEE7342A9ED3D61FE809649"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhi-lan-xiang:relatives-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA does and does not show",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast study of 30 Dancong kinds",
-    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chloroplast study of 30 Dancong kinds",
-        "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; pairs and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2",
-          "EVIDENCE-0FB43F356B08D35AB1F68F79"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhi-lan-xiang:strains",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "strains",
-    "label": "The strains behind it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "ji long kan",
-        "gloss": "chicken coop"
-      }
-    ],
-    "rev": 1,
-    "scope": "Strains that carry the scent",
-    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
-    "sourceIds": [
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Strains that carry the scent",
-        "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and groups matched; Zhu Ye removed, only search results placed it here",
-        "evidenceIds": [
-          "EVIDENCE-B06F278B9D1DA8419F7AE477",
-          "EVIDENCE-90E53BC7CBF38A1C1F4E721B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:definition",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "definition",
-    "label": "What Zhong Cha Pai means on a cake",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶牌",
-        "pinyin": "zhōngchápái",
-        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
-    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
-        "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:era",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "era",
-    "label": "Ask when it was made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶",
-        "pinyin": "zhōngchá",
-        "gloss": "China Tea; short name of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-        "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:reading-the-label",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "reading-the-label",
-    "label": "Look past the wrapper",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèifēi",
-        "gloss": "inner ticket pressed into a cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nèipiào",
-        "gloss": "insert paper inside the wrapper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-        "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:ripe-cakes",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "ripe-cakes",
-    "label": "Ripe tea under the mark",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea; the trade name for shou pu'er"
-      }
-    ],
-    "rev": 2,
-    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-    "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
+        "scope": "The city and the Uji tea name",
+        "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
         "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-158C45BC489ACEAC131108C0",
+          "EVIDENCE-7C7B0EE3359A7A1340440559"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ujihikari:definition",
+    "pageId": "ujihikari",
+    "sectionKey": "definition",
+    "label": "What Ujihikari is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ujihikari"
+    },
+    "terms": [
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, breeder, year, use",
+    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, breeder, year, use",
+        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ujihikari:plant",
+    "pageId": "ujihikari",
+    "sectionKey": "plant",
+    "label": "The leaf",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ujihikari"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf form, scent, hardiness",
+    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Leaf form, scent, hardiness",
+        "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "valle-del-cauca:bitaco",
+    "pageId": "valle-del-cauca",
+    "sectionKey": "bitaco",
+    "label": "Bitaco, tea beside a cloud forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "valle del cauca"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bitaco and its plantation",
+    "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
+    "sourceIds": [
+      "wikipedia-chicoral",
+      "wikipedia-la-cumbre"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bitaco and its plantation",
+        "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; plantation name left out",
+        "evidenceIds": [
+          "EVIDENCE-0B8F9C9ACEBA0AF4515764C2",
+          "EVIDENCE-E99B4F649C7080E42F2A09D6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "valle-del-cauca:mountain-setting",
+    "pageId": "valle-del-cauca",
+    "sectionKey": "mountain-setting",
+    "label": "Fog at the pass",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "valle del cauca"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Terrain around the plantation",
+    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
+    "sourceIds": [
+      "wikipedia-chicoral",
+      "wikipedia-la-cumbre"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Terrain around the plantation",
+        "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pass, fog and roads read in both articles",
+        "evidenceIds": [
+          "EVIDENCE-079874402050A7064DC0C9D6",
+          "EVIDENCE-7FA60CD1A924D993190C4448"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "valle-del-cauca:where-it-is",
+    "pageId": "valle-del-cauca",
+    "sectionKey": "where-it-is",
+    "label": "Where Valle del Cauca is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "valle del cauca"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The department's location and land",
+    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+    "sourceIds": [
+      "wikipedia-valle-del-cauca"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The department's location and land",
+        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
+        "evidenceIds": [
+          "EVIDENCE-F447D79F4CF50553C200C477"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:forest-and-cup",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "forest-and-cup",
+    "label": "Slow trees, small harvests",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Growing conditions and reported character",
+    "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growing conditions and reported character",
+        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
+        "evidenceIds": [
+          "EVIDENCE-1203ADE27D94F9BFD945422E",
+          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:forest-and-cup-why",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "forest-and-cup-why",
+    "label": "What forest changes in the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
+    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
+    "sourceIds": [
+      "forest-terrace-tea-sandu-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
+        "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; its own limits stated",
+        "evidenceIds": [
+          "EVIDENCE-38D0A41A5EAF97802FD8B6BC",
+          "EVIDENCE-B7FE05E3C9881E4E29867CB5",
+          "EVIDENCE-DC8C316D92EBD56878AAF720"
+        ]
       }
     ],
     "pageVisibility": "public"

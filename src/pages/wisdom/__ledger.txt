@@ -19,7 +19,7 @@ export const PLACES = [
   'doi-mae-salong doke dong-ding dongting-east-mountain dongting-mountains-suzhou dongting-west-mountain',
   'emei-mountain enshi ethiopia fu-an-city-fujian fuding fuding-fujian fujian fukuoka-prefecture georgia',
   'guangdong guangxi guizhou hadong hangzhou hangzhou-zhejiang hsinchu hsinchu-county hualien-county',
-  'huangshan huangshan-mountains hukou-township-anxi hunan huoshan india japan java jeju',
+  'huangshan huangshan-mountains huqiu-township-anxi hunan huoshan india japan java jeju',
   'jian-ou-city-fujian jinggu jingmai jinzhai-county-lu-an junshan junshan-island-hunan',
   'kagoshima-prefecture kandy kenya kunlu-mountain kunming kyoto-prefecture lam-dong-province li-shan',
   'lincang lincang-prefecture-yunnan lishan-nantou lu-an lu-an-city-anhui lugu lugu-township-nantou lushan',

@@ -5,838 +5,886 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "shan-lin-xi-nantou:history",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "history",
-    "label": "Loggers first",
+    "claimId": "muzha:visiting",
+    "pageId": "muzha",
+    "sectionKey": "visiting",
+    "label": "Visiting the tea hills",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
+    "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
+        "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha:where-it-is",
+    "pageId": "muzha",
+    "sectionKey": "where-it-is",
+    "label": "Where Muzha is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵",
+        "pinyin": "Mùzhà",
+        "gloss": "Muzha, a hill district of southeast Taipei"
+      },
+      {
+        "original": "貓空",
+        "pinyin": "Māokōng",
+        "gloss": "Maokong, the tea hillside in Muzha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
+    "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
+        "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:against-neighbours",
+    "pageId": "naka",
+    "sectionKey": "against-neighbours",
+    "label": "The fragrant one",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shan lin xi"
+        "naka"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "How the valley opened",
-    "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+    "scope": "Reputation of Naka tea.",
+    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
     "sourceIds": [
-      "gth-mountain-pass-2019",
-      "wiki-slx-zh"
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "How the valley opened",
-        "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+        "scope": "Reputation of Naka tea.",
+        "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and 1979 checked in the refetched entry",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in three Global Tea Hut articles.",
         "evidenceIds": [
-          "EVIDENCE-775887E8A185AD3EA61DA129",
-          "EVIDENCE-CA77A9A6CA6C47B2726BA27E"
+          "EVIDENCE-67746C330C01A4C5AD1FF734",
+          "EVIDENCE-C20C3132CADAF1101D8F7A32",
+          "EVIDENCE-C105779A3C091DD440D0DE38"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shan-lin-xi-nantou:land",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "land",
-    "label": "Afternoon fog",
+    "claimId": "naka:history",
+    "pageId": "naka",
+    "sectionKey": "history",
+    "label": "Bamboo tubes and tribute",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shan lin xi"
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhutong cha",
+        "gloss": "tea packed and dried in a bamboo tube"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tribute tradition and recent market history.",
+    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tradition and recent market history.",
+        "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Tribute told as told; the buying company is not named or mentioned.",
+        "evidenceIds": [
+          "EVIDENCE-0DAAA33795875C9624189924",
+          "EVIDENCE-A8B92BEC84426FE0305FB338",
+          "EVIDENCE-10BA6727F77A0685922914ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:mengsong-mountain",
+    "pageId": "naka",
+    "sectionKey": "mengsong-mountain",
+    "label": "Mengsong, and which Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Mengsong",
+        "gloss": "the Menghai township and its mountain"
+      },
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the smooth bamboo ridge, the high peak"
+      },
+      {
+        "original": "小勐宋",
+        "pinyin": "Xiao Mengsong",
+        "gloss": "Little Mengsong, in Jinghong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Mengsong mountain and the two places named Mengsong.",
+    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Mengsong mountain and the two places named Mengsong.",
+        "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Mengsongs confirmed in two sources; peak height from Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-BA4B0FB061D4CEBC059AF5E4",
+          "EVIDENCE-861FEBA1DF248385AC347560",
+          "EVIDENCE-15E8ADB4530F1CDE4484A1B4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:seed-why",
+    "pageId": "naka",
+    "sectionKey": "seed-why",
+    "label": "Why no two trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+        "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Figures checked in the abstract; agrees with the live Yunnan page.",
+        "evidenceIds": [
+          "EVIDENCE-0A414DB7AF07BD58463A227D",
+          "EVIDENCE-1D74390272AE91722281D8A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:trees",
+    "pageId": "naka",
+    "sectionKey": "trees",
+    "label": "Small leaves on rocky ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The tea trees of Naka.",
+    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tea trees of Naka.",
+        "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Larger leaved trees sentence removed: not supported.",
+        "evidenceIds": [
+          "EVIDENCE-E639CFF4711D154288DBD888",
+          "EVIDENCE-E20CF8807E91EED265B65BF3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:where-it-is",
+    "pageId": "naka",
+    "sectionKey": "where-it-is",
+    "label": "A Lahu village on Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "那卡",
+        "pinyin": "Naka",
+        "gloss": "a Chinese spelling of a Lahu name"
+      },
+      {
+        "original": "腊卡",
+        "pinyin": "Laka",
+        "gloss": "another spelling of the same village"
+      },
+      {
+        "original": "大曼吕",
+        "pinyin": "Da Manlü",
+        "gloss": "the village that administers Naka"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, name and soil of Naka.",
+    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location, name and soil of Naka.",
+        "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-49F9B78712A988968087D41A",
+          "EVIDENCE-5CC96798224776C3F04743B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nangang-district-taipei:coal-and-after",
+    "pageId": "nangang-district-taipei",
+    "sectionKey": "coal-and-after",
+    "label": "Coal took the gardens",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nangang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "包種",
+        "pinyin": "bao zhong",
+        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and survival of Nangang tea",
+    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Decline and survival of Nangang tea",
+        "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Decline, coal and brick read in the district article; striped leaf in the magazine",
+        "evidenceIds": [
+          "EVIDENCE-40EC3BBDF3BB7B069DE58836",
+          "EVIDENCE-9F694B77F058C930B7E70A4D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nangang-district-taipei:first-bushes",
+    "pageId": "nangang-district-taipei",
+    "sectionKey": "first-bushes",
+    "label": "Camphor camp to tea hills",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nangang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王水錦",
+        "pinyin": "wang shui jin",
+        "gloss": "Wang Shuijin"
+      },
+      {
+        "original": "魏靜時",
+        "pinyin": "wei jing shi",
+        "gloss": "Wei Jingshi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Arrival of tea planting in Nangang",
+    "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Arrival of tea planting in Nangang",
+        "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1885 and both names opened; later method about 1921 agrees with the live Baozhong page",
+        "evidenceIds": [
+          "EVIDENCE-83B6FBF1328C2A4396775239",
+          "EVIDENCE-FACE8138E71C69A6578F21D5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nangang-district-taipei:where-it-is",
+    "pageId": "nangang-district-taipei",
+    "sectionKey": "where-it-is",
+    "label": "Taipei's eastern hills",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nangang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坑",
+        "pinyin": "da keng",
+        "gloss": "Dakeng, the great ravine"
+      },
+      {
+        "original": "舊莊",
+        "pinyin": "jiu zhuang",
+        "gloss": "Jiuzhuang"
+      },
+      {
+        "original": "文山",
+        "pinyin": "wen shan",
+        "gloss": "Wenshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nangang District geography",
+    "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
+    "sourceIds": [
+      "wikipedia-zh-nangang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Nangang District geography",
+        "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain read in the district article",
+        "evidenceIds": [
+          "EVIDENCE-D13D56CBA52C776BC8BF1716"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:against-neighbours",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "against-neighbours",
+    "label": "The sweetness others measure by",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大曼吕",
+        "pinyin": "Da Manlü",
+        "gloss": "a village on Mengsong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Reputation of Nannuo against its neighbours.",
+    "text": "On neighbouring mountains Nannuo serves as a measure of sweetness. In Da Manlü, across on the Mengsong side, a local phrase places the village's tea close to Naka in fragrance and chasing Nannuo in sweetness. Against the force of Bulang, Nannuo is commonly described as softer, sweeter and more floral, though still with some real astringency.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reputation of Nannuo against its neighbours.",
+        "text": "On neighbouring mountains Nannuo serves as a measure of sweetness. In Da Manlü, across on the Mengsong side, a local phrase places the village's tea close to Naka in fragrance and chasing Nannuo in sweetness. Against the force of Bulang, Nannuo is commonly described as softer, sweeter and more floral, though still with some real astringency.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village phrase is verbatim in Global Tea Hut; the rest matches the live Menghai page.",
+        "evidenceIds": [
+          "EVIDENCE-C105779A3C091DD440D0DE38"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:elevation-why",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "elevation-why",
+    "label": "What height does on Nannuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two Nannuo villages at two heights, June 2014.",
+    "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
+    "sourceIds": [
+      "morimoto-nannuo-volatiles-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two Nannuo villages at two heights, June 2014.",
+        "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper; two samples only is now plain.",
+        "evidenceIds": [
+          "EVIDENCE-2E0D41C573382BC668E705FE",
+          "EVIDENCE-7B154A971F2847820CBA67C7",
+          "EVIDENCE-D305F3F6CECB723A42028D72"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:history",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "history",
+    "label": "A seed garden and a factory",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed movement, the 1930s factory and the old king tree.",
+    "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Seed movement, the 1930s factory and the old king tree.",
+        "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Seed story cited; factory and king tree agree across the note and the live tea king page.",
+        "evidenceIds": [
+          "EVIDENCE-5396CDEAB2DA404D1B680F06"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:old-gardens",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "old-gardens",
+    "label": "Old gardens on the slopes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The kind of gardens and trees on Nannuo.",
+    "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The kind of gardens and trees on Nannuo.",
+        "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Removed the claim that growers elsewhere say it; the description is the magazine own.",
+        "evidenceIds": [
+          "EVIDENCE-9227AD605E903EEEAF3881BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:people",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "people",
+    "label": "The Hani of Nannuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "僾尼",
+        "pinyin": "Aini",
+        "gloss": "a branch of the Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hani tea customs and recent change in Nannuo villages.",
+    "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p13"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hani tea customs and recent change in Nannuo villages.",
+        "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Customs and village change checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-7F196E63925C1B7BEB901C50"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nannuo-mountain:where-it-is",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Nannuo is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "格朗和",
+        "pinyin": "Gelanghe",
+        "gloss": "the Hani township the mountain sits in"
+      },
+      {
+        "original": "半坡",
+        "pinyin": "Banpo",
+        "gloss": "mid slope, the village of the old trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and named villages of Nannuo Mountain.",
+    "text": "Nannuo is a tea mountain in Gelanghe township, in the Hani country of Menghai County. It looks across the Liusha river to the Mengsong mountains. It is a whole mountain with many villages on it, so the name is wider than any one garden. Banpo is the village most often named, for its old cultivated trees.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and named villages of Nannuo Mountain.",
+        "text": "Nannuo is a tea mountain in Gelanghe township, in the Hani country of Menghai County. It looks across the Liusha river to the Mengsong mountains. It is a whole mountain with many villages on it, so the name is wider than any one garden. Banpo is the village most often named, for its old cultivated trees.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location checked in Global Tea Hut; village names agree across the note.",
+        "evidenceIds": [
+          "EVIDENCE-CDBEE00F1D41487697A7DCBC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nanqiao-ruigong-brick:malaysian-tea-fair",
+    "pageId": "nanqiao-ruigong-brick",
+    "sectionKey": "malaysian-tea-fair",
+    "label": "A brick on the Malaysian tea market",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "nanqiao-ruigong-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A 2008 Ruigong product shown at the 2022 fair.",
+    "text": "In the catalogue for a Malaysian tea fair in 2022, a dark rectangle of pressed tea sits among four cream wrappers printed in red. The exhibitor, Quanyuxuan, offered five Ruigong bricks together at stall 27. The caption identifies that particular offering as ripe tea from 2008, with 250 grams in each brick.",
+    "sourceIds": [
+      "dahonghua-ruigong-brick"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A 2008 Ruigong product shown at the 2022 fair.",
+        "text": "In the catalogue for a Malaysian tea fair in 2022, a dark rectangle of pressed tea sits among four cream wrappers printed in red. The exhibitor, Quanyuxuan, offered five Ruigong bricks together at stall 27. The caption identifies that particular offering as ripe tea from 2008, with 250 grams in each brick.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-0621572B10EDCD30C5521E55",
+          "EVIDENCE-12982E87A3E2D326852D474A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nanqiao-ruigong-brick:nanqiao-name",
+    "pageId": "nanqiao-ruigong-brick",
+    "sectionKey": "nanqiao-name",
+    "label": "Where the Nanqiao name comes from",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "nanqiao-ruigong-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The Nanqiao company and its trade.",
+    "text": "Nanqiao was once the name of the county around Mengzhe in southern Yunnan. Menghai County Nanqiao Tea Company, founded in February 2004, kept that old place name. The China Tea Marketing Association identifies Che Fo Nan as the company’s brand and records that it sold teas in Hong Kong, Taiwan and Southeast Asia.",
+    "sourceIds": [
+      "ctma-nanqiao-company"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Nanqiao company and its trade.",
+        "text": "Nanqiao was once the name of the county around Mengzhe in southern Yunnan. Menghai County Nanqiao Tea Company, founded in February 2004, kept that old place name. The China Tea Marketing Association identifies Che Fo Nan as the company’s brand and records that it sold teas in Hong Kong, Taiwan and Southeast Asia.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-6B4D99DDB582935C71194716",
+          "EVIDENCE-4C832477FC20B224F7F37626",
+          "EVIDENCE-5468B24272F8BE0E9BB775EB",
+          "EVIDENCE-2E575AC1E516A475D2D6C4ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nantou:altitude-bands",
+    "pageId": "nantou",
+    "sectionKey": "altitude-bands",
+    "label": "Low, middle and high Nantou",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nantou"
       ]
     },
     "terms": [
       {
         "original": "高山茶",
-        "pinyin": "gao shan cha",
+        "pinyin": "gāoshān chá",
         "gloss": "high mountain tea"
       }
     ],
     "rev": 1,
-    "scope": "Landform and weather",
-    "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
-    "sourceIds": [
-      "wiki-slx-zh",
-      "wiki-taiwan-tea-en"
-    ],
+    "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
+    "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Landform and weather",
-        "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fog, sandstone and the 1,000 metre line quoted",
-        "evidenceIds": [
-          "EVIDENCE-D1B654EBD80FB678CF00A1F2",
-          "EVIDENCE-9477C29AAE53B2E722292B01"
-        ]
+        "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
+        "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shan-lin-xi-nantou:tea",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "tea",
-    "label": "Qingxin at height",
+    "claimId": "nantou:lugu-dong-ding",
+    "pageId": "nantou",
+    "sectionKey": "lugu-dong-ding",
+    "label": "Lugu and Dong Ding",
     "axis": "place",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shan lin xi"
+        "nantou"
       ]
     },
     "terms": [
       {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivar and making style usual here",
-    "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "gth-mountain-pass-2019",
-      "gth-tw-history-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Cultivar and making style usual here",
-        "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles; the link to Dong Ding making quoted",
-        "evidenceIds": [
-          "EVIDENCE-27CD46CD567ECB0785F4E816",
-          "EVIDENCE-E42BFECFAAB8827468262289",
-          "EVIDENCE-EA87FEDB903882605037D6F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:chen-1992-tasting-history",
-    "pageId": "shen-xiang",
-    "sectionKey": "chen-1992-tasting-history",
-    "label": "A taster’s 1992 shou example",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
-    "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
-        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-6D272391AFD21C2783F726CF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:definition",
-    "pageId": "shen-xiang",
-    "sectionKey": "definition",
-    "label": "What ginseng aroma means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [
-      {
-        "original": "参香",
-        "pinyin": "shēn xiāng",
-        "gloss": "ginseng aroma"
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu; Dong Ding township"
       }
     ],
     "rev": 2,
-    "scope": "What ginseng aroma means on a tea",
-    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+    "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
+    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What ginseng aroma means on a tea",
-        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
+        "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "What ginseng aroma means on a tea",
-        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:infusions",
-    "pageId": "shen-xiang",
-    "sectionKey": "infusions",
-    "label": "Across the steeps",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Across the steeps",
-    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Across the steeps",
-        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
-          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:taste",
-    "pageId": "shen-xiang",
-    "sectionKey": "taste",
-    "label": "In the cup",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "In the cup",
-    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "In the cup",
-        "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-D75CD715E4EF55C5AF85829E",
-          "EVIDENCE-D6C9A29779D98B88632E90D2",
-          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:where",
-    "pageId": "shen-xiang",
-    "sectionKey": "where",
-    "label": "Where you meet it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Where you meet it",
-    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where you meet it",
-        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Where you meet it",
-        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:where-history",
-    "pageId": "shen-xiang",
-    "sectionKey": "where-history",
-    "label": "Hong Kong's ginseng teas",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong's ginseng teas",
-    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hong Kong's ginseng teas",
-        "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-6D272391AFD21C2783F726CF",
-          "EVIDENCE-87B34ADDB34568CB04DCDEDE",
-          "EVIDENCE-2EF24952B7D7977B16590579"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:where-why",
-    "pageId": "shen-xiang",
-    "sectionKey": "where-why",
-    "label": "How the scent of raw pu'er changes with age",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What the years do to the scent",
-    "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-    "sourceIds": [
-      "raw-puer-storage-volatiles-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the years do to the scent",
-        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": [
-          "EVIDENCE-27792F0886D3A1618D7BDB52",
-          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What the years do to the scent",
-        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-27792F0886D3A1618D7BDB52",
-          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:age-young",
-    "pageId": "sheng",
-    "sectionKey": "age-young",
-    "label": "Young raw pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er under about three to five years",
-    "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er under about three to five years",
-        "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing",
-    "pageId": "sheng",
-    "sectionKey": "ageing",
-    "label": "Raw pu’er with age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er past its first years",
-    "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er past its first years",
-        "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing-tcm",
-    "pageId": "sheng",
-    "sectionKey": "ageing-tcm",
-    "label": "Cold when young, warm when old",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "From cold to warm",
-    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:aging",
-    "pageId": "sheng",
-    "sectionKey": "aging",
-    "label": "Change through storage",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-    "sourceIds": [
-      "marshaln-young-puer-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-E31C7DFEB22516770374C078"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing",
-    "pageId": "sheng",
-    "sectionKey": "brewing",
-    "label": "Brewing raw pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing-pressed",
-    "pageId": "sheng",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed cake",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:common-impressions",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "回甘",
-        "pinyin": "huí gān",
-        "gloss": "returning sweetness"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:common-impressions-mind",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions-mind",
-    "label": "Three mouths",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Three mouths",
-    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three mouths",
-        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-337B85578E607A076DBCB744"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history",
-    "pageId": "sheng",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history-modern",
-    "pageId": "sheng",
-    "sectionKey": "history-modern",
-    "label": "Collectors and mountains",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:identity",
-    "pageId": "sheng",
-    "sectionKey": "identity",
-    "label": "What sheng means",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-3BB473838666F92132E285E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:making",
-    "pageId": "sheng",
-    "sectionKey": "making",
-    "label": "How raw pu’er is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "kill-green"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-drying"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "máo chá",
-        "gloss": "rough tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+        "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
+        "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": []
@@ -845,107 +893,77 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "sheng:notice-aged",
-    "pageId": "sheng",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged raw pu’er",
-    "axis": "sensory_observation",
+    "claimId": "nantou:ren-ai-and-lishan",
+    "pageId": "nantou",
+    "sectionKey": "ren-ai-and-lishan",
+    "label": "Ren'ai Township and Lishan",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Sheng"
+      "origin_includes": [
+        "nantou"
+      ]
     },
     "terms": [
       {
-        "original": "樟香",
-        "pinyin": "zhāng xiāng",
-        "gloss": "camphor aroma"
+        "original": "仁愛",
+        "pinyin": "Rén'ài",
+        "gloss": "Ren'ai Township"
       }
     ],
     "rev": 1,
-    "scope": "Aged raw pu'er",
-    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
+    "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
+    "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Aged raw pu'er",
-        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
+        "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sheng:pressing",
-    "pageId": "sheng",
-    "sectionKey": "pressing",
-    "label": "Pressing",
-    "axis": "process",
+    "claimId": "nantou:shan-lin-xi",
+    "pageId": "nantou",
+    "sectionKey": "shan-lin-xi",
+    "label": "Shan Lin Xi",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Sheng"
+      "origin_includes": [
+        "nantou"
+      ]
     },
     "terms": [
       {
-        "original": "沱茶",
-        "pinyin": "tuó chá",
-        "gloss": "tuo"
+        "original": "杉林溪",
+        "pinyin": "Shānlínxī",
+        "gloss": "Shan Lin Xi"
       }
     ],
     "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
+    "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
+    "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
+        "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:processing",
-    "pageId": "sheng",
-    "sectionKey": "processing",
-    "label": "From maocha to finished tea",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-6761D903E45891EFCB26F71D"
-        ]
       }
     ],
     "pageVisibility": "public"

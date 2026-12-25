@@ -5,976 +5,965 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "mansong:small-leaf",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf",
-    "label": "The small leaf",
-    "axis": "place",
+    "claimId": "kanayamidori:chloroplast-why",
+    "pageId": "kanayamidori",
+    "sectionKey": "chloroplast-why",
+    "label": "A test of which parent gives what",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
+      "cultivar": "kanayamidori"
     },
     "terms": [
       {
-        "original": "小叶种",
-        "pinyin": "xiaoye zhong",
-        "gloss": "small leaf type"
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
       }
     ],
     "rev": 1,
-    "scope": "Leaf forms on Yibang including Mansong",
-    "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
+    "scope": "Maternal inheritance of chloroplast DNA",
+    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p31"
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Leaf forms on Yibang including Mansong",
-        "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
+        "scope": "Maternal inheritance of chloroplast DNA",
+        "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mixed forms and crossing cited",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read: six cultivars, 61 progeny; seven maternities in the 2021 text",
         "evidenceIds": [
-          "EVIDENCE-11FAB2C29A3C0C4A10B59B96"
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-D2FE9FA1421C19B6D2388C55"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mansong:small-leaf-why",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf-why",
-    "label": "Why a small leaf stays, and why it drifts",
-    "axis": "place",
+    "claimId": "kanayamidori:definition",
+    "pageId": "kanayamidori",
+    "sectionKey": "definition",
+    "label": "What Kanayamidori is",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-    "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-    "sourceIds": [
-      "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-        "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened; limit stated in the text",
-        "evidenceIds": [
-          "EVIDENCE-1AB10C8E2526273419FCDE8E",
-          "EVIDENCE-AE2535F861B396D0F73CCE6E",
-          "EVIDENCE-033730E331E270BABA2E2AD7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:tribute-history",
-    "pageId": "mansong",
-    "sectionKey": "tribute-history",
-    "label": "Tea for the court",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea history of Yibang and the claim for Mansong",
-    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea history of Yibang and the claim for Mansong",
-        "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang tribute and 1735 read in the sources; fires and war line cut",
-        "evidenceIds": [
-          "EVIDENCE-2B4EF46DC595770EB4ED4821",
-          "EVIDENCE-F2F69E0DB3041C2FF4D7CAE4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:where-it-is",
-    "pageId": "mansong",
-    "sectionKey": "where-it-is",
-    "label": "A village on Yibang",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
+      "cultivar": "kanayamidori"
     },
     "terms": [
       {
-        "original": "王子山",
-        "pinyin": "Wangzi Shan",
-        "gloss": "Prince Mountain"
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
       },
       {
-        "original": "背阴山",
-        "pinyin": "Beiyin Shan",
-        "gloss": "the shaded back mountain"
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
       }
     ],
     "rev": 1,
-    "scope": "Location and old tea ground of Mansong",
-    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
+    "scope": "Name, breeding, parents and season",
+    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, breeding, parents and season",
+        "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the study table; 1970 and cold resistance in the 1971 journal abstract",
+        "evidenceIds": [
+          "EVIDENCE-931E2B0721D188E937BEA9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:offspring",
+    "pageId": "kanayamidori",
+    "sectionKey": "offspring",
+    "label": "What it passed on",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "はるみどり",
+        "pinyin": "Harumidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Kanayamidori",
+    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Kanayamidori",
+        "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both biparental results named in the study text; Koshun cross also in its breeding abstract",
+        "evidenceIds": [
+          "EVIDENCE-85FF15FD617825F2FA63240D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:definition",
+    "pageId": "kang-brick",
+    "sectionKey": "definition",
+    "label": "What a Kang brick is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kang zhuan",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hong tai",
+        "gloss": "reddish stem, literally red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named brick within Sichuan border tea.",
+    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+    "sourceIds": [
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named brick within Sichuan border tea.",
+        "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three sources opened; leaf and stem balance agrees with the live Sichuan page and the standards table",
+        "evidenceIds": [
+          "EVIDENCE-BBF6B31F3A1D9FD22692228C",
+          "EVIDENCE-DE04DC045DF97EA931BACDD3",
+          "EVIDENCE-243683B0C2FF0D9A5FA53495"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:old-leaf-why",
+    "pageId": "kang-brick",
+    "sectionKey": "old-leaf-why",
+    "label": "What old leaf stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "边销茶",
+        "pinyin": "bianxiao cha",
+        "gloss": "border-sale tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
+    "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
+    "sourceIds": [
+      "cao-1998"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
+        "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; both numbers and the ratio are in it; health sentences removed",
+        "evidenceIds": [
+          "EVIDENCE-8EB842E5C11D882957C0899A",
+          "EVIDENCE-F7CA3EA2BEEC64506EFFB73B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:common-impressions",
+    "pageId": "keemun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Classic Keemun",
+    "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Location and old tea ground of Mansong",
-        "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
+        "scope": "Classic Keemun",
+        "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four of six places in the note; no opened source covers the village itself",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "manzhuan:gardens",
-    "pageId": "manzhuan",
-    "sectionKey": "gardens",
-    "label": "Manlin and the forest trees",
-    "axis": "place",
+    "claimId": "keemun:definition",
+    "pageId": "keemun",
+    "sectionKey": "definition",
+    "label": "What Keemun is",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Red",
       "origin_includes": [
-        "manzhuan"
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
       ]
     },
     "terms": [
       {
-        "original": "曼林",
-        "pinyin": "Mànlín",
-        "gloss": "Manlin village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old gardens of Manzhuan",
-    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old gardens of Manzhuan",
-        "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Picking figures checked; they belong to a village near Xiangming, now said so",
-        "evidenceIds": [
-          "EVIDENCE-7F129F04E049873E5A491B13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:history-history",
-    "pageId": "manzhuan",
-    "sectionKey": "history-history",
-    "label": "A rich mountain before the fires",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼庄",
-        "pinyin": "Mànzhuāng",
-        "gloss": "Manzhuang village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing trade and decline",
-    "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All dates checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:known-for",
-    "pageId": "manzhuan",
-    "sectionKey": "known-for",
-    "label": "What Manzhuan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General reputation, not any lot",
-    "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf description corrected to the source; both strength claims cited",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:tree-shape-why",
-    "pageId": "manzhuan",
-    "sectionKey": "tree-shape-why",
-    "label": "What a tree left to grow does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-    "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-    "sourceIds": [
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-        "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; tree age and pruning years corrected",
-        "evidenceIds": [
-          "EVIDENCE-D050A08BBC21F5383A77FAC6",
-          "EVIDENCE-4F39617B817D214CFF94ECF1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:where-it-is",
-    "pageId": "manzhuan",
-    "sectionKey": "where-it-is",
-    "label": "Where Manzhuan is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮砖",
-        "pinyin": "Mánzhuān",
-        "gloss": "Manzhuan"
+        "original": "祁门红茶",
+        "pinyin": "Qimen hongcha",
+        "gloss": "Qimen red tea"
       },
       {
-        "original": "彝族",
-        "pinyin": "Yí zú",
-        "gloss": "the Yi people"
+        "original": "工夫红茶",
+        "pinyin": "gongfu hongcha",
+        "gloss": "red tea made with skill and labour"
       }
     ],
     "rev": 1,
-    "scope": "Place, name and people",
-    "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
+    "scope": "The type and its names",
+    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
     "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p9"
+      "wiki-keemun-en"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Place, name and people",
-        "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles agree; legend told as legend",
+        "scope": "The type and its names",
+        "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Name cited; gongfu and congou also in Global Tea Hut",
         "evidenceIds": [
-          "EVIDENCE-101B8660F7E64E4AA42696C7",
-          "EVIDENCE-401B5D3E58159FD025637BEB",
-          "EVIDENCE-8BC6402D130E22462F1DFB88"
+          "EVIDENCE-3CCFD682CF187E02D39CFB27"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-jian:as-a-grade",
-    "pageId": "mao-jian",
-    "sectionKey": "as-a-grade",
-    "label": "As a rung on a grade ladder",
-    "axis": "grade",
+    "claimId": "keemun:history",
+    "pageId": "keemun",
+    "sectionKey": "history",
+    "label": "Who can claim its birth",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "mao-jian"
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
     },
     "terms": [
+      {
+        "original": "池州",
+        "pinyin": "Chizhou",
+        "gloss": "a neighbouring city of southern Anhui"
+      }
+    ],
+    "rev": 1,
+    "scope": "Founding dispute and export history",
+    "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "wiki-qihong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Founding dispute and export history",
+        "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dispute, tonnage and award read in the sources",
+        "evidenceIds": [
+          "EVIDENCE-E68C0CFC16B87B8621EDCA36",
+          "EVIDENCE-074C6A1535CAA15E42A3D9D9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:making",
+    "pageId": "keemun",
+    "sectionKey": "making",
+    "label": "Why it is called gongfu",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "精制",
+        "pinyin": "jingzhi",
+        "gloss": "refining, the sorting and finishing"
+      },
       {
         "original": "毛茶",
-        "pinyin": "mao cha",
-        "gloss": "rough tea"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "An Cha",
-        "gloss": "basket tea of Qimen"
+        "pinyin": "maocha",
+        "gloss": "rough tea before finishing"
       }
     ],
     "rev": 1,
-    "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-    "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
+    "scope": "Classic gongfu Keemun",
+    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19"
+      "global-tea-hut-2017-06-p3"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-        "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
+        "scope": "Classic gongfu Keemun",
+        "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Refinement as the difference is cited and was read",
         "evidenceIds": [
-          "EVIDENCE-43C287BF7AE9FFD329F62095",
-          "EVIDENCE-2904226CD8D59944D149853E",
-          "EVIDENCE-5D3A1AC5907CBBB555810D37"
+          "EVIDENCE-416D2CA50A4D5A6AC56D1F2C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-jian:definition",
-    "pageId": "mao-jian",
+    "claimId": "keemun:shapes",
+    "pageId": "keemun",
+    "sectionKey": "shapes",
+    "label": "Congou, Hao Ya and the newer shapes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毫芽",
+        "pinyin": "hao ya",
+        "gloss": "fine downy bud"
+      },
+      {
+        "original": "香螺",
+        "pinyin": "xiang luo",
+        "gloss": "fragrant snail"
+      },
+      {
+        "original": "金针",
+        "pinyin": "jin zhen",
+        "gloss": "golden needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Grades and styles sold as Keemun",
+    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Grades and styles sold as Keemun",
+        "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three newer types cited; grades also on the English page",
+        "evidenceIds": [
+          "EVIDENCE-1EE6C01B9D2616C6FDDF0A53"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:shapes-why",
+    "pageId": "keemun",
+    "sectionKey": "shapes-why",
+    "label": "Same leaf, different scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Four Keemun styles from one study",
+    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Four Keemun styles from one study",
+        "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text read; order of totals and beta ionone findings confirmed",
+        "evidenceIds": [
+          "EVIDENCE-0B8F63D18F9B1C2ABEEE82B9",
+          "EVIDENCE-8A8EF8D52DF166C90C0CB094",
+          "EVIDENCE-C0582F7FDB673B4A66F05CFE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kirari-31:definition",
+    "pageId": "kirari-31",
     "sectionKey": "definition",
-    "label": "Down and point",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "label": "What Kirari 31 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "mao-jian"
+      "cultivar": "kirari-31"
     },
     "terms": [
       {
-        "original": "毛尖",
-        "pinyin": "mao jian",
-        "gloss": "downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "the meaning of the word across tea types",
-    "text": "Mao jian is a name made of two plain words: mao, the fine down on a young shoot, and jian, a point or tip. It describes what the leaf looks like, small sharp shoots showing pale hair, more than where it grew or how it was made. It is most familiar on green teas, and the same words also name yellow teas, so read it together with the place or type beside it.",
-    "sourceIds": [
-      "wikipedia-en-maojian",
-      "wikipedia-zh-maojian"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the meaning of the word across tea types",
-        "text": "Mao jian is a name made of two plain words: mao, the fine down on a young shoot, and jian, a point or tip. It describes what the leaf looks like, small sharp shoots showing pale hair, more than where it grew or how it was made. It is most familiar on green teas, and the same words also name yellow teas, so read it together with the place or type beside it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C77AA8B57766EB5C95C77E4F",
-          "EVIDENCE-EAD4D3DD9223C7B9CF56D800"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:down-why",
-    "pageId": "mao-jian",
-    "sectionKey": "down-why",
-    "label": "What the down holds",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the chemistry of tea trichomes, measured in white and black tea",
-    "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-    "sourceIds": [
-      "trichome-black-2024",
-      "trichome-white-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the chemistry of tea trichomes, measured in white and black tea",
-        "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-FF57571E8F1DB26008DBEC4B",
-          "EVIDENCE-C781E3F7A6AB37A128163565"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:greens",
-    "pageId": "mao-jian",
-    "sectionKey": "greens",
-    "label": "Xinyang, Duyun and others",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "信阳毛尖",
-        "pinyin": "Xinyang mao jian",
-        "gloss": "Xinyang downy tips"
+        "original": "きらり31",
+        "pinyin": "Kirari 31",
+        "gloss": "cultivar name; kirari suggests a glint"
       },
       {
-        "original": "都匀毛尖",
-        "pinyin": "Duyun mao jian",
-        "gloss": "Duyun downy tips"
+        "original": "さきみどり",
+        "pinyin": "Sakimidori",
+        "gloss": "cultivar name"
       }
     ],
     "rev": 1,
-    "scope": "named teas that carry Mao Jian",
-    "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
+    "scope": "Breeding, season, use and weakness",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "named teas that carry Mao Jian",
-        "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
+        "scope": "Breeding, season, use and weakness",
+        "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-46E5ED67137C07207DC94649",
-          "EVIDENCE-27689FCB6F23CABFAFD395C7",
-          "EVIDENCE-9E48EB358FC9833EB15BCAC8"
-        ]
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Breeders 2015 abstract read in search, two specialist pages agree",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-jian:picking",
-    "pageId": "mao-jian",
-    "sectionKey": "picking",
-    "label": "What actually gets picked",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "picking standards of Xinyang and Duyun Maojian",
-    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "picking standards of Xinyang and Duyun Maojian",
-        "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B215D81B3BDACA1B7E2C52B3",
-          "EVIDENCE-689F63D15F11E2FAE355758F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:xinyang-history",
-    "pageId": "mao-jian",
-    "sectionKey": "xinyang-history",
-    "label": "When Xinyang took the name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the history of the name Xinyang Maojian",
-    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the history of the name Xinyang Maojian",
-        "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB70E77FAC1BA08506795324"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:aroma",
-    "pageId": "mao-xie",
-    "sectionKey": "aroma",
-    "label": "What it smells of",
+    "claimId": "kirari-31:family",
+    "pageId": "kirari-31",
+    "sectionKey": "family",
+    "label": "Three generations of southern breeding",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "kirari-31"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
     "rev": 1,
-    "scope": "Volatiles of one same-garden comparison",
-    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
+    "scope": "Pedigree of both parents",
+    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
     "sourceIds": [
-      "wang-anxi-six-2026"
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Volatiles of one same-garden comparison",
-        "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Clustering, alcohol figure and the two esters checked in the paper",
+        "scope": "Pedigree of both parents",
+        "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Saemidori cross, year and share quoted from the review; Sakimidori lines from the study table",
         "evidenceIds": [
-          "EVIDENCE-40244ACDFA92D4F5B7ED57B7",
-          "EVIDENCE-92594911294FDF05C95CD917",
-          "EVIDENCE-FD6A2218DEF6DE6D33B39803"
+          "EVIDENCE-4EC1FFED5BD2C865FB22F739",
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:definition",
-    "pageId": "mao-xie",
+    "claimId": "komakage:definition",
+    "pageId": "komakage",
     "sectionKey": "definition",
-    "label": "The hairy crab bush",
+    "label": "What Komakage is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "komakage"
     },
     "terms": [
       {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
+        "original": "こまかげ",
+        "pinyin": "Komakage",
+        "gloss": "cultivar name; can be read as horse shadow"
       },
       {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "the village named as its home"
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
       }
     ],
     "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "scope": "Origin, name and use",
+    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-maoxie-2026"
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, home, habit and standing",
-        "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Home, name and 1985 list opened; habit agreed in five places in the note",
+        "scope": "Origin, name and use",
+        "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
         "evidenceIds": [
-          "EVIDENCE-83221C69FF3A809D6A6650BC",
-          "EVIDENCE-40D29EF72E8CDA99E1261565"
+          "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:notice",
-    "pageId": "mao-xie",
+    "claimId": "komakage:kyoto-list-history",
+    "pageId": "komakage",
+    "sectionKey": "kyoto-list-history",
+    "label": "On the Kyoto list of 1954",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1954 recommended list and what followed",
+    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 1954 recommended list and what followed",
+        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "koshun:cherry-leaf",
+    "pageId": "koshun",
+    "sectionKey": "cherry-leaf",
+    "label": "A trace of cherry leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "koshun"
+    },
+    "terms": [
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "静7132",
+        "pinyin": "Shizu-7132",
+        "gloss": "trial number; the first character stands for Shizuoka"
+      }
+    ],
+    "rev": 1,
+    "scope": "Coumarin in Koshun",
+    "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Coumarin in Koshun",
+        "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; Koushun named and levels compared",
+        "evidenceIds": [
+          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "koshun:definition",
+    "pageId": "koshun",
+    "sectionKey": "definition",
+    "label": "What Koshun is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "koshun"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding, growth and use",
+    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding, growth and use",
+        "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1999 breeding abstract gives the 1970 cross, yield, cold and anthracnose; parents in the study",
+        "evidenceIds": [
+          "EVIDENCE-85FF15FD617825F2FA63240D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "koshun:notice",
+    "pageId": "koshun",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "plant",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "koshun"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
+    "scope": "Common tasting notes",
+    "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Commonly noticed traits",
-        "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three traits read in the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-148235526312001EB6AB7FA6",
-          "EVIDENCE-722805A47ECAC306F95FFA32"
-        ]
+        "scope": "Common tasting notes",
+        "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on a strong floral aroma",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:plant",
-    "pageId": "mao-xie",
-    "sectionKey": "plant",
-    "label": "Down and teeth",
+    "claimId": "koshun:parentage-why",
+    "pageId": "koshun",
+    "sectionKey": "parentage-why",
+    "label": "A pedigree that passed the test",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits and the finished leaf",
-    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits and the finished leaf",
-        "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both traits quoted from opened sources; claim of vigour removed",
-        "evidenceIds": [
-          "EVIDENCE-B2ED41E21C916E8095AF11A0",
-          "EVIDENCE-2085315836EFBF4BF0D224D9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:standing",
-    "pageId": "mao-xie",
-    "sectionKey": "standing",
-    "label": "An everyday Anxi oolong",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Price, substitution and unknown parentage",
-    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Price, substitution and unknown parentage",
-        "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Price and substitution quoted from the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-695B5F83FA242A995574A5D7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:trichomes-why",
-    "pageId": "mao-xie",
-    "sectionKey": "trichomes-why",
-    "label": "What is in the down",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea leaf hairs, measured on a different cultivar",
-    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea leaf hairs, measured on a different cultivar",
-        "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; caffeine 31.2 against 1.01 mg per g checked",
-        "evidenceIds": [
-          "EVIDENCE-035B194BD1A2D89E683F94A4",
-          "EVIDENCE-27BC215BE20A647A0CC741DA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:aroma-why",
-    "pageId": "mei-zhan",
-    "sectionKey": "aroma-why",
-    "label": "A scent that follows the bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "cultivar aroma chemistry",
-    "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
-    "sourceIds": [
-      "he-suitability-2022",
-      "ou-meizhan-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "cultivar aroma chemistry",
-        "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and the split between plant and making checked",
-        "evidenceIds": [
-          "EVIDENCE-C94B41E8E2E23DED82E0AC92",
-          "EVIDENCE-922F4D14FA8D168712A9A66E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:definition",
-    "pageId": "mei-zhan",
-    "sectionKey": "definition",
-    "label": "One bush, many teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "cultivar": "koshun"
     },
     "terms": [
       {
-        "original": "梅占",
-        "pinyin": "méi zhàn",
-        "gloss": "plum takes first place"
-      },
-      {
-        "original": "梅占百花魁",
-        "pinyin": "méi zhàn bǎi huā kuí",
-        "gloss": "the plum leads the hundred flowers"
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
       }
     ],
     "rev": 1,
-    "scope": "name, home, versatility",
-    "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+    "scope": "DNA confirmation of both parents and the mother",
+    "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
     "sourceIds": [
-      "he-suitability-2022"
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "name, home, versatility",
-        "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration and its three teas quoted from the 2022 study; home agreed in the note and on the live Anxi page",
+        "scope": "DNA confirmation of both parents and the mother",
+        "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Koushun named among biparental and maternal confirmations",
         "evidenceIds": [
-          "EVIDENCE-418E28421EF43BCA60A029C2"
+          "EVIDENCE-ED2CA724DC227FAE214DBA43"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mei-zhan:history",
-    "pageId": "mei-zhan",
-    "sectionKey": "history",
-    "label": "A name read off a doorway",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "kunlu-mountain:common-impressions",
+    "pageId": "kunlu-mountain",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "origin_includes": [
+        "kunlu mountain"
+      ]
     },
-    "terms": [
-      {
-        "original": "芦田",
-        "pinyin": "lú tián",
-        "gloss": "Lutian township"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "origin and naming",
-    "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4"
-    ],
+    "scope": "kunlu-mountain",
+    "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "origin and naming",
-        "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Legends agree in three places in the note; the Wuyi account and 1985 list opened",
-        "evidenceIds": [
-          "EVIDENCE-22AB6E5DC8F11C2724E8255E",
-          "EVIDENCE-408B25ACD5D219E2C6A0E750"
-        ]
+        "scope": "kunlu-mountain",
+        "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kunlu-mountain:trees",
+    "pageId": "kunlu-mountain",
+    "sectionKey": "trees",
+    "label": "The trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kunlu mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "kunlu-mountain",
+    "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "kunlu-mountain",
+        "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

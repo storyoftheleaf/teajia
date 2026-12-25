@@ -5,137 +5,45 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "yunnan-mountain-names:market-names",
-    "pageId": "yunnan-mountain-names",
-    "sectionKey": "market-names",
-    "label": "Names in the tea market",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Yunnan Mountain Names",
-    "text": "Mountain and village names are prominent in the market for Yunnan Pu’er. A 2026 industry event published a purchase-price index spanning 108 named origins and highlighted names including Bohetang, Banzhang, Bingdao, Mansong, Fenghuangwo, Xigui, Jingmai, Yibang, and Manzhuan.",
-    "sourceIds": [
-      "ctma-yunnan-108-mountains-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reading Yunnan Mountain Names",
-        "text": "Mountain and village names are prominent in the market for Yunnan Pu’er. A 2026 industry event published a purchase-price index spanning 108 named origins and highlighted names including Bohetang, Banzhang, Bingdao, Mansong, Fenghuangwo, Xigui, Jingmai, Yibang, and Manzhuan.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-4A45816A2D2CC8C96A56D57D"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "yunnan-mountain-names:reading-the-list",
-    "pageId": "yunnan-mountain-names",
-    "sectionKey": "reading-the-list",
-    "label": "What a list can tell us",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Yunnan Mountain Names",
-    "text": "Such a list documents market attention at a particular date; it does not create a geographic hierarchy or authenticate the leaf in a finished cake. Prices can vary sharply by village, garden, tree category, and picking standard, so the names are best treated as research leads rather than interchangeable places.",
-    "sourceIds": [
-      "ctma-yunnan-108-mountains-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reading Yunnan Mountain Names",
-        "text": "Such a list documents market attention at a particular date; it does not create a geographic hierarchy or authenticate the leaf in a finished cake. Prices can vary sharply by village, garden, tree category, and picking standard, so the names are best treated as research leads rather than interchangeable places.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-4A45816A2D2CC8C96A56D57D"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "yunnan-white:ageing",
-    "pageId": "yunnan-white",
-    "sectionKey": "ageing",
-    "label": "Keeping Yunnan white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:brewing",
-    "pageId": "yunnan-white",
+    "claimId": "tieguanyin:brewing",
+    "pageId": "tieguanyin",
     "sectionKey": "brewing",
-    "label": "Brewing Yunnan white",
+    "label": "Brewing Tieguanyin",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "yunnan"
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
       ]
     },
     "terms": [],
     "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Tieguanyin is usually brewed gongfu style with water at or near the boil, about 95 to 100°C; the light green style is often taken a little cooler, about 85 to 95°C. Use about 4 to 8 grams of leaf in a 100 to 150 ml gaiwan or pot, about a third full. A quick rinse, poured off at once, is common. Steeps start short, about 10 to 30 seconds, and grow a few seconds longer each round, and a good Tieguanyin gives about six to eight. In a larger pot, use about 2.5 to 5 grams for 240 to 350 ml and steep two to three minutes.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -144,517 +52,115 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:common-impressions",
-    "pageId": "yunnan-white",
+    "claimId": "tieguanyin:common-impressions",
+    "pageId": "tieguanyin",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "yunnan"
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
       ]
     },
     "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "In the light style: orchid and other flowers, a fresh, clean cup and a sweet aftertaste. In the roasted style: toast and charcoal, caramel or honey, stone or dried fruit, nuts, and a liquor that runs from gold to amber.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "In the light style: orchid and other flowers, a fresh, clean cup and a sweet aftertaste. In the roasted style: toast and charcoal, caramel or honey, stone or dried fruit, nuts, and a liquor that runs from gold to amber.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:definition",
+    "pageId": "tieguanyin",
+    "sectionKey": "definition",
+    "label": "What Tieguanyin is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "iron Guanyin"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
-        "approvedAt": "2026-11-30",
-        "reason": "Ya Bao taken out: it is its own tea with its own page, not a Yunnan white (Adrian, 2026-11-30)",
-        "evidenceIds": []
+        "original": "安溪",
+        "pinyin": "ānxī",
+        "gloss": "Anxi"
+      },
+      {
+        "original": "西坪",
+        "pinyin": "xīpíng",
+        "gloss": "Xiping"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:definition",
-    "pageId": "yunnan-white",
-    "sectionKey": "definition",
-    "label": "What Yunnan white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yunnan-white:history",
-    "pageId": "yunnan-white",
-    "sectionKey": "history",
-    "label": "How Yunnan white began",
+    "claimId": "tieguanyin:grades",
+    "pageId": "tieguanyin",
+    "sectionKey": "grades",
+    "label": "Grades",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
       "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:making",
-    "pageId": "yunnan-white",
-    "sectionKey": "making",
-    "label": "How Yunnan white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:moonlight-white",
-    "pageId": "yunnan-white",
-    "sectionKey": "moonlight-white",
-    "label": "Moonlight White",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
+        "anxi"
       ],
-      "name_includes": [
-        "moonlight"
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
       ]
-    },
-    "terms": [
-      {
-        "original": "月光白",
-        "pinyin": "yuè guāng bái",
-        "gloss": "Moonlight White"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:yabao",
-    "pageId": "yunnan-white",
-    "sectionKey": "yabao",
-    "label": "",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "yabao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-11-30",
-      "reason": "Ya Bao is its own tea, not a Yunnan white (Adrian, 2026-11-30); it has its own page, ya-bao"
-    }
-  },
-  {
-    "claimId": "yunnan:geographic-frame",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame",
-    "label": "The geographic frame",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-FD526336F67070D4C3DD64DF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan:geographic-frame-why",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame-why",
-    "label": "Tea trees, read by their genes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea trees, read by their genes",
-    "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea trees, read by their genes",
-        "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Plant Diversity 2024-03).",
-        "evidenceIds": [
-          "EVIDENCE-BF6825EEF9857817ABCC9727"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan:reading-labels",
-    "pageId": "yunnan",
-    "sectionKey": "reading-labels",
-    "label": "Read labels with care",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-3EE3ABDD50251B7812F1C99A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan:regional-map",
-    "pageId": "yunnan",
-    "sectionKey": "regional-map",
-    "label": "A map of regions",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-F9F875FFED47BD47BC79EC6C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhejiang:known-for",
-    "pageId": "zhejiang",
-    "sectionKey": "known-for",
-    "label": "A green tea province",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhejiang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The best known teas of the province",
-    "text": "Zhejiang is known above all for green tea. Its most famous name is Longjing, the flat, pan-fired leaf from the hills around West Lake in Hangzhou. Anji, in the north west, grows a bush whose first spring leaves come up almost white and turn green as the weather warms, so its tea is called Anji white although it is made as a green tea.",
-    "sourceIds": [
-      "wikipedia-en-anji-bai-cha-2026",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The best known teas of the province",
-        "text": "Zhejiang is known above all for green tea. Its most famous name is Longjing, the flat, pan-fired leaf from the hills around West Lake in Hangzhou. Anji, in the north west, grows a bush whose first spring leaves come up almost white and turn green as the weather warms, so its tea is called Anji white although it is made as a green tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
-        "evidenceIds": [
-          "EVIDENCE-59CF842A4F894CEB7E1FB0EB",
-          "EVIDENCE-B8D255053F308A0F3B666400"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhejiang:lu-yu-history",
-    "pageId": "zhejiang",
-    "sectionKey": "lu-yu-history",
-    "label": "Where the first book of tea was finished",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhejiang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紫笋",
-        "pinyin": "zisun",
-        "gloss": "purple bamboo shoot"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tang dynasty tea in the north of the province",
-    "text": "Lu Yu finished the Classic of Tea in Huzhou, in the north of the province, in the 700s. Nearby Changxing grew the Zisun tea of Guzhu, sent to the Tang court, and its garden is counted as the earliest imperial tea garden. Zisun means purple bamboo shoot, after buds with a purple cast whose leaves hold close around them.",
-    "sourceIds": [
-      "wikipedia-zh-zhejiang-2026",
-      "zisun-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tang dynasty tea in the north of the province",
-        "text": "Lu Yu finished the Classic of Tea in Huzhou, in the north of the province, in the 700s. Nearby Changxing grew the Zisun tea of Guzhu, sent to the Tang court, and its garden is counted as the earliest imperial tea garden. Zisun means purple bamboo shoot, after buds with a purple cast whose leaves hold close around them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
-        "evidenceIds": [
-          "EVIDENCE-22AE87A5D5D0875789C2AFEF",
-          "EVIDENCE-7C9E67461979329089511B1D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhejiang:where-it-is",
-    "pageId": "zhejiang",
-    "sectionKey": "where-it-is",
-    "label": "Hills behind a long coast",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhejiang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The province and its land",
-    "text": "Zhejiang is a province on China's east coast, just south of the mouth of the Yangtze, with Hangzhou as its capital. Plains lie in the north, but hills cover about 70 percent of the land and rise towards the south and west. Winters are short and cold, spring comes in March with rain, and the first tea is picked soon after.",
-    "sourceIds": [
-      "wikipedia-en-zhejiang-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The province and its land",
-        "text": "Zhejiang is a province on China's east coast, just south of the mouth of the Yangtze, with Hangzhou as its capital. Plains lie in the north, but hills cover about 70 percent of the land and rise towards the south and west. Winters are short and cold, spring comes in March with rain, and the first tea is picked soon after.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
-        "evidenceIds": [
-          "EVIDENCE-E02EE029099866A16A143995",
-          "EVIDENCE-286C8C4BBFE25F21155379BB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhen-pin:definition",
-    "pageId": "zhen-pin",
-    "sectionKey": "definition",
-    "label": "What Zhen Pin means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [
-      {
-        "original": "珍品",
-        "pinyin": "zhēnpǐn",
-        "gloss": "precious item; used as a grade name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:how-graded",
-    "pageId": "zhen-pin",
-    "sectionKey": "how-graded",
-    "label": "How Tieguanyin is graded",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
     },
     "terms": [
       {
@@ -668,298 +174,774 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "first grade"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:names-vary",
-    "pageId": "zhen-pin",
-    "sectionKey": "names-vary",
-    "label": "Grade names vary by seller",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Most Tieguanyin on sale carries grade words that the seller chose: special grade, first grade, premium, superior, or a name such as Zhen Pin. Two brands can print the same word on teas of different quality, and one brand's top tea can be named differently from another's. A grade word on a pack is a guide to what that seller considers its better lots, not a measure shared across the trade.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Most Tieguanyin on sale carries grade words that the seller chose: special grade, first grade, premium, superior, or a name such as Zhen Pin. Two brands can print the same word on teas of different quality, and one brand's top tea can be named differently from another's. A grade word on a pack is a guide to what that seller considers its better lots, not a measure shared across the trade.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhen-pin:where-it-sits",
-    "pageId": "zhen-pin",
-    "sectionKey": "where-it-sits",
-    "label": "Where Zhen Pin sits",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhen-pin"
-    },
-    "terms": [
+    "reviewState": "approved",
+    "previousRevisions": [
       {
-        "original": "珍品",
-        "pinyin": "zhēnpǐn",
-        "gloss": "precious item; used as a grade name"
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe-da-bai:definition",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "definition",
-    "label": "What Zhenghe Da Bai is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "tieguanyin:guanyin-rhyme",
+    "pageId": "tieguanyin",
+    "sectionKey": "guanyin-rhyme",
+    "label": "Guanyin rhyme",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
     },
     "terms": [
       {
-        "original": "政和大白茶",
-        "pinyin": "Zhenghe Da Bai Cha",
-        "gloss": "Zhenghe big white tea"
+        "original": "观音韵",
+        "pinyin": "guānyīn yùn",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:history",
+    "pageId": "tieguanyin",
+    "sectionKey": "history",
+    "label": "How Tieguanyin began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:making",
+    "pageId": "tieguanyin",
+    "sectionKey": "making",
+    "label": "How Tieguanyin is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "绿叶红镶边",
+        "pinyin": "lǜyè hóng xiāngbiān",
+        "gloss": "green leaf, red rim"
       },
       {
-        "original": "铁山镇",
-        "pinyin": "Tieshan zhen",
-        "gloss": "Tieshan town"
+        "original": "包揉",
+        "pinyin": "bāo róu",
+        "gloss": "cloth-wrap rolling"
       }
     ],
     "rev": 1,
-    "scope": "name, plant type, home",
-    "text": "Zhenghe Da Bai, the big white of Zhenghe, is a cultivar from Tieshan in Zhenghe, a mountain county in northern Fujian. It is a small tree with large leaves that buds late, and it is spread only from its own wood, by cuttings and layers, so the bushes are copies of one another. It was approved as a national cultivar in 1985. The leaf suits white tea, Silver Needle and White Peony among them, and it is also made into red and green.",
-    "sourceIds": [
-      "wikipedia-zhenghe-dabai-2026"
-    ],
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "name, plant type, home",
-        "text": "Zhenghe Da Bai, the big white of Zhenghe, is a cultivar from Tieshan in Zhenghe, a mountain county in northern Fujian. It is a small tree with large leaves that buds late, and it is spread only from its own wood, by cuttings and layers, so the bushes are copies of one another. It was approved as a national cultivar in 1985. The leaf suits white tea, Silver Needle and White Peony among them, and it is also made into red and green.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry with registration number opened, itself citing the national cultivar monographs",
-        "evidenceIds": [
-          "EVIDENCE-CEF500EE4B3A810A0F1EB661",
-          "EVIDENCE-9E9148ABE24ABB52D4657153",
-          "EVIDENCE-B50ED1BDFE0C3D16BFAFACB3"
-        ]
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe-da-bai:notice",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "tieguanyin:notice-aged",
+    "pageId": "tieguanyin",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "white tea from this cultivar, not one lot",
-    "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "white tea from this cultivar, not one lot",
-        "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open sensory study read; bud shape and body claims removed as unsupported",
-        "evidenceIds": [
-          "EVIDENCE-A2E3DB2F0B4173AB8A9268B5",
-          "EVIDENCE-5B9A50EE25686A4CFC34F097"
-        ]
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe-da-bai:origin-history",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "origin-history",
-    "label": "Where it came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "tieguanyin:osmanthus",
+    "pageId": "tieguanyin",
+    "sectionKey": "osmanthus",
+    "label": "Osmanthus Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "early history in Zhenghe",
-    "text": "Tieshan is agreed on as the home of the bush. The date is not. One reference has Zhenghe already replanting its gardens with the big white between 1851 and 1874, while the usual local telling puts the discovery of the first plant later, around 1880. Who found it is told in more than one way. From northern and eastern Fujian it was carried after 1960 into Guangdong, Zhejiang, Jiangxi, Anhui, Hunan and Sichuan.",
-    "sourceIds": [
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "early history in Zhenghe",
-        "text": "Tieshan is agreed on as the home of the bush. The date is not. One reference has Zhenghe already replanting its gardens with the big white between 1851 and 1874, while the usual local telling puts the discovery of the first plant later, around 1880. Who found it is told in more than one way. From northern and eastern Fujian it was carried after 1960 into Guangdong, Zhejiang, Jiangxi, Anhui, Hunan and Sichuan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both datings given, so it agrees with the live Zhenghe page",
-        "evidenceIds": [
-          "EVIDENCE-596564989019101783CDCFE9",
-          "EVIDENCE-2F1EC2E3C8D24B2F5B38E84A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:plant",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "plant",
-    "label": "How it stands in the garden",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "habit, leaf, hardiness",
-    "text": "It grows tall for a tea bush, with branches that stand up instead of spreading. The leaves are oval, deep green, glossy and downy, and the yield is high. It takes cold and drought well and is weak against leafhoppers and red spider mites. Its spring comes after that of the Fuding bushes.",
-    "sourceIds": [
-      "tea-shoot-angle-2021",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "habit, leaf, hardiness",
-        "text": "It grows tall for a tea bush, with branches that stand up instead of spreading. The leaves are oval, deep green, glossy and downy, and the yield is high. It takes cold and drought well and is weak against leafhoppers and red spider mites. Its spring comes after that of the Fuding bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry and branch angle study opened; both say so",
-        "evidenceIds": [
-          "EVIDENCE-D9D879A76B2282F736907767",
-          "EVIDENCE-5544E3636913017048F55AAC",
-          "EVIDENCE-FC70EBA56AB8DCBB0A58753D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:relatives",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "relatives",
-    "label": "Not to be confused with",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi"
+      ],
+      "name_includes": [
+        "osmanthus"
+      ]
     },
     "terms": [
       {
-        "original": "福安大白茶",
-        "pinyin": "Fu'an Da Bai Cha",
-        "gloss": "Fu'an big white tea"
+        "original": "桂花铁观音",
+        "pinyin": "guìhuā tiěguānyīn",
+        "gloss": "osmanthus Tieguanyin"
       }
     ],
     "rev": 1,
-    "scope": "neighbouring big white cultivars",
-    "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:styles",
+    "pageId": "tieguanyin",
+    "sectionKey": "styles",
+    "label": "Light, roasted and aged",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "清香",
+        "pinyin": "qīngxiāng",
+        "gloss": "light fragrance"
+      },
+      {
+        "original": "浓香",
+        "pinyin": "nóngxiāng",
+        "gloss": "strong fragrance"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tong-tian-xiang:definition",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "definition",
+    "label": "What Tong Tian Xiang is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "fragrance reaching the sky"
+      },
+      {
+        "original": "姜花香",
+        "pinyin": "jiang hua xiang",
+        "gloss": "ginger flower fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two names and what they mean.",
+    "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two names and what they mean.",
+        "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree; matches live Dancong list",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tong-tian-xiang:family",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "family",
+    "label": "Ginger among the ten scents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "黄柏梓",
+        "pinyin": "huang bai zi",
+        "gloss": "Phoenix tea scholar"
+      }
+    ],
+    "rev": 1,
+    "scope": "The ten fragrance sorting and its limits.",
+    "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
     "sourceIds": [
-      "fddh-genome-2026",
-      "fujian-white-cultivars-2026",
-      "wikipedia-fuding-dabai-2026"
+      "global-tea-hut-2022-06-p23"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "neighbouring big white cultivars",
-        "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Each comparison now cites a source that states it; a citation that only named the plant was replaced",
+        "scope": "The ten fragrance sorting and its limits.",
+        "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 opened",
         "evidenceIds": [
-          "EVIDENCE-6EFDE3061665F82C129E0B05",
-          "EVIDENCE-25DDFB2FFF069792EF05FC74",
-          "EVIDENCE-445C80C7324E9C184049538B"
+          "EVIDENCE-EE80FEA4E9E8368A73030B1F",
+          "EVIDENCE-0A03FA3DF061A75A5063977C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zhenghe-da-bai:triploid-why",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "triploid-why",
-    "label": "Three sets of chromosomes",
+    "claimId": "tong-tian-xiang:lookalikes",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "lookalikes",
+    "label": "Jiang Mu Xiang, its near namesake",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
+      "cultivar": "tong-tian-xiang"
     },
     "terms": [
       {
-        "original": "三倍体",
-        "pinyin": "san bei ti",
-        "gloss": "triploid"
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "mother ginger fragrance"
       }
     ],
     "rev": 1,
-    "scope": "what a third set of chromosomes does",
-    "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
+    "scope": "The related name and its uncertain boundary.",
+    "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
     "sourceIds": [
-      "triploid-leaf-2023"
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "what a third set of chromosomes does",
-        "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three Chinese references call it triploid; the leaf study was read and is named as another plant",
+        "scope": "The related name and its uncertain boundary.",
+        "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 and Liu 2022 sample list opened",
         "evidenceIds": [
-          "EVIDENCE-D785DB093774D3E679EDBA4C",
-          "EVIDENCE-B941AB282FF7A5D44814C9A6",
-          "EVIDENCE-DDEBD104A4F64FD750154A20"
+          "EVIDENCE-521D1FDD0243757336C9973B",
+          "EVIDENCE-4FFF94A67D342A8894B03B99"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:bushes-why",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "bushes-why",
+    "label": "What the DNA of the old bushes shows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+    "sourceIds": [
+      "liu-2022-wuyi-snp"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+        "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: groups, sample count and the authors suggestion all found in the text",
+        "evidenceIds": [
+          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
+          "EVIDENCE-FE570DF1EA8401F8E060C0A5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:forest",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "forest",
+    "label": "Tea inside a reserve",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Protected forest around the village",
+    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "wiki-wuyi-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Protected forest around the village",
+        "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Reserve area 56,527 ha and pine fires opened; the claim about the largest forest in the world removed",
+        "evidenceIds": [
+          "EVIDENCE-42CB94A7CD6BADD843CB76B5",
+          "EVIDENCE-223F80237A18639A88D328A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:new-tea",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "new-tea",
+    "label": "A village that changed its tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Smoked and unsmoked styles",
+    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+    "sourceIds": [
+      "lapsang-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Smoked and unsmoked styles",
+        "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia opened; early this century agrees with about 2005 on the live Lapsang page",
+        "evidenceIds": [
+          "EVIDENCE-8D9A0DDF752633A2EC575BBB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:weather",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "weather",
+    "label": "Cold, wet and short of sun",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and soil of the Tongmu growing area",
+    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+    "sourceIds": [
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and soil of the Tongmu growing area",
+        "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened: rain, fog days, soil and tender shoots all in the same passage",
+        "evidenceIds": [
+          "EVIDENCE-9650FE1B0F923FB25203423B",
+          "EVIDENCE-6D2AE9DE17DD7A89624D9AF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:where-it-is",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "where-it-is",
+    "label": "Where Tongmu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and setting",
+    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+    "sourceIds": [
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and setting",
+        "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both encyclopedias opened; location agrees with the live Wuyi and Lapsang pages",
+        "evidenceIds": [
+          "EVIDENCE-3316A1755E4018757CB35FB9",
+          "EVIDENCE-568BA4019E212143F8CCE3CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:antique-cakes",
+    "pageId": "tongqinghao",
+    "sectionKey": "antique-cakes",
+    "label": "Antique cakes and the price of the name",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "standing of antique cakes",
+    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "standing of antique cakes",
+        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "evidenceIds": [
+          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
+          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:cakes-history",
+    "pageId": "tongqinghao",
+    "sectionKey": "cakes-history",
+    "label": "Loose pressing, a dragon horse and two lions",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙马同庆",
+        "pinyin": "long ma tong qing",
+        "gloss": "dragon horse mark"
+      },
+      {
+        "original": "双狮旗图",
+        "pinyin": "shuang shi qi tu",
+        "gloss": "twin lions and flags mark"
+      },
+      {
+        "original": "刘葵光",
+        "pinyin": "Liu Kuiguang",
+        "gloss": "head of the house about 1920"
+      }
+    ],
+    "rev": 1,
+    "scope": "pressing, inner slips, bridge",
+    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
         ]
       }
     ],

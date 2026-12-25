@@ -60,7 +60,9 @@ describe('researched plant pages', () => {
   });
 
   it('are found from the plant\'s own name', () => {
-    expect(pages.filter(page => matchCultivar(findCultivarById(page.id)!.name)?.id !== page.id).map(page => page.id)).toEqual([]);
+    // A name under five letters is never matched inside a tea's name: a wrong lineage is worse than a blank one.
+    const tooShort = ['goko', 'sofu', 'wu-yi'];
+    expect(pages.filter(page => !tooShort.includes(page.id)).filter(page => matchCultivar(findCultivarById(page.id)!.name)?.id !== page.id).map(page => page.id)).toEqual([]);
   });
 });
 

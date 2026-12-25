@@ -5,933 +5,960 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "tuo-cha:ageing",
-    "pageId": "tuo-cha",
-    "sectionKey": "ageing",
-    "label": "How the dome ages",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compression and ageing of pressed pu'er.",
-    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Compression and ageing of pressed pu'er.",
-        "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened sources agree on slower ageing; the small-ages-fast point on the live sheng page is reconciled",
-        "evidenceIds": [
-          "EVIDENCE-AC21893F933DA8D06BBAE7CB",
-          "EVIDENCE-AF851E9425CB8F0FA28A3073",
-          "EVIDENCE-D31AC69F0D475F09FB9FCC1D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tuo-cha:definition",
-    "pageId": "tuo-cha",
-    "sectionKey": "definition",
-    "label": "What a tuo cha is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "nest-shaped tea"
-      },
-      {
-        "original": "小沱茶",
-        "pinyin": "xiao tuo cha",
-        "gloss": "mini tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shape, sizes and makers.",
-    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "liu-2019",
-      "luo-2025",
-      "wikipedia-compressed-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shape, sizes and makers.",
-        "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All four sources opened; sizes match; class changed to any because Chongqing tuo is not pu'er",
-        "evidenceIds": [
-          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
-          "EVIDENCE-9A8E1B115C91709DDE224E47",
-          "EVIDENCE-E87E26A82789637CF7E8EF94",
-          "EVIDENCE-109075A8936A9FBEA78B77F1",
-          "EVIDENCE-E298AC2A2F28E6AE201C7CD2",
-          "EVIDENCE-E2248F7C67B5C901448A7B30"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tuo-cha:drying-why",
-    "pageId": "tuo-cha",
-    "sectionKey": "drying-why",
-    "label": "Why the order of drying matters",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of Chongqing raw tuo cha.",
-    "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
-    "sourceIds": [
-      "luo-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study of Chongqing raw tuo cha.",
-        "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; numbers match; claims about the hollow and trapped moisture removed",
-        "evidenceIds": [
-          "EVIDENCE-A9C6C08FEFC3E8B83985B27F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tuo-cha:xiaguan-history",
-    "pageId": "tuo-cha",
-    "sectionKey": "xiaguan-history",
-    "label": "A Xiaguan shape",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [
-      {
-        "original": "下关",
-        "pinyin": "Xiaguan",
-        "gloss": "the town in Dali"
-      },
-      {
-        "original": "永昌祥",
-        "pinyin": "Yongchangxiang",
-        "gloss": "the trading firm"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where and when the shape took its modern form.",
-    "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
-    "sourceIds": [
-      "wikipedia-puer",
-      "wikipedia-zh-tuocha",
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where and when the shape took its modern form.",
-        "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Entries opened; 1902 told as the usual date so it agrees with the live Dali page",
-        "evidenceIds": [
-          "EVIDENCE-D68A471A4530361C144C0562",
-          "EVIDENCE-C81458CA2226D564172520CC",
-          "EVIDENCE-4132C1ED2A6543FE512ADDA9",
-          "EVIDENCE-E5E477DC1B36E001E3830EB8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup",
-    "label": "Slow trees, small harvests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growing conditions and reported character",
-    "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growing conditions and reported character",
-        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
-        "evidenceIds": [
-          "EVIDENCE-1203ADE27D94F9BFD945422E",
-          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup-why",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup-why",
-    "label": "What forest changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-    "sourceIds": [
-      "forest-terrace-tea-sandu-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-        "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; its own limits stated",
-        "evidenceIds": [
-          "EVIDENCE-38D0A41A5EAF97802FD8B6BC",
-          "EVIDENCE-B7FE05E3C9881E4E29867CB5",
-          "EVIDENCE-DC8C316D92EBD56878AAF720"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:found-again-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "found-again-history",
-    "label": "Found again",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Modern harvest at Wangong",
-    "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Modern harvest at Wangong",
-        "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:wangong-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "wangong-history",
-    "label": "The village that vanished",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Qing period Wangong village",
-    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing period Wangong village",
-        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:where-they-are",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "where-they-are",
-    "label": "Two forest grounds of old Mansa",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弯弓",
-        "pinyin": "Wangong",
-        "gloss": "bent bow"
-      },
-      {
-        "original": "薄荷塘",
-        "pinyin": "Bohetang",
-        "gloss": "mint pond"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two forest tea grounds and who holds them",
-    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two forest tea grounds and who holds them",
-        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
-        "evidenceIds": [
-          "EVIDENCE-3DD9928B3374F6F88FD53F73",
-          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:definition",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "definition",
-    "label": "The twisted oolong of the north",
+    "claimId": "ruicaokui:name-history",
+    "pageId": "ruicaokui",
+    "sectionKey": "name-history",
+    "label": "A name borrowed from a poem",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
+      "type": "Green",
       "origin_includes": [
-        "taiwan"
+        "anhui"
       ],
       "name_any": [
-        "baozhong",
-        "pouchong"
+        "ruicaokui",
+        "ruicao",
+        "rui"
       ]
     },
     "terms": [
       {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "paper-wrapped tea of the Wenshan district"
+        "original": "横纹茶",
+        "pinyin": "heng wen cha",
+        "gloss": "cross marked tea"
       }
     ],
     "rev": 1,
-    "scope": "identity, area and shape",
-    "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
+    "scope": "Origin of the name; the link to the poem is unproven",
+    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-wenshan"
+      "wiki-langxi-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "identity, area and shape",
-        "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
+        "scope": "Origin of the name; the link to the poem is unproven",
+        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Districts and 7 to 13 percent read in the encyclopedia; striped leaf read in GTH",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
         "evidenceIds": [
-          "EVIDENCE-59173D3083A0B2E621B89948",
-          "EVIDENCE-9F115BC4203901F0952B6FBF"
+          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wenshan-baozhong:floral-why",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "floral-why",
-    "label": "Where the flowers come from",
+    "claimId": "ruicaokui:old-record",
+    "pageId": "ruicaokui",
+    "sectionKey": "old-record",
+    "label": "Ya Mountain in the old books",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
+      "type": "Green",
       "origin_includes": [
-        "taiwan"
+        "anhui"
       ],
       "name_any": [
-        "baozhong",
-        "pouchong"
+        "ruicaokui",
+        "ruicao",
+        "rui"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "雅山",
+        "pinyin": "Ya shan",
+        "gloss": "the older writing of the mountain name"
+      },
+      {
+        "original": "建平",
+        "pinyin": "Jianping",
+        "gloss": "old name of Langxi"
+      }
+    ],
     "rev": 1,
-    "scope": "aroma formation and catechin retention",
-    "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+    "scope": "Historical mention of Yashan tea",
+    "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
     "sourceIds": [
-      "hung-taiwan-native-teas-2026",
-      "jasmine-lactone-2018",
-      "oolong-wounding-2021"
+      "global-tea-hut-2019-11-p24"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "aroma formation and catechin retention",
-        "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+        "scope": "Historical mention of Yashan tea",
+        "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies opened and matched",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Passage and note 78 read in the source text; author of the essay added",
         "evidenceIds": [
-          "EVIDENCE-F35CC16F484E5CC9D92E059A",
-          "EVIDENCE-AF0502C1145F2A3A63AC3C50",
-          "EVIDENCE-83F32A53F77871047D582263"
+          "EVIDENCE-8A534D1F81CAE68B048F2DDA",
+          "EVIDENCE-81EADB295673592CDE3041FC"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wenshan-baozhong:history",
-    "pageId": "wenshan-baozhong",
+    "claimId": "ruicaokui:shape-why",
+    "pageId": "ruicaokui",
+    "sectionKey": "shape-why",
+    "label": "What straightening does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A shaping trial on Zhejiang leaf, not this tea",
+    "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+    "sourceIds": [
+      "tang-shaping-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A shaping trial on Zhejiang leaf, not this tea",
+        "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; limits stated",
+        "evidenceIds": [
+          "EVIDENCE-8497F1E81608BA0ADF377F93"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:definition",
+    "pageId": "saemidori",
+    "sectionKey": "definition",
+    "label": "What Saemidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, home, share",
+    "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+    "sourceIds": [
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, season, home, share",
+        "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year, share and most planted cross all quoted from the 2026 review",
+        "evidenceIds": [
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-A67BDA453205AF9DBFE0B5D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:parentage-why",
+    "pageId": "saemidori",
+    "sectionKey": "parentage-why",
+    "label": "A cross that DNA confirms",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage test",
+    "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage test",
+        "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened: known pedigree case, no incongruence, maternity confirmed",
+        "evidenceIds": [
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-CF6C330444A063A8B62EE9ED",
+          "EVIDENCE-D8E5C67D381D6BCD59165C62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:plant",
+    "pageId": "saemidori",
+    "sectionKey": "plant",
+    "label": "Why growers take it up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use to growers, lookalike name",
+    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Use to growers, lookalike name",
+        "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Labour purpose and the Samidori origin both quoted",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C",
+          "EVIDENCE-5E36546363A7F9C2D8D9516A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:cold",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "cold",
+    "label": "Tea near its northern edge",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and leaf of Sayama",
+    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and leaf of Sayama",
+        "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-3F1AC6D262B4A32C1F223785",
+          "EVIDENCE-0E8CFD08F9BB18665E3F62E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:history",
+    "pageId": "saitama-prefecture",
     "sectionKey": "history",
-    "label": "From flower scent to leaf scent",
-    "axis": "type",
+    "label": "Lost and revived",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
+        "saitama"
       ]
     },
     "terms": [
       {
-        "original": "南港式制茶法",
-        "pinyin": "Nangang shi zhicha fa",
-        "gloss": "the Nangang way of making tea"
+        "original": "狭山火入れ",
+        "pinyin": "Sayama hiire",
+        "gloss": "the Sayama finishing fire"
       },
       {
-        "original": "魏静时",
-        "pinyin": "Wei Jingshi",
-        "gloss": "tea maker of Nangang"
-      },
-      {
-        "original": "王水锦",
-        "pinyin": "Wang Shuijin",
-        "gloss": "tea maker of Nangang"
+        "original": "吉川温恭",
+        "pinyin": "Yoshikawa Yoshizumi",
+        "gloss": "a reviver of Sayama tea"
       }
     ],
     "rev": 1,
-    "scope": "1873 to the 1920s",
-    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+    "scope": "Sayama tea history",
+    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
+      "wikipedia-en-sayama-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "1873 to the 1920s",
-        "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+        "scope": "Sayama tea history",
+        "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1873, 1881, 1921, 1922 and 1916 all read in the sources; the disagreement is stated",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; it cites the Iruma tea museum",
         "evidenceIds": [
-          "EVIDENCE-06D7E2A7CB2692AE580AE1F4",
-          "EVIDENCE-F2929439EC014C21C40DE690"
+          "EVIDENCE-DD61997629A1C9750E2AD9F8",
+          "EVIDENCE-9DF0A5273496FB2BF61CFF88"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wenshan-baozhong:making",
-    "pageId": "wenshan-baozhong",
+    "claimId": "saitama-prefecture:where-it-is",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Sayama tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狭山茶",
+        "pinyin": "Sayama-cha",
+        "gloss": "Sayama tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sayama tea area",
+    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
+    "sourceIds": [
+      "wikipedia-en-iruma-2026",
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sayama tea area",
+        "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-0AA1F72812BF2714A8321D8C",
+          "EVIDENCE-9D685DFE65945FB0CCE5686A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "samidori:definition",
+    "pageId": "samidori",
+    "sectionKey": "definition",
+    "label": "What Samidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, use, share",
+    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, use, share",
+        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Private selection and share quoted; breeder and 1954 from Kyoto Prefecture pages",
+        "evidenceIds": [
+          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "samidori:notice",
+    "pageId": "samidori",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf colour and what people notice",
+    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Leaf colour and what people notice",
+        "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "samidori:relatives",
+    "pageId": "samidori",
+    "sectionKey": "relatives",
+    "label": "Its children",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [
+      {
+        "original": "鳳春",
+        "pinyin": "Houshun",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "展茗",
+        "pinyin": "Tenmyo",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ろくろう",
+        "pinyin": "Rokurou",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Offspring and their fathers",
+    "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Offspring and their fathers",
+        "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Fathers and the gray blight inheritance read in the study",
+        "evidenceIds": [
+          "EVIDENCE-B5AC4532E72586B1CFCA3D62",
+          "EVIDENCE-434F73C7D4C9C14FBC4FCE81"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:aging-warehouse",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "aging-warehouse",
+    "label": "A warehouse built for aging",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+    "sourceIds": [
+      "cns-wuzhou-aging-warehouse"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+        "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-AC2A67D3B1B5B15ED4E41970"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:basket-weavers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "basket-weavers",
+    "label": "The basket makers",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baskets used by Wuzhou Tea Factory.",
+    "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+    "sourceIds": [
+      "china-coop-san-he-baskets"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baskets used by Wuzhou Tea Factory.",
+        "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-01935FA9B3ED16A899C96AE0",
+          "EVIDENCE-3C9F563CB37502F0AAAE5274"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:cold-water-piling",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "cold-water-piling",
+    "label": "Water and the Wuzhou pile",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s documented processing history.",
+    "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory’s documented processing history.",
+        "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-8214350D25B5D7AAC7EC2C99",
+          "EVIDENCE-15FF408CEBEE1FB22D9133A5",
+          "EVIDENCE-032891B0557E265ACEF9BA27",
+          "EVIDENCE-5A3694521BEEDB837DC86DA9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:export-buyers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "export-buyers",
+    "label": "What buyers wanted from the leaf",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cangwu County export trade in 1959.",
+    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
+    "sourceIds": [
+      "guangxi-archives-liubao"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cangwu County export trade in 1959.",
+        "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-E2B7E17EF2EC4C244C0DE398",
+          "EVIDENCE-FC7A270106D6F64BE874A1FA",
+          "EVIDENCE-3390025E05FABA35E65109A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:three-cranes",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "three-cranes",
+    "label": "The three cranes",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
+    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
+        "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-AEDB9F86CC043681D5AA7735",
+          "EVIDENCE-5A42B40D3004267C273C17CB",
+          "EVIDENCE-D7706B13A0199430490E0D3A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:definition",
+    "pageId": "sencha",
+    "sectionKey": "definition",
+    "label": "What sencha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "simmered or infused tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, process family, share of production, difference from matcha and gyokuro",
+    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-sencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name, process family, share of production, difference from matcha and gyokuro",
+        "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-78784A94801BB220ADBA16A4",
+          "EVIDENCE-CF0FB57E8E99A283A5562B46"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:history",
+    "pageId": "sencha",
+    "sectionKey": "history",
+    "label": "A way of rolling from 1738",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "Uji tea maker credited with the method"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the rolling method and mechanisation",
+    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin of the rolling method and mechanisation",
+        "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; Ujitawara made to agree with the Uji page",
+        "evidenceIds": [
+          "EVIDENCE-DE5B5EFA705D82B5421824C0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:making",
+    "pageId": "sencha",
     "sectionKey": "making",
-    "label": "Less sun, gentler hands",
+    "label": "Steam, then needles",
     "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
+      "type": "Green",
       "origin_includes": [
-        "taiwan"
+        "japan"
       ],
       "name_any": [
-        "baozhong",
-        "pouchong"
+        "sencha"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "蒸熱",
+        "pinyin": "jonetsu",
+        "gloss": "steaming"
+      },
+      {
+        "original": "揉切り",
+        "pinyin": "momikiri",
+        "gloss": "rolling into needles"
+      },
+      {
+        "original": "火入れ",
+        "pinyin": "hiire",
+        "gloss": "final firing"
+      }
+    ],
     "rev": 1,
-    "scope": "processing differences",
-    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+    "scope": "mechanised sencha processing",
+    "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-wenshan"
+      "global-tea-hut-2020-07-p29"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "processing differences",
-        "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+        "scope": "mechanised sencha processing",
+        "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four differences read on GTH p54; last sentence rewritten to match its source",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; every step matches",
         "evidenceIds": [
-          "EVIDENCE-DBBDACF5E4DB351F1B6A0EF7",
-          "EVIDENCE-326714EABB7EC3907E07F295"
+          "EVIDENCE-9C697F05464C1F6A65F8B935"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wenshan-baozhong:name",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "name",
-    "label": "A tea named for its parcel",
+    "claimId": "sencha:notice",
+    "pageId": "sencha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:steaming-why",
+    "pageId": "sencha",
+    "sectionKey": "steaming-why",
+    "label": "How long the steam runs",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
+      "type": "Green",
       "origin_includes": [
-        "taiwan"
+        "japan"
       ],
       "name_any": [
-        "baozhong",
-        "pouchong"
+        "sencha"
       ]
     },
     "terms": [
       {
-        "original": "包种",
-        "pinyin": "baozhong",
-        "gloss": "wrapped kind"
+        "original": "深蒸し",
+        "pinyin": "fukamushi",
+        "gloss": "deep steamed"
       },
       {
-        "original": "毛边纸",
-        "pinyin": "maobian zhi",
-        "gloss": "a rough bamboo writing paper"
+        "original": "浅蒸し",
+        "pinyin": "asamushi",
+        "gloss": "lightly steamed"
       }
     ],
     "rev": 1,
-    "scope": "the paper parcel and origin of the name",
-    "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+    "scope": "effect of steaming time",
+    "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "the paper parcel and origin of the name",
-        "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+        "scope": "effect of steaming time",
+        "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parcel story verified; older wider use of the name added from GTH p56",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
         "evidenceIds": [
-          "EVIDENCE-525D32A589C0FE31FE3AF110",
-          "EVIDENCE-542DB3058A25800057CC4E33"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:notice",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-    "sourceIds": [
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wrong advice on balled tea removed; wheel sentence dropped",
-        "evidenceIds": [
-          "EVIDENCE-F126FE90114F532F992A3DB6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:bushes",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "bushes",
-    "label": "Old mixed bushes and Number 43",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qunti zhong",
-        "gloss": "seed grown population"
-      },
-      {
-        "original": "龙井43",
-        "pinyin": "Longjing 43",
-        "gloss": "a clonal cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Plant material grown in West Lake",
-    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plant material grown in West Lake",
-        "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three plant types cited",
-        "evidenceIds": [
-          "EVIDENCE-8590309E4715544E76FAE024"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "emperor-and-spring-history",
-    "label": "An emperor, eighteen bushes and a spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "History and legends of the West Lake tea ground",
-    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "History and legends of the West Lake tea ground",
-        "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legends told as legends; all three sources opened",
-        "evidenceIds": [
-          "EVIDENCE-B635ACBC0E8299B265A33B1B",
-          "EVIDENCE-F1D4E25B73163FDA4663DE50",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-E362F70CAF735337AB20B66D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:origin-why",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "origin-why",
-    "label": "Can the leaf prove where it grew?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemical and isotope tracing of Longjing origin",
-    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-    "sourceIds": [
-      "longjing-isotopes-2026",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemical and isotope tracing of Longjing origin",
-        "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; sample count added",
-        "evidenceIds": [
-          "EVIDENCE-4268DDFE25C3699D130C48E8",
-          "EVIDENCE-395AC0558A30BE6C12DC68B1",
-          "EVIDENCE-5541AC1FBDF207BBD0BD6258",
-          "EVIDENCE-017754F3A95B08838C15378D",
-          "EVIDENCE-85D2B25D11FDBC2F641BF615"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-name-rule",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-name-rule",
-    "label": "Who may use the name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected origin rule for West Lake Longjing",
-    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Protected origin rule for West Lake Longjing",
-        "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rule cited on both pages",
-        "evidenceIds": [
-          "EVIDENCE-E7D5F589664AA69BAF74AF6B",
-          "EVIDENCE-54BDA285F02619FAC6C61EC7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-villages",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-villages",
-    "label": "Lion, Dragon, Cloud, Tiger",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰",
-        "pinyin": "Shifeng",
-        "gloss": "Lion Peak"
-      },
-      {
-        "original": "云栖",
-        "pinyin": "Yunqi",
-        "gloss": "Cloud Rest"
-      },
-      {
-        "original": "虎跑",
-        "pinyin": "Hupao",
-        "gloss": "Tiger Pawing spring"
-      },
-      {
-        "original": "梅家坞",
-        "pinyin": "Meijiawu",
-        "gloss": "a tea village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sub areas within West Lake",
-    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sub areas within West Lake",
-        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
-        "evidenceIds": [
-          "EVIDENCE-6D2D41900968DA6F3E460E5A",
-          "EVIDENCE-214DBAF43036A4251A24339D",
-          "EVIDENCE-D707008C4C51E8575DF7B29B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:where-it-is",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "Hills beside a city lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "Longjing",
-        "gloss": "Dragon Well"
-      }
-    ],
-    "rev": 1,
-    "scope": "The protected West Lake growing area",
-    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The protected West Lake growing area",
-        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
-        "evidenceIds": [
-          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
+          "EVIDENCE-EE9A63A9E5CF894BCC849AAD",
+          "EVIDENCE-29EA1F2103C9E8E1C1EB3303"
         ]
       }
     ],

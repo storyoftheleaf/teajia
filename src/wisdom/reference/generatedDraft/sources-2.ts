@@ -5,6 +5,78 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2015-06-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Spring 2014 White Cockscomb Cliff Tea, Wuyi, Fujian",
+    "author": "",
+    "publishedDate": "2015-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-12-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Golden Flowers",
+    "author": "",
+    "publishedDate": "2015-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-01-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Red Dream: Reminiscing Traditional Dong Ding",
+    "author": "Yingyin Luo",
+    "publishedDate": "2016-01",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-03-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
+    "author": "",
+    "publishedDate": "2016-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-05-p33",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Emerald Dreams: The Many Shades of Japanese Green Tea",
+    "author": "Steve Kokker",
+    "publishedDate": "2016-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-05-p41",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Matcha: The Gossamer Tea Powder of Japan",
+    "author": "Mary Lou Heiss",
+    "publishedDate": "2016-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-09-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Introduction to Taiwanese Oolong",
+    "author": "",
+    "publishedDate": "2016-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-09-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Varietals of Taiwanese Oolong",
+    "author": "",
+    "publishedDate": "2016-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2016-09-p49",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -644,10 +716,28 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2020-07-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Jade Sap, Sencha, Nara, Japan",
+    "author": "",
+    "publishedDate": "2020-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2020-07-p13",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
     "title": "Sencha: Terroir",
+    "author": "Tyas Sosen",
+    "publishedDate": "2020-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2020-07-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Sencha: Processing",
     "author": "Tyas Sosen",
     "publishedDate": "2020-07",
     "url": "https://globalteahut.org"
@@ -813,95 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Huang Bai Zi",
     "publishedDate": "2022-06",
     "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2022-06-p2",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "From the Editor",
-    "author": "",
-    "publishedDate": "2022-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2022-06-p23",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Trees of Phoenix Mountain",
-    "author": "Huang Bai Zi",
-    "publishedDate": "2022-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2022-12-p23",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Glory Days of Dong Ding",
-    "author": "Lin Xian Tang",
-    "publishedDate": "2022-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "graphene-reheat-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Enhancement of flavor components of oolong tea and dark tea based on graphene heating film",
-    "author": "Yao J and others",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002625/"
-  },
-  {
-    "sourceId": "gth-mountain-pass-2019",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Mountain Pass, 2018 Traditional Oolong",
-    "author": "",
-    "publishedDate": "2019-05",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "gth-north-2016",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Organic Oolongs of the North",
-    "author": "Wu De and others",
-    "publishedDate": "2016-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "gth-tw-history-2016",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "A History of Taiwanese Oolong",
-    "author": "Ruan Yi Ming",
-    "publishedDate": "2016-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "guangxi-archives-liubao",
-    "publisher": "Guangxi Zhuang Autonomous Region Archives",
-    "publisherRoleLabel": "Regional archive",
-    "title": "A century of Guangxi Liu Bao through the archives",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.gxdag.org.cn/show/338/17006"
-  },
-  {
-    "sourceId": "guapian-germplasm-2025",
-    "publisher": "BMC Plant Biology",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity analysis and core germplasm construction of tea plants in Lu'an",
-    "author": "Wang Y. et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853565/"
-  },
-  {
-    "sourceId": "guapian-grain-rain-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Quality of Lu'an Guapian tea during the Grain Rain period",
-    "author": "Wu Y. et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11283131/"
   }
 ];

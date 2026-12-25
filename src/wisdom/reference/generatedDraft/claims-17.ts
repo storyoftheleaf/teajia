@@ -5,950 +5,958 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "gushu:age-and-plantation-why",
-    "pageId": "gushu",
-    "sectionKey": "age-and-plantation-why",
-    "label": "Why an old tree tastes different",
-    "axis": "grade",
+    "claimId": "genmaicha:notice",
+    "pageId": "genmaicha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "gushu"
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
     },
-    "terms": [
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
       {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
       }
     ],
-    "rev": 2,
-    "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
-    "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "genmaicha:rice-why",
+    "pageId": "genmaicha",
+    "sectionKey": "rice-why",
+    "label": "Where the toast smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "rice aroma from a study of rice-only tea",
+    "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
     "sourceIds": [
-      "ancient-tea-plantations-2022"
+      "brown-rice-tea-milling-2023"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
-        "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). Every figure is in Yang et al., BMC Plant Biology 2022 (PMC9097118), abstract and Table 1: free amino acids 3.43% vs 2.81%, polyphenol to amino acid ratio 9.08 vs 10.74, more caffeine and richer soil in gardens over 100 years old at five Lincang sites. The closing line only joins that chemistry to what drinkers say.",
+        "scope": "rice aroma from a study of rice-only tea",
+        "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; milling result corrected to what it reports",
         "evidenceIds": [
-          "EVIDENCE-D9D746804FE08026DAF5B0C6",
-          "EVIDENCE-5134300D72D15BB42CF00BBF"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
-        "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-D9D746804FE08026DAF5B0C6",
-          "EVIDENCE-5134300D72D15BB42CF00BBF"
+          "EVIDENCE-7CC66D7952D14C11B0915CE5"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "gushu:definition",
-    "pageId": "gushu",
+    "claimId": "ginseng-oolong:coating",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "coating",
+    "label": "The coating",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "making",
+    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "making",
+        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 3 independent places agree on the coating and roots",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:definition",
+    "pageId": "ginseng-oolong",
     "sectionKey": "definition",
-    "label": "What Gushu means",
-    "axis": "grade",
+    "label": "What ginseng oolong is",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
-    "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
-        "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is in the research note's commonly agreed list: gushu means old tree (point 1), old trees rather than plantation bushes (point 4), and a word about the tree used on raw and ripe pu'er, red and white tea (point 3); it keeps grade and type apart, follows the page rules and house voice, and adds nothing invented.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:on-ripe-and-red",
-    "pageId": "gushu",
-    "sectionKey": "on-ripe-and-red",
-    "label": "On ripe pu’er and red tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 3,
-    "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-    "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the early twentieth century, so only the trees are old.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's agreed list: gushu means old-tree leaf on ripe and red tea alike (points 1 and 3), gushu hong cha is dian hong from old trees and a group rather than one tea, and dian hong dates from the early twentieth century (point 7). The section keeps grade and style apart by saying only the trees are old, and it breaks none of the page rules or the house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The only change swaps \"early twentieth century\" for \"the late 1930s\", which the research note's agreed point 7 supports (and the approved dian hong history section backs it), so the section is more exact and still true; every other claim is in the agreed list, grade and type stay separate, and it follows the page rules and house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The edit removes the live text's wrong claim that gushu hong cha is dian hong, which Adrian corrected on 2026-11-29; every remaining claim is supported by the research note (points 1, 3 and 4 and the correction), it keeps the grade apart from the type of tea, and it follows the house voice with no em-dashes or fine print.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:selling-word",
-    "pageId": "gushu",
-    "sectionKey": "selling-word",
-    "label": "A word sellers use",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-    "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-        "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches item 6 of the research note's commonly agreed list (6 of 8 sources: tree age is hard to prove, is estimated from the trunk or what villagers say, and gushu is blended with younger or plantation leaf), and the section follows the page rules and house voice, with no em dashes, no hype and nothing said about a type or maker that belongs to the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:why-valued",
-    "pageId": "gushu",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-    "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-        "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: low yield and the fuller, longer cup are in agreed point 5 (4 of 5 sources), and the cup is put as what drinkers describe, which matches the open dispute over whether the chemistry really differs. Tying price to the cup and to scarcity is common trade knowledge. It answers why people care (rule 1), avoids data-only numbers (rule 2), is clear without being thin (rule 3), has no em-dashes or superlatives, and speaks only of the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:banpen",
-    "pageId": "hekai",
-    "sectionKey": "banpen",
-    "label": "Banpen, the corner that leans to Bulang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
       "origin_includes": [
-        "hekai"
+        "taiwan",
+        "fujian",
+        "china"
       ]
     },
     "terms": [
       {
-        "original": "班盆",
-        "pinyin": "Banpen",
-        "gloss": "also written Bangpen"
+        "original": "人参乌龙",
+        "pinyin": "ren shen wu long",
+        "gloss": "ginseng oolong"
+      },
+      {
+        "original": "兰贵人",
+        "pinyin": "lan gui ren",
+        "gloss": "a trade name for it"
       }
     ],
     "rev": 1,
-    "scope": "Banpen village and its tea.",
-    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p45"
-    ],
+    "scope": "the style",
+    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Banpen village and its tea.",
-        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-36A7C7822CB765643519F69D",
-          "EVIDENCE-FF817731E65A5F005CA15844",
-          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
-        ]
+        "scope": "the style",
+        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trade common knowledge in 3 places; decorative citation removed",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "hekai:old-gardens",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens",
-    "label": "A forest you can walk into",
-    "axis": "place",
+    "claimId": "ginseng-oolong:ginseng-name",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "ginseng-name",
+    "label": "Which ginseng",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
       "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼弄",
-        "pinyin": "Manlong",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼迈",
-        "pinyin": "Manmai",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼囡",
-        "pinyin": "Mannan",
-        "gloss": "a Lahu settlement with old gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea area and its villages.",
-    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea area and its villages.",
-        "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Area and settlements checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-BD75E28AFF74045AB60E8B4A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens-why",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens-why",
-    "label": "What separates old garden leaf from terrace leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
+        "taiwan",
+        "fujian",
+        "china"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Ancient garden against terrace samples, Yunnan wide.",
-    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
+    "scope": "the word ginseng in trade",
+    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
     "sourceIds": [
-      "zhang-puerh-raw-material-2022"
+      "sandasi-2016"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Ancient garden against terrace samples, Yunnan wide.",
-        "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sample counts and theanine figures checked in the open paper.",
+        "scope": "the word ginseng in trade",
+        "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; species list and substitution warning match",
         "evidenceIds": [
-          "EVIDENCE-C7783FA49FB190B61EA03BBF",
-          "EVIDENCE-30DDA06E28729E8104F63EAB"
+          "EVIDENCE-8F84B9C38F0E15C08D861139",
+          "EVIDENCE-CA3D635661272DC4B4A0191D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "hekai:people",
-    "pageId": "hekai",
-    "sectionKey": "people",
-    "label": "The Lahu and an older planting",
-    "axis": "place",
+    "claimId": "ginseng-oolong:sweetness-why",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "sweetness-why",
+    "label": "Why the sweetness lasts",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
       "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "拉祜",
-        "pinyin": "Lahu",
-        "gloss": "a mountain people of southwest Yunnan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Planting history and Lahu tea.",
-    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Planting history and Lahu tea.",
-        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
-        "evidenceIds": [
-          "EVIDENCE-1A74A89C13C7856054872C33",
-          "EVIDENCE-B7A9B52EBDD2552F242420C8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:umbrella-trees",
-    "pageId": "hekai",
-    "sectionKey": "umbrella-trees",
-    "label": "Trees shaped by their pickers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
+        "taiwan",
+        "fujian",
+        "china"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "The form of Hekai's old trees.",
-    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
+    "scope": "four commercial samples only",
+    "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
     "sourceIds": [
-      "global-tea-hut-2021-07-p41"
+      "stavrianidi-2018"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The form of Hekai's old trees.",
-        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
+        "scope": "four commercial samples only",
+        "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; four samples, six new compounds, no ginsenosides match; no health remark",
         "evidenceIds": [
-          "EVIDENCE-7A244E736BB93994C21395D2"
+          "EVIDENCE-57A5CFDB8C85F4632363B27F",
+          "EVIDENCE-6B83FEAF68F03F064CBE6A6B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "hekai:where-it-is",
-    "pageId": "hekai",
-    "sectionKey": "where-it-is",
-    "label": "Where Hekai is",
-    "axis": "place",
+    "claimId": "goko:definition",
+    "pageId": "goko",
+    "sectionKey": "definition",
+    "label": "What Goko is",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
+      "cultivar": "goko"
     },
     "terms": [
       {
-        "original": "贺开",
-        "pinyin": "Hekai",
-        "gloss": "said to mean the source of water"
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
       },
       {
-        "original": "勐混",
-        "pinyin": "Menghun",
-        "gloss": "the town below the mountain"
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
       }
     ],
     "rev": 1,
-    "scope": "Location and administration of Hekai.",
-    "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
+    "scope": "Origin and use",
+    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
     "sourceIds": [
-      "global-tea-hut-2021-07-p41"
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Location and administration of Hekai.",
-        "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All of it checked in Global Tea Hut.",
+        "scope": "Origin and use",
+        "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace selection quoted; institute and 1954 list in several Kyoto Prefecture papers",
         "evidenceIds": [
-          "EVIDENCE-744B158254C884B30FAE42C9",
-          "EVIDENCE-A5FC15688301CAB9E22AE284"
+          "EVIDENCE-DB1157711512F4CDD607829C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "hengfengyuan:golden-bull",
-    "pageId": "hengfengyuan",
-    "sectionKey": "golden-bull",
-    "label": "Golden Bull is a separate mark",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
+    "claimId": "goko:landrace",
+    "pageId": "goko",
+    "sectionKey": "landrace",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
+      "cultivar": "goko"
     },
     "terms": [
       {
-        "original": "金牛",
-        "pinyin": "jīnniú",
-        "gloss": "golden bull"
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
       }
     ],
     "rev": 1,
-    "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-    "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
+    "scope": "How the Uji selections were made",
+    "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the Uji selections were made",
+        "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Outcrossing and landrace make-up quoted from the study introduction",
+        "evidenceIds": [
+          "EVIDENCE-6F1CB8DF67BA832C21AF32D5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goko:notice",
+    "pageId": "goko",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common tasting notes for shaded Goko",
+    "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-        "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Common tasting notes for shaded Goko",
+        "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree on aroma and savoury depth",
         "evidenceIds": []
       }
     ],
-    "pageVisibility": "draft"
+    "pageVisibility": "public"
   },
   {
-    "claimId": "hengfengyuan:ripe-brand",
-    "pageId": "hengfengyuan",
-    "sectionKey": "ripe-brand",
-    "label": "A name for ripe tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea (shou)"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
-    "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
-        "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "hengfengyuan:who",
-    "pageId": "hengfengyuan",
-    "sectionKey": "who",
+    "claimId": "golden-bull:maker",
+    "pageId": "golden-bull",
+    "sectionKey": "maker",
     "label": "Who Hengfengyuan is",
     "axis": "maker_history",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
+      "grade": "golden-bull"
     },
     "terms": [
       {
         "original": "恒丰源",
-        "pinyin": "héngfēngyuán",
-        "gloss": "Hengfengyuan, a brand name"
+        "pinyin": "héng fēng yuán",
+        "gloss": "Hengfengyuan, Changtai's ripe tea brand"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "golden-bull:what-it-is",
+    "pageId": "golden-bull",
+    "sectionKey": "what-it-is",
+    "label": "A product name, not a grade",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-bull"
+    },
+    "terms": [
+      {
+        "original": "金牛",
+        "pinyin": "jīn niú",
+        "gloss": "golden ox or bull; used here as a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "golden-flower:chemistry-why",
+    "pageId": "golden-flower",
+    "sectionKey": "chemistry-why",
+    "label": "Why it changes the tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "菌花香",
+        "pinyin": "jūn huā xiāng",
+        "gloss": "fungal flower aroma"
       },
       {
-        "original": "昌泰",
-        "pinyin": "chāngtài",
-        "gloss": "Changtai, the company that owns the brand"
+        "original": "茶多酚",
+        "pinyin": "chá duōfēn",
+        "gloss": "tea polyphenols"
       }
     ],
     "rev": 1,
-    "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
-    "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
+    "scope": "Studies of Fu brick, not other flowered teas",
+    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+    "sourceIds": [
+      "hu-2024",
+      "ma-2026",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Studies of Fu brick, not other flowered teas",
+        "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened; every figure checked in the text",
+        "evidenceIds": [
+          "EVIDENCE-53F3B6654907E6EA78E13E72",
+          "EVIDENCE-13F89A6A0B9DB595A4B5DDB3",
+          "EVIDENCE-8DDF9C697367A8DED5B8DD6A",
+          "EVIDENCE-F1173EB89A0E210FDD106B09"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:definition",
+    "pageId": "golden-flower",
+    "sectionKey": "definition",
+    "label": "What golden flowers are",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "金花",
+        "pinyin": "jīn huā",
+        "gloss": "golden flower"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fú zhuān",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the specks are and which teas carry them",
+    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+    "sourceIds": [
+      "ge-2016",
+      "global-tea-hut-2015-12-p11"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the specks are and which teas carry them",
+        "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked in both sources",
+        "evidenceIds": [
+          "EVIDENCE-01207AA399B716850A0879E2",
+          "EVIDENCE-1573C6DF9BF72C524B8C6194"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:flowering",
+    "pageId": "golden-flower",
+    "sectionKey": "flowering",
+    "label": "How the flowering is raised",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "发花",
+        "pinyin": "fā huā",
+        "gloss": "raising the flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "Conditions for flowering",
+    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
+    "sourceIds": [
+      "ge-2016",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Conditions for flowering",
+        "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Stage length and salt experiment checked in both studies",
+        "evidenceIds": [
+          "EVIDENCE-5324C2C999323FFC39FD27B3",
+          "EVIDENCE-4FACC691565FB9627ECE026E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:fungus-name",
+    "pageId": "golden-flower",
+    "sectionKey": "fungus-name",
+    "label": "The name of the fungus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "冠突散囊菌",
+        "pinyin": "guāntū sǎnnáng jūn",
+        "gloss": "the golden flower fungus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taxonomy and strain variety",
+    "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
+    "sourceIds": [
+      "chen-2017",
+      "hu-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Taxonomy and strain variety",
+        "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: 70 strains sorted by form, 15 by DNA; carcinogen line cut as a health hint",
+        "evidenceIds": [
+          "EVIDENCE-D5D96ECA289348727EAEC77E",
+          "EVIDENCE-1BBD290F95DEE53404ABB374"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:notice",
+    "pageId": "golden-flower",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot",
+    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p11",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot",
+        "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sweetness quoted in the magazine, mushroom note in the study",
+        "evidenceIds": [
+          "EVIDENCE-DBCAC576C01FF87285BA799C",
+          "EVIDENCE-5BC0C74F0747CF4207BAA377"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-jin:definition",
+    "pageId": "gong-jin",
+    "sectionKey": "definition",
+    "label": "A selling name, not a grade",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [
+      {
+        "original": "贡金",
+        "pinyin": "gòngjīn",
+        "gloss": "tribute gold; a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:not-established",
+    "pageId": "gong-jin",
+    "sectionKey": "not-established",
+    "label": "What is not established",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:not-gong-ting",
+    "pageId": "gong-jin",
+    "sectionKey": "not-gong-ting",
+    "label": "Do not read it as Gong Ting",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:where-seen",
+    "pageId": "gong-jin",
+    "sectionKey": "where-seen",
+    "label": "Where the word turns up",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [
+      {
+        "original": "贡金",
+        "pinyin": "gòngjīn",
+        "gloss": "tribute gold; a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-ting:appearance",
+    "pageId": "gong-ting",
+    "sectionKey": "appearance",
+    "label": "Reading the leaf",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
-        "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "gong-ting",
+        "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
       }
     ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "high-mountain:altitude-why",
-    "pageId": "high-mountain",
-    "sectionKey": "altitude-why",
-    "label": "Cool air and a gentler leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Catechins and altitude in two studies",
-    "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
-    "sourceIds": [
-      "chen-altitude-2014",
-      "wu-altitude-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Catechins and altitude in two studies",
-        "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; heights, 30 C and cultivar effect match",
-        "evidenceIds": [
-          "EVIDENCE-C2D1DC819AC2BDE3143F4F02",
-          "EVIDENCE-54CCD98B08DC84BE8A941C49",
-          "EVIDENCE-41AAD4B7F80A121B07BFE8A0",
-          "EVIDENCE-3682C998D64ECB77FC05D118"
-        ]
-      }
-    ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "high-mountain:definition",
-    "pageId": "high-mountain",
-    "sectionKey": "definition",
-    "label": "What high mountain means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "gong-ting:common-impressions",
+    "pageId": "gong-ting",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "高山",
-        "pinyin": "gao shan",
-        "gloss": "high mountain"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning and limits of the word",
-    "text": "Gao shan means high mountain. On tea it says something about where the leaf grew, not about the cultivar or how it was made, and its meaning depends on where it is used. Taiwan has an agreed line in common use. Elsewhere it is a description with no fixed height. Gaoshan is also the name of a village in the Yiwu hills of Yunnan, where the word on a pu'er may mean the village.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning and limits of the word",
-        "text": "Gao shan means high mountain. On tea it says something about where the leaf grew, not about the cultivar or how it was made, and its meaning depends on where it is used. Taiwan has an agreed line in common use. Elsewhere it is a description with no fixed height. Gaoshan is also the name of a village in the Yiwu hills of Yunnan, where the word on a pu'er may mean the village.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village name opened; usage agreed",
-        "evidenceIds": [
-          "EVIDENCE-DB6B77AE86431CA175DEF8B4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:elsewhere",
-    "pageId": "high-mountain",
-    "sectionKey": "elsewhere",
-    "label": "Where it promises less",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "高山出好茶",
-        "pinyin": "gao shan chu hao cha",
-        "gloss": "high mountains give good tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use of the term outside Taiwan",
-    "text": "In mainland China the phrase is praise more than measure, tied to the old saying that high mountains give good tea. A study in the Phoenix Mountains of Guangdong called its top garden, at 623 metres, the high altitude site, a height Taiwan would not count at all. Read the words together with the place and, where they are given, the metres.",
-    "sourceIds": [
-      "ren-altitude-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Use of the term outside Taiwan",
-        "text": "In mainland China the phrase is praise more than measure, tied to the old saying that high mountains give good tea. A study in the Phoenix Mountains of Guangdong called its top garden, at 623 metres, the high altitude site, a height Taiwan would not count at all. Read the words together with the place and, where they are given, the metres.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 623 m opened; saying agreed in three places",
-        "evidenceIds": [
-          "EVIDENCE-629AD7FF0582E8EA10C997E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:history",
-    "pageId": "high-mountain",
-    "sectionKey": "history",
-    "label": "How Taiwan went uphill",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "梅山",
-        "pinyin": "Meishan",
-        "gloss": "a township in Chiayi"
-      },
-      {
-        "original": "龙眼",
-        "pinyin": "Longyan",
-        "gloss": "a village in Meishan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of Taiwan high mountain tea",
-    "text": "Taiwan's high gardens date from the 1970s. In Meishan, Chiayi, farmers who had lived by longan and bamboo planted tea after the success of nearby Lugu. Lugu's gardens lie around 700 metres and these stood at about 1,100, and growers then kept climbing. The Longyan village area of Meishan is called the source of the style. Others tell of early planting on Lishan, so the very first garden is not settled.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of Taiwan high mountain tea",
-        "text": "Taiwan's high gardens date from the 1970s. In Meishan, Chiayi, farmers who had lived by longan and bamboo planted tea after the success of nearby Lugu. Lugu's gardens lie around 700 metres and these stood at about 1,100, and growers then kept climbing. The Longyan village area of Meishan is called the source of the style. Others tell of early planting on Lishan, so the very first garden is not settled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1970s, Meishan, 1,100 and 700 m opened; Lishan account noted",
-        "evidenceIds": [
-          "EVIDENCE-1DE0ABF40C272682C9CDB2E1",
-          "EVIDENCE-55DE5F68241F1049C4123D04"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:more-than-height",
-    "pageId": "high-mountain",
-    "sectionKey": "more-than-height",
-    "label": "What height does not settle",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
+      "grade": "gong-ting",
+      "form": "Loose"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Limits of altitude as a sign",
-    "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
-    "sourceIds": [
-      "ren-altitude-2025"
-    ],
+    "scope": "gong-ting",
+    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Limits of altitude as a sign",
-        "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Theanine result opened; quote corrected to the source",
-        "evidenceIds": [
-          "EVIDENCE-ECDC762A70DDF780BA35FD53"
-        ]
+        "scope": "gong-ting",
+        "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "high-mountain:taiwan-line",
-    "pageId": "high-mountain",
-    "sectionKey": "taiwan-line",
-    "label": "Taiwan's thousand metres",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "平地茶",
-        "pinyin": "ping di cha",
-        "gloss": "flatland tea"
-      },
-      {
-        "original": "阿里山",
-        "pinyin": "Alishan",
-        "gloss": "a tea area in Chiayi"
-      },
-      {
-        "original": "杉林溪",
-        "pinyin": "Shanlinxi",
-        "gloss": "a tea area in Nantou"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Lishan",
-        "gloss": "a tea area in Taichung"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiwan usage of the term",
-    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Taiwan usage of the term",
-        "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Threshold, contrast and three areas opened; matches the live Taiwan pages",
-        "evidenceIds": [
-          "EVIDENCE-D3C5C9604F6DF0A79B2E9025",
-          "EVIDENCE-02BD4BC1A5CC0659F1C3CD69"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:definition",
-    "pageId": "honey-fragrance",
+    "claimId": "gong-ting:definition",
+    "pageId": "gong-ting",
     "sectionKey": "definition",
-    "label": "A scent asked of the leaf",
+    "label": "What Gong Ting means",
     "axis": "grade",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "honey-fragrance"
+      "grade": "gong-ting",
+      "form": "Loose"
     },
     "terms": [
       {
-        "original": "蜜香",
-        "pinyin": "mi xiang",
-        "gloss": "honey fragrance"
+        "original": "宫廷",
+        "pinyin": "gōngtíng",
+        "gloss": "palace; used as a grade name"
       }
     ],
     "rev": 1,
-    "scope": "honey aroma as a named quality, with its bug bitten form",
-    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "scott-2020"
-    ],
+    "scope": "Loose ripe pu’er grading",
+    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "honey aroma as a named quality, with its bug bitten form",
-        "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
-          "EVIDENCE-2ABFB75919058BE92279844D"
-        ]
+        "scope": "Loose ripe pu’er grading",
+        "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
+        "approvedAt": "2026-11-23",
+        "reason": "Narrowed to loose ripe pu’er grading (pilot correction demo; awaiting Adrian’s review)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "gong-ting:grade-and-quality",
+    "pageId": "gong-ting",
+    "sectionKey": "grade-and-quality",
+    "label": "Grade is not quality",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "honey-fragrance"
+      "grade": "gong-ting",
+      "form": "Loose"
     },
     "terms": [],
     "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
+    "scope": "gong-ting",
+    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "diendiol I and hotrienol in bug bitten tea",
-        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B5586DE930494E8DB7BF0484"
-        ]
+        "scope": "gong-ting",
+        "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:name-on-the-label",
+    "pageId": "gong-ting",
+    "sectionKey": "name-on-the-label",
+    "label": "A grade, and a selling word",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:other-names",
+    "pageId": "gong-ting",
+    "sectionKey": "other-names",
+    "label": "Other names and other teas",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [
+      {
+        "original": "宫廷",
+        "pinyin": "gōngtíng",
+        "gloss": "palace; Palace Grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

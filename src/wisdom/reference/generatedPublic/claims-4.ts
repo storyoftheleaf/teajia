@@ -3,6 +3,537 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ban-tian-yao:relatives",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "relatives",
+    "label": "Its family on the mother side",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast genome relationships only.",
+    "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:history",
+    "pageId": "banzhang",
+    "sectionKey": "history",
+    "label": "A price that rose fast",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Prices for fresh leaf and finished tea rose steeply from the early 2000s, and the village became one of the best known names in pu’er.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:in-ripe-pu-er",
+    "pageId": "banzhang",
+    "sectionKey": "in-ripe-pu-er",
+    "label": "Banzhang in ripe pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Most of what the trade writes about Banzhang describes raw tea. Ripe cakes with Banzhang in the name do exist, but they are less common than raw ones, and the name is seldom backed by a stated leaf source. Reading Banzhang on a ripe cake as the village itself is not safe. It more often points to a Bulang style of ripe tea, thicker in body and stronger than a plain Menghai blend.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:known-for",
+    "pageId": "banzhang",
+    "sectionKey": "known-for",
+    "label": "The tea Banzhang is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Banzhang is known for raw pu’er from old trees. The trade describes it as strong and bitter at first, then quickly sweet, with a long aftertaste and a heavy body. It is one of the most expensive named villages in pu’er, and Lao Banzhang is often called the king of raw pu’er.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:old-and-new",
+    "pageId": "banzhang",
+    "sectionKey": "old-and-new",
+    "label": "Lao Banzhang and Xin Banzhang",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老班章",
+        "pinyin": "Lǎo Bānzhāng",
+        "gloss": "Old Banzhang"
+      },
+      {
+        "original": "新班章",
+        "pinyin": "Xīn Bānzhāng",
+        "gloss": "New Banzhang"
+      }
+    ],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Xin Banzhang means New Banzhang. It was founded by people who moved out of the old village. The two are priced very differently, with Lao Banzhang far higher. Sellers say Xin Banzhang is less bitter, but too few places agree on that to treat it as settled.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:on-a-label",
+    "pageId": "banzhang",
+    "sectionKey": "on-a-label",
+    "label": "Banzhang on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班章",
+        "pinyin": "Bānzhāng",
+        "gloss": "Banzhang"
+      },
+      {
+        "original": "老班章",
+        "pinyin": "Lǎo Bānzhāng",
+        "gloss": "Old Banzhang"
+      },
+      {
+        "original": "新班章",
+        "pinyin": "Xīn Bānzhāng",
+        "gloss": "New Banzhang"
+      }
+    ],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:where-it-is",
+    "pageId": "banzhang",
+    "sectionKey": "where-it-is",
+    "label": "Where Banzhang is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班章",
+        "pinyin": "Bānzhāng",
+        "gloss": "Banzhang"
+      },
+      {
+        "original": "老班章",
+        "pinyin": "Lǎo Bānzhāng",
+        "gloss": "Old Banzhang"
+      },
+      {
+        "original": "新班章",
+        "pinyin": "Xīn Bānzhāng",
+        "gloss": "New Banzhang"
+      }
+    ],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:basket-why",
+    "pageId": "basket-tea",
+    "sectionKey": "basket-why",
+    "label": "Why the weave matters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How a breathing package may affect ageing",
+    "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
+    "sourceIds": [
+      "puerh-containers-2026",
+      "wikipedia-zh-an-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:definition",
+    "pageId": "basket-tea",
+    "sectionKey": "definition",
+    "label": "A package that is also the mould",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [
+      {
+        "original": "篓装",
+        "pinyin": "lou zhuang",
+        "gloss": "basket packed"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liu Bao",
+        "gloss": "dark tea of Guangxi"
+      },
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An",
+        "gloss": "basket tea of Qimen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dark teas sold and aged in their baskets",
+    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:history",
+    "pageId": "basket-tea",
+    "sectionKey": "history",
+    "label": "Packed for the boat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao's move to pressed baskets and river trade",
+    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:making",
+    "pageId": "basket-tea",
+    "sectionKey": "making",
+    "label": "Steam, fill, press, rest",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Packing methods of Liu Bao and Liu An",
+    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:notice",
+    "pageId": "basket-tea",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and physical notes",
+    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "basket-tea:sizes",
+    "pageId": "basket-tea",
+    "sectionKey": "sizes",
+    "label": "From sixty kilograms to a few hundred grams",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Basket sizes and the difference from cased cakes",
+    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bei-dou:definition",
+    "pageId": "bei-dou",
+    "sectionKey": "definition",
+    "label": "What Bei Dou is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [
+      {
+        "original": "北斗一號",
+        "pinyin": "bei dou yi hao",
+        "gloss": "Northern Dipper Number 1"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and link to Da Hong Pao.",
+    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bei-dou:leaf-why",
+    "pageId": "bei-dou",
+    "sectionKey": "leaf-why",
+    "label": "A lean leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fresh leaf in one study; nothing about finished tea.",
+    "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bei-dou:origin",
+    "pageId": "bei-dou",
+    "sectionKey": "origin",
+    "label": "Who planted it, and when",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [
+      {
+        "original": "姚月明",
+        "pinyin": "yao yue ming",
+        "gloss": "Wuyi tea researcher"
+      }
+    ],
+    "rev": 1,
+    "scope": "Disagreement over date, person and identity.",
+    "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:in-hsinchu",
+    "pageId": "beipu",
+    "sectionKey": "in-hsinchu",
+    "label": "Beipu and the rest of Hsinchu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
+    "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:known-for",
+    "pageId": "beipu",
+    "sectionKey": "known-for",
+    "label": "Oriental Beauty, the tea Beipu is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng Měirén",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "膨風茶",
+        "pinyin": "Péngfēng chá",
+        "gloss": "bragging tea, a local name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
+    "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:leafhopper",
+    "pageId": "beipu",
+    "sectionKey": "leafhopper",
+    "label": "Why a leafhopper makes the tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "small green leafhopper"
+      },
+      {
+        "original": "青心大冇",
+        "pinyin": "Qīngxīn Dàmǎo",
+        "gloss": "Qingxin Dapang, a tea cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
+    "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:where-it-is",
+    "pageId": "beipu",
+    "sectionKey": "where-it-is",
+    "label": "Where Beipu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北埔",
+        "pinyin": "Běibù",
+        "gloss": "Beipu, a Hakka township in Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
+    "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:definition",
+    "pageId": "ben-shan",
+    "sectionKey": "definition",
+    "label": "Ben Shan, the close relative",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [
+      {
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "this mountain, or original mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home, habit and standing",
+    "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019",
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ben-shan:making",
     "pageId": "ben-shan",
     "sectionKey": "making",
@@ -119,6 +650,224 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "benifuki:catechins-why",
+    "pageId": "benifuki",
+    "sectionKey": "catechins-why",
+    "label": "The methylated catechins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "べにふうき",
+        "pinyin": "Benifuki",
+        "gloss": "cultivar name; beni means red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
+    "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
+    "sourceIds": [
+      "benifuki-catechins-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benifuki:definition",
+    "pageId": "benifuki",
+    "sectionKey": "definition",
+    "label": "What Benifuki is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "べにふうき",
+        "pinyin": "Benifuki",
+        "gloss": "cultivar name; beni means red"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding, parents and uses",
+    "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
+    "sourceIds": [
+      "benifuki-catechins-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benifuki:family",
+    "pageId": "benifuki",
+    "sectionKey": "family",
+    "label": "Where it sits among Japanese plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic grouping",
+    "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
+    "sourceIds": [
+      "seimei-genome-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:definition",
+    "pageId": "benihikari",
+    "sectionKey": "definition",
+    "label": "What Benihikari is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "べにひかり",
+        "pinyin": "Benihikari",
+        "gloss": "red light"
+      },
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      },
+      {
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and growth",
+    "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:history",
+    "pageId": "benihikari",
+    "sectionKey": "history",
+    "label": "A plant for Japanese black tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and revival of Japanese black tea",
+    "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:breeding",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "breeding",
+    "label": "A store for breeders",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Value of the population as germplasm.",
+    "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:definition",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "definition",
+    "label": "What the Qunti is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      },
+      {
+        "original": "洞庭山",
+        "pinyin": "dong ting shan",
+        "gloss": "Dongting mountains"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the population is and where.",
+    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:spread-why",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "spread-why",
+    "label": "How far apart the bushes are",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 sampled plants in one study.",
+    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun:bushes-why",
     "pageId": "bi-luo-chun",
     "sectionKey": "bushes-why",
@@ -176,794 +925,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Dongting style",
     "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:definition",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "definition",
-    "label": "What Bi Luo Chun is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碧螺春",
-        "pinyin": "bi luo chun",
-        "gloss": "green snail spring"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "Dongting shan",
-        "gloss": "the Dongting hills of Lake Tai"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its home",
-    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:down-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "down-why",
-    "label": "What is in the white down",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毫香",
-        "pinyin": "hao xiang",
-        "gloss": "down aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Trichomes of one study sample, not Dongting tea",
-    "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:elsewhere",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "elsewhere",
-    "label": "The name in Yunnan, Taiwan and beyond",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青心柑仔",
-        "pinyin": "qingxin ganzai",
-        "gloss": "a Taiwanese green tea bush of Sanxia"
-      },
-      {
-        "original": "大叶种",
-        "pinyin": "da ye zhong",
-        "gloss": "large leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Uses of the name outside Dongting",
-    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
-    "sourceIds": [
-      "wiki-biluochun-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:gardens",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "gardens",
-    "label": "Tea under fruit trees",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "果茶间作",
-        "pinyin": "guo cha jianzuo",
-        "gloss": "tea grown among fruit trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dongting garden practice; scent transfer unproven",
-    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:making",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "making",
-    "label": "Buds rubbed into snails",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "搓团",
-        "pinyin": "cuo tuan",
-        "gloss": "rubbing into balls"
-      },
-      {
-        "original": "提毫",
-        "pinyin": "ti hao",
-        "gloss": "raising the down"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dongting hand craft",
-    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:name-history",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "name-history",
-    "label": "Scary fragrance and an emperor",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吓煞人香",
-        "pinyin": "xia sha ren xiang",
-        "gloss": "scary fragrance"
-      },
-      {
-        "original": "碧螺峰",
-        "pinyin": "Biluo feng",
-        "gloss": "Green Snail Peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Naming legend and its challenge",
-    "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
-    "sourceIds": [
-      "wiki-biluochun-en",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:five-villages",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages",
-    "label": "The five villages",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:five-villages-line",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages-line",
-    "label": "Five villages in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:known-for",
-    "pageId": "bingdao",
-    "sectionKey": "known-for",
-    "label": "The tea Bingdao is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:known-for-line",
-    "pageId": "bingdao",
-    "sectionKey": "known-for-line",
-    "label": "Bingdao in the cup",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:old-trees",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees",
-    "label": "Old trees and the seed garden",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:old-trees-line",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees-line",
-    "label": "Old trees in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:on-a-label",
-    "pageId": "bingdao",
-    "sectionKey": "on-a-label",
-    "label": "Bingdao on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas labelled Bingdao",
-    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:where-it-is",
-    "pageId": "bingdao",
-    "sectionKey": "where-it-is",
-    "label": "Where Bingdao is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao village, Mengku Township, and its name",
-    "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:where-it-is-line",
-    "pageId": "bingdao",
-    "sectionKey": "where-it-is-line",
-    "label": "Bingdao in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao village, Mengku Township, and its name",
-    "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:why-prized",
-    "pageId": "bingdao",
-    "sectionKey": "why-prized",
-    "label": "Why Bingdao costs so much",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Market standing of Bingdao Laozhai",
-    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:why-prized-line",
-    "pageId": "bingdao",
-    "sectionKey": "why-prized-line",
-    "label": "The price in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Market standing of Bingdao Laozhai",
-    "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:history",
-    "pageId": "bulang-mountain",
-    "sectionKey": "history",
-    "label": "A newer famous mountain",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang is a pu’er area whose fame is recent. Its reputation grew with the rise of Banzhang, whose price pulled attention to the whole mountain.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:in-ripe-pu-er",
-    "pageId": "bulang-mountain",
-    "sectionKey": "in-ripe-pu-er",
-    "label": "Bulang in ripe pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang leaf is also used for ripe pu’er, and ripe cakes and loose tea sold under the name Bulang Mountain are common. The raw tea is strong, so ripe tea made from it is described by sellers as thick and full. Sellers disagree on whether it stays bitter after piling, so ripe Bulang tea is better judged cup by cup than from the name.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:known-for",
-    "pageId": "bulang-mountain",
-    "sectionKey": "known-for",
-    "label": "The tea it is known for",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:known-for-why",
-    "pageId": "bulang-mountain",
-    "sectionKey": "known-for-why",
-    "label": "Bitterness differs from village to village",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Bitter and sweet, measured",
-    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
-    "sourceIds": [
-      "bulang-sun-dried-puer-jzus-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:on-a-label",
-    "pageId": "bulang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Bulang Mountain on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:people",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people",
-    "label": "Who lives there",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:people-thought",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people-thought",
-    "label": "Pa'aileng's gift",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pa'aileng's gift",
-    "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:where-it-is",
-    "pageId": "bulang-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Bulang Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:definition",
-    "pageId": "bullet-tuo",
-    "sectionKey": "definition",
-    "label": "Two small shapes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [
-      {
-        "original": "子弹沱",
-        "pinyin": "zi dan tuo",
-        "gloss": "bullet tuo"
-      },
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "bowl shaped tea"
-      },
-      {
-        "original": "龙珠",
-        "pinyin": "long zhu",
-        "gloss": "dragon pearl"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of both shape names",
-    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
     "reviewState": "approved"
   }
 ];

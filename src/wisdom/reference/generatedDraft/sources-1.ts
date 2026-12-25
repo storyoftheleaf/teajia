@@ -41,6 +41,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E7%99%BD%E8%8C%B6"
   },
   {
+    "sourceId": "anji-birds-2023",
+    "publisher": "PeerJ",
+    "publisherRoleLabel": "Original research",
+    "title": "Role of tea plantations in the maintenance of bird diversity in Anji County, China",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9933740/"
+  },
+  {
     "sourceId": "assamica-ancient-trees-plant-diversity-2024",
     "publisher": "Plant Diversity",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -77,6 +86,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677303/"
   },
   {
+    "sourceId": "benifuki-catechins-2019",
+    "publisher": "Food Science and Nutrition",
+    "publisherRoleLabel": "Original research",
+    "title": "Catechin and caffeine contents in green tea at different harvest periods and their metabolism in miniature swine",
+    "author": "Wakamatsu, M. et al.",
+    "publishedDate": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694591/"
+  },
+  {
     "sourceId": "beta-ionone-2021",
     "publisher": "Plants",
     "publisherRoleLabel": "Original research",
@@ -102,6 +120,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-10-16",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/"
+  },
+  {
+    "sourceId": "brown-rice-tea-milling-2023",
+    "publisher": "Frontiers in Nutrition",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of degree of milling on nutritional quality, functional characteristics and volatile compounds of brown rice tea",
+    "author": "Zhou L, Sui Y, Zhu Z, et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10483151/"
   },
   {
     "sourceId": "bulang-sun-dried-puer-jzus-2019",
@@ -284,6 +311,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinanews.com/sh/2019/05-21/8842744.shtml"
   },
   {
+    "sourceId": "coumarin-japan-green-tea-2009",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Analysis of coumarin and its glycosidically bound precursor in Japanese green tea having sweet-herbaceous odour",
+    "author": "Yang, Z. et al.",
+    "publishedDate": "2009",
+    "url": "https://europepmc.org/article/AGR/IND44149860"
+  },
+  {
     "sourceId": "csan1-zijuan-scirep-2016",
     "publisher": "Scientific Reports",
     "publisherRoleLabel": "Original research",
@@ -426,6 +462,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-12",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11616295/"
+  },
+  {
+    "sourceId": "de-darjeeling-seasons-2026",
+    "publisher": "Journal of Food Science and Technology",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomic insights into seasonal variations in Darjeeling orthodox tea",
+    "author": "De D et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42502588"
   },
   {
     "sourceId": "deng-2023",
@@ -752,6 +797,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2014-08-p7",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Taiwan Tea Varietals",
+    "author": "Wu De",
+    "publishedDate": "2014-08",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2014-09-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea-growing Regions of Yunnan",
+    "author": "Wu De",
+    "publishedDate": "2014-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2014-09-p15",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -839,69 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "The Legend of Da Hong Pao",
     "author": "",
     "publishedDate": "2015-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-06-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Spring 2014 White Cockscomb Cliff Tea, Wuyi, Fujian",
-    "author": "",
-    "publishedDate": "2015-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-12-p11",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Golden Flowers",
-    "author": "",
-    "publishedDate": "2015-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-01-p11",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Red Dream: Reminiscing Traditional Dong Ding",
-    "author": "Yingyin Luo",
-    "publishedDate": "2016-01",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-03-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
-    "author": "",
-    "publishedDate": "2016-03",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-05-p33",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Emerald Dreams: The Many Shades of Japanese Green Tea",
-    "author": "Steve Kokker",
-    "publishedDate": "2016-05",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-09-p17",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Introduction to Taiwanese Oolong",
-    "author": "",
-    "publishedDate": "2016-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2016-09-p29",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Varietals of Taiwanese Oolong",
-    "author": "",
-    "publishedDate": "2016-09",
     "url": "https://globalteahut.org"
   }
 ];

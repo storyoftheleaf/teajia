@@ -21,13 +21,11 @@ export const CULTIVARS: Cultivar[] = [
     "id": "asahi",
     "name": "Asahi",
     "chineseName": "あさひ",
-    "altNames": [
-      "Morning Sun"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kyoto (Uji)",
+    "originRegion": "Uji, Kyoto Prefecture",
     "developedYear": 1954,
-    "parentage": "Selected from Uji native seedlings by Hirano Jinnojo.",
+    "parentage": "Selected from Uji seed-grown tea; parents unknown",
     "meaning": "Morning Sun"
   },
   {
@@ -37,7 +35,7 @@ export const CULTIVARS: Cultivar[] = [
     "altNames": [],
     "originCountry": "Japan",
     "developedYear": 1953,
-    "parentage": "Selected from Uji native seedlings.",
+    "parentage": "Selected from Uji seed-grown tea; parents unknown",
     "meaning": "Morning Dew"
   },
   {
@@ -76,14 +74,16 @@ export const CULTIVARS: Cultivar[] = [
   },
   {
     "id": "bai-wen",
-    "name": "Bai Lu",
+    "name": "Bai Wen",
     "chineseName": "白鷺",
     "altNames": [
+      "TTES 17",
+      "Tai Cha 17",
       "TTES No. 17",
       "TRES #17"
     ],
     "originCountry": "Taiwan",
-    "developedYear": 1983,
+    "originRegion": "Taiwan",
     "parentage": "Tainung #355 x Tainung #1958",
     "meaning": "Egret"
   },
@@ -92,12 +92,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Ban Tian Yao",
     "chineseName": "半天腰",
     "altNames": [
-      "Half-way to Heaven",
+      "Half-way to the Sky",
       "半天妖",
-      "半天夭"
+      "半天夭",
+      "Half-way to Heaven"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
+    "originRegion": "Wuyi Mountains, Fujian",
     "meaning": "Half-way to the Sky"
   },
   {
@@ -105,11 +106,12 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Bei Dou",
     "chineseName": "北斗",
     "altNames": [
+      "Bei Dou Yi Hao",
       "Northern Dipper",
       "Bei Dou Yi Hao (Bei Dou No. 1)"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
+    "originRegion": "Wuyi Mountains, Fujian",
     "meaning": "Northern Dipper"
   },
   {
@@ -125,9 +127,11 @@ export const CULTIVARS: Cultivar[] = [
     "id": "benifuki",
     "name": "Benifuki",
     "chineseName": "べにふうき",
-    "altNames": [],
+    "altNames": [
+      "Benifuuki"
+    ],
     "originCountry": "Japan",
-    "originRegion": "Kagoshima",
+    "originRegion": "Makurazaki, Kagoshima Prefecture",
     "developedYear": 1993,
     "parentage": "Benihomare x Makura Cd86",
     "meaning": "Red Riches"
@@ -135,23 +139,39 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "benihikari",
     "name": "Benihikari",
-    "chineseName": "べにひかり / 紅ひかり",
+    "chineseName": "べにひかり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kagoshima",
+    "originRegion": "Makurazaki, Kagoshima Prefecture",
     "developedYear": 1969,
-    "parentage": "Benikaori x Makura Cn1",
+    "parentage": "Benikaori x Cn1",
     "meaning": "Red Light"
   },
   {
     "id": "bi-luo-chun-qunti",
     "name": "Bi Luo Chun Qunti",
-    "chineseName": "碧螺春群体",
-    "altNames": [],
+    "chineseName": "碧螺春群体种",
+    "altNames": [
+      "Dongting Qunti"
+    ],
     "originCountry": "China",
-    "originRegion": "Dongting, Jiangsu",
-    "parentage": "The local seed grown population of the Dongting mountains.",
+    "originRegion": "Dongting hills, Suzhou, Jiangsu",
     "meaning": "Bi Luo Chun Population"
+  },
+  {
+    "id": "chin-hsin",
+    "name": "Chin Hsin",
+    "chineseName": "沁玉",
+    "altNames": [
+      "TTES 22",
+      "Tai Cha 22",
+      "TTES No. 22",
+      "TRES #22"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Taiwan",
+    "developedYear": 2014,
+    "parentage": "Jin Xuan x Qing Xin"
   },
   {
     "id": "cui-yu",
@@ -208,11 +228,11 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Da Yeh Oolong",
     "chineseName": "大葉烏龍",
     "altNames": [
+      "Da Ye Oolong",
       "Big Leaf Oolong"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Northern and eastern Taiwan",
-    "parentage": "Introduced from Fujian or Guangdong.",
+    "originRegion": "Northern and eastern Taiwan; stock from Fujian or Guangdong",
     "meaning": "Big Leaf Oolong"
   },
   {
@@ -243,21 +263,23 @@ export const CULTIVARS: Cultivar[] = [
     "id": "goko",
     "name": "Goko",
     "chineseName": "ごこう",
-    "altNames": [],
+    "altNames": [
+      "Gokou"
+    ],
     "originCountry": "Japan",
-    "originRegion": "Kyoto (Uji)",
+    "originRegion": "Uji, Kyoto Prefecture",
     "developedYear": 1954,
-    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute."
+    "parentage": "Selected from Uji seed-grown tea; parents unknown"
   },
   {
     "id": "gui-hua-xiang",
     "name": "Gui Hua Xiang",
     "chineseName": "桂花香",
     "altNames": [
-      "Osmanthus Dan Cong"
+      "Osmanthus Dancong"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
+    "originRegion": "Phoenix Mountains, Guangdong",
     "meaning": "Osmanthus Fragrance"
   },
   {
@@ -279,14 +301,16 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "hong-yun",
     "name": "Hong Yun",
-    "chineseName": "红韵",
+    "chineseName": "紅韻",
     "altNames": [
       "Red Rhyme",
+      "TTES 21",
+      "Tai Cha 21",
       "TTES No. 21",
       "TRES #21"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "Sun Moon Lake (Nantou)",
+    "originRegion": "Taiwan",
     "developedYear": 2008,
     "parentage": "Kyang x Qi Men Zhong",
     "meaning": "Red Rhyme"
@@ -321,10 +345,12 @@ export const CULTIVARS: Cultivar[] = [
     "id": "huangshan-qunti-zhong",
     "name": "Huangshan Qunti Zhong",
     "chineseName": "黄山群体种",
-    "altNames": [],
+    "altNames": [
+      "Huangshan Zhong",
+      "黄山种"
+    ],
     "originCountry": "China",
     "originRegion": "Huangshan, Anhui",
-    "parentage": "The local seed grown population of Huangshan.",
     "meaning": "Huangshan Population"
   },
   {
@@ -335,8 +361,8 @@ export const CULTIVARS: Cultivar[] = [
       "Shizu-Inzatsu 131"
     ],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
-    "parentage": "A seedling of a plant introduced from Assam; father unknown."
+    "originRegion": "Shizuoka Prefecture",
+    "parentage": "Seedling of Manipur No. 5, a plant introduced from India; father unknown"
   },
   {
     "id": "jilong-kan",
@@ -367,10 +393,10 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Ju Duo Zai",
     "chineseName": "锯朵仔",
     "altNames": [
-      "Saw-leaf Dan Cong"
+      "Saw Leaf Dancong"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
+    "originRegion": "Phoenix Mountains, Guangdong",
     "meaning": "Saw-leaf"
   },
   {
@@ -379,7 +405,7 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "かなやみどり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Kanaya, Shizuoka Prefecture",
     "developedYear": 1970,
     "parentage": "Shizuoka Zairai S6 x Yabukita"
   },
@@ -387,12 +413,9 @@ export const CULTIVARS: Cultivar[] = [
     "id": "kirari-31",
     "name": "Kirari 31",
     "chineseName": "きらり31",
-    "altNames": [
-      "Kirari"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Miyazaki",
-    "developedYear": 2015,
+    "originRegion": "Miyazaki Prefecture",
     "parentage": "Sakimidori x Saemidori"
   },
   {
@@ -401,17 +424,19 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "こまかげ",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kyoto (Uji)",
-    "parentage": "Selected from Uji native seedlings.",
+    "originRegion": "Uji, Kyoto Prefecture",
+    "parentage": "Selected from Uji seed-grown tea; parents unknown",
     "meaning": "Horse Shadow"
   },
   {
     "id": "koshun",
     "name": "Koshun",
     "chineseName": "香駿",
-    "altNames": [],
+    "altNames": [
+      "Koushun"
+    ],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Shizuoka Prefecture",
     "developedYear": 2000,
     "parentage": "Kurasawa x Kanayamidori"
   },
@@ -431,12 +456,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Long Jing #43",
     "chineseName": "龙井43号",
     "altNames": [
-      "Dragon Well #43"
+      "Longjing 43",
+      "Dragon Well 43"
     ],
     "originCountry": "China",
-    "originRegion": "Hangzhou (Zhejiang)",
+    "originRegion": "Hangzhou, Zhejiang",
     "developedYear": 1987,
-    "parentage": "Selected and cloned from the native Long Jing Qunti Zhong population.",
+    "parentage": "Selected from the Longjing Qunti population",
     "meaning": "Long Jing No. 43"
   },
   {
@@ -444,12 +470,10 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Long Jing Qunti Zhong",
     "chineseName": "龙井群体种",
     "altNames": [
-      "Old Long Jing",
-      "Traditional Dragon Well"
+      "Longjing Qunti"
     ],
     "originCountry": "China",
-    "originRegion": "Hangzhou (Zhejiang)",
-    "parentage": "The local seed grown population of West Lake.",
+    "originRegion": "West Lake, Hangzhou, Zhejiang",
     "meaning": "Long Jing Population"
   },
   {
@@ -477,9 +501,9 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "めいりょく",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Kanaya, Shizuoka Prefecture",
     "developedYear": 1986,
-    "parentage": "Yabukita seedling; father uncertain."
+    "parentage": "Yabukita x Z1 by DNA; the father on record is Yamatomidori"
   },
   {
     "id": "mengding-ganlu",
@@ -521,9 +545,11 @@ export const CULTIVARS: Cultivar[] = [
     "id": "oku-yutaka",
     "name": "Oku Yutaka",
     "chineseName": "おくゆたか",
-    "altNames": [],
+    "altNames": [
+      "Okuyutaka"
+    ],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Kanaya, Shizuoka Prefecture",
     "developedYear": 1983,
     "parentage": "Yutakamidori x F1NN8",
     "meaning": "Late Abundant"
@@ -532,11 +558,9 @@ export const CULTIVARS: Cultivar[] = [
     "id": "okuhikari",
     "name": "Okuhikari",
     "chineseName": "おくひかり",
-    "altNames": [
-      "Late Light"
-    ],
+    "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Shizuoka Prefecture",
     "developedYear": 1987,
     "parentage": "Yabukita x Shizu Cy225",
     "meaning": "Late Light"
@@ -544,12 +568,12 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "okumidori",
     "name": "Okumidori",
-    "chineseName": "おくみどり / 奥緑",
+    "chineseName": "おくみどり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Shizuoka Prefecture",
     "developedYear": 1974,
-    "parentage": "Yabukita seedling; father uncertain.",
+    "parentage": "Yabukita seedling; the recorded father, Shizuoka Zairai 16, is not supported by DNA",
     "meaning": "Late Green"
   },
   {
@@ -574,18 +598,6 @@ export const CULTIVARS: Cultivar[] = [
     ],
     "originCountry": "China",
     "originRegion": "Qimen, Anhui"
-  },
-  {
-    "id": "chin-hsin",
-    "name": "Qin Yu",
-    "chineseName": "沁玉",
-    "altNames": [
-      "TTES No. 22",
-      "TRES #22"
-    ],
-    "originCountry": "Taiwan",
-    "developedYear": 2014,
-    "parentage": "Jin Xuan x Qing Xin"
   },
   {
     "id": "qing-xin",
@@ -616,11 +628,14 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Qing Xin Gan Zhi",
     "chineseName": "青心柑仔",
     "altNames": [
+      "Qing Xin Gan Zai",
+      "Green Heart Mandarin",
+      "Chin Shin Gantzy",
       "Green Heart Orange",
       "Chin-Shin-Gantzy"
     ],
     "originCountry": "Taiwan",
-    "originRegion": "New Taipei (Sanxia)",
+    "originRegion": "Sanxia, New Taipei",
     "meaning": "Green Heart Orange"
   },
   {
@@ -631,8 +646,7 @@ export const CULTIVARS: Cultivar[] = [
       "Sparrow's Tongue"
     ],
     "originCountry": "China",
-    "originRegion": "Wuyi Mountains (Fujian)",
-    "parentage": "Raised from seed of the first Da Hong Pao mother bush."
+    "originRegion": "Wuyi Mountains, Fujian"
   },
   {
     "id": "rou-gui",
@@ -646,11 +660,11 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "saemidori",
     "name": "Saemidori",
-    "chineseName": "さえみどり / 冴緑",
+    "chineseName": "さえみどり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kagoshima",
-    "developedYear": 1990,
+    "originRegion": "Kagoshima Prefecture",
+    "developedYear": 1991,
     "parentage": "Yabukita x Asatsuyu",
     "meaning": "Clear Green"
   },
@@ -660,20 +674,20 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "さみどり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kyoto (Uji)",
+    "originRegion": "Uji, Kyoto Prefecture",
     "developedYear": 1954,
-    "parentage": "Selected from Uji native seedlings by Koyama Masajiro."
+    "parentage": "Selected from Uji seed-grown tea; parents unknown"
   },
   {
     "id": "shi-da-cha",
     "name": "Shi Da Cha",
     "chineseName": "柿大茶",
     "altNames": [
+      "Shidacha",
       "Persimmon Big Tea"
     ],
     "originCountry": "China",
-    "originRegion": "Taiping, Anhui",
-    "parentage": "The local seed grown population of Taiping.",
+    "originRegion": "Taiping (Huangshan District), Anhui",
     "meaning": "Persimmon Big Tea"
   },
   {
@@ -682,7 +696,7 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "静7132",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka"
+    "originRegion": "Shizuoka Prefecture"
   },
   {
     "id": "shui-jin-gui",
@@ -723,12 +737,12 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "sofu",
     "name": "Sofu",
-    "chineseName": "そうふう / 蒼風",
+    "chineseName": "そうふう",
     "altNames": [
-      "Blue Wind"
+      "Soufuu"
     ],
     "originCountry": "Japan",
-    "originRegion": "Shizuoka",
+    "originRegion": "Shizuoka Prefecture",
     "developedYear": 2002,
     "parentage": "Yabukita x Inzatsu 131",
     "meaning": "Blue Wind"
@@ -757,12 +771,11 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "takachiho",
     "name": "Takachiho",
-    "chineseName": "高千穂",
+    "chineseName": "たかちほ",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Miyazaki",
-    "developedYear": 1953,
-    "parentage": "Selected from local native seedlings in Miyazaki."
+    "originRegion": "Miyazaki Prefecture",
+    "parentage": "Selected from local seed-grown tea in Miyazaki; parents unknown"
   },
   {
     "id": "tie-guan-yin",
@@ -795,11 +808,13 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Tong Tian Xiang",
     "chineseName": "通天香",
     "altNames": [
+      "Jiang Hua Xiang",
+      "Ginger Flower Fragrance",
       "Heaven-Reaching Aroma",
       "Jiang Hua Xiang (Ginger Flower Fragrance)"
     ],
     "originCountry": "China",
-    "originRegion": "Phoenix Mountains (Guangdong)",
+    "originRegion": "Phoenix Mountains, Guangdong",
     "meaning": "Heaven-Reaching Aroma"
   },
   {
@@ -808,9 +823,9 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "うじひかり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kyoto (Uji)",
+    "originRegion": "Uji, Kyoto Prefecture",
     "developedYear": 1954,
-    "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute.",
+    "parentage": "Selected from Uji seed-grown tea; parents unknown",
     "meaning": "Light of Uji"
   },
   {
@@ -818,10 +833,10 @@ export const CULTIVARS: Cultivar[] = [
     "name": "Wu Yi",
     "chineseName": "武夷",
     "altNames": [
-      "Wuyi Oolong"
+      "Wuyi (Taiwan bush)"
     ],
     "originCountry": "Taiwan",
-    "parentage": "Introduced from China.",
+    "originRegion": "Northern Taiwan; introduced from China",
     "meaning": "Wuyi"
   },
   {
@@ -890,10 +905,13 @@ export const CULTIVARS: Cultivar[] = [
     "chineseName": "迎香",
     "altNames": [
       "Welcome Fragrance",
+      "TTES 20",
+      "Tai Cha 20",
       "TTES No. 20",
       "TRES #20"
     ],
     "originCountry": "Taiwan",
+    "originRegion": "Taiwan",
     "developedYear": 2004,
     "parentage": "TRES-2022 x Qing Xin",
     "meaning": "Welcome Fragrance"
@@ -915,12 +933,12 @@ export const CULTIVARS: Cultivar[] = [
   {
     "id": "yutakamidori",
     "name": "Yutakamidori",
-    "chineseName": "ゆたかみどり / 豊緑",
+    "chineseName": "ゆたかみどり",
     "altNames": [],
     "originCountry": "Japan",
-    "originRegion": "Kagoshima",
+    "originRegion": "Kagoshima Prefecture",
     "developedYear": 1966,
-    "parentage": "Asatsuyu seedling; father unknown.",
+    "parentage": "Asatsuyu seedling; father unknown",
     "meaning": "Abundant Green"
   },
   {
@@ -931,8 +949,7 @@ export const CULTIVARS: Cultivar[] = [
       "Native seedling tea"
     ],
     "originCountry": "Japan",
-    "originRegion": "Various",
-    "parentage": "Seed grown native population.",
+    "parentage": "Seed-grown local populations; not a single plant",
     "meaning": "Native"
   },
   {

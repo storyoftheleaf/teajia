@@ -5,7 +5,7 @@
  * of tea" only when it is listed here; any other is a "Mark", the word its section
  * already uses. "Kind of tea" stands until Adrian chooses his own word.
  */
-const LEAF_GRADES: ReadonlySet<string> = new Set(['gong-ting', 'gongjian', 'tian-jian', 'yi-ji']);
+const LEAF_GRADES: ReadonlySet<string> = new Set(['gong-ting', 'gongjian', 'jia-ji', 'tian-jian', 'yi-ji']);
 
 const KINDS_OF_TEA: ReadonlySet<string> = new Set([
   // Scented, or made inside a fruit

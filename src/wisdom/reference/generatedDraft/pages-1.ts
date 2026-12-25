@@ -387,6 +387,47 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "anji-county-zhejiang",
+    "slug": "anji-county-zhejiang",
+    "kind": "tea_area",
+    "label": "Anji",
+    "visibility": "public",
+    "nativeName": "安吉县",
+    "parentId": "zhejiang",
+    "leaf": "green",
+    "sourceIds": [
+      "anji-birds-2023",
+      "global-tea-hut-2019-07-p31",
+      "wiki-anji-county-en",
+      "wiki-anji-county-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A bamboo county in northern Zhejiang",
+        "sourceIds": [
+          "wiki-anji-county-en",
+          "wiki-anji-county-zh"
+        ]
+      },
+      {
+        "key": "mother-bush",
+        "label": "The old bush above Daxi",
+        "sourceIds": [
+          "global-tea-hut-2019-07-p31",
+          "wiki-anji-county-zh"
+        ]
+      },
+      {
+        "key": "gardens-and-birds-why",
+        "label": "What the land around a garden does",
+        "sourceIds": [
+          "anji-birds-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "anxi",
     "slug": "anxi",
     "kind": "major_region",
@@ -431,6 +472,76 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Anxi on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "asahi",
+    "slug": "asahi",
+    "kind": "cultivar",
+    "label": "Asahi",
+    "visibility": "public",
+    "nativeName": "あさひ",
+    "growsIn": "uji",
+    "leaf": "green",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "wikipedia-gyokuro"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Asahi is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "wikipedia-gyokuro"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What DNA showed about its child",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its Uji generation",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asatsuyu",
+    "slug": "asatsuyu",
+    "kind": "cultivar",
+    "label": "Asatsuyu",
+    "visibility": "public",
+    "nativeName": "あさつゆ",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Asatsuyu is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "offspring-why",
+        "label": "A parent of the southern cultivars",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
       }
     ]
   },
@@ -765,6 +876,42 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "bai-wen",
+    "slug": "bai-wen",
+    "kind": "cultivar",
+    "label": "Bai Lu",
+    "visibility": "public",
+    "nativeName": "白鷺",
+    "growsIn": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Bai Lu is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Two breeding lines",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "distance-why",
+        "label": "Why it stands apart from Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bamboo-tube",
     "slug": "bamboo-tube",
     "kind": "leaf_grade",
@@ -814,147 +961,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "banzhang",
-    "slug": "banzhang",
-    "kind": "tea_area",
-    "label": "Banzhang",
-    "visibility": "public",
-    "nativeName": "班章",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Banzhang is",
-        "sourceIds": []
-      },
-      {
-        "key": "old-and-new",
-        "label": "Lao Banzhang and Xin Banzhang",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Banzhang is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "A price that rose fast",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Banzhang on a label",
-        "sourceIds": []
-      },
-      {
-        "key": "in-ripe-pu-er",
-        "label": "Banzhang in ripe pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "basket-tea",
-    "slug": "basket-tea",
-    "kind": "leaf_grade",
-    "label": "Basket tea",
-    "visibility": "public",
-    "nativeName": "篓装茶",
-    "classOf": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41",
-      "puerh-containers-2026",
-      "wikipedia-puer",
-      "wikipedia-zh-an-tea"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A package that is also the mould",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Steam, fill, press, rest",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-12-p41"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Packed for the boat",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p45",
-          "global-tea-hut-2017-12-p41"
-        ]
-      },
-      {
-        "key": "sizes",
-        "label": "From sixty kilograms to a few hundred grams",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-12-p41",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "basket-why",
-        "label": "Why the weave matters",
-        "sourceIds": [
-          "puerh-containers-2026",
-          "wikipedia-zh-an-tea"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "beipu",
-    "slug": "beipu",
-    "kind": "tea_area",
-    "label": "Beipu",
-    "visibility": "public",
-    "nativeName": "北埔",
-    "parentId": "hsinchu",
-    "leaf": "oolong-tippy",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Beipu is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Oriental Beauty, the tea Beipu is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "leafhopper",
-        "label": "Why a leafhopper makes the tea",
-        "sourceIds": []
-      },
-      {
-        "key": "in-hsinchu",
-        "label": "Beipu and the rest of Hsinchu",
         "sourceIds": []
       }
     ]

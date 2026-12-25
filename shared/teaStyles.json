@@ -96,6 +96,16 @@
     "nativeName": "佳葉龍茶"
   },
   {
+    "id": "genmaicha",
+    "parent": "green",
+    "word": "Genmaicha",
+    "names": [
+      "Genmaicha",
+      "genmaicha"
+    ],
+    "nativeName": "玄米茶"
+  },
+  {
     "id": "ginseng-oolong",
     "parent": "oolong",
     "word": "Ginseng oolong",
@@ -103,6 +113,26 @@
       "Ginseng oolong"
     ],
     "nativeName": "人参乌龙"
+  },
+  {
+    "id": "gyokuro",
+    "parent": "green",
+    "word": "Gyokuro",
+    "names": [
+      "Gyokuro",
+      "gyokuro"
+    ],
+    "nativeName": "玉露"
+  },
+  {
+    "id": "hojicha",
+    "parent": "green",
+    "word": "Hojicha",
+    "names": [
+      "Hojicha",
+      "hojicha"
+    ],
+    "nativeName": "ほうじ茶"
   },
   {
     "id": "huangshan-maofeng",
@@ -202,6 +232,25 @@
     "nativeName": "六安瓜片"
   },
   {
+    "id": "matcha",
+    "parent": "green",
+    "word": "Matcha",
+    "names": [
+      "Matcha",
+      "matcha"
+    ],
+    "nativeName": "抹茶"
+  },
+  {
+    "id": "mengding-ganlu-green",
+    "parent": "green",
+    "word": "Mengding Ganlu",
+    "names": [
+      "Mengding Ganlu"
+    ],
+    "nativeName": "蒙顶甘露"
+  },
+  {
     "id": "mengding-huangya",
     "parent": "yellow",
     "word": "Mengding Huangya",
@@ -237,6 +286,16 @@
       "ruicaokui"
     ],
     "nativeName": "瑞草魁"
+  },
+  {
+    "id": "sencha",
+    "parent": "green",
+    "word": "Sencha",
+    "names": [
+      "Sencha",
+      "sencha"
+    ],
+    "nativeName": "煎茶"
   },
   {
     "id": "shai-hong",

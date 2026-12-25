@@ -2,6 +2,8 @@
 // Contract: docs/_notes/tea-wisdom-claims.md
 
 const HAN_SCRIPT = /\p{Script=Han}/u;
+/** A term's own-script form: Chinese characters, or kana for a Japanese tea or plant. */
+const NATIVE_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const CLAIM_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const AXES = new Set(['named_tea_history', 'grade', 'place', 'type', 'process', 'plant', 'maker_history', 'sensory_observation', 'terminology']);
 const NEVER_LISTING = new Set(['maker_history', 'terminology', 'sensory_observation', 'plant']);
@@ -99,7 +101,7 @@ export function validateLedger(ledger, sourcePages, provenance) {
 
     if (!Array.isArray(entry.terms)) fail(claimId, 'terms must be a list');
     for (const term of entry.terms) {
-      if (!HAN_SCRIPT.test(term?.original ?? '')) fail(claimId, 'terms[].original must contain Han script');
+      if (!NATIVE_SCRIPT.test(term?.original ?? '')) fail(claimId, 'terms[].original must contain Han script or kana');
       assertPublicText(claimId, 'terms[].pinyin', term.pinyin);
       assertPublicText(claimId, 'terms[].gloss', term.gloss);
     }

@@ -1136,8 +1136,8 @@ describe('growing regions', () => {
     expect(html).toContain('Places within Anhui');
     expect(html).toContain('href="/wisdom/region/lu-an-city-anhui"');
     expect(html).not.toContain('href="/wisdom/region/qimen-county-anhui"');
-    expect(html).toContain('Plants recorded within Anhui');
-    expect(html).toContain('href="/wisdom/cultivar/liu-an-gua-pian"');
+    expect(html).toContain('Plants from here');
+    expect(html).toContain('href="/wisdom/cultivar/shi-da-cha"');
     expect(html).not.toContain('No plant in the reference records this place as its origin yet');
   });
 

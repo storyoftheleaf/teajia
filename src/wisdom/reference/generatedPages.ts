@@ -422,6 +422,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "anji-county-zhejiang",
+      "slug": "anji-county-zhejiang",
+      "kind": "tea_area",
+      "label": "Anji",
+      "nativeName": "安吉县",
+      "parentId": "zhejiang",
+      "leaf": "green",
+      "sourceIds": [
+        "anji-birds-2023",
+        "global-tea-hut-2019-07-p31",
+        "wiki-anji-county-en",
+        "wiki-anji-county-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "A bamboo county in northern Zhejiang",
+          "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+          "sourceIds": [
+            "wiki-anji-county-en",
+            "wiki-anji-county-zh"
+          ]
+        },
+        {
+          "key": "mother-bush",
+          "label": "The old bush above Daxi",
+          "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+          "sourceIds": [
+            "global-tea-hut-2019-07-p31",
+            "wiki-anji-county-zh"
+          ]
+        },
+        {
+          "key": "gardens-and-birds-why",
+          "label": "What the land around a garden does",
+          "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. It is a study of birds and not of flavour.",
+          "sourceIds": [
+            "anji-birds-2023"
+          ]
+        }
+      ]
+    },
+    {
       "id": "anxi",
       "slug": "anxi",
       "kind": "major_region",
@@ -472,6 +515,79 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Anxi on a label",
           "text": "Anxi Tieguanyin is a protected name, and Anxi on a label is a statement about where the leaf grew. It says nothing about the style, which can be light and green or roasted, and nothing about the grade. Not every tea sold as Tieguanyin comes from Anxi: some is grown elsewhere, and some is made from other cultivars under the name. A township on a label, such as Xiping or Xianghua, is a narrower claim than Anxi, and a label rarely proves it.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "asahi",
+      "slug": "asahi",
+      "kind": "cultivar",
+      "label": "Asahi",
+      "nativeName": "あさひ",
+      "growsIn": "uji",
+      "leaf": "green",
+      "sourceIds": [
+        "japan-ssr-parentage-2021",
+        "wikipedia-gyokuro"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Asahi is",
+          "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021",
+            "wikipedia-gyokuro"
+          ]
+        },
+        {
+          "key": "parentage-why",
+          "label": "What DNA showed about its child",
+          "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "Its Uji generation",
+          "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asatsuyu",
+      "slug": "asatsuyu",
+      "kind": "cultivar",
+      "label": "Asatsuyu",
+      "nativeName": "あさつゆ",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Asatsuyu is",
+          "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "offspring-why",
+          "label": "A parent of the southern cultivars",
+          "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
         }
       ]
     },
@@ -832,6 +948,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "bai-wen",
+      "slug": "bai-wen",
+      "kind": "cultivar",
+      "label": "Bai Lu",
+      "nativeName": "白鷺",
+      "growsIn": "taiwan",
+      "leaf": "oolong-tippy",
+      "sourceIds": [
+        "hu-tea-germplasm-2014"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Bai Lu is",
+          "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "parentage",
+          "label": "Two breeding lines",
+          "text": "Both parents of Bai Lu were breeding lines of the station, known only by the numbers 355 and 1958. Line 1958 joins a plant chosen from Hankou stock with Bai Mao Hou, White Hair Monkey, an old bush of northern Taiwan. Number 16 came from the same two parents, so the two are full siblings. The study that sets out these families counts both among the descendants of Da Ye Oolong, Taiwan's old big leaf bush.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "distance-why",
+          "label": "Why it stands apart from Qing Xin",
+          "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        }
+      ]
+    },
+    {
       "id": "bamboo-tube",
       "slug": "bamboo-tube",
       "kind": "leaf_grade",
@@ -886,6 +1040,56 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "ban-tian-yao",
+      "slug": "ban-tian-yao",
+      "kind": "cultivar",
+      "label": "Ban Tian Yao",
+      "nativeName": "半天腰",
+      "growsIn": "wuyi-mountains",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "chen-2018-wuyi-metabolites",
+        "global-tea-hut-2019-09-p29",
+        "jiang-2024-fujian-snp",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ban Tian Yao is",
+          "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p29"
+          ]
+        },
+        {
+          "key": "origin",
+          "label": "Out of the seed gardens",
+          "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p29",
+            "jiang-2024-fujian-snp"
+          ]
+        },
+        {
+          "key": "leaf-why",
+          "label": "A catechin that stands out",
+          "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
+          "sourceIds": [
+            "chen-2018-wuyi-metabolites"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "Its family on the mother side",
+          "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
         }
       ]
     },
@@ -1008,6 +1212,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "bei-dou",
+      "slug": "bei-dou",
+      "kind": "cultivar",
+      "label": "Bei Dou",
+      "nativeName": "北斗",
+      "growsIn": "wuyi-mountains",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "chen-2018-wuyi-metabolites",
+        "global-tea-hut-2019-09-p37",
+        "global-tea-hut-2019-09-p45"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Bei Dou is",
+          "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p37",
+            "global-tea-hut-2019-09-p45"
+          ]
+        },
+        {
+          "key": "origin",
+          "label": "Who planted it, and when",
+          "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p37"
+          ]
+        },
+        {
+          "key": "leaf-why",
+          "label": "A lean leaf",
+          "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
+          "sourceIds": [
+            "chen-2018-wuyi-metabolites"
+          ]
+        }
+      ]
+    },
+    {
       "id": "beipu",
       "slug": "beipu",
       "kind": "tea_area",
@@ -1117,6 +1362,77 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "benifuki",
+      "slug": "benifuki",
+      "kind": "cultivar",
+      "label": "Benifuki",
+      "nativeName": "べにふうき",
+      "growsIn": "kagoshima-prefecture",
+      "leaf": "red",
+      "sourceIds": [
+        "benifuki-catechins-2019",
+        "seimei-genome-2024"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Benifuki is",
+          "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
+          "sourceIds": [
+            "benifuki-catechins-2019"
+          ]
+        },
+        {
+          "key": "catechins-why",
+          "label": "The methylated catechins",
+          "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
+          "sourceIds": [
+            "benifuki-catechins-2019"
+          ]
+        },
+        {
+          "key": "family",
+          "label": "Where it sits among Japanese plants",
+          "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
+          "sourceIds": [
+            "seimei-genome-2024"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benihikari",
+      "slug": "benihikari",
+      "kind": "cultivar",
+      "label": "Benihikari",
+      "nativeName": "べにひかり",
+      "growsIn": "kagoshima-prefecture",
+      "leaf": "red",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Benihikari is",
+          "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A plant for Japanese black tea",
+          "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33"
+          ]
+        }
+      ]
+    },
+    {
       "id": "bi-luo-chun",
       "slug": "bi-luo-chun",
       "kind": "tea_type",
@@ -1193,6 +1509,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "bi-luo-chun-qunti",
+      "slug": "bi-luo-chun-qunti",
+      "kind": "cultivar",
+      "label": "Bi Luo Chun Qunti (seed grown population)",
+      "nativeName": "碧螺春群体种",
+      "growsIn": "dongting-mountains-suzhou",
+      "leaf": "green",
+      "sourceIds": [
+        "lei-biluochun-gwas-2023",
+        "wiki-biluochun-zh"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What the Qunti is",
+          "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023",
+            "wiki-biluochun-zh"
+          ]
+        },
+        {
+          "key": "spread-why",
+          "label": "How far apart the bushes are",
+          "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023"
+          ]
+        },
+        {
+          "key": "breeding",
+          "label": "A store for breeders",
+          "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023"
+          ]
         }
       ]
     },
@@ -1505,6 +1861,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ceylon",
+      "slug": "ceylon",
+      "kind": "major_region",
+      "label": "Ceylon",
+      "nativeName": "锡兰",
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-james-taylor-ceylon",
+        "wikipedia-nuwara-eliya",
+        "wikipedia-tea-sri-lanka"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Ceylon is Sri Lanka",
+          "text": "Ceylon is the old name of Sri Lanka, the island off the southern tip of India, and tea kept the name after the country changed its own in 1972. Most of the crop is the large-leaf Assam kind, with some Chinese-type bushes, and most is made as orthodox red tea, called black tea on the packet. CTC, green and white teas are made too.",
+          "sourceIds": [
+            "wikipedia-tea-sri-lanka"
+          ]
+        },
+        {
+          "key": "highland-and-low",
+          "label": "High country and low country",
+          "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
+          "sourceIds": [
+            "wikipedia-nuwara-eliya",
+            "wikipedia-tea-sri-lanka"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The coffee that failed",
+          "text": "Ceylon was coffee country first. James Taylor, a Scot who had arrived in 1852, planted about 8 hectares of tea at Loolecondera near Kandy in 1867 and set up a factory there in 1872. From 1869 a fungus, coffee leaf rust, devastated the island's coffee, and planters turned to tea in large numbers. The estates drew their labour largely from Tamil workers, and since the 1970s smallholders have become an important part of the crop.",
+          "sourceIds": [
+            "wikipedia-james-taylor-ceylon",
+            "wikipedia-tea-sri-lanka"
+          ]
+        }
+      ]
+    },
+    {
       "id": "cha-wang-shu",
       "slug": "cha-wang-shu",
       "kind": "leaf_grade",
@@ -1632,6 +2029,130 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2015-01-p19",
             "qidan-kinetics-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiang-rai-province",
+      "slug": "chiang-rai-province",
+      "kind": "major_region",
+      "label": "Chiang Rai",
+      "nativeName": "清莱府",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "unban-miang-2026",
+        "wikipedia-chiang-rai-province",
+        "wikipedia-santikhiri",
+        "zhwiki-chiang-rai-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Thailand's northern corner",
+          "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+          "sourceIds": [
+            "wikipedia-chiang-rai-province",
+            "wikipedia-santikhiri"
+          ]
+        },
+        {
+          "key": "opium-to-tea",
+          "label": "From poppies to tea and coffee",
+          "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+          "sourceIds": [
+            "wikipedia-chiang-rai-province",
+            "wikipedia-santikhiri",
+            "zhwiki-chiang-rai-2026"
+          ]
+        },
+        {
+          "key": "assam-and-miang",
+          "label": "An older tea that is eaten",
+          "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+          "sourceIds": [
+            "unban-miang-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiayi-county",
+      "slug": "chiayi-county",
+      "kind": "tea_area",
+      "label": "Chiayi",
+      "nativeName": "嘉義",
+      "parentId": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "global-tea-hut-2016-09-p17",
+        "wikipedia-zh-chiayi",
+        "wikipedia-zh-meishan",
+        "wikipedia-zh-taiwan-tea"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "From the coast to Yushan",
+          "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+          "sourceIds": [
+            "wikipedia-zh-chiayi"
+          ]
+        },
+        {
+          "key": "meishan-history",
+          "label": "Bamboo hills turned to tea",
+          "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p17",
+            "wikipedia-zh-meishan"
+          ]
+        },
+        {
+          "key": "high-ground",
+          "label": "One of the two high tea counties",
+          "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+          "sourceIds": [
+            "wikipedia-zh-taiwan-tea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chin-hsin",
+      "slug": "chin-hsin",
+      "kind": "cultivar",
+      "label": "Qin Yu",
+      "nativeName": "沁玉",
+      "growsIn": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "global-tea-hut-2014-08-p7",
+        "hu-taiwan-ssr-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Number 22",
+          "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+          "sourceIds": [
+            "hu-taiwan-ssr-2023"
+          ]
+        },
+        {
+          "key": "protected",
+          "label": "A protected variety",
+          "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+          "sourceIds": [
+            "hu-taiwan-ssr-2023"
+          ]
+        },
+        {
+          "key": "not-qing-xin",
+          "label": "Not Chin Hsin",
+          "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+          "sourceIds": [
+            "global-tea-hut-2014-08-p7"
           ]
         }
       ]
@@ -2029,6 +2550,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "da-yeh-oolong",
+      "slug": "da-yeh-oolong",
+      "kind": "cultivar",
+      "label": "Da Yeh Oolong",
+      "nativeName": "大葉烏龍",
+      "growsIn": "taiwan",
+      "leaf": "oolong",
+      "sourceIds": [
+        "global-tea-hut-2014-08-p7",
+        "hu-tea-germplasm-2014",
+        "lee-its2-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Big leaf, small leaf family",
+          "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "breeding-history",
+          "label": "A mother of the station plants",
+          "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "names",
+          "label": "One name, several bushes",
+          "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+          "sourceIds": [
+            "global-tea-hut-2014-08-p7",
+            "lee-its2-2017"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dali",
       "slug": "dali",
       "kind": "major_region",
@@ -2211,6 +2773,86 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "daping-anxi",
+      "slug": "daping-anxi",
+      "kind": "tea_area",
+      "label": "Daping",
+      "nativeName": "大坪乡",
+      "parentId": "anxi",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "global-tea-hut-2018-08-p23",
+        "wiki-daping-anxi-zh",
+        "wiki-maoxie-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "A township of Anxi",
+          "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
+          "sourceIds": [
+            "wiki-daping-anxi-zh"
+          ]
+        },
+        {
+          "key": "mao-xie-home",
+          "label": "Home of Mao Xie",
+          "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
+          "sourceIds": [
+            "global-tea-hut-2018-08-p23",
+            "wiki-maoxie-zh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darjeeling",
+      "slug": "darjeeling",
+      "kind": "tea_area",
+      "label": "Darjeeling",
+      "nativeName": "大吉岭",
+      "parentId": "india",
+      "leaf": "red",
+      "sourceIds": [
+        "de-darjeeling-seasons-2026",
+        "wikipedia-darjeeling-tea"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Darjeeling is",
+          "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
+          "sourceIds": [
+            "wikipedia-darjeeling-tea"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "China bushes on a Himalayan slope",
+          "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
+          "sourceIds": [
+            "wikipedia-darjeeling-tea"
+          ]
+        },
+        {
+          "key": "flushes",
+          "label": "Four flushes and the muscatel",
+          "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
+          "sourceIds": [
+            "wikipedia-darjeeling-tea"
+          ]
+        },
+        {
+          "key": "season-why",
+          "label": "What the season changes in the leaf",
+          "text": "How different are the seasons chemically? A 2026 study profiled Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. With only six samples it shows that season matters, not how every garden behaves.",
+          "sourceIds": [
+            "de-darjeeling-seasons-2026"
+          ]
         }
       ]
     },
@@ -2449,6 +3091,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dongting-mountains-suzhou",
+      "slug": "dongting-mountains-suzhou",
+      "kind": "major_region",
+      "label": "Dongting Mountains",
+      "nativeName": "洞庭山",
+      "leaf": "green",
+      "sourceIds": [
+        "lei-biluochun-gwas-2023",
+        "wiki-biluochun-en"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Two hills in Lake Tai",
+          "text": "The Dongting Mountains are tea hills on Lake Tai at Suzhou in Jiangsu, in Wuzhong district. They come in two parts, the East Mountain, Dong Shan, and the West Mountain, Xi Shan, and growers and drinkers speak of them separately. This is the home of Bi Luo Chun. The name has nothing to do with Dongting Lake in Hunan, far to the west, where a different tea island lies.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023",
+            "wiki-biluochun-en"
+          ]
+        },
+        {
+          "key": "local-bushes",
+          "label": "The hills keep their own bushes",
+          "text": "The Dongting hills have a varied stock of bushes of their own. A 2023 study read the genes of 95 tea plants collected there, from six places of origin, and they fell into two genetic groups. The plants had crossed with one another over long cultivation, and bushes raised from seed differ far more than bushes raised from cuttings. A Dongting tea may therefore come from a mixed local planting and not from one repeated plant, though the place name alone does not say which.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023"
+          ]
+        }
+      ]
+    },
+    {
       "id": "fengqing",
       "slug": "fengqing",
       "kind": "tea_area",
@@ -2571,6 +3244,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Very large opened leaves, an orange yellow liquor, a mellow taste, and a strong, lasting fragrance of flowers and fruit.",
           "sourceIds": [
             "zheng-foshou-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fu-an-city-fujian",
+      "slug": "fu-an-city-fujian",
+      "kind": "tea_area",
+      "label": "Fu'an",
+      "nativeName": "福安市",
+      "parentId": "fujian",
+      "leaf": "red",
+      "sourceIds": [
+        "tanyang-aroma-2025",
+        "wiki-fuan-zh",
+        "wiki-zhang-tianfu-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "River valley between two ranges",
+          "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
+          "sourceIds": [
+            "wiki-fuan-zh"
+          ]
+        },
+        {
+          "key": "tanyang-history",
+          "label": "Tanyang village and its red tea",
+          "text": "Tanyang Gongfu, one of the three classic gongfu red teas of Fujian, takes its name from Tanyang village here. The account is that villagers took up the small leaved red tea method of the Wuyi mountains and made their own version succeed, more than a century ago. The tea is now a protected geographical indication.",
+          "sourceIds": [
+            "wiki-fuan-zh"
+          ]
+        },
+        {
+          "key": "tea-school-history",
+          "label": "The tea school of 1935",
+          "text": "Fu'an is also where modern tea study took hold in Fujian. In 1935 Zhang Tianfu, an agriculture graduate from a Fuzhou family, founded the provincial agricultural vocational school here as a place of tea research. He went on to build one of China's early tea rolling machines in 1941, and Wu Zhenduo, later called the father of Taiwan's tea industry, was among his students.",
+          "sourceIds": [
+            "wiki-zhang-tianfu-zh"
+          ]
+        },
+        {
+          "key": "flowery-red-why",
+          "label": "Where the flower smell comes from",
+          "text": "Some Tanyang red is now made with a light shaking step borrowed from oolong, which gives it a flowery and fruity smell. A 2025 study took such a tea apart. It found 70 volatile compounds, 29 of them active to the nose, and named seven as the main carriers of the scent: among them beta-ionone, with its violet note, nerolidol, geraniol, linalool and citral. The higher grades had clearly more of that aroma than the lower ones. The leaf came from the Jin Mudan cultivar grown in Fu'an, so the result is about that style and that bush.",
+          "sourceIds": [
+            "tanyang-aroma-2025"
           ]
         }
       ]
@@ -2891,6 +3612,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "fukuoka-prefecture",
+      "slug": "fukuoka-prefecture",
+      "kind": "tea_area",
+      "label": "Fukuoka",
+      "nativeName": "福岡県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2020-07-p29",
+        "japan-green-tea-compounds-2026",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-en-yame-2026",
+        "wikipedia-gyokuro"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Yame is",
+          "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
+          "sourceIds": [
+            "wikipedia-en-yame-2026"
+          ]
+        },
+        {
+          "key": "shaded-teas",
+          "label": "A home of shaded tea",
+          "text": "Yame is the largest home of gyokuro, the shaded leaf rolled into needles: more than 40 percent of Japan's comes from here, and Uji is the other great name for it. Fukuoka is also one of the two chief prefectures, with Mie, for kabusecha, which is shaded for a shorter time and less heavily. Both rest on the same idea: less light before picking keeps more of the sweet amino acids in the leaf and checks the catechins.",
+          "sourceIds": [
+            "japan-green-tea-compounds-2026",
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-gyokuro"
+          ]
+        },
+        {
+          "key": "finishing",
+          "label": "A warmer finishing fire",
+          "text": "Japanese makers give finished leaf a last drying heat, called hiire, and regions differ in how far they take it. Around Kyoto it is kept moderate and discreet. Around Yame it is meant to be clearly noticed, adding a toasted, nutty, sweet note over the green of the leaf. It is a regional habit more than a rule, and each maker decides.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gaba",
       "slug": "gaba",
       "kind": "tea_type",
@@ -3001,6 +3766,56 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "genmaicha",
+      "slug": "genmaicha",
+      "kind": "tea_type",
+      "label": "Genmaicha",
+      "nativeName": "玄米茶",
+      "parentId": "green",
+      "madeIn": [
+        "japan"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "brown-rice-tea-milling-2023",
+        "global-tea-hut-2016-05-p33",
+        "wikipedia-genmaicha-en"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What genmaicha is",
+          "text": "Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The tea is usually bancha or sencha. Some grains burst in the pan like popcorn, which gives the white flecks among the dark leaf. A version with matcha added comes out greener and stronger. The rice brings a warm, toasted, nutty side to the grassy one, so the cup sits between a tea and a roasted grain drink.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "wikipedia-genmaicha-en"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "Rice that stretched the tea",
+          "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today everyone in Japan drinks it. Who first mixed the two is told in more than one way, and none of the stories is proven.",
+          "sourceIds": [
+            "wikipedia-genmaicha-en"
+          ]
+        },
+        {
+          "key": "rice-why",
+          "label": "Where the toast smell comes from",
+          "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
+          "sourceIds": [
+            "brown-rice-tea-milling-2023"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "ginseng-oolong",
       "slug": "ginseng-oolong",
       "kind": "tea_type",
@@ -3040,6 +3855,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "sandasi-2016"
           ]
+        }
+      ]
+    },
+    {
+      "id": "goko",
+      "slug": "goko",
+      "kind": "cultivar",
+      "label": "Goko",
+      "nativeName": "ごこう",
+      "growsIn": "uji",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Goko is",
+          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "landrace",
+          "label": "Out of the seed gardens",
+          "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
+          "sourceIds": []
         }
       ]
     },
@@ -3540,6 +4391,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gui-hua-xiang",
+      "slug": "gui-hua-xiang",
+      "kind": "cultivar",
+      "label": "Gui Hua Xiang",
+      "nativeName": "桂花香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-twisted",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Gui Hua Xiang is",
+          "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "plant",
+          "label": "One name, more than one bush",
+          "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23",
+            "liu-2022-oolong-chloroplast"
+          ]
+        },
+        {
+          "key": "dna-why",
+          "label": "Its nearest match in the chloroplast",
+          "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. It cannot show the pollen parent, and it does not mean that the two smell alike.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gushu",
       "slug": "gushu",
       "kind": "leaf_grade",
@@ -3587,6 +4478,59 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "selling-word",
           "label": "A word sellers use",
           "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "gyokuro",
+      "slug": "gyokuro",
+      "kind": "tea_type",
+      "label": "Gyokuro",
+      "nativeName": "玉露",
+      "parentId": "green",
+      "madeIn": [
+        "uji",
+        "fukuoka-prefecture"
+      ],
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-green-tea-compounds-2026",
+        "wikipedia-gyokuro",
+        "wikipedia-matcha-en"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What gyokuro is",
+          "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "wikipedia-gyokuro"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "From frost cover to a named tea",
+          "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
+          "sourceIds": [
+            "wikipedia-gyokuro",
+            "wikipedia-matcha-en"
+          ]
+        },
+        {
+          "key": "shade-why",
+          "label": "What the dark does",
+          "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+          "sourceIds": [
+            "japan-green-tea-compounds-2026"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
           "sourceIds": []
         }
       ]
@@ -3723,6 +4667,56 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "ren-altitude-2025"
           ]
+        }
+      ]
+    },
+    {
+      "id": "hojicha",
+      "slug": "hojicha",
+      "kind": "tea_type",
+      "label": "Hojicha",
+      "nativeName": "ほうじ茶",
+      "parentId": "green",
+      "madeIn": [
+        "japan"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "wikipedia-hojicha-en",
+        "zhu-roasted-green-tea-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What hojicha is",
+          "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "wikipedia-hojicha-en"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A Kyoto answer to leftover leaf",
+          "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
+          "sourceIds": [
+            "wikipedia-hojicha-en"
+          ]
+        },
+        {
+          "key": "roast-why",
+          "label": "What the roast builds",
+          "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
+          "sourceIds": [
+            "zhu-roasted-green-tea-2021"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
+          "sourceIds": []
         }
       ]
     },
@@ -3871,6 +4865,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "hong-yun",
+      "slug": "hong-yun",
+      "kind": "cultivar",
+      "label": "Hong Yun",
+      "nativeName": "紅韻",
+      "growsIn": "taiwan",
+      "leaf": "red",
+      "sourceIds": [
+        "hu-tea-germplasm-2014"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A black tea plant",
+          "text": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "parentage",
+          "label": "Assam from India, Keemun from China",
+          "text": "Its parents met a generation before it got its number. The station crossed Kyang, a large leaf plant introduced from India, with Qi Men Zhong, the small leaf bush of Keemun black tea, and called the offspring line FKK-1. Number 21 was chosen out of that line. So one side is Indian and the other Chinese, and both were already black tea plants.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "Not the same as Ruby",
+          "text": "Hong Yun is easy to confuse with Hong Yu, number 18, which shares the first word of its name and is also a Taiwan black tea plant. Their families are different. Hong Yu crosses a Burmese large leaf tea with Taiwan's own wild mountain tea, while Hong Yun has no wild Taiwan parent at all: its two sides come from India and from Anhui.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        }
+      ]
+    },
+    {
       "id": "hsinchu",
       "slug": "hsinchu",
       "kind": "major_region",
@@ -3982,6 +5014,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2019-04-p4",
             "xia-aroma-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hualien-county",
+      "slug": "hualien-county",
+      "kind": "tea_area",
+      "label": "Hualien",
+      "nativeName": "花蓮",
+      "parentId": "taiwan",
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-zh-hualien",
+        "wikipedia-zh-ruisui"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The long east coast county",
+          "text": "Hualien lies on Taiwan's east side, long and narrow between the Central Range and the Pacific, with the lower Coastal Range running down it as well. It is the largest county on the island and nearly all of it is mountain, with flat land on only about a tenth. Its main tea ground is the Wuhe terrace in Ruisui township, a raised flat between two rivers in the long valley between the ranges.",
+          "sourceIds": [
+            "wikipedia-zh-hualien",
+            "wikipedia-zh-ruisui"
+          ]
+        },
+        {
+          "key": "wuhe-history",
+          "label": "A tea terrace from 1973",
+          "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+          "sourceIds": [
+            "wikipedia-zh-ruisui"
+          ]
+        },
+        {
+          "key": "honey-red",
+          "label": "Honey scented red tea",
+          "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
+          "sourceIds": [
+            "wikipedia-zh-ruisui"
           ]
         }
       ]
@@ -4306,6 +5378,53 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "huangshan-qunti-zhong",
+      "slug": "huangshan-qunti-zhong",
+      "kind": "cultivar",
+      "label": "Huangshan Qunti (seed grown population)",
+      "nativeName": "黄山群体种",
+      "growsIn": "huangshan",
+      "leaf": "green",
+      "sourceIds": [
+        "huangshan-landraces-2025",
+        "huangshanzhong-translocation-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What the Qunti is",
+          "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
+          "sourceIds": [
+            "huangshan-landraces-2025"
+          ]
+        },
+        {
+          "key": "genetics-why",
+          "label": "Two groups, much in common",
+          "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
+          "sourceIds": [
+            "huangshan-landraces-2025"
+          ]
+        },
+        {
+          "key": "decline",
+          "label": "Giving way to clones",
+          "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
+          "sourceIds": [
+            "huangshan-landraces-2025"
+          ]
+        },
+        {
+          "key": "place-why",
+          "label": "The same plant moved north",
+          "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
+          "sourceIds": [
+            "huangshanzhong-translocation-2025"
+          ]
+        }
+      ]
+    },
+    {
       "id": "huoshan-huangya",
       "slug": "huoshan-huangya",
       "kind": "tea_type",
@@ -4363,6 +5482,191 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wiki-huoshan-zh",
             "wikipedia-huoshan-huangya-en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huqiu-township-anxi",
+      "slug": "huqiu-township-anxi",
+      "kind": "tea_area",
+      "label": "Huqiu",
+      "nativeName": "虎邱镇",
+      "parentId": "anxi",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "wang-anxi-six-2026",
+        "wiki-huqiu-town-zh",
+        "wikipedia-en-huangjin-gui-2023"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The town called Huqiu",
+          "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
+          "sourceIds": [
+            "wiki-huqiu-town-zh"
+          ]
+        },
+        {
+          "key": "huang-jin-gui-history",
+          "label": "Where Huang Jin Gui began",
+          "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+          "sourceIds": [
+            "wikipedia-en-huangjin-gui-2023"
+          ]
+        },
+        {
+          "key": "one-garden-why",
+          "label": "One garden, six bushes",
+          "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+          "sourceIds": [
+            "wang-anxi-six-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "slug": "india",
+      "kind": "major_region",
+      "label": "India",
+      "nativeName": "印度",
+      "leaf": "red",
+      "sourceIds": [
+        "three-domestications-plos-2016",
+        "wikipedia-history-tea-india",
+        "wikipedia-nilgiri-tea"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where India's tea grows",
+          "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+          "sourceIds": [
+            "wikipedia-history-tea-india"
+          ]
+        },
+        {
+          "key": "known-for",
+          "label": "Three names, three landscapes",
+          "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
+          "sourceIds": [
+            "wikipedia-history-tea-india",
+            "wikipedia-nilgiri-tea"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "How an industry was built",
+          "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
+          "sourceIds": [
+            "wikipedia-history-tea-india"
+          ]
+        },
+        {
+          "key": "two-teas-why",
+          "label": "Two teas domesticated apart",
+          "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+          "sourceIds": [
+            "three-domestications-plos-2016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inzatsu-131",
+      "slug": "inzatsu-131",
+      "kind": "cultivar",
+      "label": "Inzatsu 131",
+      "nativeName": "印雑131",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021",
+        "japan-volatiles-2026",
+        "seimei-genome-2024",
+        "tea-ssr-map-2014"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Inzatsu 131 is",
+          "text": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021",
+            "seimei-genome-2024"
+          ]
+        },
+        {
+          "key": "aroma-why",
+          "label": "The grape note",
+          "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
+          "sourceIds": [
+            "japan-volatiles-2026"
+          ]
+        },
+        {
+          "key": "mapping",
+          "label": "A parent of the first tea gene map",
+          "text": "The plant has served science as well. A genetic map is drawn by crossing two plants and following which stretches of DNA travel together into the offspring, and it works only where the parents differ. The first such map of the tea plant was made from the offspring of Yabukita and Inzatsu 131.",
+          "sourceIds": [
+            "tea-ssr-map-2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "slug": "japan",
+      "kind": "major_region",
+      "label": "Japan",
+      "nativeName": "日本",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "global-tea-hut-2020-07-p29",
+        "japan-breeding-review-2026",
+        "wikipedia-en-history-of-tea-in-japan-2026",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-tencha-en",
+        "yabukita-snp-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Japan's tea grows",
+          "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "known-for",
+          "label": "What Japan is known for",
+          "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "How tea came to Japan",
+          "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29",
+            "wikipedia-en-history-of-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "plants-why",
+          "label": "Why Uji and Shizuoka differ in their old bushes",
+          "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "yabukita-snp-2019"
           ]
         }
       ]
@@ -4433,6 +5737,82 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "jia-ji",
+      "slug": "jia-ji",
+      "kind": "leaf_grade",
+      "label": "Jia Ji",
+      "nativeName": "甲级",
+      "classOf": "any",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2018-12-p43",
+        "global-tea-hut-2018-12-p53"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What the words mean",
+          "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with yi ji, grade B, below it. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+          "sourceIds": []
+        },
+        {
+          "key": "blue-seal",
+          "label": "Grade A and B on early cakes",
+          "text": "The clearest case is the Blue Seal family of raw pu'er cakes of the 1950s, some printed grade A and some grade B. Buyers' prejudice between the two caused trouble, so the grades were stamped over with a dark blue block and the cakes sold mixed. Chen Zhitong, a long student of these cakes, finds little difference between them in the cup. Red Seal is another matter: the few cakes marked grade A he reads as blended with more buds. The same two words can mean almost nothing on one wrapper and something real on another.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p43",
+            "global-tea-hut-2018-12-p53"
+          ]
+        },
+        {
+          "key": "tuo",
+          "label": "On the tuo from Xiaguan",
+          "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "jian-ou-city-fujian",
+      "slug": "jian-ou-city-fujian",
+      "kind": "tea_area",
+      "label": "Jian'ou",
+      "nativeName": "建瓯市",
+      "parentId": "fujian",
+      "leaf": "oolong-twisted",
+      "sourceIds": [
+        "global-tea-hut-2017-04-p53",
+        "wiki-jianou-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The old seat of northern Fujian",
+          "text": "Jian'ou is a county level city of Nanping in northern Fujian, south east of the Wuyi range on the upper Min river. It was once Jianzhou, and the old name Jianning in court records points here too. It is the largest county level area in the province, with wide bamboo forest beside its tea and fruit.",
+          "sourceIds": [
+            "global-tea-hut-2017-04-p53",
+            "wiki-jianou-zh"
+          ]
+        },
+        {
+          "key": "beiyuan-history",
+          "label": "North Park, the Song tribute gardens",
+          "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
+          "sourceIds": [
+            "global-tea-hut-2017-04-p53"
+          ]
+        },
+        {
+          "key": "end-of-cakes-history",
+          "label": "The order that ended the cakes",
+          "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
+          "sourceIds": [
+            "global-tea-hut-2017-04-p53"
+          ]
         }
       ]
     },
@@ -4934,6 +6314,111 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "jinzhai-county-lu-an",
+      "slug": "jinzhai-county-lu-an",
+      "kind": "tea_area",
+      "label": "Jinzhai",
+      "nativeName": "金寨县",
+      "parentId": "anhui",
+      "leaf": "green",
+      "sourceIds": [
+        "guapian-germplasm-2025",
+        "wiki-jinzhai-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The Dabie mountains corner of Anhui",
+          "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+          "sourceIds": [
+            "wiki-jinzhai-zh"
+          ]
+        },
+        {
+          "key": "guapian-ground",
+          "label": "Core ground of Guapian",
+          "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+          "sourceIds": [
+            "guapian-germplasm-2025"
+          ]
+        },
+        {
+          "key": "local-bushes-why",
+          "label": "Why the local bushes matter",
+          "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+          "sourceIds": [
+            "guapian-germplasm-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ju-duo-zai",
+      "slug": "ju-duo-zai",
+      "kind": "cultivar",
+      "label": "Ju Duo Zai",
+      "nativeName": "锯朵仔",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-twisted",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ju Duo Zai is",
+          "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+          "sourceIds": []
+        },
+        {
+          "key": "naming",
+          "label": "Named by the leaf",
+          "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen, and the study did not look at scent, so it cannot say where the almond comes from.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "junshan-island-hunan",
+      "slug": "junshan-island-hunan",
+      "kind": "major_region",
+      "label": "Junshan Island",
+      "nativeName": "君山岛",
+      "leaf": "yellow",
+      "sourceIds": [
+        "wiki-junshan-island-en"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "An island in Dongting Lake",
+          "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+          "sourceIds": [
+            "wiki-junshan-island-en"
+          ]
+        },
+        {
+          "key": "river-goddesses-history",
+          "label": "Named for two river goddesses",
+          "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+          "sourceIds": [
+            "wiki-junshan-island-en"
+          ]
+        }
+      ]
+    },
+    {
       "id": "junshan-yinzhen",
       "slug": "junshan-yinzhen",
       "kind": "tea_type",
@@ -4992,6 +6477,93 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
           "sourceIds": [
             "wiki-junshan-zh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kagoshima-prefecture",
+      "slug": "kagoshima-prefecture",
+      "kind": "tea_area",
+      "label": "Kagoshima",
+      "nativeName": "鹿児島県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "global-tea-hut-2020-07-p13",
+        "japan-breeding-review-2026",
+        "wikipedia-en-kagoshima-prefecture-2026",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-tencha-en"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Kagoshima is",
+          "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+          "sourceIds": [
+            "wikipedia-en-kagoshima-prefecture-2026",
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "early-spring",
+          "label": "An early spring",
+          "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p13",
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "cultivars",
+          "label": "Bushes chosen for the south",
+          "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanayamidori",
+      "slug": "kanayamidori",
+      "kind": "cultivar",
+      "label": "Kanayamidori",
+      "nativeName": "かなやみどり",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021",
+        "tea-chloroplast-2011"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Kanayamidori is",
+          "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "chloroplast-why",
+          "label": "A test of which parent gives what",
+          "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021",
+            "tea-chloroplast-2011"
+          ]
+        },
+        {
+          "key": "offspring",
+          "label": "What it passed on",
+          "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
           ]
         }
       ]
@@ -5100,6 +6672,109 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "kirari-31",
+      "slug": "kirari-31",
+      "kind": "cultivar",
+      "label": "Kirari 31",
+      "nativeName": "きらり31",
+      "growsIn": "miyazaki-prefecture",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Kirari 31 is",
+          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+          "sourceIds": []
+        },
+        {
+          "key": "family",
+          "label": "Three generations of southern breeding",
+          "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komakage",
+      "slug": "komakage",
+      "kind": "cultivar",
+      "label": "Komakage",
+      "nativeName": "こまかげ",
+      "growsIn": "uji",
+      "leaf": "green",
+      "sourceIds": [
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Komakage is",
+          "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "kyoto-list-history",
+          "label": "On the Kyoto list of 1954",
+          "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "koshun",
+      "slug": "koshun",
+      "kind": "cultivar",
+      "label": "Koshun",
+      "nativeName": "香駿",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "coumarin-japan-green-tea-2009",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Koshun is",
+          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "parentage-why",
+          "label": "A pedigree that passed the test",
+          "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "cherry-leaf",
+          "label": "A trace of cherry leaf",
+          "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
+          "sourceIds": [
+            "coumarin-japan-green-tea-2009"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "kunlu-mountain",
       "slug": "kunlu-mountain",
       "kind": "tea_area",
@@ -5192,6 +6867,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "wikipedia-zh-kunming-factory-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lam-dong-province",
+      "slug": "lam-dong-province",
+      "kind": "major_region",
+      "label": "Lam Dong",
+      "nativeName": "林同省",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "vietnam-wild-ancient-teas-molecules-2023",
+        "wikipedia-bao-loc",
+        "wikipedia-lam-dong"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Lam Dong is",
+          "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
+          "sourceIds": [
+            "wikipedia-lam-dong"
+          ]
+        },
+        {
+          "key": "bao-loc",
+          "label": "Bao Loc and the name B'Lao",
+          "text": "Bao Loc, on its own plateau, was called B'Lao, from a word in the K'ho language for land of the mu oil tree. The old name lives on in tea: B'lao tea is a registered trademark there. Tea is one of the province's main crops beside coffee and vegetables.",
+          "sourceIds": [
+            "wikipedia-bao-loc",
+            "wikipedia-lam-dong"
+          ]
+        },
+        {
+          "key": "green-and-oolong",
+          "label": "Green tea and Taiwanese oolong",
+          "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
+          "sourceIds": [
+            "vietnam-wild-ancient-teas-molecules-2023"
           ]
         }
       ]
@@ -5742,6 +7457,93 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "long-jing-43",
+      "slug": "long-jing-43",
+      "kind": "cultivar",
+      "label": "Long Jing No. 43",
+      "nativeName": "龙井43号",
+      "growsIn": "west-lake-hangzhou",
+      "leaf": "green",
+      "sourceIds": [
+        "longjing-peptides-2025",
+        "wang-2020-longjing43-genome"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Longjing 43 is",
+          "text": "Longjing 43 is a clone: one bush, chosen from the old seed grown Longjing population of Hangzhou and multiplied by cuttings, so that every plant under the name shares the same genes. The number goes back to its selection at the national Tea Research Institute in Hangzhou, where it was the 43rd single plant of 1960. It was recognised as a national variety in 1987.",
+          "sourceIds": []
+        },
+        {
+          "key": "plant",
+          "label": "Why gardens plant it",
+          "text": "Growers value it first for waking early, a week or more ahead of the old mixed gardens, in a tea whose first picking earns the most. Its shoots also come evenly, which makes picking and shaping in the pan more regular. The team that chose it for genome work counts it among the most widely grown tea cultivars in China, and lists cold resistance, early sprouting and ready adaptation to different plantations.",
+          "sourceIds": [
+            "wang-2020-longjing43-genome"
+          ]
+        },
+        {
+          "key": "leaf-why",
+          "label": "The clone and the crowd, measured",
+          "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush, though the count alone cannot prove it. The figures describe the samples tested, not every garden or year.",
+          "sourceIds": [
+            "longjing-peptides-2025"
+          ]
+        },
+        {
+          "key": "genome-why",
+          "label": "The bush whose genome was read",
+          "text": "In 2020 a team assembled a full genome for Longjing 43, about 3.26 billion letters of DNA laid out on 15 chromosome groups. That is roughly the size of the human genome, in a shrub. The team then read 139 other teas from around the world against it, which let them draw one family tree of cultivated tea and trace how much crossing lies behind it. Two tea genomes had been read before this one, those of Yunkang 10 and Shu Cha Zao.",
+          "sourceIds": [
+            "wang-2020-longjing43-genome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-jing-qunti-zhong",
+      "slug": "long-jing-qunti-zhong",
+      "kind": "cultivar",
+      "label": "Long Jing Qunti (seed grown population)",
+      "nativeName": "龙井群体种",
+      "growsIn": "west-lake-hangzhou",
+      "leaf": "green",
+      "sourceIds": [
+        "lei-biluochun-gwas-2023",
+        "longjing-altitude-2024",
+        "longjing-peptides-2025",
+        "wiki-xihu-longjing-zh"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Qunti means",
+          "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
+          "sourceIds": [
+            "wiki-xihu-longjing-zh"
+          ]
+        },
+        {
+          "key": "seed-why",
+          "label": "Why no two bushes match",
+          "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
+          "sourceIds": [
+            "lei-biluochun-gwas-2023"
+          ]
+        },
+        {
+          "key": "leaf",
+          "label": "Beside Number 43",
+          "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
+          "sourceIds": [
+            "longjing-altitude-2024",
+            "longjing-peptides-2025"
+          ]
+        }
+      ]
+    },
+    {
       "id": "longjing",
       "slug": "longjing",
       "kind": "tea_type",
@@ -6001,6 +7803,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-03-p15",
             "global-tea-hut-2017-03-p35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mae-salong-chiang-rai",
+      "slug": "mae-salong-chiang-rai",
+      "kind": "tea_area",
+      "label": "Mae Salong",
+      "nativeName": "美斯乐",
+      "parentId": "chiang-rai-province",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "wikipedia-doi-mae-salong",
+        "wikipedia-santikhiri"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "A Chinese village on a Thai ridge",
+          "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
+          "sourceIds": [
+            "wikipedia-santikhiri"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The army that stayed",
+          "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
+          "sourceIds": [
+            "wikipedia-santikhiri"
+          ]
+        },
+        {
+          "key": "tea",
+          "label": "Tea from Taiwan in place of opium",
+          "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
+          "sourceIds": [
+            "wikipedia-doi-mae-salong",
+            "wikipedia-santikhiri"
           ]
         }
       ]
@@ -6358,6 +8200,69 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "matcha",
+      "slug": "matcha",
+      "kind": "tea_type",
+      "label": "Matcha",
+      "nativeName": "抹茶",
+      "parentId": "green",
+      "madeIn": [
+        "uji",
+        "nishio-city-aichi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p41",
+        "japan-green-tea-compounds-2026",
+        "wikipedia-matcha-en",
+        "wikipedia-tencha-en"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What matcha is",
+          "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p41",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "making",
+          "label": "From covered bush to stone mill",
+          "text": "The bushes are covered for weeks before the spring picking. At the factory the leaf is steamed, blown up into the air to cool it and part the leaves, then carried through a long oven on wire belts. Nothing is rolled, so it comes out as flat, light flakes. Stems and hard veins are removed and the blade is cut small. The traditional mill is a pair of granite stones that turns slowly, because the heat of fast grinding spoils both the flavour and the silkiness, and one mill gives only a few spoonfuls in an hour.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p41",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A Song habit that stayed in Japan",
+          "text": "Whisked powdered tea was a fashion of Song China. The monk Eisai is credited with bringing tea seed and the practice to Japan around 1191. China later turned to loose leaf, while Japan kept the powder and built the tea ceremony around it. The bright green tea of today needed one more thing, shade. It was long dated to the late 16th century in Uji, but analysis of soil from an old Uji garden now puts it in the first half of the 15th century at the latest.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p41",
+            "wikipedia-matcha-en"
+          ]
+        },
+        {
+          "key": "colour-why",
+          "label": "Why one powder differs so much from another",
+          "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
+          "sourceIds": [
+            "japan-green-tea-compounds-2026",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice a vivid green powder, a thick savoury and sweet body with some bitterness at the edge, and a smell like seaweed or fresh laver.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "mei-zhan",
       "slug": "mei-zhan",
       "kind": "cultivar",
@@ -6423,6 +8328,94 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "ou-meizhan-2025"
           ]
+        }
+      ]
+    },
+    {
+      "id": "meiryoku",
+      "slug": "meiryoku",
+      "kind": "cultivar",
+      "label": "Meiryoku",
+      "nativeName": "めいりょく",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Meiryoku is",
+          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
+          "sourceIds": []
+        },
+        {
+          "key": "plant",
+          "label": "What growers see in it",
+          "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
+          "sourceIds": []
+        },
+        {
+          "key": "parentage-why",
+          "label": "A father who may not be the one on record",
+          "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mengding-ganlu-green",
+      "slug": "mengding-ganlu-green",
+      "kind": "tea_type",
+      "label": "Mengding Ganlu",
+      "nativeName": "蒙顶甘露",
+      "parentId": "green",
+      "madeIn": [
+        "mengding-mountain-ya-an"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "mengding-green-aroma-2025",
+        "mengshan-ganlu-aroma-2014",
+        "wikipedia-mengding-ganlu-en"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The sweet dew of Meng Mountain",
+          "text": "Mengding Ganlu is a green tea from Meng Mountain at Ya'an in Sichuan. The name means sweet dew of Mengding, the mountain's summit, and it echoes the title given to Wu Lizhen, the first planter there in the old story. It is made from very young spring shoots, a bud with its first leaf just opening, and the finished tea is small, curled and thick with down. It is the mountain's green counterpart to the yellow buds of Mengding Huangya.",
+          "sourceIds": [
+            "wikipedia-mengding-ganlu-en"
+          ]
+        },
+        {
+          "key": "making",
+          "label": "Three pannings, three rollings",
+          "text": "The leaf is first fixed in a very hot pan. Then rolling and pan work take turns, the traditional craft being described as three fryings and three rollings, each round at a gentler heat than the first. The rolling curls the shoot and breaks its surface a little, and each return to the pan drives off water and sets the curl. A last shaping in the hands raises the down, and low heat dries the tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "history",
+          "label": "An old name on a remade tea",
+          "text": "The sweet dew name is tied to the mountain in writing by the Ming dynasty, and tea from Mengding was sent to the court for centuries. The craft lapsed in the troubled decades before 1949 and was rebuilt in the late 1950s from older Mengding methods. What is drunk today follows that revival, and the traditional tea craft of the mountain is now on China's national list of intangible heritage.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma-why",
+          "label": "What a sweet dew smells of",
+          "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. It is one study, so treat that map as a lead.",
+          "sourceIds": [
+            "mengding-green-aroma-2025",
+            "mengshan-ganlu-aroma-2014"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice small downy curls, a tender smell that can recall chestnut or fresh corn, a sweet, brisk cup with a lingering sweetness, and a clear pale green liquor.",
+          "sourceIds": []
         }
       ]
     },
@@ -6946,6 +8939,89 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "miaoli-county",
+      "slug": "miaoli-county",
+      "kind": "tea_area",
+      "label": "Miaoli",
+      "nativeName": "苗栗",
+      "parentId": "taiwan",
+      "leaf": "oolong-tippy",
+      "sourceIds": [
+        "global-tea-hut-2016-09-p17",
+        "global-tea-hut-2016-09-p49",
+        "wikipedia-zh-miaoli",
+        "wikipedia-zh-taiwan-tea"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Hills between range and strait",
+          "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+          "sourceIds": [
+            "wikipedia-zh-miaoli"
+          ]
+        },
+        {
+          "key": "tea-townships",
+          "label": "The white tip townships",
+          "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p17",
+            "wikipedia-zh-taiwan-tea"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "One tea district with Taipei",
+          "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p49"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mie-prefecture",
+      "slug": "mie-prefecture",
+      "kind": "tea_area",
+      "label": "Mie",
+      "nativeName": "三重県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "wikipedia-en-sayama-tea-2026",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-zh-uji-tea-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Mie is",
+          "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "kabusecha",
+          "label": "Covered tea",
+          "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "old-name-and-uji",
+          "label": "An old name, and a place inside Uji tea",
+          "text": "Tea from this coast was named early: a text from the 14th century lists Kawai in Ise among the good tea places of Japan. Much later Mie has a second, quieter role. It is one of the four prefectures whose leaf may be finished in Kyoto and sold as Uji tea, so some Mie leaf travels under another name.",
+          "sourceIds": [
+            "wikipedia-en-sayama-tea-2026",
+            "wikipedia-zh-uji-tea-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "mingjian-township-nantou",
       "slug": "mingjian-township-nantou",
       "kind": "tea_area",
@@ -6993,6 +9069,90 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
           "sourceIds": [
             "global-tea-hut-2016-11-p03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miyazaki-prefecture",
+      "slug": "miyazaki-prefecture",
+      "kind": "tea_area",
+      "label": "Miyazaki",
+      "nativeName": "宮崎県",
+      "parentId": "japan",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-breeding-review-2026",
+        "wikipedia-en-kamairicha-2026",
+        "wikipedia-en-tea-in-japan-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Miyazaki is",
+          "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
+          "sourceIds": [
+            "wikipedia-en-kamairicha-2026",
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "kamairicha",
+          "label": "Pan-fired tea",
+          "text": "Most Japanese green tea is steamed. Kamairicha is heated in a hot iron pan, a way that came from China and stayed on in Kyushu, Miyazaki included. The leaf is rolled but not drawn into straight needles, so it dries curled like a comma, and the flavour leans to gentle roast and sweetness with little bite.",
+          "sourceIds": [
+            "wikipedia-en-kamairicha-2026",
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "cultivars",
+          "label": "A southern cultivar",
+          "text": "With Kagoshima, Miyazaki is a chief home of Yutakamidori, the second most planted cultivar in Japan after Yabukita, though a long way behind at 6 percent of the tea ground. It was selected from a seedling of Asatsuyu and buds earlier than Yabukita, which suits a southern spring.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moc-chau-son-la",
+      "slug": "moc-chau-son-la",
+      "kind": "tea_area",
+      "label": "Moc Chau",
+      "nativeName": "木州",
+      "parentId": "northern-vietnam-highlands",
+      "leaf": "green",
+      "sourceIds": [
+        "wikipedia-moc-chau",
+        "wikipedia-son-la"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Moc Chau is",
+          "text": "Moc Chau is an upland area of Son La province in north western Vietnam, about 200 kilometres from Hanoi by road. Son La is large, hilly country of plateaus and valleys that shares a long border with Laos. Moc Chau was long a district of its own, and the plateau still goes by its name.",
+          "sourceIds": [
+            "wikipedia-moc-chau",
+            "wikipedia-son-la"
+          ]
+        },
+        {
+          "key": "plateau",
+          "label": "A cool plateau between two rivers",
+          "text": "The plateau averages a little over 1,050 metres, with a mean temperature near 19 degrees. It lies between the Da River to the north east and the Ma River to the south west, and its climate has both subtropical and temperate highland traits.",
+          "sourceIds": [
+            "wikipedia-moc-chau"
+          ]
+        },
+        {
+          "key": "tea-and-people",
+          "label": "Green hills and their people",
+          "text": "Tea hills are one of the sights Moc Chau is visited for, along with dairy farming and waterfalls, and green tea is the tea most tied to them. The area is home to Tai and Muong communities, among others. Its old name comes from the Black Tai language.",
+          "sourceIds": [
+            "wikipedia-moc-chau"
           ]
         }
       ]
@@ -7185,6 +9345,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "nangang-district-taipei",
+      "slug": "nangang-district-taipei",
+      "kind": "tea_area",
+      "label": "Nangang",
+      "nativeName": "南港",
+      "parentId": "taiwan",
+      "leaf": "oolong-twisted",
+      "sourceIds": [
+        "global-tea-hut-2016-09-p49",
+        "wikipedia-zh-nangang"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Taipei's eastern hills",
+          "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
+          "sourceIds": [
+            "wikipedia-zh-nangang"
+          ]
+        },
+        {
+          "key": "first-bushes",
+          "label": "Camphor camp to tea hills",
+          "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p49",
+            "wikipedia-zh-nangang"
+          ]
+        },
+        {
+          "key": "coal-and-after",
+          "label": "Coal took the gardens",
+          "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p49",
+            "wikipedia-zh-nangang"
+          ]
+        }
+      ]
+    },
+    {
       "id": "nannuo-mountain",
       "slug": "nannuo-mountain",
       "kind": "tea_area",
@@ -7336,6 +9537,104 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "nara-prefecture",
+      "slug": "nara-prefecture",
+      "kind": "tea_area",
+      "label": "Nara",
+      "nativeName": "奈良県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2020-07-p03",
+        "global-tea-hut-2020-07-p29",
+        "japan-ssr-parentage-2021",
+        "wikipedia-en-sayama-tea-2026",
+        "wikipedia-en-tea-in-japan-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Nara tea grows",
+          "text": "Nara lies inland, south of Kyoto, and its tea is known as Yamato tea after the old province. One of its tea places is Tsukigase, a village in the mountains just over the border from the southernmost tea village of Kyoto. Gardens there sit at about 300 to 500 metres, which is high for Japanese tea.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p03"
+          ]
+        },
+        {
+          "key": "slow-spring",
+          "label": "A slower spring",
+          "text": "Height and long, hard winters make the climate cool. Buds open slowly, and around Tsukigase the first harvest comes a week to ten days after Shizuoka or the far south. Slow growth is credited with a bolder sweetness and a thicker liquor. Nara and Kyoto makers also tend to steam for the ordinary, shorter time, trusting the raw leaf.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p03",
+            "global-tea-hut-2020-07-p29"
+          ]
+        },
+        {
+          "key": "old-customs",
+          "label": "Old ties to temple and household",
+          "text": "Tea appears early in Nara's temple and village life. A 14th century text lists Muroo in Yamato among the good tea places. At Saidai-ji temple the offering of tea to the Buddha is still kept up in the ceremony called ochamori. In Nakazoshi, in Kashihara, a few families still grind their own leaf on their own millstones and drink it whisked with a pinch of salt.",
+          "sourceIds": [
+            "wikipedia-en-sayama-tea-2026",
+            "wikipedia-en-tea-in-japan-2026"
+          ]
+        },
+        {
+          "key": "yamatomidori",
+          "label": "Yamatomidori, Nara's bush",
+          "text": "Nara has its own cultivar, Yamatomidori, developed from tea bushes growing wild in the region. It also turns up in another family tree: a 2021 DNA study of Japanese cultivars identified Yamatomidori as a parent, until then unknown, of the cultivar Mie Ryokuho No. 1.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p03",
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nishio-city-aichi",
+      "slug": "nishio-city-aichi",
+      "kind": "tea_area",
+      "label": "Nishio",
+      "nativeName": "西尾市",
+      "parentId": "japan",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p41",
+        "global-tea-hut-2020-07-p29",
+        "wikipedia-en-nishio-2026",
+        "wikipedia-tencha-en"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Nishio is",
+          "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
+          "sourceIds": [
+            "wikipedia-en-nishio-2026"
+          ]
+        },
+        {
+          "key": "matcha",
+          "label": "A matcha town",
+          "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p41",
+            "wikipedia-en-nishio-2026",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "tencha-why",
+          "label": "Why the leaf is left flat",
+          "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p41",
+            "global-tea-hut-2020-07-p29",
+            "wikipedia-tencha-en"
+          ]
+        }
+      ]
+    },
+    {
       "id": "northern-vietnam-highlands",
       "slug": "northern-vietnam-highlands",
       "kind": "major_region",
@@ -7378,6 +9677,113 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The pu'er name on a label",
           "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "oku-yutaka",
+      "slug": "oku-yutaka",
+      "kind": "cultivar",
+      "label": "Oku Yutaka",
+      "nativeName": "おくゆたか",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Oku Yutaka is",
+          "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
+          "sourceIds": []
+        },
+        {
+          "key": "parentage",
+          "label": "An early mother, a late child",
+          "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of the earlier plants in Japan is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+          "sourceIds": []
+        },
+        {
+          "key": "uses",
+          "label": "What it is made into",
+          "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "okuhikari",
+      "slug": "okuhikari",
+      "kind": "cultivar",
+      "label": "Okuhikari",
+      "nativeName": "おくひかり",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Okuhikari is",
+          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
+          "sourceIds": []
+        },
+        {
+          "key": "parentage",
+          "label": "A Japanese mother, a Chinese father",
+          "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+          "sourceIds": []
+        },
+        {
+          "key": "plant",
+          "label": "In the garden",
+          "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "okumidori",
+      "slug": "okumidori",
+      "kind": "cultivar",
+      "label": "Okumidori",
+      "nativeName": "おくみどり",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Okumidori is",
+          "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026"
+          ]
+        },
+        {
+          "key": "parentage-why",
+          "label": "A father on paper",
+          "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "uses",
+          "label": "What it is made into",
+          "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026"
+          ]
         }
       ]
     },
@@ -7827,6 +10233,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "pinghe-county-fujian",
+      "slug": "pinghe-county-fujian",
+      "kind": "tea_area",
+      "label": "Pinghe",
+      "nativeName": "平和县",
+      "parentId": "fujian",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "baiyaqilan-grades-2026",
+        "wikipedia-zh-pinghe"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Hill county of south western Zhangzhou",
+          "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+          "sourceIds": [
+            "wikipedia-zh-pinghe"
+          ]
+        },
+        {
+          "key": "the-teas",
+          "label": "An oolong county",
+          "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
+          "sourceIds": [
+            "baiyaqilan-grades-2026",
+            "wikipedia-zh-pinghe"
+          ]
+        },
+        {
+          "key": "grades-why",
+          "label": "What separates the grades",
+          "text": "A 2026 study compared grades of Pinghe's Bai Ya Qi Lan, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. The comparison rests on only six samples, so it points to what to look for more than it settles it.",
+          "sourceIds": [
+            "baiyaqilan-grades-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pinglin-district-new-taipei",
       "slug": "pinglin-district-new-taipei",
       "kind": "tea_area",
@@ -7929,6 +10375,55 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What it does and does not tell you",
           "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "pu-er-city-yunnan",
+      "slug": "pu-er-city-yunnan",
+      "kind": "tea_area",
+      "label": "Pu'er City",
+      "nativeName": "普洱市",
+      "parentId": "yunnan",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2014-09-p11",
+        "li-ancient-tea-trees-2024",
+        "wikipedia-en-puer-city-2026",
+        "zhwiki-puer-city-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Pu'er City is",
+          "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
+          "sourceIds": [
+            "wikipedia-en-puer-city-2026"
+          ]
+        },
+        {
+          "key": "name-history",
+          "label": "Simao that became Pu'er",
+          "text": "The old town of Pu'er gave the tea its name because, under the Ming and Qing, it was where tea from south west Yunnan gathered to be sent on. The Qing made it the seat of a prefecture in 1729. In modern times the region was known as Simao, and in 2007 the city took back the name Pu'er. The old Pu'er county became Ning'er, and Simao stayed on as the name of the central district. Older books and labels may say Simao.",
+          "sourceIds": [
+            "zhwiki-puer-city-2026"
+          ]
+        },
+        {
+          "key": "name-on-a-label",
+          "label": "The city is not the tea",
+          "text": "Pu'er on a label usually names a kind of tea and says nothing about this city. The tea called pu'er is also made in Xishuangbanna and Lincang, and for much of the early trade most of it is said to have been grown in Xishuangbanna. A tea from Pu'er City is one from this prefecture, and a county or mountain name narrows it further.",
+          "sourceIds": [
+            "global-tea-hut-2014-09-p11"
+          ]
+        },
+        {
+          "key": "old-trees-why",
+          "label": "Why its old trees matter to geneticists",
+          "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+          "sourceIds": [
+            "li-ancient-tea-trees-2024"
+          ]
         }
       ]
     },
@@ -8437,6 +10932,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "qing-xin-gan-zhi",
+      "slug": "qing-xin-gan-zhi",
+      "kind": "cultivar",
+      "label": "Qing Xin Gan Zi",
+      "nativeName": "青心柑仔",
+      "growsIn": "taiwan",
+      "leaf": "green",
+      "sourceIds": [
+        "hu-tea-germplasm-2014",
+        "hung-taiwan-native-teas-2026",
+        "wikipedia-zh-sanxia"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The green tea bush of Sanxia",
+          "text": "Qing Xin Gan Zi, green heart mandarin, is a local Taiwan bush of the Chinese small leaf type, grown in New Taipei and above all in Sanxia. You will also see it as Gan Zai. Most of the island's well known bushes go to oolong, and this one is listed for green tea alone. Despite the shared opening words it is not a kind of Qing Xin: a 2014 study placed its DNA on another branch, with Qing Xin Da Mao and Da Ye Oolong.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "sanxia-history",
+          "label": "How Sanxia turned it green",
+          "text": "By the 1980s the export trade that had fed Sanxia was gone, and its tea land had shrunk from more than 1,000 hectares to little over 100. Wang Qingsong, who ran promotion for the farmers' association, proposed a green Bi Luo Chun made with the skills of Baozhong, and the new tea brought the gardens back. Summer leaf bitten by the small green leafhopper found a use of its own: since 2008 it has gone into a honey scented red tea.",
+          "sourceIds": [
+            "wikipedia-zh-sanxia"
+          ]
+        },
+        {
+          "key": "amino-why",
+          "label": "Full of the savoury acids",
+          "text": "A green tea tastes brothy and sweet largely through its free amino acids. In a 2026 study, makers at Taiwan's tea research station produced nine Taiwanese teas to the national standard and measured the leaf at each stage. When all nine were compared before any oxidation, the Sanxia Bi Luo Chun leaf, all of it from this bush, had the most free amino acids in total, though a small leaf black tea made from Qing Xin had more theanine. The authors read the total as likely a trait of the plant. Picking, leaf age and height differed between the teas too, so the bush is not the only possible cause.",
+          "sourceIds": [
+            "hung-taiwan-native-teas-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "qing-zhuan",
       "slug": "qing-zhuan",
       "kind": "tea_type",
@@ -8481,6 +11016,40 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands.",
           "sourceIds": [
             "zh-wikipedia-yangloudong-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-she",
+      "slug": "que-she",
+      "kind": "cultivar",
+      "label": "Que She",
+      "nativeName": "雀舌",
+      "growsIn": "wuyi-mountains",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "chen-2018-wuyi-metabolites"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Que She is",
+          "text": "Que She, Sparrow's Tongue, is a Wuyi bush for rock oolong, named for its small, narrow, pointed leaves. The same words are better known from green and yellow tea, where they describe a slim young bud of that shape. In Wuyi they name a plant, and the finished tea is a dark twisted oolong like its neighbours.",
+          "sourceIds": []
+        },
+        {
+          "key": "parentage",
+          "label": "A child of the Red Robe",
+          "text": "By most accounts Que She was chosen in the early 1980s from seedlings of the first Da Hong Pao mother bush at Jiulongke. A tea seedling is a new plant with two parents, so this would make it a child of Da Hong Pao and not a copy, and no account names the father. Others call it a small leaved sport found among the bushes and carried on by cuttings. No DNA study has settled it.",
+          "sourceIds": []
+        },
+        {
+          "key": "leaf-why",
+          "label": "Small leaf, rich in theanine",
+          "text": "A 2018 study measured fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. Que She was one of three that stood out for amino acids, beside Bai Ji Guan and Shui Jin Gui. It had 11.63 mg of theanine per gram, where Da Hong Pao had 2.61 and Bei Dou 0.8, and more glutamine than any other. Those are compounds tied to a brothy, savoury taste. It was also one of five bushes with almost none of the methylated catechin that Ban Tian Yao carries in quantity. So a child of Da Hong Pao, if that is what it is, can have a very different leaf from its parent.",
+          "sourceIds": [
+            "chen-2018-wuyi-metabolites"
           ]
         }
       ]
@@ -8757,6 +11326,125 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "saemidori",
+      "slug": "saemidori",
+      "kind": "cultivar",
+      "label": "Saemidori",
+      "nativeName": "さえみどり",
+      "growsIn": "kagoshima-prefecture",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Saemidori is",
+          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+          "sourceIds": [
+            "japan-breeding-review-2026"
+          ]
+        },
+        {
+          "key": "parentage-why",
+          "label": "A cross that DNA confirms",
+          "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "plant",
+          "label": "Why growers take it up",
+          "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saitama-prefecture",
+      "slug": "saitama-prefecture",
+      "kind": "tea_area",
+      "label": "Saitama",
+      "nativeName": "埼玉県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "wikipedia-en-iruma-2026",
+        "wikipedia-en-sayama-tea-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Sayama tea grows",
+          "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
+          "sourceIds": [
+            "wikipedia-en-iruma-2026",
+            "wikipedia-en-sayama-tea-2026"
+          ]
+        },
+        {
+          "key": "cold",
+          "label": "Tea near its northern edge",
+          "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+          "sourceIds": [
+            "wikipedia-en-sayama-tea-2026"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "Lost and revived",
+          "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
+          "sourceIds": [
+            "wikipedia-en-sayama-tea-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samidori",
+      "slug": "samidori",
+      "kind": "cultivar",
+      "label": "Samidori",
+      "nativeName": "さみどり",
+      "growsIn": "uji",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Samidori is",
+          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+          "sourceIds": [
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "Its children",
+          "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "san-he-liu-bao",
       "slug": "san-he-liu-bao",
       "kind": "named_tea",
@@ -8809,6 +11497,65 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "cns-wuzhou-aging-warehouse"
           ]
+        }
+      ]
+    },
+    {
+      "id": "sencha",
+      "slug": "sencha",
+      "kind": "tea_type",
+      "label": "Sencha",
+      "nativeName": "煎茶",
+      "parentId": "green",
+      "madeIn": [
+        "japan"
+      ],
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "global-tea-hut-2020-07-p29",
+        "wikipedia-sencha-en"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What sencha is",
+          "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "wikipedia-sencha-en"
+          ]
+        },
+        {
+          "key": "making",
+          "label": "Steam, then needles",
+          "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A way of rolling from 1738",
+          "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29"
+          ]
+        },
+        {
+          "key": "steaming-why",
+          "label": "How long the steam runs",
+          "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "global-tea-hut-2020-07-p29"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+          "sourceIds": []
         }
       ]
     },
@@ -9094,6 +11841,180 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice in aged raw pu’er",
           "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "shi-da-cha",
+      "slug": "shi-da-cha",
+      "kind": "cultivar",
+      "label": "Shi Da Cha (persimmon large leaf)",
+      "nativeName": "柿大茶",
+      "growsIn": "taiping-county-anhui",
+      "leaf": "green",
+      "sourceIds": [
+        "zhou-2023-shidacha"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Shi Da Cha is",
+          "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
+          "sourceIds": [
+            "zhou-2023-shidacha"
+          ]
+        },
+        {
+          "key": "strains",
+          "label": "Named strains inside it",
+          "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
+          "sourceIds": [
+            "zhou-2023-shidacha"
+          ]
+        },
+        {
+          "key": "aroma-why",
+          "label": "Where its flower comes from",
+          "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
+          "sourceIds": [
+            "zhou-2023-shidacha"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shifeng-mountain-hangzhou",
+      "slug": "shifeng-mountain-hangzhou",
+      "kind": "tea_area",
+      "label": "Shifeng, Lion Peak",
+      "nativeName": "狮峰",
+      "parentId": "west-lake-hangzhou",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2015-04-p9",
+        "wikipedia-longjing-en"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The peak above the Dragon Well",
+          "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth, and it is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+          "sourceIds": [
+            "global-tea-hut-2015-04-p9",
+            "wikipedia-longjing-en"
+          ]
+        },
+        {
+          "key": "dragon-king-history",
+          "label": "A drought and a dragon",
+          "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
+          "sourceIds": [
+            "global-tea-hut-2015-04-p9"
+          ]
+        },
+        {
+          "key": "flat-leaf-history",
+          "label": "Leaves in the emperor's clothing",
+          "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
+          "sourceIds": [
+            "global-tea-hut-2015-04-p9",
+            "wikipedia-longjing-en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shizu-7132",
+      "slug": "shizu-7132",
+      "kind": "cultivar",
+      "label": "Shizu-7132",
+      "nativeName": "静7132",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "coumarin-japan-green-tea-2009",
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A cultivar with a number for a name",
+          "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
+          "sourceIds": [
+            "coumarin-japan-green-tea-2009"
+          ]
+        },
+        {
+          "key": "aroma-why",
+          "label": "The cherry leaf molecule",
+          "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
+          "sourceIds": [
+            "coumarin-japan-green-tea-2009"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "Its named daughter",
+          "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
+          "sourceIds": [
+            "coumarin-japan-green-tea-2009",
+            "japan-ssr-parentage-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shizuoka",
+      "slug": "shizuoka",
+      "kind": "tea_area",
+      "label": "Shizuoka",
+      "nativeName": "静岡県",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "global-tea-hut-2020-07-p13",
+        "global-tea-hut-2020-07-p29",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-tencha-en",
+        "yabukita-snp-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Shizuoka is",
+          "text": "Shizuoka is a prefecture on the Pacific side of Japan's main island, between Tokyo and Nagoya. It has more of the country's tea ground than any other prefecture, about 40 percent, and most of it makes sencha. It lies far north for tea, and frost is a regular visitor. In the fields, small fans on poles stir the air so that cold does not settle on the new buds. Since 2024 Kagoshima has made more tea by weight, from less ground.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-tencha-en"
+          ]
+        },
+        {
+          "key": "plants",
+          "label": "The home of Yabukita",
+          "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p13",
+            "yabukita-snp-2019"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "Seeds, hand rolling and machines",
+          "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29",
+            "yabukita-snp-2019"
+          ]
+        },
+        {
+          "key": "deep-steaming-why",
+          "label": "Why Shizuoka steams longer",
+          "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "global-tea-hut-2020-07-p29"
+          ]
         }
       ]
     },
@@ -9671,6 +12592,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "sofu",
+      "slug": "sofu",
+      "kind": "cultivar",
+      "label": "Sofu",
+      "nativeName": "そうふう",
+      "growsIn": "shizuoka",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021",
+        "japan-volatiles-2026",
+        "seimei-genome-2024"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Sofu is",
+          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
+          "sourceIds": []
+        },
+        {
+          "key": "parentage-why",
+          "label": "An Assam grandparent",
+          "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021",
+            "japan-volatiles-2026",
+            "seimei-genome-2024"
+          ]
+        },
+        {
+          "key": "aroma-why",
+          "label": "A grape note in a green tea",
+          "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
+          "sourceIds": [
+            "japan-volatiles-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "song-zhong",
       "slug": "song-zhong",
       "kind": "cultivar",
@@ -9817,6 +12778,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Reading the word",
           "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "taiping-county-anhui",
+      "slug": "taiping-county-anhui",
+      "kind": "tea_area",
+      "label": "Taiping",
+      "nativeName": "太平县",
+      "parentId": "huangshan",
+      "leaf": "green",
+      "sourceIds": [
+        "wiki-huangshan-district-zh",
+        "wikipedia-taiping-houkui-zh"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "A county that changed its name",
+          "text": "Taiping was a county on the north side of the Huangshan peaks in southern Anhui, founded in the middle of the eighth century under the Tang. In the 1980s it was folded into the new city of Huangshan and became Huangshan District, with its seat at Gantang. Tea still carries the old county name, so Taiping on a label and Huangshan District on a map are the same country.",
+          "sourceIds": [
+            "wiki-huangshan-district-zh"
+          ]
+        },
+        {
+          "key": "houkeng-villages",
+          "label": "Houkeng, Hougang and Yanjia",
+          "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
+          "sourceIds": [
+            "wikipedia-taiping-houkui-zh"
+          ]
         }
       ]
     },
@@ -10094,6 +13086,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2020-06-p3",
             "wikipedia-zh-formosensis"
           ]
+        }
+      ]
+    },
+    {
+      "id": "takachiho",
+      "slug": "takachiho",
+      "kind": "cultivar",
+      "label": "Takachiho",
+      "nativeName": "高千穂",
+      "growsIn": "miyazaki-prefecture",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2020-07-p29"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Takachiho is",
+          "text": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
+          "sourceIds": [
+            "global-tea-hut-2020-07-p29"
+          ]
+        },
+        {
+          "key": "relatives",
+          "label": "A parent of Unkai",
+          "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
+          "sourceIds": []
         }
       ]
     },
@@ -10547,6 +13567,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "tong-tian-xiang",
+      "slug": "tong-tian-xiang",
+      "kind": "cultivar",
+      "label": "Tong Tian Xiang",
+      "nativeName": "通天香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-twisted",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Tong Tian Xiang is",
+          "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "family",
+          "label": "Ginger among the ten scents",
+          "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "lookalikes",
+          "label": "Jiang Mu Xiang, its near namesake",
+          "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23",
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "tongmu-village-wuyi",
       "slug": "tongmu-village-wuyi",
       "kind": "tea_area",
@@ -10602,6 +13660,66 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
           "sourceIds": [
             "liu-2022-wuyi-snp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tongqinghao",
+      "slug": "tongqinghao",
+      "kind": "producer",
+      "label": "Tongqinghao",
+      "nativeName": "同慶號",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2018-06-p19",
+        "global-tea-hut-2018-06-p43",
+        "wikipedia-tongqinghao-zh"
+      ],
+      "sections": [
+        {
+          "key": "who",
+          "label": "A Yiwu house of the Liu family",
+          "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43",
+            "wikipedia-tongqinghao-zh"
+          ]
+        },
+        {
+          "key": "cakes-history",
+          "label": "Loose pressing, a dragon horse and two lions",
+          "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43",
+            "wikipedia-tongqinghao-zh"
+          ]
+        },
+        {
+          "key": "old-and-new",
+          "label": "The old house and the name today",
+          "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p19",
+            "wikipedia-tongqinghao-zh"
+          ]
+        },
+        {
+          "key": "antique-cakes",
+          "label": "Antique cakes and the price of the name",
+          "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p19",
+            "global-tea-hut-2018-06-p43"
+          ]
+        },
+        {
+          "key": "who-holds-the-name",
+          "label": "When the name is on a label",
+          "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43",
+            "wikipedia-tongqinghao-zh"
           ]
         }
       ]
@@ -10740,6 +13858,126 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "uji",
+      "slug": "uji",
+      "kind": "tea_area",
+      "label": "Uji",
+      "nativeName": "宇治",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-green-tea-compounds-2026",
+        "wikipedia-en-tea-in-japan-2026",
+        "wikipedia-en-uji-tea-2026",
+        "wikipedia-zh-uji-tea-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Uji is",
+          "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-zh-uji-tea-2026"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "How Uji became the true tea",
+          "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
+          "sourceIds": [
+            "wikipedia-en-tea-in-japan-2026",
+            "wikipedia-en-uji-tea-2026"
+          ]
+        },
+        {
+          "key": "shade-and-sencha",
+          "label": "Shade and the rolled leaf",
+          "text": "Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
+          "sourceIds": [
+            "wikipedia-en-uji-tea-2026"
+          ]
+        },
+        {
+          "key": "shade-why",
+          "label": "Why shade sweetens the leaf",
+          "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
+          "sourceIds": [
+            "japan-green-tea-compounds-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ujihikari",
+      "slug": "ujihikari",
+      "kind": "cultivar",
+      "label": "Ujihikari",
+      "nativeName": "うじひかり",
+      "growsIn": "uji",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "japan-ssr-parentage-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ujihikari is",
+          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "plant",
+          "label": "The leaf",
+          "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "valle-del-cauca",
+      "slug": "valle-del-cauca",
+      "kind": "major_region",
+      "label": "Valle del Cauca",
+      "nativeName": "考卡山谷省",
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-chicoral",
+        "wikipedia-la-cumbre",
+        "wikipedia-valle-del-cauca"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Valle del Cauca is",
+          "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+          "sourceIds": [
+            "wikipedia-valle-del-cauca"
+          ]
+        },
+        {
+          "key": "bitaco",
+          "label": "Bitaco, tea beside a cloud forest",
+          "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
+          "sourceIds": [
+            "wikipedia-chicoral",
+            "wikipedia-la-cumbre"
+          ]
+        },
+        {
+          "key": "mountain-setting",
+          "label": "Fog at the pass",
+          "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
+          "sourceIds": [
+            "wikipedia-chicoral",
+            "wikipedia-la-cumbre"
+          ]
+        }
+      ]
+    },
+    {
       "id": "wangong-and-bohetang",
       "slug": "wangong-and-bohetang",
       "kind": "tea_area",
@@ -10793,6 +14031,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
           "sourceIds": [
             "forest-terrace-tea-sandu-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wazuka-town-kyoto",
+      "slug": "wazuka-town-kyoto",
+      "kind": "tea_area",
+      "label": "Wazuka",
+      "nativeName": "和束町",
+      "parentId": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "wikipedia-en-uji-tea-2026",
+        "wikipedia-en-wazuka-2026",
+        "wikipedia-zh-wazuka-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Wazuka is",
+          "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+          "sourceIds": [
+            "wikipedia-en-wazuka-2026",
+            "wikipedia-zh-wazuka-2026"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "Temple tea on the mountain",
+          "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+          "sourceIds": [
+            "wikipedia-en-uji-tea-2026",
+            "wikipedia-en-wazuka-2026"
+          ]
+        },
+        {
+          "key": "known-for",
+          "label": "What Wazuka grows",
+          "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+          "sourceIds": [
+            "wikipedia-en-wazuka-2026",
+            "wikipedia-zh-wazuka-2026"
           ]
         }
       ]
@@ -11163,6 +14444,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Ye fang on a label",
           "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "wu-yi",
+      "slug": "wu-yi",
+      "kind": "cultivar",
+      "label": "Wu Yi",
+      "nativeName": "武夷",
+      "growsIn": "pinglin-district-new-taipei",
+      "leaf": "oolong",
+      "sourceIds": [
+        "global-tea-hut-2014-08-p7",
+        "hu-tea-germplasm-2014",
+        "lee-its2-2017",
+        "wikipedia-zh-taiwan-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A Fujian name in Taiwan",
+          "text": "In Taiwan, Wu Yi can mean a particular tea plant: an oolong bush brought from China that carries the name of the mountains in northern Fujian. It belongs to the Chinese small leaf type and is listed for Baozhong and oolong. The name on its own is no sign that a tea came from the Wuyi Mountains, and the bush is not the same thing as Wuyi rock oolong.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "gardens",
+          "label": "Where it turns up",
+          "text": "It is a minor bush today. Growers in Muzha, the Tieguanyin hills of Taipei, plant a little of it beside Four Seasons Spring and Mei Zhan so that the whole picking does not fall in the same two weeks. It also grows in Pinglin and, less often, around Beipu, where it is sometimes called Da Ye, big leaf. Its leaf is only larger than that of other Taiwan bushes, not large leaf tea in the botanical sense.",
+          "sourceIds": [
+            "global-tea-hut-2014-08-p7",
+            "wikipedia-zh-taiwan-tea"
+          ]
+        },
+        {
+          "key": "relatives-why",
+          "label": "What the DNA says",
+          "text": "The name invites a guess that this is one of the familiar bushes of Wuyi, Shui Xian perhaps, which Taiwan also imported. The research station keeps the two apart, as separate introductions from China. A 2014 study compared 55 of its teas at 39 points in their DNA, and Wu Yi fell in the same branch as Qing Xin, Si Ji Chun and Bai Mao Hou, three of the island's oolong bushes. Nor is Wu Yi a single thing. A 2017 list of the island's varieties has a white heart and a red heart Wu Yi beside the plain one.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014",
+            "lee-its2-2017"
+          ]
         }
       ]
     },
@@ -11880,6 +15204,62 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "xishuangbanna-prefecture",
+      "slug": "xishuangbanna-prefecture",
+      "kind": "tea_area",
+      "label": "Xishuangbanna",
+      "nativeName": "西双版纳",
+      "parentId": "yunnan",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2014-09-p11",
+        "li-ancient-tea-trees-2024",
+        "zhwiki-xishuangbanna-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Xishuangbanna is",
+          "text": "Xishuangbanna is an autonomous prefecture of the Dai people in the far south west of Yunnan, with its seat at Jinghong. It meets Pu'er City to the north, Myanmar to the south west and Laos to the south east. The Lancang, the upper Mekong, runs down the length of it, with mountains to the east and west and valleys and basins between. Its name in the Dai language means twelve thousand rice fields, after an old land division.",
+          "sourceIds": [
+            "zhwiki-xishuangbanna-2026"
+          ]
+        },
+        {
+          "key": "climate",
+          "label": "Warm, wet and sheltered",
+          "text": "The prefecture sits at the northern edge of the tropics. The Ailao and Wuliang ranges to the north hold back cold air, and the summer monsoon brings warmth and rain from the south, so the year turns on a dry season from November to April and a wet one from May to October. Rainforest still survives in protected reserves, and the region counts as a home of the large-leaf tea of Asia.",
+          "sourceIds": [
+            "zhwiki-xishuangbanna-2026"
+          ]
+        },
+        {
+          "key": "river-sides",
+          "label": "Two sides of the river",
+          "text": "Tea people read the prefecture by the Lancang. The old Six Famous Tea Mountains cluster north east of the river, and in the early days of pu'er almost all tea of commerce is said to have come from Xishuangbanna. South west of the river lie Nannuo, Bada, Lao Ban Zhang and the rest of the Menghai hills, many of them sought after today. A tea labelled only Xishuangbanna could come from either side.",
+          "sourceIds": [
+            "global-tea-hut-2014-09-p11"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "From twelve panna to a prefecture",
+          "text": "The area was long ruled by its own Tai lords, who submitted to the Ming in 1382 and were kept on as native officials. In 1729 the Qing placed the six divisions east of the Lancang under a new Pu'er Prefecture, which is one reason tea from these hills went out under the name of a town to the north. The autonomous area was set up in 1953 and became a prefecture in 1956.",
+          "sourceIds": [
+            "zhwiki-xishuangbanna-2026"
+          ]
+        },
+        {
+          "key": "old-trees-why",
+          "label": "Why its old trees sit between two bloodlines",
+          "text": "What do the old tea trees here carry in their genes? A 2024 study read 16 DNA markers in ancient trees from across Yunnan, 381 of them large-leaf tea and 88 from its wild relatives. The large-leaf trees sorted into three gene pools, named for Pu'er, Lincang and Xishuangbanna. Yet by one test, 68% of those from Xishuangbanna were intermediates between the Pu'er and Lincang pools. The authors point to old tea trade, with seed and plants carried between places, as a likely reason. Their wider reading is that large-leaf tea was domesticated separately in all three.",
+          "sourceIds": [
+            "li-ancient-tea-trees-2024"
+          ]
+        }
+      ]
+    },
+    {
       "id": "y562",
       "slug": "y562",
       "kind": "named_tea",
@@ -12539,6 +15919,84 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yilan-county",
+      "slug": "yilan-county",
+      "kind": "tea_area",
+      "label": "Yilan",
+      "nativeName": "宜蘭",
+      "parentId": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "global-tea-hut-2016-09-p49",
+        "wikipedia-zh-yilan"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "A plain ringed by mountains",
+          "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+          "sourceIds": [
+            "wikipedia-zh-yilan"
+          ]
+        },
+        {
+          "key": "rain-why",
+          "label": "Why it rains so much",
+          "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+          "sourceIds": [
+            "wikipedia-zh-yilan"
+          ]
+        },
+        {
+          "key": "tea-and-district",
+          "label": "Tea areas and their ties north",
+          "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+          "sourceIds": [
+            "global-tea-hut-2016-09-p49"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ying-xiang",
+      "slug": "ying-xiang",
+      "kind": "cultivar",
+      "label": "Ying Xiang",
+      "nativeName": "迎香",
+      "growsIn": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "hu-tea-germplasm-2014",
+        "hung-taiwan-native-teas-2026"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Welcome fragrance",
+          "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "parentage",
+          "label": "Its family",
+          "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+          "sourceIds": [
+            "hu-tea-germplasm-2014"
+          ]
+        },
+        {
+          "key": "made-into",
+          "label": "Baozhong and red oolong",
+          "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+          "sourceIds": [
+            "hung-taiwan-native-teas-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yiwu-da-ye-zhong",
       "slug": "yiwu-da-ye-zhong",
       "kind": "cultivar",
@@ -12715,7 +16173,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "geographic-frame-why",
           "label": "Tea trees, read by their genes",
-          "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
+          "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 381 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
           "sourceIds": [
             "assamica-ancient-trees-plant-diversity-2024"
           ]
@@ -12788,6 +16246,143 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "yutakamidori",
+      "slug": "yutakamidori",
+      "kind": "cultivar",
+      "label": "Yutakamidori",
+      "nativeName": "ゆたかみどり",
+      "growsIn": "kagoshima-prefecture",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "japan-breeding-review-2026",
+        "japan-ssr-parentage-2021",
+        "tea-cold-hardiness-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yutakamidori is",
+          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026"
+          ]
+        },
+        {
+          "key": "parentage",
+          "label": "A daughter of Asatsuyu",
+          "text": "Yutakamidori was selected from a seedling of Asatsuyu, the first Japanese green tea cultivar to be registered. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-breeding-review-2026",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "cold-why",
+          "label": "Why it belongs in the warm south",
+          "text": "A tea bud hardens against frost through autumn and softens again towards spring, and cultivars keep different clocks. Researchers in Kagoshima froze buds of Yabukita and Yutakamidori week by week through 10 winters to follow this. Yabukita began hardening earlier and did it faster. It also needed stronger cold and longer days before it started to let go, and then let go more slowly. Yutakamidori is the readier of the two to wake. That gives an early crop where winters are mild, and leaves young growth open to a late cold night where they are not.",
+          "sourceIds": [
+            "tea-cold-hardiness-2021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zairai",
+      "slug": "zairai",
+      "kind": "cultivar",
+      "label": "Zairai",
+      "nativeName": "在来",
+      "growsIn": "japan",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p33",
+        "global-tea-hut-2020-07-p13",
+        "japan-ssr-parentage-2021",
+        "yabukita-snp-2019"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What zairai is",
+          "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "seed-why",
+          "label": "Why no two bushes match",
+          "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "japan-ssr-parentage-2021"
+          ]
+        },
+        {
+          "key": "genetics-why",
+          "label": "Uji and Shizuoka seed teas differ",
+          "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
+          "sourceIds": [
+            "japan-ssr-parentage-2021",
+            "yabukita-snp-2019"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "How cuttings took over",
+          "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p33",
+            "global-tea-hut-2020-07-p13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhao-an-county-fujian",
+      "slug": "zhao-an-county-fujian",
+      "kind": "tea_area",
+      "label": "Zhao'an",
+      "nativeName": "诏安县",
+      "parentId": "fujian",
+      "leaf": "oolong",
+      "sourceIds": [
+        "wiki-baxian-zh",
+        "wiki-zhaoan-zh",
+        "zhaoan-baxian-turning-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The southern tip of Fujian",
+          "text": "Zhao'an is the southernmost county of Fujian, in Zhangzhou, against the Guangdong border, with Pinghe to the north and the sea of the Taiwan Strait to the south. It is mountain and coast together: the high point is 1,152 metres, valleys run down to a broken shoreline, and forest covers much of the land.",
+          "sourceIds": [
+            "wiki-zhaoan-zh"
+          ]
+        },
+        {
+          "key": "baxian-bush-history",
+          "label": "Home of the Ba Xian bush",
+          "text": "The county's own tea plant is Ba Xian, Eight Immortals. It was selected, one plant at a time, from the bushes of Zhaiping village in Xiuzhuan town between 1965 and 1986, was first called the big leaf Huang Dan of Tingyang, and was passed as a national variety in 1994. It grows as a tree with large leaves and buds extremely early in spring, and it is widely planted across the oolong areas of Fujian and Guangdong. The Phoenix Dancong that is also called Ba Xian is a different plant.",
+          "sourceIds": [
+            "wiki-baxian-zh"
+          ]
+        },
+        {
+          "key": "turning-why",
+          "label": "What harder turning does",
+          "text": "Oolong's scent is made largely in the turning, when leaves are tossed, bruised and left to rest. A 2026 study made Zhao'an Baxian two ways, turned lightly and turned hard. Harder turning cut the catechins and flavonol glycosides that taste bitter and drying, raised amino acids that taste savoury, and built more of the floral and fruity volatiles, among them ocimene, geraniol and jasmone. The authors read this as the leaf answering a long stretch of wounding and stress with its own enzymes.",
+          "sourceIds": [
+            "zhaoan-baxian-turning-2026"
+          ]
         }
       ]
     },
@@ -13158,6 +16753,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "zhudong",
+      "slug": "zhudong",
+      "kind": "tea_area",
+      "label": "Zhudong",
+      "nativeName": "竹東",
+      "parentId": "hsinchu",
+      "leaf": "oolong-tippy",
+      "sourceIds": [
+        "wikipedia-zh-taiwan-tea",
+        "wikipedia-zh-zhudong"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Zhudong is",
+          "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
+          "sourceIds": [
+            "wikipedia-zh-zhudong"
+          ]
+        },
+        {
+          "key": "in-oriental-beauty",
+          "label": "Zhudong and Oriental Beauty",
+          "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
+          "sourceIds": [
+            "wikipedia-zh-taiwan-tea"
+          ]
+        }
+      ]
+    },
+    {
       "id": "zi-juan",
       "slug": "zi-juan",
       "kind": "cultivar",
@@ -13266,6 +16892,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E7%99%BD%E8%8C%B6"
     },
     {
+      "sourceId": "anji-birds-2023",
+      "publisher": "PeerJ",
+      "publisherRoleLabel": "Original research",
+      "title": "Role of tea plantations in the maintenance of bird diversity in Anji County, China",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9933740/"
+    },
+    {
       "sourceId": "assamica-ancient-trees-plant-diversity-2024",
       "publisher": "Plant Diversity",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -13302,6 +16937,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677303/"
     },
     {
+      "sourceId": "benifuki-catechins-2019",
+      "publisher": "Food Science and Nutrition",
+      "publisherRoleLabel": "Original research",
+      "title": "Catechin and caffeine contents in green tea at different harvest periods and their metabolism in miniature swine",
+      "author": "Wakamatsu, M. et al.",
+      "publishedDate": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694591/"
+    },
+    {
       "sourceId": "beta-ionone-2021",
       "publisher": "Plants",
       "publisherRoleLabel": "Original research",
@@ -13327,6 +16971,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-10-16",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/"
+    },
+    {
+      "sourceId": "brown-rice-tea-milling-2023",
+      "publisher": "Frontiers in Nutrition",
+      "publisherRoleLabel": "Original research",
+      "title": "Effects of degree of milling on nutritional quality, functional characteristics and volatile compounds of brown rice tea",
+      "author": "Zhou L, Sui Y, Zhu Z, et al.",
+      "publishedDate": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10483151/"
     },
     {
       "sourceId": "bulang-sun-dried-puer-jzus-2019",
@@ -13509,6 +17162,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinanews.com/sh/2019/05-21/8842744.shtml"
     },
     {
+      "sourceId": "coumarin-japan-green-tea-2009",
+      "publisher": "Food Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Analysis of coumarin and its glycosidically bound precursor in Japanese green tea having sweet-herbaceous odour",
+      "author": "Yang, Z. et al.",
+      "publishedDate": "2009",
+      "url": "https://europepmc.org/article/AGR/IND44149860"
+    },
+    {
       "sourceId": "csan1-zijuan-scirep-2016",
       "publisher": "Scientific Reports",
       "publisherRoleLabel": "Original research",
@@ -13606,6 +17268,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-12",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11616295/"
+    },
+    {
+      "sourceId": "de-darjeeling-seasons-2026",
+      "publisher": "Journal of Food Science and Technology",
+      "publisherRoleLabel": "Original research",
+      "title": "Metabolomic insights into seasonal variations in Darjeeling orthodox tea",
+      "author": "De D et al.",
+      "publishedDate": "2026",
+      "url": "https://europepmc.org/article/MED/42502588"
     },
     {
       "sourceId": "deng-2023",
@@ -13896,6 +17567,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2014-08-p7",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Taiwan Tea Varietals",
+      "author": "Wu De",
+      "publishedDate": "2014-08",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2014-09-p11",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea-growing Regions of Yunnan",
+      "author": "Wu De",
+      "publishedDate": "2014-09",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2014-09-p15",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -14027,6 +17716,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisherRoleLabel": "Specialist editorial",
       "title": "Emerald Dreams: The Many Shades of Japanese Green Tea",
       "author": "Steve Kokker",
+      "publishedDate": "2016-05",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-05-p41",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Matcha: The Gossamer Tea Powder of Japan",
+      "author": "Mary Lou Heiss",
       "publishedDate": "2016-05",
       "url": "https://globalteahut.org"
     },
@@ -14679,10 +18377,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2020-07-p03",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea of the Month: Jade Sap, Sencha, Nara, Japan",
+      "author": "",
+      "publishedDate": "2020-07",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2020-07-p13",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
       "title": "Sencha: Terroir",
+      "author": "Tyas Sosen",
+      "publishedDate": "2020-07",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2020-07-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Sencha: Processing",
       "author": "Tyas Sosen",
       "publishedDate": "2020-07",
       "url": "https://globalteahut.org"
@@ -15102,6 +18818,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12021250/"
     },
     {
+      "sourceId": "huangshanzhong-translocation-2025",
+      "publisher": "Chaye kexue",
+      "publisherRoleLabel": "Original research",
+      "title": "Effect of geographical translocation on the chemical composition and metabolome of green tea from Camellia sinensis cv. Huangshanzhong",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://doaj.org/article/f5ee052d875048fa8ef8c7872d8647ee"
+    },
+    {
       "sourceId": "hung-taiwan-native-teas-2026",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -15120,6 +18845,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437166/"
     },
     {
+      "sourceId": "japan-green-tea-compounds-2026",
+      "publisher": "Molecules",
+      "publisherRoleLabel": "Original research",
+      "title": "Compositional Diversity and Functional Interactions of Bioactive Compounds in Japanese Green Tea",
+      "author": "Unno K, Kameoka Y, Nakamura Y",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13515311/"
+    },
+    {
       "sourceId": "japan-ssr-parentage-2021",
       "publisher": "Breeding Science (PMC)",
       "publisherRoleLabel": "Original research",
@@ -15127,6 +18861,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784347/"
+    },
+    {
+      "sourceId": "japan-volatiles-2026",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Original research",
+      "title": "Untargeted Volatilomics of Japanese Teas: Cultivar Diversity and Processing-Associated Variation Revealed by GCxGC-TOFMS",
+      "author": "Zhang, J. et al.",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859029/"
     },
     {
       "sourceId": "jasmine-lactone-2018",
@@ -15282,6 +19025,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075365/"
     },
     {
+      "sourceId": "lee-its2-2017",
+      "publisher": "Journal of Food and Drug Analysis",
+      "publisherRoleLabel": "Original research",
+      "title": "DNA barcode and identification of the varieties and provenances of Taiwan domestic and imported made teas using ribosomal internal transcribed spacer 2 sequences",
+      "author": "Lee SC et al.",
+      "publishedDate": "2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9332525/"
+    },
+    {
       "sourceId": "lei-biluochun-gwas-2023",
       "publisher": "Plants",
       "publisherRoleLabel": "Original research",
@@ -15325,6 +19077,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Li et al.",
       "publishedDate": "2025",
       "url": "https://europepmc.org/article/MED/41267237"
+    },
+    {
+      "sourceId": "li-ancient-tea-trees-2024",
+      "publisher": "Plant Diversity",
+      "publisherRoleLabel": "Original research",
+      "title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea",
+      "author": "Li MM et al.",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128837/"
     },
     {
       "sourceId": "li-anji-metabolites-2015",
@@ -15507,6 +19268,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
     },
     {
+      "sourceId": "longjing-altitude-2024",
+      "publisher": "Europe PMC abstract",
+      "publisherRoleLabel": "Original research",
+      "title": "Differential accumulation patterns of flavor compounds in Longjing 43 and Qunti fresh leaves and during processing responding to altitude changes",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://europepmc.org/article/MED/38763654"
+    },
+    {
       "sourceId": "longjing-flat-aroma-2024",
       "publisher": "Food Chemistry: X",
       "publisherRoleLabel": "Original research",
@@ -15523,6 +19293,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xia Wei and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853340/"
+    },
+    {
+      "sourceId": "longjing-peptides-2025",
+      "publisher": "Europe PMC abstract",
+      "publisherRoleLabel": "Original research",
+      "title": "Insights into potential flavor-active peptides and taste-related compounds in Longjing teas: a comparative study of Longjing 43 and Qunti cultivars",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://europepmc.org/article/MED/39798359"
     },
     {
       "sourceId": "luo-2025",
@@ -15624,6 +19403,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13619563/"
     },
     {
+      "sourceId": "mengding-green-aroma-2025",
+      "publisher": "Europe PMC (AGRICOLA record)",
+      "publisherRoleLabel": "Original research",
+      "title": "Characterization of key aroma-active compounds in MengDing green teas by sensory directed flavor analysis",
+      "author": "Zhang J, Zhang M, Qiu G, Zhao C, Tian H",
+      "publishedDate": "2025",
+      "url": "https://europepmc.org/article/AGR/IND609239646"
+    },
+    {
       "sourceId": "menghai-factory-zhwiki",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -15658,6 +19446,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-04-18",
       "url": "https://www.thepaper.cn/newsDetail_forward_27087177"
+    },
+    {
+      "sourceId": "mengshan-ganlu-aroma-2014",
+      "publisher": "Journal of Zhejiang University, Agriculture and Life Sciences",
+      "publisherRoleLabel": "Original research",
+      "title": "Analysis of characteristic aroma components in famous Mengshan teas Mengding Ganlu and Mengshan Maofeng by GC-MS",
+      "author": "Xu Jingyi, Chen Changhui, Zhou Fangyong, Du Xiao",
+      "publishedDate": "2014",
+      "url": "https://doaj.org/article/56341c04ca48462bbfe85933376dfcaa"
     },
     {
       "sourceId": "minnan-varieties-2026",
@@ -16029,6 +19826,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272924/"
     },
     {
+      "sourceId": "seimei-genome-2024",
+      "publisher": "Plant and Cell Physiology",
+      "publisherRoleLabel": "Original research",
+      "title": "Chromosome-scale genome assembly and characterization of the Japanese green tea cultivar Seimei",
+      "author": "Kawahara, Y. et al.",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
+    },
+    {
       "sourceId": "shoot-metabolism-2026",
       "publisher": "Food Research International",
       "publisherRoleLabel": "Original research",
@@ -16128,6 +19934,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
     },
     {
+      "sourceId": "tanyang-aroma-2025",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
+      "author": "Zhou D et al.",
+      "publishedDate": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+    },
+    {
+      "sourceId": "tea-chloroplast-2011",
+      "publisher": "Journal of the Science of Food and Agriculture",
+      "publisherRoleLabel": "Original research",
+      "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
+      "author": "Kaundun, S. S. and Matsumoto, S.",
+      "publishedDate": "2011",
+      "url": "https://europepmc.org/article/MED/21769876"
+    },
+    {
+      "sourceId": "tea-cold-hardiness-2021",
+      "publisher": "Annals of Botany",
+      "publisherRoleLabel": "Original research",
+      "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
+      "author": "Kimura, K. et al.",
+      "publishedDate": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
+    },
+    {
       "sourceId": "tea-domestication-frontiers-2018",
       "publisher": "Frontiers in Plant Science",
       "publisherRoleLabel": "Original research",
@@ -16162,6 +19995,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
+    },
+    {
+      "sourceId": "tea-ssr-map-2014",
+      "publisher": "PLOS ONE",
+      "publisherRoleLabel": "Original research",
+      "title": "Construction of a SSR-based genetic map and identification of QTLs for catechins content in tea plant",
+      "author": "Ma, J.-Q. et al.",
+      "publishedDate": "2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968092/"
     },
     {
       "sourceId": "teadb-greater-yiwu",
@@ -16290,6 +20132,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
     },
     {
+      "sourceId": "unban-miang-2026",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Original research",
+      "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
+      "author": "Unban K et al.",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
+    },
+    {
       "sourceId": "unpruned-tea-trees-yunnan-2022",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -16299,6 +20150,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
     },
     {
+      "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
+      "publisher": "Molecules (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+      "author": "",
+      "publishedDate": "2023-04-14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
+    },
+    {
       "sourceId": "wambulwa-africa-2017",
       "publisher": "Scientific Reports",
       "publisherRoleLabel": "Original research",
@@ -16306,6 +20166,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Wambulwa and others",
       "publishedDate": "2017",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
+    },
+    {
+      "sourceId": "wang-2020-longjing43-genome",
+      "publisher": "Nature Communications",
+      "publisherRoleLabel": "Original research",
+      "title": "Population sequencing enhances understanding of tea plant evolution",
+      "author": "Xinchao Wang et al.",
+      "publishedDate": "2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
     },
     {
       "sourceId": "wang-2021-huangdan-genome",
@@ -16416,6 +20285,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
     },
     {
+      "sourceId": "wiki-anji-county-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Anji County",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Anji_County"
+    },
+    {
+      "sourceId": "wiki-anji-county-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Anji County",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E5%8E%BF"
+    },
+    {
+      "sourceId": "wiki-baxian-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Baxian Tea",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E4%BB%99%E8%8C%B6"
+    },
+    {
       "sourceId": "wiki-biluochun-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16434,6 +20330,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%9E%BA%E6%98%A5"
     },
     {
+      "sourceId": "wiki-daping-anxi-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Daping Township, Anxi",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9D%AA%E4%B9%A1_%28%E5%AE%89%E6%BA%AA%E5%8E%BF%29"
+    },
+    {
+      "sourceId": "wiki-fuan-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Fu'an City",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%AE%89%E5%B8%82"
+    },
+    {
       "sourceId": "wiki-huangcha-zh",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16441,6 +20355,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E8%8C%B6"
+    },
+    {
+      "sourceId": "wiki-huangshan-district-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Huangshan District",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E5%8C%BA"
     },
     {
       "sourceId": "wiki-huoshan-zh",
@@ -16452,6 +20375,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E5%B1%B1%E9%BB%84%E8%8A%BD"
     },
     {
+      "sourceId": "wiki-huqiu-town-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Huqiu Town",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E9%82%B1%E9%95%87"
+    },
+    {
+      "sourceId": "wiki-jianou-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Jian'ou City",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E7%93%AF%E5%B8%82"
+    },
+    {
       "sourceId": "wiki-jinjunmei-zh",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16459,6 +20400,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%AA%8F%E7%9C%89"
+    },
+    {
+      "sourceId": "wiki-jinzhai-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Jinzhai County",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%AF%A8%E5%8E%BF"
+    },
+    {
+      "sourceId": "wiki-junshan-island-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Junshan Island",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Junshan_Island"
     },
     {
       "sourceId": "wiki-junshan-zh",
@@ -16504,6 +20463,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E4%BA%95%E8%8C%B6"
+    },
+    {
+      "sourceId": "wiki-maoxie-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Maoxie",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9_%28%E8%8C%B6%29"
     },
     {
       "sourceId": "wiki-mengding-huangya-zh",
@@ -16587,6 +20555,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
     },
     {
+      "sourceId": "wiki-zhang-tianfu-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Zhang Tianfu",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
+    },
+    {
+      "sourceId": "wiki-zhaoan-zh",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Zhao'an County",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
+    },
+    {
       "sourceId": "wikipedia-assam",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16605,6 +20591,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
     },
     {
+      "sourceId": "wikipedia-bao-loc",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Bảo Lộc",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
+    },
+    {
       "sourceId": "wikipedia-camphor-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16614,6 +20609,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Camphor"
     },
     {
+      "sourceId": "wikipedia-chiang-rai-province",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chiang Rai province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Chiang_Rai_province"
+    },
+    {
+      "sourceId": "wikipedia-chicoral",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chicoral, Valle del Cauca",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
+    },
+    {
       "sourceId": "wikipedia-compressed-tea-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16621,6 +20634,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Compressed_tea"
+    },
+    {
+      "sourceId": "wikipedia-darjeeling-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Darjeeling tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
+    },
+    {
+      "sourceId": "wikipedia-doi-mae-salong",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Doi Mae Salong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
     },
     {
       "sourceId": "wikipedia-dongfang-meiren-2026",
@@ -16659,6 +20690,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
     },
     {
+      "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "History of tea in Japan",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
+    },
+    {
       "sourceId": "wikipedia-en-huangjin-gui-2023",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16666,6 +20706,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023",
       "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
+    },
+    {
+      "sourceId": "wikipedia-en-iruma-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Iruma, Saitama",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
     },
     {
       "sourceId": "wikipedia-en-jasmine-tea-2026",
@@ -16686,6 +20735,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Jian_ware"
     },
     {
+      "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Kagoshima Prefecture",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
+    },
+    {
+      "sourceId": "wikipedia-en-kamairicha-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Kamairicha",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Kamairicha"
+    },
+    {
       "sourceId": "wikipedia-en-maojian",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16695,6 +20762,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Xinyang_Maojian_tea"
     },
     {
+      "sourceId": "wikipedia-en-nishio-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nishio",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Nishio"
+    },
+    {
+      "sourceId": "wikipedia-en-puer-city-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er City",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Pu'er_City"
+    },
+    {
+      "sourceId": "wikipedia-en-sayama-tea-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Sayama tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Sayama_tea"
+    },
+    {
       "sourceId": "wikipedia-en-shoumei-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16702,6 +20796,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Shoumei_tea"
+    },
+    {
+      "sourceId": "wikipedia-en-tea-in-japan-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tea in Japan",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Tea_in_Japan"
+    },
+    {
+      "sourceId": "wikipedia-en-uji-tea-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Uji tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Uji_tea"
+    },
+    {
+      "sourceId": "wikipedia-en-wazuka-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Wazuka",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Wazuka"
+    },
+    {
+      "sourceId": "wikipedia-en-yame-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Yame, Fukuoka",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Yame"
     },
     {
       "sourceId": "wikipedia-en-zhejiang-2026",
@@ -16722,6 +20852,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-genmaicha-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Genmaicha",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/Genmaicha"
+    },
+    {
+      "sourceId": "wikipedia-gyokuro",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gyokuro",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gyokuro"
+    },
+    {
       "sourceId": "wikipedia-ha-giang-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16729,6 +20877,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
+    },
+    {
+      "sourceId": "wikipedia-history-tea-india",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "History of tea in India",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/History_of_tea_in_India"
+    },
+    {
+      "sourceId": "wikipedia-hojicha-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Hōjicha",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/H%C5%8Djicha"
     },
     {
       "sourceId": "wikipedia-huangshan-en",
@@ -16785,6 +20951,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Ionone"
     },
     {
+      "sourceId": "wikipedia-james-taylor-ceylon",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "James Taylor (Ceylon)",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
+    },
+    {
       "sourceId": "wikipedia-jin-xuan-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16801,6 +20976,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Kukicha"
+    },
+    {
+      "sourceId": "wikipedia-la-cumbre",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "La Cumbre, Valle del Cauca",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+    },
+    {
+      "sourceId": "wikipedia-lam-dong",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Lâm Đồng province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/L%C3%A2m_%C4%90%E1%BB%93ng_province"
     },
     {
       "sourceId": "wikipedia-lao-cai-2026",
@@ -16830,6 +21023,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
     },
     {
+      "sourceId": "wikipedia-matcha-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Matcha",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/Matcha"
+    },
+    {
       "sourceId": "wikipedia-mengding-ganlu-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16846,6 +21048,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/zh-cn/%E8%92%99%E9%A1%B6%E5%B1%B1"
+    },
+    {
+      "sourceId": "wikipedia-moc-chau",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Mộc Châu district",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u_district"
+    },
+    {
+      "sourceId": "wikipedia-nilgiri-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nilgiri tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
+    },
+    {
+      "sourceId": "wikipedia-nuwara-eliya",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nuwara Eliya",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Nuwara_Eliya"
     },
     {
       "sourceId": "wikipedia-puer",
@@ -16875,6 +21104,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%BF%83%E7%83%8F%E9%BE%8D"
     },
     {
+      "sourceId": "wikipedia-santikhiri",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Santikhiri",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Santikhiri"
+    },
+    {
+      "sourceId": "wikipedia-sencha-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Sencha",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/Sencha"
+    },
+    {
+      "sourceId": "wikipedia-son-la",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Sơn La province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/S%C6%A1n_La_province"
+    },
+    {
       "sourceId": "wikipedia-taiping-houkui-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16893,6 +21149,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81"
     },
     {
+      "sourceId": "wikipedia-tea-sri-lanka",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tea production in Sri Lanka",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Tea_production_in_Sri_Lanka"
+    },
+    {
+      "sourceId": "wikipedia-tencha-en",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tencha",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Tencha"
+    },
+    {
       "sourceId": "wikipedia-tieluohan",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16902,6 +21176,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Tieluohan_tea"
     },
     {
+      "sourceId": "wikipedia-tongqinghao-zh",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tongqinghao",
+      "author": "Wikipedia contributors",
+      "publishedDate": "2026-12",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%8C%E5%BA%86%E5%8F%B7"
+    },
+    {
       "sourceId": "wikipedia-ttes-18",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -16909,6 +21192,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E8%8C%B618%E8%99%9F"
+    },
+    {
+      "sourceId": "wikipedia-valle-del-cauca",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Valle del Cauca Department",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Valle_del_Cauca_Department"
     },
     {
       "sourceId": "wikipedia-wu-zhenduo",
@@ -16954,6 +21246,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Wikipedia contributors",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E5%8C%85%E7%A8%AE%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-chiayi",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chiayi County",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E7%B8%A3"
     },
     {
       "sourceId": "wikipedia-zh-chinatea-2026",
@@ -17010,6 +21311,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-hualien",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Hualien County",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%93%AE%E7%B8%A3"
+    },
+    {
       "sourceId": "wikipedia-zh-jasmine-tea-2026",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -17064,6 +21374,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-meishan",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Meishan Township, Chiayi",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E5%B1%B1%E9%84%89_%28%E8%87%BA%E7%81%A3%29"
+    },
+    {
+      "sourceId": "wikipedia-zh-miaoli",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Miaoli County",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%97%E6%A0%97%E7%B8%A3"
+    },
+    {
       "sourceId": "wikipedia-zh-mingjian-2026",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -17071,6 +21399,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89"
+    },
+    {
+      "sourceId": "wikipedia-zh-nangang",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nangang District",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B8%AF%E5%8D%80"
     },
     {
       "sourceId": "wikipedia-zh-oriental-beauty-2026",
@@ -17109,6 +21446,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%83%E5%AD%90%E9%A4%85%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-ruisui",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Ruisui Township",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E7%91%9E%E7%A9%97%E9%84%89"
+    },
+    {
+      "sourceId": "wikipedia-zh-sanxia",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Sanxia District",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%BD%E5%8D%80"
+    },
+    {
       "sourceId": "wikipedia-zh-shuijingui",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -17116,6 +21471,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E9%87%91%E9%BE%9F"
+    },
+    {
+      "sourceId": "wikipedia-zh-taiwan-tea",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Taiwanese tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
     },
     {
       "sourceId": "wikipedia-zh-tbrs-2026",
@@ -17154,6 +21518,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-uji-tea-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Uji tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%B2%BB%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-wazuka-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Wazuka Town",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%92%8C%E6%9D%9F%E7%94%BA"
+    },
+    {
       "sourceId": "wikipedia-zh-wenshan",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -17188,6 +21570,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E9%B8%AD%E5%B1%8E%E9%A6%99"
+    },
+    {
+      "sourceId": "wikipedia-zh-yilan",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Yilan County",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%9C%E8%98%AD%E7%B8%A3"
     },
     {
       "sourceId": "wikipedia-zh-yinji",
@@ -17233,6 +21624,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E7%8A%B6%E5%85%83%E7%BA%A2"
+    },
+    {
+      "sourceId": "wikipedia-zh-zhudong",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Zhudong Township",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E7%AB%B9%E6%9D%B1%E9%8E%AE"
     },
     {
       "sourceId": "wikipedia-zhenghe-dabai-2026",
@@ -17613,6 +22013,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785393"
     },
     {
+      "sourceId": "zhaoan-baxian-turning-2026",
+      "publisher": "Food Research International",
+      "publisherRoleLabel": "Original research",
+      "title": "Enhancement of flavor quality in Zhao'an Baxian oolong tea through enhanced turning-over process",
+      "author": "Hu Y et al.",
+      "publishedDate": "2026",
+      "url": "https://europepmc.org/article/MED/42680357"
+    },
+    {
       "sourceId": "zheng-2019-heterosis",
       "publisher": "Molecules",
       "publisherRoleLabel": "Original research",
@@ -17667,6 +22076,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720022/"
     },
     {
+      "sourceId": "zhou-2023-shidacha",
+      "publisher": "Shipin Kexue (Food Science)",
+      "publisherRoleLabel": "Original research",
+      "title": "Identification of Volatile and Non-Volatile Components in Taiping Houkui Tea Made from Shidacha and Non-Shidacha Tea Varieties and Phylogenetic Analysis",
+      "author": "Zhou Hanchen et al.",
+      "publishedDate": "2023",
+      "url": "https://doaj.org/article/384e13744eab4b7a8bfaa7bc810693ea"
+    },
+    {
       "sourceId": "zhou-2026",
       "publisher": "Foods",
       "publisherRoleLabel": "Original research",
@@ -17674,6 +22092,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Zhou M",
       "publishedDate": "2026-09",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663928/"
+    },
+    {
+      "sourceId": "zhu-roasted-green-tea-2021",
+      "publisher": "Food Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Roasting process shaping the chemical profile of roasted green tea and the association with aroma features",
+      "author": "Zhu YM, Dong JJ, Jin J, et al.",
+      "publishedDate": "2021",
+      "url": "https://europepmc.org/article/MED/33714119"
+    },
+    {
+      "sourceId": "zhwiki-chiang-rai-2026",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chiang Rai Province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E8%8E%B1%E5%BA%9C"
     },
     {
       "sourceId": "zhwiki-dianhong",
@@ -17728,6 +22164,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Wikipedia contributors",
       "publishedDate": "2021",
       "url": "https://zh.wikipedia.org/wiki/%E5%9B%BD%E5%AE%B6%E9%87%8D%E7%82%B9%E4%BF%9D%E6%8A%A4%E9%87%8E%E7%94%9F%E6%A4%8D%E7%89%A9%E5%90%8D%E5%BD%95"
+    },
+    {
+      "sourceId": "zhwiki-puer-city-2026",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er City",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E5%B8%82"
+    },
+    {
+      "sourceId": "zhwiki-xishuangbanna-2026",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Xishuangbanna Dai Autonomous Prefecture",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%8F%8C%E7%89%88%E7%BA%B3%E5%82%A3%E6%97%8F%E8%87%AA%E6%B2%BB%E5%B7%9E"
     },
     {
       "sourceId": "zijuan-f1-2022",

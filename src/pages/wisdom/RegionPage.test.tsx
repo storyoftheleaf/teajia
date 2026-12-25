@@ -2,8 +2,17 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import RegionPage from './RegionPage';
+
+// These tests read the record's own page, which a place shows until its written page exists.
+// Jinzhai has a written page, so it is taken out here: it is the one place whose official
+// county elevation is on the record.
+vi.mock('../../wisdom/reference/generatedPages', async importOriginal => {
+  const real = await importOriginal<typeof import('../../wisdom/reference/generatedPages')>();
+  const pages = real.GENERATED_TEA_REFERENCE_PAGES.filter(page => page.id !== 'jinzhai-county-lu-an');
+  return { ...real, GENERATED_TEA_REFERENCE_PAGES: pages, GENERATED_TEA_REFERENCE_REGISTRY: { ...real.GENERATED_TEA_REFERENCE_REGISTRY, pages } };
+});
 
 function render(path: string): string {
   return renderToStaticMarkup(
