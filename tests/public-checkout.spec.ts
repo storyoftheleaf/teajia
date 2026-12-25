@@ -944,19 +944,24 @@ test('saves an invoice without a phone number before offering the connected What
   expect(message).toContain(`/order/${requests[1].tracking_token}`);
   expect(message).not.toContain('/admin');
   expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
+  // Someone already on a phone has nothing to scan with.
   const scan = page.getByRole('button', { name: 'Scan with your phone' });
-  await scan.click();
-  const qr = page.getByRole('dialog', { name: 'Open WhatsApp' });
-  await expect(qr).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Discuss this order on WhatsApp', exact: true })).toBeInViewport();
-  await page.getByLabel('Scan to open WhatsApp with this invoice link').scrollIntoViewIfNeeded();
-  await expect(page.getByLabel('Scan to open WhatsApp with this invoice link')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(qr).toHaveCount(0);
-  await expect(scan).toBeVisible();
-  await scan.click();
-  await qr.getByRole('button', { name: 'Close' }).click();
-  await expect(qr).toHaveCount(0);
+  if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+    await expect(scan).toHaveCount(0);
+  } else {
+    await scan.click();
+    const qr = page.getByRole('dialog', { name: 'Open WhatsApp' });
+    await expect(qr).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Discuss this order on WhatsApp', exact: true })).toBeInViewport();
+    await page.getByLabel('Scan to open WhatsApp with this invoice link').scrollIntoViewIfNeeded();
+    await expect(page.getByLabel('Scan to open WhatsApp with this invoice link')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(qr).toHaveCount(0);
+    await expect(scan).toBeVisible();
+    await scan.click();
+    await qr.getByRole('button', { name: 'Close' }).click();
+    await expect(qr).toHaveCount(0);
+  }
   await expect(page.getByRole('heading', { name: 'One more step', exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('invoice-whatsapp-handoff.png'), fullPage: true });
   expect(await page.getByRole('region', { name: 'Order request confirmation' }).evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);

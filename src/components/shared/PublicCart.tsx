@@ -656,7 +656,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         {receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
           <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.handoff ? 'Open WhatsApp with the button below and tap Send, so we can reply to you.' : 'We’ll write to your number. To start sooner, open WhatsApp with the button below and tap Send.'} The message carries your order and its link; nothing is sent until you tap Send.</p>
-          <button type="button" className="checkout-text-action text-ui-13" onClick={() => setShowQr(true)} aria-haspopup="dialog">Scan with your phone</button>
+          <button type="button" className="checkout-text-action text-ui-13 [@media(pointer:coarse)]:!hidden" onClick={() => setShowQr(true)} aria-haspopup="dialog">Scan with your phone</button>
           <div onKeyDown={event => {
             // Escape belongs to the code dialog, leaving the receipt open.
             if (event.key === 'Escape') { event.stopPropagation(); setShowQr(false); }

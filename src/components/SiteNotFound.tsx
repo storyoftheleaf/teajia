@@ -20,7 +20,7 @@ export const SiteNotFound: React.FC<{ onReturnHome?: () => void }> = ({ onReturn
   // near what the visitor was after, not only back to the start.
   const sections = barSections().map(section => ({ ...section, to: section.path ?? (section.id === 'shop' ? '/shop' : null) })).filter(section => section.to);
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-6 animate-[fadeIn_0.5s_ease-out]">
+    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-6 py-12 animate-[fadeIn_0.5s_ease-out]">
       <p aria-hidden="true" className="font-display text-ui-48 leading-none text-tea-text-dim mb-4 num">404</p>
       <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Page not found</h1>
       <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mb-8 max-w-md`}>The page you're looking for doesn't exist or may have been moved.</p>

@@ -2,7 +2,7 @@ import React from 'react';
 import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 import type { InvoicePayment } from '../../lib/api';
 import { rememberPayOrderToken, sameOriginPayUrl } from './payOrderHandoff';
-import { referenceFromPayUrl } from './paymentClaimDomain';
+import { pendingClaimCount, referenceFromPayUrl } from './paymentClaimDomain';
 
 /**
  * The payment block the worker attaches to every invoice-shaped response.
@@ -91,7 +91,8 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
           rememberPayOrderToken(handoffReference, trackingToken);
         }}
         data-testid="order-pay-link"
-        className="btn-primary btn-words"
+        // Once they have said they paid, paying again is no longer the page's main step.
+        className={`${pendingClaimCount(payment) > 0 ? 'btn-secondary' : 'btn-primary'} btn-words`}
       >
         {label}
       </a>}
