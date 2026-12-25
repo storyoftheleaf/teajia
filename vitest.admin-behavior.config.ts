@@ -12,7 +12,8 @@ export default defineConfig({
       'src/admin/components/CsvImportModal.behavior.test.ts',
     ],
     setupFiles: ['./tests/helpers/adminBehaviorIsolation.ts'],
-    fileParallelism: false,
-    maxWorkers: 1,
+    // Each file owns its server, port and browser, so three run side by side
+    // on a four core machine (one at a time took 2.4 minutes, 2026-12-24).
+    maxWorkers: 3,
   },
 });

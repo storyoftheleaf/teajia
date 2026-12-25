@@ -10,22 +10,18 @@ name: Playwright
 # specs opens the admin route that does. Fixed in 2f1b7ea3; this file is
 # the gate that would have caught it.
 #
-# `checks` is that gate: tsc, the color lint, the production build and the
-# worker test suite, on every push and pull request to main. Since
-# 2026-11-27 it is split: `checks-static` and four `worker-tests` shards run
-# side by side, and `checks` passes only when all of them did. `mobile` and
-# `e2e` cover browser behavior; `china-scan`, `platform-hardening` and
-# `recovery` wire in the three suites that had no CI lane at all.
+# `checks` is that gate: tsc, the color lint, the unit tests, the China and
+# platform scans, the production build and the worker suite, on every pull
+# request and on every push to main that no pull request already proved.
+# `mobile` covers the phone account pages and the admin journeys in a browser.
 #
-# Pull requests run the full browser suite only for the spec files the PR
-# changed (`e2e-changed`, Playwright's --only-changed follows each spec's
-# imports, so a change to tests/fixtures.ts still reaches every spec); main
-# runs everything (`e2e`) after every merge. Adrian, 2026-09-29: a one-line
-# fix waited 30 minutes on 640 browser tests it could not affect. The trade
-# is that a regression in a page no changed spec visits surfaces on main,
-# minutes after merge, instead of on the PR. `checks` (tsc, the build, the
-# unit and worker suites) and `mobile` still run in full on every PR, which
-# is the class of check the 2026-09-09 outage needed.
+# Pull requests run only the browser specs they changed (`e2e-changed`;
+# Playwright's --only-changed follows each spec's imports, so a change to
+# tests/fixtures.ts still reaches every spec). The whole browser suite runs on
+# main in browser-suite.yml, every two hours at most. Adrian, 2026-09-29: a
+# one-line fix waited 30 minutes on 640 browser tests it could not affect.
+#
+# What each lane costs, and why there are this few: docs/claude/ship-fast.md.
 
 on:
   schedule:
@@ -47,35 +43,31 @@ on:
       - 'docs/**'
       - 'todo/**'
 
-# A run on main is never cancelled once it has started. Main takes a push
-# every few minutes and the sharded e2e takes longer than that, so with
-# cancel-in-progress on main each run was cut down by the next push: 51 of
-# the last 100 main runs ended cancelled (measured 2026-09-28), no verdict.
-# Now the running one finishes and GitHub keeps ONE waiting run per group; a
-# newer push replaces the waiting run before it starts, so the latest commit
-# is always tested next and the skipped commits cost no minutes. Pull
-# requests still cancel, because only a PR's newest commit matters.
+# A run on main is never cancelled once it has started: GitHub keeps one
+# waiting run per group and a newer push replaces the waiting one. Pull
+# requests do cancel, because only a PR's newest commit matters.
 concurrency:
   group: playwright-${{ github.ref }}-${{ github.event_name == 'schedule' && 'nightly' || 'ci' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Skips the suite when a push to main is a PR merge whose tree is byte-for-byte
-  # the tree this workflow already passed on the PR head (the case whenever the
-  # PR was up to date with main). Re-running it proved nothing and cost a full
-  # run per merge: in September 2026 that doubling took the account past its
-  # free Actions minutes. A direct push, a merge whose tree differs from the PR
-  # head, or a head with no green run all still run everything.
+  # Two runs prove nothing new, and stop here in seconds: a pull request that
+  # changes only prose, and a push to main whose exact tree already passed on
+  # its pull request (every squash merge of a branch that was up to date).
+  # `checks` and `mobile` each record the tree they passed; both marks must be
+  # there. Any doubt runs everything, and a gate that breaks leaves the
+  # required checks red rather than skipped, since skipped counts as passed.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    # The default token cannot list runs; without this the lookup silently
-    # returns nothing and the gate never skips (seen on the first merge).
+    # Reading the marks needs actions: read; without it the lookup fails and
+    # everything runs.
     permissions:
       actions: read
       contents: read
     outputs:
       run: ${{ steps.decide.outputs.run }}
+      tree: ${{ steps.decide.outputs.tree }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -85,14 +77,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run=true; why="not a push to main"
-          # Pull requests now run only the browser specs they changed
-          # (e2e-changed), so a green PR head is not a full-suite verdict and
-          # a merge runs everything unless the merged head already has a green
-          # run that was not a pull_request run (a push or a manual dispatch,
-          # both of which run the full e2e job).
-          if [ "${{ github.event_name }}" = pull_request ]; then
-            why="pull request"
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          run=true; why="$GITHUB_EVENT_NAME"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # A pull_request checkout is GitHub's merge of the PR into its
             # base, so the first parent is the base and the diff is the PR.
             files="$(git diff --name-only HEAD^1 HEAD)"
@@ -100,23 +87,27 @@ jobs:
               run=false; why="pull request changes only prose (*.md, docs/, todo/)"
             fi
           fi
-          if [ "${{ github.event_name }}" = push ]; then
-            why="direct push"
-            if [ "$(git rev-list --parents -n1 HEAD | wc -w)" -ge 3 ]; then
-              head="$(git rev-parse HEAD^2)"
-              if [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "${head}^{tree}")" ]; then
-                # workflow_ref is owner/repo/.github/workflows/<file>@refs/heads/<branch>
-                wf="${{ github.workflow_ref }}"; wf="${wf%%@*}"; wf="${wf##*/}"
-                green="$(gh run list --workflow="$wf" --commit="$head" --json conclusion,event --jq '[.[] | select(.conclusion=="success" and .event!="pull_request")] | length' 2>&1 || true)"
-                case "$green" in ''|*[!0-9]*) echo "gate: run lookup failed: $green"; green=0;; esac
-                if [ "${green:-0}" -gt 0 ]; then run=false; why="merge of $head, same tree, already green"; else why="merge of $head, same tree, but no green run on it"; fi
-              else
-                why="merge whose tree differs from the PR head"
-              fi
+          # Did this workflow, in this repository, leave this mark?
+          marked() {
+            local id path
+            for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$1-$tree&per_page=20" \
+              --jq '.artifacts[] | select(.expired == false) | .workflow_run.id' 2>/dev/null || true); do
+              path="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.path + " " + .repository.full_name' 2>/dev/null || true)"
+              if [ "$path" = ".github/workflows/playwright.yml $GITHUB_REPOSITORY" ]; then return 0; fi
+            done
+            return 1
+          }
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            if marked worker-tests-passed && marked mobile-passed; then
+              run=false; why="tree $tree already passed checks and mobile"
+            else
+              why="tree $tree has not passed checks and mobile before"
             fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
           echo "gate: run=$run ($why)"
+
   checks-static:
     # The lane the outage needed. Nothing here touches a browser: tsc sees
     # every file whether or not a route imports it, and the build is the same
@@ -127,13 +118,8 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
     timeout-minutes: 15
-    outputs:
-      tree: ${{ steps.tree.outputs.tree }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-
-      - id: tree
-        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -165,8 +151,15 @@ jobs:
       - name: Open pages survive a deploy
         run: node --test scripts/carry-previous-assets.test.mjs
 
-      - name: Live site catch-up
-        run: node --test scripts/live-catch-up.test.mjs
+      - name: Live site catch-up and browser suite schedule
+        run: node --test scripts/live-catch-up.test.mjs scripts/browser-suite-gate.test.mjs scripts/changed-specs.test.mjs
+
+      # A second of work each: riding here saves two machines per run.
+      - name: China dependency scan
+        run: npm run test:china-scan
+
+      - name: Platform hardening checks
+        run: npm run test:platform-hardening
 
       - name: Color rules
         run: npm run lint:colors
@@ -194,11 +187,11 @@ jobs:
         run: npm run build
 
   worker-tests:
-    # The worker suite took 9 of a PR's 12 minutes run in one piece, and
-    # crossed 15 minutes on slow runners (2026-11-27). Split four ways a shard
-    # still took 3.5 minutes and was the long pole with `mobile`; six ways it
-    # is about 2.5. Every test still runs: vitest's --shard partitions the
-    # whole file list, and `checks` fails unless every shard passed.
+    # Six shards until 2026-12-25, when each test began copying one built
+    # database instead of rebuilding it (worker/tests/helpers/databaseTemplate.ts)
+    # and the suite fell to about a sixth of the work. Every test still runs:
+    # vitest's --shard partitions the whole file list, and `checks` fails
+    # unless every shard passed.
     runs-on: ubuntu-latest
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
@@ -206,7 +199,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -225,8 +218,8 @@ jobs:
         working-directory: worker
         run: npm ci
 
-      - name: Worker tests (shard ${{ matrix.shard }}/6)
-        run: npm run test:worker -- --shard=${{ matrix.shard }}/6
+      - name: Worker tests (shard ${{ matrix.shard }}/2)
+        run: npm run test:worker -- --shard=${{ matrix.shard }}/2
 
   checks:
     # One stable required check. It passes only when the static lane and
@@ -236,7 +229,7 @@ jobs:
     # already proven here, which is what a merge of an up-to-date PR is.
     runs-on: ubuntu-latest
     needs: [gate, checks-static, build, worker-tests]
-    if: always() && needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
+    if: always() && needs.gate.outputs.run != 'false' && github.event_name != 'schedule'
     timeout-minutes: 3
     steps:
       - name: Require the static lane, the build and every worker shard
@@ -248,7 +241,7 @@ jobs:
 
       - name: Record the proven tree
         env:
-          TREE: ${{ needs.checks-static.outputs.tree }}
+          TREE: ${{ needs.gate.outputs.tree }}
         run: |
           set -euo pipefail
           echo "$TREE" | grep -Eq '^[0-9a-f]{40}$'
@@ -257,27 +250,20 @@ jobs:
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: worker-tests-passed-${{ needs.checks-static.outputs.tree }}
+          name: worker-tests-passed-${{ needs.gate.outputs.tree }}
           path: ${{ runner.temp }}/proof/worker-tests-passed.json
           retention-days: 14
           overwrite: true
           if-no-files-found: error
 
-  mobile-lane:
-    # `mobile` ran the mobile browser suite and then the admin journeys one
-    # after the other, about 5 minutes, the longest job on every PR
-    # (2026-11-27). Now the browser suite is split in two (the config is
-    # fullyParallel, so --shard splits by test) and the admin journeys, which
-    # are vitest (they launch Chromium themselves), run beside them. `mobile` below
-    # joins the three into the one check it always was.
+  mobile:
+    # The phone account pages, then the admin journeys (vitest files that
+    # launch Chromium themselves). Three machines until 2026-12-25; both
+    # suites now run several tests at once on one.
     runs-on: ubuntu-latest
     needs: gate
-    if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
+    if: "!cancelled() && needs.gate.outputs.run != 'false' && github.event_name != 'schedule'"
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        lane: [mobile-1, mobile-2, admin-behavior]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -289,124 +275,39 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The admin journeys are vitest, but they launch Chromium themselves
-      # (src/admin/components/*.behavior.test.ts), so every lane installs it.
       - name: Install Chromium
         uses: ./.github/actions/install-chromium
 
-      - name: Mobile regression suite (half ${{ matrix.lane == 'mobile-1' && '1' || '2' }} of 2)
-        if: matrix.lane != 'admin-behavior'
-        run: npm run test:mobile -- --shard=${{ matrix.lane == 'mobile-1' && '1' || '2' }}/2
+      - name: Mobile regression suite
+        run: npm run test:mobile
 
       - name: Admin component browser journeys
-        if: matrix.lane == 'admin-behavior'
         run: npm run test:admin-behavior
 
-  mobile:
-    # The one stable check name, as before the split.
-    runs-on: ubuntu-latest
-    needs: [gate, mobile-lane]
-    if: always() && needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
-    timeout-minutes: 3
-    steps:
-      - name: Require both mobile halves and the admin journeys
-        env:
-          LANES_RESULT: ${{ needs.mobile-lane.result }}
-        run: test "$LANES_RESULT" = success
+      - name: Record the proven tree
+        run: echo '{"run":${{ github.run_id }}}' > "$RUNNER_TEMP/mobile-passed.json"
 
-  e2e:
-    # Every spec the default config can run. Two projects, not three:
-    # inventory-scroll.spec.ts names "Desktop Chrome" and "Mobile Chrome"
-    # explicitly and skips the plain "chromium" project as redundant with
-    # them (its own comment says so), so chromium adds runtime without
-    # adding coverage. Two specs read dist/ directly (china-reachability,
-    # admin-chunk-failure-production), so the build runs before Playwright.
-    # tea-reference-preview.spec.ts and tea-reference-revision-workflow.spec.ts
-    # are left out: playwright.config.ts already excludes them via
-    # testIgnore because they need the dev server started under
-    # `--mode tea-reference-preview`, and the preview spec also needs a
-    # private, non-CI TEA_REFERENCE_HANDOFF_PATH file that does not exist
-    # in this environment. They run by hand via test:tea-reference-browser
-    # and test:tea-reference-revision-browser.
-    #
-    # Sharded four ways. Measured 2026-09-09 under the same CI settings this
-    # job uses (playwright.config.ts forces workers to 1 and retries to 2
-    # when CI is set): the playwright command alone took 35.0 minutes on an
-    # M-series Mac for 640 passed / 18 skipped, before npm ci, browser
-    # install and the 34 s build. This repo is private, so ubuntu-latest is
-    # the 2 vCPU tier and a single unsharded job would run well past an
-    # hour, over the old 30-minute cap. Arithmetic for timeout-minutes: 35
-    # minutes divided across 4 shards is 8.75 minutes of playwright time per
-    # shard on the Mac; doubled for the slower 2 vCPU tier is 17.5 minutes;
-    # plus npm ci, chromium install and the build (roughly 3 to 5 minutes
-    # combined on this tier) rounds to about 22 minutes; 25 leaves margin
-    # for CI variance without approaching the old unsharded runtime. Each
-    # shard partitions the full test list. workers is left at the config's own
-    # default (1 in CI): each matrix shard is its own runner with its own
-    # webServer process (playwright.config.ts starts one dev server per
-    # job), so there is no server shared between shards for a raised
-    # worker count to contend over, and this stays out of
-    # playwright.config.ts (not this item's file) either way.
-    #
-    # 25 became 35 on 2026-10-10, measured: the suite grew (Curate v2 alone
-    # added about 160 browser tests) and shard 3 was cut off at the 25-minute
-    # cap on every main run that day, the last at test 275 of 286, so main
-    # could not go green at all. A cancelled shard spends its whole 25
-    # minutes and proves nothing, so a cap the suite actually fits in costs
-    # fewer runner minutes than one it overruns. Rebalance or add a shard if
-    # a shard nears 35.
-    #
-    # 4 became 6 on 2026-10-31, measured: with every shard green but for one
-    # screenshot path, shard 2 still took 32 of its 35 minutes and shard 4
-    # was cut off at the cap. Six shards put each near 20.
-    #
-    # 6 became 8 on 2026-11-28, measured on the first main run after PR 682:
-    # the shards took 16, 21, 26, 29, 33 and 35+ minutes, and shard 6 (the
-    # phone run of the s to z specs, where the long Stock and Source studies
-    # sit) was cut off at the cap. --shard splits by test count in file
-    # order, so the long tail lands together; eight shards bring it near 25.
-    runs-on: ubuntu-latest
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule' && github.event_name != 'pull_request'
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          node-version: '22'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Chromium
-        uses: ./.github/actions/install-chromium
-
-      - name: Build
-        run: npm run build
-
-      - name: Full browser suite (shard ${{ matrix.shard }}/8)
-        run: npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --shard=${{ matrix.shard }}/8 --reporter=list
+          name: mobile-passed-${{ needs.gate.outputs.tree }}
+          path: ${{ runner.temp }}/mobile-passed.json
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: error
 
   e2e-changed-select:
     # Pull requests only: which browser specs this PR changed, against its
-    # base branch (Playwright's --only-changed follows each spec's imports).
-    # Most PRs change none. Asking once here, on one runner, instead of on
-    # six shards that each then ran nothing, keeps the account's concurrent
-    # job limit for the lanes that do work: on 2026-11-27 jobs queued one to
-    # two and a half minutes for a free runner while six idle shards held
-    # them. Listing needs neither the browser nor the dev server.
+    # base branch, and how many machines they are worth. Most PRs change
+    # none. Listing needs neither the browser nor the dev server.
     runs-on: ubuntu-latest
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name == 'pull_request'
     timeout-minutes: 10
     outputs:
       total: ${{ steps.select.outputs.total }}
+      shards: ${{ steps.select.outputs.shards }}
+      specs: ${{ steps.select.outputs.specs }}
+      build: ${{ steps.select.outputs.build }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -422,18 +323,16 @@ jobs:
 
       - id: select
         name: Which specs this PR changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
-          out="$(npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --only-changed="origin/${{ github.base_ref }}" --pass-with-no-tests --list)"
-          printf '%s\n' "$out" | tail -n 40
-          total="$(printf '%s\n' "$out" | sed -n 's/^Total: \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' | tail -n1)"
-          case "$total" in ''|*[!0-9]*) echo "could not read the test count; running the shards"; total=1;; esac
-          echo "total=$total" >> "$GITHUB_OUTPUT"
+          npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --only-changed="origin/$BASE_REF" --pass-with-no-tests --list --reporter=json > "$RUNNER_TEMP/changed.json"
+          node scripts/changed-specs.mjs "$RUNNER_TEMP/changed.json"
 
   e2e-changed-shard:
-    # The selected specs, split six ways as on main, so a shared fixture that
-    # selects every spec does not time out one serial runner. Same projects,
-    # same build as `e2e`, so a spec that passes here passes there.
+    # The selected specs, on as many machines as they need (one for most PRs).
+    # Same projects as the full suite, so a spec that passes here passes there.
     runs-on: ubuntu-latest
     needs: [gate, e2e-changed-select]
     if: needs.gate.outputs.run == 'true' && github.event_name == 'pull_request' && needs.e2e-changed-select.outputs.total != '0'
@@ -441,11 +340,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: ${{ fromJSON(needs.e2e-changed-select.outputs.shards) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -455,36 +352,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # A small selection leaves some shards with no test; those skip the
-      # browser install and the build.
-      - id: select
-        name: Which specs this shard runs
-        run: |
-          set -euo pipefail
-          out="$(npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --only-changed="origin/${{ github.base_ref }}" --pass-with-no-tests --shard=${{ matrix.shard }}/6 --list)"
-          printf '%s\n' "$out" | tail -n 20
-          total="$(printf '%s\n' "$out" | sed -n 's/^Total: \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' | tail -n1)"
-          case "$total" in ''|*[!0-9]*) echo "could not read the test count; running the shard"; total=1;; esac
-          echo "total=$total" >> "$GITHUB_OUTPUT"
-
       - name: Install Chromium
-        if: steps.select.outputs.total != '0'
         uses: ./.github/actions/install-chromium
 
+      # Only a few specs read dist/; the rest run against the dev server.
       - name: Build
-        if: steps.select.outputs.total != '0'
+        if: needs.e2e-changed-select.outputs.build == 'true'
         run: npm run build
 
       - name: Browser specs this PR changed
-        if: steps.select.outputs.total != '0'
-        run: npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --only-changed="origin/${{ github.base_ref }}" --pass-with-no-tests --shard=${{ matrix.shard }}/6 --reporter=list
+        env:
+          SPECS: ${{ needs.e2e-changed-select.outputs.specs }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mapfile -t specs < <(jq -r '.[]' <<< "$SPECS")
+          test "${#specs[@]}" -gt 0
+          npx playwright test "${specs[@]}" --project="Desktop Chrome" --project="Mobile Chrome" --shard="$SHARD" --reporter=list
 
   e2e-changed:
     # Keep one stable required check. It passes when the selection ran and
     # either chose nothing (the shards skip) or every shard passed.
     runs-on: ubuntu-latest
     needs: [gate, e2e-changed-select, e2e-changed-shard]
-    if: always() && needs.gate.outputs.run == 'true' && github.event_name == 'pull_request'
+    if: always() && needs.gate.outputs.run != 'false' && github.event_name == 'pull_request'
     timeout-minutes: 3
     steps:
       - name: Require the selection and every changed-spec shard
@@ -495,49 +386,6 @@ jobs:
         run: |
           test "$SELECT_RESULT" = success
           if [ "$TOTAL" = 0 ]; then test "$SHARDS_RESULT" = skipped; else test "$SHARDS_RESULT" = success; fi
-
-  china-scan:
-    # node:test only, no browser, no server: safe and cheap to run on every
-    # push and pull request.
-    runs-on: ubuntu-latest
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '22'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: China dependency scan
-        run: npm run test:china-scan
-
-  platform-hardening:
-    # Also node:test only, no browser: workflow-pinning, package.json
-    # wiring and a handful of dead-code checks, none of them needing a
-    # built bundle.
-    runs-on: ubuntu-latest
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '22'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Platform hardening checks
-        run: npm run test:platform-hardening
 
   recovery:
     # admin-chunk-failure-production.spec.ts again, this time against a

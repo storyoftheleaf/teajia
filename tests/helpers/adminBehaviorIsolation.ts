@@ -23,7 +23,8 @@ vi.mock('vite', async original => {
         ...options,
         // Test mode disables the application's optional API proxy.
         mode: 'test',
-        cacheDir: path.join(process.cwd(), 'node_modules/.cache/admin-behavior'),
+        // One per test process: two servers preparing one cache trip over each other.
+        cacheDir: path.join(process.cwd(), 'node_modules/.cache/admin-behavior', process.env.VITEST_POOL_ID ?? '0'),
         server: { ...options.server, host: '127.0.0.1', port: 0, hmr: false },
       });
       // Vite treats port 0 as its default port. Bind the public HTTP server

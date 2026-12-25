@@ -91,15 +91,45 @@ test('a deploy skips the worker suite only for a tree Playwright proved', () => 
   const playwright = read('.github/workflows/playwright.yml');
   const deploy = read('.github/workflows/deploy-worker.yml');
   // The name Playwright records and the name the deploy looks up must agree.
-  assert.match(playwright, /name: worker-tests-passed-\$\{\{ needs\.checks-static\.outputs\.tree \}\}/);
+  assert.match(playwright, /name: worker-tests-passed-\$\{\{ needs\.gate\.outputs\.tree \}\}/);
   assert.match(deploy, /actions\/artifacts\?name=worker-tests-passed-\$tree/);
   // The proof is recorded only after the static lane, the build and every shard passed.
   assert.match(playwright, /test "\$STATIC_RESULT" = success && test "\$BUILD_RESULT" = success && test "\$WORKER_RESULT" = success/);
   // Only a Playwright run in this repository counts as proof.
   assert.match(deploy, /"\.github\/workflows\/playwright\.yml \$GITHUB_REPOSITORY"/);
   // Unproven trees run the whole suite, sharded, before the deploy job.
-  assert.match(deploy, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/6/);
-  assert.match(playwright, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/6/);
+  assert.match(deploy, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/2/);
+  assert.match(playwright, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/2/);
   // The dry-run build still sits above the migration step.
   assert.ok(deploy.indexOf('wrangler deploy --dry-run') < deploy.indexOf('d1 migrations apply'));
+});
+
+test('every worker and browser shard is on the list its command divides by', () => {
+  // "--shard=N/4" beside a list of three shards silently skips a quarter of the tests.
+  for (const name of ['playwright.yml', 'deploy-worker.yml', 'browser-suite.yml']) {
+    const lists = [...read(`.github/workflows/${name}`).matchAll(/shard: \[([\d, ]+)\][\s\S]*?--shard=\$\{\{ matrix\.shard \}\}\/(\d+)/g)];
+    assert.ok(lists.length > 0, `${name}: no shard list found`);
+    for (const [, list, of] of lists) {
+      assert.deepEqual(list.split(',').map(Number), Array.from({ length: Number(of) }, (_, i) => i + 1), name);
+    }
+  }
+});
+
+test('main skips the checks only when both marks for its tree are there', () => {
+  const workflow = read('.github/workflows/playwright.yml');
+  assert.match(workflow, /if marked worker-tests-passed && marked mobile-passed; then\s+run=false/);
+  // The mobile mark is left only after both of its suites passed.
+  const mobile = workflow.slice(workflow.indexOf('\n  mobile:\n'), workflow.indexOf('\n  e2e-changed-select:\n'));
+  assert.ok(mobile.indexOf('npm run test:mobile') > 0);
+  assert.ok(mobile.indexOf('npm run test:admin-behavior') > mobile.indexOf('npm run test:mobile'));
+  assert.ok(mobile.indexOf('name: mobile-passed-${{ needs.gate.outputs.tree }}') > mobile.indexOf('npm run test:admin-behavior'));
+  assert.doesNotMatch(mobile, /continue-on-error|if: always/);
+});
+
+test('the whole browser suite still runs on main, by merge and by the clock', () => {
+  const suite = read('.github/workflows/browser-suite.yml');
+  assert.match(suite, /push:\s+branches: \[main\]/);
+  assert.match(suite, /schedule:/);
+  assert.match(suite, /cancel-in-progress: false/);
+  assert.match(suite, /--project="Desktop Chrome" --project="Mobile Chrome"/);
 });
