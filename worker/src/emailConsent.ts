@@ -10,6 +10,7 @@
 // Only the person changes their own answers. A host is offered once the person
 // has sat at one of that host's tables.
 
+import { signupShownNameStatement } from './shownName';
 import { EMAIL_CONSENT_WORDING_VERSION, emailConsentTickedFor } from '../../src/lib/emailConsent';
 
 type EmailConsentEnv = { DB: D1Database };
@@ -154,6 +155,8 @@ export function emailConsentRoutes<E extends EmailConsentEnv>(deps: Deps<E>): [s
     const kept = await env.DB.prepare('UPDATE users SET email_updates_consent = ?, email_updates_consent_at = ? WHERE id = ? AND email_updates_consent_at IS NULL')
       .bind(consent ? 1 : 0, at, user.userId).run();
     if ((kept.meta?.changes ?? 0) > 0) await logStatement(env.DB, user.userId, null, consent, source, at).run();
+    // The box beside it: whether shops see their first name.
+    if (typeof body?.first_name_shown === 'boolean') await signupShownNameStatement(env.DB, user.userId, body.first_name_shown).run();
     return privateJson(await readEmailConsent(env.DB, user.userId));
   };
 

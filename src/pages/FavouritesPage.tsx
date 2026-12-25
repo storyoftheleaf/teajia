@@ -9,6 +9,7 @@ import { useAppStore } from '../lib/store';
 import { favoriteEditTime, recordFavoriteRemoval } from '../lib/favoriteEdits';
 import { MY_FAVOURITES_KEY } from '../lib/favouritesTypes';
 import { favouritesOpen } from '../lib/favouritesOpen';
+import { KEPT_LINE_PRIVATE, KEPT_LINE_SHOWN, useShownName } from '../lib/shownName';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { PART_QUERY, partView } from '../lib/closedPart';
 import { TEA_TABLE_MINE_KEY, teaTableApi, useTeaTableMine } from '../lib/teaTableApi';
@@ -119,6 +120,8 @@ function OpenFavouritesPage() {
     })),
   });
 
+  const shownName = useShownName(authed);
+
   if (!authed) return null;
   // Open on the site, not yet on the worker: the address is not a page yet (A10-3).
   if (view.state === 'closed') return <SiteNotFound />;
@@ -134,7 +137,7 @@ function OpenFavouritesPage() {
   return (
     <div data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="page-column">
-        <PageTop back title="Kept teas" line="Only you can see these." />
+        <PageTop back title="Kept teas" line={shownName.answer.data ? KEPT_LINE_SHOWN : KEPT_LINE_PRIVATE} />
 
         {isLoading && <p className="mt-8 text-ui-14 text-tea-text-sec">Opening your kept teas.</p>}
         {isError && (

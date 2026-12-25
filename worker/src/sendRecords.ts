@@ -29,6 +29,7 @@
 import { holdsText } from './textSearch';
 import { ID_LIST, idList } from './idList';
 import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
+import { SOMEONE, shownName } from './shownName';
 import { orderTeaKey } from '../../shared/orderAgain';
 import { readBuyerWords } from './buyerWords';
 import { isDiscountLine } from './invoiceDiscount';
@@ -192,7 +193,7 @@ async function signalsFor(env: Db, link: LinkRef) {
   const id = link.kind === 'invoice' ? link.invoiceId : link.publicationId;
   const { results } = await env.DB.prepare(
     `SELECT s.signal, s.product_id, s.viewer_user_id, s.visitor_key, s.by_sender, s.created_at,
-            COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS viewer_name
+            u.name AS viewer_name, u.first_name_shown
        FROM link_signals s LEFT JOIN users u ON u.id = s.viewer_user_id
       WHERE s.${column} = ? ORDER BY s.created_at ASC`,
   ).bind(id).all<Row>();
@@ -204,7 +205,7 @@ function opensFrom(signals: Row[], countedBefore: SendOpens['counted_before']): 
   const opened = theirs.filter(s => s.signal === 'opened');
   const any = opened.length ? opened : theirs;
   const names = new Set<string>();
-  for (const s of theirs) if (s.viewer_user_id && s.viewer_name) names.add(String(s.viewer_name));
+  for (const s of theirs) if (s.viewer_user_id) names.add(shownName(s.viewer_name, s.first_name_shown));
   return {
     times: opened.length,
     visitors: new Set(theirs.map(s => s.visitor_key)).size,
@@ -230,12 +231,12 @@ async function savesAndTastings(env: Db, userIds: string[], productIds: string[]
   if (!userIds.length || !productIds.length) return { saved, tasted };
   const [favs, tastings] = await Promise.all([
     env.DB.prepare(
-      `SELECT f.item_id, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
+      `SELECT f.item_id, u.name, u.first_name_shown
          FROM user_favorites f LEFT JOIN users u ON u.id = f.user_id
         WHERE f.user_id IN ${ID_LIST} AND f.item_id IN ${ID_LIST}`,
     ).bind(idList(userIds), idList(productIds)).all<Row>(),
     env.DB.prepare(
-      `SELECT j.product_id, j.created_at, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
+      `SELECT j.product_id, j.created_at, u.name, u.first_name_shown
          FROM customer_tasting_journal j LEFT JOIN users u ON u.id = j.user_id
         WHERE j.user_id IN ${ID_LIST} AND j.product_id IN ${ID_LIST}
           AND COALESCE(j.archived, 0) = 0`,
@@ -243,12 +244,13 @@ async function savesAndTastings(env: Db, userIds: string[], productIds: string[]
   ]);
   for (const row of favs.results ?? []) {
     const list = saved.get(String(row.item_id)) ?? [];
-    if (row.name && !list.includes(String(row.name))) list.push(String(row.name));
+    const name = shownName(row.name, row.first_name_shown);
+    if (!list.includes(name)) list.push(name);
     saved.set(String(row.item_id), list);
   }
   for (const row of tastings.results ?? []) {
     const list = tasted.get(String(row.product_id)) ?? [];
-    list.push({ name: String(row.name ?? 'Someone'), at: row.created_at ?? null });
+    list.push({ name: shownName(row.name, row.first_name_shown), at: row.created_at ?? null });
     tasted.set(String(row.product_id), list);
   }
   return { saved, tasted };
@@ -269,10 +271,9 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.invoice_number, i.customer_name, i.customer_id, i.created_at, i.status, i.payment_status,
             i.shipping_cost_usd, i.sold_by_user_id, i.payment_recipient_user_id, i.deleted_at, i.buyer_received_at,
-            c.user_id AS customer_user_id, COALESCE(NULLIF(TRIM(cu.name), ''), cu.email) AS customer_user_name
+            c.user_id AS customer_user_id
        FROM invoices i
        LEFT JOIN customers c ON c.id = i.customer_id AND c.account_id = i.account_id
-       LEFT JOIN users cu ON cu.id = c.user_id
       WHERE i.id = ? AND i.account_id = ?`,
   ).bind(invoiceId, accountId).first<Row>();
   if (!invoice) return null;
@@ -294,7 +295,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
     signalsFor(env, { kind: 'invoice', invoiceId }),
     // Saved from its pay link (pay_invoice_keeps, migration 0159).
     env.DB.prepare(
-      `SELECT k.user_id, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
+      `SELECT k.user_id, u.name, u.first_name_shown
          FROM pay_invoice_keeps k LEFT JOIN users u ON u.id = k.user_id
         WHERE k.account_id = ? AND k.invoice_id = ?`,
     ).bind(accountId, invoiceId).all<Row>(),
@@ -351,9 +352,10 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
     live: !invoice.deleted_at && invoice.status !== 'Void',
     teas,
     opens: opensFrom(signals, shareLink ? { times: Number(shareLink.open_count) || 0, last_at: shareLink.last_opened_at ?? null } : null),
+    // The customer is named as the order names them; anyone else who saved it, by their choice.
     kept_by: [...new Set([
-      ...keptRows.map(k => String(k.name ?? 'Someone')),
-      ...(invoice.customer_user_id ? [String(invoice.customer_user_name ?? invoice.customer_name ?? 'Someone')] : []),
+      ...(invoice.customer_user_id ? [String(invoice.customer_name || SOMEONE)] : []),
+      ...keptRows.filter(k => k.user_id !== invoice.customer_user_id).map(k => shownName(k.name, k.first_name_shown)),
     ])].map(name => ({ name, at: null })),
     money: {
       subtotal_usd: money(subtotal),
@@ -405,7 +407,7 @@ export async function collectionSendRecord(env: Db & { APP_URL?: string }, accou
         WHERE ci.collection_id = ? ORDER BY ci.position ASC`,
     ).bind(pub.collection_id).all<Row>(),
     env.DB.prepare(
-      `SELECT s.user_id, s.created_at, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
+      `SELECT s.user_id, s.created_at, u.name, u.first_name_shown
          FROM saved_collections s LEFT JOIN users u ON u.id = s.user_id
         WHERE s.collection_id = ? AND s.via_slug = ?
           AND s.user_id IS NOT ?
@@ -462,7 +464,7 @@ export async function collectionSendRecord(env: Db & { APP_URL?: string }, accou
     live: !pub.unpublished_at && pub.status !== 'archived',
     teas,
     opens: opensFrom(signals, { times: Number(pub.view_count) || 0, last_at: null }),
-    kept_by: kept.map(k => ({ name: String(k.name ?? 'Someone'), at: k.created_at ?? null })),
+    kept_by: kept.map(k => ({ name: shownName(k.name, k.first_name_shown), at: k.created_at ?? null })),
     money: null,
     orders: orders.map(o => ({
       id: String(o.id), invoice_number: o.invoice_number ?? null, created_at: o.created_at ?? null,
@@ -563,21 +565,30 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
   return out.sort((a, b) => String(b.sent_at ?? '').localeCompare(String(a.sent_at ?? ''))).slice(0, limit);
 }
 
-/** A tea of the shop someone kept, and when. Never who, and never how many. */
-export interface KeptTea { product_id: string; name: string; kept_at: string }
+/** A tea of the shop someone kept, when, and the first names of those who show theirs (shownName.ts). Never how many. */
+export interface KeptTea { product_id: string; name: string; kept_at: string; by: string[] }
 
 /**
  * The shop's teas people kept in the last three days, newest first, for Since
- * yesterday on its owner's Your Table. The page of kept teas promises "Only you
- * can see these", so a line names the tea alone. The shop's own hearts are left out.
+ * yesterday on its owner's Your Table. Someone who keeps their name private is
+ * simply not named. The shop's own hearts are left out.
  */
 export async function keptLately(env: Db, accountId: string): Promise<KeptTea[]> {
   const { results } = await env.DB.prepare(
-    `SELECT p.id AS product_id, ${SHOWN_TEA_NAME_SQL} AS name, MAX(f.created_at) AS kept_at
+    `SELECT p.id AS product_id, ${SHOWN_TEA_NAME_SQL} AS name, f.created_at AS kept_at, u.name AS keeper, u.first_name_shown
        FROM user_favorites f JOIN products p ON p.id = f.item_id AND p.account_id = ?
+       LEFT JOIN users u ON u.id = f.user_id
       WHERE f.created_at >= datetime('now', '-3 days')
         AND f.user_id NOT IN (${SENDER_USERS_SQL})
-      GROUP BY p.id ORDER BY kept_at DESC LIMIT 50`,
-  ).bind(accountId, accountId).all<KeptTea>();
-  return results ?? [];
+      ORDER BY f.created_at DESC LIMIT 200`,
+  ).bind(accountId, accountId).all<Row>();
+  const teas = new Map<string, KeptTea>();
+  for (const row of results ?? []) {
+    const id = String(row.product_id);
+    const tea = teas.get(id) ?? { product_id: id, name: String(row.name), kept_at: String(row.kept_at), by: [] };
+    const who = shownName(row.keeper, row.first_name_shown);
+    if (who !== SOMEONE && !tea.by.includes(who)) tea.by.push(who);
+    teas.set(id, tea);
+  }
+  return [...teas.values()].slice(0, 50);
 }

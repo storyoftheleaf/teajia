@@ -13,6 +13,7 @@ import { Icons } from '../components/Icons';
 import { useTheme } from '../context/ThemeContext';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
+import { ShownNameSettings } from '../components/account/ShownNameSettings';
 import { EmailConsentSettings } from '../components/account/EmailConsentSettings';
 import { PhoneNumberInput } from '../components/shared/PhoneNumberInput';
 import { CapsTabs } from '../components/shared/CapsTabs';
@@ -363,6 +364,7 @@ export default function AccountSettingsPage() {
             <p className="mt-2 text-ui-12 text-tea-text-dim">Remembered on this device.</p>
           </section>
 
+          <ShownNameSettings />
           <EmailConsentSettings />
         </div>
       </div>

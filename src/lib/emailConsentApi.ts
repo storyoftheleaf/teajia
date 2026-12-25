@@ -41,8 +41,9 @@ export const emailConsentApi = {
   get: async (): Promise<MyEmailConsent> => readConsent(await authedFetch(mine())),
   setTeajia: async (consent: boolean): Promise<MyEmailConsent> =>
     readConsent(await authedFetch(mine(), { method: 'PUT', body: JSON.stringify({ consent }) })),
-  finishSignup: async (consent: boolean, by: 'google' | 'code' = 'google'): Promise<MyEmailConsent> =>
-    readConsent(await authedFetch(`${mine()}/signup`, { method: 'POST', body: JSON.stringify({ consent, by }) })),
+  /** Both sign-up boxes, once signed in: email about tea, and whether shops see a first name (./shownName). */
+  finishSignup: async (consent: boolean, by: 'google' | 'code' = 'google', firstNameShown?: boolean): Promise<MyEmailConsent> =>
+    readConsent(await authedFetch(`${mine()}/signup`, { method: 'POST', body: JSON.stringify({ consent, by, first_name_shown: firstNameShown }) })),
   setNeedsYou: async (allowed: boolean): Promise<MyEmailConsent> =>
     readConsent(await authedFetch(`${mine()}/needs-you`, { method: 'PUT', body: JSON.stringify({ allowed }) })),
   setHost: async (hostUserId: string, allowed: boolean): Promise<MyEmailConsent> =>
@@ -56,19 +57,19 @@ export const emailConsentApi = {
 const PENDING_KEY = 'teajia_signup_email_consent';
 const PENDING_FOR_MS = 30 * 60 * 1000;
 
-export function holdSignupEmailConsent(consent: boolean) {
-  try { window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ consent, at: Date.now() })); } catch { /* the choice is asked again in the account */ }
+export function holdSignupEmailConsent(consent: boolean, firstNameShown?: boolean) {
+  try { window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ consent, firstNameShown, at: Date.now() })); } catch { /* the choice is asked again in the account */ }
 }
 
 /** The held choice, taken once. Null when none is held or it is too old. */
-export function takeSignupEmailConsent(now = Date.now()): boolean | null {
+export function takeSignupEmailConsent(now = Date.now()): { consent: boolean; firstNameShown?: boolean } | null {
   try {
     const raw = window.sessionStorage.getItem(PENDING_KEY);
     window.sessionStorage.removeItem(PENDING_KEY);
     if (!raw) return null;
-    const held = JSON.parse(raw) as { consent?: unknown; at?: unknown };
+    const held = JSON.parse(raw) as { consent?: unknown; firstNameShown?: unknown; at?: unknown };
     if (typeof held.consent !== 'boolean' || typeof held.at !== 'number' || now - held.at > PENDING_FOR_MS) return null;
-    return held.consent;
+    return { consent: held.consent, firstNameShown: typeof held.firstNameShown === 'boolean' ? held.firstNameShown : undefined };
   } catch {
     return null;
   }
@@ -77,7 +78,7 @@ export function takeSignupEmailConsent(now = Date.now()): boolean | null {
 /** After Google brings a person back signed in: keep the box they left on the sign-up page. */
 export function finishHeldSignupEmailConsent() {
   const held = takeSignupEmailConsent();
-  if (held !== null) void emailConsentApi.finishSignup(held).catch(() => undefined);
+  if (held !== null) void emailConsentApi.finishSignup(held.consent, 'google', held.firstNameShown).catch(() => undefined);
 }
 
 /**
