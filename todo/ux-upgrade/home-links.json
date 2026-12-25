@@ -709,7 +709,7 @@
      "key": "host",
      "title": "Host a table",
      "state": "yellow",
-     "now": "A short page on hosting for anyone signed out, then sign-in that returns here.",
+     "now": "A walk in photographs of what Teajia takes care of, for anyone signed out or with no table yet; Set your table opens the card, by sign-in when needed.",
      "take": "Anyone can host, free, and keep the record",
      "purpose": "For someone who pours for others: invite guests, record the teas, keep their journal and tea chest. Free, and the record stays theirs.",
      "use": "- Tap; sign in if needed; start a table\n- Share the link; guests take a seat\n- After: name the teas, thank guests, share a recap if chosen",
@@ -718,11 +718,11 @@
        "t": "A page that explains hosting before sign-in",
        "who": "draft",
        "id": "host-0",
-       "today": "A visitor not signed in sees a short page on hosting at /account/host (and /host): what a host does, that it is free, that the record is theirs, and one action to sign in or create an account.",
-       "after": "They see what hosting is, that it is free, and how to start. (built, waiting on your read)",
+       "today": "A visitor not signed in, or a member with no table yet, sees seven steps in Adrian's photographs at /account/host (and /host): the day, the link, the way in, the teas, the thank-you, the same table again. Set your table leads to the card.",
+       "after": "They see what Teajia does for a host and how to start. (done)",
        "head": "A page that explains hosting",
-       "detail": "Someone who isn't signed in now sees what hosting is before any sign-in: choose a day, invite guests with one link, pour, and write the recap afterwards. Free, and the record is theirs. One action ends it, and sign-in brings them back to the host page.",
-       "whoText": "Written and built; you read it before it goes live. The button words are a placeholder for you to name."
+       "detail": "Someone new now sees what Teajia takes care of before any sign-in, in Adrian's own photographs. Set your table goes by sign-in and lands on the card.",
+       "whoText": "Done: Adrian said yes to the photographs and words on 2026-12-25."
       },
       {
        "t": "The short address /host (404 today)",

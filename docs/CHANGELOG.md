@@ -1,3 +1,7 @@
+## 2026-12-25: New hosts are walked through what Teajia does for them
+
+Adrian, on the first drawings: "You don't have to tell the hosts how to host", then "I prefer real pictures than rendered graphics", then yes to the page in his own photographs. `/account/host` opens on seven steps (set the day, send one link, the way in, the teas before or after, thank your guests, the same table again) for anyone signed out or with no table yet. Set your table opens the card, by sign-in when needed. A host with tables still opens on the card and finds the walk at the foot, its buttons leading to their own tables. Adrian can change any photograph where it stands. Checks: `src/components/host/HostWalk.test.tsx`, `tests/host-a-table-doors.spec.ts`.
+
 ## 2026-12-25: Teaware pages no longer print a placeholder
 
 Forty pieces of teaware showed `<!-- No lore yet -->` to buyers under About this piece. `writtenProse` (`shared/writtenProse.ts`) reads that import comment as nothing written, on shop pages, private links and link previews. No record changed.

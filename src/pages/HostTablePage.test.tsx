@@ -15,18 +15,27 @@ const render = (path: string) => renderToStaticMarkup(
   </QueryClientProvider>,
 );
 
-it('explains hosting to a signed-out visitor before any sign-in', () => {
+it('walks a signed-out visitor through what Teajia does, in photographs, before any sign-in', () => {
   const html = render('/account/host');
   expect(html).toContain('data-testid="hosting-welcome"');
-  expect(html).toContain('Host a table');
-  expect(html).toMatch(/Invite your guests/);
-  expect(html).toMatch(/recap/);
-  expect(html).not.toContain('your record');
+  expect(html).toContain('<h1>Host a table</h1>');
+  expect(html).toContain('Send one link.');
+  expect(html).toContain('Then the same table again.');
+  expect(html.match(/<img /g)).toHaveLength(9);
   expect(html).not.toContain('—');
 });
 
-it('ends with one action, sign in or create an account, coming back to the host page', () => {
+it('says nothing about how to host, pour or brew', () => {
+  expect(render('/account/host')).not.toMatch(/brew|steep|rinse|pour for|boil|°/i);
+});
+
+it('offers only what a person with no table can do: set one, by sign-in, landing on the card', () => {
   const html = render('/account/host');
   const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
-  expect(links).toEqual([['/signin?returnTo=%2Faccount%2Fhost', 'Sign in or create an account']]);
+  const set = ['/signin?returnTo=%2Faccount%2Fhost%3Fset%3D1', 'Set your table'];
+  expect(links).toEqual([set, set, set]);
+});
+
+it('keeps the tea space someone came to host at through sign-in', () => {
+  expect(render('/account/host?space=s1')).toContain('/signin?returnTo=%2Faccount%2Fhost%3Fspace%3Ds1');
 });

@@ -8,7 +8,6 @@ import { useStepParam } from '../hooks/useStepParam';
 import { api, hasToken, type HostedTableDoor, type SpaceAskState } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { fewHostsOpen } from '../lib/fewHosts';
-import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { yourTablePlaceOpen } from '../lib/yourTablePlace';
 import { YourTablePlaceSection } from '../components/host/YourTablePlace';
 import { HostCirclesSection } from '../components/host/HostCircles';
@@ -18,6 +17,9 @@ import { HostRecordDownload } from '../components/host/HostRecordDownload';
 import { hostTokensOpen } from '../lib/hostTokens';
 import { doorOf } from '../components/host/hostTableParts';
 import { ShareLinkRow } from '../components/shared/ShareLinkRow';
+import { HostWalk, walkDoors } from '../components/host/HostWalk';
+import StoryEditorBar from './read/StoryEditorBar';
+import { StoryEditProvider } from './read/storyEdit';
 import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
   TableCardEditor, TableCardSealed, WrittenLink, type TableCardSpace, type TableCardTray, type TableCardValue,
@@ -35,7 +37,8 @@ import { EarlierTable } from '../components/host/EarlierTable';
 
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
 const HOST_UNAVAILABLE = 'New tables are temporarily unavailable.';
-const HOST_WELCOME_ACTION = 'Sign in or create an account';
+/** The card itself, a step past the walk a new host meets first. */
+const SET_TABLE = '/account/host?set=1';
 
 // Home and the footer always lead here. A closed service can explain that
 // without ever looking up or exposing a private table.
@@ -65,13 +68,25 @@ function HostingAccess() {
     ...PART_QUERY,
   });
   const view = partView(hosting);
+  const tables = useQuery({
+    queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0,
+    enabled: signedIn && isSessionReady,
+  });
+  const list = tables.data?.tables;
+  const [walk, setWalk] = useStepParam('walk');
 
   if (!signedIn) return <HostingWelcome returnTo={pathname + search} />;
   // The site can be available before its worker during a release.
   if (view.state === 'closed') return <HostingUnavailable />;
 
+  // Someone who has never set a table meets the walk first; its button, and any
+  // address that names a step of this page, opens the card.
+  const mayMake = view.state === 'ready' && isSessionReady && !view.data.stopped && !!view.data.doors?.length;
+  const readingTables = mayMake && (!search || !!walk) && tables.isPending;
+  const walking = mayMake && !!list && (!!walk || (!search && list.length === 0));
+
   let content: ReactNode;
-  if (!isSessionReady || view.state === 'loading' || view.state === 'off') {
+  if (!isSessionReady || view.state === 'loading' || view.state === 'off' || readingTables) {
     content = <p className={textClass} role="status">Checking hosting access…</p>;
   } else if (view.state === 'failed') {
     content = <LoadFailed sentence="Could not check hosting access just now." onRetry={view.retry} />;
@@ -94,10 +109,10 @@ function HostingAccess() {
   } else {
     content = (
       <>
-        {yourTablePlaceOpen() && <SpaceAsksSection />}
-        <MakeTable key={user?.email} doors={view.data.doors} />
+        {yourTablePlaceOpen() && !walking && <SpaceAsksSection />}
+        {!walking && <MakeTable key={user?.email} doors={view.data.doors} />}
         <EarlierTable />
-        <HostFoot record hasPersonalAccount={!!view.data.account_id} />
+        <HostFoot record hasPersonalAccount={!!view.data.account_id} onWalk={walking ? undefined : () => setWalk('1')} />
         {/* No assistant on the page to make a table (Adrian, 2026-12-15: "less is more"); a host who already made a key still sees it, to disconnect it. */}
         {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
@@ -106,9 +121,13 @@ function HostingAccess() {
 
   // The tea space look: the same ground and type as a space's own page.
   return (
-    <TeaSpaceRoot padNav>
-      <div className="htc-page">
+    <TeaSpaceRoot padNav revealDeps={[walking]}>
+      <div className={walking ? 'hwk-top' : 'htc-page'}>
         <PageBack className="mb-3" />
+        {walking && yourTablePlaceOpen() && <SpaceAsksSection />}
+      </div>
+      {walking && <Walk setTable={SET_TABLE} doors={walkDoors(list)} />}
+      <div className="htc-page">
         {content}
         {/* A person who no longer hosts keeps the door to their record (the host's own sits under the card). */}
         {view.state === 'ready' && isSessionReady && !view.data.doors?.length && view.data.record_only && (
@@ -125,7 +144,7 @@ function HostingAccess() {
  * quiet doors to keep a copy of the record and to make a circle. A new host
  * with nothing yet sees only the doors.
  */
-function HostFoot({ record, hasPersonalAccount }: { record: boolean; hasPersonalAccount: boolean }) {
+function HostFoot({ record, hasPersonalAccount, onWalk }: { record: boolean; hasPersonalAccount: boolean; onWalk?: () => void }) {
   const { user } = useAuth();
   const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
   const history = partView(tables, data => Array.isArray(data?.tables));
@@ -158,6 +177,7 @@ function HostFoot({ record, hasPersonalAccount }: { record: boolean; hasPersonal
       {yourTablePlaceOpen() && <YourTablePlaceSection />}
       {showCircles && <HostCirclesSection />}
       <div className="htc-foot-doors" data-testid="host-record">
+        {onWalk && <button type="button" className="htc-foot-door" onClick={onWalk}>What Teajia takes care of</button>}
         {record && <HostRecordDownload key={user?.email} door />}
         {showCircles && circlesView.state === 'ready' && !circlesView.data.circles?.length && (
           <button type="button" className="htc-foot-door" onClick={() => setCircleStep('new')}>Make a circle or series</button>
@@ -167,27 +187,21 @@ function HostFoot({ record, hasPersonalAccount }: { record: boolean; hasPersonal
   );
 }
 
+/** The walk, with the photo editing Adrian has on every page's photographs. */
+function Walk(props: Parameters<typeof HostWalk>[0]) {
+  return <StoryEditProvider slug="host"><HostWalk {...props} /><StoryEditorBar corner /></StoryEditProvider>;
+}
+
 /**
- * What a signed-out visitor sees first (home board, start-1, host-0): what a
- * host does, that it is free, and that the record is theirs. One action ends
- * it: sign in, where joining is one tap more, and both come back here.
+ * What a signed-out visitor sees first: the same walk a new host meets.
+ * "Set your table" goes by sign-in, where joining is one tap more, and comes
+ * back to the card, not to the walk they have just read.
  */
 function HostingWelcome({ returnTo }: { returnTo: string }) {
   return (
-    <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
-      <header className="space-y-2">
-        <h1 className={TYPOGRAPHY_CLASSES.h1}>Host a table</h1>
-        <p className={textClass}>{anyoneHostsOpen() && 'Anyone with a Teajia account can host. '}Pour for people you know, at home, in a studio or in a tea space.</p>
-      </header>
-      <ol className="space-y-3 list-decimal pl-5">
-        <li className={textClass}>Choose a day, a place and how many seats.</li>
-        <li className={textClass}>Invite your guests with one link.</li>
-        <li className={textClass}>Pour. Afterwards, write the recap: the teas, a photo, a few words.</li>
-      </ol>
-      <div className="flex flex-wrap items-center gap-3">
-        <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">{HOST_WELCOME_ACTION}</Link>
-      </div>
-    </div>
+    <TeaSpaceRoot padNav testId="hosting-welcome">
+      <Walk setTable={authPagePath('signin', returnTo.includes('?') ? returnTo : SET_TABLE)} />
+    </TeaSpaceRoot>
   );
 }
 

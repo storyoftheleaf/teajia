@@ -647,10 +647,14 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     const hostPlate = page.getByRole('link', { name: /^Host a table/ }).filter({ has: page.getByRole('heading', { name: 'Host a table' }) });
     await expect(hostPlate).toBeVisible({ timeout: 15_000 });
     const day = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10);
-    await task(page, '10 host a table from Home (2)', { clicks: 2, fields: 2 }, async () => {
+    // Her first table takes one tap more: the walk opens first (Adrian, 2026-12-25), and its button opens the card.
+    await task(page, '10 host a table from Home (2)', { clicks: 3, fields: 2 }, async () => {
       await hostPlate.click();
       await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
       if (!ALL) return; // live: hosting stays closed; what she is told is checked below
+      // The practice shop is shared by the three sizes: after the first, she has a table and meets the card.
+      const walk = page.getByTestId('host-walk');
+      if (await walk.count()) await walk.getByRole('link', { name: 'Set your table' }).first().click();
       await writeTableCard(page, { date: day });
       await page.getByRole('button', { name: 'Make the table' }).click();
       await expectTableSet(page);

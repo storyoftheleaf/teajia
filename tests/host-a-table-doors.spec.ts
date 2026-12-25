@@ -6,6 +6,8 @@ test.use({ viewport: { width: 390, height: 844 } });
 const name = /^Host a table/;
 const line = 'A table of your own, in a space you choose.';
 const hostPath = '/account/host';
+/** The card itself, past the walk a new host meets first. */
+const cardPath = '/account/host?set=1';
 const member = { sub: 'bo', email: 'bo@example.test', name: 'Bo', role: 'user', memberships: [], active_account_id: null };
 
 function homeHostLinks(page: Page) {
@@ -174,10 +176,10 @@ test('signed-out Home visitors first see what hosting is, then sign in with the 
   await noSidewaysScroll(page);
   await plate.click();
   await expect(page.getByTestId('hosting-welcome')).toBeVisible();
-  await expect(page.getByText(/Anyone with a Teajia account can host/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Send one link.' })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.getByRole('link', { name: 'Sign in or create an account' }).click();
-  await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === hostPath);
+  await page.getByRole('link', { name: 'Set your table' }).first().click();
+  await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === cardPath);
   expect(hostingRequests).toEqual([]);
 });
 
@@ -197,9 +199,9 @@ test('a visitor can join from Deepen and return directly to a first table with g
   await deepen.focus();
   await deepen.click();
   await expect(page.getByTestId('hosting-welcome')).toBeVisible();
-  await page.getByRole('link', { name: 'Sign in or create an account' }).click();
+  await page.getByRole('link', { name: 'Set your table' }).first().click();
   await page.getByRole('button', { name: /Create an account/i }).click();
-  await expect(page).toHaveURL(url => url.pathname === '/signup' && url.searchParams.get('returnTo') === hostPath);
+  await expect(page).toHaveURL(url => url.pathname === '/signup' && url.searchParams.get('returnTo') === cardPath);
   await page.locator('#signup-name').fill(member.name);
   await page.locator('#signup-email').fill(member.email);
   await page.locator('#signup-password').fill('Deepen-fixture-57');
@@ -207,7 +209,7 @@ test('a visitor can join from Deepen and return directly to a first table with g
   await page.getByLabel('Verification code').fill('123456');
   expect(hostingRequests).toEqual([]);
   await page.getByRole('button', { name: 'Verify email' }).click();
-  await expect(page).toHaveURL(/\/account\/host$/);
+  await expect(page).toHaveURL(/\/account\/host\?set=1$/);
   await expect(page.getByTestId('make-table')).toBeVisible();
   const choices = page.getByRole('group', { name: 'How guests get a seat' });
   await expect(choices.getByRole('radio')).toHaveCount(1);
@@ -216,4 +218,38 @@ test('a visitor can join from Deepen and return directly to a first table with g
   await expect(page.getByTestId('host-foot')).toBeVisible();
   expect(circles).toEqual([]);
   await noSidewaysScroll(page);
+});
+
+test('a member with no table yet meets the walk, sets a table from it, and Back returns to it', async ({ page }) => {
+  await mockSite(page);
+  await page.route('**/api/me/tables', route => route.fulfill({ json: { tables: [] } }));
+  await page.goto(hostPath);
+  const walk = page.getByTestId('host-walk');
+  await expect(walk.getByRole('heading', { name: 'Host a table', level: 1 })).toBeVisible();
+  await expect(page.getByTestId('make-table')).toHaveCount(0);
+  await expect(walk.getByRole('link')).toHaveText(['Set your table', 'Set your table', 'Set your table']);
+  await noSidewaysScroll(page);
+  await walk.getByRole('link').first().click();
+  await expect(page.getByTestId('make-table')).toBeVisible();
+  await expect(walk).toHaveCount(0);
+  await page.goBack();
+  await expect(walk).toBeVisible();
+});
+
+test('a host with a table opens on the card and finds the walk at the foot, each step leading to that table', async ({ page }) => {
+  await mockSite(page);
+  const table = {
+    id: 't-1', slug: 't-1', title: 'Rain tea', event_date: '2099-05-01T08:00:00Z', timezone: 'Asia/Makassar', door: 'request', seats: 6,
+    lifecycle_status: 'published', guests: { confirmed: 0, requested: 0, waitlist: 0 }, link: 'https://teajia.test/event/t-1',
+  };
+  await page.route('**/api/me/tables', route => route.fulfill({ json: { tables: [table] } }));
+  await page.goto(hostPath);
+  await expect(page.getByTestId('make-table')).toBeVisible();
+  await page.getByRole('button', { name: 'What Teajia takes care of' }).click();
+  const walk = page.getByTestId('host-walk');
+  await expect(walk.getByRole('link', { name: 'Add a tea' })).toHaveAttribute('href', '/account/host/t-1?part=teas');
+  await expect(walk.getByRole('link', { name: 'Mark who came' })).toHaveCount(0);
+  await noSidewaysScroll(page);
+  await page.goBack();
+  await expect(page.getByTestId('make-table')).toBeVisible();
 });
