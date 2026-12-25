@@ -33,7 +33,6 @@ import {
 import {
   FiveStepsPath, RoomPlans, SpaceGlyph, TeaTableDrawing, TwoCupsDrawing, type SpaceGlyphKind,
 } from '../../components/teaSpace/drawings';
-import { adviseTestimonials } from '../../data/adviseTestimonials';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { ADVISE_STATE, type AdviseState } from './adviseLive';
 import { TeajiaWorkBands } from '../../components/teaSpace/TeaSpaceRooms';
@@ -316,7 +315,6 @@ const ADVISE_ROW_STYLE = `
   .tj-advise-glyph .tj-advise-row-sd { grid-row: 2; grid-column: 2; }
   .tj-advise-glyph .tj-advise-verb-wrap { grid-row: 1 / 3; grid-column: 3; }
 
-  .tj-advise-after { display: grid; grid-template-columns: minmax(0,1fr); gap: 2.4em; }
   .tj-advise-business {
     position: relative;
     display: flex;
@@ -333,10 +331,7 @@ const ADVISE_ROW_STYLE = `
   .tj-advise-business-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.9), transparent 70%); }
   .tj-advise-business-in { position: relative; padding: 1.6em 1.8em; }
   .tj-advise-business-title { display: block; font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: 1em; color: var(--tj-read-cream); }
-  .tj-advise-quote { font-family: var(--font-display); font-style: italic; font-size: var(--fs-band-lede); line-height: var(--lh-band-lede); color: var(--tj-read-dim); margin: 0; }
-  .tj-advise-quote-by { display: block; font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-9); letter-spacing: 0.24em; text-transform: uppercase; margin-top: 1.4em; }
   @media (min-width: 900px) {
-    .tj-advise-after { grid-template-columns: 1fr 1fr; gap: 4em; align-items: center; }
     .tj-advise-business { min-height: 0; aspect-ratio: 16 / 7; }
   }
 `;
@@ -353,7 +348,6 @@ const AdviseIndex: React.FC = () => {
     setInquiryOpen(true);
   }, []);
 
-  const testimonial = adviseTestimonials[0];
   const progress = useReadingProgress();
 
   return (
@@ -419,13 +413,7 @@ const AdviseIndex: React.FC = () => {
         />
 
         <Band>
-          <div className="tj-advise-after">
-            <AdviseBusinessCover />
-            <p className="tj-advise-quote">
-              “{testimonial.quote}”
-              <span className="tj-advise-quote-by">{testimonial.name} · {testimonial.title}</span>
-            </p>
-          </div>
+          <AdviseBusinessCover />
         </Band>
 
         <Band drawn kicker="Also inside" heading="Your tea space">

@@ -136,8 +136,8 @@ describe('AdviseIndex, visitor', () => {
     expect(html).toContain('aria-label="Start a conversation"');
   });
 
-  it('shows the closing quote', () => {
-    expect(html).toContain(adviseTestimonials[0].quote);
+  it('shows no client quote that has no known source', () => {
+    for (const { quote } of adviseTestimonials) expect(html).not.toContain(htmlText(quote));
   });
 
   it('sets each step under its own numeral', () => {
