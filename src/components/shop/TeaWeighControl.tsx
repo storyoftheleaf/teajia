@@ -77,7 +77,7 @@ interface TeaWeighControlProps {
   /** The amounts the weight opens are showing under the row. */
   amountsOpen?: boolean;
   /** What the four buttons say aloud, where "cart" and "weigh" are the wrong words. */
-  spoken?: { add: string; amount: string; less: string; more: string };
+  spoken?: { add?: string; amount: string; less: string; more: string };
 }
 
 /**
@@ -128,10 +128,10 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const weightText = current.label ?? `${current.grams}g`;
   // The steps show between them the weight they change, so the box above
   // carries only the price (and, with a cart, the word that says it adds).
-  const stepsShown = !href && item.exactPackPriceUsd == null && (options.length > 1 || !!onChooseAmount);
+  const stepsShown = !href && item.exactPackPriceUsd == null && (options.length > 1 || !!onChooseAmount || !!lastOfStock);
   // With one amount neither step can move: they stand aside, the weight stays.
   const stepsIdle = atMin && atMax;
-  const lastOfIt = lastOfStock && stepsIdle && !href && item.category === 'tea' && (item.stock_g ?? 0) <= current.grams;
+  const lastOfIt = lastOfStock && stepsIdle && !href && (item.stock_g ?? 0) <= current.grams;
 
   return (
     // `tea-weigh-price` draws the box; `tea-weigh` and `tea-weigh-steps` are
@@ -147,9 +147,9 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
         type="button"
         disabled={!onAddToCart && !onChooseAmount}
         aria-pressed={picked}
-        aria-label={spoken?.add ?? (onAddToCart ? `${addWord ? 'Add another' : 'Add'} ${current.grams}g of ${item.name} to cart${addWord ? `, ${priceText}` : ''}` : `${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`)}
+        aria-label={spoken?.add ?? (onAddToCart ? `${addWord ? 'Add another' : 'Add'} ${current.label ?? `${current.grams}g`} of ${item.name} to cart${addWord ? `, ${priceText}` : ''}` : `${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`)}
         aria-haspopup={!onAddToCart && onChooseAmount ? 'dialog' : undefined}
-        title={onAddToCart && !spoken ? 'Add to cart' : undefined}
+        title={onAddToCart && !spoken?.add ? 'Add to cart' : undefined}
         onClick={event => {
           event.stopPropagation();
           // Without a cart the price box opens the full list, as Weigh does.
@@ -189,7 +189,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
         )}
       </button>}
 
-      {(href || (item.exactPackPriceUsd == null && (options.length > 1 || onChooseAmount))) && (
+      {(href || (item.exactPackPriceUsd == null && (options.length > 1 || onChooseAmount || lastOfStock))) && (
         <div className={`tea-weigh-steps flex items-center justify-between${linkedSteps ? ' -mx-2 min-h-tap' : ''}`}>
           <button type="button" aria-label={spoken?.less ?? 'Weigh less'} disabled={atMin} onClick={step(-1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-text-dim enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             &minus;
@@ -204,7 +204,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             aria-label={spoken?.amount ?? `Choose amount for ${item.name}`}
             aria-haspopup={amountsOpen === undefined ? 'dialog' : undefined}
             aria-expanded={amountsOpen}
-            title="All amounts"
+            title={onChooseAmount ? 'All amounts' : undefined}
             onClick={event => {
               event.stopPropagation();
               onChooseAmount?.(item);
@@ -212,7 +212,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             onKeyDown={stopKeys}
             className={`group ${countClass}`}
           >
-            <span className={`num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? `Last ${weightText}` : weightText}</span>
+            <span className={`num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? (item.category === 'tea' ? `Last ${weightText}` : 'Last one') : weightText}</span>
           </button>}
           <button type="button" aria-label={spoken?.more ?? 'Weigh more'} disabled={atMax} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             +

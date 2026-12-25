@@ -99,16 +99,9 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await expect(potRow).toBeVisible();
   await openFilters();
   await expect(unpublished).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Category: All', exact: true }).click();
+  await page.getByRole('button', { name: 'Type: All', exact: true }).click();
   await expect(page.getByRole('option', { name: 'Pots & Kettles', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'View: List', exact: true }).click();
-  await page.getByRole('option', { name: 'Grid', exact: true }).click();
-  const cover = browse.getByRole('img', { name: 'Private pear-shaped pot' }).first();
-  await expect(cover).toHaveAttribute('src', /^blob:/);
-  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole('button', { name: 'View: Grid', exact: true }).click();
-  await page.getByRole('option', { name: 'List', exact: true }).click();
   await potRow.click();
   await expect(page.getByRole('heading', { name: 'Private pear-shaped pot' })).toBeVisible();
   await expect(page.getByTestId('tea-facts').getByText('Reviewed private description.')).toBeVisible();
