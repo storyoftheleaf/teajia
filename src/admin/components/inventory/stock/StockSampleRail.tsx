@@ -9,8 +9,7 @@ import { Button } from '../../../../components/shared/Button';
 import { useAppStore } from '../../../../lib/store';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { useAdminBack } from '../../../hooks/useAdminBack';
-import { useAddressWithout } from '../../../../components/curate/TagListDoor';
-import { useStepParam } from '../../../../hooks/useStepParam';
+import { useAddressWithout, useStepParam } from '../../../../hooks/useStepParam';
 import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 
 // Curate's own record of the tea, loaded only when a sample is opened, so the
@@ -31,7 +30,7 @@ const CurateRecord = lazy(async () => {
 function SampleShare() {
   const [id] = useStepParam('share');
   const close = useAdminBack(useAddressWithout('share'));
-  const entry = useTeaCompassStore(state => id ? state.entries.find(item => item.id === id) : undefined);
+  const entry = useTeaCompassStore(state => id ? state.pendingEntries.find(item => item.id === id) ?? state.entries.find(item => item.id === id) : undefined);
   return entry ? createPortal(<Suspense fallback={null}>
     <ShareSample entryId={entry.id} entryName={entry.name} synced={entry.synced} onClose={close} />
   </Suspense>, document.body) : null;
@@ -51,7 +50,10 @@ function SampleRecord({ entryId, onClose, sheet = false }: { entryId: string; on
     const next = new URLSearchParams(current);
     ['panel', 'side', 'at', 'pack', 'step'].forEach(key => next.delete(key));
     next.set('view', 'way');
-    next.set('way', `add:${id}`);
+    // A piece is found on the Wares side only, a tea on the Tea side.
+    if (useTeaCompassStore.getState().getEntry(id)?.category === 'teaware') next.set('shelf', 'wares');
+    else next.delete('shelf');
+    next.set('way', `next:${id}`);
     return next;
   });
   const [, setSharing] = useStepParam('share');

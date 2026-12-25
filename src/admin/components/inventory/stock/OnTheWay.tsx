@@ -145,7 +145,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const [params, setParams] = useSearchParams();
   const raw = params.get('step');
   const step = on && isStep(raw) ? raw : null;
-  // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id>, add:<tea id, or nothing yet> or order (the basket).
+  // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id>, add:<tea id, or nothing yet>, next:<tea id> (the same, still to order) or order (the basket).
   const [open, setOpen] = useStepParam('way');
   const { rows: everyRow, tracking } = useWayRows(accountId, products, entries, view !== null);
   const lately = useQuery({ queryKey: ['on-the-way-arrived', accountId], queryFn: () => api.onTheWay.arrived(), enabled: on && !!accountId, staleTime: 30_000 });
@@ -206,7 +206,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     const group = !on || step === 'arrived' ? undefined : supplierOf(label);
     if (!group) return null;
     const parts = group.rows.flatMap(row => row.parts);
-    const next = group.rows.some(row => row.step === 'next');
+    const next = parts.some(part => part.step === 'next');
     const placed = arrivable(parts).length > 0;
     // Teas still to order never hide that the ones already ordered can arrive.
     const acts = [
@@ -263,9 +263,9 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const list = arriving ? (held_?.open === open ? held_ : subject) : undefined;
   const openTea = (product: Product) => { const row = (product as WayProduct).way; if (row && isWayOnlyRow(product.id)) setOpen(arrivable(row.parts).length ? `tea:${row.id}` : `seller:${row.vendorName}`); else onOpenTea(product); };
   const openRow = (row: WayRow) => { const product = coming.find(candidate => candidate.way === row); if (product) openTea(product); };
-  const adding = on && kind === 'add';
+  const adding = on && (kind === 'add' || kind === 'next');
   const choices = useMemo(() => adding ? wayChoices(products, entries, teaware) : [], [adding, products, entries, teaware]);
-  const body = adding ? <WayAdd key={id} choices={choices} chosen={choices.find(choice => choice.id === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
+  const body = adding ? <WayAdd key={id} toOrder={kind === 'next'} choices={choices} chosen={choices.find(choice => choice.id === id) ?? choices.find(choice => choice.entryId === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
     : list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
       <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>
     : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;

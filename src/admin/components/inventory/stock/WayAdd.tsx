@@ -25,7 +25,9 @@ export function wayChoices(products: readonly Product[], entries: readonly TeaCo
 
 /** Put a tea on the way (Adrian, 2026-12-23): find it, say how much, and whether it has left.
  *  Opened by a sample's own Order, it starts on the supplier's next order. */
-export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
+export function WayAdd({ toOrder = false, choices, chosen, onChoose, onDone, say }: {
+  /** Still to order: it starts on the supplier's next order. */
+  toOrder?: boolean;
   choices: readonly WayChoice[]; chosen: WayChoice | null; onChoose: (id: string | null) => void;
   onDone: () => void; say: (message: string, type: 'success' | 'error') => void;
 }) {
@@ -33,7 +35,9 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
   const accountId = useAppStore(state => state.activeAccountId);
   const [words, setWords] = useState('');
   const [typed, setTypedText] = useState('');
-  const [step, setStepWord] = useState<'next' | 'ordered' | 'shipped'>(chosen?.entryId ? 'next' : 'ordered');
+  // Read until one is picked: a reload draws this before its tea has loaded.
+  const [picked, setStepWord] = useState<'next' | 'ordered' | 'shipped' | null>(null);
+  const step = picked ?? (toOrder && chosen?.entryId ? 'next' : 'ordered');
   const [busy, setBusy] = useState(false);
   // One key for one set of facts: a retry repeats it, a changed amount or step is a new ask.
   const tap = useRef(crypto.randomUUID());

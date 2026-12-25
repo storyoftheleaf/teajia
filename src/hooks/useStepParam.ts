@@ -1,6 +1,18 @@
 import { useCallback, useState, useTransition } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
+/** This address without some keys: where Back lands when a step was opened from a link. */
+export function addressWithout(pathname: string, search: string, keys: string[]): string {
+  const under = new URLSearchParams(search);
+  keys.forEach(key => under.delete(key));
+  return `${pathname}${under.size ? `?${under}` : ''}`;
+}
+
+export function useAddressWithout(key: string) {
+  const { pathname, search } = useLocation();
+  return addressWithout(pathname, search, [key]);
+}
+
 /**
  * Reads the address as it is now, not as it was last drawn. BrowserRouter
  * writes the address at once but draws it in a transition, so on a busy phone a

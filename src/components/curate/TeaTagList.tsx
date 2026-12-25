@@ -4,12 +4,12 @@ import { Button } from '../shared/Button';
 import { EmptyState } from '../shared/EmptyState';
 import { useAdminBack } from '../../admin/hooks/useAdminBack';
 import { useCustomers } from '../../admin/hooks/useAdminData';
+import { useAddressWithout } from '../../hooks/useStepParam';
 import { useAppStore } from '../../lib/store';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { printedCode, teaTagShortUrl } from '../../lib/teaTagUrl';
 import { teaShortCode } from '../../lib/shortCodes';
 import { labelsToPrint, TeaTag, TeaTagPrintRoot, TEA_TAGS_PER_SHEET, type TeaTagLabel } from '../../samples/SampleLabelSheet';
-import { useAddressWithout } from './TagListDoor';
 import { useTeaTagList } from './teaTagList';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 

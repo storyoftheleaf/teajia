@@ -6,7 +6,7 @@
  *  B) Generate an invite link for external tasters
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Copy, Link as LinkIcon, QrCode, Send, X } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
@@ -55,10 +55,18 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
     },
     onSuccess: () => {
       setDirectSent(true);
-      // Auto-close after showing success briefly
-      setTimeout(onClose, 2000);
     },
   });
+
+  // Auto-close after showing success briefly. Not once it has been closed by hand:
+  // where closing is Back, a late timer would step back a second time.
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    if (!directSent) return;
+    const timer = setTimeout(() => close.current(), 2000);
+    return () => clearTimeout(timer);
+  }, [directSent]);
 
   const linkMutation = useMutation({
     mutationFn: async () => {

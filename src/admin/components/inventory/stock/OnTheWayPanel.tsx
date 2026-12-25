@@ -159,7 +159,7 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
     {placed.length > 0 || tagged.length > 0 ? <div className="stock-tea-rail-acts">
       {placed.length > 0 ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={message}><MessageSquare size={16} aria-hidden="true" /><span>Message</span></Button> : null}
       {placed.length > 0 && parcels.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button> : null}
-      {tagged.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={() => { useTeaTagList.getState().add(account, tagged); openTags(); }}><Tag size={16} aria-hidden="true" /><span>Tags</span></Button> : null}
+      {tagged.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={() => { const { lists, add } = useTeaTagList.getState(); add(account, tagged.filter(id => !lists[account]?.some(row => row.id === id))); openTags(); }}><Tag size={16} aria-hidden="true" /><span>Tags</span></Button> : null}
       {documents.map(document => <PurchaseInvoiceEvidence key={document.import_id} look="square" importId={document.import_id} title={document.title} />)}
     </div> : null}
     {tracking ? parcels.map(parcel => <TrackingLine key={parcel.key} parcel={parcel} alone={parcels.length === 1} say={say} />) : null}
