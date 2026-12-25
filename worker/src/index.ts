@@ -30070,7 +30070,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
 // no cost, no vendor, no exact stock -- same posture as every other public
 // product/contributor read in this file.
 const handleGetProductSelectedBy: Handler = async (_request, env, params) => {
-  const idOrSlug = params.id;
+  const idOrSlug = productKeyFromPath(params.id);
   if (!idOrSlug) return json({ error: 'Missing product' }, 400);
   const rows = await env.DB.prepare(
     `SELECT DISTINCT c.id, c.display_name, c.business_name, pf.note AS why, pf.position
