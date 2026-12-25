@@ -4,6 +4,7 @@ import { Button } from '../shared/Button';
 import { EmptyState } from '../shared/EmptyState';
 import { useAdminBack } from '../../admin/hooks/useAdminBack';
 import { useCustomers } from '../../admin/hooks/useAdminData';
+import { useAddressWithout } from '../../hooks/useStepParam';
 import { useAppStore } from '../../lib/store';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { printedCode, teaTagShortUrl } from '../../lib/teaTagUrl';
@@ -30,13 +31,13 @@ export function tagLabelFor(entry: TeaCompassEntry, suppliers: ReadonlyArray<{ i
 }
 
 /**
- * Tags to print, a step of Curate's Library (`?tab=library&tags=1`). Each row
+ * Tags to print, opened over Stock or Curate by `TagListDoor` (`?tags=1`). Each row
  * is the tea's stacked code, its name and supplier, and how many tags; Clear
  * bottom left, Print bottom right. The sheets themselves are the label
  * sheet's tea tag layout.
  */
 const TeaTagList: React.FC = () => {
-  const back = useAdminBack('/admin/compass?tab=library');
+  const back = useAdminBack(useAddressWithout('tags'));
   const account = useAppStore(state => state.activeAccountId) || 'guest';
   const rows = useTeaTagList(state => state.lists[account]) ?? [];
   const { step, clear } = useTeaTagList.getState();
@@ -54,14 +55,14 @@ const TeaTagList: React.FC = () => {
     <div className="fixed inset-0 z-modal flex flex-col bg-tea-bg text-tea-text" role="dialog" aria-label="Tags to print" data-testid="tea-tag-list">
       <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col">
         <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-tea-border px-4 py-3">
-          <Button variant="plain" type="button" onClick={back} className="tap-target min-h-tap flex items-center gap-1.5 text-tea-text-sec hover:text-tea-text" aria-label="Back to the Library">
+          <Button variant="plain" type="button" onClick={back} className="tap-target min-h-tap flex items-center gap-1.5 text-tea-text-sec hover:text-tea-text" aria-label="Back">
             <ArrowLeft size={18} aria-hidden="true" />
             <span className="text-ui-12">Back</span>
           </Button>
           <span className="text-ui-16 font-medium text-tea-text">Tags to print</span>
           {tags.length > 0 && <span className="ml-auto text-ui-12 text-tea-text-sec tabular-nums">{plural(tags.length, 'tag')} · {plural(sheets, 'sheet')}</span>}
         </div>
-        {listed.length === 0 ? <EmptyState title="No tags to print" subtitle="Add a tea from its panel in the Library, or from an order." /> : (
+        {listed.length === 0 ? <EmptyState title="No tags to print" subtitle="Add a tea from its details, or from an order." /> : (
           <div className="min-h-0 flex-1 overflow-y-auto">
             {printable.length > 0 && <div className="flex flex-wrap items-end gap-3 border-b border-tea-border bg-tea-surface px-4 py-4" data-testid="tea-tag-preview">
               {printable.slice(0, 3).map(tea => <TeaTag key={tea.id} tea={tea} />)}

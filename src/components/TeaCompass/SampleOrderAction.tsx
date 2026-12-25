@@ -7,16 +7,8 @@ import SampleSetCreator from '../../samples/SampleSetCreator';
 import { SampleCartPanel } from '../samples/SampleCartPanel';
 import { useSampleStore } from '../../samples/sampleStore';
 import { useCurateRedesign } from '../curate/curateRedesign';
-import { useStepParam } from '../../hooks/useStepParam';
+import { addressWithout, useStepParam } from '../../hooks/useStepParam';
 import { useAdminBack } from '../../admin/hooks/useAdminBack';
-
-/** The address without some keys: where a step's Back lands when it was opened directly. */
-function addressWithout(pathname: string, search: string, keys: string[]): string {
-  const query = new URLSearchParams(search);
-  keys.forEach(key => query.delete(key));
-  const rest = query.toString();
-  return rest ? `${pathname}?${rest}` : pathname;
-}
 
 interface SampleOrderActionProps {
   open: boolean;

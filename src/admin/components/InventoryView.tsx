@@ -15,6 +15,7 @@ import { useStockLayout, useStockGroupFolds, useStockNextStep } from './inventor
 import { StockCardGrid } from './inventory/stock/StockCardGrid';
 import { StockDeskTop } from './inventory/stock/StockDeskTop';
 import { StockDraftsRow, StockListChips } from './inventory/stock/StockDraftsRow';
+import { useOpenTagList } from '../../components/curate/TagListDoor';
 import { StockSampleSheet } from './inventory/stock/StockSampleRail';
 import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
 import { useSupplierOrder } from './inventory/supplierOrder';
@@ -33,7 +34,7 @@ import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react
 import {
   Plus, Download,
   AlertTriangle, Mic, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, X as XIcon, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, History, SlidersHorizontal,
-  Receipt, Trash2,
+  Receipt, Tag, Trash2,
 } from 'lucide-react';
 import { AdminHistoryArrows } from './AdminHistoryBar';
 import { useStepParam } from '../../hooks/useStepParam';
@@ -228,6 +229,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // cultivar" arrives here as sixty rows instead of sixty chips in a panel.
   const wisdomFilter = searchParams.get(INVENTORY_WISDOM_PARAM) || '';
   const navigate = useNavigate();
+  const openTagList = useOpenTagList();
   const compassEntries = useTeaCompassStore((s) => s.entries); const supplierCodes = useSupplierCodes(); // codes for the phone rows
   const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
@@ -2009,15 +2011,18 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // the glossary and tasting library left; Import and Bulk intake live in + (Bring in);
   // Maintenance lives in Settings; what is coming is its own tab, On the way.
   const toolButton = 'px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2';
+  // Tags to print (Curate's list) opens over Samples and On the way, where the tagged teas are.
+  const tagsTool = (filterType === 'Samples' || way.on) && <button type="button" onClick={() => { setShowOptions(false); setShowAdjust(false); openTagList(); }} className={toolButton}><Tag size={15} aria-hidden="true" />Tags to print</button>;
   const deskMoreItems = <>
           {deleteStockViewAction}
           {!rooms.rail && <button type="button" onClick={openIncoming} className={toolButton}><Layers size={15} aria-hidden="true" />On the way</button>}
+          {tagsTool}
           <button type="button" onClick={() => { handleExport(); setShowOptions(false); setShowAdjust(false); }} className={toolButton}><Download size={15} aria-hidden="true" />Export CSV</button>
   </>;
   const adjustSheet = <StockViewOptions open={showAdjust} onOpenChange={setShowAdjust}
       group={phoneList ? { value: phoneGroupBy, options: Object.entries(PHONE_GROUP_LABELS).map(([value, label]) => ({ value, label })), onChange: value => setPhoneGroupBy(value as PhoneGroupBy) }
         : rooms.rail ? undefined : { value: inventoryGroupBy || 'vendor', options: GROUPBY_OPTIONS, onChange: value => setInventoryGroupBy(value || 'vendor') }}
-      tools={phoneList ? undefined : deskMoreItems}
+      tools={phoneList ? tagsTool || undefined : deskMoreItems}
       sortValue={currentSort.key} sortDirection={currentSort.direction} sortOptions={SORT_OPTIONS}
       onSortChange={key => setInventorySortConfig([{ key: key as keyof Product, direction: currentSort.direction }])}
       onSortDirectionChange={direction => setInventorySortConfig([{ key: currentSort.key, direction }])}

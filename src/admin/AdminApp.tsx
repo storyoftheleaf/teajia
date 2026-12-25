@@ -1,5 +1,6 @@
 import '../styles/manage-rooms.css';
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import { TagListDoor } from '../components/curate/TagListDoor';
 import { lazyPreload } from '../lib/lazyWithRetry';
 import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
@@ -612,6 +613,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       onOptionsToggle={setInventoryOptionsOpen}
                     />
                     <BringInDoor onStockSheet={() => setIsImportOpen(true)} />
+                    <TagListDoor />
                   </AdminPage>
                 </ProtectedRoute>
               } />

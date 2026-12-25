@@ -5,7 +5,7 @@ import type { LedgerTransaction } from '../../lib/ledgerStore';
 /**
  * Tags to print: the teas Adrian has picked for the next sheet, with how many
  * of each, per shop. Added from a tea's panel or from an order's "Print tea
- * tags"; printed from Curate's Library (`?tab=library&tags=1`).
+ * tags"; printed over Stock or Curate (`?tags=1`, `TagListDoor`).
  *
  * Kept on this device for now. Adrian picks on the phone and prints from the
  * computer, so the list should follow the account (a small server table, see
@@ -44,5 +44,5 @@ export function orderTagIds(transaction: Pick<LedgerTransaction, 'items'>): stri
   return [...new Set(transaction.items.flatMap(item => item.compassEntryId ? [item.compassEntryId] : []))];
 }
 
-/** Where the list opens. */
+/** Where the list opens for someone in neither room. */
 export const TAG_LIST_HREF = '/admin/compass?tab=library&tags=1';
