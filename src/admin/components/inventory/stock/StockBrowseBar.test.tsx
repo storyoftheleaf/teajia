@@ -34,4 +34,11 @@ describe('stock filters say what they are hiding', () => {
     expect(render({ view: 'default-samples' }, noop)).toContain('Clear all');
     expect(render({}, noop)).not.toContain('Clear all');
   });
+
+  it('puts how many wait beside Needs you, and never calls it a filter', () => {
+    const needs = [...views, { value: 'stock-needs', label: 'Needs you', filter: 'Needs' }];
+    const html = renderToStaticMarkup(<StockBrowseBar {...base} placeSwitch view="stock-needs" views={needs} needsCount={7} onType={noop} onSupplier={noop} onView={noop} onTasting={noop} />);
+    expect(html).toContain('Needs you<span>7</span>');
+    expect(activeStockChoices({ ...base, view: 'stock-needs', views: needs })).toEqual([]);
+  });
 });

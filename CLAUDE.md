@@ -24,6 +24,9 @@ Adrian sends the package, the cost and his words; the one checklist (three names
 ## The tea system map
 How a tea moves from Curate to the shop, the invoice and after the cup, with each step's screen, tools, owner doc and gaps: [docs/agents/TEA-SYSTEM-MAP.md](docs/agents/TEA-SYSTEM-MAP.md). Change its row in the same commit as any change to a step.
 
+## The living playbook: a feature is finished once its journey knows
+Adrian walks each journey (what one person comes to do, step by step) and leaves notes on its steps. A change to a screen a journey passes through walks that journey again and renews its pictures in the same piece of work. How, and which journeys exist: [docs/agents/JOURNEY-WALKS.md](docs/agents/JOURNEY-WALKS.md).
+
 ## Reuse before building: one shared part, used everywhere (Adrian, 2026-11-27)
 The site is one connected system. Before building any screen, part or feature, look it up in [docs/COMPONENTS.md](docs/COMPONENTS.md) (the catalog of shared parts) and search the code for something that already does it. Use it, and if it falls short, extend the shared part so the change lands site-wide; never copy it and edit the copy. A page that shows a tea opens the shop's own page (`LinkTeaPage`) with its add-on on top, never a rebuild of the tea's content. A new shared part goes into the catalog in the same commit, and a shared part nothing uses is deleted. `review-pr` checks every PR for a second copy.
 

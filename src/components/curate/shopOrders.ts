@@ -161,11 +161,11 @@ export const SHOP_ORDERS_KEY = ['curate', 'purchase-orders'] as const;
  * the first read only; `failed` is a read that did not come back, in which case
  * what is shown is this device's own orders and the screen says so.
  */
-export function useShopOrders() {
+export function useShopOrders(on = true) {
   const scope = usePrivateQueryScope();
   const query = useQuery({
     queryKey: [...SHOP_ORDERS_KEY, ...scope.key],
-    enabled: scope.ready,
+    enabled: on && scope.ready,
     staleTime: 30_000,
     queryFn: async () => (await api.purchaseOrders.list()).map(shopOrderOf),
   });

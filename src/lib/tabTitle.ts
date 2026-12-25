@@ -28,6 +28,8 @@ const PAGES: Record<string, string> = {
 
 const MANAGE_PAGES: Record<string, string> = {
   '/admin/pour': 'Pour',
+  // Its row in the rooms is a tab of Sales; the page stands alone for someone who only publishes.
+  '/admin/collections': 'Collections',
   '/admin/currency': 'Exchange rates',
   '/admin/mcp-tokens': 'Agents',
   '/admin/platform': 'Platform',

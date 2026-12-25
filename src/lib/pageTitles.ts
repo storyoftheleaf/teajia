@@ -38,6 +38,8 @@ function routeWords(): Array<[string, string]> {
     ['/advise', 'Work with Teajia'],
     ['/signin', 'Sign in'],
     ['/signup', 'Join'],
+    // Every Manage word below comes from the rooms; this one's row there is a tab of Sales.
+    ['/admin/collections', 'Collections'],
   ];
   for (const shelf of READ_SHELVES) if (shelf.path !== '/read') words.push([shelf.path, shelf.label]);
   const rooms = buildManageItems({

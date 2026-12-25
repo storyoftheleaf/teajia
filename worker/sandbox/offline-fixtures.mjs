@@ -105,6 +105,8 @@ try {
       'TEA_TABLE_OPEN', 'YOUR_TABLE_PAGE_OPEN', 'HOST_ARTICLES_OPEN', 'TOP_TEAS_OPEN',
       'TEA_HOUSES_OPEN', 'YOUR_TABLE_PLACE_OPEN', 'PRACTICE_LINES_OPEN',
       'CIRCLES_OPEN', 'HOST_TOKENS_OPEN', 'HOST_CREDIT_OPEN', 'KNOW_THIS_TEA_OPEN', 'TABLE_CARD_OPEN',
+      // Hands an emailed sign-in code back to a walk, since nothing here sends email.
+      'DEV_RETURN_VERIFY_CODES',
     ];
     const flags = [
       ...switches.flatMap(name => {

@@ -47,8 +47,8 @@ const ADMIN_ITEM_ACCESS: Record<string, (access: AdminNavAccess) => boolean> = {
     access.hasSell || access.hasGather || access.hasMembers || access.hasStock || access.hasPublish,
   // Sessions: events, tastings and venues all admit the gather bundle.
   events: access => access.hasGather,
-  // Publish opens on the magazine; collections, guest notes and wisdom share
-  // its gate, the publish bundle.
+  // Publish opens on the magazine; guest notes and wisdom share its gate, the
+  // publish bundle. So do collections, a tab of Sales for whoever also sells.
   publish: access => access.hasPublish,
   // Settings opens the shop's settings for an owner, and Members & Access for
   // someone who holds only the members bundle (manageNav.ts picks the path).

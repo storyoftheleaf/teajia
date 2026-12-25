@@ -197,7 +197,7 @@ test('Publish leads to Guest notes on a narrow phone and marks the current scree
   const notes = tabs.getByRole('link', { name: 'Guest notes', exact: true });
   await expect(magazine).toHaveAttribute('aria-current', 'page');
   const links = tabs.getByRole('link');
-  await expect(links).toHaveText(['Publish', 'Collections', 'Guest notes', 'Wisdom']);
+  await expect(links).toHaveText(['Publish', 'Guest notes', 'Wisdom']);
   await page.evaluate(() => document.fonts.ready);
   // A wide fallback can put Wisdom on a row of its own on a Linux phone.
   for (const [width, fallback] of [[390, false], [390, true], [320, true], [320, false]] as const) {

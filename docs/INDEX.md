@@ -23,6 +23,7 @@ When an intake item becomes active, move it into Direction and remove the inbox 
 
 - **Bring in a new tea** from its package to the shop. [New tea checklist](agents/NEW-TEA.md)
 - **Walk a tea's whole path as Adrian**, with what he cannot see, the redundancies and the simpler path. [Tea path walk](agents/TEA-PATH-WALK.md)
+- **Walk what a person does, screen by screen**, and take the playbook's pictures again. [Journey walks](agents/JOURNEY-WALKS.md)
 - **Trace one tea** through intake, purchase, Stock and return. [Tea system map](agents/TEA-SYSTEM-MAP.md) · [Curate contract](CURATE_CONSUMER_CONTRACT.md) · [Receiving procedure](PURCHASE_LOGISTICS.md)
 - **Hand pieces between AR Create and Teajia**: AR Create keeps and shapes what Adrian shares; Teajia shows it, in his own view until he bumps it up. [AR Create handoff](agents/AR-CREATE-CONTENT-MACHINE.md)
 - **Work with roles, accounts and money.** [Members and access](MEMBERS_AND_ACCESS_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Money rules](claude/money.md) · [Agent permissions](claude/mcp.md)

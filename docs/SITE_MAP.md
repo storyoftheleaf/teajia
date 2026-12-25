@@ -10,8 +10,8 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 |---|---|---|---|
 | Today | `/account` (Your Table's "Your shop"; `/admin/dashboard` redirects there) | owner tier | |
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
-| Collections | `/admin/collections` | publish | |
-| Orders | `/admin/activity` | sell | |
+| Sales | `/admin/activity` | sell | Collections (`?tab=collections`, with publish too), Wholesale |
+| Publish > Collections | `/admin/collections` | publish without sell | |
 | People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`) |
 | Events | `/admin/events` | gather | |
 | Magazine | `/admin/magazine` | publish | Tasting Notes |
@@ -185,7 +185,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/platform/all-stock` | MovementStockView | platform staff |
 | `/admin/magazine` | MagazineView | publish |
 | `/admin/contributors` | redirects to `/admin/people?tab=hosts` | owner tier |
-| `/admin/collections` | CollectionsView | publish |
+| `/admin/collections` | redirects to `/admin/activity?tab=collections` for whoever sells too; CollectionsView otherwise | publish |
 | `/admin/collections/inbound/:pubId` | InboundCollectionView | publish |
 | `/admin/collections/:id` | CollectionEditView | publish |
 | `/admin/catalog` | CatalogView | catalog (a platform account goes to `/admin/stock`) |
@@ -369,7 +369,7 @@ Bundles (per NETWORK_ROLLOUT_PLAN): Catalog, Stock, Publish, Gather, Sell, Membe
 
 #### Publish Bundle
 - `/admin/magazine`: Article editor, layout (150+ variants)
-- `/admin/collections`: Curate lists, add items, publish to shop or public
+- `/admin/activity?tab=collections` (`/admin/collections` without the sell bundle): Curate lists, add items, publish to shop or public
 - `/admin/tasting-notes`: Tasting notes, under Magazine in the column
 - **Status:** WIRED (owner-gated, no bundle fallback yet)
 

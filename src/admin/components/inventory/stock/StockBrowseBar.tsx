@@ -20,6 +20,8 @@ export type StockBrowseProps = {
   onTasting: (value: string) => void;
   /** One plain line about the tab that is open, such as who sees the Tea chest. */
   about?: string;
+  /** How many teas need a decision, beside the word "Needs you". */
+  needsCount?: number | null;
   /** Puts every choice back to All. Shown only while at least one choice narrows the list. */
   onClearAll?: () => void;
 };
@@ -46,8 +48,9 @@ const TASTING_LABELS: Record<string, string> = {
  *  like drop-downs"): only views that narrow the tab you are on. The phone keeps
  *  its full list. */
 const SHOW_WORDS: readonly (readonly [string, string])[] = [
-  ['All', 'All'], ['Drafts', 'Drafts'], ['ToTaste', 'Not tasted'], ['LowStock', 'Running low'],
-  ['NeedsWriting', 'Needs writing'], ['Unverified', 'To count'], ['MissingLocation', 'No place'], ['Archived', 'Archived'],
+  ['All', 'All'], ['Needs', 'Needs you'], ['Drafts', 'Drafts'], ['ToTaste', 'Not tasted'], ['LowStock', 'Running low'],
+  ['NeedsWriting', 'Needs writing'], ['NoCost', 'No cost'], ['NoPrice', 'No price'], ['NoPhoto', 'No photo'],
+  ['Unverified', 'To count'], ['MissingLocation', 'No place'], ['Archived', 'Archived'],
 ];
 
 /** Only built-in views duplicate the path buttons. Saved views can also carry columns, grouping and order. */
@@ -57,8 +60,8 @@ const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting' | 'placeSwitch'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
-  // Samples (with the tabs on screen) and On the way are places of their own, not choices hiding teas.
-  if (view && view.filter !== 'All' && !(props.placeSwitch && view.filter === 'Samples') && view.filter !== 'Way') active.push(`Stock: ${view.label}`);
+  // Samples (with the tabs on screen), On the way and Needs you are lists of their own, not choices hiding teas.
+  if (view && view.filter !== 'All' && !(props.placeSwitch && view.filter === 'Samples') && view.filter !== 'Way' && view.filter !== 'Needs') active.push(`Stock: ${view.label}`);
   if (props.tea && props.type) active.push(`Type: ${props.type}`);
   if (props.supplier) active.push(`Supplier: ${props.supplier}`);
   if (props.tea && props.tasting) active.push(`Tasting: ${TASTING_LABELS[props.tasting] ?? props.tasting}`);
@@ -83,7 +86,7 @@ export function StockBrowseBar(props: Props) {
   </p>;
   const typeChoice = props.tea && <label><span>Type</span><select aria-label="Tea type" title={props.type || 'All types'} value={props.type} onChange={event => props.onType(event.target.value)}><option value="">All</option>{props.types.map(type => <option key={type} value={type}>{type}</option>)}</select></label>;
   const supplierChoice = <label><span>Supplier</span><select aria-label="Supplier" title={props.supplier || 'All suppliers'} value={props.supplier} onChange={event => props.onSupplier(event.target.value)}><option value="">All</option>{props.suppliers.map(name => <option key={name} value={name}>{name}</option>)}</select></label>;
-  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section && !(props.placeSwitch && view.value.startsWith('default-') && PLACE_VIEWS.has(view.filter))).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
+  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section && !(props.placeSwitch && view.value.startsWith('default-') && PLACE_VIEWS.has(view.filter))).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.filter === 'Needs' && props.needsCount ? `${view.label} ${props.needsCount}` : view.label}</option>)}</optgroup>);
   const tastingChoice = props.tea && <label><span>Tasting</span><select aria-label="Tasting status" value={props.tasting} onChange={event => props.onTasting(event.target.value)}><option value="">Any</option><option value="Untasted">To taste</option><option value="Tasted">Tasted</option><option value="HasProductTasting">Has profile</option><option value="NeedsProductTasting">Needs profile</option></select></label>;
   if (props.sheet) return <><div className="stock-browse-bar stock-browse-sheet">{typeChoice}{supplierChoice}{tastingChoice}</div>
     {props.layout && <fieldset><legend className="text-ui-11 text-tea-text-dim">Layout</legend><div className="stock-view-segments">{(['table', 'cards'] as const).map(value => <Button key={value} variant="plain" type="button" aria-pressed={props.layout!.cards === (value === 'cards')} onClick={() => props.layout!.onChoose(value)}>{value === 'cards' ? 'Cards' : 'Sheet'}</Button>)}</div></fieldset>}</>;
@@ -106,7 +109,7 @@ export function StockBrowseBar(props: Props) {
   const current = props.views.find(view => view.value === props.view)?.filter ?? 'All';
   const saved = props.views.filter(view => !view.value.startsWith('default-') && !view.value.startsWith('stock-'));
   const word = (key: string, label: string, view: Choice & { filter: string }, on: boolean) => <Button key={key} variant="plain" type="button" className="stock-drafts-chip" aria-pressed={on}
-    onClick={() => props.onView(on && view.filter !== 'All' ? props.views[0].value : view.value)}>{label}</Button>;
+    onClick={() => props.onView(on && view.filter !== 'All' ? props.views[0].value : view.value)}>{label}{view.filter === 'Needs' && props.needsCount ? <span>{props.needsCount}</span> : null}</Button>;
   const builtIn = SHOW_WORDS.flatMap(([filter, label]) => {
     const view = props.views.find(choice => choice.filter === filter);
     return view ? [word(filter, label, view, current === filter && !saved.some(choice => choice.value === props.view))] : [];

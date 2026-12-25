@@ -36,8 +36,20 @@ const FORWARDS: [string, RegExp][] = [
   ['/admin/network?tab=wholesale', /\/admin\/activity\?tab=wholesale$/],
   ['/admin/contact-tags', /\/admin\/people\?tags=edit$/],
   ['/admin/people?tab=tags', /\/admin\/people\?tags=edit$/],
+  ['/admin/collections?list=inbound', /\/admin\/activity\?tab=collections&show=inbound$/],
   ['/admin/contributors', /\/admin\/people\?tab=hosts$/],
 ];
+
+/** A person who holds only the bundles named, at one shop. */
+async function signInWith(page: Page, bundles: string[]) {
+  const memberships = [{ ...MEMBERSHIPS[0], role: 'staff', bundles }];
+  const token = makeFakeJWT({ sub: 'staff-uid', email: 'staff@teajia.com', name: 'Staff', role: 'staff', exp: Math.floor(Date.now() / 1000) + 86400, active_account_id: memberships[0].account_id, memberships });
+  await page.context().route('**/api/**', route => route.fulfill({
+    json: route.request().url().endsWith('/api/auth/me')
+      ? { id: 'staff-uid', email: 'staff@teajia.com', name: 'Staff', role: 'staff', memberships, active_account_id: memberships[0].account_id } : [],
+  }));
+  await page.addInitScript(([t, account]) => { localStorage.setItem('teajia_token', t); localStorage.setItem('teajia_active_account', account); }, [token, memberships[0].account_id]);
+}
 
 test.describe('the Manage regroup keeps old addresses working', () => {
   for (const [from, to] of FORWARDS) {
@@ -48,11 +60,11 @@ test.describe('the Manage regroup keeps old addresses working', () => {
     });
   }
 
-  test('Sales has four tabs, and old tab names open the tab that holds them', async ({ page }) => {
+  test('Sales has five tabs, and old tab names open the tab that holds them', async ({ page }) => {
     await signInAsOwner(page);
     await page.goto('/admin/activity?tab=inquiries');
-    const tabs = page.getByRole('main').getByRole('button').filter({ hasText: /^(waiting|orders|wholesale|ledger)/i });
-    await expect(tabs).toHaveText([/waiting/i, /orders/i, /wholesale/i, /ledger/i]);
+    const tabs = page.getByRole('main').getByRole('button').filter({ hasText: /^(waiting|orders|collections|wholesale|ledger)/i });
+    await expect(tabs).toHaveText([/waiting/i, /orders/i, /collections/i, /wholesale/i, /ledger/i]);
     await expect(page.getByRole('button', { name: /^inquiries$/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^log$/i })).toHaveCount(0);
   });
@@ -64,5 +76,19 @@ test.describe('the Manage regroup keeps old addresses working', () => {
       await expect(page.getByRole('button', { name: gone })).toHaveCount(0);
     }
     await expect(page.getByRole('button', { name: /suppliers/i })).toBeVisible();
+  });
+
+  test('Collections stays a page for someone who publishes but does not sell, and Sales hides it from someone who only sells', async ({ page, browser }) => {
+    await signInWith(page, ['publish']);
+    await page.goto('/admin/activity?tab=collections');
+    await expect(page).toHaveURL(/\/admin\/collections(\?|$)/);
+    await expect(page.getByRole('heading', { name: 'Collections', exact: true })).toBeVisible();
+
+    const seller = await (await browser.newContext()).newPage();
+    await signInWith(seller, ['sell']);
+    await seller.goto(new URL('/admin/activity?tab=collections', page.url()).href);
+    await expect(seller.getByRole('heading', { name: 'Sales', exact: true })).toBeVisible();
+    await expect(seller.getByRole('main').getByRole('button', { name: /^collections/i })).toHaveCount(0);
+    await seller.context().close();
   });
 });
