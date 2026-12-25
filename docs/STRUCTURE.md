@@ -38,7 +38,7 @@ worker/                the API: src/, tests/, migrations/, sandbox/
 functions/             Cloudflare Pages functions
 shared/                code used by both site and worker
 scripts/               anything a package.json script, a workflow or a doc runs
-tests/                 Playwright specs, helpers, fixtures
+tests/                 Playwright specs, helpers, fixtures; playbook/ journey walks (docs/agents/JOURNEY-WALKS.md)
 data/                  the Wisdom Base records and pages, logistics lanes
 public/                files served as they are
 preview/               static design studies the browser tests open

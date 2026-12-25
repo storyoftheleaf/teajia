@@ -45,6 +45,7 @@ export async function seed() {
       VALUES ('pb-bank', 'ft-host', NULL, 'bank_transfer', 'Bank transfer', 'Practice Account', '0000 0000 0000', 'Put the invoice number on the transfer.', 0, 1);
     ${teas.map(tea => `INSERT OR IGNORE INTO products (${columns.join(', ')}, account_id, status, is_public, shown_in_shop, catalog_visible, stock_grams, cost_amount, cost_currency, cost_currency_source, fixed_retail_price_usd)
       VALUES (${columns.map(name => cell(tea[name])).join(', ')}, '${BALI}', 'Active', 1, 1, 1, 400, 100, 'Yuan', 'stated', ${tea.perGram});`).join('\n')}
+    UPDATE products SET stock_grams = 400, status = 'Active' WHERE account_id = '${BALI}' AND id IN (${teas.map(tea => q(tea.id)).join(', ')});
     INSERT INTO invoices (id, account_id, invoice_number, status, payment_status, customer_name, sold_by_user_id, display_currency, shipping_cost_usd, created_at)
       VALUES ('${invoice}', '${BALI}', '${NUMBER}', 'Pending', 'unpaid', ${q(BUYER.name)}, 'sandbox-operator', 'USD', ${SHIPPING}, datetime('now'));
     ${teas.map((tea, i) => `INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, quantity_unit) VALUES ('${invoice}-line-${i}', '${BALI}', '${invoice}', ${q(tea.id)}, ${tea.grams}, ${tea.perGram}, 'g');`).join('\n')}

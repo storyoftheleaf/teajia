@@ -12,9 +12,8 @@ import { chromium } from 'playwright';
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 export const SITE = process.env.REVIEW_SITE ?? 'http://localhost:7930';
 export const API = process.env.REVIEW_API ?? 'http://127.0.0.1:8930';
-for (const address of [SITE, API]) {
-  if (!['localhost', '127.0.0.1'].includes(new URL(address).hostname)) throw new Error('A playbook walk runs in the practice shop only.');
-}
+const isLocal = address => ['localhost', '127.0.0.1'].includes(new URL(address).hostname);
+if (![SITE, API].every(isLocal)) throw new Error('A playbook walk runs in the practice shop only.');
 const slot = (Number(new URL(API).port) - 8900) / 10;
 const dbDir = join(root, `worker/.wrangler/review/slot-${slot}/v3/d1/miniflare-D1DatabaseObject`);
 
@@ -33,7 +32,14 @@ export async function startWalk(journey) {
 
   /** A person with their own phone: nothing they do is remembered by anyone else's. */
   async function person(session) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark', reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark', reducedMotion: 'reduce', serviceWorkers: 'block' });
+    // A local site can still be built to call the live API (`npm run dev` is), so the
+    // page is held too: away from this machine it may only fetch pictures and fonts.
+    await context.route(url => !isLocal(url), route => {
+      const { pathname } = new URL(route.request().url());
+      const read = ['GET', 'HEAD'].includes(route.request().method());
+      return read && (!pathname.startsWith('/api/') || pathname.startsWith('/api/media/')) ? route.continue() : route.abort();
+    });
     if (session) {
       await context.addInitScript(({ token, account }) => {
         localStorage.setItem('teajia_token', token);
