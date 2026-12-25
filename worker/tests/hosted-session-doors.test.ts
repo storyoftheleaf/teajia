@@ -60,7 +60,7 @@ async function call(path: string, options: { actor?: Actor; method?: string; bod
     headers, method, body: body === undefined ? undefined : JSON.stringify(body),
   }), {
     DB: db, JWT_SECRET: SECRET, APP_URL: 'https://hosts.test', FEW_HOSTS_OPEN: open ? 'true' : 'false', ANYONE_HOSTS_OPEN: 'false',
-    RSVP_LIMITER: allow, PUBLIC_MCP_LIMITER: allow, PROVIDER_LIMITER: allow, INQUIRY_LIMITER: allow,
+    RSVP_LIMITER: allow, AFTER_SIT_LIMITER: allow, PUBLIC_MCP_LIMITER: allow, PROVIDER_LIMITER: allow, INQUIRY_LIMITER: allow,
     ...options.env,
   } as never, { waitUntil: () => undefined } as never);
 }
