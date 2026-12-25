@@ -2291,12 +2291,6 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId }),
       });
     },
-    giftSample: async (data: { customer_user_id: string; entry_ids: string[]; note?: string }) => {
-      return authedFetch(`${API_URL}/api/rpc/gift-sample`, {
-        method: 'POST',
-        body: JSON.stringify(data),
-      });
-    },
   },
 
   stockHolds: {
