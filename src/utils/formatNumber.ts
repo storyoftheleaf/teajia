@@ -35,8 +35,8 @@ import { roundPriceUp } from '../lib/markup';
  *   1. The names say what they are for. `fmtPrice` and `fmtPricePerGram` read
  *      like the default way to print a price, which is exactly how they kept
  *      being picked up. `fmtRecord*` reads like a decision.
- *   2. `fmtPrice` is no longer exported. It has no callers outside this file
- *      and is only the delegate for the per-gram form.
+ *   2. `fmtPrice` and the per-gram record form are gone: nothing outside this
+ *      file used them.
  *   3. lint-colors.sh blocks any import of a `fmtRecord*` name from outside the
  *      record and admin paths (src/admin, src/components/admin-*, the ledger
  *      and PDF surfaces, worker). A customer-facing file that wants one now

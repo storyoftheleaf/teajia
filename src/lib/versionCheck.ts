@@ -1,8 +1,6 @@
-// Self-heal for a stale build. Fetches the deployed version.json and, when the
-// server's buildId no longer matches the one this page was loaded with, purges the
-// stale service-worker precache and reloads. Keeps a long-open tab (or a page
-// left on an old build behind a stale cache) from silently drifting behind
-// production.
+// Self-heal for a stale build. When a file fails to load, fetches the deployed
+// version.json and, if the server's buildId no longer matches the one this page
+// was loaded with, purges the stale service-worker precache and reloads.
 import { clearStaleAppCaches } from './recoverFromChunkError';
 
 // Cap version-triggered reloads so a genuinely wedged browser (one where even a

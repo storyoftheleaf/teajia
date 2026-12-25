@@ -293,5 +293,3 @@ export function useUpdateGuestListVisibility(token: string) {
     },
   });
 }
-
-// --- Named polling hooks (explicit interval overrides) ---

@@ -1703,6 +1703,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               costAmount={entry.priceAmount}
               grams={entry.pricePerUnitGrams}
               currency={entry.priceCurrency}
+              form={entry.form}
               {...(flowLayout ? { oneLine: true } : {})}
             />
           )}

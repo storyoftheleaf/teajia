@@ -846,7 +846,7 @@ function buildTimeline(
 
   if (order.confirmed_at) {
     const shippingPart = showPrices && order.shipping_amount != null
-      ? ` Shipping estimated ${order.currency} ${order.shipping_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`
+      ? ` Shipping estimated ${fmtCodeAmount(order.shipping_amount, order.currency)}.`
       : '';
     events.push({
       iso: order.confirmed_at,
@@ -865,7 +865,7 @@ function buildTimeline(
 
   if (order.submitted_at) {
     const subtotalPart = showPrices && order.subtotal_amount != null
-      ? ` ${order.currency} ${order.subtotal_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} + shipping.`
+      ? ` ${fmtCodeAmount(order.subtotal_amount, order.currency)} + shipping.`
       : '';
     events.push({
       iso: order.submitted_at,
