@@ -15,6 +15,8 @@ async function mockStore(page: import('@playwright/test').Page, contact: { whats
   });
 }
 
+// Reads dist/: run `npm run build` first. On a pull request that changes this
+// file, scripts/changed-specs.mjs sees the word and builds.
 test('built service worker and headers retain the China-safe policy', async () => {
   const [headers, sw] = await Promise.all([
     readFile(path.resolve('dist/_headers'), 'utf8'),
