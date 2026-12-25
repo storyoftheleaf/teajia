@@ -53,10 +53,12 @@ function teaOf(row: Row, fallback = 'Not on a tea'): Omit<TeaWords, 'pieces'> {
   const photos = parse(row.photos);
   const first = Array.isArray(photos) ? photos[0] : null;
   const photo = typeof first === 'string' ? first : typeof first?.url === 'string' ? first.url : null;
+  // Words about a subject rather than one tea stand under the subject's name.
+  if (row.subject && !row.product_id && !row.entry_id) return { id: `subject:${row.subject}`, productId: null, sampleId: null, name: row.subject, image: null };
   return { id: row.product_id ?? (row.entry_id ? `sample:${row.entry_id}` : `other:${name}`), productId: row.product_id ?? null, sampleId: row.entry_id ?? null, name, image: row.image_url || photo };
 }
 
-const NOTE_ROWS = `SELECT n.id, n.text, n.source_type, n.created_at, n.used_at, n.practical, ${TEA_COLUMNS}
+const NOTE_ROWS = `SELECT n.id, n.text, n.source_type, n.created_at, n.used_at, n.practical, n.subject, n.subject_point, ${TEA_COLUMNS}
   FROM notes n ${NOTE_TEA}
   WHERE n.account_id = ? AND n.author_id = ? AND ${HIS_WORDS} AND TRIM(n.text) <> ''`;
 const ON_TEA = "COALESCE(p.id, 'sample:' || e.id) = ?";
@@ -67,6 +69,7 @@ function groupNotes(notes: Row[]) {
   for (const row of notes) gather(teas, teaOf(row), {
     id: `note:${row.id}`, text: String(row.text).trim(), at: row.created_at, how: row.source_type === 'voice' ? 'voice' : 'typed',
     noteId: row.id, usedAt: row.used_at ?? null, onPage: false, practical: row.practical == null ? null : !!row.practical,
+    ...(row.subject && row.subject_point ? { point: String(row.subject_point) } : {}),
   });
   return teas;
 }
@@ -124,9 +127,11 @@ async function findWords(env: Env, accountId: string, userId: string) {
   const newest = (piece: WordPiece) => Date.parse(piece.at ?? '') || 0;
   for (const tea of teas.values()) {
     for (const piece of tea.pieces) piece.marks = marksOn(piece.text, piece.places.flatMap(place => marks.get(place) ?? []));
-    tea.pieces.sort((a, b) => newest(b) - newest(a));
+    // A subject keeps the order its points were set in; everything else reads newest first.
+    if (!tea.id.startsWith('subject:')) tea.pieces.sort((a, b) => newest(b) - newest(a));
   }
-  return [...teas.values()].sort((a, b) => newest(b.pieces[0]) - newest(a.pieces[0]));
+  const latest = (tea: { pieces: WordPiece[] }) => Math.max(...tea.pieces.map(newest));
+  return [...teas.values()].sort((a, b) => latest(b) - latest(a));
 }
 
 /** Every tea this person has words on, newest words first. */

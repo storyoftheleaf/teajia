@@ -111,6 +111,7 @@ export function YourWordsView() {
   }, [sought, tea]);
 
   const pieces = tea && listed.includes(tea) ? tea.pieces.filter(tab.has) : [];
+  const points = [...new Set(pieces.flatMap(piece => piece.point ?? []))];
   const practicalCount = tea?.pieces.filter(piece => piece.practical).length ?? 0;
   const onlyPractical = practicalCount > 0 && practicalCount === tea?.pieces.length;
   const emptyTea = tab.id === 'all' && onlyPractical
@@ -197,7 +198,12 @@ export function YourWordsView() {
             Sends {toSort.length} {toSort.length === 1 ? 'note excerpt' : 'note excerpts'} from this tea to Anthropic.
           </p>
         </div>}
-        {pieces.map(piece => <section key={piece.id} id={`words-${piece.id}`}>
+        {points.length > 0 && <nav className="your-words__points" aria-label="Claude's points, each leading to your words">
+          <h2>In Claude's wording</h2>
+          {points.map((point, n) => <button type="button" key={point} className="tap-target" onClick={() => document.getElementById(`point-${n}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })}>{point}</button>)}
+        </nav>}
+        {pieces.map((piece, index) => <section key={piece.id} id={`words-${piece.id}`}>
+          {piece.point && piece.point !== pieces[index - 1]?.point && <h2 id={`point-${points.indexOf(piece.point)}`} className="your-words__point"><span>Claude: </span>{piece.point}</h2>}
           <div className="your-words__meta">
             <span>{[piece.at && noteDay(piece.at), HOW[piece.how]].filter(Boolean).join(' · ')}</span>
             <span className="your-words__state">

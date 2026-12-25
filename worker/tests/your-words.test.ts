@@ -187,6 +187,30 @@ describe('your words', () => {
     expect(db.sqlite.prepare("SELECT practical FROM notes WHERE id = 'good'").get()).toEqual({ practical: null });
   });
 
+  it('keeps a subject under its own name, its points marked as Claude\'s and never sent as his words', async () => {
+    const { env, words, reader, call, db } = await shop();
+    const sync = async (notes: unknown[], user = 'adrian') => worker.fetch(new Request('https://test.dev/api/notes/sync', {
+      method: 'POST', body: JSON.stringify({ notes }),
+      headers: { Authorization: `Bearer ${await signedToken('fixture', { sub: user, active_account_id: 'shop' })}`, 'X-Teajia-Account': 'shop', 'Content-Type': 'application/json' },
+    }), env as never, {} as never);
+    const said = (id: string, text: string, subject_point: string, created_at: string) => ({ id, text, source_type: 'voice', author_name: 'You', created_at, subject: 'Weather words', subject_point });
+    const first = said('w1', 'It rained on the roof all night.', 'Rain comes first', '2026-10-01T08:00:00Z');
+    expect((await sync([first, said('w2', 'Then the sun came through.', 'Sun comes second', '2026-11-01T08:00:00Z')])).status).toBe(200);
+    // A phone that knows nothing of subjects saves the note again: its place stays.
+    const { subject: _subject, subject_point: _point, ...old } = first;
+    await sync([old]);
+    const subject = (await words()).find(tea => tea.id === 'subject:Weather words')!;
+    expect([subject.name, subject.productId, subject.pieces.map(piece => [piece.text, piece.point, piece.at])]).toEqual(['Weather words', null, [
+      ['It rained on the roof all night.', 'Rain comes first', '2026-10-01T08:00:00Z'], ['Then the sun came through.', 'Sun comes second', '2026-11-01T08:00:00Z'],
+    ]]);
+    expect(db.sqlite.prepare("SELECT DISTINCT visibility FROM notes WHERE subject IS NOT NULL").all()).toEqual([{ visibility: 'private' }]);
+    expect(JSON.stringify(await words('colleague'))).not.toContain('rained');
+    const asked = reader({ say: 'Rain.', lines: [] });
+    await call('POST', '/ask', { kind: 'ask', question: 'What of the weather?' });
+    expect(JSON.stringify(asked[0])).toContain('rained on the roof');
+    expect(JSON.stringify(asked[0])).not.toContain('Rain comes first');
+  });
+
   it('answers only with lines that are really there', async () => {
     const { call, reader } = await shop();
     const asked = reader({ say: 'In one place.', lines: [{ n: 0, line: 'I dropped into a state of appreciation.' }, { n: 0, line: 'I floated away.' }, { n: 9, line: 'It does taste very good.' }] });

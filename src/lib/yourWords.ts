@@ -16,6 +16,8 @@ export interface WordPiece {
   /** A note that asks for something to be done; null while unsorted. */
   practical: boolean | null;
   marks: WordMark[];
+  /** On a subject, the short point these words support. Claude's wording, never the writer's. */
+  point?: string;
 }
 export interface TeaWords { id: string; productId: string | null; sampleId: string | null; name: string; image: string | null; pieces: WordPiece[] }
 

@@ -21032,6 +21032,9 @@ function noteWithoutScores(note: Record<string, any>): Record<string, any> {
   };
 }
 
+/** A note's subject, or the point it supports. Empty when none was sent, so a phone saving an old note never clears it. */
+const subjectWords = (value: unknown, longest: number): string | null => (typeof value === 'string' && value.trim().slice(0, longest)) || null;
+
 const handleSyncNotes: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
   if ('error' in ctx) return ctx.error;
@@ -21056,11 +21059,13 @@ const handleSyncNotes: Handler = async (request, env) => {
     return env.DB.prepare(`
       INSERT INTO notes (id, account_id, tea_key, compass_entry_id, session_id,
         text, source_type, tasting_id, tasting_snapshot, author_id, author_name,
-        visibility, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        visibility, created_at, subject, subject_point)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         used_at = CASE WHEN notes.text = excluded.text THEN notes.used_at END,
         practical = CASE WHEN notes.text = excluded.text THEN notes.practical END,
+        subject = COALESCE(excluded.subject, notes.subject),
+        subject_point = COALESCE(excluded.subject_point, notes.subject_point),
         text = excluded.text,
         tea_key = excluded.tea_key,
         visibility = excluded.visibility
@@ -21073,6 +21078,7 @@ const handleSyncNotes: Handler = async (request, env) => {
       userId, n.author_name,
       n.visibility ?? 'private',
       n.created_at ?? now,
+      subjectWords(n.subject, 80), subjectWords(n.subject_point, 300),
     );
   });
 
