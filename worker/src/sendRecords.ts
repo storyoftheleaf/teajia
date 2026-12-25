@@ -26,6 +26,9 @@
  * Read by Manage (the order panel and the collection's links) and by the
  * Teajia connector (list_sends, get_send).
  */
+import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
+import { orderTeaKey } from '../../shared/orderAgain';
+import { readBuyerWords } from './buyerWords';
 import { isDiscountLine } from './invoiceDiscount';
 
 type Db = { DB: D1Database };
@@ -134,6 +137,8 @@ export interface SendTea {
   saved_by: string[];
   tasted_by: Array<{ name: string; at: string | null }>;
   ordered: boolean;
+  /** Invoice: what the buyer wrote about it on the link, for the shop alone. */
+  said?: string | null;
 }
 
 export interface SendOpens {
@@ -177,6 +182,8 @@ export interface SendRecord {
   } | null;
   orders: Array<{ id: string; invoice_number: string | null; created_at: string | null; status: string | null; payment_status: string | null; total_usd: number }>;
   status: string | null;
+  /** Invoice: when the buyer said it reached them. */
+  received_at?: string | null;
 }
 
 async function signalsFor(env: Db, link: LinkRef) {
@@ -260,7 +267,7 @@ const siteUrl = (appUrl?: string) => (appUrl || 'https://www.teajia.com').replac
 export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: string, opts: { payUrl?: string | null } = {}): Promise<SendRecord | null> {
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.invoice_number, i.customer_name, i.customer_id, i.created_at, i.status, i.payment_status,
-            i.shipping_cost_usd, i.sold_by_user_id, i.payment_recipient_user_id, i.deleted_at,
+            i.shipping_cost_usd, i.sold_by_user_id, i.payment_recipient_user_id, i.deleted_at, i.buyer_received_at,
             c.user_id AS customer_user_id, COALESCE(NULLIF(TRIM(cu.name), ''), cu.email) AS customer_user_name
        FROM invoices i
        LEFT JOIN customers c ON c.id = i.customer_id AND c.account_id = i.account_id
@@ -268,7 +275,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
       WHERE i.id = ? AND i.account_id = ?`,
   ).bind(invoiceId, accountId).first<Row>();
   if (!invoice) return null;
-  const [lineRows, payRows, shareLink, grants, signals, keeps] = await Promise.all([
+  const [lineRows, payRows, shareLink, grants, signals, keeps, words] = await Promise.all([
     env.DB.prepare(
       `SELECT li.product_id, li.custom_name, li.quantity, li.quantity_unit, li.price_at_sale,
               COALESCE(p.given_name, p.product_name) AS product_name, p.type
@@ -290,6 +297,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
          FROM pay_invoice_keeps k LEFT JOIN users u ON u.id = k.user_id
         WHERE k.account_id = ? AND k.invoice_id = ?`,
     ).bind(accountId, invoiceId).all<Row>(),
+    readBuyerWords(env, invoiceId),
   ]);
   const keptRows = keeps.results ?? [];
   const lines = lineRows.results ?? [];
@@ -302,6 +310,12 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
   const opened = teaOpenCounts(signals);
 
   let subtotal = 0;
+  // Two packs of one tea are two lines and one word: it is shown once.
+  const takeWords = (key: string) => {
+    const said = words[key] ?? null;
+    delete words[key];
+    return said;
+  };
   const teas: SendTea[] = teaLines.map(line => {
     const quantity = num(line.quantity) ?? 0;
     const price = num(line.price_at_sale) ?? 0;
@@ -317,6 +331,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
       saved_by: pid ? saved.get(pid) ?? [] : [],
       tasted_by: pid ? tasted.get(pid) ?? [] : [],
       ordered: true,
+      said: takeWords(orderTeaKey({ product_id: pid, name: String(line.custom_name || line.product_name || 'Tea').trim() })),
     };
   });
   const discountUsd = discountLine ? money(-(num(discountLine.quantity) ?? 0) * (num(discountLine.price_at_sale) ?? 0)) : 0;
@@ -352,6 +367,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
     },
     orders: [],
     status: invoice.status ?? null,
+    received_at: invoice.buyer_received_at ?? null,
   };
 }
 
@@ -465,6 +481,8 @@ export interface SendSummary {
   teas: number;
   total_usd: number | null;
   payment_status: string | null;
+  /** When the buyer said the parcel arrived (orderReceived.ts); null for a link. */
+  received_at: string | null;
   opened_times: number;
   first_opened_at: string | null;
   last_opened_at: string | null;
@@ -488,7 +506,7 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
   const out: SendSummary[] = [];
   if (opts.kind !== 'collection') {
     const { results } = await env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.created_at, i.status, i.payment_status, i.deleted_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.created_at, i.status, i.payment_status, i.deleted_at, i.buyer_received_at,
               (SELECT COUNT(*) FROM invoice_line_items li WHERE li.invoice_id = i.id AND li.product_id IS NOT NULL) AS teas,
               (SELECT COALESCE(SUM(li.quantity * li.price_at_sale), 0) FROM invoice_line_items li WHERE li.invoice_id = i.id)
                 + COALESCE(i.shipping_cost_usd, 0) AS total_usd,
@@ -505,7 +523,7 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
     for (const r of results ?? []) out.push({
       kind: 'invoice', id: String(r.id), title: String(r.invoice_number || 'Invoice'), to: r.customer_name ?? null,
       sent_at: r.created_at ?? null, live: r.status !== 'Void', teas: Number(r.teas) || 0,
-      total_usd: money(num(r.total_usd) ?? 0), payment_status: r.payment_status ?? null,
+      total_usd: money(num(r.total_usd) ?? 0), payment_status: r.payment_status ?? null, received_at: r.buyer_received_at ?? null,
       opened_times: Number(r.opened_times) || 0, first_opened_at: r.first_opened_at ?? null, last_opened_at: r.last_opened_at ?? null,
       teas_opened: Number(r.teas_opened) || 0, counted_before: Number(r.counted_before) || 0, orders: 1,
       link: null, collection_id: null, status: r.status ?? null, payment_reported: Boolean(Number(r.payment_reported)),
@@ -534,7 +552,7 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
       out.push({
         kind: 'collection', id: String(r.id), title: String(r.title || 'Collection'), to,
         sent_at: r.published_at ?? null, live: !r.unpublished_at && r.status !== 'archived', teas: Number(r.teas) || 0,
-        total_usd: null, payment_status: null,
+        total_usd: null, payment_status: null, received_at: null,
         opened_times: Number(r.opened_times) || 0, first_opened_at: r.first_opened_at ?? null, last_opened_at: r.last_opened_at ?? null,
         teas_opened: Number(r.teas_opened) || 0, counted_before: Number(r.view_count) || 0, orders: Number(r.orders) || 0,
         link: `${siteUrl(env.APP_URL)}/c/${r.slug}`, collection_id: String(r.collection_id), status: null, payment_reported: false,
@@ -542,4 +560,23 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
     }
   }
   return out.sort((a, b) => String(b.sent_at ?? '').localeCompare(String(a.sent_at ?? ''))).slice(0, limit);
+}
+
+/** A tea of the shop someone kept, and when. Never who, and never how many. */
+export interface KeptTea { product_id: string; name: string; kept_at: string }
+
+/**
+ * The shop's teas people kept in the last three days, newest first, for Since
+ * yesterday on its owner's Your Table. The page of kept teas promises "Only you
+ * can see these", so a line names the tea alone. The shop's own hearts are left out.
+ */
+export async function keptLately(env: Db, accountId: string): Promise<KeptTea[]> {
+  const { results } = await env.DB.prepare(
+    `SELECT p.id AS product_id, ${SHOWN_TEA_NAME_SQL} AS name, MAX(f.created_at) AS kept_at
+       FROM user_favorites f JOIN products p ON p.id = f.item_id AND p.account_id = ?
+      WHERE f.created_at >= datetime('now', '-3 days')
+        AND f.user_id NOT IN (${SENDER_USERS_SQL})
+      GROUP BY p.id ORDER BY kept_at DESC LIMIT 50`,
+  ).bind(accountId, accountId).all<KeptTea>();
+  return results ?? [];
 }

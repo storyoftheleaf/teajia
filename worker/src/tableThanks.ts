@@ -9,7 +9,7 @@
 // Two steps, never joined: saving what the host said (saveTableThanks) and
 // opening the link (setThanksOpen). `planTableThanks` reads only, and says
 // what is unsure, so the page and the assistant show the same thing to check.
-import { privateResponse } from './afterSitAccess';
+import { privateResponse, thanksRefFor } from './afterSitAccess';
 import { editDistance } from '../../shared/editDistance';
 import { broughtTeasFor } from './gatheringPourers';
 import { shownReadingFor } from './eventDomain';
@@ -23,6 +23,12 @@ import { privatePhotoResponse, readPrivatePhotoUpload, servePrivatePhotoObject, 
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
 import { sitDoors } from './sitDoors';
+import { mayPostTables, readTablePost, readTablePostChange, saveTablePost } from './tablePost';
+import { firstName } from './sitTablePhotos';
+import {
+  findThanksGuest, GUEST_PHOTOS_MAX, newSecret, offeredPhotos, readThanksGuestChange, saveThanksGuest, TABLE_GUEST_PHOTOS_MAX,
+  thanksGuestView, whoWouldComeAgain,
+} from './tableThanksGuests';
 import { sessionMoment } from '../../shared/sessionEnd';
 
 export const THANKS_CODE = /^[a-f0-9]{32}$/;
@@ -276,8 +282,6 @@ export async function saveTableThanks(db: D1Database, table: OwnHostedTable, inp
 
 // ── The host's yes, and the link ────────────────────────────────────────────
 
-const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
-
 /** Open the link, or close it. Closing keeps the code, so opening again brings the same link back. */
 export async function setThanksOpen(db: D1Database, table: OwnHostedTable, open: boolean) {
   if (!open) {
@@ -289,15 +293,18 @@ export async function setThanksOpen(db: D1Database, table: OwnHostedTable, open:
     `INSERT INTO table_thanks (event_id, account_id, code, approved_at)
      SELECT e.id, e.account_id, ?, datetime('now') FROM events e WHERE e.id = ? AND e.account_id = ? AND ${FINISHED}
      ON CONFLICT(event_id) DO UPDATE SET approved_at = COALESCE(table_thanks.approved_at, excluded.approved_at), updated_at = datetime('now')`,
-  ).bind(newCode(), table.id, table.account_id).run();
+  ).bind(newSecret(), table.id, table.account_id).run();
   return result.meta?.changes ? { ok: true as const }
     : refuse(409, 'table_thanks_early', 'Say who came and what you poured first.');
 }
 
 type Photo = { id: string; object_key: string };
+/** The host's own, and a guest's once the host has said it shows. */
+const SHOWN = '(p.guest_id IS NULL OR p.shown_at IS NOT NULL)';
 const photosOf = async (db: D1Database, event: { id: string; account_id: string }) => (await db.prepare(
-  'SELECT id, object_key FROM table_photos WHERE event_id = ? AND account_id = ? ORDER BY position, created_at, id',
-).bind(event.id, event.account_id).all<Photo>()).results;
+  `SELECT p.id, p.object_key, g.name AS by_name, p.guest_id FROM table_photos p LEFT JOIN table_thanks_guests g ON g.id = p.guest_id
+    WHERE p.event_id = ? AND p.account_id = ? AND ${SHOWN} ORDER BY p.guest_id IS NOT NULL, p.position, p.created_at, p.id`,
+).bind(event.id, event.account_id).all<Photo & { by_name: string | null; guest_id: string | null }>()).results;
 
 /**
  * What guests see: the table, the host's words, teas, photographs and where it
@@ -306,35 +313,49 @@ const photosOf = async (db: D1Database, event: { id: string; account_id: string 
  * sent carries neither.
  */
 async function thanksBody(db: D1Database, readPublic: PublicProductReader, event: { id: string; account_id: string }, photoPath: (id: string) => string) {
-  const [row, teas, brought, doors, photos] = await Promise.all([
+  const [row, teas, brought, doors, photos, ref] = await Promise.all([
     db.prepare(
       `SELECT e.title, e.event_date, e.timezone, e.reading_article_id, s.session_notes AS note,
-              COALESCE(NULLIF(trim(ps.playlist_url), ''), NULLIF(trim(e.playlist_url), '')) AS playlist_url
+              COALESCE(NULLIF(trim(ps.playlist_url), ''), NULLIF(trim(e.playlist_url), '')) AS playlist_url,
+              (SELECT NULLIF(trim(u.name), '') FROM users u WHERE u.id = e.host_user_id) AS host_name
          FROM events e
          LEFT JOIN event_attendee_recaps s ON s.event_id = e.id AND s.account_id = e.account_id
          LEFT JOIN event_post_session ps ON ps.event_id = e.id AND ps.account_id = e.account_id
         WHERE e.id = ? AND e.account_id = ?`,
     ).bind(event.id, event.account_id).first<{
-      title: string; event_date: string; timezone: string | null; reading_article_id: string | null; note: string | null; playlist_url: string | null;
+      title: string; event_date: string; timezone: string | null; reading_article_id: string | null; note: string | null; playlist_url: string | null; host_name: string | null;
     }>(),
     servedTeasOf(db, readPublic, event), broughtTeasFor(db, event.id), sitDoors(db, event), photosOf(db, event),
+    thanksRefFor(db, event.id, event.account_id),
   ]);
   const reading = row?.reading_article_id ? await shownReadingFor(db, event.account_id, row.reading_article_id) : null;
   return {
     title: row?.title ?? '', date: row?.event_date ?? '', timezone: row?.timezone ?? null, note: row?.note ?? null,
-    teas: [...teas, ...brought.map(({ ask: _ask, price: _price, ...tea }) => tea)], photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id) })),
-    reading: reading ? { slug: reading.slug, title: reading.title } : null, playlist_url: row?.playlist_url ?? null, ...doors,
+    // Signed as the host signs: a first name.
+    from: firstName(doors.host?.name ?? row?.host_name) || null,
+    // Anyone holding the link reads this, so whoever brought a tea is a first name too.
+    teas: [...teas, ...brought.map(({ ask: _ask, price: _price, by, ...tea }) => ({ ...tea, ...(firstName(by) ? { by: firstName(by) } : {}) }))],
+    photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id), ...(photo.guest_id && firstName(photo.by_name) ? { by: firstName(photo.by_name) } : {}) })),
+    reading: reading ? { slug: reading.slug, title: reading.title } : null, playlist_url: row?.playlist_url ?? null,
+    thanks_ref: ref, ...doors,
   };
 }
 
 /** The host's own view: whether the link is open, the link, and exactly what a guest sees. */
-export async function readTableThanks(db: D1Database, readPublic: PublicProductReader, table: OwnHostedTable, origin: string) {
+export async function readTableThanks(db: D1Database, readPublic: PublicProductReader, table: OwnHostedTable, origin: string, userId: string) {
   const thanks = await db.prepare('SELECT code, approved_at FROM table_thanks WHERE event_id = ? AND account_id = ?')
     .bind(table.id, table.account_id).first<{ code: string; approved_at: string | null }>();
   const open = Boolean(thanks?.approved_at);
+  const photoPath = (id: string) => `/api/me/tables/${encodeURIComponent(table.id)}/thanks/photos/${id}`;
+  const [page, offered, comeAgain, post, mayPost] = await Promise.all([
+    thanksBody(db, readPublic, table, photoPath), offeredPhotos(db, table, photoPath), whoWouldComeAgain(db, table),
+    readTablePost(db, table), mayPostTables(db, userId),
+  ]);
   return {
     open, link: open ? `${origin}/thanks/${thanks!.code}` : null,
-    page: await thanksBody(db, readPublic, table, id => `/api/me/tables/${encodeURIComponent(table.id)}/thanks/photos/${id}`),
+    page, offered, come_again: comeAgain,
+    // Shown to a host who may put an evening on the Tea table, or has one there to take off.
+    ...(mayPost || post.on ? { post } : {}),
   };
 }
 
@@ -355,6 +376,8 @@ type Deps<E> = {
   limit: (request: Request, env: E, key: string) => Promise<Response | null>;
   readPublic: (env: E) => PublicProductReader;
   appOrigin: (env: E) => string;
+  /** The signed-in caller, or null. Never refuses. */
+  optionalUser: (request: Request, env: E) => Promise<{ userId: string; name: string | null } | null>;
 };
 
 const reply = (value: unknown, status = 200) => privateResponse(Response.json(value, { status }));
@@ -368,10 +391,10 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
       const own = await deps.requireOwnTable(request, env, params.id);
       return 'error' in own ? own.error : run(own, request, env, params);
     };
-  const view = async (env: E, table: OwnHostedTable, status = 200) =>
-    reply(await readTableThanks(env.DB, deps.readPublic(env), table, deps.appOrigin(env)), status);
+  const view = async (env: E, { table, host }: Own, status = 200) =>
+    reply(await readTableThanks(env.DB, deps.readPublic(env), table, deps.appOrigin(env), host.userId), status);
 
-  const read = forHost(async ({ table }, _request, env) => view(env, table));
+  const read = forHost(async ({ table, host }, _request, env) => view(env, { table, host }));
 
   // POST .../thanks/plan and PUT .../thanks {came, teas, words}: the same input, read over or saved.
   const plan = forHost(async ({ table }, request, env) => {
@@ -380,26 +403,25 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     const planned = await planTableThanks(env.DB, table, input);
     return 'refused' in planned ? refusal(planned) : reply(planned);
   });
-  const save = forHost(async ({ table }, request, env) => {
+  const save = forHost(async ({ table, host }, request, env) => {
     const input = readThanksInput(await request.json().catch(() => null));
     if ('refused' in input) return refusal(input);
     const saved = await saveTableThanks(env.DB, table, input);
-    return 'refused' in saved ? refusal(saved) : view(env, table);
+    return 'refused' in saved ? refusal(saved) : view(env, { table, host });
   });
 
   // PUT .../thanks/open {open}: the host's yes, and taking it back.
-  const open = forHost(async ({ table }, request, env) => {
+  const open = forHost(async ({ table, host }, request, env) => {
     const body = await request.json().catch(() => null) as { open?: unknown } | null;
     if (typeof body?.open !== 'boolean') return refusal(refuse(400, 'table_thanks_open', 'Say whether the link is open.'));
     const set = await setThanksOpen(env.DB, table, body.open);
-    return 'refused' in set ? refusal(set) : view(env, table);
+    return 'refused' in set ? refusal(set) : view(env, { table, host });
   });
 
   // POST .../thanks/photos (multipart, one photograph already framed in the
   // shared photo editor, camera details removed), GET and DELETE for one.
-  const addPhoto = forHost(async ({ table, host }, request, env) => {
-    const limited = await deps.limit(request, env, `table-photo:${host.userId}`);
-    if (limited) return limited;
+  // With `by` it is a guest's, counted apart from the host's, and waits for the host's yes.
+  const storePhoto = async (request: Request, env: E, table: { id: string; account_id: string }, by: { guestId: string; mayPost: boolean } | null): Promise<Response | null> => {
     if (!env.ATLAS_BUCKET) return privatePhotoResponse({ error: 'Private photo storage is unavailable.' }, 503);
     const upload = await readPrivatePhotoUpload(request);
     if ('error' in upload) return upload.error!;
@@ -409,15 +431,26 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     const key = `accounts/${table.account_id}/table-photos/${table.id}/${id}.jpg`;
     await env.ATLAS_BUCKET.put(key, valid.bytes, { httpMetadata: { contentType: 'image/jpeg' } });
     const added = await env.DB.prepare(
-      `INSERT INTO table_photos (id, event_id, account_id, object_key, position)
-       SELECT ?1, ?2, ?3, ?4, COALESCE((SELECT MAX(position) FROM table_photos WHERE event_id = ?2), 0) + 1
-        WHERE (SELECT COUNT(*) FROM table_photos WHERE event_id = ?2) < ${TABLE_PHOTOS_MAX}`,
-    ).bind(id, table.id, table.account_id, key).run().catch(async error => { await env.ATLAS_BUCKET!.delete(key); throw error; });
-    if (!added.meta?.changes) {
-      await env.ATLAS_BUCKET.delete(key);
-      return refusal(refuse(409, 'table_photos_full', `A table keeps up to ${TABLE_PHOTOS_MAX} photographs.`));
-    }
-    return view(env, table, 201);
+      `INSERT INTO table_photos (id, event_id, account_id, object_key, guest_id, may_post, position)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, COALESCE((SELECT MAX(position) FROM table_photos WHERE event_id = ?2), 0) + 1
+        WHERE (SELECT COUNT(*) FROM table_photos WHERE event_id = ?2 AND (guest_id IS NULL) = (?5 IS NULL)) < ?7
+          AND (?5 IS NULL OR (SELECT COUNT(*) FROM table_photos WHERE guest_id = ?5) < ${GUEST_PHOTOS_MAX})`,
+    ).bind(id, table.id, table.account_id, key, by?.guestId ?? null, by?.mayPost ? 1 : 0, by ? TABLE_GUEST_PHOTOS_MAX : TABLE_PHOTOS_MAX)
+      .run().catch(async error => { await env.ATLAS_BUCKET!.delete(key); throw error; });
+    if (added.meta?.changes) return null;
+    await env.ATLAS_BUCKET.delete(key);
+    return refusal(refuse(409, 'table_photos_full', by ? `You can add up to ${GUEST_PHOTOS_MAX} photographs.` : `A table keeps up to ${TABLE_PHOTOS_MAX} photographs.`));
+  };
+  // PUT .../thanks/post {on, photos}: the evening on the Tea table, and off it again (tablePost.ts).
+  const post = forHost(async ({ table, host }, request, env) => {
+    const change = readTablePostChange(await request.json().catch(() => null));
+    if ('refused' in change) return refusal(change);
+    const saved = await saveTablePost(env.DB, table, host.userId, change);
+    return 'refused' in saved ? refusal(saved) : view(env, { table, host });
+  });
+  const addPhoto = forHost(async ({ table, host }, request, env) => {
+    const limited = await deps.limit(request, env, `table-photo:${host.userId}`);
+    return limited ?? await storePhoto(request, env, table, null) ?? view(env, { table, host }, 201);
   });
   const photoOf = (env: E, event: { id: string; account_id: string }, id: string) => env.DB.prepare(
     'SELECT id, object_key FROM table_photos WHERE id = ? AND event_id = ? AND account_id = ?',
@@ -427,32 +460,76 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     const photo = await photoOf(env, table, photoId);
     return photo ? servePrivatePhotoObject(env.ATLAS_BUCKET, photo.object_key) : noPhoto();
   });
-  const removePhoto = forHost(async ({ table }, _request, env, { photoId }) => {
-    const photo = await photoOf(env, table, photoId);
-    if (!photo) return noPhoto();
+  const erasePhoto = async (env: E, photo: Photo): Promise<Response | null> => {
     if (!env.ATLAS_BUCKET) return privatePhotoResponse({ error: 'Private photo storage is unavailable.' }, 503);
     // The bytes go first: a row left behind can be taken off again, bytes left behind cannot be found.
     await env.ATLAS_BUCKET.delete(photo.object_key);
-    await env.DB.prepare('DELETE FROM table_photos WHERE id = ? AND event_id = ? AND account_id = ?').bind(photo.id, table.id, table.account_id).run();
-    return view(env, table);
+    await env.DB.prepare('DELETE FROM table_photos WHERE id = ?').bind(photo.id).run();
+    return null;
+  };
+  const removePhoto = forHost(async ({ table, host }, _request, env, { photoId }) => {
+    const photo = await photoOf(env, table, photoId);
+    return photo ? await erasePhoto(env, photo) ?? view(env, { table, host }) : noPhoto();
+  });
+  // PUT .../thanks/photos/:photoId {shown}: a guest's photograph joins the page on the host's yes, and leaves it on his no.
+  const showPhoto = forHost(async ({ table, host }, request, env, { photoId }) => {
+    const body = await request.json().catch(() => null) as { shown?: unknown } | null;
+    if (typeof body?.shown !== 'boolean') return refusal(refuse(400, 'table_photo_shown', 'Say whether the photograph shows.'));
+    const set = await env.DB.prepare(
+      `UPDATE table_photos SET shown_at = CASE WHEN ? THEN COALESCE(shown_at, datetime('now')) END WHERE id = ? AND event_id = ? AND account_id = ? AND guest_id IS NOT NULL`,
+    ).bind(body.shown ? 1 : 0, photoId, table.id, table.account_id).run();
+    return set.meta?.changes ? view(env, { table, host }) : noPhoto();
   });
 
   // GET /api/thanks/:code, and its photographs: anyone with the link, no
   // account, and only while the host's yes stands (asked again each time).
-  const guest = (run: (event: { id: string; account_id: string }, env: E, params: Record<string, string>) => Promise<Response>): Handler<E> =>
+  const guest = (run: (event: { id: string; account_id: string }, env: E, params: Record<string, string>, request: Request) => Promise<Response>): Handler<E> =>
     async (request, env, params) => {
       // Counted per photograph: a whole table may open the link from one Wi-Fi.
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
       const limited = await deps.limit(request, env, `thanks:${ip}:${params.photoId ?? ''}`);
       if (limited) return limited;
       const event = await openThanks(env.DB, params.code ?? '');
-      return event ? run(event, env, params) : gone();
+      return event ? run(event, env, params, request) : gone();
     };
   const guestPage = guest(async (event, env, { code }) =>
     reply(await thanksBody(env.DB, deps.readPublic(env), event, id => `/api/thanks/${code}/photos/${id}`)));
-  const guestPhoto = guest(async (event, env, { photoId }) => {
-    const photo = await photoOf(env, event, photoId);
+  // A photograph on the page, or the guest's own that still waits (?guest= is the id their device holds).
+  const guestPhoto = guest(async (event, env, { photoId }, request) => {
+    const own = new URL(request.url).searchParams.get('guest') ?? '';
+    const photo = await env.DB.prepare(
+      `SELECT p.id, p.object_key FROM table_photos p WHERE p.id = ? AND p.event_id = ? AND p.account_id = ? AND (${SHOWN} OR p.guest_id = ?)`,
+    ).bind(photoId, event.id, event.account_id, own).first<Photo>();
     return photo ? servePrivatePhotoObject(env.ATLAS_BUCKET, photo.object_key) : noPhoto();
+  });
+
+  // GET and PUT /api/thanks/:code/me: what this guest has said here (tableThanksGuests.ts).
+  // The device's id travels in a header, so it is in no address but a photograph's own.
+  const whoOf = async (request: Request, env: E) => {
+    const user = await deps.optionalUser(request, env);
+    return { userId: user?.userId ?? null, name: user?.name ?? null, guestId: request.headers.get('X-Teajia-Thanks-Guest') };
+  };
+  const mine = (env: E, event: { id: string; account_id: string }, code: string, row: Awaited<ReturnType<typeof findThanksGuest>>) =>
+    thanksGuestView(env.DB, event, row, id => `/api/thanks/${code}/photos/${id}?guest=${row?.id ?? ''}`);
+  const readMe = guest(async (event, env, { code }, request) =>
+    reply(await mine(env, event, code, await findThanksGuest(env.DB, event, await whoOf(request, env)))));
+  const saveMe = guest(async (event, env, { code }, request) => {
+    const change = readThanksGuestChange(await request.json().catch(() => null));
+    if ('refused' in change) return refusal(change);
+    const saved = await saveThanksGuest(env.DB, event, await whoOf(request, env), change);
+    return 'refused' in saved ? refusal(saved) : reply(await mine(env, event, code, saved));
+  });
+  const addMine = guest(async (event, env, { code }, request) => {
+    const row = await findThanksGuest(env.DB, event, await whoOf(request, env));
+    if (!row?.name) return refusal(refuse(400, 'table_thanks_name', 'Write your name first.'));
+    const mayPost = new URL(request.url).searchParams.get('may_post') === '1';
+    return await storePhoto(request, env, event, { guestId: row.id, mayPost }) ?? reply(await mine(env, event, code, row), 201);
+  });
+  const removeMine = guest(async (event, env, { code, photoId }, request) => {
+    const row = await findThanksGuest(env.DB, event, await whoOf(request, env));
+    const photo = row && await env.DB.prepare('SELECT id, object_key FROM table_photos WHERE id = ? AND event_id = ? AND guest_id = ?')
+      .bind(photoId, event.id, row.id).first<Photo>();
+    return photo ? await erasePhoto(env, photo) ?? reply(await mine(env, event, code, row)) : noPhoto();
   });
 
   return [
@@ -460,10 +537,16 @@ export function tableThanksRoutes<E extends Env>(deps: Deps<E>): [string, string
     ['PUT', '/api/me/tables/:id/thanks', save],
     ['POST', '/api/me/tables/:id/thanks/plan', plan],
     ['PUT', '/api/me/tables/:id/thanks/open', open],
+    ['PUT', '/api/me/tables/:id/thanks/post', post],
     ['POST', '/api/me/tables/:id/thanks/photos', addPhoto],
     ['GET', '/api/me/tables/:id/thanks/photos/:photoId', hostPhoto],
     ['DELETE', '/api/me/tables/:id/thanks/photos/:photoId', removePhoto],
+    ['PUT', '/api/me/tables/:id/thanks/photos/:photoId', showPhoto],
     ['GET', '/api/thanks/:code', guestPage],
+    ['GET', '/api/thanks/:code/me', readMe],
+    ['PUT', '/api/thanks/:code/me', saveMe],
+    ['POST', '/api/thanks/:code/photos', addMine],
     ['GET', '/api/thanks/:code/photos/:photoId', guestPhoto],
+    ['DELETE', '/api/thanks/:code/photos/:photoId', removeMine],
   ];
 }

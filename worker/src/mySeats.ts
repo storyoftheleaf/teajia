@@ -13,6 +13,7 @@
 // photographs, where the invitation would only say the table is over.
 import { attendeeIdentitySql, hasApprovedSeatSourceSql } from './seatRequest';
 import { publicLeadHostSql } from './sessionHost';
+import { keptTables } from './tableThanksGuests';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -83,8 +84,13 @@ export function mySeatsRoutes<E extends { DB: D1Database }>(deps: {
         ORDER BY e.event_date ${when === 'next' ? 'ASC' : 'DESC'}
         LIMIT ${LIMIT}`,
     ).bind(user.userId, user.userId, now).all<SeatRow>();
-    const [next, past] = await Promise.all([select('next'), select('past')]);
-    return privateJson({ next: next.results.map(toSeat), past: past.results.map(toSeat) });
+    const [next, past, kept] = await Promise.all([select('next'), select('past'), keptTables(env.DB, user.userId, LIMIT)]);
+    // A table kept from its thank-you link joins the seats; the person's own seat there wins.
+    const seats = past.results.map(toSeat);
+    const sat = new Set(seats.map(seat => seat.slug));
+    const all = [...seats, ...kept.filter(table => !sat.has(table.slug))]
+      .sort((a, b) => b.event_date.localeCompare(a.event_date)).slice(0, LIMIT);
+    return privateJson({ next: next.results.map(toSeat), past: all });
   };
   return [['GET', '/api/me/seats', list]];
 }

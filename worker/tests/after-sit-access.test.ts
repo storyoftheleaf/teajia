@@ -50,7 +50,7 @@ const save = (credential: string, userId?: string, action = 'save', selectedShop
   }, { credential, action });
 
 beforeEach(() => {
-  db = new SqliteD1('migrations', '0179'); // After-sit checks distinguish casual Pour seats from approved scheduled seats.
+  db = new SqliteD1('migrations', '0206'); // After-sit checks distinguish casual Pour seats from approved scheduled seats.
   seedIdentity(db, { userId: 'guest', accountId: 'shop-a' });
   seedIdentity(db, { userId: 'different', accountId: 'shop-b' });
   seedIdentity(db, { userId: 'duplicate', accountId: 'shop-a' });

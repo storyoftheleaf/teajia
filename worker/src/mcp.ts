@@ -114,6 +114,7 @@ import {
   SalesInvariantError,
   canonicalCurrency,
 } from './teaMasterSales';
+import { US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import {
   PAYMENT_EPSILON,
   PAYMENT_AMOUNT_CEILING,
@@ -493,7 +494,7 @@ export const HOST_SELF_TOOLS: ReadonlySet<string> = new Set([
   // a host's recap on the Tea Table (each checks the page's rule, A11-6).
   'list_my_favourites', 'set_my_favourite', 'set_my_recap_on_tea_table',
   // pageActions.ts (A11-10): the rest of the host's page, each through its own route.
-  'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
+  'change_my_table', 'mark_who_came', 'prepare_table_thanks', 'open_table_thanks', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
   'set_your_table', 'ask_guest_back', 'offer_article',
   // pageActions.ts, tea spaces step 5: the host's own tea spaces.
   'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
@@ -4508,6 +4509,8 @@ async function commitFulfillInvoice(
   };
 }
 
+const WAIT_FOR_US_QUOTE = { error: 'invoice_not_ready', spoken: US_QUOTE_NOT_READY };
+
 // ── tool: mark_invoice_paid (preview / confirm) ──
 //
 // Marks an invoice paid. Optionally also fulfills stock (fulfill_stock=true) by
@@ -4542,6 +4545,7 @@ async function toolMarkInvoicePaid(env: Env, auth: McpAuth, args: any) {
   if (!row) {
     return { error: 'invoice_not_found', invoice_id: invoiceId || null, invoice_number: invoiceNumber || null };
   }
+  if (row.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (row.status === 'Void') return { error: 'invoice_void' };
 
   const token = await issueConfirmationToken(env, {
@@ -4574,22 +4578,25 @@ async function findInvoiceForPayment(
 ): Promise<any | null> {
   if (invoiceId) {
     return env.DB.prepare(
-      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date
-         FROM invoices WHERE id = ? AND account_id = ?`
+      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+              ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+         FROM invoices i WHERE id = ? AND account_id = ?`
     ).bind(invoiceId, accountId).first() as Promise<any | null>;
   }
   if (invoiceNumber) {
     const rows = await env.DB.prepare(
-      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date
-         FROM invoices WHERE invoice_number = ? AND account_id = ?`
+      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+              ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+         FROM invoices i WHERE invoice_number = ? AND account_id = ?`
     ).bind(invoiceNumber, accountId).all();
     const matches = (rows.results ?? []) as any[];
     if (matches.length > 1) return { __duplicate_invoice_number: true, matches: matches.slice(0, 5) };
     return matches[0] ?? null;
   }
   return env.DB.prepare(
-    `SELECT id, invoice_number, customer_name, status, payment_status, payment_date
-       FROM invoices
+    `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+              ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+       FROM invoices i
       WHERE account_id = ? AND COALESCE(payment_status, 'unpaid') != 'paid'
       ORDER BY created_at DESC
       LIMIT 1`
@@ -4599,16 +4606,18 @@ async function findInvoiceForPayment(
 async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kind: 'mark_invoice_paid' }>) {
   const now = new Date().toISOString();
   const paymentResult = await env.DB.prepare(
-    `UPDATE invoices
+    `UPDATE invoices AS i
         SET payment_status = 'paid',
             payment_date = ?,
             payment_method = ?
-      WHERE id = ? AND account_id = ? AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'`
+      WHERE id = ? AND account_id = ? AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
+        AND NOT (${US_QUOTE_DRAFT_SQL})`
   ).bind(now, m.paymentMethod, m.invoiceId, m.accountId).run();
   const alreadyPaid = (paymentResult.meta?.changes ?? 0) === 0;
   if (alreadyPaid) {
-    const current = await env.DB.prepare('SELECT status FROM invoices WHERE id=? AND account_id=?')
-      .bind(m.invoiceId, m.accountId).first() as { status: string } | null;
+    const current = await env.DB.prepare(`SELECT status, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment FROM invoices i WHERE id=? AND account_id=?`)
+      .bind(m.invoiceId, m.accountId).first() as { status: string; quote_before_payment: number } | null;
+    if (current?.quote_before_payment) return WAIT_FOR_US_QUOTE;
     if (current?.status === 'Void') return { error: 'invoice_void' };
   }
 
@@ -5678,6 +5687,7 @@ async function toolConfirmPayment(env: Env, auth: McpAuth, args: any) {
   }
 
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, auth.accountId);
+  if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', payment_id: paymentId, spoken: 'The order behind that payment is gone. Nothing was recorded.' };
   }
@@ -5761,6 +5771,7 @@ async function commitConfirmPayment(env: Env, m: Extract<PendingMutation, { kind
   }
 
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, m.accountId);
+  if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', spoken: 'The order behind that payment is gone. Nothing was recorded.' };
   }
@@ -5873,6 +5884,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
   }
 
   const invoice = resolvedId ? await loadLedgerInvoice(env, resolvedId, auth.accountId) : null;
+  if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return {
       error: 'invoice_not_found',
@@ -5948,6 +5960,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
 
 async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind: 'record_payment' }>) {
   const invoice = await loadLedgerInvoice(env, m.invoiceId, m.accountId);
+  if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', spoken: 'That order is gone. Nothing was recorded.' };
   }

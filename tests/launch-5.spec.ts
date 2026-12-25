@@ -29,6 +29,7 @@
  * Then set L5_ON_URL, L5_OFF_URL, L5_ON_API and L5_OFF_API (the walk is skipped without L5_ON_API).
  * People: ana / ana (an approved host), sandbox / sandbox (the shop's owner).
  */
+import { openLine } from './hostTableLines';
 import type { Browser, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 
@@ -380,6 +381,7 @@ for (const [index, size] of SIZES.entries()) {
 
       // On the new table's page, the guest of the earlier table, by name only.
       await page.goto(`/account/host/${encodeURIComponent(tableId)}`);
+      await openLine(page, 'coming');
       const back = page.getByTestId('circle-guests');
       await expect(back.getByRole('heading', { name: `From ${circleName}` })).toBeVisible();
       await expect(back).toContainText('Rui Guest');

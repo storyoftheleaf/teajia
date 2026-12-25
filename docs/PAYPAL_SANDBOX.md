@@ -6,7 +6,7 @@ The customer order page can create a PayPal Sandbox order, redirect the customer
 
 This implementation is **local sandbox only**. Both the incoming Worker URL and APP_URL must use localhost/127.0.0.1/[::1], and the explicit sandbox flag plus sandbox account and credentials must be present. Every provider request goes to the fixed `https://api-m.sandbox.paypal.com` origin. There is no live mode, live credential fallback, browser amount override or caller-provided provider endpoint. Setting sandbox variables on the deployed Worker cannot enable the control or write test money to its live database.
 
-No merchant bank, US shipping rate, live payment credential or payment activation has been changed. Delivery orders, including US, pay for tea first. Shipping remains quote-only and is quoted and charged separately later. Operator acceptance confirms the tea price and starts its existing 24-hour payment window; it does not silently confirm an unknown shipping charge. Dispatch stays blocked until shipping is explicitly quoted (zero included) and the resulting balance is paid. Existing bank-transfer confirmation remains manual. Pickup remains explicit; this integration adds no delivery pricing policy.
+No bank details, carrier rates, live credentials or activation settings change. On the flagship, rehearse [US orders](US_SHIPPING.md) by saving shipping and accepting before opening PayPal. Confirm that the hold starts at acceptance and the amount includes shipping. A typed 0 means free delivery. Also check a previously accepted order with tea paid and postage outstanding. Bank transfer confirmation stays manual and pickup remains separate.
 
 ## Configuration for a real PayPal Sandbox rehearsal
 

@@ -29,6 +29,8 @@ export interface ManageChild {
   id: string;
   path: string;
   label: string;
+  /** Belongs to the room but is reached from the room's own page, so it takes no tab above it. */
+  inPage?: true;
 }
 
 export interface ManageItem {
@@ -127,12 +129,12 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     // Who you know. Its own room so a member who gathers or publishes, and so
     // cannot open Sales, still reaches the people they work with.
     { id: 'people', label: 'People', Icon: AddressBook, path: '/admin/people' },
-    // Hosting. Tastings and venues had no door in the column before.
+    // Hosting: tables and tastings are one list, and Places is a word at its top (Adrian, 2026-12-24).
     {
       id: 'events', label: 'Sessions', Icon: CalendarBlank, path: '/admin/events',
       children: [
-        { id: 'tastings', path: '/admin/tasting-events', label: 'Tastings' },
-        { id: 'venues', path: '/admin/venues', label: 'Venues' },
+        { id: 'tastings', path: '/admin/tasting-events', label: 'Tastings', inPage: true },
+        { id: 'venues', path: '/admin/venues', label: 'Places', inPage: true },
       ],
     },
     // What the shop puts out. The room opens on the magazine, its first shelf.
@@ -215,6 +217,9 @@ export function isManagePathActive(path: string, pathname: string, search = ''):
   return pathname === base || pathname.startsWith(base + '/');
 }
 
+/** Every screen of a room under its own word, the room itself last, for naming where someone stands. */
+export const roomPages = (room: ManageItem): RoomTab[] => [...screens(room), { id: room.id, path: room.path, label: room.label }];
+
 export interface RoomTab { id: string; path: string; label: string }
 
 /**
@@ -222,13 +227,17 @@ export interface RoomTab { id: string; path: string; label: string }
  * itself first, under its own word, then its screens. A child that is only
  * a `?tab=` of the room's own page is left out, because that page already
  * draws its own tabs (Sales' Wholesale is a tab of the Sales screen), and a
- * second row naming the same choice would be two controls for one thing.
+ * second row naming the same choice would be two controls for one thing. So
+ * is one the room's page opens itself (`inPage`: Sessions' tastings and Places).
  */
 export function roomTabs(room: ManageItem): RoomTab[] {
+  return [{ id: room.id, path: room.path, label: room.label }, ...screens(room).filter(c => !c.inPage)];
+}
+
+function screens(room: ManageItem): ManageChild[] {
   const base = room.path.split('?')[0];
-  const children = (room.children ?? []).filter(c => {
+  return (room.children ?? []).filter(c => {
     const [childBase, query] = c.path.split('?');
     return !(childBase === base && query && new URLSearchParams(query).has('tab'));
   });
-  return [{ id: room.id, path: room.path, label: room.label }, ...children];
 }

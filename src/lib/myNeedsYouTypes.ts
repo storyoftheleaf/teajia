@@ -23,6 +23,8 @@ export interface MyNeedsYou {
   article_offers: Array<{ id: string; title: string; by: string | null; since: string }>;
   /** Someone asking to connect with the person, still unanswered. */
   connect_asks: Array<{ id: string; name: string; since: string }>;
+  /** What a buyer wrote about teas on an invoice of a shop the person owns, until they look; one row per invoice. */
+  buyer_words: Array<{ invoice_id: string; invoice_number: string | null; name: string | null; count: number; since: string }>;
   /** Small questions about the records of a shop the person owns; they are not counted in `waiting`. */
   questions: RecordQuestion[];
 }

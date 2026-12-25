@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canShip, canShipNoChargeOrder, orderOwed, orderPlace, orderWords, sendFromOrder, type OrderFacts } from './orderRows';
+import { canShip, canShipNoChargeOrder, orderOwed, orderPlace, orderWords, quoteAcceptance, sendFromOrder, type OrderFacts } from './orderRows';
 import type { SendSummary } from '../types';
 
 const order = (over: Record<string, unknown> = {}) => ({
@@ -7,6 +7,31 @@ const order = (over: Record<string, unknown> = {}) => ({
   computed_total: 40, shipping_cost_usd: 0, inventory_deducted: 0, items: [], ...over,
 }) as unknown as OrderFacts;
 const paid = { payment_status: 'paid', inventory_deducted: 1 };
+
+describe('shipping before acceptance', () => {
+  const draft = { status: 'Draft', source_inquiry_id: 'web-1', quote_before_payment: true, shipping_quote_revision: 1 };
+  it('requires a confirmed amount and a revision even when the stored cost is zero', () => {
+    const requested = order({ ...draft, shipping_quote_status: 'requested' });
+    expect(orderWords(requested, sendFromOrder(requested))).toEqual(['Quote needed']);
+    expect(quoteAcceptance(requested)).toBeNull();
+    for (const missing of [{ shipping_cost_usd: null }, { shipping_cost_usd: '' }, { shipping_cost_usd: -1 }, { shipping_cost_usd: 0.001 },
+      { shipping_quote_revision: undefined }, { shipping_quote_revision: -1 }, { computed_total: null }]) {
+      expect(quoteAcceptance(order({ ...draft, shipping_quote_status: 'confirmed', ...missing }))).toBeNull();
+    }
+  });
+  it.each([0, 12.50])('reviews shipping of $%s as part of the full payment', shipping => {
+    const saved = order({ ...draft, shipping_quote_status: 'confirmed', shipping_cost_usd: shipping });
+    expect(quoteAcceptance(saved)).toEqual({ revision: 1, shipping, total: 40 + shipping });
+    expect(orderWords(saved, sendFromOrder(saved))).toEqual(['Shipping saved']);
+    expect(orderWords({ ...saved, status: 'Pending' }, sendFromOrder(saved))).toEqual(['Not opened yet']);
+  });
+  it('leaves another shop, pickup, and earlier tea-first orders alone', () => {
+    const other = order({ ...draft, quote_before_payment: undefined, shipping_quote_status: 'requested' });
+    expect(orderWords(other, null)).toEqual(['Pending request', 'Draft']);
+    expect(quoteAcceptance(order({ ...other, fulfillment_method: 'bali_pickup' }))).toBeNull();
+    expect(orderWords(order({ ...paid, shipping_quote_status: 'requested' }), null)).toEqual(['Tea paid, shipping quote needed']);
+  });
+});
 
 describe('orderPlace', () => {
   it('puts every order under exactly one word', () => {

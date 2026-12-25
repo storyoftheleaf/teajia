@@ -3137,6 +3137,17 @@
 .logistics-map-count .logistics-map-gap { color:var(--lm-gap); }
 .logistics-map-wait { color:var(--lm-sec); font-family:var(--lm-fd); font-style:italic; font-size:var(--lm-px-20); }
 .logistics-map-page .lmx { max-width:1400px; }
+.logistics-map-page .lm-tt-r { overflow-wrap:anywhere; }
+.logistics-map-page .lm-tt-r a { display:inline-flex; align-items:center; min-height:var(--tap-min); min-width:var(--tap-min); max-width:100%; }
+@media (max-width:375px) {
+  .logistics-map-page .lmx :is(.lm-tt-h,.lm-tt-r) { column-gap:var(--lm-px-4); }
+}
+/* Below the map's three-column layout, a long price must leave the full row for the carrier. */
+@media (width < 340px) {
+  .logistics-map-page .lmx .lm-tt-r { grid-template-columns:minmax(0,1fr); }
+  .logistics-map-page .lmx .lm-tt-r [data-l="Cost"] { text-align:left; }
+  .logistics-map-page .lm-tt-r [data-l="Cost"]::before { content:attr(data-l) ": "; }
+}
 
 /* The words over the rail's two switches, and the rail's one action reading as one (Adrian, 2026-12-18). */
 .stock-switch-label { margin:0 var(--space-2) var(--space-1); font-size:var(--fs-ui-10); letter-spacing:.08em; text-transform:uppercase; color:var(--tea-text-dim); }

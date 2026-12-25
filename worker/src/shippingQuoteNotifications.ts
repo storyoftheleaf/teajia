@@ -7,6 +7,7 @@ import { cleanSecret } from './kapsoRequest';
 import type { WhatsAppOrderEnv } from './whatsappOrderNotifications';
 import { fallbackEmailFor, whatsappUnavailable } from './shippingEmailFallback';
 import { sendableFirst } from './shippingRetryOrder';
+import { US_CHECKOUT_HOLD_EXPIRED_SQL } from './usCheckoutShipping';
 
 export interface ShippingNotificationEnv extends SealEnv, WhatsAppOrderEnv, ShippingWhatsAppApprovalEnv {
  APP_URL?: string; RESEND_API_KEY?: string; SENDER_EMAIL?: string; SENDER_NAME?: string;
@@ -19,6 +20,7 @@ export interface ShippingNotificationStatus { state: ShippingNotificationState; 
 interface Target { channel: 'email'|'whatsapp'|null; recipient: string|null; consent_at: string|null; tracking_token_sealed: string|null; unavailable_code: string|null; fallback_email?: string|null }
 interface Notice { id: string; account_id: string; invoice_id: string; quote_revision: number; quote_usd: number; balance_usd: number|null; state: string; attempts: number; first_attempt_at: string|null; created_at: string }
 const pendingStates = "'pending','retry_scheduled','config_required','needs_contact'";
+const expiredHold = `(SELECT ${US_CHECKOUT_HOLD_EXPIRED_SQL} FROM invoices i WHERE i.id=? AND i.account_id=?)`;
 const emailAddress = (value?: string|null) => typeof value === 'string' && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value.trim()) ? value.trim() : null;
 const money = (value: number) => `USD ${value.toFixed(2)}`;
 const digits = (value?:string|null) => (value || '').replace(/\D/g,'');
@@ -106,18 +108,22 @@ export async function processShippingQuoteNotifications(db:D1Database,env:Shippi
  const rows=await db.prepare(`SELECT n.* FROM shipping_payment_notifications n JOIN invoices i ON i.id=n.invoice_id AND i.account_id=n.account_id
  WHERE n.state IN (${pendingStates}) AND i.status!='Draft' AND (n.next_attempt_at IS NULL OR n.next_attempt_at<=CURRENT_TIMESTAMP)
  AND (? IS NULL OR n.account_id=?) AND (? IS NULL OR n.invoice_id=?)
- ORDER BY ${sendableFirst('n.state')},n.created_at,n.id LIMIT ?`)
+ ORDER BY ${sendableFirst('n.state')},(n.quote_revision=i.shipping_quote_revision) DESC,n.created_at,n.id LIMIT ?`)
  .bind(options.accountId||null,options.accountId||null,options.invoiceId||null,options.invoiceId||null,Math.max(1,Math.min(25,options.limit||10))).all<Notice>();
  for(const row of rows.results||[]) {
   result.examined++;
   const lease=await claimInvoiceLinkLease({DB:db},row.account_id,row.invoice_id);if(!lease)continue;
   const claim=crypto.randomUUID();
   try {
-   const claimed=await db.prepare(`UPDATE shipping_payment_notifications SET state='sending',lease_token=?,lease_expires_at=datetime('now','+5 minutes'),updated_at=CURRENT_TIMESTAMP WHERE id=? AND state IN (${pendingStates})`).bind(claim,row.id).run();if(!claimed.meta?.changes)continue;
+   const claimed=await db.prepare(`UPDATE shipping_payment_notifications SET state='sending',lease_token=?,lease_expires_at=datetime('now','+5 minutes'),updated_at=CURRENT_TIMESTAMP
+    WHERE id=? AND state IN (${pendingStates}) RETURNING ${expiredHold} AS hold_expired`)
+    .bind(claim,row.id,row.invoice_id,row.account_id).first<{hold_expired:number}>();
+   if(!claimed)continue;
    const invoice=lease.invoice;
    if(await suppressVerificationNotifications(db,row.account_id)){await settle(db,row.id,claim,'suppressed','isolated_live_verification');result.suppressed++;continue;}
    if(invoice.deleted_at||invoice.status!=='Pending'||invoice.fulfillment_method==='bali_pickup'||invoice.shipping_quote_status!=='confirmed'||
     Number(invoice.shipping_quote_revision)!==row.quote_revision||Number(invoice.shipping_cost_usd)!==row.quote_usd){await settle(db,row.id,claim,'suppressed','quote_superseded_or_order_closed');result.suppressed++;continue;}
+   if(claimed.hold_expired){await settle(db,row.id,claim,'suppressed','invoice_hold_expired');result.suppressed++;continue;}
    const ledgerInvoice=await loadLedgerInvoice({DB:db},row.invoice_id,row.account_id);
    const totals=await loadInvoiceLedgerTotals({DB:db},[row.invoice_id]);
    const balance=ledgerInvoice?invoiceMoney(ledgerInvoice.total_usd,ledgerInvoice.payment_status,totals.get(row.invoice_id)).outstanding_usd:0;
@@ -143,10 +149,19 @@ export async function processShippingQuoteNotifications(db:D1Database,env:Shippi
    const url=new URL('/order/'+encodeURIComponent(token),origin);url.searchParams.set('invoice',row.invoice_id);
    const ref=String(invoice.invoice_number||row.invoice_id).replace(/[\r\n]/g,' ').slice(0,80);
    const name=String(invoice.customer_name||'Customer').replace(/[\r\n]/g,' ').slice(0,80);
-   const text=`Hello ${name},\n\nThe shipping quote for your Teajia order ${ref} is ${money(row.quote_usd)}.\nTotal remaining balance: ${money(balance)}. Any tea payment already received is included in this balance.\n\nOpen your existing order and choose Pay with PayPal:\n${url.href}\n\nShipping is arranged after the remaining balance is paid.`;
+   const deadline=invoice.fulfillment_method==='us_shipping'&&Number(invoice.inventory_deducted)===0
+    ? Date.parse(String(invoice.order_payment_deadline||'')) : NaN;
+   const paymentStep=Number.isFinite(deadline)
+    ? `Your reservation ends ${new Date(deadline).toUTCString()}. Open your private order page to see the deadline in your time zone and pay.`
+    : 'Open your existing order and choose Pay with PayPal:';
+   const text=`Hello ${name},\n\nThe shipping quote for your Teajia order ${ref} is ${money(row.quote_usd)}.\nTotal remaining balance: ${money(balance)}. Any tea payment already received is included in this balance.\n\n${paymentStep}\n${url.href}\n\nShipping is arranged after the remaining balance is paid.`;
    const firstAt=row.first_attempt_at?Date.parse(row.first_attempt_at+'Z'):Date.now();
    if(row.attempts>=5||Date.now()-firstAt>=23*3600000){await settle(db,row.id,claim,'review_required','retry_window_expired');result.blocked++;continue;}
-   await db.prepare(`UPDATE shipping_payment_notifications SET attempts=attempts+1,first_attempt_at=COALESCE(first_attempt_at,CURRENT_TIMESTAMP),balance_usd=COALESCE(balance_usd,?) WHERE id=? AND lease_token=?`).bind(balance,row.id,claim).run();
+   // A template approval lookup can outlast the hold. Recheck at the last write before sending.
+   const attempt=await db.prepare(`UPDATE shipping_payment_notifications SET attempts=attempts+1,
+    first_attempt_at=COALESCE(first_attempt_at,CURRENT_TIMESTAMP),balance_usd=COALESCE(balance_usd,?)
+    WHERE id=? AND lease_token=? AND ${expiredHold}=0`).bind(balance,row.id,claim,row.invoice_id,row.account_id).run();
+   if(!attempt.meta?.changes){await settle(db,row.id,claim,'suppressed','invoice_hold_expired');result.suppressed++;continue;}
    const email=target.channel==='email';
    const endpoint=email?'https://api.resend.com/emails':`${env.WHATSAPP_TRANSPORT==='kapso'?'https://api.kapso.ai/meta/whatsapp':'https://graph.facebook.com'}/${env.WHATSAPP_GRAPH_API_VERSION}/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`;
    const headers:Record<string,string>={'Content-Type':'application/json'};

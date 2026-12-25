@@ -442,7 +442,8 @@ export function mountLogisticsMap(el,data,opts){
   const fr=ks.sort((a,b)=>(a==='bali'?-1:b==='bali'?1:0)),name=k=>ORIGIN[k]||(LANES.find(l=>orig(l)===k)||{}).from||k;
   const cols='style="--n:'+fr.length+'"';
   return'<div class="lm-gr" '+cols+'><div class="lm-gr-r lm-gr-hd"><span></span>'+fr.map(f=>'<span class="lm-caps">From '+esc(name(f))+'</span>').join('')+'</div>'+
-  ds.map(d=>{const duty=(d.ls.find(l=>l.duty)||{}).duty;
+  // An origin-specific duty belongs on its lane card, never under the whole destination.
+  ds.map(d=>{const duty=d.ls.every(l=>l.duty===d.ls[0].duty)?d.ls[0].duty:null;
    return'<div class="lm-gr-r"><div class="lm-gr-to"><p class="lm-caps">'+(d.b==='bali-shop'?'Into':'To')+'</p><h3>'+esc(d.to)+'</h3>'+(duty?'<small>'+esc(duty)+'</small>':'')+'</div>'+
    fr.map(f=>{const l=d.ls.find(x=>orig(x)===f);
     if(!l)return'<div class="lm-gc lm-gc-no"><i class="lm-caps">From '+esc(name(f))+'</i><span>No route yet</span></div>';

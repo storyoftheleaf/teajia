@@ -4,7 +4,7 @@ import React from 'react';
 // instrument tiles, identity cards, pills) was an earlier panel's kit and was
 // removed once nothing rendered it.
 
-const DAY_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
+const DAY_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'] as const;
 
 export function daysWord(n: number): string {
   return DAY_WORDS[n] ?? String(n);

@@ -5,6 +5,7 @@
 // lost, and a guest never sees who else came, an address or a tea's source.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
+import { thanksGuestErasureStatements } from '../src/tableThanksGuests';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 import { jpegFixture } from './helpers/jpegFixture';
 
@@ -49,8 +50,8 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); db.close(); });
 
-async function call(path: string, init: { who?: string; method?: string; body?: unknown } = {}) {
-  const headers = new Headers({ 'CF-Connecting-IP': '203.0.113.9' });
+async function call(path: string, init: { who?: string; method?: string; body?: unknown; headers?: Record<string, string> } = {}) {
+  const headers = new Headers({ 'CF-Connecting-IP': '203.0.113.9', ...init.headers });
   if (init.who) headers.set('Authorization', `Bearer ${await signedToken(SECRET, { sub: init.who, email: `${init.who}@host.test`, active_account_id: `${init.who}-home`, role: 'user' })}`);
   const form = init.body instanceof FormData;
   if (init.body !== undefined && !form) headers.set('Content-Type', 'application/json');
@@ -183,7 +184,7 @@ describe('the host’s yes, and the link', () => {
     expect(page.body.teas).toHaveLength(3);
     // The tea a guest brought keeps the name the host gave it; the guest list never shows.
     const shown = JSON.stringify({ ...page.body, teas: page.body.teas.slice(0, 2) });
-    expect(shown).not.toMatch(/Mei|Ketut|811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
+    expect(shown).not.toMatch(/Mei|Ketut|62 ?811|Secret|maps\.test|vendor|supplier|short_code|cost/i);
 
     expect((await open(false)).body).toMatchObject({ open: false, link: null });
     expect((await call(path)).status).toBe(404);
@@ -195,14 +196,14 @@ describe('the host’s yes, and the link', () => {
 
   it('shows a tea a pourer brought without their price or number', async () => {
     db.sqlite.prepare(`INSERT INTO gathering_pourers (id, event_id, event_account_id, token, invited_by_user_id, invited_name, status, whatsapp)
-      VALUES ('p', 't', 'cy-home', 'token-p', 'cy', 'Dewi', 'yes', '+62899000111')`).run();
+      VALUES ('p', 't', 'cy-home', 'token-p', 'cy', 'Dewi Lestari', 'yes', '+62899000111')`).run();
     db.sqlite.prepare(`INSERT INTO gathering_pourer_teas (id, pourer_id, event_id, name, offered, price_amount, price_currency, price_grams)
       VALUES ('pt', 'p', 't', 'Dewi’s white', 1, 90, 'USD', 50)`).run();
     await save(said);
     const link = (await open(true)).body.link;
     const { body } = await read(await call(`/api/thanks/${code(link)}`));
     expect(body.teas.at(-1)).toMatchObject({ name: 'Dewi’s white', by: 'Dewi' });
-    expect(JSON.stringify(body)).not.toMatch(/62899|"ask"|"price"/);
+    expect(JSON.stringify(body)).not.toMatch(/Lestari|62899|"ask"|"price"/);
   });
 
   it('shows the host’s photographs only while the link is open, and a removed one is gone', async () => {
@@ -225,5 +226,141 @@ describe('the host’s yes, and the link', () => {
     expect((await call(photo.src, { who: 'cy', method: 'DELETE' })).status).toBe(200);
     expect((await call(shown.src)).status).toBe(404);
     expect(bucket.size).toBe(0);
+  });
+});
+
+describe('what a guest does on the page', () => {
+  let code = '';
+  beforeEach(async () => {
+    await save(said);
+    code = (await open(true)).body.link.split('/').pop();
+  });
+  /** One guest on their own phone: the id it is given is the id it sends. */
+  function phone(who?: string) {
+    let held = '';
+    return async (path: string, method = 'GET', body?: unknown) => {
+      const answer = await read(await call(`/api/thanks/${code}${path}`, { who, method, body, headers: held ? { 'X-Teajia-Thanks-Guest': held } : {} }));
+      if (answer.body.guest) held = answer.body.guest;
+      return answer;
+    };
+  }
+  const picture = () => {
+    const form = new FormData();
+    form.set('image', new File([jpegFixture(1200, 900)], 'mine.jpg', { type: 'image/jpeg' }));
+    return form;
+  };
+  const host = async () => (await read(await call(T, { who: 'cy' }))).body;
+
+  it('says they would come again with a name and a number, and only the host reads it', async () => {
+    const lin = phone();
+    expect((await lin('/me')).body).toEqual({ guest: null, name: null, come_again: false, kept: false, photos: [] });
+    expect((await lin('/me', 'PUT', { name: 'Lin Tan', come_again: true })).body.code).toBe('table_thanks_reach');
+    expect((await lin('/me', 'PUT', { name: 'Lin Tan', phone: '+62 811 555 666', come_again: true })).body).toMatchObject({ come_again: true, name: 'Lin Tan' });
+    expect((await host()).come_again).toEqual([{ name: 'Lin Tan', phone: '+62811555666' }]);
+    expect(JSON.stringify((await phone()('')).body)).not.toMatch(/Lin|555 ?666/);
+    expect((await phone()('/me')).body.guest).toBeNull();
+    await lin('/me', 'PUT', { come_again: false });
+    expect((await host()).come_again).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('keeps a guest’s photograph to themselves until the host shows it', async () => {
+    const lin = phone();
+    expect((await lin('/photos', 'POST', picture())).status).toBe(400);
+    await lin('/me', 'PUT', { name: 'Lin Tan' });
+    const added = await lin('/photos?may_post=1', 'POST', picture());
+    expect(added.status, JSON.stringify(added.body)).toBe(201);
+    const [mine] = added.body.photos;
+    expect((await call(mine.src)).status).toBe(200);
+    expect((await call(mine.src.split('?')[0])).status).toBe(404);
+    expect((await phone()('')).body.photos).toEqual([]);
+    expect((await host()).offered).toMatchObject([{ id: mine.id, by: 'Lin', shown: false, may_post: true }]);
+
+    expect((await call(`${T}/photos/${mine.id}`, { who: 'bo', method: 'PUT', body: { shown: true } })).status).toBe(404);
+    expect((await call(`${T}/photos/${mine.id}`, { who: 'cy', method: 'PUT', body: { shown: true } })).status).toBe(200);
+    expect((await phone()('')).body.photos).toMatchObject([{ id: mine.id, by: 'Lin' }]);
+    // Nobody else takes it down; its own guest does, bytes and all.
+    expect((await phone()(`/photos/${mine.id}`, 'DELETE')).status).toBe(404);
+    expect((await lin(`/photos/${mine.id}`, 'DELETE')).body.photos).toEqual([]);
+    expect(bucket.size).toBe(0);
+  });
+
+  it('keeps the table in the account they make, and lists it with their tables while the link is open', async () => {
+    const lin = phone();
+    expect((await lin('/me', 'PUT', { keep: true })).status).toBe(401);
+    const started = (await lin('/me', 'PUT', { name: 'Lin Tan' })).body.guest;
+    const kept = await read(await call(`/api/thanks/${code}/me`, { who: 'bo', method: 'PUT', body: { keep: true }, headers: { 'X-Teajia-Thanks-Guest': started } }));
+    expect(kept.body).toMatchObject({ guest: started, name: 'Lin Tan', kept: true });
+    // The id left on the phone no longer opens what is now an account's.
+    expect((await lin('/me')).body.guest).toBeNull();
+    const seats = async () => (await read(await call('/api/me/seats', { who: 'bo' }))).body;
+    expect((await seats()).past).toMatchObject([{ title: 'A quiet table', thanks: code }]);
+    await open(false);
+    expect((await seats()).past).toEqual([]);
+  });
+
+  it('puts the evening on the Tea table by the host’s own tap, and closes it again', async () => {
+    const add = async (form: FormData) => (await read(await call(`${T}/photos`, { who: 'cy', method: 'POST', body: form }))).body;
+    const post = async (body: unknown, who = 'cy') => read(await call(`${T}/post`, { who, method: 'PUT', body }));
+    const table = async () => (await read(await call('/api/tea-table'))).body.items as any[];
+    const recap = async () => read(await call('/api/public/sit-recaps/slug-t'));
+    const lin = phone();
+    await lin('/me', 'PUT', { name: 'Lin Tan' });
+    const kept = (await lin('/photos', 'POST', picture())).body.photos[0].id;
+    const both = (await lin('/photos?may_post=1', 'POST', picture())).body.photos;
+    const agreed = both.find((photo: any) => photo.id !== kept).id;
+    for (const id of [kept, agreed]) await call(`${T}/photos/${id}`, { who: 'cy', method: 'PUT', body: { shown: true } });
+    const own = (await add(picture())).page.photos.find((photo: any) => !photo.by).id;
+
+    // Only a host Adrian lists publicly, and only their own table.
+    expect((await host()).post).toBeUndefined();
+    expect((await post({ on: true, photos: [own] })).body.code).toBe('table_post_reach');
+    db.sqlite.prepare(`UPDATE users SET host_reach = 'listed' WHERE id IN ('cy', 'bo')`).run();
+    expect((await post({ on: true, photos: [own] }, 'bo')).status).toBe(404);
+    expect((await host()).post).toEqual({ on: false, slug: 'slug-t', photos: [{ id: own, chosen: false }, { id: agreed, chosen: false }], no_photographs: [] });
+    expect((await post({ on: true, photos: [] })).body.code).toBe('table_post_photos');
+    // A guest who did not say the site may show it is never public, whatever the host sends.
+    expect((await post({ on: true, photos: [own, kept] })).body.code).toBe('table_post_photos');
+    expect(await table()).toEqual([]);
+    expect((await recap()).status).toBe(404);
+
+    expect((await post({ on: true, photos: [own, agreed] })).body.post).toMatchObject({ on: true, photos: [{ id: own, chosen: true }, { id: agreed, chosen: true }] });
+    expect(await table()).toMatchObject([{ kind: 'recap', slug: 'slug-t', host: 'cy', writing: said.words }]);
+    const shown = await recap();
+    expect(shown.body.recap.table.map((photo: any) => photo.by?.name ?? null)).toEqual([null, 'Lin']);
+    expect(JSON.stringify([shown.body, await table()])).not.toMatch(/Secret|Tan|Mei|62 ?811/);
+    const src = shown.body.recap.table[1].src;
+    expect((await call(src)).status).toBe(200);
+    expect((await call(src.replace(agreed, kept))).status).toBe(404);
+    // Still a table by its link: no list of tables carries it.
+    expect(db.sqlite.prepare(`SELECT public_visibility v, network_discovery n FROM events WHERE id = 't'`).get()).toEqual({ v: 'unlisted', n: 0 });
+
+    // Correcting the words from the table's page leaves the evening where it is.
+    const corrected = await call('/api/me/tables/t/recap', { who: 'cy', method: 'PUT', body: { words: 'Two oolongs and rain.', publish: false } });
+    expect(corrected.status).toBe(200);
+    expect(await table()).toMatchObject([{ slug: 'slug-t', writing: 'Two oolongs and rain.' }]);
+
+    // The guest takes theirs back, then the host takes the evening off.
+    await lin(`/photos/${agreed}`, 'DELETE');
+    expect((await call(src)).status).toBe(404);
+    const ownSrc = shown.body.recap.table[0].src;
+    expect((await post({ on: false })).body.post).toMatchObject({ on: false, photos: [{ id: own, chosen: false }] });
+    expect((await call(ownSrc)).status).toBe(404);
+    expect((await recap()).status).toBe(404);
+    expect(await table()).toEqual([]);
+
+    // What Teajia's owner took off stays off.
+    db.sqlite.prepare(`UPDATE events SET tea_table_hidden_at = datetime('now') WHERE id = 't'`).run();
+    expect((await post({ on: true, photos: [own] })).body.code).toBe('table_post_hidden');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('goes when the guest’s account is erased, their photograph queued with it', async () => {
+    const bo = phone('bo');
+    await bo('/me', 'PUT', { name: 'Bo', keep: true });
+    await bo('/photos', 'POST', picture());
+    await db.batch(thanksGuestErasureStatements(db as never, 'bo') as never);
+    const left = (table: string) => (db.sqlite.prepare(`SELECT COUNT(*) n FROM ${table}`).get() as { n: number }).n;
+    expect([left('table_thanks_guests'), left('table_photos'), left('private_kept_photo_cleanup')]).toEqual([0, 0, 1]);
   });
 });

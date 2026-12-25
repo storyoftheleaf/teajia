@@ -16,6 +16,10 @@ describe('the customer sees the order they are being asked to pay', () => {
   });
   it('distinguishes an unpaid cancellation from a refund still due or completed', () => {
     expect(refundProgress({ status: 'Void' })).toBe('Cancelled');
+    const closed = { stage: 'closed' };
+    expect(refundProgress({ status: 'Void' }, closed)).toBeNull();
+    expect(refundProgress({ status: 'Void', refund_required: true }, closed)).toBe('Cancelled · refund due');
+    expect(refundProgress({ status: 'Void', refunded_usd: 20 }, closed)).toBe('Cancelled · refunded');
     expect(refundProgress({ status: 'Void', refund_required: true, refunded_usd: 5 })).toBe('Cancelled · refund in progress');
     expect(refundProgress({ status: 'Void', refunded_usd: 20 })).toBe('Cancelled · refunded');
   });

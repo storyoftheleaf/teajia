@@ -5,17 +5,22 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { GuestBookReview } from '../../admin/components/GuestBookReview';
 import { Button } from '../shared/Button';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { SeatCup } from '../teaSpace/drawings';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import { HostTableRecap, hostedTableRecapKey } from './HostTableRecap';
+import { HostTableThanks, useHostThanks } from './HostTableThanks';
+import { hostThanksKey } from '../../lib/tableThanks';
 import { sessionMoment } from '../../../shared/sessionEnd';
-import { hostSmallText, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
+import { hostHead, tableQuiet, hostTableQueryKey, thanksSends, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
-export function HostTableAfter(props: HostTablePartProps) {
+/** Which pieces of the after part to draw; the looks place them one by one, the whole part draws them all. */
+export type AfterPiece = 'came' | 'words' | 'photos' | 'thanks' | 'book';
+export function HostTableAfter(props: HostTablePartProps & { only?: ReadonlyArray<AfterPiece> }) {
+  const show = (piece: AfterPiece) => !props.only || props.only.includes(piece);
   const { detail } = props;
   const begun = tableHasBegun(detail.table.event_date);
   // Who came is marked once the table has ended, by the same end the worker
@@ -24,14 +29,18 @@ export function HostTableAfter(props: HostTablePartProps) {
     event_date: detail.table.event_date, event_end_date: detail.table.event_end_date,
     timezone: detail.table.timezone, lifecycle_status: detail.table.lifecycle_status,
   }) === 'after';
+  const finished = ['completed', 'archived'].includes(detail.table.lifecycle_status);
   return (
     <section aria-labelledby="host-part-after" data-host-part="after" className="space-y-5">
-      <h2 id="host-part-after" className={TYPOGRAPHY_CLASSES.h2}>After</h2>
-      {ended ? <WhoCame {...props} /> : <p className={hostText}>When the table has ended, mark who came here.</p>}
-      {ended && <HostTableRecap tableId={props.tableId} />}
-      {anyoneHostsOpen() && ['completed', 'archived'].includes(detail.table.lifecycle_status) &&
+      <h2 id="host-part-after" className={hostHead}>After</h2>
+      {ended && show('came') && <WhoCame {...props} />}
+      {ended && show('words') && <HostTableRecap tableId={props.tableId} />}
+      {ended && finished && (show('photos') || show('thanks')) && (
+        <HostTableThanks tableId={props.tableId} show={!props.only ? 'all' : show('photos') && show('thanks') ? 'all' : show('photos') ? 'photos' : 'send'} />
+      )}
+      {anyoneHostsOpen() && finished && show('book') &&
         <GuestBookReview eventId={props.tableId} reviewer="host" />}
-      {begun && <GuestBookPrivate {...props} />}
+      {begun && show('book') && <GuestBookPrivate {...props} />}
     </section>
   );
 }
@@ -45,9 +54,12 @@ export function HostTableAfter(props: HostTablePartProps) {
  */
 function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
+  // Kept here, since the list below starts afresh from each saved answer.
+  const [justSaved, setJustSaved] = useState(false);
   return (
     <div className="space-y-5">
       {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming}
+        justSaved={justSaved} onSaved={() => setJustSaved(true)}
         finished={['completed', 'archived'].includes(detail.table.lifecycle_status)} />}
       <AddWhoCame tableId={tableId} first={coming.length === 0} />
     </div>
@@ -74,16 +86,15 @@ function AddWhoCame({ tableId, first }: { tableId: string; first: boolean }) {
   });
   return (
     <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (name.trim()) add.mutate(); }} data-host-add-who-came>
-      <p className={hostText}>{first ? 'Who came? Add each guest, and send them their thank-you with the teas you poured.' : 'Someone came without a seat? Add them.'}</p>
-      <label className="block">
-        <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Name</span>
-        <input type="text" className="btn-field mt-1 block min-h-tap w-full min-w-0" value={name} maxLength={80} autoComplete="off" onChange={event => setName(event.target.value)} />
-      </label>
-      <PhoneNumberInput label="WhatsApp (to send their thank-you)" value={phone} onChange={setPhone} />
-      {add.isError && <p className={hostSmallText} role="alert">{add.error.message}</p>}
-      <div className="flex justify-end">
-        <Button type="submit" className="tap-target" disabled={add.isPending || !name.trim()}>{add.isPending ? 'Adding…' : 'Add who came'}</Button>
-      </div>
+      <input type="text" className="htp-write htp-write-lead" value={name} maxLength={80} autoComplete="off" aria-label="Name"
+        placeholder={first ? 'A guest’s name' : 'Someone else came'} onChange={event => setName(event.target.value)} />
+      {name.trim() && <PhoneNumberInput label="Their WhatsApp, for the thank-you" value={phone} onChange={setPhone} />}
+      {add.isError && <p className={tableQuiet} role="alert">{add.error.message}</p>}
+      {name.trim() && (
+        <div className="flex justify-end">
+          <Button type="submit" className="tap-target" disabled={add.isPending}>{add.isPending ? 'Adding…' : 'Add'}</Button>
+        </div>
+      )}
     </form>
   );
 }
@@ -93,13 +104,17 @@ export function startingWhoCame(guests: ReadonlyArray<Pick<HostedTableGuest, 'id
   return new Set(guests.filter(guest => guest.attended !== 0).map(guest => guest.id));
 }
 
-function MarkWhoCame({ tableId, title, guests, finished }: {
+function MarkWhoCame({ tableId, title, guests, finished, justSaved, onSaved }: {
   tableId: string; title: string; guests: HostedTableGuest[];
   /** Who came has been saved once, which is what finishes the table. */
   finished: boolean;
+  justSaved: boolean;
+  onSaved: () => void;
 }) {
   const queryClient = useQueryClient();
   const [chosen, setChosen] = useState(() => startingWhoCame(guests));
+  // While the one link for the whole table is open, that is the thank-you each guest gets.
+  const tableLink = useHostThanks(tableId, finished).data?.link ?? '';
   // A guest the host added arrives already marked as having come. That is not
   // the table saved: until Save has finished the table there is a Save to
   // press, and no thank-you link to make (the worker gives none before then).
@@ -109,10 +124,14 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
     mutationFn: () => api.tables.markWhoCame(tableId, [...chosen]),
     retry: false,
     // Saving who came finishes the table, which is what opens the recap box below: read it again too.
-    onSuccess: () => Promise.all([
-      queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
-      queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
-    ]),
+    onSuccess: () => {
+      onSaved();
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
+        queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
+        queryClient.invalidateQueries({ queryKey: hostThanksKey(tableId) }),
+      ]);
+    },
   });
   const toggle = (id: string) => setChosen(current => {
     const next = new Set(current);
@@ -121,33 +140,36 @@ function MarkWhoCame({ tableId, title, guests, finished }: {
   });
   return (
     <form className="space-y-3" onSubmit={event => { event.preventDefault(); save.mutate(); }} data-host-who-came>
-      <fieldset className="space-y-1">
-        <legend className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Who came</legend>
+      <fieldset>
+        <legend className="sr-only">Who came</legend>
         {guests.map(guest => (
-          <div key={guest.id} className="flex flex-wrap items-center justify-between gap-2">
-            <label className={`${hostText} flex min-h-tap items-center gap-2`}>
-              <input type="checkbox" className="accent-tea-gold" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
-              {guest.full_name}
+          <div key={guest.id} className="htp-row flex flex-wrap items-center justify-between gap-x-3">
+            <label className="htp-came">
+              <input type="checkbox" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
+              <SeatCup className={chosen.has(guest.id) ? 'htc-cup-taken' : 'htc-cup-free'} />
+              <span className="htp-name">{guest.full_name}</span>
             </label>
-            {finished && guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} title={title} guest={guest} />}
+            {finished && guest.attended === 1 && chosen.has(guest.id) && <ThanksRow key={tableLink} tableId={tableId} title={title} guest={guest} tableLink={tableLink} />}
           </div>
         ))}
       </fieldset>
-      {save.isError && <p className={hostSmallText} role="alert">{save.error.message}</p>}
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        {saved && !changed && !save.isPending && <p className={`${hostSmallText} mr-auto`} role="status">Saved.</p>}
-        <Button type="submit" className="tap-target" disabled={save.isPending || (saved && !changed)}>
-          {save.isPending ? 'Saving…' : 'Save who came'}
-        </Button>
-      </div>
+      {save.isError && <p className={tableQuiet} role="alert">{save.error.message}</p>}
+      {justSaved && saved && !changed && <p className={tableQuiet} role="status">Saved.</p>}
+      {!(saved && !changed) && (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button type="submit" className="tap-target" disabled={save.isPending}>
+            {save.isPending ? 'Saving…' : 'Save who came'}
+          </Button>
+        </div>
+      )}
     </form>
   );
 }
 
-function ThanksRow({ tableId, title, guest }: { tableId: string; title: string; guest: HostedTableGuest }) {
+function ThanksRow({ tableId, title, guest, tableLink }: { tableId: string; title: string; guest: HostedTableGuest; tableLink: string }) {
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
-  const [link, setLink] = useState('');
+  const [link, setLink] = useState(tableLink);
   async function issue(): Promise<string | null> {
     if (link) return link;
     setBusy(true);
@@ -169,27 +191,27 @@ function ThanksRow({ tableId, title, guest }: { tableId: string; title: string; 
     if (!href) return;
     try {
       await navigator.clipboard.writeText(href);
-      setFeedback(`Copied. Send it only to ${guest.full_name}.`);
+      setFeedback(tableLink ? 'Copied.' : `Copied. Send it only to ${guest.full_name}.`);
     } catch {
       setFeedback('Could not copy the link. Try again.');
     }
   }
   const sends = link ? thanksSends(guest, title, link) : null;
   return (
-    <div className="flex flex-wrap items-center gap-2" data-host-came={guest.id}>
+    <div className="flex flex-wrap items-center" data-host-came={guest.id}>
       {sends ? (
         sends.whatsapp
-          ? <a className="btn-secondary btn-sm tap-target" href={sends.whatsapp} target="_blank" rel="noreferrer"
-            aria-label={`Send ${guest.full_name} their thank-you in WhatsApp`}>Send in WhatsApp</a>
-          : <a className="btn-secondary btn-sm tap-target" href={sends.email}
-            aria-label={`Send ${guest.full_name} their thank-you by email`}>Send by email</a>
+          ? <a className="btn-quiet btn-sm tap-target" href={sends.whatsapp} target="_blank" rel="noreferrer"
+            aria-label={`Send ${guest.full_name} their thank-you in WhatsApp`}>WhatsApp</a>
+          : <a className="btn-quiet btn-sm tap-target" href={sends.email}
+            aria-label={`Send ${guest.full_name} their thank-you by email`}>Email</a>
       ) : (
-        <Button type="button" size="sm" variant="secondary" className="tap-target" disabled={busy} onClick={() => void issue()}
-          aria-label={`Send their thank-you to ${guest.full_name}`}>Send their thank-you</Button>
+        <Button type="button" size="sm" variant="quiet" className="tap-target" disabled={busy} onClick={() => void issue()}
+          aria-label={`Send their thank-you to ${guest.full_name}`}>Thank-you</Button>
       )}
       <Button type="button" size="sm" variant="quiet" className="tap-target" disabled={busy} onClick={() => void copy()}
-        aria-label={`Copy their thank-you link for ${guest.full_name}`}>Copy their thank-you link</Button>
-      {feedback && <p className={`${hostSmallText} w-full`} role="status">{feedback}</p>}
+        aria-label={`Copy their thank-you link for ${guest.full_name}`}>Copy</Button>
+      {feedback && <p className={`${tableQuiet} w-full`} role="status">{feedback}</p>}
     </div>
   );
 }

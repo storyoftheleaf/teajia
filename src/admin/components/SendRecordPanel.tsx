@@ -25,8 +25,8 @@ import type { SendRecord } from '../types';
  * what the person did in the shop's italic.
  */
 export const SendRecordPanel: React.FC<{
-  kind: 'invoice' | 'collection'; id: string; className?: string; plain?: boolean; shippingQuoteRevision?: number;
-}> = ({ kind, id, className = '', plain, shippingQuoteRevision }) => {
+  kind: 'invoice' | 'collection'; id: string; className?: string; plain?: boolean; shippingQuoteRevision?: number; hideMoney?: boolean;
+}> = ({ kind, id, className = '', plain, shippingQuoteRevision, hideMoney }) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['send-record', kind, id, ...(shippingQuoteRevision === undefined ? [] : [shippingQuoteRevision])],
     queryFn: () => sendsApi.get(kind, id),
@@ -35,7 +35,7 @@ export const SendRecordPanel: React.FC<{
   if (isLoading) return <p className={`${NOTE} text-ui-13 ${className}`}>Reading what happened to it…</p>;
   // Anything but a record (an error page, an empty answer) reads as unreadable, never as a crash of the screen around it.
   if (isError || !data || !Array.isArray(data.teas) || !data.opens) return <p className={`${NOTE} text-ui-13 ${className}`}>What happened to it could not be read just now.</p>;
-  return <SendRecordBody record={data} className={className} plain={plain} />;
+  return <SendRecordBody record={data} className={className} plain={plain} hideMoney={hideMoney} />;
 };
 
 function when(value: string | null | undefined): string {
@@ -65,8 +65,8 @@ export function openedWords(record: Pick<SendRecord, 'opens'>): string {
   return `Opened ${times}${by}${span}.`;
 }
 
-export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; plain?: boolean }> = ({ record, className = '', plain }) => {
-  const money = record.money;
+export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; plain?: boolean; hideMoney?: boolean }> = ({ record, className = '', plain, hideMoney }) => {
+  const money = hideMoney ? null : record.money;
   const above = record.teas.length > 0 || Boolean(money);
   return (
     <section aria-label="What happened to it" data-testid="send-record" className={`${plain ? '' : 'rounded-md border border-tea-border bg-tea-bg px-4 pb-4 md:px-5 md:pb-5'} ${className}`}>
@@ -95,6 +95,9 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
                       </span>
                     ))}
                   </span>
+                )}
+                {tea.said && (
+                  <p className="basis-full whitespace-pre-line break-words pt-1 font-body text-ui-15 italic leading-relaxed text-tea-text" data-testid="send-tea-said">“{tea.said}”</p>
                 )}
               </li>
             );
@@ -134,6 +137,9 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
           <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">
             You previewed it {record.opens.by_you === 1 ? 'once' : `${record.opens.by_you} times`}.
           </p>
+        )}
+        {record.received_at && (
+          <p className="font-body text-ui-13 italic leading-relaxed text-tea-text">They said it arrived, {when(record.received_at)}.</p>
         )}
         {record.kept_by.length > 0 && (
           <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">

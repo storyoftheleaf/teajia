@@ -4,22 +4,29 @@ from: Bali
 to: European Union
 a: bali-shop
 b: eu
-status: possible
-tea: yes
+status: unknown
+tea: hard
 teaware: maybe
-carrier:
+carrier: Check Pos Ekspor to Germany
 all_in:
-days: 7 to 14 days by EMS; 3 to 5 working days by courier
+days:
 cost:
-duty: €3 per kind of tea in a parcel up to €150 (since 1 Jul 2026, until Jul 2028), plus VAT of the buyer's country
-paperwork: Declared as tea, product of China. VAT either charged at checkout under an IOSS number (through an intermediary) or paid by the buyer at the door with a carrier fee. Italy and France add about €2 a parcel
+duty: Ask for the German VAT, duty and carrier fees for the actual order.
+paperwork: Check Chinese tea import controls and the CHED-D filing with the EU entry post.
 min_order:
-way: post | Pos Indonesia EMS | Ask at the counter | 7 to 14 days | One order a parcel | Buyer pays VAT and a post office fee at the door unless IOSS | https://www.posindonesia.co.id | 16 Dec 2026, no rate found
-way: courier | DHL or FedEx | Quote on their site | 3 to 5 working days | 0.5 kg | Duties paid option avoids a bill at the door
-way: forwarder | Parcel consolidator from Bali | Quoted | | About 1 kg | An extra hand-off
-next: Is one IOSS intermediary worth it, or let EU buyers pay VAT at the door at first?
+way: post | Pos Ekspor | | | | Confirm the minimum weight and acceptance of commercial tea to Germany. | https://booking.posindonesia.co.id/posint | 24 Dec 2026, row 52
+way: post | Pos Indonesia EMS | | | | The service list leaves EMS blank for Germany. | https://booking.posindonesia.co.id/posint | 24 Dec 2026, row 52
+way: courier | DHL or FedEx | | | | Confirm that the courier can clear this tea before comparing prices. | https://local.fedex.com/id-id/denpasar/dpsa | 24 Dec 2026, Denpasar station
+way: forwarder | Parcel consolidator from Bali | | | | Check small parcel handling and food clearance. | | 24 Dec 2026, no service confirmed
+next: Which carrier can clear this 500 g sale and who handles the EU entry filing?
 ---
 
-The EU treats each kind of tea in the parcel as one line for the €3 duty: three teas in one parcel is €9. Fewer kinds per parcel, or one sampler under one line, keeps it down (check how a sampler is classed).
+**Germany trial · 24 Dec 2026**
 
-Sources (16 Dec 2026): [European Commission on the €3 duty](https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en). See also ../countries.md.
+The postal check covers Germany only. [Pos Indonesia](https://booking.posindonesia.co.id/posint) lists Pos Ekspor. Confirm the carrier accepts a 500 g packed sale and can route the parcel through an eligible entry point.
+
+[EU controls on Chinese tea](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R1206) cover tea under code 0902 for pesticide residues. Have the importer confirm [CHED-D notification through TRACES](https://food.ec.europa.eu/horizontal-topics/traces/modules_en) and the labelling and packaging requirements for the destination.
+
+**Quotes to ask for**
+
+Get the full cost for the actual postcode and weight, including what the buyer would pay on arrival. Check the forms before any trial. Do not apply a German quote across the EU.

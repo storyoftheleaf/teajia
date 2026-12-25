@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { compressImage } from '../../lib/imageCompressor';
 import { useToast } from './Toast';
+import { PageTop } from '../../components/shared/PageTop';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { Venue, VenueSpace } from '../../types/events';
 import { usePhotoEditor } from '../../components/shared/usePhotoEditor';
@@ -42,7 +43,7 @@ const PhotoStrip: React.FC<PhotoStripProps> = ({ photos, onAdd, onRemove, upload
     const pickedFile = e.target.files?.[0];
     if (!pickedFile) return;
     e.target.value = '';
-    const file = await editPhoto(pickedFile, { title: 'Venue photo', freeShape: true });
+    const file = await editPhoto(pickedFile, { title: 'Photo of the place', freeShape: true });
     if (!file) return;
     await onAdd(file);
     e.target.value = '';
@@ -51,7 +52,7 @@ const PhotoStrip: React.FC<PhotoStripProps> = ({ photos, onAdd, onRemove, upload
     <div className="flex gap-2 flex-wrap">
       {photos.map((url) => (
         <div key={url} className="relative w-24 h-24 rounded-md overflow-hidden border border-tea-border flex-shrink-0">
-          <img src={url} alt="Venue photo" className="w-full h-full object-cover" loading="lazy" />
+          <img src={url} alt="Photo of the place" className="w-full h-full object-cover" loading="lazy" />
           <button
             type="button"
             onClick={() => onRemove(url)}
@@ -260,7 +261,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
         instagram: instagram.trim() || null,
         photos,
       });
-      showToast('Venue updated', 'success');
+      showToast('Place saved', 'success');
       setEditing(false);
       onRefresh();
     } catch (err: any) {
@@ -275,7 +276,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
     setDeleting(true);
     try {
       await api.venues.delete(venue.id);
-      showToast('Venue deleted', 'success');
+      showToast('Place deleted', 'success');
       onRefresh();
     } catch (err: any) {
       showToast(err.message || 'Failed to delete', 'error');
@@ -339,7 +340,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
               </button>
               <button
                 onClick={handleToggleExpand}
-                aria-label={expanded ? 'Collapse venue' : 'Expand venue'}
+                aria-label={expanded ? 'Collapse place' : 'Expand place'}
                 aria-expanded={expanded}
                 className="tap-target text-tea-text-sec hover:text-tea-text p-1 transition-colors"
               >
@@ -357,7 +358,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
           {editing && (
             <div className="p-4 space-y-4 border-b border-tea-border bg-tea-bg/30">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Field label="Venue Name *">
+                <Field label="Name *">
                   <input type="text" value={name} onChange={e => setName(e.target.value)} className={inputClass} />
                 </Field>
                 <Field label="Area Hint">
@@ -382,7 +383,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
                 </Field>
               </div>
               <div>
-                <label className="label-caps text-tea-text-sec block mb-1">Venue photos</label>
+                <label className="label-caps text-tea-text-sec block mb-1">Photos</label>
                 <p className="text-ui-10 text-tea-text-dim mb-2">First photo is the hero. Add more to show the vibe from past events.</p>
                 <PhotoStrip photos={photos} onAdd={handleUpload} onRemove={handleRemovePhoto} uploading={uploading} />
               </div>
@@ -527,7 +528,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
 
       <ConfirmDialog
         isOpen={confirmDeleteVenue}
-        title="Delete venue"
+        title="Delete place"
         message={`Delete "${venue.name}"? This will also remove all its spaces.`}
         confirmText="Delete"
         cancelText="Cancel"
@@ -577,7 +578,7 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
         map_link: mapLink.trim() || null,
         area_hint: areaHint.trim() || null,
       });
-      showToast('Venue created', 'success');
+      showToast('Place added', 'success');
       onSaved();
     } catch (err: any) {
       showToast(err.message || 'Failed to create', 'error');
@@ -588,9 +589,9 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
 
   return (
     <div className="border border-tea-border rounded-md p-4 space-y-4">
-      <p className="label-caps text-tea-text-sec">New venue</p>
+      <p className="label-caps text-tea-text-sec">New place</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Venue Name *">
+        <Field label="Name *">
           <input type="text" value={name} onChange={e => setName(e.target.value)} className={inputClass} placeholder="Studio Flat" autoFocus />
         </Field>
         <Field label="Area Hint">
@@ -609,7 +610,7 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
         </button>
         <button type="button" onClick={handleSave} disabled={saving} className="btn-primary">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-          Create venue
+          Add place
         </button>
       </div>
     </div>
@@ -618,7 +619,8 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
 
 // ─── VenueManager (main export) ───────────────────────────────────────────────
 
-export const VenueManager: React.FC = () => {
+/** Places, reached from the top of Sessions. `embedded` leaves out the page's top, inside a panel that has its own title. */
+export const VenueManager: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [venues, setVenues] = useState<Venue[]>([]);
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
@@ -636,23 +638,18 @@ export const VenueManager: React.FC = () => {
 
   useEffect(() => { load(); }, []);
 
+  const addPlace = (
+    <button type="button" onClick={() => setAdding(true)} className="btn-secondary tap-target">
+      <Plus size={14} aria-hidden="true" />
+      Add place
+    </button>
+  );
+
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 pb-nav-gap space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="h2">Venues</h1>
-          <p className="text-xs text-tea-text-sec mt-0.5">Tea houses and spaces available for events</p>
-        </div>
-        {!adding && (
-          <button
-            onClick={() => setAdding(true)}
-            className="btn-secondary"
-          >
-            <Plus size={14} />
-            Add venue
-          </button>
-        )}
-      </div>
+    <div className="page-column pb-nav-gap space-y-6">
+      {embedded
+        ? !adding && <div className="flex justify-end pt-6">{addPlace}</div>
+        : <PageTop room title="Places" back={{ fallback: '/admin/events' }} line="Where tables are held" aside={!adding && addPlace} />}
 
       {adding && (
         <NewVenueForm onSaved={() => { setAdding(false); load(); }} onCancel={() => setAdding(false)} />
@@ -665,8 +662,8 @@ export const VenueManager: React.FC = () => {
       ) : venues.length === 0 && !adding ? (
         <div className="text-center py-16 space-y-2">
           <MapPin size={28} className="text-tea-text-dim mx-auto" />
-          <p className="text-sm text-tea-text-sec">No venues yet</p>
-          <p className="text-xs text-tea-text-dim">Add a venue to define where events are held and which spaces are available.</p>
+          <p className="text-sm text-tea-text-sec">No places yet</p>
+          <p className="text-xs text-tea-text-dim">Add a place to say where tables are held and which spaces it has.</p>
         </div>
       ) : (
         <div className="space-y-3">

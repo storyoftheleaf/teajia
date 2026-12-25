@@ -39,6 +39,8 @@ export function teaReferenceProductionLeakGuard({
   };
 }
 
+const YOUR_TABLE_ICONS = /@phosphor-icons\/react\/dist\/(?:csr|defs)\/(?:Bell|BoxArrowUp|CaretLeft|CaretRight|ChatCircleDots|Coins|EnvelopeSimple|HandCoins|Invoice|Microphone|Question|TrayArrowDown|UserPlus|WhatsappLogo)\.es\.js/;
+
 export default defineConfig(({ command, mode }) => {
   const releaseRevision = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
   // The Pages Git build and the independent CI build must produce byte-identical
@@ -255,6 +257,9 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('node_modules/@tanstack/')) {
               return 'query';
             }
+            // Each Phosphor icon carries its six weights (about 1 kB gzipped), and
+            // these are drawn on Your Table alone, so no other page pays for them.
+            if (YOUR_TABLE_ICONS.test(id)) return 'your-table-icons';
             // Icons and motion are shared by the first page and by pages that
             // load later. Left to Rollup, a single icon could land in its own
             // chunk that imports the entry while the entry imports it, and the

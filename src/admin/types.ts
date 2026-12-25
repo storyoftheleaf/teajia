@@ -247,6 +247,8 @@ export interface Invoice {
   source_inquiry_id?: string | null;
   website_order_reference?: string | null;
   fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
+  /** The shop must save shipping separately before accepting this website draft. */
+  quote_before_payment?: boolean;
   shipping_quote_status?: 'requested' | 'confirmed' | null;
   shipping_quote_revision?: number;
   notification_status?: string | null;
@@ -408,6 +410,8 @@ export interface SendSummary {
   teas: number;
   total_usd: number | null;
   payment_status: string | null;
+  /** When the buyer said the parcel arrived. */
+  received_at?: string | null;
   opened_times: number;
   first_opened_at: string | null;
   last_opened_at: string | null;
@@ -440,6 +444,8 @@ export interface SendRecord {
     saved_by: string[];
     tasted_by: Array<{ name: string; at: string | null }>;
     ordered: boolean;
+    /** What the buyer wrote about it on their invoice's link, for the shop alone. */
+    said?: string | null;
   }>;
   opens: {
     times: number;
@@ -464,4 +470,6 @@ export interface SendRecord {
   } | null;
   orders: Array<{ id: string; invoice_number: string | null; created_at: string | null; status: string | null; payment_status: string | null; total_usd: number }>;
   status: string | null;
+  /** When the buyer said the parcel reached them. */
+  received_at?: string | null;
 }

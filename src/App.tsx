@@ -63,6 +63,7 @@ const EventLanding = lazyWithRetry(() => import('./components/events/EventLandin
 const CasualSitRecapPage = lazyWithRetry(() => import('./pages/CasualSitRecapPage'));
 const AfterSitPage = lazyWithRetry(() => import('./pages/AfterSitPage'));
 const SitLinkPage = lazyWithRetry(() => import('./pages/SitLinkPage'));
+const TableThanksPage = lazyWithRetry(() => import('./pages/TableThanksPage'));
 const PrivateSubjectPhotos = lazyWithRetry(() => import('./components/events/PrivateKeptSetupPhotos').then(m => ({ default: m.PrivateSubjectPhotos })));
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
@@ -1305,6 +1306,7 @@ const AppContent = () => {
                 <Route path="/event/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventLanding onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/sits/casual/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CasualSitRecapPage /></Suspense></ErrorBoundary>} />
                 <Route path="/sit/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SitLinkPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/thanks/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TableThanksPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/after-sit" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><AfterSitPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/event/:slug/recap" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventRecapPage /></Suspense></ErrorBoundary>} />
                 <Route path="/m/:magicToken" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestManagement onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />

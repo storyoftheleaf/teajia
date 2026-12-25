@@ -1,0 +1,99 @@
+/* The host's own page for one table (/account/host/:id): the card's ground,
+   serif and hairlines carried down the page, so the table reads as the card
+   the host wrote. Sizes are --fs-ui-* steps; nothing here is smaller than the
+   card's own small words. */
+.htp {
+  --htc-hair: rgb(var(--tj-read-gold-rgb) / 0.14);
+  --htc-keyline: rgb(var(--tj-read-gold-rgb) / 0.3);
+  --htc-tint: rgb(var(--tj-read-gold-rgb) / 0.16);
+  --htc-gold: var(--tj-gold, var(--tj-read-gold-default));
+  --htc-gold-lt: var(--tj-gold-lt, var(--tj-read-gold-lt-default));
+  max-width: 32rem; margin: 0 auto; padding: var(--space-4) var(--space-4) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6);
+  color: var(--tj-read-ink); font-variant-numeric: lining-nums;
+}
+.htp-back { margin-bottom: calc(var(--space-3) * -1); }
+
+/* ── Words ────────────────────────────────────────────────────────────── */
+.htp-head { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-28); line-height: var(--lh-tight); color: var(--tj-read-cream); }
+.htp-sub { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
+.htp-label { display: block; margin: 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htp-text { margin: 0; font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); }
+.htp-quiet { margin: 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); line-height: var(--lh-snug); color: var(--tj-read-taupe); }
+.htp-name { margin: 0; min-width: 0; font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-snug); color: var(--tj-read-cream); overflow-wrap: anywhere; }
+.htp-numeral { display: inline-block; min-width: 1.4em; font-style: italic; color: var(--htc-gold-lt); }
+.htp-row { padding: var(--space-3) 0; border-bottom: 1px solid var(--htc-hair); }
+ul > .htp-row:last-child, ol > .htp-row:last-child, fieldset > .htp-row:last-child { border-bottom: 0; }
+.htp-part ul, .htp-part ol { margin: 0; padding: 0; list-style: none; }
+/* A part's own name is said by the line or the heading that opens it. */
+.htp-part .htp-head { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Written on the page: a hairline under the words, no box. */
+.htp-write {
+  display: block; width: 100%; min-width: 0; min-height: var(--tap-min); padding: 0; background: none; border: 0; border-bottom: 1px solid var(--htc-hair);
+  border-radius: 0; resize: none; font-family: var(--font-display); font-size: var(--fs-ui-18); color: var(--tj-read-ink); caret-color: var(--htc-gold-lt);
+}
+textarea.htp-write { padding-top: var(--space-2); field-sizing: content; }
+.htp-write-lead { font-size: var(--fs-ui-22); }
+.htp-write::placeholder, .htp-paper::placeholder { font-style: italic; color: var(--tj-read-taupe); opacity: 0.8; }
+.htp .htp-write:focus, .htp .htp-write:focus-visible, .htp .htp-paper:focus, .htp .htp-paper:focus-visible { outline: none; box-shadow: none; animation: none; border-color: var(--htc-keyline); }
+.htp-paper {
+  display: block; width: 100%; min-height: 9rem; padding: var(--space-3) var(--space-4); background: rgb(var(--tj-read-bg-rgb) / 0.35); border: 1px solid var(--htc-hair);
+  border-radius: 0; resize: vertical; field-sizing: content; font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-cream); caret-color: var(--htc-gold-lt);
+}
+
+/* Who came: a cup for each guest, poured when they came. */
+.htp-came { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); min-width: 0; cursor: pointer; }
+/* The box itself lies unseen over the cup and the name, so a touch lands on it. */
+.htp-came input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.htp-came .tsb-dr { inline-size: 26px; block-size: 26px; flex: none; }
+.htp-came .htc-cup-taken path:first-child { fill: var(--htc-tint); }
+.htp-came input:focus-visible + .tsb-dr { outline: 1px solid var(--htc-gold-lt); outline-offset: 3px; }
+.htp-came:has(input:not(:checked)) .htp-name { color: var(--tj-read-dim); }
+
+/* Photographs: square, three across, the last square adds one. */
+.htp-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.htp-photos img { filter: saturate(0.9); }
+.htp-photo-waits img { opacity: 0.5; }
+.htp-photo-add {
+  aspect-ratio: 1; inline-size: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  border: 1px solid var(--htc-hair); background: none; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe);
+}
+.htp-photo-add svg { inline-size: 16px; block-size: 16px; stroke: var(--htc-gold-lt); fill: none; stroke-width: 1.2; }
+.htp-link { margin-top: 0; }
+
+/* ── The card's own additions on this page ────────────────────────────── */
+.htp-line-cups { grid-template-columns: minmax(0, 1fr) 16px; row-gap: 2px; padding-block: var(--space-3); }
+.htp-line-cups .htc-cups { justify-content: flex-start; grid-column: 1; }
+.htp-line-cups .htc-chev { grid-row: 1 / span 2; grid-column: 2; }
+.htp-line-sub { grid-column: 1; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
+.htp-line-tick { display: flex; gap: var(--space-3); min-height: var(--table-card-line-h); }
+.htp-card-save { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--htc-hair); }
+
+/* ── The lines under the card: each opens its part, as the card's did ── */
+.htp-lines > .htc-line:first-child { border-top: 0; }
+.htp-lines .htc-line { grid-template-columns: 30px minmax(0, 1fr) 16px; }
+.htp-lines .htc-w { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--fs-ui-22); margin-block: var(--space-2); }
+/* Not open yet: still easy to read, only quieter than what can be answered. */
+.htp-lines .htc-line:disabled { cursor: default; }
+.htp-lines .htc-line:disabled .htc-w { color: var(--tj-read-taupe); }
+.htp-lines .htc-line:disabled .htc-glyph { opacity: 0.6; }
+.htp-lines .htc-tray { padding-top: 0; animation: none; }
+.htp-glyph.tsb-dr { inline-size: 24px; block-size: 24px; }
+
+/* The link to send, and the quiet doors at the foot. */
+.htp-send .htc-link { margin-top: 0; }
+.htp-doors { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.htp-doors ul { display: contents; }
+.htp-doors li { list-style: none; }
+.htp-again { display: grid; gap: var(--space-3); inline-size: 100%; padding: var(--space-4); border: 1px solid var(--htc-hair); background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to)); }
+
+/* The card's lines keep their hand outside the card too. */
+.htp .htc-line { color: inherit; text-align: left; }
+
+/* ── A laptop: the card stays at the left, the table's parts run beside it ── */
+@media (min-width: 1024px) {
+  .htp { max-width: 64rem; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: var(--space-12); padding-top: var(--space-8); }
+  .htp > * { grid-column: 1; }
+  .htp > .htp-main { grid-column: 2; grid-row: 2 / -1; max-width: 34rem; inline-size: 100%; align-self: start; }
+}

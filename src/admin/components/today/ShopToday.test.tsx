@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ failed: false, alerts: [] as unknown[], products: [] as unknown[], productsLoaded: true, teas: null as unknown }));
+const state = vi.hoisted(() => ({ failed: false, alerts: [] as unknown[], products: [] as unknown[], productsLoaded: true, costless: 0 }));
 vi.mock('../../../lib/store', () => ({ useAppStore: () => 'account-test' }));
 vi.mock('../../../lib/api', () => ({ getTokenClaims: () => ({ sub: 'owner-test' }), api: { analytics: { revenue: vi.fn(), rfm: vi.fn() } } }));
 vi.mock('../../hooks/useAdminData', () => ({
@@ -12,46 +12,56 @@ vi.mock('../../hooks/useAdminData', () => ({
   useCustomers: () => ({ data: [] }),
 }));
 vi.mock('../../../lib/teaCompassStore', () => ({ useTeaCompassStore: (select: (s: { entries: unknown[] }) => unknown) => select({ entries: [] }) }));
+vi.mock('../../../components/AccountPanel/ledger/LedgerCostAsks', () => ({ useNeedsCost: () => ({ data: { total: state.costless, teas: [] } }) }));
 vi.mock('../Toast', () => ({ useToast: () => ({ showToast: vi.fn() }) }));
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
   useQuery: ({ queryKey }: { queryKey: string[] }) => {
-    if (queryKey[0] === 'panel-attention') return { isSuccess: true, data: { items: [], teas: state.teas } };
     expect(queryKey.slice(1)).toEqual(['account-test', 'owner-test']);
     return { isError: state.failed, isPending: false, isFetching: false, isSuccess: !state.failed, refetch: vi.fn(), data: queryKey[0] === 'shop-revenue' ? { weekly_revenue: [], inventory_age_alerts: state.alerts } : { lapsed: [], new_this_month: [], top10: [] } };
   },
 }));
-import { ShopFolds, ShopWaiting } from './ShopToday';
+import { ShelfList, ShelfWords, ShopFolds } from './ShopToday';
 
 const folds = (path = '/account') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><ShopFolds /></MemoryRouter>);
-const waiting = (items: unknown[] = [], path = '/account') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><ShopWaiting items={items as never[]} open="" setOpen={() => {}} /></MemoryRouter>);
+const draw = (part: React.ReactElement, path = '/account') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}>{part}</MemoryRouter>);
+const count = (path?: string) => draw(<ShelfList part="count" open="" setOpen={() => {}} />, path);
 
-beforeEach(() => { state.failed = false; state.alerts = []; state.products = []; state.productsLoaded = true; state.teas = null; });
+beforeEach(() => { state.failed = false; state.alerts = []; state.products = []; state.productsLoaded = true; state.costless = 0; });
 
 describe("The owner's Today on Your Table", () => {
-  it('says once that nothing waits, and keeps the shop folded', () => {
-    expect(waiting()).toContain('Nothing is waiting on you.');
+  const tea = (id: string, vendor: string, type: string, extra = {}) => ({ id, productName: id, vendor, type, status: 'Active', stockGrams: 100, lowStockThreshold: 0, stockKnownAt: '2026-09-01', stockVerifiedAt: null, ...extra });
+
+  it('keeps the shop folded', () => {
     const html = folds();
     expect(html).toContain('The business at a glance');
     expect(html).toContain('People to reconnect with');
     expect(html).toContain('Where the stock value sits');
   });
 
-  it('gives Curate one line: what to taste, what arrived, what waits on a yes', () => {
-    state.teas = [
+  it('says the shelf in a word each, every one leading somewhere', () => {
+    state.products = [tea('a', 'V1', 'Shou Puer'), tea('b', 'V1', 'Oolong')];
+    state.costless = 3;
+    const curate = [
       { id: 'arrival', title: 'Arrivals to approve', names: ['A'], more: true, count: 12 },
       { id: 'taste', title: 'Samples to taste', names: ['B'], more: true, count: 14 },
-      { id: 'writeup', title: 'To write up', names: ['C'], more: true, count: 259 },
-    ];
-    const html = waiting();
-    expect(html).toContain('14 to taste · 12 arrivals');
-    expect(html).not.toContain('259');
-    expect(html).not.toContain('Nothing is waiting on you.');
+      { id: 'cost', title: 'No cost', names: ['D'], more: true, count: 9 },
+    ] as never[];
+    const html = draw(<ShelfWords curate={curate} ownsStock setPart={() => {}} />);
+    expect(html).toContain('2 to count');
+    expect(html).toContain('3 no cost yet');
+    expect(html).toContain('14 to taste');
+    expect(html).toContain('group=arrival');
+    expect(html).not.toContain('9 '); // the cost asks are said once, by the shop itself
+    const seller = draw(<ShelfWords curate={[]} ownsStock={false} setPart={() => {}} />);
+    expect(seller).not.toContain('to count');
   });
 
-  it('does not claim an empty day before the stock has been read', () => {
+  it('does not claim an empty shelf before the stock has been read', () => {
     state.productsLoaded = false;
-    expect(waiting()).not.toContain('Nothing is waiting on you.');
+    expect(count()).not.toContain('Nothing left here.');
+    state.productsLoaded = true;
+    expect(count()).toContain('Nothing left here.');
   });
 
   it('offers Try again on a failed read', () => {
@@ -59,22 +69,13 @@ describe("The owner's Today on Your Table", () => {
     expect(folds('/account?fold=people')).toContain('Try again');
   });
 
-  it('puts the move on the row: a payment report carries its own Confirm, not a link away', () => {
-    const html = waiting([{ kind: 'claim', id: 'pay-1', person: 'Mei', invoice_id: 'inv-1', invoice_number: 'TJ-10', amount_usd: 64, method: 'Wise', label: 'Mei reports paying $64.00 on TJ-10', meta: 'waiting 2 days', waiting_since: new Date().toISOString(), href: '/admin/activity?tab=orders&search=TJ-10' }]);
-    expect(html).toContain('Confirm $64');
-    expect(html).toContain('says they sent $64.00 · by Wise');
-    expect(html).not.toContain('href="/admin/activity');
-  });
-
   it('sorts the teas to count by supplier, one line each, and by kind from the address', () => {
-    const tea = (id: string, vendor: string, type: string, extra = {}) => ({ id, productName: id, vendor, type, status: 'Active', stockGrams: 100, lowStockThreshold: 0, stockKnownAt: '2026-09-01', stockVerifiedAt: null, ...extra });
-    state.products = [tea('a', 'Luo Shan', 'Shou Puer'), tea('b', 'Luo Shan', 'Oolong'), tea('c', 'Linda', 'Oolong'), tea('counted', 'Linda', 'Oolong', { stockVerifiedAt: '2026-11-28' })];
-    const html = waiting();
-    expect(html).toContain('To count');
-    expect(html).toContain('Luo Shan');
+    state.products = [tea('a', 'V1', 'Shou Puer'), tea('b', 'V1', 'Oolong'), tea('c', 'V2', 'Oolong'), tea('counted', 'V2', 'Oolong', { stockVerifiedAt: '2026-11-28' })];
+    const html = count();
+    expect(html).toContain('V1');
     expect(html).toContain('Count 2');
     expect(html).toContain('Count 1');
-    const byKind = waiting([], '/account?count_by=type');
+    const byKind = count('/account?count_by=type');
     expect(byKind).toContain('today-count-by-oolong');
     expect(byKind).toContain('today-count-by-shou puer');
   });

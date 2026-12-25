@@ -22,7 +22,7 @@ import type { SendSummary } from '../types';
 const ACTION = `flex min-h-tap items-center ${CAPS} text-tea-text-sec transition-colors hover:text-tea-gold-lt focus:outline-none focus-visible:text-tea-gold-lt`;
 
 /** What can be done with a send, as words: its link copied, sent, opened, the send edited or taken away. */
-export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; onEdit?: () => void }> = ({ send, onRemove, onEdit }) => {
+export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; onEdit?: () => void; canShare?: boolean }> = ({ send, onRemove, onEdit, canShare = true }) => {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
@@ -81,9 +81,11 @@ export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; on
 
   return (
     <div className="flex flex-wrap items-center gap-x-5">
-      <Button variant="plain" type="button" onClick={copyLink} className={ACTION}>{copied ? 'Copied' : 'Copy link'}</Button>
-      <Button variant="plain" type="button" onClick={whatsApp} className={ACTION}>WhatsApp</Button>
-      <Button variant="plain" type="button" onClick={openLink} className={ACTION}>Open</Button>
+      {canShare && <>
+        <Button variant="plain" type="button" onClick={copyLink} className={ACTION}>{copied ? 'Copied' : 'Copy link'}</Button>
+        <Button variant="plain" type="button" onClick={whatsApp} className={ACTION}>WhatsApp</Button>
+        <Button variant="plain" type="button" onClick={openLink} className={ACTION}>Open</Button>
+      </>}
       <Button variant="plain" type="button" onClick={edit} className={ACTION}>Edit</Button>
       {canRemove(send) && (
         <Button variant="plain" type="button" onClick={onRemove} className={`${ACTION} ml-auto`}>{send.kind === 'invoice' ? 'Delete' : 'Remove'}</Button>

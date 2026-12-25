@@ -30,7 +30,7 @@ Done once: Max's invoice TJB-00008, paid, delivered, opening as his receipt (202
 
 **Finish line:** a new buyer opens an invoice on their phone, reads each tea, keeps what they like, pays, receives it, and later finds the same tea again and reorders without asking how.
 
-- Reorder from a receipt or a kept tea is one message to the seller.
+- Reorder from a kept tea is one message to the seller. From a sent invoice's own link it is built; still to be seen is a real buyer using it.
 
 ## 2. Adrian's own tea work
 
@@ -47,7 +47,7 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
 - A host's own cover photograph for a table (Adrian, 2026-12-15: "something that I give it that has to do with China"), through the one photo editor; until then a table shows its tea space's photograph.
-- After a sit, the host's follow-up runs on its own: an assistant adds who came and the teas poured from what the host says, and hands back each guest's thank-you to send (Adrian, 2026-12-16: "set up to do all of this automated in the future after the fact"). `prepare_table_thanks` saves who came, the teas and the host's words in one step, and lists what to check with the host first. The routes for one link that opens the thank-you to the whole table without an account, and for the host's photographs of it, are in `worker/src/tableThanks.ts` (Adrian, 2026-12-24: "we need to build this and work it out"). Still to build once Adrian picks one of the three looks sent that day: the guests' page at `/thanks/<code>`, the host's page that reads it over and says yes, and the assistant's tool that opens the link. No brewing advice on it (Adrian, 2026-12-24).
+- After a sit, the host's follow-up runs on its own: an assistant adds who came and the teas poured from what the host says, and hands back each guest's thank-you to send (Adrian, 2026-12-16: "set up to do all of this automated in the future after the fact"). `prepare_table_thanks` saves who came, the teas and the host's words in one step, and lists what to check with the host first. One link then opens the thank-you to the whole table without an account, on the host's yes (`/thanks/<code>`, `open_table_thanks`; Adrian, 2026-12-24: "we need to build this and work it out"). The host can put the evening on the Tea table from the same page (Adrian, 2026-12-24: "this is how we get posts"). A discount for members waits on how Adrian wants it given. No brewing advice on it (Adrian, 2026-12-24).
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared

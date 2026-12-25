@@ -78,14 +78,17 @@ export default function OrderHistoryPage() {
             // Same derived stage the detail page reads, so a customer moving
             // between the two never sees the order described two ways.
             const journey = normalizeJourney(order.journey);
-            const offersPayment = offersOrderPayment(order.status, journey, order.payment);
+            const refundLabel = refundProgress(order, journey);
+            const estimate = order.quote_before_payment === true;
+            const amount = formatOrderAmount(order.total_amount_usd, order.currency, rates);
+            const offersPayment = !estimate && offersOrderPayment(order.status, journey, order.payment);
             return (
             <li key={order.id}>
               <button
                 type="button"
                 onClick={() => navigate(`/account/orders/${encodeURIComponent(order.id)}`)}
                 className="w-full min-h-tap border border-tea-border bg-tea-surface px-4 py-3 flex items-center justify-between gap-4 text-left hover:border-tea-gold/30 transition-colors"
-                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${formatOrderAmount(order.total_amount_usd, order.currency, rates)}`}
+                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${estimate ? 'Estimate ' : ''}${amount}`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -94,7 +97,7 @@ export default function OrderHistoryPage() {
                         filing. The row shows the customer's stage instead, and
                         shows nothing at all when there is no stage to show. */}
                     <OrderJourneyStatus journey={journey} variant="inline" />
-                    {refundProgress(order) && <span className="text-ui-12 text-tea-text-sec">{refundProgress(order)}</span>}
+                    {refundLabel && <span className="text-ui-12 text-tea-text-sec">{refundLabel}</span>}
                   </div>
                   <p className="text-ui-12 text-tea-text-sec mt-1">
                     {formatDate(order.created_at)}
@@ -105,7 +108,8 @@ export default function OrderHistoryPage() {
                 </div>
                 <div className="text-right flex items-center gap-2 shrink-0">
                   <p className="text-ui-14 text-tea-text font-medium">
-                    {formatOrderAmount(order.total_amount_usd, order.currency, rates)}
+                    {estimate && <span className="block text-ui-12 text-tea-text-sec">Estimate</span>}
+                    {amount}
                   </p>
                   <Icons.ChevronRight className="w-4 h-4 text-tea-text-sec" aria-hidden="true" />
                 </div>

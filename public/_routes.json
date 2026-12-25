@@ -29,6 +29,7 @@
     "/event/*",
     "/sit/*",
     "/sits/casual/*",
+    "/thanks/*",
     "/people/*",
     "/sitemap-products.xml"
   ],

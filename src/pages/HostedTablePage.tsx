@@ -1,31 +1,28 @@
-// /account/host/:id: one of the host's own tables (Launch 2, slice H4).
-// The parts are steps in the address through useStepParam
-// (?part=guests|teas|way|after, guests by default), so back and forward walk
-// between them. Each part is one component other slices fill; see
-// src/components/host/hostTableParts.ts for the mount points.
+// /account/host/:id: one of the host's own tables. The page is the card the
+// host wrote (HostTableHeader), on the card's ground, and under it what the
+// table asks for now (tableMoments.tsx): a table to come leads with the link
+// to send, who has asked and the teas; a table that has ended leads with who
+// came, the words, the teas, the photographs and the thank-you.
+//
+// Each line opens its part in place, as the card's own lines do (Adrian,
+// 2026-12-24, picked "The card opens"). Every open part is a step in the address through useStepParam, so back and
+// forward walk between them.
 //
 // While Launch 2 is closed (on the site, or still on the worker), and for
 // anyone who is not this table's host, the page is the site's own not-found
 // page, the same as an address that never existed (A10-3, A10-8).
-import { Suspense, lazy, useRef, type FormEvent, type ReactElement } from 'react';
+import { Fragment, Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { PageBack } from '../components/shared/PageBack';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../components/shared/Button';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
-import { HostTableAfter } from '../components/host/HostTableAfter';
-import { HostTableReading } from '../components/host/HostTableReading';
-import { HostTableGuests } from '../components/host/HostTableGuests';
 import { HostTableHeader } from '../components/host/HostTableHeader';
-import { HostTeaPicker } from '../components/host/HostTeaPicker';
-import { WalkthroughEditor } from '../components/host/WalkthroughEditor';
-import { CircleGuests } from '../components/host/CircleGuests';
-import { PourInvites } from '../components/host/PourInvites';
-import { circlesOpen } from '../lib/circles';
-import {
-  HOST_TABLE_PARTS, hostSmallText, hostTableQueryKey, hostText, type HostTablePart, type HostTablePartProps,
-} from '../components/host/hostTableParts';
+import { TableDoors, TableSend, nextMoment, useTableMoments, type TableMoment } from '../components/host/tableMoments';
+import { Chevron } from '../components/host/tableCard/TableCard';
+import { SeatNoticeList } from '../components/host/SeatNoticeList';
+import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import { hostTableQueryKey, tableQuiet, tableText, type HostTablePartProps } from '../components/host/hostTableParts';
 import { useAuth } from '../hooks/useAuth';
 import { useStepParam } from '../hooks/useStepParam';
 import { api, hasToken } from '../lib/api';
@@ -37,19 +34,6 @@ import { LoadFailed } from '../components/shared/LoadFailed';
 
 // The shop's own pour page, given this table: it pours into the table's tea list (`?pour=1`).
 const PourView = lazy(() => import('../admin/views/PourView'));
-
-const PART_NAMES: Record<HostTablePart, string> = { guests: 'Guests', teas: 'Teas', way: 'The way in', after: 'After' };
-const PART_COMPONENTS: Record<HostTablePart, (props: HostTablePartProps) => ReactElement> = {
-  guests: HostTableGuests,
-  teas: TeasAndReading,
-  way: WalkthroughEditor,
-  after: HostTableAfter,
-};
-
-/** The teas, then the piece to read before coming: what a guest meets on the invitation. */
-function TeasAndReading(props: HostTablePartProps) {
-  return <div className="space-y-8"><HostTeaPicker {...props} /><HostTableReading tableId={props.tableId} /></div>;
-}
 
 export default function HostedTablePage() {
   if (!fewHostsOpen()) return <SiteNotFound />;
@@ -79,38 +63,63 @@ function OwnTable() {
   if (!signedIn) return <Navigate replace to={authPagePath('signin', pathname + search)} />;
   if (!id || view.state === 'closed' || (table.error as { status?: number } | null)?.status === 403) return <SiteNotFound />;
   let content;
-  if (!isSessionReady || view.state === 'loading' || view.state === 'off') content = <p className={hostText} role="status">Opening the table…</p>;
+  if (!isSessionReady || view.state === 'loading' || view.state === 'off') content = <p className={tableText} role="status">Opening the table…</p>;
   else if (view.state === 'failed') content = <LoadFailed sentence="Could not open the table just now." onRetry={view.retry} />;
   else if (pouring) return <Suspense fallback={null}><PourView tableId={id} /></Suspense>;
-  else content = <TableParts tableId={id} detail={view.data} />;
+  else content = <TableLines tableId={id} detail={view.data} />;
   return (
-    <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav" data-host-page="table">
-      <PageBack fallback="/account/host" className="mb-3" />
-      {content}
-    </div>
+    <TeaSpaceRoot padNav>
+      <div className="htp" data-host-page="table">
+        <PageBack fallback="/account/host" className="htp-back justify-self-start" />
+        {content}
+      </div>
+    </TeaSpaceRoot>
   );
 }
 
-function TableParts(props: HostTablePartProps) {
-  const [partValue, setPart] = useStepParam('part', 'guests');
-  const part: HostTablePart = (HOST_TABLE_PARTS as readonly string[]).includes(partValue) ? partValue as HostTablePart : 'guests';
-  const Part = PART_COMPONENTS[part];
+/** What a moment reads as: its answer, or its question in the card's italic. */
+const momentWords = (moment: TableMoment) => (
+  <span className={`htc-w${moment.words ? '' : ' htc-ask'}`}>{moment.words || moment.ask}</span>
+);
+
+/**
+ * Under the card the table's moments are more written lines, and each opens
+ * its part in place, as the card's own lines open their trays. One is open at a time; the first one unanswered starts open.
+ */
+function TableLines(props: HostTablePartProps) {
+  const { ended, moments, ready } = useTableMoments(props);
+  const [part, setPart] = useStepParam('part');
+  // What was next when the page opened stays open while the host answers it:
+  // adding the first guest must not close the line the second is written on.
+  const [first, setFirst] = useState<ReturnType<typeof nextMoment>>();
+  if (ready && first === undefined) setFirst(nextMoment(moments));
+  // An older link's part (`after`, `guests`) opens what is next too.
+  // A line the address names opens at once, even while the others are still being read,
+  // and one that is open stays open while saving who came reads them again.
+  const next = first && moments.some(moment => moment.key === first) ? first : nextMoment(moments);
+  const open = part === 'none' ? null : moments.find(moment => moment.key === part && !moment.waits)?.key ?? (first === undefined ? null : next);
+  const notices = <SeatNoticeList notices={props.detail.notices ?? []} headingId="host-table-notices" />;
   return (
-    <div className="space-y-6">
+    <>
       <HostTableHeader {...props} />
-      {anyoneHostsOpen() && <SameTableAgain {...props} />}
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Parts of the table">
-        {HOST_TABLE_PARTS.map(name => (
-          <button key={name} type="button" className="btn-tab tap-target" aria-pressed={part === name}
-            data-active={part === name ? 'true' : undefined} onClick={() => setPart(name, { only: true })}>
-            {PART_NAMES[name]}
-          </button>
-        ))}
+      {!ended && <TableSend {...props} />}
+      <div className="htp-main space-y-6">
+        {!ended && notices}
+        <div className="htc-card htp-lines" data-host-lines>
+          {moments.map(moment => (
+            <Fragment key={moment.key}>
+              <button type="button" className="htc-line" aria-expanded={open === moment.key} disabled={moment.waits} data-host-moment={moment.key}
+                onClick={() => setPart(open === moment.key ? 'none' : moment.key)}>
+                {moment.glyph}{momentWords(moment)}{!moment.waits && <Chevron />}
+              </button>
+              {open === moment.key && <div className="htc-tray htp-part">{moment.body}</div>}
+            </Fragment>
+          ))}
+        </div>
+        {ended && notices}
       </div>
-      <Part {...props} />
-      {part === 'guests' && <PourInvites {...props} />}
-      {part === 'guests' && circlesOpen() && <CircleGuests {...props} />}
-    </div>
+      <TableDoors {...props}>{anyoneHostsOpen() && <SameTableAgain {...props} />}</TableDoors>
+    </>
   );
 }
 
@@ -150,9 +159,7 @@ function SameTableAgain({ tableId, detail }: HostTablePartProps) {
   });
   if (step !== 'form') {
     return (
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" className="tap-target" onClick={() => setStep('form')}>Same table again</Button>
-      </div>
+      <Button type="button" variant="quiet" className="tap-target" onClick={() => setStep('form')}>Same table again</Button>
     );
   }
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -162,10 +169,10 @@ function SameTableAgain({ tableId, detail }: HostTablePartProps) {
     saving.current = true;
     make.mutate({ date: String(fields.get('date')), time: String(fields.get('time')) }, { onSettled: () => { saving.current = false; } });
   }
-  const labelClass = `${TYPOGRAPHY_CLASSES.label} grid min-w-0 flex-1 gap-1 text-tea-text-sec`;
+  const labelClass = 'htp-label grid min-w-0 flex-1 gap-1';
   return (
-    <form className="space-y-3 rounded border border-tea-border bg-tea-surface p-3" onSubmit={submit} data-host-again>
-      <p className={hostText}>The same table, with its seats, door, area, teas and way in. Only the day is new.</p>
+    <form className="htp-again" onSubmit={submit} data-host-again>
+      <p className="htp-sub">The same table, on a new day</p>
       <div className="flex flex-wrap gap-3">
         <label className={labelClass}>
           Day
@@ -176,8 +183,8 @@ function SameTableAgain({ tableId, detail }: HostTablePartProps) {
           <input type="time" name="time" className="btn-field block min-h-tap w-full min-w-0" defaultValue={start.time} required />
         </label>
       </div>
-      {detail.table.timezone && <p className={hostSmallText}>Time zone: {detail.table.timezone.replace(/_/g, ' ')}</p>}
-      {make.isError && <p className={hostSmallText} role="alert">{(make.error as Error).message}</p>}
+      {detail.table.timezone && <p className={tableQuiet}>Time zone: {detail.table.timezone.replace(/_/g, ' ')}</p>}
+      {make.isError && <p className={tableQuiet} role="alert">{(make.error as Error).message}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button type="button" variant="quiet" className="tap-target" onClick={() => setStep(null)}>Cancel</Button>
         <Button type="submit" className="tap-target" disabled={make.isPending}>{make.isPending ? 'Making the table…' : 'Make the table'}</Button>

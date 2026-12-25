@@ -309,6 +309,11 @@ interface NoteThreadProps {
   /** Anchor, pass one */
   teaKey?: string;
   compassEntryId?: string;
+  /** A thought that is not about a tea: the person's own notes with no anchor
+   *  (Your Table's Quick note). Your words lists them as "Not on a tea". */
+  loose?: boolean;
+  /** The words in the empty box, when the tea's own do not fit. */
+  placeholder?: string;
   /** Default visibility for new notes */
   defaultVisibility?: NoteVisibility;
   /** Compact mode, used inside capture cards */
@@ -348,19 +353,20 @@ interface NoteThreadProps {
 /** The notes of one tea's thread: notes anchored to the entry and to the tea
  *  merge into one, oldest first. NoteThread draws them; a page that counts
  *  them (Source's "Show all") reads them here so both agree. */
-export function useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts = false }: { teaKey?: string; compassEntryId?: string; hideTastingArtifacts?: boolean }): Note[] {
+export function useThreadNotes({ teaKey, compassEntryId, loose = false, hideTastingArtifacts = false }: { teaKey?: string; compassEntryId?: string; loose?: boolean; hideTastingArtifacts?: boolean }): Note[] {
   const allNotes = useNotesStore(state => state.notes);
   return useMemo(() => {
     const seen = new Set<string>();
     return allNotes.filter(n => {
       if (n.deleted) return false;
       if (hideTastingArtifacts && n.sourceType === 'tasting') return false;
-      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId);
+      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId)
+        || (loose && !n.teaKey && !n.compassEntryId && !n.sessionId);
       if (!match || seen.has(n.id)) return false;
       seen.add(n.id);
       return true;
     });
-  }, [allNotes, teaKey, compassEntryId, hideTastingArtifacts]);
+  }, [allNotes, teaKey, compassEntryId, loose, hideTastingArtifacts]);
 }
 
 /** The notes a list draws: newest first when asked, then at most `limit`. */
@@ -374,6 +380,8 @@ type RecState = 'idle' | 'recording' | 'transcribing';
 export const NoteThread: React.FC<NoteThreadProps> = ({
   teaKey,
   compassEntryId,
+  loose = false,
+  placeholder,
   defaultVisibility = 'private',
   compact = false,
   hideMic = false,
@@ -434,7 +442,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   const accountId = activeAccountId ?? 'guest';
   const authorName = activeAccount?.name ?? 'You';
 
-  const threadNotes = useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts });
+  const threadNotes = useThreadNotes({ teaKey, compassEntryId, loose, hideTastingArtifacts });
   const notes = threadNotes;
   const shownNotes = useMemo(() => notesInOrder(notes, newestFirst, limit), [notes, newestFirst, limit]);
 
@@ -534,7 +542,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
     else if (standaloneState === 'idle') startRecording();
   }, [standaloneState, startRecording, stopRecording]);
 
-  if (!teaKey && !compassEntryId) return null;
+  if (!teaKey && !compassEntryId && !loose) return null;
   if (part === 'list' && notes.length === 0) return null;
 
   return (
@@ -569,7 +577,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
             value={draft}
             onChange={e => setDraft(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={notes.length > 0 ? 'Add another note…' : 'Impressions or vendor story…'}
+            placeholder={placeholder ?? (notes.length > 0 ? 'Add another note…' : 'Impressions or vendor story…')}
             rows={textareaRows}
             className={`min-h-tap flex-1 overflow-y-hidden ${inputPad} bg-transparent ${inputText} text-tea-text placeholder:text-tea-text-dim/40 focus:outline-none resize-none`}
             style={{ fontFamily: noteFont }}

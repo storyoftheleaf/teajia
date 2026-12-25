@@ -1,6 +1,6 @@
 # Live PayPal checkout
 
-Customers pay for confirmed tea first. New US shipping orders retain an unpriced shipping quote; the tea receipt says **Tea paid**, and shipping is charged separately later. Enter the shipping amount explicitly on the order, including zero when intentionally free. The same private order link offers the remaining balance through PayPal. Dispatch remains blocked until the shipping quote is confirmed and all known charges are paid. Pickup is separately selected and has no shipping charge or invented address.
+A new flagship [US shipping request](US_SHIPPING.md) waits for the shop to confirm shipping and accept the order. The private order page then offers the full balance through PayPal for the 24-hour hold. An order already accepted with postage outstanding keeps its tea-first terms and the same private link. Dispatch requires confirmed shipping and full payment. Pickup is a separate choice with no shipping charge.
 
 ## Secure configuration
 

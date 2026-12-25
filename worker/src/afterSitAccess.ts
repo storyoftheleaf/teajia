@@ -43,7 +43,7 @@ function newThanksRef() {
   return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function thanksRefFor(db: D1Database, eventId: string, accountId: string) {
+export async function thanksRefFor(db: D1Database, eventId: string, accountId: string) {
   await db.prepare(`UPDATE events SET thanks_ref = ? WHERE id = ? AND account_id = ? AND thanks_ref IS NULL`)
     .bind(newThanksRef(), eventId, accountId).run();
   const row = await db.prepare(`SELECT thanks_ref FROM events WHERE id = ? AND account_id = ?`)

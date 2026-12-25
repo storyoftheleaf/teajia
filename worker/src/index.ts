@@ -8,7 +8,7 @@ import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
 import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
-import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
+import { collectionSendRecord, invoiceSendRecord, keptLately, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
 import { listMyBoughtTeas } from './myBoughtTeas';
@@ -43,6 +43,7 @@ import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { tableThanksRoutes } from './tableThanks';
+import { thanksGuestErasureStatements } from './tableThanksGuests';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
@@ -110,7 +111,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { quoteUsCheckoutShipping } from './usCheckoutShipping';
+import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
 import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articleLive';
@@ -159,6 +160,9 @@ import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefau
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
+import { markInvoiceReceived, orderReceivedResponse } from './orderReceived';
+import { readBuyerWords, saveBuyerWords } from './buyerWords';
+import { sameOrderMessage } from '../../shared/orderAgain';
 import { internationalWhatsAppNumber } from '../../src/lib/whatsappContact';
 import { buildCustomerOrderNotificationInsert, processPendingCustomerOrderNotifications } from './whatsappOrderNotifications';
 import { FX_FEED_CURRENCY_MAP, refreshedCurrencyName } from './exchangeRateFeed';
@@ -1905,7 +1909,7 @@ function cors(response: Response, origin: string | null): Response {
   headers.delete('Access-Control-Allow-Origin');
   if (origin) headers.set('Access-Control-Allow-Origin', origin);
   headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Teajia-Account, Idempotency-Key');
+  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Teajia-Account, X-Teajia-Thanks-Guest, Idempotency-Key');
   const vary = headers.get('Vary');
   if (!vary?.split(',').some(value => value.trim().toLowerCase() === 'origin')) {
     headers.set('Vary', vary ? `${vary}, Origin` : 'Origin');
@@ -2459,6 +2463,7 @@ const handleDeleteAccount: Handler = async (request, env) => {
   try { await env.DB.batch([
     queueKeptPhotoCleanupForUser(env.DB, claims.sub),
     ...familyErasureStatements(env.DB, claims.sub),
+    ...thanksGuestErasureStatements(env.DB, claims.sub),
     env.DB.prepare('DELETE FROM private_session_reflections WHERE user_id = ?').bind(claims.sub),
     env.DB.prepare('UPDATE event_attendees SET user_id = NULL WHERE user_id = ?').bind(claims.sub),
     env.DB.prepare('DELETE FROM customer_tasting_journal WHERE user_id = ?').bind(personJournalOwner(claims.sub)),
@@ -2683,6 +2688,7 @@ const handleDeleteUser: Handler = async (request, env, params) => {
   await env.DB.batch([
     queueKeptPhotoCleanupForUser(env.DB, userId),
     ...familyErasureStatements(env.DB, userId),
+    ...thanksGuestErasureStatements(env.DB, userId),
     env.DB.prepare('DELETE FROM private_session_reflections WHERE user_id = ?').bind(userId),
     env.DB.prepare('UPDATE event_attendees SET user_id = NULL WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM customer_tasting_journal WHERE user_id = ?').bind(personJournalOwner(userId)),
@@ -4815,6 +4821,7 @@ export interface InvoicePaymentInfo {
   total_usd: number;
   /** Sum of CONFIRMED payments only. A customer's report is never counted here. */
   paid_usd: number;
+  credit_usd?: number;
   /** Total minus paid, never below zero. This is what the pay link asks for. */
   outstanding_usd: number;
   /** Rows still sitting at status 'claimed', waiting on the operator. */
@@ -4846,26 +4853,6 @@ function checkoutPaymentRefusal(hold: CheckoutPaymentHold | undefined) {
   }
   return null;
 }
-
-// Callers supply the invoice as i. Even after old holds are cleaned up, every
-// stocked line must still be covered before this checkout can take payment.
-const CHECKOUT_HOLD_DEADLINE_SQL = `CASE WHEN NOT EXISTS (
-            SELECT 1 FROM invoice_line_items li
-            WHERE li.invoice_id = i.id AND li.account_id = i.account_id AND li.product_id IS NOT NULL
-            GROUP BY li.product_id
-            HAVING SUM(li.quantity) > COALESCE((
-              SELECT SUM(h.held_grams) FROM stock_holds h
-              WHERE h.invoice_id = i.id AND h.account_id = i.account_id AND h.product_id = li.product_id
-                AND julianday(h.expires_at) > julianday('now')
-            ), 0)
-          ) THEN CASE WHEN i.order_payment_deadline IS NOT NULL THEN
-            CASE WHEN julianday(i.order_payment_deadline)>julianday('now') THEN i.order_payment_deadline END
-          ELSE (
-            SELECT h.expires_at FROM stock_holds h
-            WHERE h.invoice_id = i.id AND h.account_id = i.account_id
-              AND julianday(h.expires_at) > julianday('now')
-            ORDER BY julianday(h.expires_at) LIMIT 1
-          ) END END`;
 
 async function loadCheckoutPaymentHolds(env: Env, invoiceIds: string[]) {
   const holds = new Map<string, CheckoutPaymentHold>();
@@ -5489,8 +5476,20 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   return { stage, label: copy.label, detail, at: journeyAt(stage, input) };
 }
 
+function unacceptedUsJourney(cancelled: boolean, requestedAt: string | null): OrderJourney {
+  if (cancelled) return {
+    stage: 'closed', label: 'Order cancelled', at: null,
+    detail: 'Nothing is due. Write to us if this was a mistake.',
+  };
+  return {
+    stage: 'received', label: 'Request received', at: toIsoTime(requestedAt),
+    detail: 'We’ll confirm availability and shipping before you pay. Your 24-hour reservation starts when the shop accepts.',
+  };
+}
+
 /** One order as the journey needs it. The money arrives from the payment map. */
 export interface JourneyInvoiceRow {
+  quote_before_payment?: boolean;
   account_id?: string | null;
   shipping_quote_status?: string | null;
   id: string;
@@ -5542,6 +5541,10 @@ async function resolveOrderJourneys(
   const kept = await invoicesKeptFromPayLink(env, invoices);
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
+    if (invoice.quote_before_payment) {
+      journeys.set(invoice.id, unacceptedUsJourney(invoice.status === 'Void', request?.requestedAt ?? invoice.created_at));
+      continue;
+    }
     journeys.set(invoice.id, deriveOrderJourney({
       requestedAt: request?.requestedAt ?? null,
       manualStatus: request?.manualStatus ?? null,
@@ -5972,6 +5975,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   if ('error' in ctx) return ctx.error;
   const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
@@ -6049,6 +6053,7 @@ async function settleInvoiceAsPaid(
 ): Promise<Response> {
   const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
@@ -6174,6 +6179,7 @@ async function transitionInvoicePayment(
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
 
+  if (next === 'confirmed' && invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   await reconcileLedgerWithColumn(env, invoice);
 
   const now = new Date().toISOString();
@@ -6287,10 +6293,12 @@ export interface AttentionItem {
   message?: string | null;
 }
 
-/** Per kind. A list longer than this is not a list, it is a backlog. */
-const ATTENTION_KIND_LIMIT = 25;
-/** After the four are merged. The oldest survive, which is the point. */
-const ATTENTION_TOTAL_LIMIT = 50;
+/** Per kind. Your Table sorts these into piles and works through one at a time, so a heavy day must arrive whole. */
+const ATTENTION_KIND_LIMIT = 100;
+/** After the kinds are merged. The oldest survive, which is the point. */
+const ATTENTION_TOTAL_LIMIT = 300;
+/** D1 takes 100 bound values a statement; the account is one of them. */
+const ATTENTION_TEA_CHUNK = 90;
 
 /**
  * SQLite writes `datetime('now')` as "2026-08-31 09:12:00" with no zone, while
@@ -6351,13 +6359,14 @@ function inquiryTeaNames(itemsJson: unknown): string[] {
 async function attachInvoiceTeas(env: Env, accountId: string, items: AttentionItem[]): Promise<void> {
   const ids = Array.from(new Set(items.map(item => item.invoice_id).filter((id): id is string => !!id)));
   if (ids.length === 0) return;
-  const rows = await env.DB.prepare(
+  const chunks = Array.from({ length: Math.ceil(ids.length / ATTENTION_TEA_CHUNK) }, (_, i) => ids.slice(i * ATTENTION_TEA_CHUNK, (i + 1) * ATTENTION_TEA_CHUNK));
+  const reads = await Promise.all(chunks.map(chunk => env.DB.prepare(
     `SELECT l.invoice_id, COALESCE(NULLIF(p.given_name, ''), p.product_name, l.custom_name) AS name
        FROM invoice_line_items l LEFT JOIN products p ON p.id = l.product_id
-      WHERE l.account_id = ? AND l.invoice_id IN (${ids.map(() => '?').join(', ')})`
-  ).bind(accountId, ...ids).all();
+      WHERE l.account_id = ? AND l.invoice_id IN (${chunk.map(() => '?').join(', ')})`
+  ).bind(accountId, ...chunk).all()));
   const byInvoice = new Map<string, string[]>();
-  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+  for (const row of reads.flatMap(read => read.results ?? []) as Array<Record<string, any>>) {
     const name = String(row.name ?? '').trim();
     if (!name) continue;
     const names = byInvoice.get(String(row.invoice_id)) ?? [];
@@ -6603,7 +6612,8 @@ const handleGetInvoices: Handler = async (request, env) => {
     ? 'WHERE i.account_id = ?'
     : 'WHERE i.account_id = ? AND i.deleted_at IS NULL';
   const result = await env.DB.prepare(
-    `SELECT i.*, q.ref_number AS website_order_reference, COALESCE(t.line_total, 0) as computed_total,
+    `SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
+       q.ref_number AS website_order_reference, COALESCE(t.line_total, 0) as computed_total,
        ev.title as source_event_title, ev.slug as source_event_slug,
        ono.state AS notification_status, ono.message_purpose AS notification_purpose
      FROM invoices i
@@ -6633,7 +6643,7 @@ const handleGetInvoices: Handler = async (request, env) => {
   })));
   const refundRows=await env.DB.prepare('SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE account_id=? GROUP BY invoice_id').bind(accountId).all();
   const refundMap=new Map((refundRows.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
-  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)-refunded_usd)):0};}));
+  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)-refunded_usd)):0};}));
 };
 
 // Canonical invoice-number formatter. ONE source of truth shared across
@@ -6810,7 +6820,7 @@ const handleGetInvoiceItems: Handler = async (request, env, params) => {
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
 
   const result = await env.DB.prepare(
-    `SELECT ili.*, p.given_name, p.product_name, COALESCE(ili.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit
+    `SELECT ili.*, p.given_name, p.product_name, p.image_url, COALESCE(ili.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit
      FROM invoice_line_items ili
      LEFT JOIN products p ON ili.product_id = p.id
      WHERE ili.invoice_id = ? AND ili.account_id = ?`
@@ -6949,15 +6959,21 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
     return invalidInvoiceResponse(error);
   }
   const expectedQuoteRevision = body.expected_shipping_quote_revision;
-  if ('shipping_cost_usd' in body && expectedQuoteRevision !== undefined &&
+  if (expectedQuoteRevision !== undefined &&
       (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
     return restError(400, 'Invalid shipping quote revision', 'invalid_shipping_quote_revision');
   }
   delete body.account_id;
   delete body.shipping_quote_status;
-  const invoice = await env.DB.prepare('SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,fulfillment_method,shipping_quote_status,order_payment_deadline FROM invoices WHERE id=? AND account_id=?')
+  const invoice = await env.DB.prepare(`SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,
+    fulfillment_method,shipping_quote_status,order_payment_deadline, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    FROM invoices i WHERE i.id=? AND i.account_id=?`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  const acceptingQuote = Boolean(invoice.quote_before_payment) && body.status === 'Pending';
+  if (invoice.quote_before_payment && 'status' in body && !acceptingQuote && body.status !== 'Draft') {
+    return restError(409, 'Use the accept or cancel action for this request.', 'order_action_required');
+  }
   const INVOICE_ALLOWED_COLS = new Set(['customer_name','customer_id','customer_phone','customer_email','status','notes','display_currency','amount_usd','shipping_cost_usd','shipping_destination','tracking_number','message_text','payment_status','paid_at','payment_date','due_date','payment_method','currency_rate','source_event_id']);
   const cols = Object.keys(body).filter(k => INVOICE_ALLOWED_COLS.has(k));
   if (cols.length === 0) return json({ success: true });
@@ -6984,7 +7000,11 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       await assertInvoiceCustomerBelongsToAccount(env, accountId, body.customer_id);
     }
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
-      body.shipping_cost_usd = validateShippingCostUsd(body.shipping_cost_usd);
+      const amount = body.shipping_cost_usd;
+      if (invoice.quote_before_payment && !readPersonalTeaMoney(amount, 'USD')) {
+        return restError(400, 'Enter shipping in dollars and cents. Use 0 for free delivery.', 'invalid_shipping_quote');
+      }
+      body.shipping_cost_usd = validateShippingCostUsd(amount);
       if (invoice.shipping_quote_status === 'requested' || invoice.fulfillment_method === 'us_shipping') {
         body.shipping_quote_status = 'confirmed';
         cols.push('shipping_quote_status');
@@ -7011,14 +7031,44 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   const quoteChanged = Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd') &&
     (Number(body.shipping_cost_usd) !== Number(lease.invoice.shipping_cost_usd) || lease.invoice.shipping_quote_status === 'requested');
   const currentQuoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0);
-  if (quoteChanged && expectedQuoteRevision !== undefined && currentQuoteRevision !== expectedQuoteRevision) {
+  // A private save must not become a customer notification if another editor
+  // accepts in between. Acceptance alone does not bump the quote revision.
+  if (body.expected_quote_draft === true && (!invoice.quote_before_payment ||
+      lease.invoice.status !== 'Draft' || lease.invoice.order_payment_deadline != null)) {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'This request is no longer a private draft. Review the order before changing shipping.', 'shipping_quote_changed');
+  }
+  const repeatAcceptance = !acceptingQuote && body.status === 'Pending' && body.expected_order_total_usd !== undefined;
+  // Check the revision again under the lease even for a status-only acceptance.
+  const acceptingSavedQuote = acceptingQuote && lease.invoice.shipping_quote_status === 'confirmed';
+  if ((acceptingSavedQuote || repeatAcceptance || ((quoteChanged || acceptingQuote) && expectedQuoteRevision !== undefined)) &&
+      currentQuoteRevision !== expectedQuoteRevision) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'The shipping quote has changed. Review the current quote before saving a new amount.', 'shipping_quote_changed');
+  }
+  if (acceptingQuote && lease.invoice.shipping_quote_status !== 'confirmed' && body.shipping_quote_status !== 'confirmed') {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'Save the shipping quote before accepting this order.', 'shipping_quote_required');
   }
   const quoteRevision = currentQuoteRevision + (quoteChanged ? 1 : 0);
   if (lease.invoice.status !== invoice.status || Number(lease.invoice.inventory_deducted) !== Number(invoice.inventory_deducted)) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'Order changed before editing', 'invoice_edit_conflict');
+  }
+  // A second acceptance can acknowledge the original reservation only while
+  // its reviewed amount and stock are still current. Never start another hold.
+  if (repeatAcceptance) {
+    try {
+      const current = await loadLedgerInvoice(env, params.id, accountId);
+      if (current?.status !== 'Pending' || current.total_usd !== body.expected_order_total_usd || lease.invoice.inventory_deducted) {
+        return restError(409, 'The order has changed. Review its current status and total.', 'invoice_edit_conflict');
+      }
+      const deadline = await invoiceEditHoldDeadline(env, params.id, true);
+      if (!deadline) return restError(409, HOLD_EXPIRED_MESSAGE, 'invoice_hold_expired');
+      return json({ success: true, idempotent: true });
+    } finally {
+      await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    }
   }
   try {
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
@@ -7048,6 +7098,18 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       const current = await env.DB.prepare(
         'SELECT id,product_id,custom_name,quantity,price_at_sale,quantity_unit FROM invoice_line_items WHERE invoice_id=? AND account_id=?'
       ).bind(params.id, accountId).all();
+
+      // An edit to the tea can change the reviewed total without changing the
+      // shipping revision. Compare the server's own lines under the same lease.
+      if (acceptingSavedQuote) {
+        const subtotal = (current.results ?? []).reduce(
+          (sum, line) => sum + Number(line.quantity) * Number(line.price_at_sale), 0);
+        const total = subtotal + Number(body.shipping_cost_usd ?? lease.invoice.shipping_cost_usd);
+        if (!Number.isFinite(total) || body.expected_order_total_usd !== roundUsd(total)) {
+          await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+          return restError(409, 'The order has changed. Review the current items and total before accepting.', 'invoice_edit_conflict');
+        }
+      }
 
       // Sending is where a draft becomes a real ask for money. A line still at
       // zero would ask the customer for too little, so say so and let the
@@ -8188,9 +8250,13 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   const updateKeys = Object.keys(body).filter(key => ALLOWED_ITEM_UPDATE_FIELDS.has(key));
   if (updateKeys.length === 0) return restError(400, 'No invoice changes provided', 'validation_failed');
 
-  const invoice = await env.DB.prepare('SELECT * FROM invoices WHERE id = ? AND account_id = ?')
+  const invoice = await env.DB.prepare(`SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    FROM invoices i WHERE i.id = ? AND i.account_id = ?`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
+  if (invoice.quote_before_payment && updateKeys.includes('shipping_cost_usd')) {
+    return restError(409, 'Save the quote in Shipping before accepting this order.', 'shipping_quote_required');
+  }
   if (!['Draft', 'Pending'].includes(String(invoice.status)) || invoice.inventory_deducted) {
     return json({ error: 'Only unpaid Draft or Pending invoices can be edited' }, 400);
   }
@@ -15733,8 +15799,10 @@ const handleUpsertPostSession: Handler = async (request, env, params) => {
     requestedRecapStatus,
   );
 
+  // Taking a published recap back closes it, also where its host put the evening on the Tea table (tablePost.ts).
   const recapWrite = env.DB.prepare(
-    `UPDATE events SET recap_status = ?, updated_at = datetime('now')
+    `UPDATE events SET recap_posted_at = CASE WHEN recap_status = 'published' AND ? = 'draft' THEN NULL ELSE recap_posted_at END,
+       recap_status = ?, updated_at = datetime('now')
      WHERE id = ? AND account_id = ?
        AND (? <> 'published' OR lifecycle_status = 'completed')
        AND (
@@ -15744,7 +15812,7 @@ const handleUpsertPostSession: Handler = async (request, env, params) => {
            WHERE event_id = events.id AND account_id = events.account_id
          )
        )`
-  ).bind(requestedRecapStatus, params.id, accountId, requestedRecapStatus);
+  ).bind(requestedRecapStatus, requestedRecapStatus, params.id, accountId, requestedRecapStatus);
   const [postResult, recapResult] = await env.DB.batch([postSessionWrite, recapWrite]);
   if (
     Number(postResult.meta?.changes || 0) === 0
@@ -16646,37 +16714,37 @@ async function currentInvoiceItems(env: Env, accountId: string, invoiceId: strin
 const PICKUP_DESTINATION = 'In-person pickup in Bali, Indonesia';
 
 async function savedInvoiceContents(env: Env, accountId: string, invoiceId: string) {
-  const [invoice_items, fulfillment, checkout] = await Promise.all([
+  const [invoice_items, fulfillment] = await Promise.all([
     currentInvoiceItems(env, accountId, invoiceId),
-    env.DB.prepare('SELECT fulfillment_method,shipping_quote_status,checkout_shipping_grams,shipping_cost_usd FROM invoices WHERE id=? AND account_id=?')
-      .bind(invoiceId, accountId).first<{ fulfillment_method: string | null; shipping_quote_status: string | null; checkout_shipping_grams: number | null; shipping_cost_usd: number }>(),
-    env.DB.prepare(`SELECT i.shipping_cost_usd, i.checkout_shipping_grams,
-        MIN(h.expires_at) AS deadline
-      FROM invoices i JOIN stock_holds h ON h.invoice_id=i.id AND h.account_id=i.account_id
-      WHERE i.id=? AND i.account_id=? AND i.status='Pending' AND i.inventory_deducted=0
-        AND julianday(h.expires_at)>julianday('now')
-      GROUP BY i.id, i.shipping_cost_usd, i.checkout_shipping_grams`
-    ).bind(invoiceId, accountId).first<{
-      deadline: string;
-      checkout_shipping_grams: number | null;
-      shipping_cost_usd: number;
-    }>(),
+    // A retry must agree with the payment page, including partial stock holds.
+    env.DB.prepare(`SELECT i.status, fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
+        ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment,
+        CASE WHEN i.status='Pending' AND i.inventory_deducted=0 AND i.deleted_at IS NULL
+          THEN ${CHECKOUT_HOLD_DEADLINE_SQL} END AS deadline
+      FROM invoices i WHERE i.id=? AND i.account_id=?`)
+      .bind(invoiceId, accountId).first<{
+        status: string; quote_before_payment: number; fulfillment_method: string | null; shipping_quote_status: string | null;
+        checkout_shipping_grams: number | null; shipping_cost_usd: number; deadline: string | null;
+      }>(),
   ]);
+  const waiting = Boolean(fulfillment?.quote_before_payment);
+  const checkout = fulfillment?.deadline ? fulfillment : null;
+  const manualQuote = fulfillment?.fulfillment_method === 'us_shipping' && fulfillment.shipping_quote_status === 'confirmed';
   return {
     invoice_items,
-    ...(fulfillment?.shipping_quote_status === 'requested' ? { shipping_quote_requested: true } : {}),
-    ...(fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
+    ...(fulfillment?.status !== 'Void' && (waiting || fulfillment?.shipping_quote_status === 'requested') ? { shipping_quote_requested: true } : {}),
+    ...(!waiting && fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
       shipping_quote: { packed_grams: fulfillment.checkout_shipping_grams, shipping_usd: fulfillment.shipping_cost_usd },
     } : {}),
     total_estimate_usd: roundUsd(invoice_items.reduce((sum, line) => sum + Number(line.line_total_usd), 0)),
     ...(checkout?.deadline ? { checkout_payment_deadline: checkout.deadline } : {}),
-    ...(checkout?.checkout_shipping_grams != null ? {
+    ...(checkout && (checkout.checkout_shipping_grams != null || manualQuote) ? {
       shipping_checkout: {
         packed_grams: checkout.checkout_shipping_grams,
         shipping_usd: checkout.shipping_cost_usd,
         payment_deadline: checkout.deadline,
       },
-    } : checkout?.deadline ? { pickup_payment_deadline: checkout.deadline } : {}),
+    } : checkout?.deadline && fulfillment?.fulfillment_method === 'bali_pickup' ? { pickup_payment_deadline: checkout.deadline } : {}),
   };
 }
 
@@ -17079,10 +17147,13 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const shipping = null as { usd: number; packedGrams: number } | null;
       const pickup = pickupRequested && accountId === env.SHOP_PICKUP_ACCOUNT_ID && !deliveryAddress;
       const livePayPal = !personalSeller && accountId === env.PAYPAL_LIVE_ACCOUNT_ID && paypalLiveEnabled(request,env);
+      // A US order from the flagship stays a request until shipping is known.
+      // Being able to take PayPal is not the shop's acceptance of this parcel.
+      const quoteFirst = normalized.value.storeSlug === 'teajia-bali' && !personalSeller && usShippingRequested;
       const payableTea = livePayPal && (usShippingRequested || pickupRequested);
       let checkout: { ownerId: string; lines: Awaited<ReturnType<typeof authorizeInvoiceLines>> } | null = null;
       // Unpriced, unknown-stock and mixed-owner baskets go through review.
-      if ((pickup || shipping || payableTea) && !whatsappHandoff &&
+      if (!quoteFirst && (pickup || shipping || payableTea) && !whatsappHandoff &&
           lines.length > 0 && lines.every(line => line.product_id && line.price_at_sale > 0)) {
         const owner = await env.DB.prepare(`SELECT a.owner_user_id FROM accounts a
           JOIN account_members m ON m.account_id=a.id AND m.user_id=a.owner_user_id
@@ -17210,7 +17281,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         else await notification;
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
-          accountId, source, customerName: name, contact, phone: customerPhone,
+          accountId, source, quoteFirst, customerName: name, contact, phone: customerPhone,
           location: location || null, itemsJson: pricedItemsJson, customerItemsJson: buyerItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
@@ -17429,10 +17500,10 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
     const invoice = await env.DB.prepare(
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
-              fulfillment_method,shipping_quote_status,
+              fulfillment_method,shipping_quote_status,${US_PRIVATE_QUOTE_SQL} AS quote_before_payment,
               cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
-         FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
+         FROM invoices i WHERE i.id = ? AND i.account_id=? AND i.deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
     if (invoice) {
       const paidReceipt = invoice.payment_status === 'paid' && invoice.status !== 'Void' && invoice.status !== 'Draft';
@@ -17465,10 +17536,13 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       order = {
         invoice_id: invoice.id, invoice_number: invoice.invoice_number,
         status: invoice.status, payment_status: invoice.payment_status,
-        fulfillment_method: invoice.fulfillment_method, shipping_quote_status: invoice.shipping_quote_status,
+        fulfillment_method: invoice.fulfillment_method,
+        shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
+        ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
+        ...(payment.payment_deadline ? { order_payment_deadline: payment.payment_deadline } : {}),
         shipping_status: invoice.fulfilled_at ? 'shipped' : invoice.inventory_deducted ? 'ready_to_pack' : 'not_ready',
         shipping_destination: invoice.shipping_destination,
-        shipping_cost_usd: invoice.shipping_cost_usd,
+        shipping_cost_usd: invoice.quote_before_payment ? null : invoice.shipping_cost_usd,
         tracking_number: invoice.tracking_number,
         shipped_at: invoice.fulfilled_at, cancelled_at: invoice.cancelled_at,
         refund_required: Boolean(invoice.refund_required),...refundTotals, stock_exception: invoice.stock_exception,
@@ -17481,7 +17555,10 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
     manualStatus: (row.status as string | null) ?? null,
     invoice: journeyInvoice,
   });
-  if (row.source === 'website' && order?.status === 'Draft') {
+  if (order?.quote_before_payment) {
+    payment = null;
+    journey = unacceptedUsJourney(order.status === 'Void', row.created_at);
+  } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',
       detail: 'We have your request. We will confirm the tea first. Shipping is quoted and charged separately later.',
@@ -19233,9 +19310,12 @@ const handleHostedTableRecap: Handler = async (request, env, params) => {
   if (request.method === 'GET') return hostTableJson(await readHostTableRecap(env.DB, own.table));
   const change = readRecapChange(await request.json().catch(() => null));
   if ('refused' in change) return restError(change.refused.status, change.refused.error, change.refused.code);
+  // Only Publish and Take it back move an evening on or off the Tea table. A plain Save
+  // leaves one its host posted where it is (tablePost.ts), such as a table that goes by its link.
+  const takingBack = !change.publish && (await readHostTableRecap(env.DB, own.table)).published;
   const saved = await saveHostTableRecap(env.DB, own.table, change);
   if ('refused' in saved) return restError(saved.refused.status, saved.refused.error, saved.refused.code);
-  await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
+  if (change.publish || takingBack) await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
   return hostTableJson(saved);
 };
 
@@ -25105,9 +25185,10 @@ function orderAcknowledgementEmailHtml(input: {
   totalUsd: number;
   reference: string;
   trackingUrl: string | null;
+  quoteFirst?: boolean;
 }): string {
   const rows = orderRequestRows(input.lines, input.rate, input.currency);
-  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
+  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">${input.quoteFirst ? 'Estimated subtotal' : 'Total'}</td>` +
     `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
   // No table when there is no line the shop itself priced: nothing of the caller's is repeated.
   const table = input.lines.length
@@ -25130,7 +25211,9 @@ function orderAcknowledgementEmailHtml(input: {
   <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order received</p>
   <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(emailGreetingName(input.customerName))},</p>
   <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
-    Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.
+    ${input.quoteFirst
+      ? 'Nothing is due yet. We’ll check availability and shipping. Follow your order below for the full total and payment deadline. Once we accept your order, we’ll reserve it for 24 hours.'
+      : 'Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.'}
   </p>
   ${table}
   <p style="font-size:13px;color:#7a6a56;margin:0 0 24px">Your reference is <strong style="color:#3a2e24">${emailEscape(input.reference)}</strong>. Please quote it when you write to us.</p>
@@ -25149,6 +25232,7 @@ function orderAcknowledgementEmailHtml(input: {
 async function sendOrderRequestEmails(env: Env, input: {
   accountId: string;
   source: string;
+  quoteFirst?: boolean;
   customerName: string;
   contact: string;
   phone: string | null;
@@ -25224,7 +25308,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   if (contactIsEmail) {
     const customerLines = orderRequestLines(input.customerItemsJson);
     customerDelivery = sendEmail(env, input.contact, `${storeName}: we have your order ${input.reference}`, orderAcknowledgementEmailHtml({
-      storeName,
+      storeName, quoteFirst: input.quoteFirst,
       customerName: input.customerName,
       lines: customerLines,
       rate,
@@ -27285,8 +27369,7 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
         : null,
     };
   });
-  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
-    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  const message = sameOrderMessage(invoice.shop_name, invoice.invoice_number, items);
   // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
   const number = internationalWhatsAppNumber(invoice.whatsapp_number);
   return {
@@ -27307,7 +27390,8 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
             COALESCE(t.line_total, 0) as line_total,
             COALESCE(t.line_count, 0) as line_count,
             i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
-            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
+            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
+            ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment
      FROM invoices i
      LEFT JOIN (
        SELECT invoice_id, account_id,
@@ -27348,6 +27432,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     payment_date: row.payment_date as string | null,
     fulfilled_at: row.fulfilled_at as string | null,
     buyer_received_at: row.buyer_received_at as string | null,
+    quote_before_payment: Boolean(row.quote_before_payment),
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
@@ -27357,11 +27442,12 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     id: r.id as string,account_id:r.account_id,
     invoice_number: r.invoice_number as string,
     status: (r.status as string) || 'Draft',
-    total_amount_usd: Number(r.line_total || 0) + Number(r.shipping_cost_usd || 0),
+    total_amount_usd: roundUsd(Number(r.line_total || 0) + (r.quote_before_payment ? 0 : Number(r.shipping_cost_usd || 0))),
+    ...(r.quote_before_payment ? { quote_before_payment: true } : {}),
     currency: (r.display_currency as string) || 'USD',
     created_at: r.created_at as string,
     line_items_count: Number(r.line_count || 0),
-    payment: payments.get(r.id as string) ?? null,
+    payment: r.quote_before_payment ? null : payments.get(r.id as string) ?? null,
     journey: journeys.get(r.id as string) ?? null,
     refunded_usd:refundMap.get(r.id)||0,refund_due_usd:r.status==='Void'?Math.max(0,roundUsd(Number(payments.get(r.id)?.paid_usd||0)-(refundMap.get(r.id)||0))):0,refund_required:Boolean(r.refund_required),cancelled_at:r.cancelled_at,shipping_destination:r.shipping_destination,tracking_number:r.tracking_number,
   }));
@@ -27384,7 +27470,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const invoice = await env.DB.prepare(
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
             i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
-            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
+            i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status,
+            ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
        AND ${ownership.predicate}
@@ -27421,7 +27508,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     leaf_photo: orderLineLeafPhoto(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
-  const shipping = Number(invoice.shipping_cost_usd || 0);
+  const shipping = invoice.quote_before_payment ? 0 : Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
       'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
@@ -27448,6 +27535,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     payment_date: (invoice.payment_date as string | null) ?? null,
     fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
     buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
+    quote_before_payment: Boolean(invoice.quote_before_payment),
     shipping_quote_status: invoice.shipping_quote_status,
   }], new Map([[invoice.id as string, payment]]));
 
@@ -27464,7 +27552,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   return noStoreJson({
     id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
-    payment,
+    payment: invoice.quote_before_payment ? null : payment,
     journey: journeys.get(invoice.id as string) ?? null,
     status: invoice.status,
     cancelled_at:invoice.cancelled_at,shipping_destination:invoice.shipping_destination,tracking_number:invoice.tracking_number,
@@ -27476,8 +27564,9 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     items,
     subtotal_amount_usd: subtotal,
     shipping_amount_usd: shipping,
-    shipping_quote_status: invoice.shipping_quote_status,
-    total_amount_usd: subtotal + shipping,
+    ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
+    shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
+    total_amount_usd: roundUsd(subtotal + shipping),
     contact: {
       whatsapp: account?.whatsapp_number || null,
       email: account?.contact_email || null,
@@ -27618,20 +27707,11 @@ const handleMarkMyOrderReceived: Handler = async (request, env, params) => {
   if (!ctx) return json({ error: 'Sign in to view your orders' }, 401);
   const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
   const invoice = await env.DB.prepare(
-    `SELECT i.id, i.account_id, i.status, i.fulfilled_at, i.buyer_received_at,
-            EXISTS(SELECT 1 FROM inquiries q WHERE q.converted_invoice_id = i.id AND LOWER(q.status) = 'shipped') AS said_sent
+    `SELECT i.id, i.account_id
        FROM invoices i WHERE i.id = ? AND i.deleted_at IS NULL AND ${ownership.predicate} LIMIT 1`,
   ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
   if (!invoice) return json({ error: 'Order not found' }, 404);
-  if (invoice.buyer_received_at) return json({ received_at: invoice.buyer_received_at });
-  if (String(invoice.status || '') === 'Void' || !(invoice.fulfilled_at || Number(invoice.said_sent) === 1)) {
-    return json({ error: 'This order has not been sent yet.' }, 409);
-  }
-  const receivedAt = new Date().toISOString();
-  await env.DB.prepare(
-    'UPDATE invoices SET buyer_received_at = ? WHERE id = ? AND account_id = ? AND buyer_received_at IS NULL',
-  ).bind(receivedAt, invoice.id, invoice.account_id).run();
-  return json({ received_at: receivedAt });
+  return orderReceivedResponse(await markInvoiceReceived(env, invoice.account_id, invoice.id));
 };
 
 // POST /api/me/orders/:id/keep-in-chest { lineId }: the buyer's one tap.
@@ -28402,12 +28482,15 @@ const handleListSessions: Handler = async (request, env) => {
   const limit = Math.min(100, parseInt(url.searchParams.get('limit') || '50', 10));
 
   let query = `
-    SELECT s.id, s.title, s.status, s.created_at, s.completed_at, s.created_by_user_id,
+    SELECT s.id, s.title, s.status, s.created_at, s.completed_at, s.created_by_user_id, s.event_id,
+           (SELECT j.code FROM tasting_join_codes j
+             WHERE j.session_id = s.id AND s.status = 'active' AND j.revoked_at IS NULL AND j.expires_at > ?
+             ORDER BY j.created_at DESC LIMIT 1) AS join_code,
            (SELECT COUNT(*) FROM tasting_session_members m WHERE m.session_id = s.id) AS member_count,
            (SELECT COUNT(*) FROM tasting_session_teas t WHERE t.session_id = s.id) AS tea_count
     FROM tasting_sessions s
     WHERE s.account_id = ?`;
-  const binds: any[] = [accountId];
+  const binds: any[] = [new Date().toISOString(), accountId];
   if (status === 'active' || status === 'completed') {
     query += ' AND s.status = ?';
     binds.push(status);
@@ -30418,7 +30501,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
+  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; received_at: string | null; paid_at: string | null; words: Record<string, string>; contact: { whatsapp: string | null; email: string | null }; outstanding_usd: number; paid: boolean;
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
@@ -30464,8 +30547,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           ? await sendsInvoice(env, link.account_id, ledgerInvoice.id, viewer.userId, contributor.user_id)
           : false;
         const discount = await readInvoiceDiscount(env, link.account_id, ledgerInvoice.id);
-        const written = await env.DB.prepare(`SELECT i.created_at, i.fulfilled_at, i.tracking_number, a.slug AS shop_slug, a.name AS shop_name FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id WHERE i.id = ? AND i.account_id = ?`)
-          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null; shop_slug: string | null; shop_name: string | null }>();
+        const written = await env.DB.prepare(`SELECT i.created_at, i.fulfilled_at, i.buyer_received_at, i.payment_date, i.tracking_number, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number, a.contact_email FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id WHERE i.id = ? AND i.account_id = ?`)
+          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; buyer_received_at: string | null; payment_date: string | null; tracking_number: string | null; shop_slug: string | null; shop_name: string | null; whatsapp_number: string | null; contact_email: string | null }>();
         // The collection these teas were chosen from, while its link is live.
         const collection = await env.DB.prepare(
           `SELECT c.title, cp.slug FROM invoices i
@@ -30481,6 +30564,10 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
           // Once the order is sent, the link says so: the day and the carrier's number, for a buyer with no account.
           sent: written?.fulfilled_at ? { at: written.fulfilled_at, tracking_number: written.tracking_number?.trim() || null } : null,
+          // The buyer's own word that it reached them, and how to write to the shop, as their order page has both.
+          received_at: written?.buyer_received_at ?? null, paid_at: written?.payment_date ?? null,
+          words: await readBuyerWords(env, ledgerInvoice.id),
+          contact: { whatsapp: written?.whatsapp_number || null, email: written?.contact_email || null },
           // Paid means money came and nothing is owed: a $0 invoice is not "paid".
           outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
           // The sheet's own sums: teas and shipping make the total, and the
@@ -30604,6 +30691,44 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params, executio
     name: viewer?.name || invoice.customer_name,
     contact: viewer?.email ?? null,
   }, executionCtx);
+};
+
+// The buyer speaking on their invoice's own link, for the routes below: it
+// needs no account, the link's token is the permission, and the shop that sent
+// the invoice never speaks for them.
+async function buyerOnPayLink(
+  request: Request, env: Env, params: Record<string, string>, limit: { key: string; tries: number },
+): Promise<{ refused: Response } | { accountId: string; invoiceId: string; body: Record<string, unknown> }> {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!checkRateLimit(`${limit.key}:${ip}`, limit.tries, 600000)) return { refused: restError(429, 'Too many tries. Try again shortly.', 'rate_limited') };
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return { refused: json({ error: 'Not found' }, 404) };
+  const body = (await request.json().catch(() => null) ?? {}) as Record<string, unknown>;
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const { link } = await resolvePayAccess(env, contributor, viewer, typeof body.token === 'string' ? body.token : null);
+  if (!link?.invoice_id) return { refused: json({ error: 'Not found' }, 404) };
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return { refused: json({ error: 'This is your own invoice', code: 'own_invoice' }, 403) };
+  }
+  return { accountId: link.account_id, invoiceId: link.invoice_id, body };
+}
+
+// POST /api/public/people/:slug/pay-access/received { token }
+// "It arrived": the same word as the order page's, on a sent order only. It
+// tells nobody and sends nothing.
+const handlePayLinkReceived: Handler = async (request, env, params) => {
+  const buyer = await buyerOnPayLink(request, env, params, { key: 'payreceived', tries: 12 });
+  if ('refused' in buyer) return buyer.refused;
+  return orderReceivedResponse(await markInvoiceReceived(env, buyer.accountId, buyer.invoiceId));
+};
+
+// POST /api/public/people/:slug/pay-access/words { token, tea, words }
+// What the buyer found in one tea, for the shop alone (buyerWords.ts).
+const handlePayLinkWords: Handler = async (request, env, params) => {
+  const buyer = await buyerOnPayLink(request, env, params, { key: 'paywords', tries: 40 });
+  if ('refused' in buyer) return buyer.refused;
+  const saved = await saveBuyerWords(env, buyer.accountId, buyer.invoiceId, buyer.body.tea, buyer.body.words);
+  return saved.ok ? json({ ok: true }) : json({ error: saved.error }, saved.status);
 };
 
 // Who may change an invoice from its own pay link: the same people Manage
@@ -32301,6 +32426,13 @@ const handleListSends: Handler = async (request, env) => {
     customer: url.searchParams.get('q'),
   });
   return json({ sends });
+};
+
+// The shop's teas people kept lately, by the tea alone; its owner's news on Your Table.
+const handleKeptLately: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json({ teas: await keptLately(env, ctx.accountId) });
 };
 
 const handleGetSend: Handler = async (request, env, params) => {
@@ -35922,6 +36054,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
+  ['GET', '/api/admin/kept-lately', handleKeptLately],
   ['GET', '/api/admin/sends/:kind/:id', handleGetSend],
   ['POST', '/api/public/c/:slug/confirm', handleConfirmCollectionPicks],
 
@@ -36124,7 +36257,7 @@ const routes: [string, string, Handler][] = [
   ...tableThanksRoutes<Env>({
     requireOwnTable: requireOwnHostedTable,
     limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),
-    readPublic: sessionTeaReader, appOrigin,
+    readPublic: sessionTeaReader, appOrigin, optionalUser: optionalAuthenticatedUser,
   }),
   ...tablePourRoutes<Env>({
     stockChanged: invalidatePouredCatalogue,
@@ -36647,6 +36780,8 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/public/people/:slug/pay-access/request', handleRequestPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
   ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
+  ['POST', '/api/public/people/:slug/pay-access/received', handlePayLinkReceived],
+  ['POST', '/api/public/people/:slug/pay-access/words', handlePayLinkWords],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
   ['POST', '/api/public/people/:slug/pay-access/mark-paid', handleMarkPayInvoicePaid],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
@@ -37016,7 +37151,7 @@ const requestHandler = {
     if (request.method === 'OPTIONS') {
       const headers: Record<string, string> = {
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Teajia-Account, X-Filename, X-Client-Evidence-Id, Idempotency-Key',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Teajia-Account, X-Filename, X-Client-Evidence-Id, X-Teajia-Thanks-Guest, Idempotency-Key',
         'Access-Control-Max-Age': '86400',
         'Vary': 'Origin',
       };
