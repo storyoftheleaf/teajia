@@ -15,6 +15,7 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useAuth } from '../../hooks/useAuth';
 import { useStepParam } from '../../hooks/useStepParam';
 import { api } from '../../lib/api';
+import { useHostTables } from './useHostTables';
 import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
 import type { YourTableAnswer, YourTablePlace } from '../../lib/hostingApi';
@@ -32,7 +33,7 @@ export function YourTablePlaceSection() {
   const [step, setStep] = useStepParam('your-table');
   const answer = useQuery({ queryKey: key, queryFn: () => api.hosting.yourTable(), ...PART_QUERY });
   // The host's tables, as their page already reads them: a tea space pours into the one that sits there today.
-  const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
+  const tables = useHostTables();
   const view = partView(answer);
   const settle = (next: YourTableAnswer) => queryClient.setQueryData(key, next);
   const undo = useMutation({ mutationFn: (placeId: string) => api.hosting.undoYourTable(placeId), retry: false, onSuccess: settle });

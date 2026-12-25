@@ -1,0 +1,37 @@
+/* The walk for a new host (HostWalk.tsx): on a phone each photograph runs edge
+   to edge with its words under it; on a laptop the photograph takes two thirds
+   and the words stand beside it. */
+.hwk { max-width: 1240px; margin: 0 auto; font-variant-numeric: lining-nums; }
+/* Back, on the photographs' own left edge. */
+.hwk-top { max-width: 1240px; margin: 0 auto; padding: var(--space-4) var(--space-4) 0; }
+.hwk-step { padding-bottom: var(--space-8); }
+.hwk-photo { position: relative; overflow: hidden; aspect-ratio: 5 / 4; }
+.hwk-two { display: grid; gap: 3px; }
+.hwk-two .hwk-photo { aspect-ratio: 3 / 2; }
+.hwk-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hwk-pair .hwk-photo { aspect-ratio: 4 / 5; }
+.hwk-words {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+.hwk-words :is(h1, h2) {
+  margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: 0.01em;
+  color: var(--tj-read-cream);
+}
+.hwk-words h1 { font-size: var(--fs-host-walk-title); }
+.hwk-words h2 { font-size: var(--fs-host-walk-step); }
+.hwk-words p { margin: 0; max-width: 34ch; font-size: var(--fs-body); line-height: 1.62; color: var(--tj-read-ink); }
+.hwk-words > a { margin-top: var(--space-2); }
+
+@media (min-width: 900px) {
+  .hwk { padding: var(--space-8) var(--space-12) 0; }
+  .hwk-top { padding-inline: var(--space-12); }
+  .hwk-top + .hwk { padding-top: 0; }
+  .hwk-step {
+    display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 56px; align-items: center;
+    padding-bottom: calc(var(--space-12) * 1.5);
+  }
+  .hwk-words { gap: var(--space-4); padding: 0; }
+  .hwk-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hwk-two .hwk-photo { aspect-ratio: 4 / 5; }
+}

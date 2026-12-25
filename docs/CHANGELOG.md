@@ -21,6 +21,10 @@ Tapping two things in quick succession on a busy phone (All, then Waiting in the
 
 Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales, Since yesterday and unshared notes in Guest notes follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
 
+## 2026-12-25: New hosts are walked through what Teajia does for them
+
+Adrian, on the first drawings: "You don't have to tell the hosts how to host", then "I prefer real pictures than rendered graphics", then yes to the page in his own photographs. `/account/host` opens on seven steps (set the day, send one link, the way in, the teas before or after, thank your guests, the same table again) for anyone signed out or with no table yet. Set your table opens the card, by sign-in when needed. A host with tables still opens on the card and finds the walk at the foot, its buttons leading to their own tables. Adrian can change any photograph where it stands. Checks: `src/components/host/HostWalk.test.tsx`, `tests/host-a-table-doors.spec.ts`.
+
 ## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
 
 Adrian: "Yes, let's do this." When a buyer taps It arrived, their parcel shows in Since yesterday on the shop's Your Table. When someone keeps a tea, its owner sees which tea, never who, because the page of kept teas says "Only you can see these". Both were already saved; nothing new is stored.

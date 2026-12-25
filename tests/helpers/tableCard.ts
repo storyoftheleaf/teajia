@@ -19,6 +19,8 @@ export async function setSeats(page: Page, seats: number) {
 export async function writeTableCard(page: Page, card: {
   date: string; time?: string; seats?: number; name?: string; area?: string; door?: string | RegExp;
 }) {
+  // Counting does not wait, and a tap on the open day tray would close it.
+  await expect(page.getByTestId('table-card')).toBeVisible();
   if (!(await page.locator('input[name=date]').count())) await page.getByTestId('table-card-day').click();
   await page.locator('input[name=date]').fill(card.date);
   if (!(await page.locator('input[name=time]').count())) await page.getByTestId('table-card-time').click();

@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { PART_QUERY } from '../../lib/closedPart';
 import { circlesOpen } from '../../lib/circles';
-import { dayWords, numberWord, tableClock } from '../../lib/tableWords';
+import { numberWord, tableClock, inviteWords } from '../../lib/tableWords';
 import { useStepParam } from '../../hooks/useStepParam';
 import { DoorDrawing, SeatCup } from '../teaSpace/drawings';
 import { TEAPOT_LINE } from '../shop/TeawareGlyph';
@@ -168,7 +168,7 @@ export function TableSend({ detail }: HostTablePartProps) {
   return (
     <div className="htp-send" data-host-send>
       <WrittenLink url={table.link} label="Table link" />
-      <ShareLinkRow linkShown className="mt-3" url={table.link} message={`Join my tea table on ${dayWords(day)}.`} />
+      <ShareLinkRow linkShown className="mt-3" url={table.link} message={inviteWords(day)} />
     </div>
   );
 }
