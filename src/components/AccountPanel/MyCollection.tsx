@@ -1,5 +1,5 @@
 
-import { PageBack } from '../shared/PageBack';
+import { PageTop } from '../shared/PageTop';
 import React, { useState, useMemo } from 'react';
 import { Icons } from '../Icons';
 import { AnimatePresence } from 'framer-motion';
@@ -51,8 +51,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
   if (favoriteItems.length === 0) {
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
-        <PageBack onBack={onBack} className="mb-4" />
-        <h1 className="h1 mb-4">Kept teas</h1>
+        <PageTop back={{ onBack }} title="Kept teas" className="!mb-4" />
         {favoriteTeas.length === 0 ? (
           <>
             <p className="text-ui-14 text-tea-text-sec leading-relaxed">
@@ -78,17 +77,12 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
 
   return (
     <div className="animate-[fadeIn_0.3s_ease-out]">
-      <PageBack onBack={onBack} className="mb-4" />
-
-      {/* Header, narrow form chrome, title left, share right */}
-      <div className="flex items-end justify-between mb-5 gap-3">
-        <div className="min-w-0">
-          <h1 className="h1">Kept teas</h1>
-          <p className="text-ui-12 text-tea-text-dim mt-0.5">
-            {favoriteItems.length} {favoriteItems.length === 1 ? 'tea' : 'teas'} kept
-          </p>
-        </div>
-        {!authUser && <button
+      <PageTop
+        className="!mb-5"
+        back={{ onBack }}
+        title="Kept teas"
+        line={`${favoriteItems.length} ${favoriteItems.length === 1 ? 'tea' : 'teas'} kept`}
+        aside={!authUser && <button
           onClick={handleShare}
           className="btn-secondary shrink-0"
         >
@@ -104,7 +98,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
             </>
           )}
         </button>}
-      </div>
+      />
 
       {authUser ? <SendAsCollection productIds={favoriteItems.map(item => item.id)} /> : (
       <button

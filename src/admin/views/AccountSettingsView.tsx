@@ -626,8 +626,8 @@ const LaunchReadinessPanel: React.FC<{
       <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2 lg:grid-cols-[1fr_auto]">
         <div className="min-w-0">
           <p className="label-caps text-tea-text-dim mb-2">Storefront</p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <code className="flex-1 min-w-0 border-b border-tea-border py-1.5 text-ui-12 text-tea-text-sec font-mono truncate">
+          <div className="flex flex-col gap-2">
+            <code className="min-w-0 border-b border-tea-border py-1.5 text-ui-12 text-tea-text-sec font-mono break-all">
               {storefrontUrl}
             </code>
             <div className="flex gap-2 shrink-0">

@@ -818,7 +818,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
         {/* Content */}
         <div ref={scrollRef} className={asPage
-          ? 'flex-1 relative pb-nav-gap'
+          ? 'flex-1 relative pb-6'
           : 'flex-1 min-h-0 overflow-y-auto overscroll-contain relative pb-nav-gap surface-warm'}>
           {/* Account-switcher chip, only when user has multiple memberships
               and we're on the main panel view (any role: Operator/Member/Reader/Staff). */}

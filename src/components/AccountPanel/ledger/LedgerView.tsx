@@ -432,7 +432,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
             >
               {avatarDataUrl
                 ? <img src={avatarDataUrl} alt="" className="h-full w-full object-cover" />
-                : <span className="font-display text-ui-20 text-tea-gold">{displayName.charAt(0).toUpperCase()}</span>}
+                : <span className="font-display text-ui-20 text-tea-gold-lt">{displayName.charAt(0).toUpperCase()}</span>}
             </button>
             <div className="min-w-0">
               <p className={`m-0 truncate font-display font-normal leading-none tracking-[0.01em] text-tea-text ${worksHere ? 'text-ui-26' : 'text-ui-36 lg:text-ui-40'}`} title={displayName}>{displayName}</p>

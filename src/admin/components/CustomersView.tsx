@@ -140,7 +140,7 @@ const relationshipLabel = (kind: ContactRelationshipKind) =>
 
 // ── Table column definitions ──
 const CUSTOMER_COLUMN_DEFS = [
-  { key: 'name',    label: 'Contact', defaultWidth: 'w-[22%]', alwaysVisible: true },
+  { key: 'name',    label: 'Name', defaultWidth: 'w-[22%]', alwaysVisible: true },
   { key: 'company', label: 'Company',  defaultWidth: 'w-[16%]' },
   { key: 'country', label: 'Country',  defaultWidth: 'w-[11%]' },
   { key: 'tags',    label: 'Tags',     defaultWidth: 'w-[15%]' },
