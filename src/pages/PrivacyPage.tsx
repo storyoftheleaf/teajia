@@ -10,6 +10,7 @@ const SECTIONS: Array<{ title: string; body: string[] }> = [
       'If you make an account: your name, your email address, and a password stored only as a scrambled hash. If you sign in with Google, we receive your name and email from Google and nothing else from your account.',
       'If you order: what you ordered, the address you give us for delivery, and how the order was paid and sent. Orders are arranged with you personally, usually over WhatsApp, so the messages you send there stay in WhatsApp.',
       'If you ask for a seat at a table, ask a question, or save favourites and tasting notes: what you wrote and when.',
+      'When you are signed in and open, keep or taste a shop’s tea, that shop sees it as “someone”. It sees your first name only if you choose so, when you sign up or in your account settings.',
     ],
   },
   {
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
         <title>Privacy · Teajia</title>
         <meta name="description" content="What Teajia keeps about you, why, who helps run it, and how to have it changed or removed." />
       </Helmet>
-      <PageTop label="Privacy" title="What we keep, and why" line="Updated 8 October 2026" />
+      <PageTop label="Privacy" title="What we keep, and why" line="Updated 25 December 2026" />
       <div className="space-y-12">
         {SECTIONS.map((s) => (
           <section key={s.title} className="space-y-4 [&>p]:max-w-[68ch] border-t border-tea-border pt-8">

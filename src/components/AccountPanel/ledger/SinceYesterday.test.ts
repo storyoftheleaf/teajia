@@ -14,9 +14,9 @@ describe('since yesterday', () => {
     expect(lines[2].to).toBe('/admin/people/cus');
   });
 
-  it('says a parcel arrived, and that a tea was kept without saying by whom', () => {
-    const lines = newsLines([send({ last_opened_at: null, received_at: '2026-12-24T07:00:00Z' })], [], [{ product_id: 'y562', name: 'Y562', kept_at: '2026-12-24 08:00:00' }], from);
-    expect(lines.map(line => line.words)).toEqual(['Someone kept Y562', 'Mei’s parcel arrived, TJB-00001']);
+  it('says a parcel arrived, and that a tea was kept naming only those who show their first name', () => {
+    const lines = newsLines([send({ last_opened_at: null, received_at: '2026-12-24T07:00:00Z' })], [], [{ product_id: 'y562', name: 'Y562', kept_at: '2026-12-24 08:00:00' }, { product_id: 'red', name: 'Wild Red', kept_at: '2026-12-24 06:00:00', by: ['Noah', 'Sari'] }], from);
+    expect(lines.map(line => line.words)).toEqual(['Someone kept Y562', 'Mei’s parcel arrived, TJB-00001', 'Noah and Sari kept Wild Red']);
     expect(lines[0].to).toContain('y562');
   });
 

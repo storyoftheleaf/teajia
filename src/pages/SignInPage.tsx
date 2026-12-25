@@ -14,6 +14,7 @@ import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib
 import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { emailConsentApi, holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
+import { SHOWN_NAME_LABEL } from '../lib/shownName';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
 import { GoogleDoor } from '../components/auth/GoogleDoor';
 import { PasswordRecovery } from '../components/auth/PasswordRecovery';
@@ -65,6 +66,7 @@ export default function SignInPage() {
   const [passwordOffered, setPasswordOffered] = useState(false);
   // A newcomer from an invoice joins here, so the sign-up box comes with them.
   const emailUpdates = useSignupEmailConsent();
+  const [firstNameShown, setFirstNameShown] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [requestRetryable, setRequestRetryable] = useState(false);
@@ -154,7 +156,7 @@ export default function SignInPage() {
     setLoading(true);
     try {
       await auth.signInWithCode(identifier.trim(), code);
-      if (keeping) void emailConsentApi.finishSignup(emailUpdates.checked, 'code').catch(() => undefined);
+      if (keeping) void emailConsentApi.finishSignup(emailUpdates.checked, 'code', firstNameShown).catch(() => undefined);
     } catch (err: unknown) {
       setError((err as Error)?.message || 'Incorrect code. Please try again.');
     } finally {
@@ -175,13 +177,14 @@ export default function SignInPage() {
 
       {keeping && <div className="mb-3" data-testid="signin-email-consent">
         <EmailConsentBox id="signin-email-updates" checked={emailUpdates.checked} onChange={emailUpdates.choose} label={SIGNUP_EMAIL_CONSENT_LABEL} />
+        <EmailConsentBox id="signin-shown-name" checked={firstNameShown} onChange={setFirstNameShown} label={SHOWN_NAME_LABEL} />
       </div>}
 
       <GoogleDoor
         href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', googleReturn))}`)}
         onClick={() => {
           if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
-          if (keeping) holdSignupEmailConsent(emailUpdates.checked);
+          if (keeping) holdSignupEmailConsent(emailUpdates.checked, firstNameShown);
         }}
       >
         Continue with Google

@@ -55,6 +55,7 @@ import { firstTableOpen } from '../../src/lib/firstTable';
 import { teaShortCode } from '../../src/lib/shortCodes';
 import { createHostArticleHandlers, isHostArticleId } from './hostArticleOffers';
 import { favouritesRoutes } from './favourites';
+import { shownNameRoutes, signupShownNameStatement } from './shownName';
 import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentStatements } from './emailConsent';
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
@@ -2036,7 +2037,7 @@ const handleLogin: Handler = async (request, env) => {
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.-]{3,32}$/;
 
 const handleSignup: Handler = async (request, env) => {
-  const body = await request.json() as { email?: string; password?: string; name?: string; username?: string; email_updates?: unknown };
+  const body = await request.json() as { email?: string; password?: string; name?: string; username?: string; email_updates?: unknown; first_name_shown?: unknown };
   const email = body.email?.trim();
   const password = body.password;
   const name = body.name;
@@ -2084,6 +2085,7 @@ const handleSignup: Handler = async (request, env) => {
   if (typeof body.email_updates === 'boolean') {
     await env.DB.batch(signupEmailConsentStatements(env.DB, id, body.email_updates, 'signup'));
   }
+  if (typeof body.first_name_shown === 'boolean') await signupShownNameStatement(env.DB, id, body.first_name_shown).run();
 
   const code = generateVerificationCode();
   const codeHash = await signVerificationCode(code, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
@@ -36327,6 +36329,7 @@ const routes: [string, string, Handler][] = [
   ['DELETE', '/api/me/private-sits/:id/photos/:photoId', handleMemberPrivateSitPhotos],
   ['PUT', '/api/me/private-sits/:id/photos/:photoId/share', handleMemberPrivateSitPhotos],
   ...favouritesRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...shownNameRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...emailConsentRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...stockPlaceRoutes<Env>({ requireStock: (request, env) => requireBundle(request, env, 'stock') }),
   ...practiceLinesRoutes<Env>({ optionalUser: optionalAuthenticatedUser, requireUser: requireAuthenticatedUser }),

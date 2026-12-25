@@ -12,6 +12,7 @@ import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib
 import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
+import { SHOWN_NAME_LABEL } from '../lib/shownName';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
 import { GoogleDoor } from '../components/auth/GoogleDoor';
 import { inputClass } from '../components/auth/inputClass';
@@ -44,6 +45,7 @@ export default function SignUpPage() {
   const [codeResent, setCodeResent] = useState(false);
   const [verificationFailures, setVerificationFailures] = useState(0);
   const { checked: emailUpdates, choose: chooseEmailUpdates } = useSignupEmailConsent();
+  const [firstNameShown, setFirstNameShown] = useState(false);
 
   useEffect(() => {
     if (!pendingSignup) return;
@@ -74,7 +76,7 @@ export default function SignUpPage() {
     if (weak) { setError(weak); return; }
     setLoading(true);
     try {
-      const pending = await auth.signup(email, password, name, null, emailUpdates);
+      const pending = await auth.signup(email, password, name, null, emailUpdates, firstNameShown);
       setPendingSignup(pending);
       setVerificationCode('');
       setIsEditingSignup(false);
@@ -215,13 +217,14 @@ export default function SignUpPage() {
 
       <div className="mb-3" data-testid="signup-email-consent">
         <EmailConsentBox id="signup-email-updates" checked={emailUpdates} onChange={chooseEmailUpdates} label={SIGNUP_EMAIL_CONSENT_LABEL} />
+        <EmailConsentBox id="signup-shown-name" checked={firstNameShown} onChange={setFirstNameShown} label={SHOWN_NAME_LABEL} />
       </div>
 
       {API_URL && (
         <div className="mb-3">
           <GoogleDoor
             href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(signInPath)}`)}
-            onClick={() => holdSignupEmailConsent(emailUpdates)}
+            onClick={() => holdSignupEmailConsent(emailUpdates, firstNameShown)}
           >
             Continue with Google
           </GoogleDoor>
