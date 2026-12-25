@@ -57,6 +57,30 @@ describe('staff read what their work covers', () => {
     expect(await names('seller')).not.toContain('Maker');
   });
 
+  it('renames, merges and clears a tag in both places a person carries one, and never touches vendor', async () => {
+    const db = shop();
+    db.sqlite.exec(`
+      UPDATE customers SET tags = '["VIP","friend"]' WHERE id = 'c-buyer';
+      UPDATE customers SET tags = '["vendor","friendly"]' WHERE id = 'c-maker';
+      UPDATE customers SET tags = '["friend"]' WHERE id = 'c-foreign';
+    `);
+    const change = async (tag: string, to: string) => (await call(db, `/api/customer-tags/${tag}`, 'owner', 'PUT', { rename_to: to })).status;
+    const read = (id: string) => ({
+      form: JSON.parse((db.sqlite.prepare('SELECT tags FROM customers WHERE id = ?').get(id) as any).tags),
+      added: (db.sqlite.prepare('SELECT tag FROM customer_tags WHERE customer_id = ? ORDER BY tag').all(id) as any[]).map(r => r.tag),
+    });
+    expect(await change('friend', 'close friend')).toBe(200);
+    expect(read('c-buyer')).toEqual({ form: ['VIP', 'close friend'], added: ['close friend'] });
+    expect(read('c-maker')).toEqual({ form: ['vendor', 'friendly'], added: ['close friend', 'vendor'] });
+    expect(read('c-foreign').form).toEqual(['friend']);
+    expect(await change('close%20friend', 'vip')).toBe(200);
+    expect(read('c-buyer')).toEqual({ form: ['VIP', 'vip'], added: ['vip'] });
+    expect(await change('vip', '')).toBe(200);
+    expect(read('c-buyer')).toEqual({ form: [], added: [] });
+    expect(await change('vendor', 'maker')).toBe(200);
+    expect(read('c-maker').form).toEqual(['vendor', 'friendly']);
+  });
+
   it('keeps newsletter addresses for whoever publishes', async () => {
     const db = shop();
     expect(await status(db, '/api/newsletter/subscribers', 'seller')).toBe(403);

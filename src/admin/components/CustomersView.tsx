@@ -20,6 +20,11 @@ import { StockPickDialog } from './StockPickDialog';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { StatusPill } from './StatusPill';
 import { initialsOf } from '../../lib/initials';
+import { EditTags } from './contactTags/EditTags';
+import { tagsOf, tagWords } from './contactTags/tagWords';
+import { useStepParam } from '../../hooks/useStepParam';
+import { useAdminBack } from '../hooks/useAdminBack';
+import { selectHasBundle, useAppStore } from '../../lib/store';
 
 /** Map a CustomerTag to a canonical StatusPill variant */
 function tagVariant(tag: CustomerTag | string): StatusPillVariant {
@@ -137,6 +142,11 @@ const RELATIONSHIP_BADGE_CLASSES: Record<ContactRelationshipKind, string> = {
 
 const relationshipLabel = (kind: ContactRelationshipKind) =>
   CONTACT_RELATIONSHIP_TAXONOMY[kind]?.shortLabel ?? kind;
+
+/** Tag words shown before the rest fold behind "more". */
+const TAG_WORDS_SHOWN = 8;
+/** The plain words that close the tag row. */
+const TAG_ROW_WORD = 'tap-target px-2 text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text';
 
 // ── Table column definitions ──
 const CUSTOMER_COLUMN_DEFS = [
@@ -1325,7 +1335,16 @@ export const CustomersView = () => {
   const { data: customers = [], isLoading, refetch } = useCustomers();
 
   const [search, setSearch] = useState(searchParams.get('search') || '');
-  const [filterTags, setFilterTags] = useState<CustomerTag[]>([]);
+  const [filterTags, setFilterTags] = useState<string[]>([]);
+  const [moreTags, setMoreTags] = useState(false);
+  // Tidying the words is a place of its own, so Back closes it.
+  const [tagsStep, stepTags] = useStepParam('tags');
+  const closeTags = useAdminBack('/admin/people');
+  const canEditTags = useAppStore(s => selectHasBundle(s, 'gather'));
+  const words = useMemo(() => tagWords(customers), [customers]);
+  // A word that was renamed away no longer narrows the list.
+  const chosenTags = useMemo(() => filterTags.filter(tag => words.some(w => w.tag === tag)), [filterTags, words]);
+  const shownWords = moreTags ? words : words.filter((w, i) => i < TAG_WORDS_SHOWN || chosenTags.includes(w.tag));
   const [relationshipFilter, setRelationshipFilter] = useState<ContactRelationshipKind | 'all'>('all');
   const [filterAttendedEvents, setFilterAttendedEvents] = useState(false);
   const [typeFilter, setTypeFilter] = useState<'all' | 'customer' | 'supplier'>('all');
@@ -1366,9 +1385,9 @@ export const CustomersView = () => {
         c.whatsapp?.includes(q)
       );
     }
-    if (filterTags.length > 0) {
+    if (chosenTags.length > 0) {
       // AND logic: customer must have ALL selected tags
-      list = list.filter(c => filterTags.every(ft => c.tags.includes(ft)));
+      list = list.filter(c => { const own = tagsOf(c); return chosenTags.every(tag => own.includes(tag)); });
     }
     if (filterAttendedEvents) {
       list = list.filter(c => (c.eventCount || 0) > 0);
@@ -1391,7 +1410,7 @@ export const CustomersView = () => {
       return 0;
     });
     return list;
-  }, [customers, typeFilter, relationshipFilter, search, filterTags, filterAttendedEvents, sortConfig]);
+  }, [customers, typeFilter, relationshipFilter, search, chosenTags, filterAttendedEvents, sortConfig]);
 
   const handleSave = async (data: CustomerFormData) => {
     try {
@@ -1719,17 +1738,14 @@ export const CustomersView = () => {
                 </button>
               );
             })}
-            {customers.some(c => c.tags.length) && <span className="w-px h-4 bg-tea-border flex-shrink-0" />}
-            {TAG_OPTIONS.map(tag => {
-              const count = customers.filter(c => c.tags.includes(tag)).length;
-              if (count === 0) return null;
-              const isActive = filterTags.includes(tag);
+            {words.length > 0 && <span className="w-px h-4 bg-tea-border flex-shrink-0" />}
+            {shownWords.map(({ tag, count }) => {
+              const isActive = chosenTags.includes(tag);
               return (
                 <button
                   key={tag}
-                  onClick={() => setFilterTags(prev =>
-                    isActive ? prev.filter(t => t !== tag) : [...prev, tag]
-                  )}
+                  aria-pressed={isActive}
+                  onClick={() => setFilterTags(isActive ? chosenTags.filter(t => t !== tag) : [...chosenTags, tag])}
                   className={isActive ? 'pill-active' : 'pill'}
                 >
                   {tag}
@@ -1737,6 +1753,15 @@ export const CustomersView = () => {
                 </button>
               );
             })}
+
+            {words.length > TAG_WORDS_SHOWN && (
+              <button type="button" onClick={() => setMoreTags(more => !more)} aria-expanded={moreTags} className={TAG_ROW_WORD}>
+                {moreTags ? 'Fewer' : `${words.length - TAG_WORDS_SHOWN} more`}
+              </button>
+            )}
+            {canEditTags && words.length > 0 && (
+              <button type="button" onClick={() => stepTags('edit')} className={TAG_ROW_WORD}>Edit tags</button>
+            )}
 
             {/* Attended Events segment filter */}
             {(() => {
@@ -1914,13 +1939,13 @@ export const CustomersView = () => {
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-tea-text-sec">
             <Users size={32} className="opacity-40" />
-            <span className="font-serif italic">{search || filterTags.length > 0 || filterAttendedEvents ? 'Nothing matched, try different words.' : 'No customers yet.'}</span>
-            {(search || filterTags.length > 0 || filterAttendedEvents) && (
+            <span className="font-serif italic">{search || chosenTags.length > 0 || filterAttendedEvents ? 'Nothing matched, try different words.' : 'No customers yet.'}</span>
+            {(search || chosenTags.length > 0 || filterAttendedEvents) && (
               <button onClick={() => { setSearch(''); setFilterTags([]); setFilterAttendedEvents(false); }} className="text-xs text-tea-gold hover:text-tea-gold/80 transition-colors">
                 Clear filters
               </button>
             )}
-            {search && filterTags.length === 0 && !filterAttendedEvents && (
+            {search && chosenTags.length === 0 && !filterAttendedEvents && (
               <button
                 onClick={() => { setEditingCustomer(null); setIsModalOpen(true); }}
                 className="text-xs text-tea-gold hover:text-tea-gold/80 transition-colors mt-1"
@@ -2038,6 +2063,8 @@ export const CustomersView = () => {
         initialData={editingCustomer ? formDataFromCustomer(editingCustomer) : (search && !editingCustomer ? { ...emptyForm, name: search } : undefined)}
         isEditing={!!editingCustomer}
       />
+
+      {tagsStep === 'edit' && canEditTags && <EditTags words={words} onClose={closeTags} onChanged={refetch} />}
 
       {/* Detail Panel */}
       {viewingCustomer && (

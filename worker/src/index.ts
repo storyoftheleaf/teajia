@@ -149,7 +149,7 @@ import {
 } from './mcp';
 import { tastingForShop, tastingHasTerms } from './curateImportTasting';
 import { listVendorProductSales } from './vendorProductSales';
-import { customerTagList, customerTagsForStore, foldHandlesIntoContacts, HANDLE_CHANNELS, withContactHandles } from './customerContactHandles';
+import { customerTagList, renameInTagList, customerTagsForStore, foldHandlesIntoContacts, HANDLE_CHANNELS, withContactHandles } from './customerContactHandles';
 import {
   abandonCurateImport, acceptCurateImportItem, addCurateImportItem, addCurateImportManualItems, addCurateImportSource, analyzeCurateImport, createCurateImport, getCurateImport,
   createVendorForCurateImportGroup, finalizeCurateImportRequest, getCurateImportEvidence, listIncompleteCurateImports, mergeCurateImportItem,
@@ -11864,14 +11864,32 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
     ? null
     : normalizeTag(body.rename_to);
 
+  if (to === from) return json({ success: true, renamed: 0 });
+
+  // The contact form keeps its own list on the person, and to the reader the
+  // two are one set of words, so both change together. "vendor" on that list
+  // is what makes someone a supplier: it is never written or cleared here.
+  const onPerson: D1PreparedStatement[] = [];
+  if (from !== 'vendor' && to !== 'vendor') {
+    const { results } = await env.DB.prepare(
+      `SELECT id, tags FROM customers WHERE account_id = ? AND instr(lower(tags), ?) > 0`
+    ).bind(accountId, from).all<{ id: string; tags: string }>();
+    for (const person of results ?? []) {
+      const next = renameInTagList(person.tags, from, to);
+      if (!next) continue;
+      onPerson.push(env.DB.prepare(
+        `UPDATE customers SET tags = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND tags = ?`
+      ).bind(JSON.stringify(next), person.id, accountId, person.tags));
+    }
+  }
+  const dropOld = env.DB.prepare(
+    `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
+  ).bind(accountId, from);
+
   if (to === null) {
-    await env.DB.prepare(
-      `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
-    ).bind(accountId, from).run();
+    await env.DB.batch([dropOld, ...onPerson]);
     return json({ success: true, deleted: from });
   }
-
-  if (to === from) return json({ success: true, renamed: 0 });
 
   // Insert new rows for every customer holding the old tag, ignoring
   // conflicts (which means the customer already had both). Then delete old.
@@ -11881,9 +11899,8 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
        SELECT lower(hex(randomblob(8))), account_id, customer_id, ?
          FROM customer_tags WHERE account_id = ? AND tag = ?`
     ).bind(to, accountId, from),
-    env.DB.prepare(
-      `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
-    ).bind(accountId, from),
+    dropOld,
+    ...onPerson,
   ]);
 
   return json({ success: true, from, to });

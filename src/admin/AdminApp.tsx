@@ -107,7 +107,6 @@ const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').th
 const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
 const MovementStockView = lazyPreload(() => import('./views/MovementStockView').then((m) => ({ default: m.MovementStockView })));
 const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) => ({ default: m.MagazineView })), ViewFallback);
-const ContributorsView = lazyPreload(() => import('./views/ContributorsView').then((m) => ({ default: m.ContributorsView })));
 const CollectionsView = lazyPreload(() => import('./views/CollectionsView').then((m) => ({ default: m.CollectionsView })));
 const CollectionEditView = lazyPreload(() => import('./views/CollectionEditView').then((m) => ({ default: m.CollectionEditView })));
 const InboundCollectionView = lazyPreload(() => import('./views/InboundCollectionView').then((m) => ({ default: m.InboundCollectionView })));
@@ -197,7 +196,7 @@ const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
   ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
   ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
-  ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
+  ['/admin/wisdom', WisdomView], ['/admin/account-settings', AccountSettingsView],
   ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView],
   ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
   ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
@@ -580,7 +579,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
               <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />
               {/* Tags are one tab of People; the standalone page was a second door to the same screen. */}
-              <Route path="contact-tags" element={<Navigate to={carryQuery("/admin/people?tab=tags", location.search)} replace />} />
+              <Route path="contact-tags" element={<Navigate to={carryQuery("/admin/people?tags=edit", location.search)} replace />} />
 
               {/* Management: admin, owner. Canonical route is /admin/stock;
                   /admin/inventory redirects to it (query string preserved for ?panel= deep links). */}
@@ -668,7 +667,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAuditLogPage /></AdminPage></ProtectedRoute>} />
               <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><MovementStockView /></AdminPage></ProtectedRoute>} />
               <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><MagazineView /></AdminPage></ProtectedRoute>} />
-              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><ContributorsView /></AdminPage></ProtectedRoute>} />
+              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Navigate to={carryQuery("/admin/people?tab=hosts", location.search)} replace /></ProtectedRoute>} />
               <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionsView /></AdminPage></ProtectedRoute>} />
               <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><InboundCollectionView /></AdminPage></ProtectedRoute>} />
               <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionEditView /></AdminPage></ProtectedRoute>} />

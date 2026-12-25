@@ -12,7 +12,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
 | Collections | `/admin/collections` | publish | |
 | Orders | `/admin/activity` | sell | |
-| People | `/admin/people` | any bundle | Tea Masters (owner tier, `/admin/contributors`) |
+| People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`) |
 | Events | `/admin/events` | gather | |
 | Magazine | `/admin/magazine` | publish | Tasting Notes |
 | Wisdom | `/admin/wisdom` | publish | |
@@ -152,7 +152,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/activity-logs` |  | redirect to `/admin/activity?tab=log` |
 | `/admin/people` | PeopleView | any bundle |
 | `/admin/people/:customerId` | CustomerProfilePage | any bundle |
-| `/admin/contact-tags` | ContactTagsView | any bundle |
+| `/admin/contact-tags` | redirects to `/admin/people?tags=edit` | any bundle |
 | `/admin/stock` | InventoryView | catalog or stock |
 | `/admin/inventory` |  | redirect to `/admin/stock` |
 | `/admin/intake` | IntakeWorkspace | catalog or stock |
@@ -184,7 +184,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/platform/audit-log` | PlatformAuditLogPage | platform staff |
 | `/admin/platform/all-stock` | MovementStockView | platform staff |
 | `/admin/magazine` | MagazineView | publish |
-| `/admin/contributors` | ContributorsView | owner tier |
+| `/admin/contributors` | redirects to `/admin/people?tab=hosts` | owner tier |
 | `/admin/collections` | CollectionsView | publish |
 | `/admin/collections/inbound/:pubId` | InboundCollectionView | publish |
 | `/admin/collections/:id` | CollectionEditView | publish |

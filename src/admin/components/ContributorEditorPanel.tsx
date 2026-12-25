@@ -311,7 +311,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
       if (publishing) await api.people.publishContributor(id);
       onSaved();
     } catch (caught: any) {
-      setError(caught?.message || 'Could not save this contributor. Try again.');
+      setError(caught?.message || 'Could not save this host. Try again.');
     } finally { setSaving(false); }
   };
 
@@ -397,7 +397,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
     if (!persistedContributor || saving) return;
     setSaving(true); setError(null);
     try { await api.people.unpublishContributor(persistedContributor.id); onSaved(); }
-    catch (caught: any) { setError(caught?.message || 'Could not unpublish this contributor.'); }
+    catch (caught: any) { setError(caught?.message || 'Could not unpublish this host.'); }
     finally { setSaving(false); }
   };
 
@@ -486,7 +486,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={isNew ? 'Create contributor' : 'Edit contributor'}
+        aria-label={isNew ? 'New host' : 'Edit host'}
         onPaste={onPanelPaste}
         className="sidebar-inset fixed inset-0 z-modal flex flex-col bg-tea-bg"
       >
@@ -658,7 +658,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
           <div className="flex min-w-0 items-center justify-end gap-x-5">
             {uploading && <span className="hidden font-sans text-ui-12 text-tea-text-dim sm:inline" role="status">A photo is arriving</span>}
             {pending && <button type="button" onClick={() => setRequestingChanges(current => !current)} disabled={saving} className={QUIET}>Request changes</button>}
-            {!pending && (isNew || !published) && <button type="button" onClick={() => persist(true)} disabled={saving || uploading} className={ACTION} aria-label="Publish contributor"><span className="sm:hidden">Publish</span><span className="hidden sm:inline">Publish contributor</span></button>}
+            {!pending && (isNew || !published) && <button type="button" onClick={() => persist(true)} disabled={saving || uploading} className={ACTION} aria-label="Publish host"><span className="sm:hidden">Publish</span><span className="hidden sm:inline">Publish host</span></button>}
             {pending && <button type="button" aria-label="Approve submitted changes" onClick={() => persist(true)} disabled={saving} className="btn-primary btn-primary-lg tap-target">{saving ? 'Approving…' : <><span className="sm:hidden">Approve</span><span className="hidden sm:inline">Approve submitted changes</span></>}</button>}
             {!pending && <button type="button" aria-label={isNew ? 'Save draft' : 'Save changes'} onClick={() => persist(false)} disabled={saving || uploading} className="btn-primary btn-primary-lg tap-target">{saving ? 'Saving…' : isNew ? 'Save draft' : <><span className="sm:hidden">Save</span><span className="hidden sm:inline">Save changes</span></>}</button>}
           </div>

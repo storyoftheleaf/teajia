@@ -4,7 +4,7 @@ import { adminListDemand } from './adminListDemand';
 
 describe('Manage first load', () => {
   it('starts the list used by the destination while its code loads', () => {
-    for (const search of ['', '?tab=customers', '?tab=sources', '?customerId=42']) {
+    for (const search of ['', '?tab=customers', '?tab=sources', '?tab=tags', '?tags=edit', '?customerId=42']) {
       expect(adminListDemand('/admin/people/', search)).toBe('customers');
     }
     expect(adminListDemand('/admin/events', '')).toBe('events');
@@ -15,7 +15,7 @@ describe('Manage first load', () => {
     for (const room of ['stock', 'compass', 'events/42', 'people/42', 'tasting-events', 'tasting-events/42']) {
       expect(adminListDemand('/admin/' + room, '')).toBeNull();
     }
-    for (const tab of ['tags', 'team', 'audit', 'purchase-orders']) {
+    for (const tab of ['hosts', 'team', 'audit', 'purchase-orders']) {
       expect(adminListDemand('/admin/people', '?tab=' + tab)).toBeNull();
     }
   });

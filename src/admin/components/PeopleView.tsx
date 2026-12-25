@@ -1,23 +1,29 @@
 import { PageTop } from '../../components/shared/PageTop';
 import { CapsTabs } from '../../components/shared/CapsTabs';
-import React from 'react';
+import React, { Suspense } from 'react';
+import { Plus } from 'lucide-react';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { CustomersView } from './CustomersView';
 import { SourcesView } from './SourcesView';
-import { ContactTagsView } from '../views/ContactTagsView';
+import { lazyPreload } from '../../lib/lazyWithRetry';
 import { useAppStore } from '../store';
 import { useAppStore as useMainStore, selectHasBundle, selectIsOwnerTier } from '../../lib/store';
 
-// Customers, Suppliers and Tags since 2026-09-29 (todo/plans/archive/manage-regroup.md).
+// Hosts moved in from Publish, and tags became words over the customer list
+// (Adrian, 2026-12-25). Earlier moves: todo/plans/archive/manage-regroup.md.
 // Team was a deprecated copy of Members; Audit moved to Settings; Purchase
 // Orders moved to Curate. Their old tab links forward to where they live now.
-type PeopleTab = 'customers' | 'sources' | 'tags';
+type PeopleTab = 'customers' | 'sources' | 'hosts';
 const MOVED_TABS: Record<string, string> = {
   team: '/admin/access',
   audit: '/admin/audit',
   'purchase-orders': '/admin/purchase-orders',
+  tags: '/admin/people?tags=edit',
 };
+
+// The host editor carries the photo tools, so it is not part of opening the list.
+const ContributorsView = lazyPreload(() => import('../views/ContributorsView').then(m => ({ default: m.ContributorsView })));
 
 interface PeopleViewProps {
   userRole: string;
@@ -43,11 +49,12 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
   const tabs: { id: PeopleTab; label: string; visible: boolean }[] = [
     { id: 'customers', label: 'Customers', visible: true },
     { id: 'sources',   label: 'Suppliers', visible: canSeeSources },
-    { id: 'tags',      label: 'Tags',   visible: true },
+    { id: 'hosts',     label: 'Hosts',  visible: ownsThisShop },
   ];
 
   const visibleTabs = tabs.filter(t => t.visible);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const [, openHost] = useStepParam('host');
   const rawTabParam = searchParams.get('tab');
   const movedTo = rawTabParam ? MOVED_TABS[rawTabParam] : undefined;
   const rawTab = rawTabParam as PeopleTab | null;
@@ -67,13 +74,16 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
           className="!mb-0"
           title="People"
           tabs={<CapsTabs ariaLabel="People" tabs={visibleTabs} active={activeTab} onChange={setActiveTab} />}
+          aside={activeTab === 'hosts' && (
+            <button type="button" onClick={() => openHost('new')} className="btn-secondary tap-target"><Plus size={13} aria-hidden /> New host</button>
+          )}
         />
       </div>
 
       <div className="fit-sheet-body flex-1">
         {activeTab === 'customers' && <CustomersView />}
         {activeTab === 'sources' && canSeeSources && <SourcesView />}
-        {activeTab === 'tags' && <ContactTagsView embedded />}
+        {activeTab === 'hosts' && <Suspense fallback={null}><ContributorsView /></Suspense>}
       </div>
     </div>
   );
