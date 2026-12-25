@@ -1,6 +1,6 @@
 ## 2026-12-25: The shop's 75 teaware pieces get their piece count
 
-Their amounts sat in the tea grams column, so Stock showed "?" and an order for a piece could not be confirmed. Adrian said yes to copying them across (migration 0210). Each still reads as not yet counted. Check: `teaware-amounts-in-pieces-migration.test.ts`.
+Their amounts sat in the tea grams column, so Stock showed "?" and an order for a piece could not be confirmed. Adrian said yes to copying them across (migration 0210). Each still reads as not yet counted. The wholesale catalogue, order builder, drafts and launch check now read a piece's stock from its piece count, so one that sells out stops showing as in stock. Check: `teaware-amounts-in-pieces-migration.test.ts`.
 
 ## 2026-12-25: A shop address with a "#" in it opens
 

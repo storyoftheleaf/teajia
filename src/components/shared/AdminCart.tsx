@@ -782,14 +782,14 @@ export const AdminCart: React.FC<AdminCartProps> = ({
                     </span>
                   </div>
                   {/* Stock availability, only relevant for sales */}
-                  {!isPurchase && (
+                  {!isPurchase && ((onHand) => (
                     <div className="flex items-center justify-between mt-1">
-                      <span className={`text-ui-9 num ${item.quantity > item.product.stockGrams ? 'text-tea-gold' : 'text-tea-text-sec/50'}`}>
-                        {item.quantity}{item.product.type === 'Teaware' ? 'u' : 'g'} / {item.product.stockGrams}{item.product.type === 'Teaware' ? 'u' : 'g'} avail.
-                        {item.quantity > item.product.stockGrams && ' (exceeds stock)'}
+                      <span className={`text-ui-9 num ${item.quantity > onHand ? 'text-tea-gold' : 'text-tea-text-sec/50'}`}>
+                        {item.quantity}{item.product.type === 'Teaware' ? 'u' : 'g'} / {onHand}{item.product.type === 'Teaware' ? 'u' : 'g'} avail.
+                        {item.quantity > onHand && ' (exceeds stock)'}
                       </span>
                     </div>
-                  )}
+                  ))(item.product.type === 'Teaware' ? item.product.quantityUnits ?? item.product.stockGrams : item.product.stockGrams)}
                 </div>
               </div>
             ))}

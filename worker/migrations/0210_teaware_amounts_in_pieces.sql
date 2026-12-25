@@ -12,7 +12,8 @@
 -- only where the piece count is still empty and an amount was saved.
 -- What it leaves alone: any piece counted since, stock_grams itself, prices,
 -- stock_known_at, and stock_verified_at, so each still reads as not yet
--- counted. The stock ledger already opened each piece at this same balance.
+-- counted. The stock ledger of the one read that day already
+-- opened at this same balance.
 UPDATE products
 SET quantity_units = CAST(stock_grams AS INTEGER), updated_at = datetime('now')
 WHERE account_id = 'acc_teajia_bali'

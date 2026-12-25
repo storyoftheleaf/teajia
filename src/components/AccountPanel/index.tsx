@@ -424,7 +424,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       return products.filter(product =>
         product.status !== 'Archived'
         && product.is_public !== false
-        && (Number(product.stock_grams) > 0 || Number(product.quantity_units) > 0)
+        && Number(product.type === 'Teaware' ? product.quantity_units ?? product.stock_grams : product.stock_grams) > 0
         && (Number(product.retail_price_per_gram_usd) > 0 || Number(product.fixed_retail_price_usd) > 0)
       ).length;
     },

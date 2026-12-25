@@ -107,12 +107,12 @@ export async function fetchLaunchAudit(accountId: string): Promise<LaunchAudit> 
     Number(p.retail_price_per_gram_usd) > 0 || Number(p.fixed_retail_price_usd) > 0
   );
   const stockedProducts = activeProducts.filter((p) =>
-    Number(p.stock_grams) > 0 || Number(p.quantity_units) > 0
+    Number(p.type === 'Teaware' ? p.quantity_units ?? p.stock_grams : p.stock_grams) > 0
   );
   const imageProducts = activeProducts.filter((p) => Boolean(p.image_url));
   const typedProducts = activeProducts.filter((p) => Boolean(p.type));
   const readyPublicProducts = publicProducts.filter((p) =>
-    (Number(p.stock_grams) > 0 || Number(p.quantity_units) > 0)
+    Number(p.type === 'Teaware' ? p.quantity_units ?? p.stock_grams : p.stock_grams) > 0
     && (Number(p.retail_price_per_gram_usd) > 0 || Number(p.fixed_retail_price_usd) > 0)
     && Boolean(p.product_name)
   );
