@@ -16,6 +16,8 @@ A journey is one thing a person comes to do, from arriving to done. Each one her
 | Journey | What the person wants | Walk | Relies on |
 |---|---|---|---|
 | `teajia:journey:buy-from-invoice` | Buy the tea they were sent an invoice for, and ask for the same again | [`tests/playbook/buy-from-invoice.mjs`](../../tests/playbook/buy-from-invoice.mjs) | The invoice link (`ProfilePaymentPage`), its parcel page (`InvoiceParcel`), a tea's own page on a link, sign-in by emailed code, Money in and Parcels on Your Table |
+| `teajia:journey:host-a-table` | Gather people for tea, from the table's card to the thank-you | [`tests/playbook/host-and-guest.mjs`](../../tests/playbook/host-and-guest.mjs) | Host a table (`TableCardEditor`), the table's own page (`HostedTablePage`, `tableMoments`), the host's WhatsApp to a guest (`seatWhatsApp`) |
+| `teajia:journey:sit-at-a-table` | Come to a table and remember it afterwards | the same walk, on the guest's phone | The invitation and pass (`EventLanding`), the thank-you (`TableThanksPage`), sign-in by emailed code, Your tables |
 
 ## When you change something a journey passes through
 
@@ -30,5 +32,7 @@ A journey is one thing a person comes to do, from arriving to done. Each one her
 node --experimental-sqlite --experimental-strip-types scripts/review-rig.mjs --set all --slot 4
 REVIEW_SITE=http://localhost:7940 REVIEW_API=http://127.0.0.1:8940 node tests/playbook/buy-from-invoice.mjs
 ```
+
+The host's and guest's walk is `node tests/playbook/host-and-guest.mjs` with the same two addresses and `TZ=Asia/Makassar`, the table's own time zone.
 
 Start the first with `DEV_RETURN_VERIFY_CODES=true` in the environment, so the practice shop hands an emailed code back to the walk. Set `REVIEW_CHROMIUM` to a browser already on the machine if Playwright's own is not installed. Use `--set all`: it is the closest to the live site. The two teas are read from the public shop, their prices are invented, and the script refuses any address that is not this machine. The shop accepts six “I've paid” reports in ten minutes, so after six walks close together, wait or start the practice shop again. Names and step ids never change once used, because Adrian's notes hang on them.

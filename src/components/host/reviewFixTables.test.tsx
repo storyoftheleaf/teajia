@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
 import { HostTableAfter, startingWhoCame } from './HostTableAfter';
-import { thanksSends } from './hostTableParts';
+import { seatWhatsApp, thanksSends } from './hostTableParts';
 import { WalkthroughEditor, wayTableOffer } from './WalkthroughEditor';
 import { aWeekOn } from '../../pages/HostedTablePage';
 import { nameReadings, TastingShareStep } from '../tasting/TastingShareStep';
@@ -41,6 +41,20 @@ describe('package 1, your table place (W2-5): the place just kept is offered as 
     expect(wayTableOffer('p1', [...places, { id: 'p2', name: 'Studio', area_hint: 'Ubud', is_table: true }], 'Ubud')).toBeNull();
     expect(wayTableOffer('p1', places, '')).toBeNull();
     expect(wayTableOffer(null, places, 'Ubud')).toBeNull();
+  });
+});
+
+describe('a guest given a seat is written to by the host', () => {
+  const guest = { phone: '+62 812 0000 0001' };
+  const at = (days: number, has_address: number) => ({ link: 'https://teajia.test/event/t', event_date: new Date(Date.now() + days * 86_400_000).toISOString(), has_address });
+  const words = (href: string | null) => new URL(href!).searchParams.get('text');
+  it('has the words and the invitation written, and promises the way in only once there is an address', () => {
+    expect(words(seatWhatsApp(guest, at(3, 1)))).toBe('You have a seat. Open the invitation again to see the way in. https://teajia.test/event/t');
+    expect(words(seatWhatsApp(guest, at(3, 0)))).toBe('You have a seat. Open the invitation again to see it. https://teajia.test/event/t');
+  });
+  it('opens an empty chat once the table has begun, and nothing without a number', () => {
+    expect(seatWhatsApp(guest, at(-1, 1))).toBe('https://wa.me/6281200000001');
+    expect(seatWhatsApp({ phone: null }, at(3, 1))).toBeNull();
   });
 });
 

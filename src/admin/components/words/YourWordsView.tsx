@@ -14,7 +14,7 @@ import { syncNotes } from '../../../lib/notesSync';
 import { useAppStore } from '../../../lib/store';
 import { noteDay, showNotesPractical } from '../../../lib/teaNotes';
 import { marksOn, type WordMark } from '../../../lib/wordMarks';
-import { isSubject, isUnused, type TeaWords, type WordPiece } from '../../../lib/yourWords';
+import { isSubject, isUnused, newestAt, type TeaWords, type WordPiece } from '../../../lib/yourWords';
 import { yourWordsApi } from '../../../lib/yourWordsApi';
 import { useAdminBack } from '../../hooks/useAdminBack';
 import { withParam } from '../inventory/helpers';
@@ -29,12 +29,6 @@ const TABS: ReadonlyArray<{ id: Show; label: string; empty: string; has: (piece:
   { id: 'practical', label: 'Practical', empty: 'Nothing practical is waiting.', has: piece => piece.practical === true },
 ];
 const HOW = { voice: 'Spoken', typed: 'Typed', tasting: 'Tasting', page: 'Written' } as const;
-
-/** The day of the newest words. A subject is not kept in date order. */
-const lastDay = (tea: TeaWords) => {
-  const at = tea.pieces.flatMap(piece => piece.at ?? []).reduce((a, b) => Date.parse(b) > Date.parse(a) ? b : a, '');
-  return at && noteDay(at);
-};
 
 /** Your words: everything you said or wrote about teas, to read, highlight and
  *  ask (Adrian, 2026-12-22 and 23). Opened from Stock's Notes button. */
@@ -176,7 +170,7 @@ export function YourWordsView() {
       <ul>{listed.map(item => <li key={item.id}>
         <button type="button" aria-current={item.id === tea?.id || undefined} onClick={() => setTea(item.id)}>
           <span className="your-words__photo">{item.image && <ThumbImage src={item.image} size={46} alt="" className="h-full w-full" />}</span>
-          <span className="your-words__name"><b>{item.name}</b><span>{lastDay(item)}</span></span>
+          <span className="your-words__name"><b>{item.name}</b><span>{noteDay(newestAt(item) ?? '')}</span></span>
           {item.pieces.some(isUnused) && <span className="your-words__dot" role="img" aria-label="Words not used yet" title="Words not used yet" />}
         </button>
       </li>)}</ul>
