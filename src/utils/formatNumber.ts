@@ -13,8 +13,8 @@ import { roundPriceUp } from '../lib/markup';
 /**
  * ── The record-currency formatters ──────────────────────────────────────────
  *
- * `fmtRecordPricePerGram` and `fmtRecordDollars` print dollars,
- * unconditionally, and that is their whole job.
+ * `fmtRecordDollars` prints dollars, unconditionally, and that is its whole
+ * job.
  *
  * The `$` is not a formatting choice here, it is a statement that the figure is
  * in the shop's record currency. That is right for structured data, an
@@ -35,8 +35,8 @@ import { roundPriceUp } from '../lib/markup';
  *   1. The names say what they are for. `fmtPrice` and `fmtPricePerGram` read
  *      like the default way to print a price, which is exactly how they kept
  *      being picked up. `fmtRecord*` reads like a decision.
- *   2. `fmtPrice` is no longer exported. It has no callers outside this file
- *      and is only the delegate for the per-gram form.
+ *   2. `fmtPrice` and the per-gram record form are gone: nothing outside this
+ *      file used them.
  *   3. lint-colors.sh blocks any import of a `fmtRecord*` name from outside the
  *      record and admin paths (src/admin, src/components/admin-*, the ledger
  *      and PDF surfaces, worker). A customer-facing file that wants one now
@@ -56,11 +56,6 @@ import { roundPriceUp } from '../lib/markup';
  * components/shop/shopPrice. If you are writing a price into markup, a ledger
  * or an invoice, use these.
  */
-
-/** Format a USD price: "$12.50", "$1,250.00". Record currency, module-private. */
-function fmtPrice(amount: number, decimals = 2): string {
-  return '$' + fmtNum(amount, decimals);
-}
 
 /** Customer-facing price, always rounded up to whole dollars: "$13", "$1,250" */
 export function fmtShopPrice(amount: number): string {
@@ -83,11 +78,6 @@ export function fmtShopPricePerGram(amount: number): string {
   return '$' + fmtNum(roundPriceUp(amount), 2) + '/g';
 }
 
-/** Record-currency price-per-gram: "$0.85/g". Books, ledgers, invoices only. */
-export function fmtRecordPricePerGram(amount: number, decimals = 2): string {
-  return fmtPrice(amount, decimals) + '/g';
-}
-
 /**
  * Format a plain number with consistent grouping and decimals.
  * "1250" becomes "1,250.00", "3.5" becomes "3.50".
@@ -100,23 +90,13 @@ export function fmtNum(value: number | null, decimals = 2): string {
   });
 }
 
-/** Format grams: "100g", "1,250g" */
-export function fmtGrams(grams: number): string {
-  return fmtNum(grams, 0) + 'g';
-}
-
-/** Format a year without commas: "2023" (not "2,023") */
-export function fmtYear(year: number | string | undefined): string {
-  if (!year) return '-';
-  return String(year);
-}
-
-/** Format a percentage: "16.7%" */
-export function fmtPct(value: number, decimals = 1): string {
-  return fmtNum(value, decimals) + '%';
-}
-
 /** Record-currency dollar total without cents: "$12,500". Books and KPIs only. */
 export function fmtRecordDollars(amount: number | null): string {
   return amount === null ? '—' : '$' + fmtNum(amount, 0);
+}
+
+/** An amount beside its currency's code: "USD 1,250.00". Empty when there is none. */
+export function fmtCodeAmount(amount: number | null | undefined, currency: string): string {
+  if (amount == null) return '';
+  return `${currency} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }

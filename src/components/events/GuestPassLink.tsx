@@ -1,4 +1,3 @@
-import React from 'react';
 import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { Button } from '../shared/Button';
 import { ManualCopyLink } from '../shared/ManualCopyLink';

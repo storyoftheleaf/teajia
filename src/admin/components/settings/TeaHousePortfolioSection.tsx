@@ -1,3 +1,4 @@
+import { errorSentence } from '../guestNotes/parts';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ImagePlus, X } from 'lucide-react';
@@ -31,10 +32,6 @@ import { SpeakButton } from './SpeakButton';
  */
 const MANAGE_KEY = ['tea-houses', 'manage'] as const;
 const SETTINGS = '/admin/account-settings';
-
-function errorSentence(cause: unknown, fallback: string): string {
-  return cause instanceof Error && cause.message ? cause.message : fallback;
-}
 
 function useSaved() {
   const qc = useQueryClient();

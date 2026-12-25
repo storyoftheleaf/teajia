@@ -1,7 +1,7 @@
 import { CurateRecordTools } from '../../components/curate/CurateRecordTools';
 import { CurateQuotesPanel } from '../../components/curate/CurateQuotesPanel';
 import { CurateVendorFields } from '../../components/curate/CurateVendorFields';
-import { VendorDetailsCard, vendorContacts, type VendorRecord } from '../../components/vendors/VendorDetailsCard';
+import { VendorDetailsCard, type VendorRecord } from '../../components/vendors/VendorDetailsCard';
 import { vendorLinks, wisdomPlaceLink, wisdomTypeLink } from '../../components/vendors/vendorLinks';
 import { VendorCurateTeasCard } from '../../components/vendors/VendorCurateTeasCard';
 import { VendorSalesCard, type VendorOwnOrder } from '../../components/vendors/VendorSalesCard';
@@ -368,5 +368,3 @@ export const VendorProfileView: React.FC = () => {
     </div>
   );
 };
-
-export default VendorProfileView;

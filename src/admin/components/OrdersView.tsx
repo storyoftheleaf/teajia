@@ -7,7 +7,7 @@ import { OrderRefund } from './OrderRefund';
 import { api, AUTH_TOKEN_CHANGED_EVENT, isTokenScopedToAccount } from '../../lib/api';
 import type { InvoiceWithItems, Product } from '../types';
 import { openWhatsAppStatus, buildQuickInvoiceDraftParam } from '../../lib/whatsapp';
-import { ArrowUpRight, Loader2, Search, X, PackageCheck, Plus, StickyNote, Check } from 'lucide-react';
+import { ArrowUpRight, Loader2, Search, X, Plus, StickyNote, Check } from 'lucide-react';
 import { useProducts } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { ConfirmModal } from './ConfirmModal';
@@ -38,7 +38,7 @@ import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { Book, Figure, IndexFrame, IndexRow, Settled, SheetSlot, SubHead, useIsWide, useSheetHost } from './IndexRow';
 import { ActionWord, BoxAction, Sheet, SheetFold, SheetLine, SheetSection } from './Sheet';
-import { CAPS, Dot, MICRO, NOTE, Waits, usd } from './sendType';
+import { Dot, MICRO, NOTE, Waits, usd } from './sendType';
 import { InvoiceStockPlaces } from './inventory/InvoiceStockPlaces';
 
 type Show = 'all' | OrderPlace | 'paid' | 'links';

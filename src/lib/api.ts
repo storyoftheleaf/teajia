@@ -26,7 +26,7 @@ import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from '
 import { createServiceAvailabilityGuard, shouldReportServiceIncident } from './serviceAvailability';
 import type { ShippingRoute } from '../components/shared/routeFreight';
 import type { SupplierFreightBill, SupplierRenamePreview } from '../components/shared/supplierSheetTypes';
-import type { Account, AccountApplication, AccountKind, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, DbArticle, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
+import type { Account, AccountApplication, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
 import type {
   FavoriteWrite,
   PaymentMethod,

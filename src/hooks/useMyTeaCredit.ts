@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AUTH_TOKEN_CHANGED_EVENT, currentSignInToken } from '../lib/api';
+import { currentSignInToken } from '../lib/api';
 import { hostCreditOpen } from '../lib/hostCredit';
 import { hostCreditApi, type MyTeaCredit } from '../lib/hostCreditApi';
 import { useAppStore } from '../lib/store';

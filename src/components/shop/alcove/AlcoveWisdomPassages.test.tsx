@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences } from './AlcoveWisdomPassages';
-import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../../wisdom/reference/listingPassages';
 import { PILOT_FIXTURE_CLAIMS } from '../../../pages/preview/wisdomPilot/fixtureClaims';
 import { PILOT_FIXTURES } from '../../../pages/preview/wisdomPilot/fixtureProducts';

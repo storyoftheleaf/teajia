@@ -34,7 +34,7 @@ const TeaMenuPreview: React.FC<TeaMenuPreviewProps> = ({ teaMenu, eventDate, cla
     <div className={`${className}`}>
       <h3 className="font-display text-ui-20 text-tea-text mb-2">Tea menu</h3>
       <p className="text-ui-12 text-tea-text-sec uppercase tracking-[0.2em] mb-6">
-        {sortedMenu.length} {sortedMenu.length === 1 ? 'selection' : 'selections'} curated for this session
+        {sortedMenu.length} {sortedMenu.length === 1 ? 'tea' : 'teas'}, in pouring order
       </p>
 
       <div className="space-y-4">

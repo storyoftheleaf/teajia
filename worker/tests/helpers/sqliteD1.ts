@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
+import { databaseFromTemplate, templateKey } from './databaseTemplate';
 import { seedFromMigrations } from './migratedSqlite';
 
 class SqliteStatement {
@@ -64,11 +65,16 @@ export class SqliteD1 {
       this.sqlite.exec('PRAGMA foreign_keys = ON');
       return;
     }
-    this.sqlite = new DatabaseSync(':memory:');
-    this.sqlite.exec('PRAGMA foreign_keys = ON');
     if (schema) {
-      this.sqlite.exec(readFileSync(join(process.cwd(), 'worker/schema.sql'), 'utf8'));
+      const sql = readFileSync(join(process.cwd(), 'worker/schema.sql'), 'utf8');
+      this.sqlite = databaseFromTemplate(templateKey('schema', sql), fresh => {
+        fresh.exec('PRAGMA foreign_keys = ON');
+        fresh.exec(sql);
+      });
+    } else {
+      this.sqlite = new DatabaseSync(':memory:');
     }
+    this.sqlite.exec('PRAGMA foreign_keys = ON');
   }
 
   prepare(sql: string) {

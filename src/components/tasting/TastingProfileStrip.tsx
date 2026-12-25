@@ -5,7 +5,6 @@ import { X, ChevronDown, Droplets, Waves, Timer, Flame, Circle } from 'lucide-re
 import {
   resolveTermLabel,
   resolveTermIcon,
-  TERM_MAP,
   LIQUOR_COLORS,
   TASTING_CATEGORY_ORDER,
 } from '../../data/tastingTaxonomy';

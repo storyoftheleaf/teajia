@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { enteredNumber } from '../admin/productUpdatePayload';
 import { CURRENCY_LABELS } from '../components/TeaCompass/PricingRow';

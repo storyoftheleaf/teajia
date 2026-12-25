@@ -69,7 +69,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The same card over the current page | `AlcoveModal` | `src/components/shop/AlcoveModal.tsx` |
 | **The shop's own tea page with an add-on on top** (the pattern for any other page that shows a tea) | `LinkTeaPage` with `top`, `footer`, `yoursLine`; it renders `ProductPage` itself | `src/components/shop/LinkTeaPage.tsx`, used by `PublicCollectionPage`, `PayInvoiceTeas` and the Tea Chest (`CellarView`, a tea the shop shows, by `publicProductId`) |
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
-| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
+| A tea on a private link (collection, invoice), opened on the shop's own page | `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item is built in `linkTeaItem.ts`), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
 | A tea's code (V1T12, V13O2 for teaware) that opens the tea when tapped, on Curate's Library cards, Stock's rows (laptop and phone) and the count bar | `TeaCodeButton`; the code itself from `useTeaShortCode(product)` (pure `teaShortCodeOf`) | `src/components/shared/TeaCodeButton.tsx`, `src/admin/hooks/useTeaShortCode.ts` |
 | The Wisdom page for each plant kind (mother tree, single bush, gushu, wild, garden bushes): `PLANT_KIND_PAGE`, `plantPageHref()`, `isPlantPage()`. The tea box's plant figure and line words link there, and the plant's grade page lists the teas picked from it | `PLANT_KIND_PAGE` | `src/lib/plantFacts.ts` |
@@ -105,6 +105,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 ## Prices, amounts, the cart
 | Need | Use | Lives in |
 |---|---|---|
+| An amount from a shop's records beside its currency's code ("USD 1,250.00"), empty when there is none (wholesale orders) | `fmtCodeAmount(amount, currency)` | `src/utils/formatNumber.ts` |
 | A price in the viewer's currency | `useShopPrice()` | `src/components/shop/shopPrice.ts` |
 | Currency names and aliases (CNY is `Yuan`, TWD is `NT`) | `canonicalCurrency`, `knownCurrency`, `rateToUsd` | `src/lib/currency.ts` |
 | Freight, markup, cost guard (server) | `shippingRate.ts`, `markup.ts`, `costCurrency.ts` | `worker/src/`; read `docs/claude/money.md` |
@@ -229,6 +230,7 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 |---|---|---|
 | A link to sign in or sign up that brings the person back | `authPagePath('signin' \| 'signup', returnTo)` | `src/lib/authNavigation.ts` |
 | Coming back to the tasting after joining | `tastingReturnPath` | same file |
+| The text field on the pages that make or claim an account (sign up, a guest's invite, accepting an account invite) | `inputClass` | `src/components/auth/inputClass.ts` |
 | Continue with Google | `googleSignInHref(`${API_URL}/api/auth/google?return=<path>`)` adds this tab's nonce; `App.tsx` accepts the returned token only through `googleSignInWasStartedHere` | `SignInPage.tsx`, `SignUpPage.tsx`, `src/lib/googleSignInNonce.ts` |
 | Request another reset link from sign-in or an unusable reset link | `PasswordRecovery` | `src/components/auth/PasswordRecovery.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |

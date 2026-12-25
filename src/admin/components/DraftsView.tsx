@@ -214,5 +214,3 @@ const QueueStatus: React.FC<{ onRetry?: () => void; onCompass: () => void }> = (
     )}
   </div>
 );
-
-export default DraftsView;

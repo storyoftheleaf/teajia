@@ -1,4 +1,3 @@
-import React from 'react';
 import '../../styles/tailwind.css';
 import '../../styles/card-utilities.css';
 import { createRoot } from 'react-dom/client';

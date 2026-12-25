@@ -233,7 +233,7 @@ async function askForSeat(
     await sheet.getByLabel('WhatsApp number').fill(options.phone);
   }
   const sent = guest.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
-  await sheet.getByRole('button', { name: /^(Request my seat|Join the waitlist|Join waitlist)/ }).click();
+  await sheet.getByRole('button', { name: /^(Request my seat|Join the waiting list|Join waitlist)/ }).click();
   const response = await sent;
   const text = await response.text();
   let body: { magic_token?: string; status?: string; error?: string } = {};
@@ -436,7 +436,7 @@ for (const size of SIZES) {
           return detail.table;
         };
         const nameB = `Bo Waits ${RUN}${tag}`;
-        const asked = await askForSeat(browser, size, t1!.path, { name: nameB, phone: `81300${RUN.replace(/\D/g, '0').padEnd(5, '0').slice(0, 5)}2`, open: 'Join the waitlist' });
+        const asked = await askForSeat(browser, size, t1!.path, { name: nameB, phone: `81300${RUN.replace(/\D/g, '0').padEnd(5, '0').slice(0, 5)}2`, open: 'Join the waiting list' });
         guestB = asked.guest;
         await check(guestB, 'a full table takes a name on its waiting list', `3-${tag}`, async () => {
           updateShared(w, { b: { name: nameB, token: asked.token } });
@@ -470,7 +470,7 @@ for (const size of SIZES) {
           await guestA.page.getByRole('button', { name: 'I can\'t come', exact: true }).click();
           const modal = guestA.page.getByRole('dialog');
           await modal.getByRole('button', { name: 'I can\'t come', exact: true }).click();
-          await expect(guestA.page.getByText('Reservation cancelled')).toBeVisible();
+          await expect(guestA.page.getByText('Your seat is given back')).toBeVisible();
           await expect(guestA.page.getByRole('heading', { name: 'The way in' })).toHaveCount(0);
         });
         // Every seat at a by-request table needs the host's yes, so the freed seat is not offered:
@@ -792,7 +792,7 @@ for (const size of SIZES) {
           await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
           await sheet.getByLabel('WhatsApp number').fill('81399900011');
           const sent = late.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
-          await sheet.getByRole('button', { name: /^(Request my seat|Join the waitlist)/ }).click();
+          await sheet.getByRole('button', { name: /^(Request my seat|Join the waiting list)/ }).click();
           const response = await sent;
           expect(response.status(), `a new seat request while stopped: ${await response.text()}`).toBeGreaterThanOrEqual(400);
         });

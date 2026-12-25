@@ -1,0 +1,97 @@
+name: Browser suite
+
+# Every browser spec, on main. Pull requests run the specs they changed
+# (playwright.yml, `e2e-changed`); this is the net under everything else.
+#
+# Until 2026-12-25 it ran inside playwright.yml after nearly every merge: 24
+# times on 2026-12-24, 58 of that day's 119 machine-hours, each run a commit or
+# two past the last one. Now a merge starts it when two hours have passed since
+# the last run began, and that one run covers every merge in between. The
+# hourly schedule picks up the last merges of a day, so nothing on main goes
+# untested; when nothing new has landed it stops in seconds.
+#
+# To test main right now: Actions, Browser suite, Run workflow.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'todo/**'
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run that has started always finishes. GitHub keeps one waiting run, the
+# newest, and drops the ones it replaces.
+concurrency:
+  group: browser-suite-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/browser-suite-gate.mjs
+
+      # The mark the next gate reads: this commit's suite has begun.
+      - if: steps.decide.outputs.run == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-suite-started
+          path: ${{ runner.temp }}/browser-suite-started.json
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: error
+
+  e2e:
+    # Two projects, not three: inventory-scroll.spec.ts names "Desktop Chrome"
+    # and "Mobile Chrome" and skips plain "chromium" as redundant with them.
+    # read-delivery-boundary, china-reachability and admin-chunk-failure-production
+    # read dist/, so the build runs first.
+    # The tea-reference specs need their own dev server mode and a private
+    # file; playwright.config.ts leaves them out and they run by hand.
+    runs-on: ubuntu-latest
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        uses: ./.github/actions/install-chromium
+
+      - name: Build
+        run: npm run build
+
+      - name: Full browser suite (shard ${{ matrix.shard }}/4)
+        run: npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --shard=${{ matrix.shard }}/4 --reporter=list

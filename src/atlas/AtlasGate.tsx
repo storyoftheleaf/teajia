@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AUTH_TOKEN_CHANGED_EVENT, hasSession } from '../lib/api';
 import { EmblemLoader } from '../components/shared/EmblemLoader';
 import { SiteNotFound } from '../components/SiteNotFound';

@@ -1,3 +1,4 @@
+import { stampDay } from '../../lib/serverStamp';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { PickTea } from '../shared/teaPick';
 import { referenceFromPayUrl } from '../shared/paymentClaimDomain';
@@ -202,10 +203,7 @@ export function isTrackingTokenShaped(value: string | null | undefined): value i
  * a different date.
  */
 export function formatOrderPlacedOn(raw: unknown): string | null {
-  if (typeof raw !== 'string' || !raw.trim()) return null;
-  const placed = new Date(raw);
-  if (Number.isNaN(placed.getTime())) return null;
-  return placed.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  return typeof raw === 'string' ? stampDay(raw) || null : null;
 }
 
 /**

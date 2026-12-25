@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { familyApi } from '../../../lib/familyApi';
 import type { FamilySheetRange } from '../../../lib/familyContract';
 import { TextAction, errorSentence } from './parts';

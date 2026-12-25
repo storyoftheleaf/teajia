@@ -6291,6 +6291,8 @@ export interface AttentionItem {
   teas?: string[];
   /** Unpriced only: a line has no price (else it is a converted request still a draft). */
   no_price?: boolean;
+  /** Unpriced only: shipping is quoted before payment, so the order is accepted beside its quote, on the order itself. */
+  needs_quote?: boolean;
   /** Unsent only: the order's stock has been taken, so it can be marked sent. */
   stock_taken?: boolean;
   /** Request only: what they wrote with it. */
@@ -6420,7 +6422,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A plain draft the operator is mid-composing does not nag, and a shipped
     // order is water under the bridge.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
               EXISTS (SELECT 1 FROM invoice_line_items l
                        WHERE l.invoice_id = i.id AND COALESCE(l.price_at_sale, 0) <= 0) AS zero_line,
               COUNT(*) OVER () AS total_count
@@ -6533,7 +6535,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
-      ...attentionFacts(row, { invoice_id: String(row.id), no_price: Number(row.zero_line || 0) > 0 }),
+      ...attentionFacts(row, { invoice_id: String(row.id), no_price: Number(row.zero_line || 0) > 0, needs_quote: Boolean(row.quote_before_payment) }),
     });
   }
 
@@ -18899,7 +18901,7 @@ const handleListHostedTables: Handler = async (request, env) => {
   if (!account) return json({ tables: [] });
   const { results } = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status, e.area_hint, e.location_id AS space_id,
-           ${HOST_ASK_SQL},
+           ${HOST_ASK_SQL}, ${seatsTakenSql('e')} AS seats_taken,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'confirmed') AS confirmed,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'requested') AS requested,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'waitlist') AS waitlist
@@ -18925,7 +18927,8 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
   if (!account) return json({ error: 'Table not found' }, 404);
   const table = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.event_end_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status,
-           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, e.timing_kind, e.pourers_by, e.session_flow, ${HOST_ASK_SQL}
+           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, e.timing_kind, e.pourers_by, e.session_flow, ${HOST_ASK_SQL},
+           TRIM(COALESCE(e.address_text, '')) <> '' AS has_address
       FROM events e
      WHERE e.id = ? AND ${OWN_HOSTED_TABLE_SQL}
   `).bind(params.id, account.id, host.userId).first<Record<string, unknown>>();

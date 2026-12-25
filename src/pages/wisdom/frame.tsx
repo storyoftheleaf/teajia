@@ -510,5 +510,3 @@ export const WisdomFallback: React.FC = () => {
     </article>
   );
 };
-
-export default WisdomFallback;

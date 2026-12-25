@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Clock, Star, ChevronDown, ChevronUp, Loader2, Minus, Plus, ExternalLink } from 'lucide-react';
+import { Check, Clock, Star, ChevronDown, ChevronUp, Loader2, Minus, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';

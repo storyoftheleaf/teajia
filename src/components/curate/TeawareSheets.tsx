@@ -1,5 +1,5 @@
 import '../../styles/manage-rooms.css';
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';

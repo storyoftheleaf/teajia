@@ -30,5 +30,3 @@ export const LogoEmblem: React.FC<LogoEmblemProps> = ({
     </svg>
   );
 };
-
-export default LogoEmblem;

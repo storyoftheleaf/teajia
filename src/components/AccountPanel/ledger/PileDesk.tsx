@@ -14,11 +14,11 @@ import { Question as QuestionMark } from '@phosphor-icons/react/dist/csr/Questio
 import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
 import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
 import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import { useIsWide } from '../../../hooks/useIsWide';
 import { useStepParam } from '../../../hooks/useStepParam';
-import { actionLabel, askFor, needsPrice, needsStock } from '../../../admin/components/today/todayWords';
+import { actionLabel, askFor, needsPrice, needsQuote, needsStock, quotePath } from '../../../admin/components/today/todayWords';
 import { TeaCup } from '../../TeaCupIcon';
 import { Button } from '../../shared/Button';
 import { MarkPaidButton } from '../../shared/MarkPaidButton';
@@ -89,6 +89,7 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
   /** A part of the shelf opened in the pile's place. */
   shelf?: React.ReactNode;
 }) {
+  const navigate = useNavigate();
   const wide = useIsWide();
   const three = useIsWide(1180);
   // An opened row, "paper:" for its whole invoice, "edit:" for its edit form.
@@ -115,6 +116,7 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
   // ── One row ─────────────────────────────────────────────────────────────
   const press = (row: PileRow, item: AttentionItem) => {
     if (needsPrice(item)) setOpenParam(`edit:${row.key}`);
+    else if (needsQuote(item)) navigate(quotePath(item));
     else if (item.kind === 'refund') toggle(row.key);
     else if (askFor(item)) setAsking(asking === row.key ? null : row.key);
     else void moves.run(item);

@@ -1,6 +1,5 @@
-import { Currency, ExchangeRate, Product, StoredCurrency } from './types';
+import { ExchangeRate, Product, StoredCurrency } from './types';
 import type { InventoryItem } from '../types';
-import { fetchWithTimeout } from '../lib/api';
 import { roundPriceUp, SHOP_MARKUP_MULTIPLIER } from '../lib/markup';
 import { isUnrecordedCurrency, isoCurrencyCode, rateToUsd } from '../lib/currency';
 

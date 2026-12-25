@@ -1,3 +1,4 @@
+import { BACK_BTN, CTA_FOCUS } from './Projects';
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Icons } from '../Icons';
@@ -56,9 +57,6 @@ const ProjectProvenance: React.FC<{ projectId: string }> = ({ projectId }) => {
     </div>
   );
 };
-
-const CTA_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-2 rounded-md';
-const BACK_BTN = 'flex items-center gap-1.5 mb-8 group min-h-tap rounded-md hover:bg-tea-text/5 px-2 -ml-2';
 
 interface ProjectDetailProps {
   project: AdviseProject;
