@@ -23,7 +23,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   // Two on GitHub's four core machines, measured 2026-12-25 on three eighths of
-  // the suite: two passed 905 tests with none flaky, in about two thirds of the
+  // the suite: two passed 905 tests with none flaky, in about three quarters of the
   // time of one; four starved the dev server and 18 tests failed.
   workers: process.env.CI ? 2 : undefined,
   reporter: 'html',
