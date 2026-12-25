@@ -21,7 +21,7 @@
 .hwk-words h1 { font-size: var(--fs-host-walk-title); }
 .hwk-words h2 { font-size: var(--fs-host-walk-step); }
 .hwk-words p { margin: 0; max-width: 34ch; font-size: var(--fs-body); line-height: 1.62; color: var(--tj-read-ink); }
-.hwk-words .btn-primary { margin-top: var(--space-2); }
+.hwk-words > a { margin-top: var(--space-2); }
 
 @media (min-width: 900px) {
   .hwk { padding: var(--space-8) var(--space-12) 0; }
@@ -29,7 +29,7 @@
   .hwk-top + .hwk { padding-top: 0; }
   .hwk-step {
     display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 56px; align-items: center;
-    padding-bottom: 72px;
+    padding-bottom: calc(var(--space-12) * 1.5);
   }
   .hwk-words { gap: var(--space-4); padding: 0; }
   .hwk-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
