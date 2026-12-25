@@ -5,7 +5,7 @@
  * tea space as the cover with the title over it, the five-step path on a
  * drawn band, each step in its own band alternating photograph and drawing,
  * the spaces already made, Start a conversation as a full-bleed band, then
- * the business cover with the quote and the other three ways in.
+ * the business cover and the other three ways in.
  *
  * Sourcing lives on Tea for your business and sessions on Visit a tea space,
  * so each offer has one home. Every row answers to `adviseLive.ts`: `live` is
@@ -180,7 +180,7 @@ const AdviseRows: React.FC<{
 // (2026-12-02: "it's not about me, it's about creating the tea space").
 const COVER_PHOTO = { url: '/photos/tea-houses/cover.webp', x: 0.62, y: 0.5 };
 
-// ── The business cover beside the quote: a photographed link. ────────────
+// ── The business cover: a photographed link. ─────────────────────────────
 const AdviseBusinessCover: React.FC = () => (
   <Link to="/for-your-space" className="tj-advise-frame tj-advise-business">
     <span className="tj-advise-business-photo" aria-hidden="true"><BandImage src="/start/business-cover.webp" /></span>

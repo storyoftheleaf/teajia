@@ -76,10 +76,11 @@ function render(): string {
 }
 
 // renderToStaticMarkup HTML-escapes text nodes, so a title carrying a plain
-// "&" (three of ours do) lands in the markup as "&amp;". Titles are typed
-// here the way Adrian reads them; this is where that gets translated.
+// "&" (three of ours do) lands in the markup as "&amp;", and an apostrophe as
+// "&#x27;". Words are typed here the way Adrian reads them; this is where
+// that gets translated.
 function htmlText(s: string): string {
-  return s.replace(/&/g, '&amp;');
+  return s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
 }
 
 // The page's own injected stylesheet (the CSS that draws the verb text via
