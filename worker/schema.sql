@@ -4900,6 +4900,3 @@ CREATE TABLE IF NOT EXISTS client_proposals (
   updated_at         TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_client_proposals_account ON client_proposals(account_id, updated_at);
-
--- 0209_tea_space_letter.sql: a space Teajia set up, told as a letter (worker/src/spaceLetter.ts).
-ALTER TABLE tea_space_pages ADD COLUMN letter TEXT;
