@@ -49,7 +49,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 ## New observations
 - [ ] A few tea entries call a tea young or early (seven An Cha, red and oolong lots from 2022 to 2025, and the 2023 raw pu'er cake a488b5ae): their age counts itself, but re-read the words "young", "early" and "beginning" on each by 2029. _(band: agent-runnable)_ _(effort: quick)_
 
-- [ ] The client quotes in `src/data/adviseTestimonials.ts` and the results in `src/data/adviseProjects.ts` have no source; the first quote shows on /advise. Keep only what Adrian says is real. _(band: you-required)_ _(effort: quick)_
+- [ ] The client quotes in `src/data/adviseTestimonials.ts` and the results in `src/data/adviseProjects.ts` have no known source, and no page shows them. The files stay as they are; a quote returns to a page only with the name of who said it. _(band: you-required)_ _(effort: quick)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
 
