@@ -116,6 +116,7 @@ const SiteFixesPage = lazyWithRetry(() => import('./pages/SiteFixesPage'));
 const HostTablePage = lazyWithRetry(() => import('./pages/HostTablePage'));
 const ConnectAssistantPage = lazyWithRetry(() => import('./pages/ConnectAssistantPage'));
 const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
+const ProposalPage = lazyWithRetry(() => import('./pages/ProposalPage'));
 const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
@@ -929,7 +930,7 @@ const AppContent = () => {
   // (/store-launch-playbook?v=steps) keep the shell's padding.
   // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' ||
-    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
+    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname.startsWith('/proposal/') || location.pathname === '/tea-table' ||
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
@@ -1286,6 +1287,7 @@ const AppContent = () => {
                 {/* A host connects ChatGPT or Claude by signing in (OAuth), outside Manage. */}
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
+                <Route path="/proposal/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ProposalPage /></Suspense></ErrorBoundary>} />
                 <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PourInvitePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<PageOutline />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}

@@ -137,4 +137,28 @@ describe('the tea spaces page', () => {
     expect(own.status, await own.clone().text()).toBe(200);
     expect((await (await send('/api/tea-spaces/garden')).json()).space.teajia).toBe('Teajia trained the staff.');
   });
+
+  it('a space Teajia set up carries its letter on its own page, written by Teajia’s own people alone', async () => {
+    const letter = [
+      { kind: 'photo', shape: 'cover', photo: '/photos/tea-spaces/hall-arch.webp' },
+      { kind: 'words', kicker: 'The challenge', lead: ' To look after  thirty people. ' },
+    ];
+    const write = (body: object) => send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body });
+    expect((await write({ letter })).status).toBe(403);
+    db.exec("UPDATE users SET platform_role = 'platform_owner' WHERE id = 'mei'");
+    for (const wrong of [
+      [letter[1], letter[0]], [{ kind: 'words', kicker: 'Only a kicker' }], [{ ...letter[0], photo: 'https://evil.example/x.jpg' }],
+      [{ kind: 'words', lead: 'see https://x.example' }], [{ kind: 'film' }], 'a letter',
+    ]) expect((await write({ letter: wrong })).status, JSON.stringify(wrong)).toBe(400);
+    expect((await write({ letter, shown: true })).status).toBe(200);
+    // Another save leaves the letter as it is.
+    expect((await write({ line: 'By the garden.' })).status).toBe(200);
+    expect((await (await send('/api/tea-spaces/garden')).json()).space.letter).toEqual([
+      { ...letter[0], heading: null, line: null },
+      { kind: 'words', kicker: 'The challenge', lead: 'To look after thirty people.', text: null },
+    ]);
+    expect((await (await send('/api/tea-spaces')).json()).spaces[0]).not.toHaveProperty('letter');
+    expect((await write({ letter: null })).status).toBe(200);
+    expect((await (await send('/api/tea-spaces/garden')).json()).space).not.toHaveProperty('letter');
+  });
 });

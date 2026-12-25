@@ -61,6 +61,7 @@ import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
+import { readProposalByLink } from './clientProposals';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -13901,6 +13902,15 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   return response;
 };
 
+/** A client's proposal, read by its private link (worker/src/clientProposals.ts). A closed link is simply not there. */
+const handleReadProposal: Handler = async (_request, env, params) => {
+  const proposal = await readProposalByLink(env.DB, params.token);
+  const response = proposal ? json({ proposal }) : json({ error: 'Not found' }, 404);
+  response.headers.set('Cache-Control', 'private, no-store');
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return response;
+};
+
 /** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
 async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
   // Asks wait in Your Table and reach the host in one batched note
@@ -19593,7 +19603,7 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     return hostTableJson({ page, shown: await isShown(), ...about }, 201);
   }
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const role = body?.teajia !== undefined
+  const role = body?.teajia !== undefined || body?.letter !== undefined
     ? (await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(host.userId).first<{ platform_role: string | null }>())?.platform_role
     : null;
   const next = readSpacePageInput(body, account.id, current, isSiteOwn(role));
@@ -35968,6 +35978,7 @@ const routes: [string, string, Handler][] = [
   // Public collection pages — no auth, link-gated by slug.
   ['GET',  '/api/public/c/:slug', handleGetPublicCollection],
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
+  ['GET', '/api/public/proposals/:token', handleReadProposal],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
   ['GET', '/api/admin/kept-lately', handleKeptLately],

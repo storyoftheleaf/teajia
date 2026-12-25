@@ -133,6 +133,11 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     tools: ['find_customer', 'get_customer', 'create_customer', 'update_customer', 'tag_customer', 'untag_customer'],
   },
   {
+    title: 'A tea space for someone',
+    copy: 'Turn a talk with someone who wants a tea space into a proposal, and open a private link to it.',
+    tools: ['write_space_proposal', 'list_space_proposals', 'get_space_proposal', 'share_space_proposal'],
+  },
+  {
     title: 'Sessions and the Tea Table',
     copy: 'Open sessions, answer who is coming, and look after what is shown on the Tea Table.',
     tools: [

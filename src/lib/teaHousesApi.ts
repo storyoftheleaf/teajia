@@ -62,7 +62,14 @@ export type PublicTeaSpace = {
   /** What Teajia brought to the space; only ever on the site's own people's spaces. */
   teajia?: string | null;
   served_by: { name: string; slug: string } | null;
+  /** A space Teajia set up, told as a letter (worker/src/spaceLetter.ts); only ever on its own page. */
+  letter?: LetterPart[];
 };
+
+/** One part of a letter: a passage, or a photograph set into it. The first may be the cover. */
+export type LetterPart =
+  | { kind: 'words'; kicker: string | null; lead: string | null; text: string | null }
+  | { kind: 'photo'; shape: 'cover' | 'band' | 'beside' | 'wide'; photo: string; heading: string | null; line: string | null };
 
 /**
  * A space that is a house of its own (it names its keeper) is Teajia's work
