@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1999, this cake is twenty-seven years old, far past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How a Liu Bao was stored shapes it as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner."
+        "text": "Made in 1999, this cake is {age 1999} years old, far past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How a Liu Bao was stored shapes it as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner."
       }
     ],
     "notice": {

@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "[Red tea](red:definition), the fully oxidised tea that English calls black tea, has [no tradition of ageing](red:ageing). Sealed, it is expected to keep its quality for a year and a half to three years. This leaf has been kept for forty-nine years, long past that span."
+        "text": "[Red tea](red:definition), the fully oxidised tea that English calls black tea, has [no tradition of ageing](red:ageing). Sealed, it is expected to keep its quality for a year and a half to three years. This leaf has been kept for {age 1977} years, long past that span."
       }
     ],
     "notice": {

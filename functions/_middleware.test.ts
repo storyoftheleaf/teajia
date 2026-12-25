@@ -667,6 +667,14 @@ describe("a tea's link preview says what its own page opens on", () => {
     expect(description).not.toContain('curated by Teajia');
   });
 
+  it('gives the tea its age as it is on the day the link is opened', async () => {
+    const tea = { id: '163dd7e7-68f8-4440-b9d8-dc0682df2fbf', product_name: 'Aged Oolong', type: 'Oolong', description: null };
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 1) });
+    try {
+      expect((await previewOf(tea)).product.description).toBe('An oolong from China, made in 2012 and now fifteen years old.');
+    } finally { vi.useRealTimers(); }
+  });
+
   it('falls back to the shop’s own words, then to a plain line with no dash', async () => {
     expect((await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', description: 'Public introduction' })).product.description).toBe('Public introduction');
     expect((await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', origin_country: 'China' })).product.description).toBe('Inward, Dark tea from China.');

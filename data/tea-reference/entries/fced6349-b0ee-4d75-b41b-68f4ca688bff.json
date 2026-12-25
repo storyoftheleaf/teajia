@@ -26,7 +26,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This lot was made in 2025, so it is one year old. The oolong people put away for years is the well-made, [well-roasted kind](oolong:ageing), such as Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong, while light, green-style oolong is a tea to drink fresh. There are no agreed ages at which an oolong counts as aged."
+        "text": "This lot was made in 2025, so it is {age 2025} years old. The oolong people put away for years is the well-made, [well-roasted kind](oolong:ageing), such as Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong, while light, green-style oolong is a tea to drink fresh. There are no agreed ages at which an oolong counts as aged."
       }
     ],
     "notice": {

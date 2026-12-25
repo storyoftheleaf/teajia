@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea was made in 2024, so it is two years old and near the beginning of its life. An Cha is a dark tea that people [keep for years](liu-an:ageing), and it grows redder in the cup as it goes."
+        "text": "This tea was made in 2024, so it is {age 2024} years old and near the beginning of its life. An Cha is a dark tea that people [keep for years](liu-an:ageing), and it grows redder in the cup as it goes."
       }
     ],
     "notice": {

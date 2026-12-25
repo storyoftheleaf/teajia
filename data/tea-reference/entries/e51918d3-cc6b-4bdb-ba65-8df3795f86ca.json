@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Not every oolong gets the chance to grow old. The ones people put away [to age](oolong:ageing) are well made and well roasted, and a heavier roast makes for a slower change. As the years go by the roast loses its edge and the liquor deepens towards red-brown. This one, from the 1980s, has had some forty years to change."
+        "text": "Not every oolong gets the chance to grow old. The ones people put away [to age](oolong:ageing) are well made and well roasted, and a heavier roast makes for a slower change. As the years go by the roast loses its edge and the liquor deepens towards red-brown. This one, from the 1980s, has had some {age 1980s} years to change."
       }
     ],
     "notice": {

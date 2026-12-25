@@ -39,7 +39,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The cake was made in 2015. At eleven years it has just passed the ten or so at which people start to call a ripe pu’er [aged](shou:age-aged)."
+        "text": "The cake was made in 2015. At {age 2015} years it has passed the ten or so at which people start to call a ripe pu’er [aged](shou:age-aged)."
       }
     ],
     "notice": {

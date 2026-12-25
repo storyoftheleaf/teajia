@@ -30,7 +30,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At thirty-six years, this brick has spent the decades since its pressing in Guangzhou’s tea trade. After ten years or more a ripe pu’er counts as [aged](shou:age-aged), and the leaf keeps changing slowly with the air and moisture around it. That is why where a brick spent its years shapes it as much as how many there were."
+        "text": "At {age 1990} years, this brick has spent the decades since its pressing in Guangzhou’s tea trade. After ten years or more a ripe pu’er counts as [aged](shou:age-aged), and the leaf keeps changing slowly with the air and moisture around it. That is why where a brick spent its years shapes it as much as how many there were."
       }
     ],
     "notice": {

@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This basket is six years old, twice as long as An Cha commonly rests before it is sold. An Cha is packed against a lining of [bamboo leaf](liu-an:basket), and it picks up something of the bamboo from it. As the tea gets older [the charcoal settles](liu-an:ageing) and the cup deepens toward red."
+        "text": "This basket is {age 2020} years old, at least twice as long as An Cha commonly rests before it is sold. An Cha is packed against a lining of [bamboo leaf](liu-an:basket), and it picks up something of the bamboo from it. As the tea gets older [the charcoal settles](liu-an:ageing) and the cup deepens toward red."
       }
     ],
     "notice": {

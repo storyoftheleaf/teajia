@@ -42,7 +42,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "It was pressed in 2009, which gives it seventeen years. That puts it past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why where a brick like this was kept matters as much as how long."
+        "text": "It was pressed in 2009, which gives it {age 2009} years. That puts it past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why where a brick like this was kept matters as much as how long."
       }
     ],
     "notice": {

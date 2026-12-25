@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The tea was made in 1990, so it has had thirty-six years to rest. A full roast is the kind of rock tea that is [kept for years](yancha:ageing), and the heavier the roast, the longer it stays good. With age the fire of the roast settles."
+        "text": "The tea was made in 1990, so it has had {age 1990} years to rest. A full roast is the kind of rock tea that is [kept for years](yancha:ageing), and the heavier the roast, the longer it stays good. With age the fire of the roast settles."
       }
     ],
     "notice": {

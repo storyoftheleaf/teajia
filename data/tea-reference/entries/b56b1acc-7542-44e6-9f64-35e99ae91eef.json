@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The cake was made in 1976, which makes it fifty years old. A well kept raw pu’er shows its age [in the colour of the cup](sheng:ageing), going from pale gold to amber and later to red. Chinese medicine tells the same story as a change of temperature: it calls the [young tea cold](sheng:ageing-tcm) and says that years of slow change turn the cold into a soft warmth."
+        "text": "The cake was made in 1976, which makes it {age 1976} years old. A well kept raw pu’er shows its age [in the colour of the cup](sheng:ageing), going from pale gold to amber and later to red. Chinese medicine tells the same story as a change of temperature: it calls the [young tea cold](sheng:ageing-tcm) and says that years of slow change turn the cold into a soft warmth."
       }
     ],
     "notice": {

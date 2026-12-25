@@ -40,7 +40,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The cake dates from 2006, so it is twenty years old now. [Red tea](red:ageing) is mostly drunk in its first few years, and this cake has had two decades."
+        "text": "The cake dates from 2006, so it is {age 2006} years old now. [Red tea](red:ageing) is mostly drunk in its first few years, and this cake has had far longer than that."
       }
     ],
     "notice": {

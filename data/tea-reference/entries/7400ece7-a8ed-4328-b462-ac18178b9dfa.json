@@ -37,7 +37,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This lot was made in 1990, which gives it thirty-six years. [Dark tea is made to be kept](dark:ageing), and the trade values it more as the years go on."
+        "text": "This lot was made in 1990, which gives it {age 1990} years. [Dark tea is made to be kept](dark:ageing), and the trade values it more as the years go on."
       }
     ],
     "notice": {

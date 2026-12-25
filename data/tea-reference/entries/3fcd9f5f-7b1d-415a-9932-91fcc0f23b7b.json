@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea is from 2024, so it is two years old. An Cha is a tea people keep, and over the years in the basket [the cup turns redder](liu-an:ageing)."
+        "text": "This tea is from 2024, so it is {age 2024} years old. An Cha is a tea people keep, and over the years in the basket [the cup turns redder](liu-an:ageing)."
       }
     ],
     "notice": {

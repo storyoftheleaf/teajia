@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "It has been kept for forty-three years. Only oolong that was well made and well roasted is set aside to age, because a light, green oolong fades if it is kept too long, and damp is the danger for oolong that was not dried and roasted enough. Through years of [storage](oolong:ageing), good oolong is often roasted again at low heat to drive off the moisture it has taken in, and as the decades pass its liquor deepens towards red-brown."
+        "text": "It has been kept for {age 1983} years. Only oolong that was well made and well roasted is set aside to age, because a light, green oolong fades if it is kept too long, and damp is the danger for oolong that was not dried and roasted enough. Through years of [storage](oolong:ageing), good oolong is often roasted again at low heat to drive off the moisture it has taken in, and as the decades pass its liquor deepens towards red-brown."
       }
     ],
     "notice": {

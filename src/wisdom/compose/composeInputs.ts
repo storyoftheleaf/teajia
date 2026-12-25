@@ -22,6 +22,7 @@ import { ABOUT_WORDS, wordCount } from '../reference/depths';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
+import { ageProblems } from '../../../shared/teaAge';
 import { matchCultivar } from '../cultivars';
 import { PLANT_KINDS, type FactSource, type PlantKind } from '../../lib/curateStructuredFields';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
@@ -355,6 +356,7 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     for (const segment of entrySegments(part.text)) {
       if (segment.claimId && !allowed.has(segment.claimId)) problems.push({ where: part.where, problem: `links ${segment.claimId}, which was not supplied` });
     }
+    if (part.story) for (const problem of ageProblems(part.text, inputs.record.year?.replace(/^the /, ''))) problems.push({ where: part.where, problem });
     if (/[—–]/.test(plain)) problems.push({ where: part.where, problem: 'uses a dash; the house style has none' });
     const superlative = SUPERLATIVE.exec(plain);
     if (superlative) problems.push({ where: part.where, problem: `superlative "${superlative[0]}"` });

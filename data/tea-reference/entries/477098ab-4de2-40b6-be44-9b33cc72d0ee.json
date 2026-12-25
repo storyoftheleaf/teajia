@@ -37,7 +37,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At twenty-eight years old, this cake belongs to the style’s third decade. [Yunnan learned the pile](shou:piling-1973) in 1973, when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and by 1975 Menghai’s method had settled into the ripe pu’er made today. [Past ten years](shou:age-aged), a ripe pu’er keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
+        "text": "At {age 1998} years old, this cake belongs to the style’s third decade. [Yunnan learned the pile](shou:piling-1973) in 1973, when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and by 1975 Menghai’s method had settled into the ripe pu’er made today. [Past ten years](shou:age-aged), a ripe pu’er keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
       }
     ],
     "notice": {

@@ -26,7 +26,7 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A green tea made in Japan in 1930, ninety-six years ago. The record names the country but not the prefecture where the leaf was grown."
+        "text": "A green tea made in Japan in 1930, {age 1930} years ago. The record names the country but not the prefecture where the leaf was grown."
       },
       {
         "layer": "age",

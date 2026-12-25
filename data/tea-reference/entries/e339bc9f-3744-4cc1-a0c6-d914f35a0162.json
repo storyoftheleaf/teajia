@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea has had thirty-one years. Anxi sorts its Tieguanyin into [light, roasted and aged styles](tieguanyin:styles), and Tieguanyin kept for years is a kind of its own, chenxiang, which people call old Tie. The roasted style is the older one, while the light green style took over in Anxi from the 1990s, so a 1995 tea comes from the years of that change. The charcoal roasted kind is the one people [keep for years](tieguanyin:ageing), letting the fire of the roast settle as time passes."
+        "text": "This tea has had {age 1995} years. Anxi sorts its Tieguanyin into [light, roasted and aged styles](tieguanyin:styles), and Tieguanyin kept for years is a kind of its own, chenxiang, which people call old Tie. The roasted style is the older one, while the light green style took over in Anxi from the 1990s, so a 1995 tea comes from the years of that change. The charcoal roasted kind is the one people [keep for years](tieguanyin:ageing), letting the fire of the roast settle as time passes."
       }
     ],
     "notice": {

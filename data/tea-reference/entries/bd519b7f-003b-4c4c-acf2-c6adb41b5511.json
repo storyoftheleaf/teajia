@@ -26,7 +26,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "Raw pu’er from Yunnan, made in 1980 and kept as loose leaf. At forty-six years it sits well past any line the trade draws for [aged](sheng:ageing): some count from ten years, many wait for twenty or more."
+        "text": "Raw pu’er from Yunnan, made in 1980 and kept as loose leaf. At {age 1980} years it sits well past any line the trade draws for [aged](sheng:ageing): some count from ten years, many wait for twenty or more."
       },
       {
         "layer": "type",

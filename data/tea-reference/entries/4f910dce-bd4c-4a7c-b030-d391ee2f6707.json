@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The brick was made in the 1990s, roughly two decades after that trip. Even the last year of the decade is twenty-seven years ago now, and the trade begins to talk about [aged ripe pu’er](shou:age-aged) at around ten. The leaf inside goes on changing slowly with the air and moisture around it."
+        "text": "The brick was made in the 1990s, roughly two decades after that trip. Even the last year of the decade is {age 1999} years ago now, and the trade begins to talk about [aged ripe pu’er](shou:age-aged) at around ten. The leaf inside goes on changing slowly with the air and moisture around it."
       }
     ],
     "notice": {

@@ -39,7 +39,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This one is from 2024, so it is two years old. A young An Cha still has something of the [charcoal](liu-an:ageing) about it, and the years take that edge off."
+        "text": "This one is from 2024, so it is {age 2024} years old. A young An Cha still has something of the [charcoal](liu-an:ageing) about it, and the years take that edge off."
       }
     ],
     "notice": {

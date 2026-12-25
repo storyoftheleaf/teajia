@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea was made in 1990, so it has had thirty-six years in storage, and those years have turned the leaf dark. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that how a tea was kept matters as much as how long. The style has come through hard decades. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades that followed the planned economy, and then farmers leaving tea for other work, brought production down further."
+        "text": "This tea was made in 1990, so it has had {age 1990} years in storage, and those years have turned the leaf dark. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that how a tea was kept matters as much as how long. The style has come through hard decades. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades that followed the planned economy, and then farmers leaving tea for other work, brought production down further."
       }
     ],
     "notice": {

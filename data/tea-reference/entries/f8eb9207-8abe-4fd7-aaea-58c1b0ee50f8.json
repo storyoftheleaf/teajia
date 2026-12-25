@@ -29,7 +29,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea is around fifty years old. [Collectors came looking](sheng:history-modern) for aged raw pu’er through the 1980s and 1990s, with Taiwan leading the way, and this tea has been ageing since before they began. The change in a raw pu’er comes from [slow oxidation and from microbes](sheng:storage), working together a little more each year."
+        "text": "This tea is around {age 1970s} years old. [Collectors came looking](sheng:history-modern) for aged raw pu’er through the 1980s and 1990s, with Taiwan leading the way, and this tea has been ageing since before they began. The change in a raw pu’er comes from [slow oxidation and from microbes](sheng:storage), working together a little more each year."
       }
     ],
     "notice": {

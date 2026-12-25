@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildWisdom } from '../../tea-reference-markdown/lib/page-builder.mjs';
+import { withAges } from '../../../shared/teaAge.ts';
 import { readEntries } from './entries.mjs';
 
 const KIND = { tea_family: 'Tea family', tea_type: 'Style', major_region: 'Region', tea_area: 'Place', leaf_grade: 'Grade', cultivar: 'Plant', named_tea: 'Named tea', reference_topic: 'Topic' };
@@ -51,7 +52,7 @@ export async function reviewItems(root, { scopes = {}, pages: onlyPages = null, 
       groupLabel: file.record.name,
       groupMeta: [file.record.type, file.record.form, file.record.year, file.record.origin].filter(Boolean).join(' · '),
       label: file.record.chineseName ?? '',
-      paragraphs: (file.entry?.paragraphs ?? []).map(part => part.text),
+      paragraphs: (file.entry?.paragraphs ?? []).map(part => withAges(part.text)),
       leftOut: file.record.leftOutNameWords ?? [],
       nameNotes: file.record.nameNotes ?? [],
       notice: file.entry?.notice ?? null,

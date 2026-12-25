@@ -51,11 +51,12 @@ export const GENERATED_ENTRIES: Readonly<Record<string, ComposedEntry>> = {${lin
 /**
  * An entry's opening sentence in plain words, with its Wisdom marks taken off:
  * what a pasted link to the tea says under its name. The same words the tea's
- * page opens on, so the preview says nothing the page does not.
+ * page opens on, so the preview says nothing the page does not. An age stays
+ * marked ({age 1990}); the preview writes it for the year it is asked.
  */
 export function entryOpener(entry) {
   const plain = (entry.paragraphs[0]?.text ?? '').replace(/\[([^\]]+)\]\([a-z0-9-]+:[a-z0-9-]+\)/g, '$1').replace(/\s+/g, ' ').trim();
-  return plain.match(/^.*?[.!?](?=\s+[A-Z“"‘']|$)/)?.[0] ?? plain;
+  return plain.match(/^.*?[.!?](?=\s+[A-Z{“"‘']|$)/)?.[0] ?? plain;
 }
 
 export function renderGeneratedEntryOpeners(entries) {

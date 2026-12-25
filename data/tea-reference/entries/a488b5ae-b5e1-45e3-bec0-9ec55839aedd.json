@@ -37,7 +37,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "At three years old, this cake is a [young raw pu’er](sheng:age-young), under the three to five years the trade puts on that stage. Raw pu’er is never given the quick fermentation of ripe, so its [change comes slowly](sheng:aging) over the years, and this cake’s years are only beginning."
+        "text": "This cake is {age 2023} years old, and the trade calls a raw pu’er [young](sheng:age-young) for its first three to five years. Raw pu’er is never given the quick fermentation of ripe, so its [change comes slowly](sheng:aging) over the years, and this cake’s years are only beginning."
       }
     ],
     "notice": {

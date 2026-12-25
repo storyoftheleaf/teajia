@@ -1,5 +1,6 @@
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import worker from '../src/index';
+import { serveWisdomWordingReview } from '../src/wisdomWordingReview';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 const bali = 'acc_teajia_bali';
@@ -7,8 +8,8 @@ const secret = 'wisdom-wording-test';
 const path = '/api/admin/wisdom/listing-wording';
 const vietnam = 'bb692acb-b4a0-4114-afa8-c9644140eb5f';
 const xiniu = 'e5e7c9ec-d66b-48de-9197-272ffdb638e0';
-let db: SqliteD1;
-afterEach(() => db?.close());
+let db: SqliteD1 | undefined;
+afterEach(() => { db?.close(); db = undefined; });
 
 function start() {
   db = new SqliteD1('migrations');
@@ -73,4 +74,14 @@ it('projects both reviewed stories into the public fallback and preserves source
   }
   const control = await call('/api/products/public/control-tea');
   expect(await control.json()).toMatchObject({ description: 'Original description', lore: 'Original lore' });
+});
+
+it('keeps an approval when a tea turns a year older, and shows the new age', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 1) });
+  try {
+    const response = await serveWisdomWordingReview(new Request('https://worker.test' + path), async () => 200);
+    const rows = await response.json() as { id: string; approved: boolean; proposed: string }[];
+    expect(rows.every(row => row.approved)).toBe(true);
+    expect(rows.find(row => row.id.startsWith('28436463'))?.proposed).toContain('At thirty-seven years, this brick');
+  } finally { vi.useRealTimers(); }
 });

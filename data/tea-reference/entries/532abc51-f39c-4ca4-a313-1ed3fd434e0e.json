@@ -37,7 +37,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 2018, this tea has eight years behind it. Some keep [Yunnan white](yunnan-white:ageing) for years, as Fujian white is kept, though there is no agreed view of how long it should be kept or how it compares with aged Fujian white."
+        "text": "Made in 2018, this tea has {age 2018} years behind it. Some keep [Yunnan white](yunnan-white:ageing) for years, as Fujian white is kept, though there is no agreed view of how long it should be kept or how it compares with aged Fujian white."
       }
     ],
     "notice": {

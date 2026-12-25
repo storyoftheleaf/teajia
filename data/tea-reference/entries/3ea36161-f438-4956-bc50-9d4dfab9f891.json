@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "An [oolong](oolong:definition) from Taiwan, dated 1980 and kept as loose leaf for forty-six years. The island has its own tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. Leaf chosen for keeping is stored cool, dry, dark and sealed, and the keeper roasts it again at low heat from time to time to drive out the moisture it takes in. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea has passed both."
+        "text": "An [oolong](oolong:definition) from Taiwan, dated 1980 and kept as loose leaf for {age 1980} years. The island has its own tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. Leaf chosen for keeping is stored cool, dry, dark and sealed, and the keeper roasts it again at low heat from time to time to drive out the moisture it takes in. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea has passed both."
       },
       {
         "layer": "place",
