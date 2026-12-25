@@ -1,5 +1,5 @@
 // Whether a shop sees a person's first name beside what they do with its teas:
-// opening a link, keeping a tea, tasting it (Adrian, 2026-12-25: "you have a
+// opening a link, keeping a tea, tasting it or writing a private note on it (Adrian, 2026-12-25: "you have a
 // thing that allows people to see the first name of how people interact, in
 // private it says someone. This is a setting that someone chooses when they
 // sign up"). Asked at sign-up, changed in account settings. Never asked reads

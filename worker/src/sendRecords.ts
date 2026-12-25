@@ -271,10 +271,9 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.invoice_number, i.customer_name, i.customer_id, i.created_at, i.status, i.payment_status,
             i.shipping_cost_usd, i.sold_by_user_id, i.payment_recipient_user_id, i.deleted_at, i.buyer_received_at,
-            c.user_id AS customer_user_id, COALESCE(NULLIF(TRIM(cu.name), ''), cu.email) AS customer_user_name
+            c.user_id AS customer_user_id
        FROM invoices i
        LEFT JOIN customers c ON c.id = i.customer_id AND c.account_id = i.account_id
-       LEFT JOIN users cu ON cu.id = c.user_id
       WHERE i.id = ? AND i.account_id = ?`,
   ).bind(invoiceId, accountId).first<Row>();
   if (!invoice) return null;
@@ -296,7 +295,7 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
     signalsFor(env, { kind: 'invoice', invoiceId }),
     // Saved from its pay link (pay_invoice_keeps, migration 0159).
     env.DB.prepare(
-      `SELECT k.user_id, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
+      `SELECT k.user_id, u.name, u.first_name_shown
          FROM pay_invoice_keeps k LEFT JOIN users u ON u.id = k.user_id
         WHERE k.account_id = ? AND k.invoice_id = ?`,
     ).bind(accountId, invoiceId).all<Row>(),
@@ -353,9 +352,10 @@ export async function invoiceSendRecord(env: Db, accountId: string, invoiceId: s
     live: !invoice.deleted_at && invoice.status !== 'Void',
     teas,
     opens: opensFrom(signals, shareLink ? { times: Number(shareLink.open_count) || 0, last_at: shareLink.last_opened_at ?? null } : null),
+    // The customer is named as the order names them; anyone else who saved it, by their choice.
     kept_by: [...new Set([
-      ...keptRows.map(k => String(k.name ?? 'Someone')),
-      ...(invoice.customer_user_id ? [String(invoice.customer_user_name ?? invoice.customer_name ?? 'Someone')] : []),
+      ...(invoice.customer_user_id ? [String(invoice.customer_name || SOMEONE)] : []),
+      ...keptRows.filter(k => k.user_id !== invoice.customer_user_id).map(k => shownName(k.name, k.first_name_shown)),
     ])].map(name => ({ name, at: null })),
     money: {
       subtotal_usd: money(subtotal),

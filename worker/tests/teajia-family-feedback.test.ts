@@ -25,6 +25,8 @@ function setup() {
     db.sqlite.prepare(`INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES (?, ?, ?, 'x', 'user', 0)`)
       .run(id, `${id}@test.dev`, id === 'member-one' ? 'Mei' : 'Li');
   }
+  // Li lets shops see her first name; Mei was never asked.
+  db.sqlite.prepare(`UPDATE users SET first_name_shown = 1 WHERE id = 'member-two'`).run();
   const product = (id: string, account: string) =>
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, given_name, is_public, status, stock_grams)
       VALUES (?, ?, 'Oolong', ?, ?, 1, 'Active', 100)`).run(id, account, `Tea ${id}`, `Tea ${id}`);
@@ -99,7 +101,7 @@ describe('GET /api/admin/family/feedback', () => {
     const byText = Object.fromEntries(notes.map((n: any) => [n.text, n]));
     // Found even though Mei's journal row has no account: the tea is the shop's.
     expect(byText['Orchid and wet stone']).toMatchObject({
-      product_name: 'Tea tea-a', author_name: 'Mei Lin', page_id: 'mei-page', shared: false,
+      product_name: 'Tea tea-a', author_name: 'Someone', page_id: null, shared: false,
     });
     // A score is the member's own (Adrian, 2026-11-26): the shop's list carries none.
     for (const note of notes) {
@@ -119,6 +121,15 @@ describe('GET /api/admin/family/feedback', () => {
     expect(other.notes.map((n: any) => n.text)).toEqual(['Belongs to the other shop']);
     // Newest first.
     expect(notes.map((n: any) => n.written_at)).toEqual([...notes.map((n: any) => n.written_at)].sort().reverse());
+  });
+
+  it('names the shop\'s own people, and never shows an email', async () => {
+    const { env, db } = setup();
+    const authors = async () => new Set(((await (await call(env, OWNER, '/api/admin/family/feedback')).json()) as any).notes.map((n: any) => n.author_name));
+    db.sqlite.prepare(`UPDATE users SET name = '' WHERE id = 'member-two'`).run();
+    expect(await authors()).toEqual(new Set(['Someone']));
+    db.sqlite.prepare(`INSERT INTO account_members (account_id, user_id, role, status) VALUES (?, 'member-one', 'staff', 'active')`).run(SHOP);
+    expect(await authors()).toEqual(new Set(['Mei Lin', 'Someone']));
   });
 
   it('is closed to members and to signed-out callers', async () => {
@@ -144,7 +155,7 @@ describe('GET /api/admin/family/feedback', () => {
       VALUES ('journal-mei', ?, 'tea-a', 'member-one', 'page', datetime('now'))`).run(SHOP);
     const read = async () => ((await (await call(env, OWNER, '/api/admin/family/feedback')).json()) as any).notes
       .find((n: any) => n.text === 'Orchid and wet stone');
-    expect(await read()).toMatchObject({ shared: true, tasting_hidden: false, page_hidden: false });
+    expect(await read()).toMatchObject({ shared: true, author_name: 'Mei Lin', page_id: 'mei-page', tasting_hidden: false, page_hidden: false });
     await call(env, OWNER, '/api/admin/family/hide', { method: 'POST', body: { target_kind: 'tasting', target_id: 'journal-mei' } });
     await call(env, OWNER, '/api/admin/family/hide', { method: 'POST', body: { target_kind: 'page', target_id: 'mei-page' } });
     expect(await read()).toMatchObject({ tasting_hidden: true, page_hidden: true });
@@ -166,7 +177,7 @@ describe('GET /api/admin/family/sheet', () => {
     expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const text = await response.text();
     expect(text.startsWith('Written,Tea,Person,Note\r\n')).toBe(true);
-    expect(text).toContain('Tea tea-a,Mei Lin,Orchid and wet stone\r\n');
+    expect(text).toContain('Tea tea-a,Someone,Orchid and wet stone\r\n');
     expect(text).not.toMatch(/Love|Dislike|Rating/);
     // Another day's sitting and another shop's note are not on today's sheet.
     expect(text).not.toContain('Sweet on the second steep');

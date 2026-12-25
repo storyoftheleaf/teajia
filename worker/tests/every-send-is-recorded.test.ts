@@ -183,6 +183,15 @@ describe('a person’s name is theirs to show', () => {
     expect((await read())[0]).toEqual(['someone']);
   });
 
+  it('never gives the name or email of someone who saved an invoice and has not chosen to show it', async () => {
+    const db = seed();
+    db.sqlite.exec(`INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES ('noah', 'noah@test.dev', '', 'x', 'user', 0);
+      INSERT INTO invoices (id, account_id, customer_name, invoice_number, status, sold_by_user_id) VALUES ('inv-kept', 'shop', 'Mei', 'TJB-00099', 'Draft', 'owner');
+      INSERT INTO pay_invoice_keeps (id, account_id, invoice_id, user_id) VALUES ('k1', 'shop', 'inv-kept', 'noah')`);
+    const record = (await invoiceSendRecord({ DB: db } as never, 'shop', 'inv-kept'))!;
+    expect(record.kept_by.map(k => k.name)).toEqual(['someone']);
+  });
+
   it('is saved by the person alone, and the sign-up box never replaces an answer', async () => {
     const db = seed();
     const call = async (method: string, path: string, body?: unknown, userId = 'daniel') => (await worker.fetch(new Request(`https://app.test${path}`, {

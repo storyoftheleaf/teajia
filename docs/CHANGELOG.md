@@ -1,6 +1,6 @@
 ## 2026-12-25: People choose whether a shop sees their first name
 
-Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales and Since yesterday follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
+Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales, Since yesterday and unshared notes in Guest notes follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
 
 ## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
 
