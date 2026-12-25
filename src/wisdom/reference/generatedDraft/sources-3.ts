@@ -5,15 +5,6 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
-    "sourceId": "jingdong-market-plants-2025",
-    "publisher": "Journal of Ethnobiology and Ethnomedicine",
-    "publisherRoleLabel": "Original research",
-    "title": "Wisdom in periodic markets and traditionally used edible and medicinal plants in Jingdong intermontane region, Southwest China",
-    "author": "Ziyuan Li, Qing Zhang and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673743/"
-  },
-  {
     "sourceId": "jingmai-ancient-teagardens-jee-2023",
     "publisher": "Journal of Ethnobiology and Ethnomedicine",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -491,15 +482,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
   },
   {
-    "sourceId": "mycotoxins-stored-puerh-2023",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Simultaneous determination of pesticide residues and mycotoxins in storage Pu-erh tea",
-    "author": "",
-    "publishedDate": "2023-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10574668/"
-  },
-  {
     "sourceId": "niu-three-black-teas-2022",
     "publisher": "Molecules",
     "publisherRoleLabel": "Original research",
@@ -903,5 +885,23 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Tang Junjie et al.",
     "publishedDate": "2025",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
+  },
+  {
+    "sourceId": "tea-catechin-oxidation-2022",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+    "author": "",
+    "publishedDate": "2022-01-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
+  },
+  {
+    "sourceId": "tea-domestication-frontiers-2018",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
   }
 ];

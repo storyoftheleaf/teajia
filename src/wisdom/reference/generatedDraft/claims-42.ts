@@ -5,6 +5,51 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wenshan-baozhong:floral-why",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "floral-why",
+    "label": "Where the flowers come from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "aroma formation and catechin retention",
+    "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+    "sourceIds": [
+      "hung-taiwan-native-teas-2026",
+      "jasmine-lactone-2018",
+      "oolong-wounding-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "aroma formation and catechin retention",
+        "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies opened and matched",
+        "evidenceIds": [
+          "EVIDENCE-F35CC16F484E5CC9D92E059A",
+          "EVIDENCE-AF0502C1145F2A3A63AC3C50",
+          "EVIDENCE-83F32A53F77871047D582263"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "wenshan-baozhong:history",
     "pageId": "wenshan-baozhong",
     "sectionKey": "history",
@@ -601,42 +646,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "wet-stored:moulds-why",
-    "pageId": "wet-stored",
-    "sectionKey": "moulds-why",
-    "label": "Moulds, welcome and not",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What has been measured about toxins in particular samples",
-    "text": "Damp stores grow moulds, and they are not all alike. Some Aspergillus moulds help turn leaf into dark tea, and some of the same family can make toxins. A 2023 review lists an older test that found ochratoxin A in every sample of wet stored dark tea, all below 50 micrograms per kilogram. A separate 2023 study of 31 pu'er teas found aflatoxins below 1 part per billion in raw samples kept more than 30 years. These are measurements of particular samples. They do not settle the question for any other cake.",
-    "sourceIds": [
-      "dark-tea-fungi-review-2023",
-      "mycotoxins-stored-puerh-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What has been measured about toxins in particular samples",
-        "text": "Damp stores grow moulds, and they are not all alike. Some Aspergillus moulds help turn leaf into dark tea, and some of the same family can make toxins. A 2023 review lists an older test that found ochratoxin A in every sample of wet stored dark tea, all below 50 micrograms per kilogram. A separate 2023 study of 31 pu'er teas found aflatoxins below 1 part per billion in raw samples kept more than 30 years. These are measurements of particular samples. They do not settle the question for any other cake.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2851D41154745CFF0999D78C",
-          "EVIDENCE-0A9E7E3CF8F5BE8AB3277039"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "wet-stored:notice",
     "pageId": "wet-stored",
     "sectionKey": "notice",
@@ -680,7 +689,7 @@ export const PART: readonly DraftClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "Measured effects of humidity on raw pu'er",
-    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the range that balances flavour and safety, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
     "sourceIds": [
       "aw-puerh-storage-2026",
       "zhang-storage-environments-2026"
@@ -691,7 +700,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "Measured effects of humidity on raw pu'er",
-        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the range that balances flavour and safety, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
         "evidenceIds": [

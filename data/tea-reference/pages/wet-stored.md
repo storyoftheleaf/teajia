@@ -10,12 +10,10 @@ leaf: dark
 visibility: public
 source_ids:
   - aw-puerh-storage-2026
-  - dark-tea-fungi-review-2023
   - global-tea-hut-2014-09-p49
   - global-tea-hut-2016-12-p45
   - global-tea-hut-2017-05-p31
   - global-tea-hut-2017-11-p49
-  - mycotoxins-stored-puerh-2023
   - wikipedia-puer
   - zhang-storage-environments-2026
 ---
@@ -34,11 +32,7 @@ Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sel
 
 ## What the water switches on {#water-why}
 
-The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the range that balances flavour and safety, and saw unwanted smells forming above 0.70. [cite:aw-puerh-storage-2026] A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. [cite:zhang-storage-environments-2026] So damp does two things at once: it brings the tea on, and past a point it spoils the smell.
-
-## Moulds, welcome and not {#moulds-why}
-
-Damp stores grow moulds, and they are not all alike. Some Aspergillus moulds help turn leaf into dark tea, and some of the same family can make toxins. A 2023 review lists an older test that found ochratoxin A in every sample of wet stored dark tea, all below 50 micrograms per kilogram. [cite:dark-tea-fungi-review-2023] A separate 2023 study of 31 pu'er teas found aflatoxins below 1 part per billion in raw samples kept more than 30 years. [cite:mycotoxins-stored-puerh-2023] These are measurements of particular samples. They do not settle the question for any other cake.
+The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. [cite:aw-puerh-storage-2026] A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. [cite:zhang-storage-environments-2026] So damp does two things at once: it brings the tea on, and past a point it spoils the smell.
 
 ## What people often notice {#notice}
 

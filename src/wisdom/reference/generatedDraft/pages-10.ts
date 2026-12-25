@@ -363,12 +363,10 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "dark",
     "sourceIds": [
       "aw-puerh-storage-2026",
-      "dark-tea-fungi-review-2023",
       "global-tea-hut-2014-09-p49",
       "global-tea-hut-2016-12-p45",
       "global-tea-hut-2017-05-p31",
       "global-tea-hut-2017-11-p49",
-      "mycotoxins-stored-puerh-2023",
       "wikipedia-puer",
       "zhang-storage-environments-2026"
     ],
@@ -405,14 +403,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "aw-puerh-storage-2026",
           "zhang-storage-environments-2026"
-        ]
-      },
-      {
-        "key": "moulds-why",
-        "label": "Moulds, welcome and not",
-        "sourceIds": [
-          "dark-tea-fungi-review-2023",
-          "mycotoxins-stored-puerh-2023"
         ]
       },
       {

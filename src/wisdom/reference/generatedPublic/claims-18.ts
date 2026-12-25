@@ -575,9 +575,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Lugu; Dong Ding township"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
+    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
     "sourceIds": [],
     "reviewState": "approved"
   },

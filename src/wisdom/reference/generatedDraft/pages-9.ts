@@ -577,6 +577,7 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "any",
     "leaf": "shou",
     "sourceIds": [
+      "cao-trichomes-2020",
       "catechin-stages-2017",
       "shoot-metabolism-2026"
     ],
@@ -590,6 +591,7 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "why-bud-is-valued",
         "label": "Why the trade values bud",
         "sourceIds": [
+          "cao-trichomes-2020",
           "catechin-stages-2017",
           "shoot-metabolism-2026"
         ]

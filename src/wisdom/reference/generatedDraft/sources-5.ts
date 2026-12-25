@@ -5,24 +5,6 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
-    "sourceId": "wikipedia-zh-tieguanyin-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tieguanyin",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%93%81%E8%A7%82%E9%9F%B3"
-  },
-  {
-    "sourceId": "wikipedia-zh-tuocha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tuocha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
-  },
-  {
     "sourceId": "wikipedia-zh-wenshan",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",

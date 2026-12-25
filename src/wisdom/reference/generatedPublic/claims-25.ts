@@ -586,8 +586,9 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 2,
     "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-    "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf and is itself rich in amino acids. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+    "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
     "sourceIds": [
+      "cao-trichomes-2020",
       "catechin-stages-2017",
       "shoot-metabolism-2026"
     ],

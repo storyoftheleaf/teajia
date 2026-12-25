@@ -392,15 +392,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
   },
   {
-    "sourceId": "dark-tea-fungi-review-2023",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Reviews of fungi and mycotoxins in Chinese dark tea",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9992979/"
-  },
-  {
     "sourceId": "dayecha-zhwiki",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -901,6 +892,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Luxi Village",
     "author": "Luo Yingyin",
+    "publishedDate": "2017-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-03-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Black Tea Family",
+    "author": "Yan Jie",
     "publishedDate": "2017-03",
     "url": "https://globalteahut.org"
   }

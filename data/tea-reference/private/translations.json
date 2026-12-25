@@ -16137,6 +16137,10 @@
             {
               "page_id": "bi-luo-chun",
               "section_key": "down-why"
+            },
+            {
+              "page_id": "tender-bud",
+              "section_key": "why-bud-is-valued"
             }
           ]
         },
@@ -16154,6 +16158,10 @@
             {
               "page_id": "bi-luo-chun",
               "section_key": "down-why"
+            },
+            {
+              "page_id": "tender-bud",
+              "section_key": "why-bud-is-valued"
             }
           ]
         }
@@ -28365,70 +28373,6 @@
             {
               "page_id": "wet-stored",
               "section_key": "water-why"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "source_id": "dark-tea-fungi-review-2023",
-      "source_language": "en",
-      "content_shape": "reference",
-      "public": {
-        "publisher": "Frontiers in Microbiology",
-        "publisher_role_label": "Original research",
-        "title": "Reviews of fungi and mycotoxins in Chinese dark tea",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9992979/",
-        "published_date": "2023"
-      },
-      "original_title": "Reviews of fungi and mycotoxins in Chinese dark tea",
-      "evidence": [
-        {
-          "evidence_id": "EVIDENCE-2851D41154745CFF0999D78C",
-          "locator": {
-            "heading": "Table 2, OTA detection in dark tea samples",
-            "section": "Table 2, OTA detection in dark tea samples",
-            "page": null,
-            "start": null,
-            "end": null
-          },
-          "excerpt_sha256": "2851d41154745cff0999d78c3c85a920d55819f812eb12d3a4b1e2b417c2ac18",
-          "uses": [
-            {
-              "page_id": "wet-stored",
-              "section_key": "moulds-why"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "source_id": "mycotoxins-stored-puerh-2023",
-      "source_language": "en",
-      "content_shape": "reference",
-      "public": {
-        "publisher": "Molecules",
-        "publisher_role_label": "Original research",
-        "title": "Simultaneous determination of pesticide residues and mycotoxins in storage Pu-erh tea",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10574668/",
-        "published_date": "2023-09"
-      },
-      "original_title": "Simultaneous determination of pesticide residues and mycotoxins in storage Pu-erh tea",
-      "evidence": [
-        {
-          "evidence_id": "EVIDENCE-0A9E7E3CF8F5BE8AB3277039",
-          "locator": {
-            "heading": "Abstract",
-            "section": "Abstract",
-            "page": null,
-            "start": null,
-            "end": null
-          },
-          "excerpt_sha256": "0a9e7e3cf8f5be8ab32770390495c061d305e5adb39b376bc998ca5d15a1d36c",
-          "uses": [
-            {
-              "page_id": "wet-stored",
-              "section_key": "moulds-why"
             }
           ]
         }

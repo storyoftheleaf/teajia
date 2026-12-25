@@ -94,7 +94,7 @@ export const STYLES: Style[] = [
       "Shou"
     ],
     "region": "Yunnan",
-    "description": "The round, flat pu-erh cake, usually 357 grams, named for the way seven cakes are stacked and wrapped together in one bamboo-leaf bundle, the tong."
+    "description": "The round, flat pu-erh cake, usually 357 grams, named for the way seven cakes are stacked and wrapped together in one bamboo-sheath bundle, the tong."
   },
   {
     "id": "tie-bing",

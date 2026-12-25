@@ -5,15 +5,6 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
-    "sourceId": "global-tea-hut-2017-03-p19",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Black Tea Family",
-    "author": "Yan Jie",
-    "publishedDate": "2017-03",
-    "url": "https://globalteahut.org"
-  },
-  {
     "sourceId": "global-tea-hut-2017-03-p3",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -903,5 +894,14 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lele Jiang et al.",
     "publishedDate": "2024",
     "url": "https://www.mdpi.com/2223-7747/13/1/100"
+  },
+  {
+    "sourceId": "jingdong-market-plants-2025",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Original research",
+    "title": "Wisdom in periodic markets and traditionally used edible and medicinal plants in Jingdong intermontane region, Southwest China",
+    "author": "Ziyuan Li, Qing Zhang and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673743/"
   }
 ];

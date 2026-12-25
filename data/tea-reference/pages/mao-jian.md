@@ -34,7 +34,7 @@ The word does not fix a picking standard. For Xinyang the special grade is one b
 
 ## As a rung on a grade ladder {#as-a-grade}
 
-Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is the third of five grades, below special tribute and tribute tip. [cite:global-tea-hut-2017-03-p35] In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. [cite:global-tea-hut-2018-12-p19] It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips. [cite:global-tea-hut-2014-09-p15]
+Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. [cite:global-tea-hut-2017-03-p35] In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. [cite:global-tea-hut-2018-12-p19] It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips. [cite:global-tea-hut-2014-09-p15]
 
 ## When Xinyang took the name {#xinyang-history}
 

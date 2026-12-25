@@ -4957,7 +4957,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "known-for",
           "label": "Why people value Lugu tea",
-          "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page.",
+          "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
           "sourceIds": []
         },
         {
@@ -5311,7 +5311,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "as-a-grade",
           "label": "As a rung on a grade ladder",
-          "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
+          "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
           "sourceIds": [
             "global-tea-hut-2014-09-p15",
             "global-tea-hut-2017-03-p35",
@@ -6184,7 +6184,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "lugu-dong-ding",
           "label": "Lugu and Dong Ding",
-          "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
+          "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
           "sourceIds": []
         },
         {
@@ -7736,7 +7736,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "making",
           "label": "How raw pu’er is made",
-          "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+          "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
           "sourceIds": []
         },
         {
@@ -8726,6 +8726,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "any",
       "leaf": "shou",
       "sourceIds": [
+        "cao-trichomes-2020",
         "catechin-stages-2017",
         "shoot-metabolism-2026"
       ],
@@ -8739,8 +8740,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "why-bud-is-valued",
           "label": "Why the trade values bud",
-          "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf and is itself rich in amino acids. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+          "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
           "sourceIds": [
+            "cao-trichomes-2020",
             "catechin-stages-2017",
             "shoot-metabolism-2026"
           ]
@@ -9498,12 +9500,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "dark",
       "sourceIds": [
         "aw-puerh-storage-2026",
-        "dark-tea-fungi-review-2023",
         "global-tea-hut-2014-09-p49",
         "global-tea-hut-2016-12-p45",
         "global-tea-hut-2017-05-p31",
         "global-tea-hut-2017-11-p49",
-        "mycotoxins-stored-puerh-2023",
         "wikipedia-puer",
         "zhang-storage-environments-2026"
       ],
@@ -9540,19 +9540,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "water-why",
           "label": "What the water switches on",
-          "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the range that balances flavour and safety, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+          "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
           "sourceIds": [
             "aw-puerh-storage-2026",
             "zhang-storage-environments-2026"
-          ]
-        },
-        {
-          "key": "moulds-why",
-          "label": "Moulds, welcome and not",
-          "text": "Damp stores grow moulds, and they are not all alike. Some Aspergillus moulds help turn leaf into dark tea, and some of the same family can make toxins. A 2023 review lists an older test that found ochratoxin A in every sample of wet stored dark tea, all below 50 micrograms per kilogram. A separate 2023 study of 31 pu'er teas found aflatoxins below 1 part per billion in raw samples kept more than 30 years. These are measurements of particular samples. They do not settle the question for any other cake.",
-          "sourceIds": [
-            "dark-tea-fungi-review-2023",
-            "mycotoxins-stored-puerh-2023"
           ]
         },
         {
@@ -11847,15 +11838,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
     },
     {
-      "sourceId": "dark-tea-fungi-review-2023",
-      "publisher": "Frontiers in Microbiology",
-      "publisherRoleLabel": "Original research",
-      "title": "Reviews of fungi and mycotoxins in Chinese dark tea",
-      "author": "",
-      "publishedDate": "2023",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9992979/"
-    },
-    {
       "sourceId": "dayecha-zhwiki",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -13654,15 +13636,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Joshua Morimoto and others",
       "publishedDate": "2019-10",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
-    },
-    {
-      "sourceId": "mycotoxins-stored-puerh-2023",
-      "publisher": "Molecules",
-      "publisherRoleLabel": "Original research",
-      "title": "Simultaneous determination of pesticide residues and mycotoxins in storage Pu-erh tea",
-      "author": "",
-      "publishedDate": "2023-09",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10574668/"
     },
     {
       "sourceId": "niu-three-black-teas-2022",
