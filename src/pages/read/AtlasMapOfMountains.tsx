@@ -21,6 +21,7 @@ import {
   AccentSwatches,
   useReveals, useReadingProgress, useImmersiveChrome, ACCENTS,
 } from './immersive';
+import { hexA } from './articleParts';
 
 // ─── Region data (verbatim from source) ──────────────────────────────────────
 interface Region {
@@ -55,14 +56,6 @@ const REGIONS: Region[] = [
 ];
 
 // ─── hexA helper (verbatim from source) ──────────────────────────────────────
-function hexA(hex: string, a: number): string {
-  const h = hex.replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-
 // ─── Detail panel content (verbatim from panelHTML) ──────────────────────────
 const DetailPanel: React.FC<{ region: Region }> = ({ region: r }) => (
   <>

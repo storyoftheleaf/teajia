@@ -56,7 +56,12 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The amounts a tea or piece is sold in, with each total | `productOffers(source)` | `src/lib/productOffers.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 | A date the worker stamped ("2026-12-16 06:18:46", UTC with no zone written) | `serverStampDate(stamp)`: the UTC moment, or null; never `new Date(stamp)` or a hand-made `replace(' ', 'T') + 'Z'` | `src/lib/serverStamp.ts` |
-| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
+| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; a day in a short list ("December 23") `stampDayMonth(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
+| Two letters for a person or supplier with no photo; a tea's place on a tasting table (I to XII) | `initialsOf(name)`; `romanShort(index)` | `src/lib/initials.ts`, `src/lib/roman.ts` |
+| A status word in Manage's lists and records | `StatusPill` | `src/admin/components/StatusPill.tsx` |
+| A Read article's small parts: paragraph, plate label and caption, fact rows, a conversation's numbered questions | `pBody`, `pAnswer`, `plateLabel`, `cap`, `FactRow`, `Movement`, `hexA` | `src/pages/read/articleParts.tsx` |
+| Two written names of one tea thing compared without cutting a number in half (7572 never inside 75720) | `matchKey`, `containsWholeToken` | `src/wisdom/matchKey.ts` |
+| What an order or a capture comes to, in each money, and a tea's worked-out shelf price in Curate | `orderMoney`, `ledgerLinePrice`, `purchaseSpendInUsd`, `curateShelfPreview` | `src/components/curate/curatePricing.ts` |
 ## A tea, as the shop shows it
 | Need | Use | Lives in |
 |---|---|---|

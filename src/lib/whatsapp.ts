@@ -1,4 +1,5 @@
 import { stampDay } from './serverStamp';
+import { romanShort } from './roman';
 
 export interface WhatsAppOrderItem {
   name: string;
@@ -277,11 +278,6 @@ export function openWhatsAppStatus(phone: string, opts: Parameters<typeof buildS
 
 // ── Tasting Event: Send my picks ───────────────────────────────────────────
 
-const ROMAN_NUMERALS = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function roman(n: number): string {
-  return ROMAN_NUMERALS[n] ?? String(n + 1);
-}
-
 export interface TastingPick {
   teaName: string;
   verdict?: 'love' | 'like' | 'neutral' | 'pass' | string;
@@ -308,8 +304,8 @@ export function buildTastingPicksMessage(opts: {
     const buyTag = p.wouldBuy ? ' · would order' : '';
     const tail = verdictLabel ? `${verdictLabel}${buyTag}` : (p.wouldBuy ? 'would order' : '');
     lines.push(tail
-      ? `${roman(i)}. ${p.teaName} · ${tail}`
-      : `${roman(i)}. ${p.teaName}`
+      ? `${romanShort(i)}. ${p.teaName} · ${tail}`
+      : `${romanShort(i)}. ${p.teaName}`
     );
   });
 

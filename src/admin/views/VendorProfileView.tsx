@@ -36,6 +36,7 @@ import type { InventoryReceipt } from '../types';
 import { recordedCost, vendorEconomics, vendorPurchaseOrders, vendorReceipts, type PricedVendorProductRow } from './vendorProfileData';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../../wisdom/reference/wisdomDataEager';
+import { StatusPill } from '../components/StatusPill';
 
 // ────────────────────────────────────────────────────────
 // Types
@@ -81,13 +82,6 @@ const metaLink = 'underline decoration-tea-border underline-offset-2 hover:text-
 // ────────────────────────────────────────────────────────
 // Sub-components
 // ────────────────────────────────────────────────────────
-
-const StatusPill: React.FC<{ variant?: StatusPillVariant; children: React.ReactNode }> = ({
-  variant = 'draft',
-  children,
-}) => (
-  <span className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[variant]}`}>{children}</span>
-);
 
 // ────────────────────────────────────────────────────────
 // Main

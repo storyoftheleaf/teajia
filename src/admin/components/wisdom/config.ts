@@ -1,3 +1,4 @@
+import { containsWholeToken, matchKey as wisdomKey } from '../../../wisdom/matchKey';
 import type React from 'react';
 import { editDistance } from '../../../../shared/editDistance';
 
@@ -1041,37 +1042,8 @@ export const haystack = (...parts: Array<string | number | null | undefined>): s
 
 /* ────────────────────────────── search ────────────────────────────────────── */
 
-/**
- * The wisdom base's own matching rule, applied to the browser's find field.
- *
- * `matchKey` folds away spacing, punctuation and case, so "dahongpao" and
- * "Da Hong Pao" are one key and an alias search behaves the way the import
- * editor and the capture card already behave.
- *
- * The shape is deliberately identical to `src/wisdom/producers.ts` and
- * `src/wisdom/cultivars.ts`, which is where it belongs; those modules keep it
- * private, and this screen may not edit them, so it is restated here rather than
- * approximated with `String.includes`.
- */
-export const wisdomKey = (value: string): string =>
-  value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9㐀-鿿]+/g, '');
-
-/**
- * Containment that will not cut a number in half, so "7572" never matches inside
- * "75720". A plain substring search reported the wrong recipe mark as a hit.
- */
-export function containsWholeToken(candidate: string, key: string): boolean {
-  const digit = /\d/;
-  for (let from = 0; ; from += 1) {
-    const at = candidate.indexOf(key, from);
-    if (at < 0) return false;
-    const before = at > 0 ? candidate[at - 1] : '';
-    const after = candidate[at + key.length] ?? '';
-    const cuts = (digit.test(key[0]) && digit.test(before)) || (digit.test(key[key.length - 1]) && digit.test(after));
-    if (!cuts) return true;
-    from = at;
-  }
-}
+/** The Wisdom Base's own matching rule, applied to the browser's find field: "dahongpao" and "Da Hong Pao" are one key. */
+export { containsWholeToken, matchKey as wisdomKey } from '../../../wisdom/matchKey';
 
 /** A query split into keys. Every one of them must be found: find is an AND. */
 export const wisdomQueryTokens = (query: string): string[] =>

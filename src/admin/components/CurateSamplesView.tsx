@@ -1,11 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Loader2, RefreshCw } from 'lucide-react';
+import { Loader2, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { hydrateCompassEntries } from '../../lib/teaCompassSync';
-import { CaptureCard } from '../../components/curate/CaptureCard';
 import { TASTING_TAXONOMY } from '../../data/tastingTaxonomy';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { PhoneSamplesList } from './inventory/phone/PhoneSamplesList';
@@ -29,7 +27,6 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
  const client = useQueryClient();
  const holdings = useQuery<Holding[]>({ ...(embedded ? notInStockHoldingsQuery(accountId) // inside Stock: the same list as the laptop's Samples
   : { queryKey: ['curate-samples-only', accountId], queryFn: () => api.curateWorkspace.allHoldings(true) }), enabled: !!accountId });
- const [editing, setEditing] = useState<string | null>(null);
  const [action, setAction] = useState<Action | null>(null);
  const [amount, setAmount] = useState('');
  const [unit, setUnit] = useState('g');
@@ -42,20 +39,11 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
  const [message, setMessage] = useState('');
  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
  useEffect(() => { const mq = window.matchMedia('(max-width: 767px)'); const on = () => setIsMobile(mq.matches); mq.addEventListener('change', on); return () => mq.removeEventListener('change', on); }, []);
- useEffect(() => { setEditing(null); setAction(null); setReview(null); setError(''); setMessage(''); }, [accountId]);
+ useEffect(() => { setAction(null); setReview(null); setError(''); setMessage(''); }, [accountId]);
  const refresh = async () => { await client.invalidateQueries({ queryKey: ['curate-samples-only', accountId] }); };
  const start = (next: Action) => {
   setAction(next); setAmount(''); setUnit('g'); setPieceGrams(next.holding.entry.pack_size_grams == null ? '' : String(next.holding.entry.pack_size_grams));
   setScore(''); setTerms({}); setReview(null); setError(''); setMessage('');
- };
- const edit = async (id: string) => {
-  setBusy(true); setError('');
-  try {
-   await hydrateCompassEntries(accountId ?? undefined);
-   if (!useTeaCompassStore.getState().entries.some(entry => entry.id === id)) throw new Error('The tea could not be loaded. Refresh samples and try again.');
-   setEditing(id);
-  } catch (e) { setError(e instanceof Error ? e.message : 'The tea could not be loaded.'); }
-  finally { setBusy(false); }
  };
  const submit = async (event: React.FormEvent) => {
   event.preventDefault(); if (!action) return;
@@ -115,10 +103,11 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
   };
  };
  const openHolding = (h: Holding) => { const p = productOf(h); if (!p || !onOpenProduct) return false; onOpenProduct(p); return true; };
+ // A tea opens as its own sheet over Stock, from a row or from its order form.
+ const openTea = (id: string) => { const held = rows.find(h => h.entry.id === id); if (held && !openHolding(held)) onOpenProduct?.(curateHoldingAsProduct(held, compassEntries.find(entry => entry.id === id) ?? null)); };
  // Only the Curate-only rows: the bought samples are already counted as Stock products.
  useEffect(() => { onCount?.(allRows.length - productRows.length); }, [allRows.length, productRows.length, onCount]);
  const rows = allRows.filter(h => `${h.entry.name ?? ''} ${h.entry.chinese_name ?? ''} ${h.entry.vendor_name ?? ''}`.toLowerCase().includes(search.toLowerCase()));
- if (editing) return <div className="min-w-0 overflow-y-auto pb-nav-gap"><button className={button} onClick={async () => { setEditing(null); await refresh(); }}><ArrowLeft size={16} className="inline mr-2" />Back to samples</button><CaptureCard entryId={editing} onReturnToLibrary={() => { setEditing(null); void refresh(); }} onCommit={() => { void refresh(); }} /></div>;
  // On the phone, samples look exactly like Stock: the same list, the same sheet.
  // Ordering still uses the form below, shown for just the one tea.
  if ((isMobile || embedded) && !(action && action.kind === 'order')) return <section aria-label="Samples-only inventory" className={embedded ? 'min-w-0 pb-nav-gap' : 'min-w-0 flex-1 overflow-y-auto pb-nav-gap'}>
@@ -127,7 +116,7 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
   {holdings.isLoading && <p role="status" className="flex items-center gap-2 p-4 text-ui-14 text-tea-text-dim"><Loader2 size={16} className="animate-spin" />Loading samples…</p>}
   {holdings.isError && <div role="alert" className="p-4 text-ui-14 text-tea-text">Samples could not be loaded.<button className={button} onClick={() => { void refresh(); }}>Try again</button></div>}
   {!holdings.isLoading && !holdings.isError && !rows.length && <p className={`${TYPOGRAPHY_CLASSES.bodyLight} p-4 text-tea-text-dim`}>{search ? 'No samples match this search.' : 'No received or tasted samples without full stock yet.'}</p>}
-  {rows.length > 0 && <PhoneSamplesList holdings={rows} groupBy={groupBy} supplierOrder={supplierOrder} rowsOnly={rowsOnly} sortKey={sortKey} sortDir={sortDir} writesFor={writesFor} onOpenHolding={openHolding} onEditTea={id => { const held = embedded && onOpenProduct ? rows.find(h => h.entry.id === id) : null; if (held) onOpenProduct!(curateHoldingAsProduct(held, compassEntries.find(entry => entry.id === id) ?? null)); else void edit(id); }} onOrder={holding => start({ kind: 'order', holding })} onChanged={refresh} onOpenSupplier={onOpenSupplier} />}
+  {rows.length > 0 && <PhoneSamplesList holdings={rows} groupBy={groupBy} supplierOrder={supplierOrder} rowsOnly={rowsOnly} sortKey={sortKey} sortDir={sortDir} writesFor={writesFor} onOpenHolding={openHolding} onEditTea={openTea} onOrder={holding => start({ kind: 'order', holding })} onChanged={refresh} onOpenSupplier={onOpenSupplier} />}
  </section>;
  const shownRows = isMobile && action?.kind === 'order' ? rows.filter(h => h.entry.id === action.holding.entry.id) : rows;
  return <section aria-label="Samples-only inventory" className="min-w-0 flex-1 overflow-y-auto pb-nav-gap">
@@ -143,7 +132,7 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
   {shownRows.map(holding => <article key={holding.entry.id} data-testid="curate-sample-row" className="min-w-0 border-b border-tea-border px-4 py-4">
    <div className="flex flex-wrap items-start justify-between gap-3">
     <div className="min-w-0"><h3 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text break-words`}>{holding.entry.name || holding.entry.chinese_name || 'Unnamed tea'}</h3><p className="mt-1 text-ui-13 text-tea-text-dim">{[holding.entry.year, holding.entry.type, holding.entry.vendor_name].filter(Boolean).join(' · ')}</p></div>
-    <div className="flex flex-wrap gap-1"><button className={button} disabled={busy} onClick={() => { void edit(holding.entry.id); }}>Edit tea</button><button className={button} disabled={busy || !holding.entry.vendor_id || holding.entry.price_amount == null || !holding.entry.price_currency} onClick={() => start({ kind: 'order', holding })}>Order tea</button></div>
+    <div className="flex flex-wrap gap-1"><button className={button} disabled={busy} onClick={() => openTea(holding.entry.id)}>Edit tea</button><button className={button} disabled={busy || !holding.entry.vendor_id || holding.entry.price_amount == null || !holding.entry.price_currency} onClick={() => start({ kind: 'order', holding })}>Order tea</button></div>
    </div>
    <dl className="flex flex-wrap gap-x-6 gap-y-2 my-3 text-ui-14"><div className="flex gap-2"><dt className="text-tea-text-dim">Sample remaining</dt><dd className="text-tea-text">{holding.sample_grams == null ? 'Not recorded' : `${holding.sample_grams} g`}</dd></div><div className="flex gap-2"><dt className="text-tea-text-dim">Full stock</dt><dd className="text-tea-text">{holding.stock_grams} g</dd></div></dl>
    {!holding.entry.vendor_id || holding.entry.price_amount == null || !holding.entry.price_currency ? <p className="text-ui-12 text-tea-text-dim mb-2">Add the vendor and quoted price in Edit tea before ordering.</p> : null}
