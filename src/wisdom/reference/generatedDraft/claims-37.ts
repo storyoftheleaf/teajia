@@ -5,6 +5,38 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "menghai-tea-mountain-circuit:seven-mountain-route",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "seven-mountain-route",
+    "label": "Seven mountain stops",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "mengku-da-ye-zhong:definition",
     "pageId": "mengku-da-ye-zhong",
     "sectionKey": "definition",
@@ -903,48 +935,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-B6477DB5B82352EAA3A06664",
           "EVIDENCE-F0D6724F811353A076BCE7A6",
           "EVIDENCE-5C383F0E5E1D48921BB9F6E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miaoli-county:history",
-    "pageId": "miaoli-county",
-    "sectionKey": "history",
-    "label": "One tea district with Taipei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨風茶",
-        "pinyin": "peng feng cha",
-        "gloss": "bragger's tea, a name for Oriental Beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Northern tea district history including Miaoli",
-    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Northern tea district history including Miaoli",
-        "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 51 read in full; all points in it",
-        "evidenceIds": [
-          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
         ]
       }
     ],

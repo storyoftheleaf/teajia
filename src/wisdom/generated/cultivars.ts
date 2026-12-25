@@ -74,7 +74,7 @@ export const CULTIVARS: Cultivar[] = [
   },
   {
     "id": "bai-wen",
-    "name": "Bai Wen",
+    "name": "Bai Lu",
     "chineseName": "白鷺",
     "altNames": [
       "TTES 17",
@@ -157,21 +157,6 @@ export const CULTIVARS: Cultivar[] = [
     "originCountry": "China",
     "originRegion": "Dongting hills, Suzhou, Jiangsu",
     "meaning": "Bi Luo Chun Population"
-  },
-  {
-    "id": "chin-hsin",
-    "name": "Chin Hsin",
-    "chineseName": "沁玉",
-    "altNames": [
-      "TTES 22",
-      "Tai Cha 22",
-      "TTES No. 22",
-      "TRES #22"
-    ],
-    "originCountry": "Taiwan",
-    "originRegion": "Taiwan",
-    "developedYear": 2014,
-    "parentage": "Jin Xuan x Qing Xin"
   },
   {
     "id": "cui-yu",
@@ -600,13 +585,29 @@ export const CULTIVARS: Cultivar[] = [
     "originRegion": "Qimen, Anhui"
   },
   {
+    "id": "chin-hsin",
+    "name": "Qin Yu",
+    "chineseName": "沁玉",
+    "altNames": [
+      "TTES 22",
+      "Tai Cha 22",
+      "TTES No. 22",
+      "TRES #22"
+    ],
+    "originCountry": "Taiwan",
+    "originRegion": "Taiwan",
+    "developedYear": 2014,
+    "parentage": "Jin Xuan x Qing Xin"
+  },
+  {
     "id": "qing-xin",
     "name": "Qing Xin",
     "chineseName": "青心乌龙",
     "altNames": [
       "Chin Shin Oolong",
       "Ching Shin",
-      "Ruan Zhi"
+      "Ruan Zhi",
+      "Chin Hsin"
     ],
     "originCountry": "China",
     "originRegion": "Fujian by origin; grown across Taiwan",
@@ -625,7 +626,7 @@ export const CULTIVARS: Cultivar[] = [
   },
   {
     "id": "qing-xin-gan-zhi",
-    "name": "Qing Xin Gan Zhi",
+    "name": "Qing Xin Gan Zi",
     "chineseName": "青心柑仔",
     "altNames": [
       "Qing Xin Gan Zai",

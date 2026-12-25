@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "sheng:history-modern",
+    "pageId": "sheng",
+    "sectionKey": "history-modern",
+    "label": "Collectors and mountains",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu'er in general",
+    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "sheng:identity",
     "pageId": "sheng",
     "sectionKey": "identity",
@@ -468,7 +504,7 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "Position and its place in the old five names.",
-    "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth, and it is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+    "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
     "sourceIds": [
       "global-tea-hut-2015-04-p9",
       "wikipedia-longjing-en"
@@ -479,7 +515,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "Position and its place in the old five names.",
-        "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth, and it is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+        "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peak names and well opened; wording matched to the live West Lake page",
         "evidenceIds": [

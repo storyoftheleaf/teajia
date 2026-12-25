@@ -14,7 +14,7 @@ source_ids:
 
 ## What Bai Lu is {#definition}
 
-Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. [cite:hu-tea-germplasm-2014] The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.
+Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. [cite:hu-tea-germplasm-2014] The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.
 
 ## Two breeding lines {#parentage}
 

@@ -24,7 +24,7 @@ In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto,
 
 ## Shade and the rolled leaf {#shade-and-sencha}
 
-Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is. [cite:wikipedia-en-uji-tea-2026]
+Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is. [cite:wikipedia-en-uji-tea-2026]
 
 ## Why shade sweetens the leaf {#shade-why}
 

@@ -3,8 +3,9 @@
   "name": "Yilan County",
   "country": "Taiwan",
   "province": "Yilan",
-  "altitude": "100-800m",
-  "climate": "Northeast Taiwan with humid climate",
+  "altitude": null,
+  "climate": "Very wet, above all under the winter northeast monsoon.",
+  "description": "A rainy northeastern county with tea on the hills around the Lanyang plain.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

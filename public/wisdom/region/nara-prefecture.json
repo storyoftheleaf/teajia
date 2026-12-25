@@ -3,8 +3,9 @@
   "name": "Nara Prefecture",
   "country": "Japan",
   "province": "Nara",
-  "altitude": "200-800m",
-  "climate": "Historic region with traditional tea cultivation",
+  "altitude": "about 300 to 500 m around Tsukigase",
+  "climate": "Cool hills with long, hard winters and a late first harvest.",
+  "description": "An inland prefecture south of Kyoto whose tea is called Yamato tea.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

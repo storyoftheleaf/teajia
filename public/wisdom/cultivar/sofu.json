@@ -1,15 +1,15 @@
 {
   "id": "sofu",
   "name": "Sofu",
-  "chineseName": "そうふう / 蒼風",
+  "chineseName": "そうふう",
   "altNames": [
-    "Blue Wind"
+    "Soufuu"
   ],
   "originCountry": "Japan",
-  "originRegion": "Shizuoka",
+  "originRegion": "Shizuoka Prefecture",
   "developedYear": 2002,
   "parentage": "Yabukita x Inzatsu 131",
-  "description": "'Blue Wind'. A Japanese plant bred at the national tea institute for green and partly oxidized tea, and registered in 2002. It buds early. Its floral, fruity aroma owes much to methyl anthranilate, a compound that came down from Inzatsu 131, its father.",
+  "description": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -18,12 +18,8 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha": "A green tea with a floral aroma."
-    },
-    "Oolong Tea": {
-      "Japanese oolong": "Bred for partly oxidized tea as well."
-    }
+    "Green Tea": {},
+    "Oolong Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

@@ -17,7 +17,7 @@ source_ids:
 
 Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together. [cite:global-tea-hut-2018-06-p43] [cite:wikipedia-tongqinghao-zh]
 
-## Loose pressing, a dragon horse and two lions {#cakes-history}
+## Loose pressing, a white horse and two lions {#cakes-history}
 
 Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall. [cite:global-tea-hut-2018-06-p43] [cite:wikipedia-tongqinghao-zh]
 

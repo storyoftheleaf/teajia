@@ -293,7 +293,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "One sample in one chloroplast study.",
-    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen, and the study did not look at scent, so it cannot say where the almond comes from.",
+    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast"
     ],

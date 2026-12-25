@@ -536,7 +536,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "tongqinghao:cakes-history",
     "pageId": "tongqinghao",
     "sectionKey": "cakes-history",
-    "label": "Loose pressing, a dragon horse and two lions",
+    "label": "Loose pressing, a white horse and two lions",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,

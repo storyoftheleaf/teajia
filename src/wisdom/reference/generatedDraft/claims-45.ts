@@ -5,6 +5,53 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "qing-xin-da-mao:made-into",
+    "pageId": "qing-xin-da-mao",
+    "sectionKey": "made-into",
+    "label": "Oriental Beauty and more",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin-da-mao"
+    },
+    "terms": [
+      {
+        "original": "东方美人",
+        "pinyin": "dong fang mei ren",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "白毫乌龙",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong, the same tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from this cultivar",
+    "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from this cultivar",
+        "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Uses quoted from two research tables",
+        "evidenceIds": [
+          "EVIDENCE-A7E24FA80F445EC01042C33D",
+          "EVIDENCE-B2057151B156781ABAB8CD32"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "qing-xin-da-mao:notice",
     "pageId": "qing-xin-da-mao",
     "sectionKey": "notice",
@@ -910,48 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-D5CA54D01149E37E381486A5",
           "EVIDENCE-0BC86EE2AB2241323EB492C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red-seal:reading-the-name",
-    "pageId": "red-seal",
-    "sectionKey": "reading-the-name",
-    "label": "Red Seal on a label",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "red-seal"
-    },
-    "terms": [
-      {
-        "original": "无纸红印",
-        "pinyin": "wu zhi hong yin",
-        "gloss": "paperless red seal"
-      }
-    ],
-    "rev": 1,
-    "scope": "unwrapped cakes, limits of the name",
-    "text": "Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. The originals are scarce. The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p43",
-      "wikipedia-zh-yinji"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "unwrapped cakes, limits of the name",
-        "text": "Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. The originals are scarce. The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: paperless cakes and scarcity opened; later use matches live zhong-cha-pai; doubtful line on rewrapping paper removed",
-        "evidenceIds": [
-          "EVIDENCE-D79649546AD93F1481A80CD1",
-          "EVIDENCE-B1582929242F7F2EBDE3E552"
         ]
       }
     ],

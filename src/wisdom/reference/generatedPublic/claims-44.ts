@@ -664,7 +664,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "Parentage",
-    "text": "Yutakamidori was selected from a seedling of Asatsuyu, the first Japanese green tea cultivar to be registered. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+    "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "japan-breeding-review-2026",

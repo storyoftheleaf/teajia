@@ -29,7 +29,7 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "The cultivar TTES 17",
-    "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.",
+    "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.",
     "sourceIds": [
       "hu-tea-germplasm-2014"
     ],
@@ -39,7 +39,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "The cultivar TTES 17",
-        "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.",
+        "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 opened; name in trade use",
         "evidenceIds": [
@@ -942,7 +942,7 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "Name and link to Da Hong Pao.",
-    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
     "sourceIds": [
       "global-tea-hut-2019-09-p37",
       "global-tea-hut-2019-09-p45"
@@ -953,7 +953,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "Name and link to Da Hong Pao.",
-        "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+        "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles opened; agrees with live Da Hong Pao page",
         "evidenceIds": [

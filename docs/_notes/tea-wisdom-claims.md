@@ -93,7 +93,7 @@ The demo panel on `/preview/wisdom-pilot` is an in-memory preview override, not 
 
 Rules the builder enforces:
 - **Evidence:** each `evidence_ids` entry exists in `translations.json`, and that evidence's `uses` includes this claim (`{page_id, section_key}`). On a `sourced` claim, empty `evidence_ids` is allowed only for `origin: legacy_import` and for an earlier revision than `current_rev` (that wording may date from before the statement had a source). The render thread must tolerate empty `sourceIds`.
-- **Text:** English prose rules, with no Han script. Chinese goes only in `terms[].original` (which must contain Han) and in a page's `native_name`.
+- **Text:** English prose rules, with no Han script. Chinese goes only in `terms[].original` (which must contain Han or kana) and in a page's `native_name`.
 - **Sensory observations:** `axis: sensory_observation` requires `listing_eligible: false`. `attribution` is optional; when present, its `source_id` must exist in sources.
 - **Basis:** `basis: "trade_knowledge"` claims need no evidence or citation. `basis: "sourced"` claims (the default) do.
 - **Never listing-eligible:** `axis: maker_history`, `axis: terminology` and `axis: plant`.

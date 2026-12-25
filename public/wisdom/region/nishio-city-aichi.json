@@ -3,8 +3,9 @@
   "name": "Nishio City, Aichi",
   "country": "Japan",
   "province": "Aichi",
-  "altitude": "50-200m",
-  "climate": "Major Matcha production center with ideal climate",
+  "altitude": null,
+  "climate": "Mild, sheltered by two peninsulas.",
+  "description": "A coastal city in Aichi known for matcha.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

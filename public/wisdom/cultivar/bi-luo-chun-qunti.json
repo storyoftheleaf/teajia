@@ -1,28 +1,24 @@
 {
   "id": "bi-luo-chun-qunti",
   "name": "Bi Luo Chun Qunti",
-  "chineseName": "碧螺春群体",
-  "altNames": [],
+  "chineseName": "碧螺春群体种",
+  "altNames": [
+    "Dongting Qunti"
+  ],
   "originCountry": "China",
-  "originRegion": "Dongting, Jiangsu",
+  "originRegion": "Dongting hills, Suzhou, Jiangsu",
   "developedYear": null,
-  "parentage": "The local seed grown population of the Dongting mountains.",
-  "description": "'Bi Luo Chun Population'. The seed grown local bushes of the Dongting hills by Lake Tai, each one a little different from the next. They stand among fruit trees. Their small, downy spring shoots are made into Bi Luo Chun, a green tea rolled into fine spirals.",
+  "parentage": null,
+  "description": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Jiangsu Province (Suzhou - Dongting East and West mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Dongting Bi Luo Chun": "A green tea of small downy shoots, rolled into spirals."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

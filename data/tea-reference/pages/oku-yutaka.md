@@ -18,7 +18,7 @@ Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabuk
 
 ## An early mother, a late child {#parentage}
 
-Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of the earlier plants in Japan is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.
+Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.
 
 ## What it is made into {#uses}
 

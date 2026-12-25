@@ -21,7 +21,7 @@ Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The 
 
 ## Rice that stretched the tea {#history}
 
-Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today everyone in Japan drinks it. Who first mixed the two is told in more than one way, and none of the stories is proven. [cite:wikipedia-genmaicha-en]
+Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven. [cite:wikipedia-genmaicha-en]
 
 ## Where the toast smell comes from {#rice-why}
 

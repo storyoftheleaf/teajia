@@ -3,8 +3,9 @@
   "name": "Nangang District, Taipei",
   "country": "Taiwan",
   "province": "Taipei",
-  "altitude": "100-300m",
-  "climate": "Urban area with traditional tea cultivation",
+  "altitude": "Hills of a few hundred metres",
+  "climate": null,
+  "description": "A Taipei district whose southern hills are the early home of Taiwan Baozhong.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

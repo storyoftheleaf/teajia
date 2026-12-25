@@ -959,7 +959,7 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "meaning and use of the word",
-    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with yi ji, grade B, below it. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -967,7 +967,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "meaning and use of the word",
-        "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with yi ji, grade B, below it. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+        "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain meaning of the words, agreed in 3 places",
         "evidenceIds": []

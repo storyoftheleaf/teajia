@@ -6,10 +6,10 @@
     "Native seedling tea"
   ],
   "originCountry": "Japan",
-  "originRegion": "Various",
+  "originRegion": null,
   "developedYear": null,
-  "parentage": "Seed grown native population.",
-  "description": "'Native'. The Japanese word for tea grown from seed and not from cuttings of one chosen plant. Every bush in a zairai garden differs a little from its neighbour. Most gardens were planted this way before cuttings of Yabukita and other selected plants took over.",
+  "parentage": "Seed-grown local populations; not a single plant",
+  "description": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -18,9 +18,7 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Zairai Sencha": "A green tea from seed grown bushes."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

@@ -457,7 +457,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "gardens-and-birds-why",
           "label": "What the land around a garden does",
-          "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. It is a study of birds and not of flavour.",
+          "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
           "sourceIds": [
             "anji-birds-2023"
           ]
@@ -962,7 +962,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Bai Lu is",
-          "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.",
+          "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.",
           "sourceIds": [
             "hu-tea-germplasm-2014"
           ]
@@ -1228,7 +1228,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Bei Dou is",
-          "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+          "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
           "sourceIds": [
             "global-tea-hut-2019-09-p37",
             "global-tea-hut-2019-09-p45"
@@ -2849,7 +2849,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "season-why",
           "label": "What the season changes in the leaf",
-          "text": "How different are the seasons chemically? A 2026 study profiled Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. With only six samples it shows that season matters, not how every garden behaves.",
+          "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
           "sourceIds": [
             "de-darjeeling-seasons-2026"
           ]
@@ -3289,7 +3289,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "flowery-red-why",
           "label": "Where the flower smell comes from",
-          "text": "Some Tanyang red is now made with a light shaking step borrowed from oolong, which gives it a flowery and fruity smell. A 2025 study took such a tea apart. It found 70 volatile compounds, 29 of them active to the nose, and named seven as the main carriers of the scent: among them beta-ionone, with its violet note, nerolidol, geraniol, linalool and citral. The higher grades had clearly more of that aroma than the lower ones. The leaf came from the Jin Mudan cultivar grown in Fu'an, so the result is about that style and that bush.",
+          "text": "Some Tanyang red is now made with a light shaking step borrowed from oolong, which gives it a flowery and fruity smell. A 2025 study took such a tea apart. It found 70 volatile compounds, 29 of them active to the nose, and named seven as the main carriers of the scent: among them beta-ionone, with its violet note, nerolidol, geraniol, linalool and citral. The higher grades had clearly more of that aroma than the lower ones. The leaf came from the Jin Mudan cultivar grown in Fu'an.",
           "sourceIds": [
             "tanyang-aroma-2025"
           ]
@@ -3794,7 +3794,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "history",
           "label": "Rice that stretched the tea",
-          "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today everyone in Japan drinks it. Who first mixed the two is told in more than one way, and none of the stories is proven.",
+          "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven.",
           "sourceIds": [
             "wikipedia-genmaicha-en"
           ]
@@ -4423,7 +4423,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "dna-why",
           "label": "Its nearest match in the chloroplast",
-          "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. It cannot show the pollen parent, and it does not mean that the two smell alike.",
+          "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
           ]
@@ -5756,7 +5756,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What the words mean",
-          "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with yi ji, grade B, below it. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+          "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
           "sourceIds": []
         },
         {
@@ -6382,7 +6382,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "dna-why",
           "label": "What the mother line says",
-          "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen, and the study did not look at scent, so it cannot say where the almond comes from.",
+          "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
           ]
@@ -7486,7 +7486,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "leaf-why",
           "label": "The clone and the crowd, measured",
-          "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush, though the count alone cannot prove it. The figures describe the samples tested, not every garden or year.",
+          "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush.",
           "sourceIds": [
             "longjing-peptides-2025"
           ]
@@ -8405,7 +8405,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "aroma-why",
           "label": "What a sweet dew smells of",
-          "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. It is one study, so treat that map as a lead.",
+          "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. ",
           "sourceIds": [
             "mengding-green-aroma-2025",
             "mengshan-ganlu-aroma-2014"
@@ -9701,7 +9701,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "parentage",
           "label": "An early mother, a late child",
-          "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of the earlier plants in Japan is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+          "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
           "sourceIds": []
         },
         {
@@ -10265,7 +10265,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "grades-why",
           "label": "What separates the grades",
-          "text": "A 2026 study compared grades of Pinghe's Bai Ya Qi Lan, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. The comparison rests on only six samples, so it points to what to look for more than it settles it.",
+          "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
           "sourceIds": [
             "baiyaqilan-grades-2026"
           ]
@@ -11898,7 +11898,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "where-it-is",
           "label": "The peak above the Dragon Well",
-          "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth, and it is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+          "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
           "sourceIds": [
             "global-tea-hut-2015-04-p9",
             "wikipedia-longjing-en"
@@ -13688,7 +13688,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "cakes-history",
-          "label": "Loose pressing, a dragon horse and two lions",
+          "label": "Loose pressing, a white horse and two lions",
           "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
           "sourceIds": [
             "global-tea-hut-2018-06-p43",
@@ -13893,7 +13893,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "shade-and-sencha",
           "label": "Shade and the rolled leaf",
-          "text": "Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
+          "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
           "sourceIds": [
             "wikipedia-en-uji-tea-2026"
           ]
@@ -16276,7 +16276,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "parentage",
           "label": "A daughter of Asatsuyu",
-          "text": "Yutakamidori was selected from a seedling of Asatsuyu, the first Japanese green tea cultivar to be registered. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+          "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
           "sourceIds": [
             "global-tea-hut-2016-05-p33",
             "japan-breeding-review-2026",

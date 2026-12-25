@@ -2,27 +2,24 @@
   "id": "huangshan-qunti-zhong",
   "name": "Huangshan Qunti Zhong",
   "chineseName": "黄山群体种",
-  "altNames": [],
+  "altNames": [
+    "Huangshan Zhong",
+    "黄山种"
+  ],
   "originCountry": "China",
   "originRegion": "Huangshan, Anhui",
   "developedYear": null,
-  "parentage": "The local seed grown population of Huangshan.",
-  "description": "'Huangshan Population'. The seed grown local bushes of Huangshan in Anhui, varied from plant to plant. Their spring shoots are one of the traditional materials for Huangshan Maofeng, a green tea that is also made from other local populations and from plants selected out of them.",
+  "parentage": null,
+  "description": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Anhui Province (Huangshan)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Huangshan Maofeng": "A green tea of spring buds and young leaves."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

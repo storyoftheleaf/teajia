@@ -3,8 +3,9 @@
   "name": "Miyazaki Prefecture",
   "country": "Japan",
   "province": "Miyazaki",
-  "altitude": "100-600m",
-  "climate": "Warm southern climate suitable for early harvest cultivars",
+  "altitude": null,
+  "climate": "Mild near the sea, mountainous inland.",
+  "description": "A southern Kyushu prefecture that grows steamed green tea and keeps up pan-fired kamairicha.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

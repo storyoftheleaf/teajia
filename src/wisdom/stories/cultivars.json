@@ -174,20 +174,6 @@
     },
     "sensory": null
   },
-  "chin-hsin": {
-    "description": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
-    "plantType": "",
-    "environment": "",
-    "processing": "",
-    "oxidation": "",
-    "roasting": "",
-    "versatility": "",
-    "distribution": null,
-    "expressions": {
-      "Oolong Tea": {}
-    },
-    "sensory": null
-  },
   "cui-yu": {
     "description": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
     "plantType": "",
@@ -695,6 +681,20 @@
     "distribution": null,
     "expressions": {
       "Black Tea": {}
+    },
+    "sensory": null
+  },
+  "chin-hsin": {
+    "description": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Oolong Tea": {}
     },
     "sensory": null
   },

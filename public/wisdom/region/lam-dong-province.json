@@ -3,8 +3,9 @@
   "name": "Lam Dong Province",
   "country": "Vietnam",
   "province": "Lam Dong",
-  "altitude": "800-1500m",
-  "climate": "High plateau region suitable for tea cultivation",
+  "altitude": "Gardens in one study at about 1,200 and 1,600 metres",
+  "climate": null,
+  "description": "A southern highland province growing green tea and Taiwanese style oolong.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

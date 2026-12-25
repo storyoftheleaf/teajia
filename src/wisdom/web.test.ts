@@ -49,6 +49,12 @@ describe('the Wisdom web, read', () => {
     expect(chainOf(built, 'bingdao')).toEqual(['lincang', 'yunnan', 'c:china']);
   });
 
+  it('keeps a country that has its own page as that one page', () => {
+    expect(chainOf(built, 'uji')).toEqual(['japan']);
+    expect(built.N.has('c:japan')).toBe(false);
+    expect(built.N.has('c:taiwan')).toBe(false);
+  });
+
   it('shows only teas the shop lists', () => {
     expect(buildWeb([]).teas.size).toBe(0);
     expect(groupsFor(buildWeb([]), 'shen-xiang').some(group => group.cap.startsWith('teas'))).toBe(false);

@@ -1,32 +1,28 @@
 {
   "id": "hong-yun",
   "name": "Hong Yun",
-  "chineseName": "红韵",
+  "chineseName": "紅韻",
   "altNames": [
     "Red Rhyme",
+    "TTES 21",
+    "Tai Cha 21",
     "TTES No. 21",
     "TRES #21"
   ],
   "originCountry": "Taiwan",
-  "originRegion": "Sun Moon Lake (Nantou)",
+  "originRegion": "Taiwan",
   "developedYear": 2008,
   "parentage": "Kyang x Qi Men Zhong",
-  "description": "'Red Rhyme'. Number 21 from Taiwan's tea research station, named in 2008 after about 40 years of selection. It joins Kyang, an Indian plant, with the small leaf plant of Keemun, and was chosen for black tea. People often find citrus and blossom in it.",
+  "description": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "taiwan": [
-      "Nantou County (Yuchi Township - Sun Moon Lake)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Black Tea": {
-      "Hong Yun Black Tea": "The tea it was bred for."
-    }
+    "Black Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

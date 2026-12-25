@@ -23,4 +23,4 @@ Dancong strains were picked out by generations of growers from Phoenix Shuixian,
 
 ## Its nearest match in the chloroplast {#dna-why}
 
-A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. [cite:liu-2022-oolong-chloroplast] That hints at a shared maternal ancestor. It cannot show the pollen parent, and it does not mean that the two smell alike.
+A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. [cite:liu-2022-oolong-chloroplast] That hints at a shared maternal ancestor. The pollen parent stays unseen.

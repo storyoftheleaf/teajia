@@ -24,4 +24,4 @@ Anji Baicha, the pale leaved green tea that carries the county name, is traced t
 
 ## What the land around a garden does {#gardens-and-birds-why}
 
-A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. It is a study of birds and not of flavour. [cite:anji-birds-2023]
+A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. [cite:anji-birds-2023]

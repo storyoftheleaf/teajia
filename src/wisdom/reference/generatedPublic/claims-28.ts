@@ -485,7 +485,7 @@ export const PART: readonly PublicClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "Six competition samples of different grades.",
-    "text": "A 2026 study compared grades of Pinghe's Bai Ya Qi Lan, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. The comparison rests on only six samples, so it points to what to look for more than it settles it.",
+    "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
     "sourceIds": [
       "baiyaqilan-grades-2026"
     ],

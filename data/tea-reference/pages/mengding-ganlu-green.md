@@ -29,7 +29,7 @@ The sweet dew name is tied to the mountain in writing by the Ming dynasty, and t
 
 ## What a sweet dew smells of {#aroma-why}
 
-A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. It is one study, so treat that map as a lead. [cite:mengding-green-aroma-2025] [cite:mengshan-ganlu-aroma-2014]
+A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. [cite:mengding-green-aroma-2025] [cite:mengshan-ganlu-aroma-2014]
 
 ## What people often notice {#notice}
 

@@ -29,7 +29,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "Techniques originating in the Uji area",
-    "text": "Two ways of working that now mark Japanese tea began here. By the 15th or 16th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
+    "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
     "sourceIds": [
       "wikipedia-en-uji-tea-2026"
     ],

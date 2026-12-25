@@ -92,13 +92,18 @@ export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string>
       ...(page.leaf ? { leaf: typeLeafPhoto(page.leaf) } : {}),
     });
   }
-  for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
+  // A country with its own page (Japan, Taiwan) is that page, so it never sits in a second copy of itself.
+  const countryNode = (id: string) => N.get(id)?.kind === 'place' ? id : `c:${id}`;
+  for (const country of DATA.countries) {
+    if (N.has(countryNode(country.id))) continue;
+    N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
+  }
   // Each node's one parent: the place or type above it.
   for (const node of N.values()) {
     const page = raw.get(node.id);
     if (!page) continue;
     const parent = page.parent && N.has(page.parent) ? page.parent
-      : page.country && N.has(`c:${page.country}`) ? `c:${page.country}`
+      : page.country && page.country !== node.id && N.has(countryNode(page.country)) ? countryNode(page.country)
       : page.kindOf && N.has(page.kindOf) ? page.kindOf : undefined;
     if (parent) { node.parent = parent; E.push({ a: node.id, b: parent, k: node.kind === 'place' ? 'sits' : 'kind' }); }
     // A plant sits under the place it grows in, so its line reads China, Fujian, Wuyi, Rou Gui.

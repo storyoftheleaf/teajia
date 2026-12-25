@@ -344,7 +344,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "Name and link to Da Hong Pao.",
-    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
+    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
     "sourceIds": [
       "global-tea-hut-2019-09-p37",
       "global-tea-hut-2019-09-p45"

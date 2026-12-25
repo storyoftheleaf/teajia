@@ -15,7 +15,7 @@ source_ids:
 
 ## What the words mean {#definition}
 
-Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with yi ji, grade B, below it. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.
+Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.
 
 ## Grade A and B on early cakes {#blue-seal}
 

@@ -455,7 +455,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "cakes-history",
-        "label": "Loose pressing, a dragon horse and two lions",
+        "label": "Loose pressing, a white horse and two lions",
         "sourceIds": [
           "global-tea-hut-2018-06-p43",
           "wikipedia-tongqinghao-zh"

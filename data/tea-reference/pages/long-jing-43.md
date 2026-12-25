@@ -23,7 +23,7 @@ Growers value it first for waking early, a week or more ahead of the old mixed g
 
 ## The clone and the crowd, measured {#leaf-why}
 
-A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. [cite:longjing-peptides-2025] That fits what each plant is, a mixed crowd beside a single bush, though the count alone cannot prove it. The figures describe the samples tested, not every garden or year.
+A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. [cite:longjing-peptides-2025] That fits what each plant is, a mixed crowd beside a single bush.
 
 ## The bush whose genome was read {#genome-why}
 

@@ -152,6 +152,7 @@
   },
   "bai-wen": {
     "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "name": "Bai Lu",
     "chineseName": "白鷺",
     "altNames": [
       "TTES 17",
@@ -335,6 +336,7 @@
   },
   "chin-hsin": {
     "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",
+    "name": "Qin Yu",
     "chineseName": "沁玉",
     "altNames": [
       "TTES 22",
@@ -1298,7 +1300,8 @@
     "altNames": [
       "Chin Shin Oolong",
       "Ching Shin",
-      "Ruan Zhi"
+      "Ruan Zhi",
+      "Chin Hsin"
     ],
     "originCountry": "China",
     "originRegion": "Fujian by origin; grown across Taiwan",
@@ -1377,7 +1380,8 @@
         "Green Tea": {}
       },
       "sensory": null
-    }
+    },
+    "name": "Qing Xin Gan Zi"
   },
   "que-she": {
     "why": "Header facts and prose replaced by its sourced page, 2026-12-25.",

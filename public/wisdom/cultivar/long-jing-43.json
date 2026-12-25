@@ -3,29 +3,23 @@
   "name": "Long Jing #43",
   "chineseName": "龙井43号",
   "altNames": [
-    "Dragon Well #43"
+    "Longjing 43",
+    "Dragon Well 43"
   ],
   "originCountry": "China",
-  "originRegion": "Hangzhou (Zhejiang)",
+  "originRegion": "Hangzhou, Zhejiang",
   "developedYear": 1987,
-  "parentage": "Selected and cloned from the native Long Jing Qunti Zhong population.",
-  "description": "'Long Jing No. 43'. A single plant picked out of the Long Jing population in 1960 by the national Tea Research Institute in Hangzhou, and recognised as a national variety in 1987. It buds about a week or more before the seed grown bushes, and its even shoots make a neat, flat leaf.",
+  "parentage": "Selected from the Longjing Qunti population",
+  "description": "Longjing 43 is a clone: one bush, chosen from the old seed grown Longjing population of Hangzhou and multiplied by cuttings, so that every plant under the name shares the same genes. The number goes back to its selection at the national Tea Research Institute in Hangzhou, where it was the 43rd single plant of 1960. It was recognised as a national variety in 1987.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Zhejiang Province (Hangzhou)",
-      "Other green tea regions of China"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Long Jing": "A flat, pan fired green tea."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

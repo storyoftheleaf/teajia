@@ -26,4 +26,4 @@ The year runs from March to November in four pluckings, called flushes. The firs
 
 ## What the season changes in the leaf {#season-why}
 
-How different are the seasons chemically? A 2026 study profiled Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. With only six samples it shows that season matters, not how every garden behaves. [cite:de-darjeeling-seasons-2026]
+How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. [cite:de-darjeeling-seasons-2026]

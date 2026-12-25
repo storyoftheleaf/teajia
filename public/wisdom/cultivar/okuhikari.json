@@ -2,29 +2,21 @@
   "id": "okuhikari",
   "name": "Okuhikari",
   "chineseName": "おくひかり",
-  "altNames": [
-    "Late Light"
-  ],
+  "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Shizuoka",
+  "originRegion": "Shizuoka Prefecture",
   "developedYear": 1987,
   "parentage": "Yabukita x Shizu Cy225",
-  "description": "'Late Light'. A late budding green tea plant from the Shizuoka tea research station. It was crossed in 1964 from Yabukita and a plant grown from Chinese stock, and registered in 1987. Its late shoots help it miss the spring frosts.",
+  "description": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Shizuoka"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha": "A steamed green tea."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

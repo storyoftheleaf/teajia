@@ -2,30 +2,21 @@
   "id": "kirari-31",
   "name": "Kirari 31",
   "chineseName": "きらり31",
-  "altNames": [
-    "Kirari"
-  ],
+  "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Miyazaki",
-  "developedYear": 2015,
+  "originRegion": "Miyazaki Prefecture",
+  "developedYear": null,
   "parentage": "Sakimidori x Saemidori",
-  "description": "A Miyazaki green tea plant, crossed in 1994 and registered in 2015. It is picked a few days before Yabukita, yields well and is rich in amino acids, which suits it to shaded teas as well as sencha. It is weak against some leaf diseases.",
+  "description": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Miyazaki",
-      "Mie"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha and shaded green tea": "Leaf rich in amino acids."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

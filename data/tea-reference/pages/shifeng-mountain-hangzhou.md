@@ -14,7 +14,7 @@ source_ids:
 
 ## The peak above the Dragon Well {#where-it-is}
 
-Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth, and it is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake. [cite:wikipedia-longjing-en] [cite:global-tea-hut-2015-04-p9]
+Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake. [cite:wikipedia-longjing-en] [cite:global-tea-hut-2015-04-p9]
 
 ## A drought and a dragon {#dragon-king-history}
 

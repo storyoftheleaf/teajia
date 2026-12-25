@@ -3,14 +3,16 @@
   "name": "Bai Lu",
   "chineseName": "白鷺",
   "altNames": [
+    "TTES 17",
+    "Tai Cha 17",
     "TTES No. 17",
     "TRES #17"
   ],
   "originCountry": "Taiwan",
-  "originRegion": null,
-  "developedYear": 1983,
+  "originRegion": "Taiwan",
+  "developedYear": null,
   "parentage": "Tainung #355 x Tainung #1958",
-  "description": "'Egret'. Number 17 from Taiwan's tea research station, released in 1983. It is a cross with both small leaf and Assam ancestry, listed for oolong and green tea. Its buds carry a clear white down, and some growers use it for Oriental Beauty.",
+  "description": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also written Bai Lu in our letters, and it is a harvest date, not a plant.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -19,12 +21,8 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Oolong Tea": {
-      "Taiwan oolong": "Also used for Oriental Beauty."
-    },
-    "Green Tea": {
-      "Taiwan green tea": "Listed for green tea as well."
-    }
+    "Oolong Tea": {},
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

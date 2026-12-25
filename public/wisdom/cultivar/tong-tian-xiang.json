@@ -3,29 +3,25 @@
   "name": "Tong Tian Xiang",
   "chineseName": "通天香",
   "altNames": [
+    "Jiang Hua Xiang",
+    "Ginger Flower Fragrance",
     "Heaven-Reaching Aroma",
     "Jiang Hua Xiang (Ginger Flower Fragrance)"
   ],
   "originCountry": "China",
-  "originRegion": "Phoenix Mountains (Guangdong)",
+  "originRegion": "Phoenix Mountains, Guangdong",
   "developedYear": null,
   "parentage": null,
-  "description": "'Heaven-Reaching Aroma'. A Phoenix Mountain Dan Cong, also called Ginger Flower Fragrance. One name speaks of how far the scent carries. The other is linked to the ginger flower, and to a slight touch of ginger that some find in the cup.",
+  "description": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Tong Tian Xiang Dan Cong": "A Phoenix Mountain oolong."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

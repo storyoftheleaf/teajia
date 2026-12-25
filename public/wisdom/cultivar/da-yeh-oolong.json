@@ -3,32 +3,24 @@
   "name": "Da Yeh Oolong",
   "chineseName": "大葉烏龍",
   "altNames": [
+    "Da Ye Oolong",
     "Big Leaf Oolong"
   ],
   "originCountry": "Taiwan",
-  "originRegion": "Northern and eastern Taiwan",
+  "originRegion": "Northern and eastern Taiwan; stock from Fujian or Guangdong",
   "developedYear": null,
-  "parentage": "Introduced from Fujian or Guangdong.",
-  "description": "'Big Leaf Oolong'. An old Taiwanese plant that came from Fujian or Guangdong. Its leaf is large, yet it belongs to the Chinese small leaf type, var. sinensis, and not to Assam. It is a parent of the research station's numbers 2 and 11, and it stands further back in the line of number 20, Ying Xiang.",
+  "parentage": null,
+  "description": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "taiwan": [
-      "Northern Taiwan",
-      "Eastern Taiwan"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Oolong Tea": {
-      "Da Yeh Oolong": "One of the teas it is listed for."
-    },
-    "Green Tea": {
-      "Taiwan green tea": "Listed for green tea as well."
-    }
+    "Oolong Tea": {},
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

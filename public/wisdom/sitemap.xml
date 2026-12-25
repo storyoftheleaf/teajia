@@ -766,17 +766,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://teajia.com/wisdom/region/hukou-township-anxi</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>https://teajia.com/wisdom/region/hunan</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://teajia.com/wisdom/region/huoshan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/huqiu-township-anxi</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
   </url>

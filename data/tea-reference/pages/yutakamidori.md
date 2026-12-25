@@ -21,7 +21,7 @@ Yutakamidori is an early Japanese green tea cultivar and the second most planted
 
 ## A daughter of Asatsuyu {#parentage}
 
-Yutakamidori was selected from a seedling of Asatsuyu, the first Japanese green tea cultivar to be registered. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself. [cite:japan-breeding-review-2026] [cite:japan-ssr-parentage-2021] [cite:global-tea-hut-2016-05-p33]
+Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself. [cite:japan-breeding-review-2026] [cite:japan-ssr-parentage-2021] [cite:global-tea-hut-2016-05-p33]
 
 ## Why it belongs in the warm south {#cold-why}
 

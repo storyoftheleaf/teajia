@@ -4,25 +4,19 @@
   "chineseName": "こまかげ",
   "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Kyoto (Uji)",
+  "originRegion": "Uji, Kyoto Prefecture",
   "developedYear": null,
-  "parentage": "Selected from Uji native seedlings.",
-  "description": "'Horse Shadow'. An Uji plant chosen from local seedlings and grown for matcha. Kyoto Prefecture put it on its list of recommended plants in 1954, beside Asahi, Samidori, Goko and Ujihikari.",
+  "parentage": "Selected from Uji seed-grown tea; parents unknown",
+  "description": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Kyoto (Uji)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Tencha and matcha": "Shaded leaf, dried flat and ground."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

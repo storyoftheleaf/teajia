@@ -16,7 +16,7 @@ source_ids:
 
 ## What Bei Dou is {#definition}
 
-Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them. [cite:global-tea-hut-2019-09-p37] [cite:global-tea-hut-2019-09-p45]
+Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them. [cite:global-tea-hut-2019-09-p37] [cite:global-tea-hut-2019-09-p45]
 
 ## Who planted it, and when {#origin}
 

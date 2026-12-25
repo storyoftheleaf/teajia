@@ -3,8 +3,9 @@
   "name": "Xishuangbanna Prefecture",
   "country": "China",
   "province": "Yunnan",
-  "altitude": "500-1800m",
-  "climate": "Tropical region with ancient tea gardens and diverse terroir",
+  "altitude": null,
+  "climate": "Tropical edge, dry from November to April and wet from May to October.",
+  "description": "The Dai prefecture on the Lancang river that includes the old Six Mountains and the Menghai hills.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

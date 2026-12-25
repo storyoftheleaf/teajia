@@ -3,8 +3,9 @@
   "name": "Jian'ou City, Fujian",
   "country": "China",
   "province": "Fujian",
-  "altitude": "200-600m",
-  "climate": "Historic tea region, grows Shui Xian among others",
+  "altitude": null,
+  "climate": null,
+  "description": "A northern Fujian city on the upper Min river, site of the Song court tea gardens at Beiyuan.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

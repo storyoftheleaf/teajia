@@ -3,28 +3,22 @@
   "name": "Gui Hua Xiang",
   "chineseName": "桂花香",
   "altNames": [
-    "Osmanthus Dan Cong"
+    "Osmanthus Dancong"
   ],
   "originCountry": "China",
-  "originRegion": "Phoenix Mountains (Guangdong)",
+  "originRegion": "Phoenix Mountains, Guangdong",
   "developedYear": null,
   "parentage": null,
-  "description": "'Osmanthus Fragrance'. A Phoenix Mountain Dan Cong named for an aroma like osmanthus blossom. It is counted among the ten fragrance types, a modern way of sorting Dan Cong by scent, so the name tells you about the aroma more than about one single plant.",
+  "description": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Gui Hua Xiang Dan Cong": "A Phoenix Mountain oolong."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

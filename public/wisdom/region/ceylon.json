@@ -3,8 +3,9 @@
   "name": "Ceylon",
   "country": "Sri Lanka",
   "province": "Central Highlands",
-  "altitude": "1000-2500m",
-  "climate": "High altitude tropical climate, produces bright citrusy black tea",
+  "altitude": "From warm lowlands to about 1,870 metres at Nuwara Eliya",
+  "climate": "Cool, humid highlands and warm, very wet lowlands.",
+  "description": "The island of Sri Lanka, whose tea kept the old name Ceylon.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"
