@@ -17,6 +17,7 @@ import { teaPurchaseQuote } from '../../../../lib/shopPurchase';
 import { effectivePurpose, onHandQuantity, type IncomingInventorySummary, type InventoryStage } from '../domain';
 import { moneyMark } from '../../../../lib/currency';
 import { fmtNum } from '../../../../utils/formatNumber';
+import { teawareKindLabel } from '../../../../lib/teawareKinds';
 import { isLowStock } from '../../../../../shared/lowStock';
 import { linkProductToCurate } from '../phone/sampleDecisions';
 import { isCurateRow, isSampleRow, linkedEntryId, splitItemCode } from '../sampleRows';
@@ -41,7 +42,7 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
   const price = useShopPrice();
   const waiting = useWaitingNotes();
   const entries = useTeaCompassStore(state => state.entries);
-  const name = splitItemCode(product.givenName || product.productName).name || 'Unnamed tea';
+  const name = splitItemCode(product.givenName || product.productName).name || (product.type === 'Teaware' ? 'Unnamed piece' : 'Unnamed tea');
   const isWare = product.type === 'Teaware';
   const curateOnly = isCurateRow(product.id);
   const sample = isSampleRow(product);
@@ -68,14 +69,14 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
   return <TeaWideCard
     testId={`stock-card-${product.id}`} glideId={product.id} label={name} teaType={product.type} selected={selected} onOpen={() => onOpen(product)}
     photo={product.imageUrl ? <ThumbImage src={product.imageUrl} size={240} alt="" /> : undefined} chineseName={product.chineseName}
-    kind={isWare ? product.form : product.type} year={product.year || undefined}
+    kind={isWare ? teawareKindLabel(product.teawareCategory) || undefined : product.type} year={product.year || undefined}
     name={<button type="button" onClick={() => onOpen(product)}>{name}</button>}
-    place={[product.originRegion || product.originCountry, bySupplier ? null : product.vendor].filter(Boolean).join(' · ')}
+    place={[isWare ? product.material : product.originRegion || product.originCountry, isWare && product.capacityMl ? `${product.capacityMl} ml` : null, bySupplier ? null : product.vendor].filter(Boolean).join(' · ')}
     figures={<>
-      {sample ? product.costAmount != null && <><strong>{moneyMark(product.costCurrency)}{fmtNum(Number(product.costAmount), Number.isInteger(Number(product.costAmount)) ? 0 : 2)}</strong>{product.quantityPurchased ? <span>for {fmtNum(Number(product.quantityPurchased), 0)} g</span> : null}</>
+      {sample ? product.costAmount != null && <><strong>{moneyMark(product.costCurrency)}{fmtNum(Number(product.costAmount), Number.isInteger(Number(product.costAmount)) ? 0 : 2)}</strong>{product.quantityPurchased ? <span>for {fmtNum(Number(product.quantityPurchased), 0)} {isWare ? 'pc' : 'g'}</span> : null}</>
         : total ? <><strong>{total}</strong><span>{isWare ? 'a piece' : `${quote!.grams} g`}</span></>
         : retail != null && !isWare ? <><strong>{price.total(retail)}</strong><span>a gram</span></> : <span>No price yet</span>}
-      {!curateOnly && <span className={`tea-wide-end${low ? ' is-low' : ''}`}>{!product.stockKnownAt && !isWare ? 'Not counted' : <>{stockLabel}{isWare ? '' : ' g'} on hand</>}</span>}
+      {!curateOnly && <span className={`tea-wide-end${low ? ' is-low' : ''}`}>{!product.stockKnownAt ? 'Not counted' : <>{stockLabel}{isWare ? '' : ' g'} on hand</>}</span>}
       {stage === 'incoming' && incoming?.hasOpenIncoming && <span>{fmtNum(incoming.remainingQuantity, 0)} g coming</span>}
     </>}
     foot={<>
@@ -85,7 +86,7 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
         <TalkTool className="tea-wide-tool" name={name} waiting={waiting.get(product.id) ?? 0} onTalk={() => { onOpen(product); requestRecordOnOpen(product.id); }} />
       </span>}
       {sample && !curateOnly ? <DecisionPair full look={1} label={`Want or reject ${name}`} value={entry ? pairAnswerOf(entry) : null} onChange={answer} />
-        : <Button variant="plain" type="button" className="tea-wide-action" onClick={() => (nextStep ? onAction(product, stage) : onOpen(product))}>{nextStep ?? 'Open tea'}</Button>}
+        : <Button variant="plain" type="button" className="tea-wide-action" onClick={() => (nextStep ? onAction(product, stage) : onOpen(product))}>{nextStep ?? (isWare ? 'Open piece' : 'Open tea')}</Button>}
     </>}
   />;
 }

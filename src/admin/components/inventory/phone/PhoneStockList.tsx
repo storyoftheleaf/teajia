@@ -2,7 +2,8 @@ import '../../../../styles/manage-rooms.css';
 import { NotesWaitingMark } from '../../../../components/tea/TeaNotes';
 import { notesKeyOfRow } from '../sampleRows';
 import { WrittenMark } from '../WrittenMark';
-import { CountFreshness } from '../CountFreshness';
+import { CountFreshness, unknownAmount } from '../CountFreshness';
+import { teawareKindLabel } from '../../../../lib/teawareKinds';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
@@ -231,7 +232,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // The three number columns are fenced by hairlines: a grid you can read down,
   // drawn in the quiet border tone so it separates without adding noise.
   // In Samples the columns are the sample row's (SampleDecide.tsx SAMPLE_COLS): the quote replaces year and stock.
-  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_40px_36px] gap-x-2 items-stretch';
+  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : ware ? 'grid grid-cols-[minmax(0,1fr)_32px_48px] gap-x-2 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_40px_36px] gap-x-2 items-stretch';
   const NUM = 'flex items-center justify-end';
   const heads: Array<[PhoneSortKey, string, string]> = samples ? [
     ['productName', 'Tea', 'text-left'],
@@ -404,7 +405,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                           const given = (p.givenName || '').trim();
                           const own = given && given.toLowerCase() !== 'unnamed' && given !== p.productName ? given : '';
                           if (groupBy === 'type') return <span className="truncate">{own || p.vendor || p.type}</span>;
-                          if (isTeaware(p)) return <span className="truncate">{own || p.teawareCategory || 'Teaware'}</span>;
+                          if (isTeaware(p)) return <span className="truncate">{own || teawareKindLabel(p.teawareCategory) || 'Teaware'}</span>;
                           return <>
                             {own && <span className="truncate">{own} ·</span>}
                             <span className="shrink-0" style={{ color: getThemeTextColor(p.type) }}>{p.type}</span>
@@ -415,7 +416,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                         {codeOf?.(p) && <span className="shrink-0 text-ui-10 tracking-[0.04em] tabular-nums text-tea-text-dim" data-testid="stock-row-code">{groupBy === 'vendor' && !everyTea ? teaNumberOnly(codeOf(p)!) : codeOf(p)}</span>}
                       </span>
                     </span>
-                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : <span className="inline-flex items-center justify-end gap-1">{qty.toLocaleString('en-US')}<CountFreshness product={p} /></span>}</span>
+                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}><span className="inline-flex items-center justify-end gap-1">{isTeaware(p) && unknownAmount(p) ? '?' : qty.toLocaleString('en-US')}<CountFreshness product={p} /></span></span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{price != null ? fmtNum(price) : '—'}</span>
                   </button>
                 </div>

@@ -3,7 +3,7 @@ import type { ReactNode, RefObject } from 'react';
 import { Plus, Receipt, Search, SlidersHorizontal } from 'lucide-react';
 
 type Props = {
-  search: { value: string; onChange: (value: string) => void; label: string; inputRef?: RefObject<HTMLInputElement | null>; extra?: ReactNode };
+  search: { value: string; onChange: (value: string) => void; label: string; placeholder?: string; inputRef?: RefObject<HTMLInputElement | null>; extra?: ReactNode };
   onAdd: () => void;
   onSale: () => void;
   /** Opens View options: order, prices, columns, currency and the few tools. */
@@ -32,7 +32,7 @@ export function StockDeskTop({ search, onAdd, onSale, onView, tools, corner, tab
         <Search size={14} aria-hidden="true" />
         <input ref={search.inputRef} value={search.value} onChange={event => search.onChange(event.target.value)}
           onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.blur(); }}
-          aria-label={search.label} placeholder="Search teas and sellers" />
+          aria-label={search.label} placeholder={search.placeholder ?? 'Search teas and sellers'} />
         {search.extra}
       </label>
       <span className="stock-desk-gap" aria-hidden="true" />

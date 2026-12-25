@@ -1,3 +1,4 @@
+import type { Product } from '../../types';
 import { hasProductName } from '../../../lib/productPublication';
 
 /**
@@ -28,6 +29,8 @@ export function withParam(params: URLSearchParams, key: string, value: string | 
 }
 
 export const INVENTORY_FOLD_PARAM = 'fold';
+/** The fold value that says every group is open. */
+export const INVENTORY_FOLD_ALL_OPEN = '-';
 
 /** Folded lifecycle headings live in the address so reload/back restores the ledger shape. */
 export function readInventoryFold(params: URLSearchParams): Set<string> {
@@ -78,7 +81,7 @@ export function distinctGivenName(sourceName: string, givenName: string | null |
   return normalize(given) === normalize(sourceName) ? '' : given;
 }
 
-export const DRAFT_NAME_ACTION = 'Name this tea';
+export const draftNameAction = (product: Pick<Product, 'type'>) => product.type === 'Teaware' ? 'Name this piece' : 'Name this tea';
 
 export function draftDisplayNames(supplierName: string, givenName?: string | null, year?: number | string | null) {
   const supplier = stripMatchingYear(supplierName, year).trim();

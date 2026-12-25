@@ -16,6 +16,7 @@ import { TeawareGlyph, teawareVesselFor } from './shop/TeawareGlyph';
 import { useShopPrice } from './shop/shopPrice';
 import { useProductModalRoute } from '../hooks/useProductModalRoute';
 import { useAppStore } from '../lib/store';
+import { TEAWARE_KINDS } from '../lib/teawareKinds';
 import type { Product } from '../admin/types';
 
 export interface TeawareCatalogProps {
@@ -28,15 +29,6 @@ export interface TeawareCatalogProps {
   modalLocation?: Location;
   openPreview?: (item: InventoryItem) => void;
 }
-
-const CATEGORIES_META = [
-  { id: 'pot', label: 'Pots & Kettles' },
-  { id: 'cup', label: 'Cups & Bowls' },
-  { id: 'tray', label: 'Trays & Mats' },
-  { id: 'accessory', label: 'Accessories' },
-  { id: 'decorative', label: 'Decorative' },
-  { id: 'storage', label: 'Storage' },
-];
 
 /**
  * What to print under a teaware name.
@@ -107,7 +99,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
   // Derive available categories from actual inventory
   const categories = useMemo(() => {
     const cats = new Set(externalInventory.map(item => item.subcategory).filter(Boolean));
-    return CATEGORIES_META.filter(c => cats.has(c.id));
+    return TEAWARE_KINDS.filter(c => cats.has(c.id));
   }, [externalInventory]);
 
   // Filter by category
@@ -124,7 +116,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
       if (!groups[key]) groups[key] = [];
       groups[key].push(item);
     });
-    const order = CATEGORIES_META.map(c => c.id);
+    const order: string[] = TEAWARE_KINDS.map(c => c.id);
     return Object.keys(groups)
       .sort((a, b) => {
         const idxA = order.indexOf(a);
@@ -133,7 +125,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
       })
       .map(key => ({
         id: key,
-        label: CATEGORIES_META.find(c => c.id === key)?.label || key,
+        label: TEAWARE_KINDS.find(c => c.id === key)?.label || key,
         items: groups[key]
       }));
   }, [filteredItems]);
@@ -147,7 +139,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
     category: {
       name: 'Category',
       current: activeCategory === 'All' ? '' : activeCategory,
-      currentLabel: CATEGORIES_META.find(c => c.id === activeCategory)?.label ?? 'All',
+      currentLabel: TEAWARE_KINDS.find(c => c.id === activeCategory)?.label ?? 'All',
       changed: activeCategory !== 'All',
       options: [{ id: '', label: 'All' }, ...categories],
       pick: id => setActiveCategory(id || 'All'),
