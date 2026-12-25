@@ -62,8 +62,8 @@ test('a contributor is created with an uploaded portrait, framed in the shared e
   const network = await install(page);
 
   await page.goto('/admin/contributors');
-  await page.getByRole('button', { name: 'Create contributor' }).last().click();
-  const dialog = page.getByRole('dialog', { name: 'Create contributor' });
+  await page.getByRole('button', { name: 'New host' }).last().click();
+  const dialog = page.getByRole('dialog', { name: 'New host' });
   await expect(dialog).toBeVisible();
 
   // The page address follows the name until it is edited by hand.
@@ -155,8 +155,8 @@ test('the whole photo stays wide enough to find a face at laptop width', async (
   await page.setViewportSize({ width: 1204, height: 900 });
   await install(page);
   await page.goto('/admin/contributors');
-  await page.getByRole('button', { name: 'Create contributor' }).last().click();
-  const dialog = page.getByRole('dialog', { name: 'Create contributor' });
+  await page.getByRole('button', { name: 'New host' }).last().click();
+  const dialog = page.getByRole('dialog', { name: 'New host' });
   await dialog.getByTestId('photo-portrait-file').setInputFiles({ name: 'seated.png', mimeType: 'image/png', buffer: PHOTO });
   const whole = dialog.getByRole('img', { name: 'Portrait, whole photo' });
   await expect.poll(async () => (await whole.boundingBox())?.width ?? 0).toBeGreaterThan(150);
@@ -171,8 +171,8 @@ test('a failed upload says so and can be tried again without choosing the file t
     return route.fallback();
   });
   await page.goto('/admin/contributors');
-  await page.getByRole('button', { name: 'Create contributor' }).last().click();
-  const dialog = page.getByRole('dialog', { name: 'Create contributor' });
+  await page.getByRole('button', { name: 'New host' }).last().click();
+  const dialog = page.getByRole('dialog', { name: 'New host' });
   await dialog.getByTestId('photo-portrait-file').setInputFiles({ name: 'seated.png', mimeType: 'image/png', buffer: PHOTO });
   await expect(dialog.getByText('The photo did not arrive.')).toBeVisible();
   await dialog.getByRole('button', { name: 'Try again' }).click();

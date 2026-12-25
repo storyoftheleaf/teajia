@@ -9,7 +9,7 @@ kg:
 
 # The contributor editor
 
-`/admin/contributors` (Create contributor, Edit) and `/account/profile` (a tea master's own page). Written 2026-09-28, before the
+People › Hosts, `/admin/people?tab=hosts` (New host, Edit) and `/account/profile` (a tea master's own page). Written 2026-09-28, before the
 rebuild, at Adrian's request: "It needs to have image uploads. It needs to look much
 better. We need a whole new style." This is the one written place for the screen's
 style rules. When a line on the screen is corrected, the rule here changes in the
@@ -25,7 +25,7 @@ people, not computers."
 
 - **One editor, two doors.** The card and rows live in
   `src/admin/components/contributorEditor/PersonPage.tsx` and are used by the shop's
-  editor (`/admin/contributors`) and by the tea master's own screen
+  editor (People › Hosts) and by the tea master's own screen
   (`/account/profile`, `ProfileEditor.tsx`). Same questions, same words, both places.
 - **Written to the person, in the second person.** Your name, Business name, What you
   do, Where you are, Name in Chinese (optional: many contributors do not read Chinese,

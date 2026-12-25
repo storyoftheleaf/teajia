@@ -4,9 +4,11 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## Awaiting facts
 
+- [ ] Delete `CardGridItem`, `ShopGridLayout` and `PageHeaderActions` in `src/components/shared`, which nothing uses since the teaware shelf joined the tea list, with their COMPONENTS.md row. _(band: agent-runnable)_ _(effort: quick)_
 - [ ] Research the name words the Wisdom check found on public teas through `/tea-wisdom`: Tuan Cha on the 1960 Liu Bao (no source defines it on a Liu Bao; asked Adrian 2026-12-03), Guogai, Xiao Yuan, Bamboo Leaf, Large Basket, Ginseng, Dragon, and Muyun on the Da Hong Pao (no source found; likely the maker's name). Sticky Rice has a draft page and Wulongshan is Adrian's origin mountain (lotNames.ts), 2026-12-03. _(band: agent-runnable)_ _(effort: moderate)_ [The check](docs/agents/TEA-WISDOM-AGENTS.md#step-1-check-what-the-wisdom-base-lacks)
 - [ ] Make "Wild" explainable on dark teas (2024 and 2023 Wild An Cha): the wild section lives on the red page and applies only to Red, so the needs check says covered while the composer cannot use it. _(band: agent-runnable)_ _(effort: quick)_
 - [ ] Re-read the 2026-12-03 Sticky Rice, Gongjian (An Cha) and Shuixian research in full through the Mac's browser: the cloud read only search summaries (/mnt/project-files/tea-wisdom-type/research/). _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] Encode "#" in the product links the worker builds in SQL (`'/shop/product/' || slug`, `worker/src/index.ts`): three jade squares have a "#" in their address, so a link from a keep, person or order list is cut short. _(band: agent-runnable)_ _(effort: quick)_
 - [ ] Before offering a photographed lot from the November closeout, confirm its identity from the original evidence (15 candidates, six unmatched and two conflicting matches); pots 12, 19, 30 and 33 need identifying views, including a continuous side-to-base view for 33. _(band: you-required)_ _(effort: moderate)_ [Photo handoff](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/docs/plans/from-mac/todo/teaware-photo-handoff.md)
 
 - [ ] Recount the seven Wuyi lots flagged on 24 November before relying on their figures, and identify the unpriced Meizhan Yancha 2024 and the unnamed Yancha against the original list. _(band: you-required)_ _(effort: quick)_ [Lots and placeholder weights](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L7)
@@ -47,6 +49,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 ## New observations
 - [ ] A few tea entries call a tea young or early (seven An Cha, red and oolong lots from 2022 to 2025, and the 2023 raw pu'er cake a488b5ae): their age counts itself, but re-read the words "young", "early" and "beginning" on each by 2029. _(band: agent-runnable)_ _(effort: quick)_
 
+- [ ] The client quotes in `src/data/adviseTestimonials.ts` and the results in `src/data/adviseProjects.ts` have no source; the first quote shows on /advise. Keep only what Adrian says is real. _(band: you-required)_ _(effort: quick)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
 

@@ -66,3 +66,17 @@ it('keeps public sold-out links scoped to their shop while browse shows stock fo
   expect((await request(publicShop + '/bali-tea')).status).toBe(404);
 
 });
+
+it('opens an old address whose name holds a "#", and answers a broken one with not found', async () => {
+  const db = database = new SqliteD1('schema');
+  seedIdentity(db, { accountId: 'acc_teajia_bali', accountSlug: 'teajia-bali', userId: 'bali-owner' });
+  db.exec(`INSERT INTO products (id, slug, account_id, product_name, type, fixed_retail_price_usd,
+    quantity_units, status, is_public, shown_in_shop) VALUES
+    ('jade', 'jade-square-#15', 'acc_teajia_bali', 'Jade Square #15', 'Teaware', 10, 1, 'Active', 1, 1)`);
+  const status = async (key: string) => (await worker.fetch(new Request('https://demo.test' + key),
+    { DB: db } as never, { waitUntil() {} } as never)).status;
+  for (const prefix of ['/api/products/public', '/api/s/teajia-bali/products']) {
+    expect(await status(prefix + '/jade-square-%2315')).toBe(200);
+    expect(await status(prefix + '/jade-square-%')).toBe(404);
+  }
+});

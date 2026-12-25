@@ -93,7 +93,7 @@ async function openHostPage(page: Page, places: Place[]) {
     if (pathname.startsWith('/api/media/')) return route.fulfill({ contentType: 'image/png', body: picture });
     return route.fulfill({ json: {} });
   });
-  await page.goto('/account/host');
+  await page.goto('/account/host?set=1');
   await expect(page.getByTestId('table-card')).toBeVisible();
   return state;
 }

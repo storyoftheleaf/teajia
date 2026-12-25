@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { TeaCup } from '../../../components/TeaCupIcon';
 import type { BulkEditField, ColDef, InventoryViewConfig } from './types';
+import type { Product } from '../../types';
 import { INVENTORY_TEA_TYPES, NON_TEA_TYPES } from '../../../wisdom';
 
 export const VIEW_ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
@@ -80,15 +81,19 @@ export const MOBILE_TEA_ALL_ORDER: readonly string[] = [
   'productName', 'stockGrams', 'pricePerGramUSD', 'type', 'costAmount', 'vendor', 'originRegion', 'form', 'year',
 ];
 
+// Each column stands where its tea twin stands, at the same width (stockSides.ts
+// names the pairs), so turning from Tea to Wares moves nothing (Adrian, 2026-12-25).
 export const TEAWARE_COLUMN_DEFS = [
   { key: 'productName', label: 'Product', defaultWidth: 'w-[28%]', alwaysVisible: true },
-  { key: 'teawareCategory', label: 'Category', defaultWidth: 'w-[12%]' },
-  { key: 'material', label: 'Material', defaultWidth: 'w-[14%]' },
-  { key: 'capacityMl', label: 'Capacity', defaultWidth: 'w-[10%]' },
-  { key: 'quantityUnits', label: 'Units', defaultWidth: 'w-[8%]' },
+  { key: 'teawareCategory', label: 'Type', defaultWidth: 'w-[9%]' },
+  { key: 'year', label: 'Year', defaultWidth: 'w-[7%]' },
+  { key: 'material', label: 'Material', defaultWidth: 'w-[13%]' },
+  { key: 'quantityUnits', label: 'Stock', defaultWidth: 'w-[7%]' },
   { key: 'verified', label: 'Verified', defaultWidth: 'w-[7%]' },
-  { key: 'costAmount', label: 'Cost', defaultWidth: 'w-[10%]' },
+  { key: 'costAmount', label: 'Cost', defaultWidth: 'w-[8%]' },
   { key: 'pricePerGramUSD', label: 'Retail', defaultWidth: 'w-[8%]' },
+  { key: 'vendor', label: 'Source', defaultWidth: 'w-[12%]' },
+  { key: 'capacityMl', label: 'Size', defaultWidth: 'w-[10%]' },
 ] as const satisfies readonly ColDef[];
 
 /** The two groupings offered beside the filters, in this order. Stage left
@@ -276,85 +281,23 @@ export const DEFAULT_TEA_VIEWS: InventoryViewConfig[] = [
   },
 ];
 
+const wareView = (id: string, name: string, filterType: InventoryViewConfig['filterType'], columns: string[], icon?: string, sort = 'teawareCategory'): InventoryViewConfig =>
+  ({ id: `default-teaware-${id}`, name, icon, columns: ['productName', 'teawareCategory', 'year', 'material', ...columns], sortConfig: [{ key: sort as keyof Product, direction: 'asc' }], filterType, groupBy: null });
+
+/** The tea views that say something about a piece, under the same names. */
 export const DEFAULT_TEAWARE_VIEWS: InventoryViewConfig[] = [
-  {
-    id: 'default-teaware-all',
-    name: 'All',
-    columns: ['productName', 'teawareCategory', 'material', 'capacityMl', 'quantityUnits', 'costAmount', 'pricePerGramUSD'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'All',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-working',
-    name: 'Working',
-    icon: 'Globe',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits', 'costAmount', 'pricePerGramUSD'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'Working',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-samples',
-    name: 'Samples',
-    icon: 'FlaskConical',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits', 'costAmount'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'Samples',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-personal',
-    name: 'Personal',
-    icon: 'TeaCup',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits', 'costAmount'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'Personal',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-reorder',
-    name: 'Reorder',
-    icon: 'PackageX',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits', 'costAmount'],
-    sortConfig: [{ key: 'quantityUnits', direction: 'asc' }],
-    filterType: 'Reorder',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-low-stock',
-    name: 'Low stock',
-    icon: 'AlertTriangle',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits'],
-    sortConfig: [{ key: 'quantityUnits', direction: 'asc' }],
-    filterType: 'LowStock',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-missing-location',
-    name: 'Missing location',
-    icon: 'Archive',
-    columns: ['productName', 'teawareCategory', 'material', 'quantityUnits'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'MissingLocation',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-unpublished',
-    name: 'Hidden',
-    columns: ['productName', 'teawareCategory', 'material', 'costAmount', 'pricePerGramUSD'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'Unpublished',
-    groupBy: null,
-  },
-  {
-    id: 'default-teaware-archived',
-    name: 'Archived',
-    columns: ['productName', 'teawareCategory', 'material', 'costAmount', 'pricePerGramUSD'],
-    sortConfig: [{ key: 'teawareCategory', direction: 'asc' }],
-    filterType: 'Archived',
-    groupBy: null,
-  },
+  wareView('all', 'All', 'All', ['quantityUnits', 'costAmount', 'pricePerGramUSD', 'vendor', 'capacityMl']),
+  wareView('working', 'Working', 'Working', ['quantityUnits', 'pricePerGramUSD'], 'Globe'),
+  wareView('samples', 'Samples', 'Samples', ['quantityUnits', 'costAmount', 'pricePerGramUSD', 'vendor', 'capacityMl'], 'FlaskConical'),
+  wareView('personal', 'Personal', 'Personal', ['quantityUnits', 'costAmount'], 'TeaCup'),
+  wareView('reorder', 'Reorder', 'Reorder', ['quantityUnits', 'costAmount'], 'PackageX', 'quantityUnits'),
+  wareView('low-stock', 'Low stock', 'LowStock', ['quantityUnits'], 'AlertTriangle', 'quantityUnits'),
+  wareView('needs-writing', 'Needs writing', 'NeedsWriting', ['quantityUnits', 'vendor'], 'AlertTriangle'),
+  wareView('has-writing', 'Has writing', 'HasWriting', ['quantityUnits', 'vendor'], 'CheckSquare'),
+  wareView('stock-check', 'Verify', 'Unverified', ['quantityUnits', 'verified'], 'CheckSquare', 'quantityUnits'),
+  wareView('missing-location', 'Missing location', 'MissingLocation', ['quantityUnits'], 'Archive'),
+  wareView('unpublished', 'Hidden', 'Unpublished', ['quantityUnits', 'pricePerGramUSD']),
+  wareView('archived', 'Archived', 'Archived', ['quantityUnits', 'costAmount']),
 ];
 
 // Teaware/Misc are not tea types, so they're composed on top of the shared

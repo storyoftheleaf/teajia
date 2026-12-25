@@ -1,42 +1,29 @@
-
 import React, { useState, useMemo, useContext } from 'react';
 import { ShopBar, ShopBarHeadContext, type ShopWareFilters } from './shop/ShopBar';
 import type { Location } from 'react-router-dom';
 import type { InventoryItem } from '../types';
-import { Icons } from './Icons';
-import { CardGridItem } from './shared/CardGridItem';
-import { CardImage } from './shared/CardImage';
-import { PageHeader } from './shared/PageHeader';
-import { PageHeaderActions } from './shared/PageHeaderActions';
-import { ShopGridLayout } from './shared/ShopGridLayout';
+import { BODY, LINK } from './shared/typeRoles';
 import { TeaItem } from './TeaInventory';
-import { splitOrigin, TeaLedgerRow } from './shop/TeaLedger';
-import { TeawareCartControl } from './shop/TeawareCartControl';
+import { TeaLedger } from './shop/TeaLedger';
+import { TeawareCartControl, wareOptions } from './shop/TeawareCartControl';
 import { TeawareGlyph, teawareVesselFor } from './shop/TeawareGlyph';
 import { useShopPrice } from './shop/shopPrice';
 import { useProductModalRoute } from '../hooks/useProductModalRoute';
 import { useAppStore } from '../lib/store';
-import type { Product } from '../admin/types';
+import { TEAWARE_KINDS, teawareGroupLabel, teawareKindId } from '../lib/teawareKinds';
 
 export interface TeawareCatalogProps {
   onAddToCart?: (item: TeaItem, qty: number, total: number) => void;
   externalInventory?: TeaItem[];
-  hideHeader?: boolean;
-  isAdmin?: boolean;
-  adminProductMap?: Map<string, Product>;
-  onAdminEdit?: (itemId: string) => void;
   modalLocation?: Location;
   openPreview?: (item: InventoryItem) => void;
 }
 
-const CATEGORIES_META = [
-  { id: 'pot', label: 'Pots & Kettles' },
-  { id: 'cup', label: 'Cups & Bowls' },
-  { id: 'tray', label: 'Trays & Mats' },
-  { id: 'accessory', label: 'Accessories' },
-  { id: 'decorative', label: 'Decorative' },
-  { id: 'storage', label: 'Storage' },
-];
+const SORTS = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'price_asc', label: 'Price ↑' },
+  { id: 'price_desc', label: 'Price ↓' },
+] as const;
 
 /**
  * What to print under a teaware name.
@@ -67,335 +54,127 @@ function teawareMeta(item: InventoryItem): string | null {
   return null;
 }
 
-/** Origin is stored as the literal "Unknown" for teaware with no recorded source. */
-/** Same reading as a tea row: China dropped, a long chain cut to its ends. */
-function teawareOrigin(item: InventoryItem): string | null {
-  const origin = (item.origin || '').trim();
-  if (!origin || origin.toLowerCase() === 'unknown') return null;
-  const { near, mid } = splitOrigin(origin);
-  return [near, mid].filter(Boolean).join(', ') || null;
-}
+const NONE: ReadonlyMap<string, number> = new Map();
 
-export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, externalInventory = [], hideHeader = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-  const [viewMode, setViewMode] = useState<'GRID' | 'LIST'>('LIST');
-
+/**
+ * The shop's teaware shelf: the tea shelf's own bar and list (TeaLedger) with
+ * a piece where a tea would be, so the two read as one shop (Adrian,
+ * 2026-12-25: teaware "should be matching almost perfectly" the tea section).
+ */
+export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, externalInventory = [], modalLocation, openPreview }) => {
+  const [activeKind, setActiveKind] = useState('');
+  const [searchText, setSearchText] = useState('');
   // Alcove modal driven by the URL (/shop/product/:id + background state).
   const { openProduct } = useProductModalRoute(externalInventory, modalLocation);
-  const openItem = openPreview ?? openProduct;
-
-  // The grid and the card it opens must quote one currency. `TeawareAlcoveCard`
-  // has read `useShopPrice` since round seven; this catalogue still called the
-  // raw dollar formatter, so a reader in Rupiah saw dollars in the grid and
-  // Rupiah in the card they tapped. Same defect already fixed on the tea grid.
   const shopPrice = useShopPrice();
-  const gridPrice = (item: InventoryItem) => {
-    const price = Number(item.price_50g);
-    if (openPreview && !(price > 0)) return 'Price unset';
-    return (
-      <>
-        <span className="num">{shopPrice.total(parseFloat(item.price_50g ?? '0'))}</span>
-        <span className="text-tea-text-sec text-ui-10 ml-1">each</span>
-      </>
-    );
-  };
+  // The sort and the List or Squares choice are the tea shelf's own, so they hold when a person changes shelf.
+  const { favoriteTeas, toggleFavoriteTea, shopSort, setShopSort, shopTeaView, setShopTeaView, publicCart } = useAppStore();
+  const saved = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
+  const sort = SORTS.find(option => option.id === shopSort) ?? SORTS[0];
 
-  // Persisted favorites via Zustand store (same as tea section)
-  const { favoriteTeas, toggleFavoriteTea } = useAppStore();
-  const userFavorites = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
-
-  // Derive available categories from actual inventory
-  const categories = useMemo(() => {
-    const cats = new Set(externalInventory.map(item => item.subcategory).filter(Boolean));
-    return CATEGORIES_META.filter(c => cats.has(c.id));
+  const groups = useMemo(() => {
+    const order: string[] = TEAWARE_KINDS.map(kind => kind.id);
+    const place = (kind: string) => { const at = order.indexOf(kind); return at < 0 ? order.length : at; };
+    const byKind = new Map<string, TeaItem[]>();
+    for (const item of externalInventory) {
+      const kind = teawareKindId(item.subcategory).toLowerCase(); // 'Gaiwan' and 'gaiwan' are one kind
+      byKind.set(kind, [...(byKind.get(kind) ?? []), item]);
+    }
+    return [...byKind.entries()].sort(([a], [b]) => place(a) - place(b))
+      .map(([kind, items]) => ({ kind, type: teawareGroupLabel(kind) || 'Other', short: TEAWARE_KINDS.find(known => known.id === kind)?.short ?? (kind ? undefined : ''), items }));
   }, [externalInventory]);
+  const shown = useMemo(() => {
+    const words = searchText.trim().toLowerCase();
+    const price = (item: TeaItem) => parseFloat(item.price_50g || '0');
+    return groups.filter(group => !activeKind || group.kind === activeKind).map(group => {
+      const items = group.items.filter(item => !words || [item.name, item.chineseName, item.material].some(text => text?.toLowerCase().includes(words)));
+      if (sort.id !== 'featured') items.sort((a, b) => sort.id === 'price_asc' ? price(a) - price(b) : price(b) - price(a));
+      return { ...group, items };
+    }).filter(group => group.items.length > 0);
+  }, [groups, activeKind, searchText, sort.id]);
+  const inOrder = useMemo(() => {
+    const pieces = new Map<string, number>();
+    for (const line of publicCart) if (line.category !== 'tea') pieces.set(line.id, (pieces.get(line.id) ?? 0) + (line.quantityGrams || 0));
+    return pieces;
+  }, [publicCart]);
 
-  // Filter by category
-  const filteredItems = useMemo(() => {
-    if (activeCategory === 'All') return externalInventory;
-    return externalInventory.filter(item => item.subcategory === activeCategory);
-  }, [activeCategory, externalInventory]);
-
-  // Group items by category (for "All" view)
-  const groupedItems = useMemo(() => {
-    const groups: Record<string, TeaItem[]> = {};
-    filteredItems.forEach(item => {
-      const key = item.subcategory || 'other';
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(item);
-    });
-    const order = CATEGORIES_META.map(c => c.id);
-    return Object.keys(groups)
-      .sort((a, b) => {
-        const idxA = order.indexOf(a);
-        const idxB = order.indexOf(b);
-        return (idxA > -1 ? idxA : 999) - (idxB > -1 ? idxB : 999);
-      })
-      .map(key => ({
-        id: key,
-        label: CATEGORIES_META.find(c => c.id === key)?.label || key,
-        items: groups[key]
-      }));
-  }, [filteredItems]);
-
-  const clearFilters = () => setActiveCategory('All');
-
-  /* Embedded as a shelf, this draws the shop's one top bar (shop/ShopBar.tsx)
-     with its own two controls, category and view. */
   const barHead = useContext(ShopBarHeadContext);
+  const shopList = Boolean(barHead) && !openPreview;
   const barWare: ShopWareFilters = {
     category: {
-      name: 'Category',
-      current: activeCategory === 'All' ? '' : activeCategory,
-      currentLabel: CATEGORIES_META.find(c => c.id === activeCategory)?.label ?? 'All',
-      changed: activeCategory !== 'All',
-      options: [{ id: '', label: 'All' }, ...categories],
-      pick: id => setActiveCategory(id || 'All'),
+      name: 'Type',
+      current: activeKind,
+      currentLabel: groups.find(group => group.kind === activeKind)?.type ?? 'All',
+      changed: activeKind !== '',
+      options: [{ id: '', label: 'All' }, ...groups.filter(group => group.kind).map(group => ({ id: group.kind, label: group.type }))],
+      pick: setActiveKind,
     },
-    view: {
+    sort: {
+      name: 'Sort',
+      current: sort.id,
+      currentLabel: sort.label,
+      changed: sort.id !== 'featured',
+      options: [...SORTS],
+      pick: id => setShopSort(id as typeof shopSort),
+    },
+    view: shopList ? {
       name: 'View',
-      current: viewMode,
-      currentLabel: viewMode === 'GRID' ? 'Grid' : 'List',
+      current: shopTeaView,
+      currentLabel: shopTeaView === 'squares' ? 'Squares' : 'List',
       changed: false,
-      options: [{ id: 'LIST', label: 'List' }, { id: 'GRID', label: 'Grid' }],
-      pick: id => setViewMode(id === 'GRID' ? 'GRID' : 'LIST'),
-    },
+      options: [{ id: 'list', label: 'List' }, { id: 'squares', label: 'Squares' }],
+      pick: id => setShopTeaView(id === 'squares' ? 'squares' : 'list'),
+    } : undefined,
+    search: { text: searchText, set: setSearchText },
   };
 
   return (
     <div className="w-full pb-32">
-
-      {/* The swipe-between-teas card used to open here. Tapping a tea is a real
-          navigation to the product page now, one address with one rendering, so
-          this never received an item again. Removed rather than left dark. */}
-      {/* --- HEADER --- */}
-      {!hideHeader ? (
-        <PageHeader
-          title="Teaware"
-          rightContent={
-            <PageHeaderActions
-              viewMode={viewMode}
-              onViewModeChange={setViewMode}
-              onReset={clearFilters}
-              showReset={activeCategory !== 'All'}
-              activeType={activeCategory}
-            />
-          }
-        />
-      ) : (
+      <div className="max-w-full mx-auto md:px-4">
         <ShopBar head={barHead} ware={barWare} />
-      )}
-
-      {/* --- Inline Filter Chips + Content --- */}
-      {/* No gutter of its own on a phone, the same as the tea shelf: the page
-          already gives 16px, and a second 12px left the names 28px from the edge. */}
-      <div className="max-w-full mx-auto pt-4 md:px-4">
-
-        {/* Category filter chips, matching tea's type chips */}
-        <div className="mb-4 space-y-3">
-          {!hideHeader && (
-            <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
-              <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-dim shrink-0 mr-1">Category</span>
-              <button
-                onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory('All'); }}
-                className={`shrink-0 pill ${activeCategory === 'All' ? 'pill-active' : ''}`}
-              >
-                All
-              </button>
-              {categories.map(c => (
-                <button
-                  key={c.id}
-                  onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory(prev => prev === c.id ? 'All' : c.id); }}
-                  className={`shrink-0 pill ${activeCategory === c.id ? 'pill-active' : ''}`}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Item count + clear */}
-          <div className="flex items-center justify-between">
-            <p className="text-xs uppercase tracking-[0.15em] text-tea-text/50">
-              {filteredItems.length} {filteredItems.length === 1 ? 'piece' : 'pieces'}
-            </p>
-            {activeCategory !== 'All' && (
-              <button
-                onClick={clearFilters}
-                className="text-ui-11 text-tea-gold hover:text-tea-gold/80 transition-colors uppercase tracking-wider flex items-center gap-1.5"
-              >
-                <Icons.Close className="w-3 h-3" />
-                Clear filters
-              </button>
-            )}
+        {shown.length === 0 ? (
+          <div className="py-24 text-center">
+            <p className={`${BODY} italic text-tea-text-sec mb-3`}>Nothing matched. Try different filters.</p>
+            <button type="button" onClick={() => { setActiveKind(''); setSearchText(''); }} className={`${LINK} tap-target text-ui-12 text-tea-text-sec`}>
+              Clear all filters
+            </button>
           </div>
-        </div>
-
-        {/* Main content area */}
-        <div className="w-full">
-
-          {/* Empty state */}
-          {filteredItems.length === 0 && (
-            <div className="text-center py-32">
-              <Icons.Grid className="w-12 h-12 mx-auto mb-4 text-tea-text-dim" />
-              <p className="font-serif italic text-tea-text/60 mb-2">No pieces match your filters</p>
-              <button
-                onClick={clearFilters}
-                className="text-sm text-tea-gold hover:text-tea-gold/80 transition-colors underline"
-              >
-                Clear all filters
-              </button>
-            </div>
-          )}
-
-          {/* === GRID VIEW === */}
-          {viewMode === 'GRID' && filteredItems.length > 0 && (
-            activeCategory === 'All' ? (
-              <div className="animate-[fadeIn_0.5s_ease-out]">
-                {groupedItems.map((group) => (
-                  <div key={group.id}>
-                    {/* Category label, matching tea's style */}
-                    <div className="-mx-4 px-4 md:mx-0 md:px-0 md:pl-2 pt-8 pb-2 first:pt-4 border-b border-tea-border">
-                      <span className="font-sans text-ui-10 uppercase tracking-[2px] text-tea-text-sec">{group.label}</span>
-                    </div>
-                    <ShopGridLayout>
-                      {group.items.map(item => (
-                        <CardGridItem
-                          key={item.id}
-                          item={item}
-                          title={item.name}
-                          onCardClick={(item, e) => { e.stopPropagation(); openItem(item); }}
-                          imageComponent={
-                            <CardImage
-                              src={item.image}
-                              alt={item.name}
-                              aspect="square"
-                            />
-                          }
-                          badgesComponent={
-                            <div className="flex items-center gap-1.5">
-                              {teawareMeta(item) && <span className="card-grid-badge">{teawareMeta(item)}</span>}
-                              {teawareOrigin(item) && (
-                                <span className="text-ui-10 text-tea-text-sec italic">{teawareOrigin(item)}</span>
-                              )}
-                            </div>
-                          }
-                          priceDisplay={
-                            <span className="card-grid-price">
-                              {gridPrice(item)}
-                            </span>
-                          }
-                        />
-                      ))}
-                    </ShopGridLayout>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <ShopGridLayout>
-                {filteredItems.map(item => (
-                  <CardGridItem
-                    key={item.id}
-                    item={item}
-                    title={item.name}
-                    onCardClick={(item, e) => { e.stopPropagation(); openItem(item); }}
-                    imageComponent={
-                      <CardImage
-                        src={item.image}
-                        alt={item.name}
-                        aspect="square"
-                      />
-                    }
-                    badgesComponent={
-                      <div className="flex items-center gap-1.5">
-                        {teawareMeta(item) && <span className="card-grid-badge">{teawareMeta(item)}</span>}
-                        {teawareOrigin(item) && (
-                          <span className="text-ui-10 text-tea-text-sec italic">{teawareOrigin(item)}</span>
-                        )}
-                      </div>
-                    }
-                    priceDisplay={
-                      <span className="card-grid-price">
-                        {gridPrice(item)}
-                      </span>
-                    }
-                  />
-                ))}
-              </ShopGridLayout>
-            )
-          )}
-
-          {/* === LIST VIEW, matching tea's row pattern === */}
-          {viewMode === 'LIST' && filteredItems.length > 0 && (
-            <div className="tea-ledger-shop flex flex-col px-0 animate-[fadeIn_0.5s_ease-out]">
-              {groupedItems.map((group) => (
-                <React.Fragment key={group.id}>
-
-                  {/* Category label, same style as tea type headers */}
-                  {activeCategory === 'All' && (
-                    <>
-                      <div className="flex items-baseline justify-between gap-4 pt-9 first:pt-2 pb-2.5">
-                        <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text first-letter:uppercase">{group.label}</h2>
-                        <span className="num text-ui-11 text-tea-text-dim tabular-nums">{group.items.length}</span>
-                      </div>
-                      <div className="-mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />
-                    </>
-                  )}
-
-                  {group.items.map((item) => {
-                    const isFavorite = userFavorites.has(item.id);
-                    const vessel = teawareVesselFor(item);
-
-                    // The tea shelf's own row, so a piece reads exactly like a
-                    // tea: the Save tile where the heart was, the material
-                    // leading the second line, the buy control on the right.
-                    return (
-                      <TeaLedgerRow
-                        key={item.id}
-                        item={item}
-                        showType={false}
-                        label={teawareMeta(item)}
-                        mark={!item.year && vessel ? <TeawareGlyph vessel={vessel} className="h-[30px] w-[36px] text-tea-text-sec" /> : undefined}
-                        saved={isFavorite}
-                        onToggleSave={openPreview ? undefined : () => toggleFavoriteTea(item.id)}
-                        collectId={openPreview ? undefined : item.id}
-                        onOpen={() => openItem(item)}
-                        trailing={
-                          <div className="flex items-center gap-2">
-                            {isAdmin && adminProductMap?.has(item.id) && (() => {
-                              const ap = adminProductMap.get(item.id)!;
-                              const stockColor = ap.stockGrams < 2 ? 'bg-tea-error' : ap.stockGrams < 5 ? 'bg-tea-gold' : 'bg-tea-leaf';
-                              return (
-                                <span className="hidden md:flex items-center gap-1.5" title={`${ap.stockGrams} in stock`}>
-                                  <span className={`w-1.5 h-1.5 rounded-full ${stockColor}`} />
-                                  <span className="text-ui-10 num text-tea-text/40">{ap.stockGrams}</span>
-                                </span>
-                              );
-                            })()}
-                            {isAdmin && onAdminEdit && (
-                              <button
-                                onClick={(e) => { e.stopPropagation(); onAdminEdit(item.id); }}
-                                className="tap-target p-1 text-tea-text-sec hover:text-tea-gold transition-colors"
-                                title="Edit product"
-                              >
-                                <Icons.Edit className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                            {openPreview ? (
-                              <span className="num text-ui-12 font-medium tabular-nums text-tea-text">
-                                {Number(item.price_50g) > 0 ? shopPrice.total(Number(item.price_50g)) : 'Price unset'}
-                              </span>
-                            ) : <TeawareCartControl item={item} formatPrice={shopPrice.total} onAddToCart={onAddToCart} />}
-                          </div>
-                        }
-                      />
-                    );
-                  })}
-                </React.Fragment>
-              ))}
-            </div>
-          )}
-        </div>
+        ) : (
+          <TeaLedger
+            groups={shown}
+            photoLook="leaf"
+            activeType={activeKind || 'All'}
+            specialFilter="None"
+            tastingCounts={NONE}
+            priceWeight={1}
+            formatPrice={shopPrice.symbolTotal}
+            favoriteIds={saved}
+            onToggleFavorite={openPreview ? undefined : id => toggleFavoriteTea(id)}
+            onOpenProduct={openPreview ?? openProduct}
+            preview={Boolean(openPreview)}
+            onAddToCart={onAddToCart}
+            shopList={shopList}
+            view={shopList ? { current: shopTeaView, set: setShopTeaView } : undefined}
+            inOrderFor={onAddToCart && !openPreview ? item => {
+              const pieces = inOrder.get(item.id);
+              return pieces ? `In your order · ${pieces} ${pieces === 1 ? 'piece' : 'pieces'}` : null;
+            } : undefined}
+            onEnd={shopList && barHead?.tabs.some(tab => tab.id === 'tea') ? {
+              label: 'Teas to pour in them',
+              go: () => { barHead.onTab('tea'); window.scrollTo({ top: 0 }); },
+            } : undefined}
+            ware={{
+              label: teawareMeta,
+              mark: item => { const vessel = teawareVesselFor(item); return vessel ? <TeawareGlyph vessel={vessel} className="h-[30px] w-[36px] text-tea-text-sec" /> : undefined; },
+              price: item => wareOptions(item)[0]?.totalUsd ?? null,
+              trailing: (item, addWord) => openPreview ? (
+                <span className="num text-ui-12 font-medium tabular-nums text-tea-text">
+                  {Number(item.price_50g) > 0 ? shopPrice.total(Number(item.price_50g)) : 'Price unset'}
+                </span>
+              ) : <TeawareCartControl item={item} formatPrice={shopPrice.symbolTotal} onAddToCart={onAddToCart} addWord={addWord} />,
+            }}
+          />
+        )}
       </div>
     </div>
   );

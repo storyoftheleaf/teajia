@@ -30,7 +30,6 @@ const MANAGE_PAGES: Record<string, string> = {
   '/admin/pour': 'Pour',
   '/admin/currency': 'Exchange rates',
   '/admin/mcp-tokens': 'Agents',
-  '/admin/contact-tags': 'Tags',
   '/admin/platform': 'Platform',
 };
 

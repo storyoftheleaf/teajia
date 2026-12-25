@@ -128,7 +128,11 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     },
     // Who you know. Its own room so a member who gathers or publishes, and so
     // cannot open Sales, still reaches the people they work with.
-    { id: 'people', label: 'People', Icon: AddressBook, path: '/admin/people' },
+    {
+      id: 'people', label: 'People', Icon: AddressBook, path: '/admin/people',
+      // A tab of the People page (Adrian, 2026-12-25; it sat under Publish).
+      children: owner ? [{ id: 'contributors', path: ADMIN_CONNECTION_ROUTES.teaMasters, label: 'Hosts' }] : [],
+    },
     // Hosting: tables and tastings are one list, and Places is a word at its top (Adrian, 2026-12-24).
     {
       id: 'events', label: 'Sessions', Icon: CalendarBlank, path: '/admin/events',
@@ -145,7 +149,6 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
         // Tasting notes guests wrote, waiting to be published.
         { id: 'guest-notes', path: '/admin/tasting-notes', label: 'Guest notes' },
         { id: 'wisdom', path: '/admin/wisdom', label: 'Wisdom' },
-        ...(owner ? [{ id: 'contributors', path: ADMIN_CONNECTION_ROUTES.teaMasters, label: 'Hosts' }] : []),
       ],
     },
     // Running the shop. An access manager who is not an owner may open Members

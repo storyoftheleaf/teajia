@@ -144,7 +144,7 @@ export default defineConfig(({ command, mode }) => {
           runtimeCaching: [
             {
               // Private setup data and revocable public photos always require the current grant.
-              urlPattern: ({ url }) => /^\/api\/(?:tasting-journal(?:\/|$)|public\/sit-links\/people\/|casual-sits\/|people\/[^/]+\/casual-sits$|after-sit(?:\/|$)|me\/(?:people|kept-setups|personal-kept-setups|private-sits)(?:\/|$)|rsvp\/[^/]+\/(?:kept-setup|guest-book)(?:\/|$)|admin\/events\/[^/]+\/(?:after-sit|recap-photo-review|recap-credits|guest-book)(?:\/|$)|events\/[^/]+\/recap-photo(?:\/|$))/.test(url.pathname),
+              urlPattern: ({ url }) => /^\/api\/(?:tasting-journal(?:\/|$)|public\/(?:sit-links\/people|proposals)\/|casual-sits\/|people\/[^/]+\/casual-sits$|after-sit(?:\/|$)|me\/(?:people|kept-setups|personal-kept-setups|private-sits)(?:\/|$)|rsvp\/[^/]+\/(?:kept-setup|guest-book)(?:\/|$)|admin\/events\/[^/]+\/(?:after-sit|recap-photo-review|recap-credits|guest-book)(?:\/|$)|events\/[^/]+\/recap-photo(?:\/|$))/.test(url.pathname),
               method: 'GET',
               handler: 'NetworkOnly',
               options: { fetchOptions: { cache: 'no-store' } },

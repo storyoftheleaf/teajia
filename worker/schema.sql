@@ -4884,3 +4884,19 @@ ALTER TABLE events ADD COLUMN recap_posted_at TEXT;
 -- 0207_first_name_shown.sql: whether a shop sees this person's first name; NULL reads as no.
 ALTER TABLE users ADD COLUMN first_name_shown INTEGER CHECK (first_name_shown IN (0, 1));
 ALTER TABLE users ADD COLUMN first_name_shown_at TEXT;
+
+-- 0208_client_proposals.sql: a proposal for one client's tea space, read by its private link.
+CREATE TABLE IF NOT EXISTS client_proposals (
+  id                 TEXT PRIMARY KEY,
+  account_id         TEXT NOT NULL,
+  created_by_user_id TEXT NOT NULL,
+  client_name        TEXT NOT NULL,
+  title              TEXT NOT NULL,
+  body_json          TEXT NOT NULL,
+  version            INTEGER NOT NULL DEFAULT 1,
+  link_token         TEXT UNIQUE,
+  shared_at          TEXT,
+  created_at         TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at         TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_client_proposals_account ON client_proposals(account_id, updated_at);

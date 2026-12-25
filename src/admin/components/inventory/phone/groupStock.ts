@@ -1,3 +1,4 @@
+import { kindGroup } from '../stockSides';
 import { isCurateRow } from '../sampleRows';
 import type { Product } from '../../../types';
 import { INVENTORY_STAGE_LABELS, INVENTORY_STAGE_ORDER, deriveInventoryStage, type IncomingInventorySummary } from '../domain';
@@ -46,10 +47,11 @@ export function sellingPricePerGram(product: Product): number | null {
   return price == null || !Number.isFinite(price) ? null : price;
 }
 
-/** In stock and at or under its own warning line. Empty is sold out, not low. */
+/** In stock and at or under its own warning line. Empty is sold out, not low.
+ *  The line is in grams, so a piece is never low (shared/lowStock.ts). */
 export function isLow(product: Product): boolean {
   const qty = onHand(product);
-  return qty > 0 && qty <= (Number(product.lowStockThreshold) || 0);
+  return !isTeaware(product) && qty > 0 && qty <= (Number(product.lowStockThreshold) || 0);
 }
 
 /** On the shelf and never physically counted. */
@@ -80,7 +82,7 @@ export function supplierLabel(vendor: string | null | undefined): string {
 function rawLabel(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): string {
   if (by === 'stage') return INVENTORY_STAGE_LABELS[deriveInventoryStage(product, incoming?.[product.id])];
   if (by === 'vendor') return supplierLabel(product.vendor);
-  if (by === 'type') return (product.type || '').trim().replace(/\s+/g, ' ') || NO_KIND;
+  if (by === 'type') return (isTeaware(product) ? kindGroup(product) : (product.type || '').trim().replace(/\s+/g, ' ')) || NO_KIND;
   return 'All';
 }
 

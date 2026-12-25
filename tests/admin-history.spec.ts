@@ -22,8 +22,8 @@ test('People tabs step back and forward with the browser and the Back row', asyn
 
   await tabs.getByRole('button', { name: /Suppliers/i }).click();
   await expect(page).toHaveURL(/tab=sources/);
-  await tabs.getByRole('button', { name: /Tags/i }).click();
-  await expect(page).toHaveURL(/tab=tags/);
+  await tabs.getByRole('button', { name: /Hosts/i }).click();
+  await expect(page).toHaveURL(/tab=hosts/);
 
   await page.goBack();
   await expect(page).toHaveURL(/tab=sources/);
@@ -34,7 +34,7 @@ test('People tabs step back and forward with the browser and the Back row', asyn
   await page.getByRole('button', { name: 'Forward', exact: true }).click();
   await expect(page).toHaveURL(/tab=sources/);
   await page.goForward();
-  await expect(page).toHaveURL(/tab=tags/);
+  await expect(page).toHaveURL(/tab=hosts/);
 });
 
 test('a Stock record opened from the list closes with browser back and reopens with forward', async ({ page, isMobile }) => {
@@ -295,8 +295,9 @@ test.describe('Manage search history', () => {
     test(label + ' keeps every keystroke and clears only the search', async ({ page }) => {
       await page.goto(path);
       const search = page.getByRole('searchbox', { name: label, exact: true });
-      const match = page.getByRole('button', { name: /^Moonlight White/ });
-      const other = page.getByRole('button', { name: /^Silver Needle/ });
+      // "Silver Needle · 1" is Pour's word for the kind of tea; the row carries on with the tea.
+      const match = page.getByRole('button', { name: /^Moonlight White(?! ·)/ });
+      const other = page.getByRole('button', { name: /^Silver Needle(?! ·)/ });
       await expect(other).toBeVisible();
       const history = await page.evaluate(() => window.history.length);
       await search.pressSequentially(query);

@@ -11,6 +11,7 @@ import type { Product } from '../../../types';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { getThemeTextColor } from '../../../themeUtils';
 import { useSheetAboveKeyboard } from '../../../../lib/useKeyboardInset';
+import { teawareKindLabel } from '../../../../lib/teawareKinds';
 import { DEFAULT_TASTE_GRAMS, isLow, isTeaware, isUnchecked, onHand, sellingPricePerGram } from './groupStock';
 
 
@@ -263,7 +264,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         <button type="button" onClick={() => onOpenEditor(product)} className="tap-target -mr-2 -my-2 shrink-0 px-2 text-ui-13 text-tea-gold">Full page ›</button>
       </div>
       <div className="ml-6 flex items-center gap-1.5 text-ui-13 text-tea-text-sec min-w-0">
-        <span className="shrink-0" style={ware ? undefined : { color: getThemeTextColor(product.type) }}>{product.type}</span>{/* color-data: the tea kind's own colour */}
+        <span className="shrink-0" style={ware ? undefined : { color: getThemeTextColor(product.type) }}>{ware ? teawareKindLabel(product.teawareCategory) || product.type : product.type}</span>{/* color-data: the tea kind's own colour */}
         <span aria-hidden="true">·</span>
         <TapField
           value={ownGiven}

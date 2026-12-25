@@ -43,7 +43,7 @@ describe('ContributorEditorPanel publication controls', () => {
     expect(html).toContain('Live profile');
     expect(html).toContain('Submitted draft');
     expect(html).toContain('value="Adrian Rasmussen"');
-    expect(html).not.toContain('Publish contributor');
+    expect(html).not.toContain('Publish host');
     expect(html).not.toContain('Save changes');
   });
 

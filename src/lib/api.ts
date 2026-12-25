@@ -4116,6 +4116,10 @@ export const api = {
     listAll: async (): Promise<Array<{ tag: string; count: number }>> => {
       return authedFetch(`${API_URL}/api/customer-tags`)
     },
+    /** Both places a tag is kept, counted over every contact a rename reaches, archived ones included. */
+    listEverywhere: async (): Promise<Array<{ tag: string; count: number }>> => {
+      return authedFetch(`${API_URL}/api/customer-tags?on=everyone`)
+    },
     customersByTag: async (tag: string): Promise<Array<{ id: string; name: string; phone?: string; whatsapp?: string }>> => {
       return authedFetch(`${API_URL}/api/customer-tags/${encodeURIComponent(tag)}/customers`)
     },

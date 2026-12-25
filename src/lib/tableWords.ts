@@ -48,6 +48,11 @@ export function dayWords(value: string): string {
 }
 
 
+/** The line a host's invitation opens with; the link goes after it. */
+export function inviteWords(day?: string): string {
+  return day ? `Join my tea table on ${dayWords(day)}.` : 'Join my tea table.';
+}
+
 /** "16:00" as "4:00". */
 export function clockWords(time: string): string {
   const [h, m] = time.split(':');

@@ -170,7 +170,7 @@ function tableDay(offset: number) {
 }
 
 async function makeTable(page: Page, date: string, options: { time?: string; seats?: number; name?: string; door?: RegExp } = {}) {
-  await page.goto('/account/host');
+  await page.goto('/account/host?set=1');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
   await writeTableCard(page, { date, time: options.time, seats: options.seats, name: options.name, door: options.door });
   await page.getByRole('button', { name: 'Make the table' }).click();
@@ -278,7 +278,7 @@ for (const size of SIZES) {
           const invitation = host.page.getByTestId('home-four-doors').getByRole('link', { name: 'Host a table' });
           await invitation.focus();
           await invitation.click();
-          await host.page.getByRole('link', { name: 'Sign in or create an account' }).click();
+          await host.page.getByRole('link', { name: 'Set your table' }).first().click();
           await host.page.getByRole('button', { name: /Create an account/ }).click();
           await host.page.locator('#signup-name').fill(name);
           await host.page.locator('#signup-email').fill(email);
@@ -290,7 +290,7 @@ for (const size of SIZES) {
           await host.page.locator('#signup-verification-code').fill(answer.verification_code!);
           await host.page.getByRole('button', { name: 'Verify email' }).click();
           await expect(host.page.locator('#signup-verification-code')).toHaveCount(0);
-          await expect(host.page).toHaveURL(/\/account\/host$/);
+          await expect(host.page).toHaveURL(/\/account\/host\?set=1$/);
           await expect(host.page.getByTestId('make-table')).toBeVisible();
         });
         const userId = await userIdOf(host.page);
@@ -323,8 +323,11 @@ for (const size of SIZES) {
 
         // Only the by-request door.
         await check(host, 'only the by-request door', `1-${tag}`, async () => {
+          // With no table yet the page opens on the walk; its button opens the card.
           await host.page.goto('/account/host');
           await expect(host.page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
+          await host.page.getByRole('link', { name: 'Set your table' }).first().click();
+          await expect(host.page).toHaveURL(/\/account\/host\?set=1$/);
           const ways = await openDoors(host.page);
           const doors = await ways.getByRole('radio').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.door));
           expect(doors, 'the doors offered').toEqual(['request']);

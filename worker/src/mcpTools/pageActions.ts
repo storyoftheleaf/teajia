@@ -24,6 +24,7 @@ import { fewHostsOpen } from '../../../src/lib/fewHosts';
 import { hostArticlesOpen } from '../../../src/lib/hostArticles';
 import { teaTableOpen } from '../../../src/lib/teaTable';
 import { yourTablePlaceOpen } from '../../../src/lib/yourTablePlace';
+import { listArg } from './events';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -412,7 +413,7 @@ function linksOf(given: string): unknown {
 // uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
 const setMyTeaSpacePage = writeTool({
   name: 'set_my_tea_space_page', scope: 'catalog:write', available: yourTable,
-  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, two short answers (the room, the table), one quiet line a guest should know before coming (before: shoes off, no scent), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. When the space is a house of its own (a retreat, a tea house), keeper names that house and keeper_links gives up to three https links to its own site or Instagram; they show as whose space it is. teajia says what Teajia brought to the space (set it up, chose the tea and teaware, trained the staff, hosted), accepted only from Teajia’s own people. Never an area or address. Fields left out stay as they are.',
+  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, two short answers (the room, the table), one quiet line a guest should know before coming (before: shoes off, no scent), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. When the space is a house of its own (a retreat, a tea house), keeper names that house and keeper_links gives up to three https links to its own site or Instagram; they show as whose space it is. teajia says what Teajia brought to the space (set it up, chose the tea and teaware, trained the staff, hosted), accepted only from Teajia’s own people. letter, also theirs alone, tells how Teajia set the space up, as parts in reading order: {kind: words, kicker, lead, text} and {kind: photo, shape, photo, heading, line}, shape being cover (first part only), band, beside or wide; a list replaces the whole letter, and it shows only on a space that names a keeper. Never an area or address. Fields left out stay as they are.',
   properties: {
     place_id: string,
     line: { type: ['string', 'null'], maxLength: 160 },
@@ -424,6 +425,19 @@ const setMyTeaSpacePage = writeTool({
     keeper: { type: ['string', 'null'], maxLength: 80 },
     keeper_links: { type: 'array', items: { type: 'string' }, maxItems: 3 },
     teajia: { type: ['string', 'null'], maxLength: 600 },
+    letter: {
+      type: ['array', 'null'], maxItems: 24,
+      items: {
+        type: 'object',
+        properties: {
+          kind: { type: 'string', enum: ['words', 'photo'] },
+          kicker: { type: 'string', maxLength: 60 }, lead: { type: 'string', maxLength: 400 }, text: { type: 'string', maxLength: 900 },
+          shape: { type: 'string', enum: ['cover', 'band', 'beside', 'wide'] }, photo: { type: 'string' },
+          heading: { type: 'string', maxLength: 60 }, line: { type: 'string', maxLength: 240 },
+        },
+        required: ['kind'],
+      },
+    },
     shown: { type: 'boolean' },
   },
   required: ['place_id'],
@@ -432,9 +446,10 @@ const setMyTeaSpacePage = writeTool({
     const current = await run(env, auth, { method: 'GET', path: `/api/me/your-table/${seg(placeId)}/page` });
     if (!current.ok) return refusalOf(current, 'tea_space_place');
     const body: Body = {};
-    for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'shown']) if (args[field] !== undefined) body[field] = args[field];
-    // A client holding an older copy of this tool's schema sends the links as one string: read it as the list it means.
+    for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'letter', 'shown']) if (args[field] !== undefined) body[field] = args[field];
+    // A client holding an older copy of this tool's schema sends the links or the letter as one string: read it as the list it means.
     if (typeof body.keeper_links === 'string') body.keeper_links = linksOf(body.keeper_links);
+    if (body.letter !== undefined) body.letter = listArg(body.letter);
     if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
     return {
       step: { method: 'PUT', path: `/api/me/your-table/${seg(placeId)}/page`, body },

@@ -127,7 +127,7 @@ function dayWords(date: string) {
 }
 
 async function makeTable(page: Page, date: string, options: { door?: 'link'; seats?: number } = {}) {
-  await page.goto('/account/host');
+  await page.goto('/account/host?set=1');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
   await writeTableCard(page, { date, seats: options.seats, door: options.door === 'link' ? 'Anyone with the link has a seat' : undefined });
   await page.getByRole('button', { name: 'Make the table' }).click();

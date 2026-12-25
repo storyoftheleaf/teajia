@@ -34,7 +34,9 @@ const FORWARDS: [string, RegExp][] = [
   ['/admin/people?tab=audit', /\/admin\/audit$/],
   ['/admin/people?tab=purchase-orders', /\/admin\/purchase-orders$/],
   ['/admin/network?tab=wholesale', /\/admin\/activity\?tab=wholesale$/],
-  ['/admin/contact-tags', /\/admin\/people\?tab=tags$/],
+  ['/admin/contact-tags', /\/admin\/people\?tags=edit$/],
+  ['/admin/people?tab=tags', /\/admin\/people\?tags=edit$/],
+  ['/admin/contributors', /\/admin\/people\?tab=hosts$/],
 ];
 
 test.describe('the Manage regroup keeps old addresses working', () => {
@@ -55,7 +57,7 @@ test.describe('the Manage regroup keeps old addresses working', () => {
     await expect(page.getByRole('button', { name: /^log$/i })).toHaveCount(0);
   });
 
-  test('People holds customers, suppliers and tags, and nothing that moved', async ({ page }) => {
+  test('People holds customers, suppliers and hosts, and nothing that moved', async ({ page }) => {
     await signInAsOwner(page);
     await page.goto('/admin/people');
     for (const gone of [/^team$/i, /^audit$/i, /^purchase orders$/i]) {

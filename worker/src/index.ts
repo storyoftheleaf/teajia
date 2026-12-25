@@ -61,6 +61,7 @@ import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
+import { readProposalByLink } from './clientProposals';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -149,7 +150,7 @@ import {
 } from './mcp';
 import { tastingForShop, tastingHasTerms } from './curateImportTasting';
 import { listVendorProductSales } from './vendorProductSales';
-import { customerTagList, customerTagsForStore, foldHandlesIntoContacts, HANDLE_CHANNELS, withContactHandles } from './customerContactHandles';
+import { customerTagList, renameInTagList, customerTagsForStore, foldHandlesIntoContacts, HANDLE_CHANNELS, withContactHandles } from './customerContactHandles';
 import {
   abandonCurateImport, acceptCurateImportItem, addCurateImportItem, addCurateImportManualItems, addCurateImportSource, analyzeCurateImport, createCurateImport, getCurateImport,
   createVendorForCurateImportGroup, finalizeCurateImportRequest, getCurateImportEvidence, listIncompleteCurateImports, mergeCurateImportItem,
@@ -3203,11 +3204,16 @@ const handleGetPublicProducts: Handler = async (request, env) => {
     cachedJson(await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID), 60));
 };
 
+/** An old readable address can hold a "#" ("jade-square-antique-style-#15"), which arrives percent-encoded. */
+function productKeyFromPath(segment: string): string {
+  try { return decodeURIComponent(segment); } catch { return segment; }
+}
+
 // GET /api/products/public/:id — a single public product (PUBLIC_FIELDS only).
 // Used by the Pages crawler middleware to inject og:* meta + Product JSON-LD
 // on /shop/product/:id without pulling the whole catalog.
 const handleGetPublicProduct: Handler = async (_request, env, params) => {
-  const products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, params.id);
+  const products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, productKeyFromPath(params.id));
   if (products.length === 0) return json({ error: 'Product not found' }, 404);
   return cachedJson(products[0], 60);
 };
@@ -11835,6 +11841,21 @@ const handleListAccountCustomerTags: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
+  // ?on=everyone counts both places a tag is kept, over every contact a rename
+  // reaches (archived ones too), so tidying says the true number of people.
+  if (new URL(request.url).searchParams.get('on') === 'everyone') {
+    const [people, added] = await Promise.all([
+      env.DB.prepare('SELECT id, tags FROM customers WHERE account_id = ?').bind(accountId).all<{ id: string; tags: string }>(),
+      env.DB.prepare('SELECT customer_id, tag FROM customer_tags WHERE account_id = ?').bind(accountId).all<{ customer_id: string; tag: string }>(),
+    ]);
+    const carriers = new Map<string, Set<string>>();
+    const carry = (tag: string, id: string) => carriers.set(tag, (carriers.get(tag) ?? new Set()).add(id));
+    for (const person of people.results ?? []) for (const tag of customerTagList(person.tags)) carry(tag.trim().toLowerCase(), person.id);
+    for (const row of added.results ?? []) carry(row.tag, row.customer_id);
+    return json([...carriers].map(([tag, ids]) => ({ tag, count: ids.size }))
+      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag)));
+  }
+
   const { results } = await env.DB.prepare(
     `SELECT tag, COUNT(*) as count
      FROM customer_tags
@@ -11864,14 +11885,33 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
     ? null
     : normalizeTag(body.rename_to);
 
+  if (to === from) return json({ success: true, renamed: 0 });
+
+  // The contact form keeps its own list on the person, and to the reader the
+  // two are one set of words, so both change together. "vendor" on that list
+  // is what makes someone a supplier: it is never written or cleared here.
+  const onPerson: D1PreparedStatement[] = [];
+  if (from !== 'vendor' && to !== 'vendor') {
+    // Matched in code: SQLite's lower() leaves "É" as it is, and JSON escapes quotes.
+    const { results } = await env.DB.prepare(
+      `SELECT id, tags FROM customers WHERE account_id = ? AND tags NOT IN ('', '[]')`
+    ).bind(accountId).all<{ id: string; tags: string }>();
+    for (const person of results ?? []) {
+      const next = renameInTagList(person.tags, from, to);
+      if (!next) continue;
+      onPerson.push(env.DB.prepare(
+        `UPDATE customers SET tags = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND tags = ?`
+      ).bind(JSON.stringify(next), person.id, accountId, person.tags));
+    }
+  }
+  const dropOld = env.DB.prepare(
+    `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
+  ).bind(accountId, from);
+
   if (to === null) {
-    await env.DB.prepare(
-      `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
-    ).bind(accountId, from).run();
+    await env.DB.batch([dropOld, ...onPerson]);
     return json({ success: true, deleted: from });
   }
-
-  if (to === from) return json({ success: true, renamed: 0 });
 
   // Insert new rows for every customer holding the old tag, ignoring
   // conflicts (which means the customer already had both). Then delete old.
@@ -11881,9 +11921,8 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
        SELECT lower(hex(randomblob(8))), account_id, customer_id, ?
          FROM customer_tags WHERE account_id = ? AND tag = ?`
     ).bind(to, accountId, from),
-    env.DB.prepare(
-      `DELETE FROM customer_tags WHERE account_id = ? AND tag = ?`
-    ).bind(accountId, from),
+    dropOld,
+    ...onPerson,
   ]);
 
   return json({ success: true, from, to });
@@ -13898,6 +13937,15 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const response = json(await upcomingListedSessions(env, ['teajia', 'listed']));
   response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** A client's proposal, read by its private link (worker/src/clientProposals.ts). A closed link is simply not there. */
+const handleReadProposal: Handler = async (_request, env, params) => {
+  const proposal = await readProposalByLink(env.DB, params.token);
+  const response = proposal ? json({ proposal }) : json({ error: 'Not found' }, 404);
+  response.headers.set('Cache-Control', 'private, no-store');
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 };
 
@@ -19593,7 +19641,7 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     return hostTableJson({ page, shown: await isShown(), ...about }, 201);
   }
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const role = body?.teajia !== undefined
+  const role = body?.teajia !== undefined || body?.letter !== undefined
     ? (await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(host.userId).first<{ platform_role: string | null }>())?.platform_role
     : null;
   const next = readSpacePageInput(body, account.id, current, isSiteOwn(role));
@@ -26670,7 +26718,7 @@ const handleGetPublicAccountProducts: Handler = async (request, env, params) => 
 const handleGetPublicAccountProduct: Handler = async (_request, env, params) => {
   const account = await getPublicStoreIdentity(env, params.slug);
   if (!account) return json({ error: 'Store not found' }, 404);
-  const [product] = await fetchPublicProductsForAccount(env, account.id, params.id);
+  const [product] = await fetchPublicProductsForAccount(env, account.id, productKeyFromPath(params.id));
   if (!product) return json({ error: 'Product not found' }, 404);
   return account.personal_inventory_user_id
     ? Response.json(product, { headers: { 'Cache-Control': 'no-store' } })
@@ -30065,7 +30113,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
 // no cost, no vendor, no exact stock -- same posture as every other public
 // product/contributor read in this file.
 const handleGetProductSelectedBy: Handler = async (_request, env, params) => {
-  const idOrSlug = params.id;
+  const idOrSlug = productKeyFromPath(params.id);
   if (!idOrSlug) return json({ error: 'Missing product' }, 400);
   const rows = await env.DB.prepare(
     `SELECT DISTINCT c.id, c.display_name, c.business_name, pf.note AS why, pf.position
@@ -35968,6 +36016,7 @@ const routes: [string, string, Handler][] = [
   // Public collection pages — no auth, link-gated by slug.
   ['GET',  '/api/public/c/:slug', handleGetPublicCollection],
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
+  ['GET', '/api/public/proposals/:token', handleReadProposal],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
   ['GET', '/api/admin/kept-lately', handleKeptLately],

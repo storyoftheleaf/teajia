@@ -63,7 +63,7 @@ async function openHostPage(page: Page) {
     return route.fulfill({ json: {} });
   });
   // The page to make a table does not offer an assistant unasked (Adrian, 2026-12-15).
-  await page.goto('/account/host');
+  await page.goto('/account/host?set=1');
   await expect(page.getByTestId('table-card')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Your assistant' })).toHaveCount(0);
   // Asked for by its address, it opens.

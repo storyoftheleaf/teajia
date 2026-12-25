@@ -381,7 +381,6 @@ const StorefrontShopSection: React.FC<StorefrontShopSectionProps> = ({
         <TeawareCatalog
           externalInventory={teawareInventory}
           onAddToCart={onAddToCart}
-          hideHeader
         />
       )}
     </div>

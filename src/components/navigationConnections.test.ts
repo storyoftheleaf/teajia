@@ -7,7 +7,7 @@ import {
 describe('operating-program navigation connections', () => {
   it('gives operators stable doors to Tea Masters and Wisdom', () => {
     expect(ADMIN_CONNECTION_ROUTES).toEqual({
-      teaMasters: '/admin/contributors',
+      teaMasters: '/admin/people?tab=hosts',
       wisdom: '/admin/wisdom',
     });
   });

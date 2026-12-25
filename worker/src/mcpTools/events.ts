@@ -525,7 +525,7 @@ function readEventFields(args: any): Record<string, unknown> {
  * A list as sent. A client still holding an older copy of this tool's schema
  * sends a list it does not know about as its JSON text, so that is read too.
  */
-function listArg(value: unknown): unknown {
+export function listArg(value: unknown): unknown {
   if (typeof value !== 'string' || !value.trim().startsWith('[')) return value;
   try { return JSON.parse(value); } catch { return value; }
 }
