@@ -5,391 +5,968 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "zhuangyuan-hong:definition",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "definition",
-    "label": "What Zhuangyuan Hong is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuang yuan hong",
-        "gloss": "top scholar red"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi named bush, its name and its namesakes",
-    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi named bush, its name and its namesakes",
-        "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places list it as a Wuyi named bush; examination title and namesakes opened",
-        "evidenceIds": [
-          "EVIDENCE-D41F75398A7C099704C06ACE",
-          "EVIDENCE-716E0F238F460D971C65BE27",
-          "EVIDENCE-729FF756B9377C45C5899278"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:name-why",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "name-why",
-    "label": "Why one bush can have a name of its own",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuyi named bushes arise",
-    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Wuyi named bushes arise",
-        "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; count corrected to more than 830",
-        "evidenceIds": [
-          "EVIDENCE-2E9DB9BE4906CCCACB7087F0",
-          "EVIDENCE-38C4AA34BA8766258946DD91"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhudong:in-oriental-beauty",
-    "pageId": "zhudong",
-    "sectionKey": "in-oriental-beauty",
-    "label": "Zhudong and Oriental Beauty",
+    "claimId": "wangong-and-bohetang:found-again-history",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "found-again-history",
+    "label": "Found again",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "zhudong"
+        "wangong"
       ]
     },
     "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "rev": 1,
+    "scope": "Modern harvest at Wangong",
+    "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Modern harvest at Wangong",
+        "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+        "evidenceIds": [
+          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
-    "claimId": "zhudong:where-it-is",
-    "pageId": "zhudong",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhudong is",
+    "claimId": "wangong-and-bohetang:wangong-history",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "wangong-history",
+    "label": "The village that vanished",
     "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "zhudong"
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Qing period Wangong village",
+    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing period Wangong village",
+        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
+        "evidenceIds": [
+          "EVIDENCE-4B793B68403427DAA377F67F",
+          "EVIDENCE-C5C481CF66B3903930A68928"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:where-they-are",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "where-they-are",
+    "label": "Two forest grounds of old Mansa",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
       ]
     },
     "terms": [
       {
-        "original": "竹東",
-        "pinyin": "Zhúdōng",
-        "gloss": "Bamboo East; a township in Hsinchu County"
+        "original": "弯弓",
+        "pinyin": "Wangong",
+        "gloss": "bent bow"
+      },
+      {
+        "original": "薄荷塘",
+        "pinyin": "Bohetang",
+        "gloss": "mint pond"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "rev": 1,
+    "scope": "The two forest tea grounds and who holds them",
+    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two forest tea grounds and who holds them",
+        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
+        "evidenceIds": [
+          "EVIDENCE-3DD9928B3374F6F88FD53F73",
+          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:colour-why",
-    "pageId": "zi-juan",
-    "sectionKey": "colour-why",
-    "label": "Why it is purple",
-    "axis": "plant",
+    "claimId": "wazuka-town-kyoto:history",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "history",
+    "label": "Temple tea on the mountain",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海住山寺",
+        "pinyin": "Kaijusen-ji",
+        "gloss": "the temple credited with the first planting"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka tea history as told",
+    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+    "sourceIds": [
+      "wikipedia-en-uji-tea-2026",
+      "wikipedia-en-wazuka-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wazuka tea history as told",
+        "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; told as local tradition",
+        "evidenceIds": [
+          "EVIDENCE-648BC686E3805ABEA35CE893",
+          "EVIDENCE-54044108C4C58C287107B677"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:known-for",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "known-for",
+    "label": "What Wazuka grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Genetics and chemistry of the purple colour",
-    "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
+    "scope": "Wazuka's role in Kyoto tea",
+    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
     "sourceIds": [
-      "csan1-zijuan-scirep-2016"
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Genetics and chemistry of the purple colour",
-        "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; gene, tags, temperature test, pigments and fading all matched",
+        "scope": "Wazuka's role in Kyoto tea",
+        "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
         "evidenceIds": [
-          "EVIDENCE-8458F0BC86EBB103E32F3C94",
-          "EVIDENCE-9058979FA088B19C408DE1B2",
-          "EVIDENCE-B86CB808999AEAB66F0C506A"
+          "EVIDENCE-F1C91B2B0339E68D97C56B15",
+          "EVIDENCE-3EFB39C8F6009C29F70C4319"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:definition",
-    "pageId": "zi-juan",
+    "claimId": "wazuka-town-kyoto:where-it-is",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "where-it-is",
+    "label": "Where Wazuka is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "和束茶",
+        "pinyin": "Wazuka-cha",
+        "gloss": "Wazuka tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka town",
+    "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+    "sourceIds": [
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wazuka town",
+        "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-A464FAB059D1BF49BA03DFB3",
+          "EVIDENCE-3944905A0520FA241959CC42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:definition",
+    "pageId": "wenshan-baozhong",
     "sectionKey": "definition",
-    "label": "What Zi Juan is",
-    "axis": "plant",
+    "label": "The twisted oolong of the north",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
     },
     "terms": [
       {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty"
+        "original": "文山包种",
+        "pinyin": "Wenshan baozhong",
+        "gloss": "paper-wrapped tea of the Wenshan district"
       }
     ],
     "rev": 1,
-    "scope": "Name, type and registration",
-    "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
+    "scope": "identity, area and shape",
+    "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-wenshan"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, type and registration",
-        "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study says first registered purple cultivar; the 2005 protection date had only two places and is out",
+        "scope": "identity, area and shape",
+        "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Districts and 7 to 13 percent read in the encyclopedia; striped leaf read in GTH",
         "evidenceIds": [
-          "EVIDENCE-D16CA7CAC3C0FA46564E70D4",
-          "EVIDENCE-EE004A29A2FCBEE77A5EF0EA"
+          "EVIDENCE-59173D3083A0B2E621B89948",
+          "EVIDENCE-9F115BC4203901F0952B6FBF"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:made-into",
-    "pageId": "zi-juan",
-    "sectionKey": "made-into",
-    "label": "In the leaf and the cup",
-    "axis": "plant",
+    "claimId": "wenshan-baozhong:floral-why",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "floral-why",
+    "label": "Where the flowers come from",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
     },
-    "terms": [
-      {
-        "original": "云抗",
-        "pinyin": "Yunkang",
-        "gloss": "a green-leaved Yunnan cultivar"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Uses, look and measured difference",
-    "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
+    "scope": "aroma formation and catechin retention",
+    "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
+      "hung-taiwan-native-teas-2026",
+      "jasmine-lactone-2018",
+      "oolong-wounding-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Uses, look and measured difference",
-        "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and article opened; red tea claim not carried by any source and removed",
+        "scope": "aroma formation and catechin retention",
+        "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies opened and matched",
         "evidenceIds": [
-          "EVIDENCE-77977495628599724142336D",
-          "EVIDENCE-5CBFD40578251F2167912749",
-          "EVIDENCE-66AEB0A60F2E41B606B8F0B7"
+          "EVIDENCE-F35CC16F484E5CC9D92E059A",
+          "EVIDENCE-AF0502C1145F2A3A63AC3C50",
+          "EVIDENCE-83F32A53F77871047D582263"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:notice",
-    "pageId": "zi-juan",
+    "claimId": "wenshan-baozhong:history",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "history",
+    "label": "From flower scent to leaf scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南港式制茶法",
+        "pinyin": "Nangang shi zhicha fa",
+        "gloss": "the Nangang way of making tea"
+      },
+      {
+        "original": "魏静时",
+        "pinyin": "Wei Jingshi",
+        "gloss": "tea maker of Nangang"
+      },
+      {
+        "original": "王水锦",
+        "pinyin": "Wang Shuijin",
+        "gloss": "tea maker of Nangang"
+      }
+    ],
+    "rev": 1,
+    "scope": "1873 to the 1920s",
+    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-baozhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "1873 to the 1920s",
+        "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1873, 1881, 1921, 1922 and 1916 all read in the sources; the disagreement is stated",
+        "evidenceIds": [
+          "EVIDENCE-06D7E2A7CB2692AE580AE1F4",
+          "EVIDENCE-F2929439EC014C21C40DE690"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:making",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "making",
+    "label": "Less sun, gentler hands",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "processing differences",
+    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "processing differences",
+        "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four differences read on GTH p54; last sentence rewritten to match its source",
+        "evidenceIds": [
+          "EVIDENCE-DBBDACF5E4DB351F1B6A0EF7",
+          "EVIDENCE-326714EABB7EC3907E07F295"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:name",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "name",
+    "label": "A tea named for its parcel",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "包种",
+        "pinyin": "baozhong",
+        "gloss": "wrapped kind"
+      },
+      {
+        "original": "毛边纸",
+        "pinyin": "maobian zhi",
+        "gloss": "a rough bamboo writing paper"
+      }
+    ],
+    "rev": 1,
+    "scope": "the paper parcel and origin of the name",
+    "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-baozhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the paper parcel and origin of the name",
+        "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parcel story verified; older wider use of the name added from GTH p56",
+        "evidenceIds": [
+          "EVIDENCE-525D32A589C0FE31FE3AF110",
+          "EVIDENCE-542DB3058A25800057CC4E33"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:notice",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
+    "sourceIds": [
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wrong advice on balled tea removed; wheel sentence dropped",
+        "evidenceIds": [
+          "EVIDENCE-F126FE90114F532F992A3DB6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:bushes",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "bushes",
+    "label": "Old mixed bushes and Number 43",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "seed grown population"
+      },
+      {
+        "original": "龙井43",
+        "pinyin": "Longjing 43",
+        "gloss": "a clonal cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Plant material grown in West Lake",
+    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Plant material grown in West Lake",
+        "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three plant types cited",
+        "evidenceIds": [
+          "EVIDENCE-8590309E4715544E76FAE024"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "emperor-and-spring-history",
+    "label": "An emperor, eighteen bushes and a spring",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "History and legends of the West Lake tea ground",
+    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History and legends of the West Lake tea ground",
+        "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legends told as legends; all three sources opened",
+        "evidenceIds": [
+          "EVIDENCE-B635ACBC0E8299B265A33B1B",
+          "EVIDENCE-F1D4E25B73163FDA4663DE50",
+          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
+          "EVIDENCE-E362F70CAF735337AB20B66D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:origin-why",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "origin-why",
+    "label": "Can the leaf prove where it grew?",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemical and isotope tracing of Longjing origin",
+    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
+    "sourceIds": [
+      "longjing-isotopes-2026",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemical and isotope tracing of Longjing origin",
+        "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; sample count added",
+        "evidenceIds": [
+          "EVIDENCE-4268DDFE25C3699D130C48E8",
+          "EVIDENCE-395AC0558A30BE6C12DC68B1",
+          "EVIDENCE-5541AC1FBDF207BBD0BD6258",
+          "EVIDENCE-017754F3A95B08838C15378D",
+          "EVIDENCE-85D2B25D11FDBC2F641BF615"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:the-name-rule",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "the-name-rule",
+    "label": "Who may use the name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Protected origin rule for West Lake Longjing",
+    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Protected origin rule for West Lake Longjing",
+        "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rule cited on both pages",
+        "evidenceIds": [
+          "EVIDENCE-E7D5F589664AA69BAF74AF6B",
+          "EVIDENCE-54BDA285F02619FAC6C61EC7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:the-villages",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "the-villages",
+    "label": "Lion, Dragon, Cloud, Tiger",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮峰",
+        "pinyin": "Shifeng",
+        "gloss": "Lion Peak"
+      },
+      {
+        "original": "云栖",
+        "pinyin": "Yunqi",
+        "gloss": "Cloud Rest"
+      },
+      {
+        "original": "虎跑",
+        "pinyin": "Hupao",
+        "gloss": "Tiger Pawing spring"
+      },
+      {
+        "original": "梅家坞",
+        "pinyin": "Meijiawu",
+        "gloss": "a tea village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sub areas within West Lake",
+    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sub areas within West Lake",
+        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
+        "evidenceIds": [
+          "EVIDENCE-6D2D41900968DA6F3E460E5A",
+          "EVIDENCE-214DBAF43036A4251A24339D",
+          "EVIDENCE-D707008C4C51E8575DF7B29B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:where-it-is",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "where-it-is",
+    "label": "Hills beside a city lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "Longjing",
+        "gloss": "Dragon Well"
+      }
+    ],
+    "rev": 1,
+    "scope": "The protected West Lake growing area",
+    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The protected West Lake growing area",
+        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:definition",
+    "pageId": "wet-stored",
+    "sectionKey": "definition",
+    "label": "Damp on purpose",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "湿仓",
+        "pinyin": "shi cang",
+        "gloss": "wet store"
+      },
+      {
+        "original": "干仓",
+        "pinyin": "gan cang",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 1,
+    "scope": "The terms and their limits",
+    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The terms and their limits",
+        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-9DFA3E2764577D75BFB99A09",
+          "EVIDENCE-C442124031FC564C8C9A9D8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:history",
+    "pageId": "wet-stored",
+    "sectionKey": "history",
+    "label": "The Hong Kong stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong practice and the later reversal",
+    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong practice and the later reversal",
+        "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (4 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C8C795183E279AB50D8A08C7",
+          "EVIDENCE-0A1C2C01949ABBD70F3B5FD6",
+          "EVIDENCE-A2E8E083813EA5811219A8B3",
+          "EVIDENCE-18D041AE49208A573994209E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:making",
+    "pageId": "wet-stored",
+    "sectionKey": "making",
+    "label": "In, turned, and out again",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "退仓",
+        "pinyin": "tui cang",
+        "gloss": "retreat from the store"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong style practice; durations vary",
+    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong style practice; durations vary",
+        "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2FC897FDE74E88AE1A5FB476",
+          "EVIDENCE-AE0A136C9EC56FBF7EC80F54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:notice",
+    "pageId": "wet-stored",
     "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "plant",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "grade": "wet-stored"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Commonly repeated impressions of Zi Juan teas",
-    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
+    "scope": "Sensory and visual signs",
+    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Commonly repeated impressions of Zi Juan teas",
-        "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree on leaf, liquor and bitterness",
+        "scope": "Sensory and visual signs",
+        "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:origin",
-    "pageId": "zi-juan",
-    "sectionKey": "origin",
-    "label": "One plant among 600,000",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "南糯山",
-        "pinyin": "Nannuo shan",
-        "gloss": "Nannuo Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Discovery and selection",
-    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Discovery and selection",
-        "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both articles and the genetic study read; 1954 sighting had one place and is out",
-        "evidenceIds": [
-          "EVIDENCE-359BA1E49E2E4DC9A9BC47FD",
-          "EVIDENCE-25662A9E8021A3D8EA165A12",
-          "EVIDENCE-89960B110F6A75F426F39925"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:relatives",
-    "pageId": "zi-juan",
-    "sectionKey": "relatives",
-    "label": "Not every purple tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      },
-      {
-        "original": "福鼎大白",
-        "pinyin": "Fuding Da Bai",
-        "gloss": "a green-leaved Fujian plant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zi Juan against purple bud and wild purple",
-    "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "zijuan-f1-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zi Juan against purple bud and wild purple",
-        "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; range of seedling colours matched",
-        "evidenceIds": [
-          "EVIDENCE-4B733F1DF3E13F9B1E78DDD1",
-          "EVIDENCE-9F6F7F400B29393B8AAD407A",
-          "EVIDENCE-EBEF0F2BF1731C73B79B6667"
-        ]
       }
     ],
     "pageVisibility": "public"

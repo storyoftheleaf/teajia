@@ -1,32 +1,28 @@
 {
   "id": "qing-xin-gan-zhi",
-  "name": "Qing Xin Gan Zhi",
+  "name": "Qing Xin Gan Zi",
   "chineseName": "青心柑仔",
   "altNames": [
+    "Qing Xin Gan Zai",
+    "Green Heart Mandarin",
+    "Chin Shin Gantzy",
     "Green Heart Orange",
     "Chin-Shin-Gantzy"
   ],
   "originCountry": "Taiwan",
-  "originRegion": "New Taipei (Sanxia)",
+  "originRegion": "Sanxia, New Taipei",
   "developedYear": null,
   "parentage": null,
-  "description": "'Green Heart Orange'. The green tea plant of Sanxia, in the hills outside Taipei. Local accounts say it has been grown there for some 200 years, though nobody knows where it first came from. Its tender, downy shoots are made into Taiwanese Bi Luo Chun and Long Jing.",
+  "description": "Qing Xin Gan Zi, green heart mandarin, is a local Taiwan bush of the Chinese small leaf type, grown in New Taipei and above all in Sanxia. You will also see it as Gan Zai. Most of the island's well known bushes go to oolong, and this one is listed for green tea alone. Despite the shared opening words it is not a kind of Qing Xin: a 2014 study placed its DNA on another branch, with Qing Xin Da Mao and Da Ye Oolong.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "taiwan": [
-      "New Taipei City (Sanxia)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sanxia Bi Luo Chun": "A Taiwanese green tea of young shoots.",
-      "Sanxia Long Jing": "A Taiwanese flat green tea."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

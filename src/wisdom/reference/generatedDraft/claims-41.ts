@@ -5,878 +5,303 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "shui-jin-gui:definition",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "definition",
-    "label": "The Golden Water Turtle",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "磊石寺",
-        "pinyin": "Lěishí Sì",
-        "gloss": "Leishi temple"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi cultivar, the oolong made from it and its name",
-    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-zh-shuijingui"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi cultivar, the oolong made from it and its name",
-        "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both name stories opened in the Chinese encyclopedia; temple legend carried here in place of the court case",
-        "evidenceIds": [
-          "EVIDENCE-A110325CDCD0491930A01C32",
-          "EVIDENCE-5B9A13247BA8076BCB6D513C",
-          "EVIDENCE-6C1977932A79E08998460A39"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:leaf-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "leaf-why",
-    "label": "A lively leaf on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "可可碱",
-        "pinyin": "kěkě jiǎn",
-        "gloss": "theobromine"
-      },
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf of the cultivar as measured in one study",
-        "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read; several times corrected to more than twice",
-        "evidenceIds": [
-          "EVIDENCE-6330B8057AE56134BDAB96C4",
-          "EVIDENCE-69E8556664146CAAF696FA24",
-          "EVIDENCE-7460B5E3B5F0015950499039"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:notice",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; matches word for sense",
-        "evidenceIds": [
-          "EVIDENCE-487BC212D47BF71224B4778F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:parentage-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-        "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; quotes matched",
-        "evidenceIds": [
-          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
-          "EVIDENCE-15AB7F748FCC7D80D0482B45",
-          "EVIDENCE-87DDD2648B24A77951B84F31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:plant",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "plant",
-    "label": "The bush and where it grows",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "社葛寨",
-        "pinyin": "Shègé Zhài",
-        "gloss": "Shegezhai peak"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin site and habit of the cultivar",
-    "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin site and habit of the cultivar",
-        "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; peak name corrected to Shegezhai, which the Chinese encyclopedia also gives",
-        "evidenceIds": [
-          "EVIDENCE-2FDCE4BA9F7B6914783FD9E9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:definition",
-    "pageId": "shui-xian",
-    "sectionKey": "definition",
-    "label": "A big-leafed bush from northern Fujian",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      },
-      {
-        "original": "建瓯",
-        "pinyin": "Jiàn'ōu",
-        "gloss": "Jian'ou, a city of northern Fujian"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home and use of the cultivar",
-    "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
-    "sourceIds": [
-      "wiki-shuixian-zh",
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, home and use of the cultivar",
-        "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia and 2024 study opened; home agrees with the live rock tea page",
-        "evidenceIds": [
-          "EVIDENCE-82097825E3DD31C77BBC2C69",
-          "EVIDENCE-BDA529E416EA3FE58411D97A",
-          "EVIDENCE-EBB18A437C2447A68AE9BBCB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:history",
-    "pageId": "shui-xian",
-    "sectionKey": "history",
-    "label": "The tree by the temple",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      },
-      {
-        "original": "祝仙洞",
-        "pinyin": "zhù xiān dòng",
-        "gloss": "Zhu Xian cave"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin stories of the first bush",
-    "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
-    "sourceIds": [
-      "wiki-shuixian-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin stories of the first bush",
-        "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Temple telling opened; cave telling in three or more Chinese accounts; conflicting dates left out",
-        "evidenceIds": [
-          "EVIDENCE-D61C156DF3CB94D3799AC383"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:lookalikes",
-    "pageId": "shui-xian",
-    "sectionKey": "lookalikes",
-    "label": "Phoenix Shui Xian is another plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "凤凰水仙",
-        "pinyin": "Fènghuáng shuǐ xiān",
-        "gloss": "Phoenix Shui Xian"
-      },
-      {
-        "original": "漳平水仙",
-        "pinyin": "Zhāngpíng shuǐ xiān",
-        "gloss": "Zhangping Shui Xian, pressed squares"
-      }
-    ],
-    "rev": 1,
-    "scope": "Confusable names",
-    "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Confusable names",
-        "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened for the Dancong stock; separate population agreed by 4 of 6",
-        "evidenceIds": [
-          "EVIDENCE-81D283FAA37A650962D2A850"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:made-into",
-    "pageId": "shui-xian",
-    "sectionKey": "made-into",
-    "label": "One bush, several teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha, vegetable tea"
-      },
-      {
-        "original": "漳平水仙",
-        "pinyin": "Zhāngpíng shuǐ xiān",
-        "gloss": "Zhangping Shui Xian, pressed squares"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from the cultivar",
-    "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "wiki-shuixian-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from the cultivar",
-        "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; Guangdong line cut because it blurs with Phoenix Shui Xian",
-        "evidenceIds": [
-          "EVIDENCE-2483CF3D291773D829DEFE72",
-          "EVIDENCE-E08E6B17D1868E5E51C26007",
-          "EVIDENCE-202BACC2AD342B20C894DB4B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:notice",
-    "pageId": "shui-xian",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions across teas of the cultivar",
-    "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
-    "sourceIds": [
-      "zheng-laocong-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General impressions across teas of the cultivar",
-        "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction opened for orchid, wood and bamboo leaf; body agreed by 4 of 6",
-        "evidenceIds": [
-          "EVIDENCE-E67683B6AF3A1B449B90B3FB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:old-bush-why",
-    "pageId": "shui-xian",
-    "sectionKey": "old-bush-why",
-    "label": "What the old bushes smell of",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "丛味",
-        "pinyin": "cóng wèi",
-        "gloss": "cong flavour, old-bush flavour"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
-    "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
-    "sourceIds": [
-      "zheng-laocong-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
-        "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: panel, 12 samples, no moss, compounds and 50 years checked",
-        "evidenceIds": [
-          "EVIDENCE-4F4BD8FD10242CC73A356CDC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:parentage-why",
-    "pageId": "shui-xian",
-    "sectionKey": "parentage-why",
-    "label": "Three sets of chromosomes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "三倍体",
-        "pinyin": "sān bèi tǐ",
-        "gloss": "triploid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic make-up and ancestry",
-    "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
-    "sourceIds": [
-      "li-cp-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic make-up and ancestry",
-        "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: 292 cultivars, 335 letters, two parental species",
-        "evidenceIds": [
-          "EVIDENCE-7A2A1E52978BAAA77F468F43"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:plant",
-    "pageId": "shui-xian",
-    "sectionKey": "plant",
-    "label": "A small tree left unpruned",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Growth habit, season and propagation",
-    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "li-cp-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growth habit, season and propagation",
-        "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2021 study opened for height and registration GS13009-1985",
-        "evidenceIds": [
-          "EVIDENCE-A62611912A72F933782F4752",
-          "EVIDENCE-ECEFF13E952C3ACDD9BF95BC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "si-ji-chun:definition",
-    "pageId": "si-ji-chun",
-    "sectionKey": "definition",
-    "label": "What Si Ji Chun is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [
-      {
-        "original": "四季春",
-        "pinyin": "si ji chun",
-        "gloss": "four seasons spring"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity and name",
-        "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: No number, harvests and acreage opened in two sources",
-        "evidenceIds": [
-          "EVIDENCE-301588FD931FFE86FB3A8074",
-          "EVIDENCE-EEF5D7B77B83D4631DCF1B62"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "si-ji-chun:dna-why",
-    "pageId": "si-ji-chun",
-    "sectionKey": "dna-why",
-    "label": "Why DNA points to Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "the Muzha and Anxi cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "DNA evidence and the Tieguanyin account",
-    "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
-    "sourceIds": [
-      "global-tea-hut-2019-11-p4",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA evidence and the Tieguanyin account",
-        "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distances, ten markers and branches checked in the study; the older account quoted",
-        "evidenceIds": [
-          "EVIDENCE-B34183971C6513EE5FE522E9",
-          "EVIDENCE-14AC1B91A7495F534AEA4B6C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "si-ji-chun:first-bush",
-    "pageId": "si-ji-chun",
-    "sectionKey": "first-bush",
-    "label": "The first bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "si-ji-chun"
-    },
-    "terms": [
-      {
-        "original": "张文辉",
-        "pinyin": "Zhang Wenhui",
-        "gloss": "the grower credited with finding it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Discovery and spread",
-    "text": "Si Ji Chun arose by chance in Muzha, in the hills of Taipei better known for Tieguanyin. The account usually told is that a grower, Zhang Wenhui, noticed one plant sprouting when others did not, and multiplied it. The bush spread south to Nantou and came into commercial use in the 1980s. Nobody recorded its parents.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Discovery and spread",
-        "text": "Si Ji Chun arose by chance in Muzha, in the hills of Taipei better known for Tieguanyin. The account usually told is that a grower, Zhang Wenhui, noticed one plant sprouting when others did not, and multiplied it. The bush spread south to Nantou and came into commercial use in the 1980s. Nobody recorded its parents.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Muzha origin and 1980s use opened; the grower is agreed in three places in the note",
-        "evidenceIds": [
-          "EVIDENCE-1918F4ACAA63DA22601E8D04"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "si-ji-chun:made-into",
-    "pageId": "si-ji-chun",
-    "sectionKey": "made-into",
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
     "label": "What it is made into",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "cultivar": "okumidori"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
     "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Most Si Ji Chun is made as a light, rolled, barely roasted oolong, with the flower scent left in front. It is also made the older way, with heavier oxidation and roast, which gives a rounder, deeper tea from the same leaf.",
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
     "sourceIds": [
-      "global-tea-hut-2013-06-p2",
-      "global-tea-hut-2019-11-p4"
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Most Si Ji Chun is made as a light, rolled, barely roasted oolong, with the flower scent left in front. It is also made the older way, with heavier oxidation and roast, which gives a rounder, deeper tea from the same leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both styles opened in two articles",
+        "scope": "Teas made from it and what people notice",
+        "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources read and quoted",
         "evidenceIds": [
-          "EVIDENCE-DE4ECE6BB8AB5CD97ABAE6C0",
-          "EVIDENCE-EBA89DDF22D34203312DBE1A"
+          "EVIDENCE-DD1FFB7D454E07FF0BA253B5",
+          "EVIDENCE-94C36CED1B880F5C0F4809D4"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "si-ji-chun:notice",
-    "pageId": "si-ji-chun",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "old-tea-stems:definition",
+    "pageId": "old-tea-stems",
+    "sectionKey": "definition",
+    "label": "Stems as a tea of their own",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "grade": "old-tea-stems"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "茶梗",
+        "pinyin": "cha geng",
+        "gloss": "tea stem"
+      },
+      {
+        "original": "老茶梗",
+        "pinyin": "lao cha geng",
+        "gloss": "old tea stems"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kuki cha",
+        "gloss": "stem tea, Japanese"
+      }
+    ],
     "rev": 1,
-    "scope": "Common impressions of light Si Ji Chun oolong",
-    "text": "Light Si Ji Chun oolong is noted for a strong, immediate flower scent, often likened to gardenia, a golden liquor, and a tangy edge at the finish.",
-    "sourceIds": [],
+    "scope": "Meaning of the term",
+    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
+    "sourceIds": [
+      "wikipedia-kukicha"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions of light Si Ji Chun oolong",
-        "text": "Light Si Ji Chun oolong is noted for a strong, immediate flower scent, often likened to gardenia, a golden liquor, and a tangy edge at the finish.",
+        "scope": "Meaning of the term",
+        "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Term agreed in four places; kukicha opened",
+        "evidenceIds": [
+          "EVIDENCE-3A1A67B5A5DC789A0E3EC01C"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "si-ji-chun:plant",
-    "pageId": "si-ji-chun",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
+    "claimId": "old-tea-stems:notice",
+    "pageId": "old-tea-stems",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "si-ji-chun"
+      "grade": "old-tea-stems"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Habit and why it is grown",
-    "text": "The leaves are rounder than Qing Xin's and a light green, with side veins at a slant, and the young buds often come up reddish. Si Ji Chun is hardier than the bred cultivars. In warm, low gardens it flushes many times a year, and that steady supply is why much everyday oolong is made from it.",
+    "scope": "Stem against leaf in two studies",
+    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
     "sourceIds": [
-      "global-tea-hut-2013-06-p2",
-      "global-tea-hut-2016-09-p29"
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Habit and why it is grown",
-        "text": "The leaves are rounder than Qing Xin's and a light green, with side veins at a slant, and the young buds often come up reddish. Si Ji Chun is hardier than the bred cultivars. In warm, low gardens it flushes many times a year, and that steady supply is why much everyday oolong is made from it.",
+        "scope": "Stem against leaf in two studies",
+        "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Buds and many flushes quoted from two articles",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tasting results opened",
         "evidenceIds": [
-          "EVIDENCE-6423216D06F7D32936D5FF50",
-          "EVIDENCE-E3CAC8184AC1D7797C6DB299"
+          "EVIDENCE-26F319955431F94FF55F5EE1",
+          "EVIDENCE-E1880D2112CDA5B0002B6D7D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sichuan-dark:ageing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Sichuan border tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
+      "grade": "old-tea-stems"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
+      },
+      {
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
+      }
+    ],
     "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
-    "sourceIds": [],
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
+        "scope": "How stem material arises",
+        "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 35 percent and yellow tea picking opened",
+        "evidenceIds": [
+          "EVIDENCE-1E59E9C373EC9728701E866D",
+          "EVIDENCE-8D2D65220DC1B9C3186D8184"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sichuan-dark:brewing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "brewing",
-    "label": "Brewing Sichuan border tea",
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+        "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four studies opened; storage finding folded in from the cut section",
+        "evidenceIds": [
+          "EVIDENCE-474EFA9F5C56667275BE346E",
+          "EVIDENCE-FFC6E1AD29109566FB96C9D9",
+          "EVIDENCE-51230231E2C28BFA7D1C829D",
+          "EVIDENCE-BC678B95E5C66CE4808B7D2C",
+          "EVIDENCE-FB4F8F80AC0F3E89E661ADE1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing oolong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 2,
-    "scope": "Sichuan border tea style kit",
-    "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water and plenty of leaf. The leaf is coarse and gives up its flavour slowly, so people brew it two ways. Some steep it in short gongfu pours, a little longer each time. Others use long steeps while the pot is still hot, or simmer the leaf for several minutes in a pot, which is the traditional way on the plateau.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
+    "sectionKey": "brewing",
+    "label": "Brewing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -885,73 +310,633 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "sichuan-dark:butter-tea",
-    "pageId": "sichuan-dark",
-    "sectionKey": "butter-tea",
-    "label": "Butter tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "酥油茶",
-        "pinyin": "sū yóu chá",
-        "gloss": "butter tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:common-impressions",
-    "pageId": "sichuan-dark",
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:definition",
+    "pageId": "oolong",
+    "sectionKey": "definition",
+    "label": "What oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "乌龙茶",
+        "pinyin": "wūlóng chá",
+        "gloss": "oolong tea"
+      },
+      {
+        "original": "青茶",
+        "pinyin": "qīng chá",
+        "gloss": "blue-green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:families",
+    "pageId": "oolong",
+    "sectionKey": "families",
+    "label": "The four families",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:families-why",
+    "pageId": "oolong",
+    "sectionKey": "families-why",
+    "label": "Same making, different leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Same making, different leaf",
+    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+    "sourceIds": [
+      "oolong-yunnan-fujian-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Same making, different leaf",
+        "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (SpringerPlus 2016-05-10).",
+        "evidenceIds": [
+          "EVIDENCE-B1FC216970CF4FDE25A6204A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:history",
+    "pageId": "oolong",
+    "sectionKey": "history",
+    "label": "How oolong began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:making-why",
+    "pageId": "oolong",
+    "sectionKey": "making-why",
+    "label": "What shaking does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What shaking does",
+    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+    "sourceIds": [
+      "oolong-shaking-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What shaking does",
+        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
+        "evidenceIds": [
+          "EVIDENCE-741C62F27E911582672232EE"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What shaking does",
+        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-741C62F27E911582672232EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:notice-aged",
+    "pageId": "oolong",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:oxidation-and-roast",
+    "pageId": "oolong",
+    "sectionKey": "oxidation-and-roast",
+    "label": "Oxidation and roast",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "bèi huǒ",
+        "gloss": "roasting"
+      }
+    ],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "organic:conversion",
+    "pageId": "organic",
+    "sectionKey": "conversion",
+    "label": "The waiting years",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "conversion; exact legal length differs by scheme",
+    "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p17",
+      "global-tea-hut-2018-09-p61"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "conversion; exact legal length differs by scheme",
+        "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; three years, yield, spiders and differing waits match",
+        "evidenceIds": [
+          "EVIDENCE-EB8E4A6D77C9F4EDB01E0228",
+          "EVIDENCE-CFAA60D5FA2A9C909DBFD003"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "organic:definition",
+    "pageId": "organic",
+    "sectionKey": "definition",
+    "label": "What the word promises",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [
+      {
+        "original": "有机",
+        "pinyin": "you ji",
+        "gloss": "organic"
+      }
+    ],
+    "rev": 1,
+    "scope": "certified organic tea",
+    "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
+    "sourceIds": [
+      "dajianshan-organic-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "certified organic tea",
+        "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition and double certification both in the opened paper",
+        "evidenceIds": [
+          "EVIDENCE-CD02D31C7F1C0F1C7749B10A",
+          "EVIDENCE-0988A71C286DC326AF76F59A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "organic:neighbour-words",
+    "pageId": "organic",
+    "sectionKey": "neighbour-words",
+    "label": "Ecological and old tree are other words",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [
+      {
+        "original": "生态",
+        "pinyin": "sheng tai",
+        "gloss": "ecological"
+      },
+      {
+        "original": "古树",
+        "pinyin": "gu shu",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "difference in meaning",
+    "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p61"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "difference in meaning",
+        "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; organic high yield plantation and ecological garden both described there",
+        "evidenceIds": [
+          "EVIDENCE-5C7FCB7547D5D2012FD6AB91"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "organic:testing-why",
+    "pageId": "organic",
+    "sectionKey": "testing-why",
+    "label": "What a test can and cannot show",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "limits of testing",
+    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p17",
+      "li-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "limits of testing",
+        "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article and abstract opened; uncited farm inspection claim cut",
+        "evidenceIds": [
+          "EVIDENCE-1B64588C0F7EF831ACAFAAAE",
+          "EVIDENCE-17FECC2E0578A24CF493B079"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:beauty-history",
+    "pageId": "oriental-beauty",
+    "sectionKey": "beauty-history",
+    "label": "The queen in the name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨风茶",
+        "pinyin": "pengfeng cha",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The naming legends, told as legend.",
+    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+    "sourceIds": [
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The naming legends, told as legend.",
+        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
+        "evidenceIds": [
+          "EVIDENCE-5E6D6822C681B965BC51D407"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:definition",
+    "pageId": "oriental-beauty",
+    "sectionKey": "definition",
+    "label": "What Oriental Beauty is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东方美人",
+        "pinyin": "Dongfang Meiren",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "白毫乌龙",
+        "pinyin": "bai hao wulong",
+        "gloss": "white-down oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity of the style and where it is made.",
+    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+    "sourceIds": [
+      "cho-2007",
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity of the style and where it is made.",
+        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
+        "evidenceIds": [
+          "EVIDENCE-E081A04317AE0384199AE881",
+          "EVIDENCE-A70DE53030151BB4DD9E36BD",
+          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
+          "EVIDENCE-872AD2C2174B02AE243DA41A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oriental-beauty:leafhopper-name",
+    "pageId": "oriental-beauty",
+    "sectionKey": "leafhopper-name",
+    "label": "One insect under three names",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scientific naming of the tea green leafhopper.",
+    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+    "sourceIds": [
+      "cho-2007",
+      "qin-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Scientific naming of the tea green leafhopper.",
+        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
+        "evidenceIds": [
+          "EVIDENCE-8A76E9BEC699A31CD7502961",
+          "EVIDENCE-BA9ED238938B4EA2788B5E12"
+        ]
       }
     ],
     "pageVisibility": "public"

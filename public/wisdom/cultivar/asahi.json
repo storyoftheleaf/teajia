@@ -2,29 +2,21 @@
   "id": "asahi",
   "name": "Asahi",
   "chineseName": "あさひ",
-  "altNames": [
-    "Morning Sun"
-  ],
+  "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Kyoto (Uji)",
+  "originRegion": "Uji, Kyoto Prefecture",
   "developedYear": 1954,
-  "parentage": "Selected from Uji native seedlings by Hirano Jinnojo.",
-  "description": "'Morning Sun'. An Uji plant chosen from local seedlings by the grower Hirano Jinnojo and dated by Kyoto Prefecture to 1954. Its leaf is grown in shade and dried flat as tencha, the tea that is ground into matcha.",
+  "parentage": "Selected from Uji seed-grown tea; parents unknown",
+  "description": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Kyoto (Uji)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Tencha and matcha": "Shaded leaf, dried flat and ground."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

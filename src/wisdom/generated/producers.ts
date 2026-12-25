@@ -116,7 +116,7 @@ export const PRODUCERS: Producer[] = [
     "country": "China",
     "region": "Yunnan",
     "notableMarks": [],
-    "description": "One of the old family tea houses of Yiwu, making pu'er cakes since the late Qing. The name has since been used again by later makers."
+    "description": "A Yiwu tea house of the Liu family, founded in 1735 or 1736, whose prewar cakes are collected as antique pu'er."
   },
   {
     "id": "wuzhou-tea-factory",

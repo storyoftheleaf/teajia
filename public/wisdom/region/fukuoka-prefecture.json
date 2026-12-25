@@ -3,8 +3,9 @@
   "name": "Fukuoka Prefecture",
   "country": "Japan",
   "province": "Fukuoka",
-  "altitude": "100-500m",
-  "climate": "Southern Japan with warm climate, birthplace of Saemidori",
+  "altitude": null,
+  "climate": null,
+  "description": "The northern Kyushu prefecture whose tea name is Yame, the largest home of gyokuro.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

@@ -37,5 +37,14 @@ import { PART as claims34 } from './generatedPublic/claims-34';
 import { PART as claims35 } from './generatedPublic/claims-35';
 import { PART as claims36 } from './generatedPublic/claims-36';
 import { PART as claims37 } from './generatedPublic/claims-37';
+import { PART as claims38 } from './generatedPublic/claims-38';
+import { PART as claims39 } from './generatedPublic/claims-39';
+import { PART as claims40 } from './generatedPublic/claims-40';
+import { PART as claims41 } from './generatedPublic/claims-41';
+import { PART as claims42 } from './generatedPublic/claims-42';
+import { PART as claims43 } from './generatedPublic/claims-43';
+import { PART as claims44 } from './generatedPublic/claims-44';
+import { PART as claims45 } from './generatedPublic/claims-45';
+import { PART as claims46 } from './generatedPublic/claims-46';
 
-export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27, ...claims28, ...claims29, ...claims30, ...claims31, ...claims32, ...claims33, ...claims34, ...claims35, ...claims36, ...claims37];
+export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27, ...claims28, ...claims29, ...claims30, ...claims31, ...claims32, ...claims33, ...claims34, ...claims35, ...claims36, ...claims37, ...claims38, ...claims39, ...claims40, ...claims41, ...claims42, ...claims43, ...claims44, ...claims45, ...claims46];

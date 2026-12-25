@@ -118,6 +118,8 @@ const REGION_ALIASES: Record<string, string> = {
   puercity: "Pu'er", simao: "Pu'er",
   emeishan: 'Emei Mountain', huangshanmountain: 'Huangshan',
   jingmaishan: 'Jingmai', jingmaimountain: 'Jingmai',
+  // The first record misspelt the township; its old address still opens it.
+  hukoutownshipanxi: 'Huqiu Township, Anxi',
 };
 
 const REGION_INDEX = new Map<string, Region>();

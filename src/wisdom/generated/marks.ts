@@ -370,12 +370,12 @@ export const MARKS: Mark[] = [
     "name": "Jia Ji",
     "chineseName": "甲级",
     "altNames": [
+      "Jiaji",
+      "甲級",
       "Grade A"
     ],
-    "appliesToTypes": [
-      "Dark"
-    ],
-    "description": "A first/A-grade leaf classification indicating higher-quality selection than standard production. Appears in this collection under more than one producer (Menghai, Liao Fu), so it is a shared grading term rather than one producer's exclusive mark."
+    "appliesToTypes": [],
+    "description": "A grade A mark on pressed pu'er, meaning first class within one maker's own line."
   },
   {
     "id": "kang-brick",

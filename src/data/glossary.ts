@@ -321,6 +321,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'matcha',
     term: 'Matcha',
+    wisdomHref: '/wisdom/type/matcha',
     pronunciation: 'maht-cha',
     chineseCharacters: '抹茶',
     category: 'tea-type',

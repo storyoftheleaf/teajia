@@ -6,25 +6,19 @@
     "Shizu-Inzatsu 131"
   ],
   "originCountry": "Japan",
-  "originRegion": "Shizuoka",
+  "originRegion": "Shizuoka Prefecture",
   "developedYear": null,
-  "parentage": "A seedling of a plant introduced from Assam; father unknown.",
-  "description": "A Shizuoka plant with Assam blood, chosen from the open pollinated seedlings of a plant brought from Assam. Its floral, unusual aroma comes partly from methyl anthranilate, a compound also found in grapes. It passed this on to Sofu, whose father it is.",
+  "parentage": "Seedling of Manipur No. 5, a plant introduced from India; father unknown",
+  "description": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Shizuoka"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha": "A green tea with a floral aroma."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

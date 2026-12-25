@@ -3,8 +3,9 @@
   "name": "Shifeng Mountain, Hangzhou",
   "country": "China",
   "province": "Zhejiang",
-  "altitude": "150-300m",
-  "climate": "Core West Lake scenic area, optimal terroir for premium Long Jing",
+  "altitude": null,
+  "climate": null,
+  "description": "Lion Peak, the hill above the old Dragon Well in the West Lake tea ground.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

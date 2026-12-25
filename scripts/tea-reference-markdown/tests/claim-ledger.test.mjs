@@ -189,6 +189,15 @@ test('claim metadata rules are enforced', async () => {
   }
 });
 
+test('a term may be written in kana, for a Japanese name with no Han script', async () => {
+  const paths = await fixture({
+    pages: { alpha: page({ id: 'alpha', sections: [['overview', 'Approved text.']] }) },
+    uses: [['alpha', 'overview']],
+    claims: [claim('alpha:overview', { terms: [{ original: 'やぶきた', pinyin: 'yabukita', gloss: 'a Japanese tea plant' }] })],
+  });
+  await buildWisdom(paths);
+});
+
 test('a named-tea history must identify its own named tea, even when it also specifies a tea type', async () => {
   const base = {
     pages: { alpha: page({ id: 'alpha', kind: 'named_tea', sections: [['history', 'Approved text.']] }) },

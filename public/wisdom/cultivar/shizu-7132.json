@@ -4,25 +4,19 @@
   "chineseName": "静7132",
   "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Shizuoka",
+  "originRegion": "Shizuoka Prefecture",
   "developedYear": null,
   "parentage": null,
-  "description": "A Shizuoka plant that was never officially registered and still goes by its trial number. It is known for a scent of salted cherry leaf, which comes from coumarin, the same compound that scents the cherry leaf itself. It is the mother of Tsuyuhikari.",
+  "description": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Shizuoka"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha": "A green tea with a cherry leaf aroma."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

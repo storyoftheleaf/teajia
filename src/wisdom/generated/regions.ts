@@ -48,8 +48,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Anji County, Zhejiang",
     "country": "China",
     "province": "Zhejiang",
-    "altitude": "400-800m",
-    "climate": "Mountainous region with bamboo forests, cool misty climate ideal for green tea"
+    "altitude": "The mother bush of Anji Baicha stands at about 800 metres",
+    "description": "A bamboo county of Huzhou in northwestern Zhejiang, home of Anji Baicha."
   },
   {
     "id": "anxi-county-fujian",
@@ -121,8 +121,9 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Ceylon",
     "country": "Sri Lanka",
     "province": "Central Highlands",
-    "altitude": "1000-2500m",
-    "climate": "High altitude tropical climate, produces bright citrusy black tea"
+    "altitude": "From warm lowlands to about 1,870 metres at Nuwara Eliya",
+    "climate": "Cool, humid highlands and warm, very wet lowlands.",
+    "description": "The island of Sri Lanka, whose tea kept the old name Ceylon."
   },
   {
     "id": "changkeng-anxi",
@@ -137,16 +138,15 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Chiang Rai Province",
     "country": "Thailand",
     "province": "Chiang Rai",
-    "altitude": "500-1500m",
-    "climate": "Northern Thailand mountains with suitable climate for oolong"
+    "description": "Thailand's northernmost province, with hill oolong gardens and an older fermented tea eaten as food."
   },
   {
     "id": "chiayi-county",
     "name": "Chiayi County",
     "country": "Taiwan",
     "province": "Chiayi",
-    "altitude": "200-2000m",
-    "climate": "Includes Alishan mountain area for high-altitude teas"
+    "altitude": "Mostly about 1,000 to 1,400 metres for the high mountain gardens",
+    "description": "A southwestern county whose eastern hill townships grow Alishan and Meishan oolong."
   },
   {
     "id": "china",
@@ -176,16 +176,16 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Daping, Anxi",
     "country": "China",
     "province": "Fujian",
-    "altitude": "400-800m",
-    "climate": "High altitude area within Anxi known for Ben Shan cultivar"
+    "description": "A township of seven villages in Anxi, home of the Mao Xie oolong bush."
   },
   {
     "id": "darjeeling",
     "name": "Darjeeling",
     "country": "India",
     "province": "West Bengal",
-    "altitude": "2000-2500m",
-    "climate": "High altitude Himalayan foothills, famous for muscatel flavor"
+    "altitude": "About 600 to 2,000 metres",
+    "climate": "Cool dry winters, a heavy monsoon and frequent cloud.",
+    "description": "Himalayan hill country growing mostly China type bushes, picked in four flushes."
   },
   {
     "id": "dongting-east-mountain",
@@ -200,8 +200,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Dongting Mountains, Suzhou",
     "country": "China",
     "province": "Jiangsu",
-    "altitude": "100-300m",
-    "climate": "Lake islands with unique microclimate, famous for Bi Luo Chun"
+    "description": "Two tea hills on Lake Tai at Suzhou, home of Bi Luo Chun."
   },
   {
     "id": "dongting-west-mountain",
@@ -223,8 +222,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Fu'an City, Fujian",
     "country": "China",
     "province": "Fujian",
-    "altitude": "300-700m",
-    "climate": "Mountain region supporting Da Bai cultivation"
+    "altitude": "Highest point 1,449 metres",
+    "description": "A river valley city of Ningde, home of Tanyang Gongfu red tea."
   },
   {
     "id": "fuding-fujian",
@@ -247,8 +246,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Fukuoka Prefecture",
     "country": "Japan",
     "province": "Fukuoka",
-    "altitude": "100-500m",
-    "climate": "Southern Japan with warm climate, birthplace of Saemidori"
+    "description": "The northern Kyushu prefecture whose tea name is Yame, the largest home of gyokuro."
   },
   {
     "id": "gedeng-and-mangzhi",
@@ -309,8 +307,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Hualien County",
     "country": "Taiwan",
     "province": "Hualien",
-    "altitude": "300-1500m",
-    "climate": "Eastern Taiwan with mountainous terrain"
+    "description": "A long, mountainous east coast county whose tea is centred on the Wuhe terrace in Ruisui."
   },
   {
     "id": "huangshan-mountains",
@@ -322,36 +319,34 @@ export const RESEARCH_REGIONS: Region[] = [
     "description": "A granite range in southern Anhui and the tea hills around it, home of Huangshan Maofeng and Taiping Houkui."
   },
   {
-    "id": "hukou-township-anxi",
-    "name": "Hukou Township, Anxi",
+    "id": "huqiu-township-anxi",
+    "name": "Huqiu Township, Anxi",
     "country": "China",
     "province": "Fujian",
-    "altitude": "300-700m",
-    "climate": "Traditional area for Huang Jin Gui cultivation"
+    "description": "A town of eighteen villages in Anxi, home of the bush behind Huang Jin Gui."
   },
   {
     "id": "india",
     "name": "India",
     "country": "India",
     "province": "Various States",
-    "altitude": "500-2500m",
-    "climate": "Diverse climates from tropical to highland, famous for black tea"
+    "altitude": "From low river plains in Assam to about 2,000 metres in Darjeeling",
+    "description": "A country of strong Assam red tea, high Darjeeling and brisk Nilgiri, most of it drunk at home."
   },
   {
     "id": "japan",
     "name": "Japan",
     "country": "Japan",
     "province": "Various Prefectures",
-    "altitude": "50-800m",
-    "climate": "Temperate climate with four distinct seasons, ideal for green tea"
+    "climate": "Hot, humid summers and cold, dry winters across most of its tea country.",
+    "description": "A green tea country whose leaf is steamed, from everyday sencha to shaded gyokuro and matcha."
   },
   {
     "id": "jian-ou-city-fujian",
     "name": "Jian'ou City, Fujian",
     "country": "China",
     "province": "Fujian",
-    "altitude": "200-600m",
-    "climate": "Historic tea region, grows Shui Xian among others"
+    "description": "A northern Fujian city on the upper Min river, site of the Song court tea gardens at Beiyuan."
   },
   {
     "id": "jiangcheng",
@@ -398,23 +393,24 @@ export const RESEARCH_REGIONS: Region[] = [
     "id": "jinzhai-county-lu-an",
     "name": "Jinzhai County, Lu'an",
     "country": "China",
-    "province": "Anhui"
+    "province": "Anhui",
+    "altitude": "Highest point about 1,729 metres",
+    "description": "A Dabie mountains county of Lu'an, one of the three home areas of Lu'an Guapian."
   },
   {
     "id": "junshan-island-hunan",
     "name": "Junshan Island, Hunan",
     "country": "China",
     "province": "Hunan",
-    "altitude": "50-100m",
-    "climate": "Lake island with unique microclimate for yellow tea"
+    "description": "A lake island under 1 square kilometre at Yueyang, home of Junshan Yinzhen yellow tea."
   },
   {
     "id": "kagoshima-prefecture",
     "name": "Kagoshima Prefecture",
     "country": "Japan",
     "province": "Kagoshima",
-    "altitude": "100-800m",
-    "climate": "Southernmost major tea region with volcanic soil"
+    "climate": "About 18 degrees over the year, with a long growing season and first picking from mid April.",
+    "description": "The warm, volcanic southern end of Kyushu, first in Japan for weight of tea made since 2024."
   },
   {
     "id": "kunlu-mountain",
@@ -435,8 +431,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Lam Dong Province",
     "country": "Vietnam",
     "province": "Lam Dong",
-    "altitude": "800-1500m",
-    "climate": "High plateau region suitable for tea cultivation"
+    "altitude": "Gardens in one study at about 1,200 and 1,600 metres",
+    "description": "A southern highland province growing green tea and Taiwanese style oolong."
   },
   {
     "id": "lao-man-e",
@@ -499,8 +495,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Mae Salong, Chiang Rai",
     "country": "Thailand",
     "province": "Chiang Rai",
-    "altitude": "800-1300m",
-    "climate": "Chinese-settled area with traditional tea cultivation"
+    "altitude": "About 1,200 to 1,400 metres",
+    "description": "A Yunnanese Chinese hill village in Chiang Rai known for oolong in the Taiwanese manner."
   },
   {
     "id": "mahei",
@@ -555,16 +551,14 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Miaoli County",
     "country": "Taiwan",
     "province": "Miaoli",
-    "altitude": "300-1000m",
-    "climate": "Central Taiwan hills suitable for various tea types"
+    "description": "A foothill county south of Hsinchu, one of the two home counties of Oriental Beauty."
   },
   {
     "id": "mie-prefecture",
     "name": "Mie Prefecture",
     "country": "Japan",
     "province": "Mie",
-    "altitude": "100-500m",
-    "climate": "Central Japan with mountain regions for quality tea"
+    "description": "Third in Japan for tea ground, home of Ise tea and one of the main sources of kabusecha."
   },
   {
     "id": "mingjian-township-nantou",
@@ -579,16 +573,17 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Miyazaki Prefecture",
     "country": "Japan",
     "province": "Miyazaki",
-    "altitude": "100-600m",
-    "climate": "Warm southern climate suitable for early harvest cultivars"
+    "climate": "Mild near the sea, mountainous inland.",
+    "description": "A southern Kyushu prefecture that grows steamed green tea and keeps up pan-fired kamairicha."
   },
   {
     "id": "moc-chau-son-la",
     "name": "Moc Chau, Son La",
     "country": "Vietnam",
     "province": "Son La",
-    "altitude": "1000-1400m",
-    "climate": "High plateau area known for tea and dairy"
+    "altitude": "A little over 1,050 metres on average",
+    "climate": "A mean of about 19 degrees, between subtropical and temperate.",
+    "description": "A cool plateau of Son La in northwestern Vietnam known for green tea hills."
   },
   {
     "id": "muzha",
@@ -619,8 +614,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Nangang District, Taipei",
     "country": "Taiwan",
     "province": "Taipei",
-    "altitude": "100-300m",
-    "climate": "Urban area with traditional tea cultivation"
+    "altitude": "Hills of a few hundred metres",
+    "description": "A Taipei district whose southern hills are the early home of Taiwan Baozhong."
   },
   {
     "id": "nannuo-mountain",
@@ -643,8 +638,9 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Nara Prefecture",
     "country": "Japan",
     "province": "Nara",
-    "altitude": "200-800m",
-    "climate": "Historic region with traditional tea cultivation"
+    "altitude": "about 300 to 500 m around Tsukigase",
+    "climate": "Cool hills with long, hard winters and a late first harvest.",
+    "description": "An inland prefecture south of Kyoto whose tea is called Yamato tea."
   },
   {
     "id": "new-taipei-city",
@@ -659,8 +655,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Nishio City, Aichi",
     "country": "Japan",
     "province": "Aichi",
-    "altitude": "50-200m",
-    "climate": "Major Matcha production center with ideal climate"
+    "climate": "Mild, sheltered by two peninsulas.",
+    "description": "A coastal city in Aichi known for matcha."
   },
   {
     "id": "northern-vietnam-highlands",
@@ -692,8 +688,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Pinghe County, Fujian",
     "country": "China",
     "province": "Fujian",
-    "altitude": "400-800m",
-    "climate": "Mountain region growing various oolong cultivars"
+    "description": "A hill county of southwestern Zhangzhou, home of Bai Ya Qi Lan oolong."
   },
   {
     "id": "pinglin-district-new-taipei",
@@ -709,8 +704,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Pu'er City, Yunnan",
     "country": "China",
     "province": "Yunnan",
-    "altitude": "800-1800m",
-    "climate": "Central Yunnan tea region, namesake of Pu-erh tea"
+    "description": "A large mountain prefecture of southern Yunnan, called Simao until 2007."
   },
   {
     "id": "qimen-county-anhui",
@@ -725,8 +719,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Saitama Prefecture",
     "country": "Japan",
     "province": "Saitama",
-    "altitude": "100-400m",
-    "climate": "Temperate region near Tokyo with tea cultivation"
+    "climate": "Cool for tea, with frost in winter.",
+    "description": "Home of Sayama tea, grown on volcanic loam northwest of Tokyo."
   },
   {
     "id": "shan-lin-xi-nantou",
@@ -741,16 +735,15 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Shifeng Mountain, Hangzhou",
     "country": "China",
     "province": "Zhejiang",
-    "altitude": "150-300m",
-    "climate": "Core West Lake scenic area, optimal terroir for premium Long Jing"
+    "description": "Lion Peak, the hill above the old Dragon Well in the West Lake tea ground."
   },
   {
     "id": "shizuoka",
     "name": "Shizuoka",
     "country": "Japan",
     "province": "Shizuoka",
-    "altitude": "100-800m",
-    "climate": "Mount Fuji region, largest tea producing area in Japan"
+    "climate": "About 16 degrees over the year, with regular frost.",
+    "description": "The prefecture with the most tea ground in Japan, home of Yabukita and of much deep-steamed sencha."
   },
   {
     "id": "son-la-province",
@@ -773,8 +766,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Taiping County, Anhui",
     "country": "China",
     "province": "Anhui",
-    "altitude": "400-900m",
-    "climate": "Historic mountain region known for Monkey Picked tea"
+    "description": "The old county north of the Huangshan peaks, now Huangshan District, home of Taiping Houkui."
   },
   {
     "id": "taiwan",
@@ -803,8 +795,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Uji",
     "country": "Japan",
     "province": "Kyoto",
-    "altitude": "50-300m",
-    "climate": "Famous for high-grade Matcha and Gyokuro production"
+    "climate": "Inland hills with colder winters and hotter summers than the coast, and dew and mist.",
+    "description": "The city south of Kyoto where shaded tea took shape and whose name covers tea finished in Kyoto Prefecture."
   },
   {
     "id": "uji-city-kyoto",
@@ -819,8 +811,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Valle del Cauca",
     "country": "Colombia",
     "province": "Valle del Cauca",
-    "altitude": "1200-1800m",
-    "climate": "High altitude valley suitable for tea cultivation"
+    "altitude": "About 1,900 metres at Chicoral",
+    "description": "A western Colombian department with tea in the cloud forest hills of Bitaco."
   },
   {
     "id": "wangong-and-bohetang",
@@ -842,8 +834,7 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Wazuka Town, Kyoto",
     "country": "Japan",
     "province": "Kyoto",
-    "altitude": "200-500m",
-    "climate": "Mountain area known for traditional tea cultivation"
+    "description": "A small hill town in southeastern Kyoto that grows a large part of Uji tea, sencha above all."
   },
   {
     "id": "west-lake-hangzhou",
@@ -913,8 +904,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Xishuangbanna Prefecture",
     "country": "China",
     "province": "Yunnan",
-    "altitude": "500-1800m",
-    "climate": "Tropical region with ancient tea gardens and diverse terroir"
+    "climate": "Tropical edge, dry from November to April and wet from May to October.",
+    "description": "The Dai prefecture on the Lancang river that includes the old Six Mountains and the Menghai hills."
   },
   {
     "id": "ya-an",
@@ -937,8 +928,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Yilan County",
     "country": "Taiwan",
     "province": "Yilan",
-    "altitude": "100-800m",
-    "climate": "Northeast Taiwan with humid climate"
+    "climate": "Very wet, above all under the winter northeast monsoon.",
+    "description": "A rainy northeastern county with tea on the hills around the Lanyang plain."
   },
   {
     "id": "yiwu-mountain-yunnan",
@@ -984,8 +975,9 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Zhao'an County, Fujian",
     "country": "China",
     "province": "Fujian",
-    "altitude": "300-700m",
-    "climate": "Southern Fujian region with suitable climate for Shui Xian"
+    "altitude": "Highest point 1,152 metres",
+    "climate": "Warm, averaging about 21 degrees, with around 1,450 millimetres of rain a year.",
+    "description": "The southernmost county of Fujian, home of the Ba Xian oolong bush."
   },
   {
     "id": "zhenghe-county-fujian",
@@ -1008,7 +1000,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "name": "Zhudong",
     "country": "Taiwan",
     "province": "Hsinchu",
-    "description": "Township in central Hsinchu County, east of Hsinchu city, at the edge of the northwestern Taiwan hills; named by a few sources among the county's Oriental Beauty areas."
+    "altitude": "Mostly under 300 metres",
+    "description": "A low hill township of Hsinchu on the Touqian River, one of the Oriental Beauty townships."
   },
   {
     "id": "zhushan-township-nantou",

@@ -5,6 +5,125 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "anji-county-zhejiang:where-it-is",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "where-it-is",
+    "label": "A bamboo county in northern Zhejiang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西苕溪",
+        "pinyin": "Xi Tiao Xi",
+        "gloss": "West Tiao stream"
+      }
+    ],
+    "rev": 1,
+    "scope": "The county, its position and its bamboo.",
+    "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+    "sourceIds": [
+      "wiki-anji-county-en",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The county, its position and its bamboo.",
+        "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both county articles opened",
+        "evidenceIds": [
+          "EVIDENCE-5E03442C03E7638D7C3F45AA",
+          "EVIDENCE-EE3700DFAE73DDBDC723E66F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anxi:history",
+    "pageId": "anxi",
+    "sectionKey": "history",
+    "label": "A tea county with a long trading past",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
+    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
+        "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anxi:inner-outer",
+    "pageId": "anxi",
+    "sectionKey": "inner-outer",
+    "label": "Inner and outer Anxi",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内安溪",
+        "pinyin": "nèi Ānxī",
+        "gloss": "inner Anxi, the high mountain areas"
+      },
+      {
+        "original": "外安溪",
+        "pinyin": "wài Ānxī",
+        "gloss": "outer Anxi, the lower land"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
+    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
+        "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anxi:known-for",
     "pageId": "anxi",
     "sectionKey": "known-for",
@@ -197,6 +316,264 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "asahi:definition",
+    "pageId": "asahi",
+    "sectionKey": "definition",
+    "label": "What Asahi is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asahi"
+    },
+    "terms": [
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin and use of the cultivar",
+    "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "wikipedia-gyokuro"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin and use of the cultivar",
+        "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parentage study opened; private selection from Kyoto landrace and tencha use quoted",
+        "evidenceIds": [
+          "EVIDENCE-AD9EDE2549AE635883D92C6E",
+          "EVIDENCE-B4A988C3FF574F5687B318F7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "asahi:parentage-why",
+    "pageId": "asahi",
+    "sectionKey": "parentage-why",
+    "label": "What DNA showed about its child",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asahi"
+    },
+    "terms": [
+      {
+        "original": "展茗",
+        "pinyin": "Tenmyo",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Asahi as the likely father of Tenmyo",
+    "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Asahi as the likely father of Tenmyo",
+        "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Tenmyo result, 41 markers and side by side planting all in its text",
+        "evidenceIds": [
+          "EVIDENCE-D6D7DF29B787DC9F1021A283"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "asahi:relatives",
+    "pageId": "asahi",
+    "sectionKey": "relatives",
+    "label": "Its Uji generation",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asahi"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kyoto landrace selections and the lookalike name",
+    "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kyoto landrace selections and the lookalike name",
+        "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Group named in the study text; Asatsuyu use agrees with Global Tea Hut",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "asatsuyu:definition",
+    "pageId": "asatsuyu",
+    "sectionKey": "definition",
+    "label": "What Asatsuyu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asatsuyu"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      },
+      {
+        "original": "天然玉露",
+        "pinyin": "tennen gyokuro",
+        "gloss": "natural gyokuro"
+      },
+      {
+        "original": "深蒸し",
+        "pinyin": "fukamushi",
+        "gloss": "deep steamed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name, use and weakness",
+    "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, name, use and weakness",
+        "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut May 2016 read in full gives 1953, natural gyokuro, frost; Uji origin from the study table",
+        "evidenceIds": [
+          "EVIDENCE-4C45F81C92130C75624DD6C6",
+          "EVIDENCE-41696D0704FBB9B8BF882864"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "asatsuyu:offspring-why",
+    "pageId": "asatsuyu",
+    "sectionKey": "offspring-why",
+    "label": "A parent of the southern cultivars",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asatsuyu"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Asatsuyu",
+    "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Asatsuyu",
+        "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Review quotes opened: 6.0 plus 4.4 percent; Tsuyuhikari cross also in Shizuoka prefecture papers",
+        "evidenceIds": [
+          "EVIDENCE-F3F64F09456821987A88B6C2",
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-23B8FE23A282226533821B67",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -594,371 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in three places",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:parentage-why",
-    "pageId": "ba-xian",
-    "sectionKey": "parentage-why",
-    "label": "What the mother line shows",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "雷扣柴",
-        "pinyin": "lei kou chai",
-        "gloss": "a Dancong strain"
-      },
-      {
-        "original": "陀富后",
-        "pinyin": "tuo fu hou",
-        "gloss": "a Dancong strain"
-      },
-      {
-        "original": "大乌叶",
-        "pinyin": "da wu ye",
-        "gloss": "large black leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chloroplast results for the sampled plants only",
-    "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chloroplast results for the sampled plants only",
-        "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pairings matched in the study; tradition stated once as tradition",
-        "evidenceIds": [
-          "EVIDENCE-AFBDAA460D99D39CBB7248B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:plant",
-    "pageId": "ba-xian",
-    "sectionKey": "plant",
-    "label": "One name, many bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Propagation of Ba Xian and other named Dancong",
-    "text": "Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Propagation of Ba Xian and other named Dancong",
-        "text": "Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Grafting and old later generations read in GTH",
-        "evidenceIds": [
-          "EVIDENCE-F7912EECC615881C18218D1B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:relatives",
-    "pageId": "ba-xian",
-    "sectionKey": "relatives",
-    "label": "The other Ba Xian",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙茶",
-        "pinyin": "ba xian cha",
-        "gloss": "Baxian tea of Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian Baxian tea beside the Phoenix strain",
-    "text": "A second oolong bush shares the name. Fujian, the province next door, has its own Ba Xian: Pinghe county there is known for Baxian tea alongside Huangdan and Qilan, and a study of eighteen oolong cultivars from Fujian counts Baxian among the early budding ones. The word Dancong, or Phoenix Mountain on the label, points to the Guangdong strain.",
-    "sourceIds": [
-      "oolong-multispectral-2023",
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian Baxian tea beside the Phoenix strain",
-        "text": "A second oolong bush shares the name. Fujian, the province next door, has its own Ba Xian: Pinghe county there is known for Baxian tea alongside Huangdan and Qilan, and a study of eighteen oolong cultivars from Fujian counts Baxian among the early budding ones. The word Dancong, or Phoenix Mountain on the label, points to the Guangdong strain.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Added: a separate Fujian Baxian, read in two sources",
-        "evidenceIds": [
-          "EVIDENCE-14967F38B9853CDB813A3F86",
-          "EVIDENCE-8C8E9CCC21D032D83353B866"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:definition",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "definition",
-    "label": "A bud and nothing else",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫银针",
-        "pinyin": "bai hao yin zhen",
-        "gloss": "white down silver needle"
-      },
-      {
-        "original": "大白",
-        "pinyin": "da bai",
-        "gloss": "large white, the bush family"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name, the pick, the bushes and the lookalikes",
-    "text": "Silver Needle is white tea made only from the unopened leaf bud. The Chinese name, bai hao yin zhen, means white down silver needle, and it describes a straight, pointed bud under a coat of pale hairs. The classic bud comes from the large white bushes of Fujian, the Da Bai family, chiefly in Fuding and Zhenghe, though Yunnan and other places now pick white tea the same way. A downy, needle shaped bud is not enough on its own: most lookalikes are green teas, and Junshan Yinzhen, which shares the words silver needle, is a yellow tea.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name, the pick, the bushes and the lookalikes",
-        "text": "Silver Needle is white tea made only from the unopened leaf bud. The Chinese name, bai hao yin zhen, means white down silver needle, and it describes a straight, pointed bud under a coat of pale hairs. The classic bud comes from the large white bushes of Fujian, the Da Bai family, chiefly in Fuding and Zhenghe, though Yunnan and other places now pick white tea the same way. A downy, needle shaped bud is not enough on its own: most lookalikes are green teas, and Junshan Yinzhen, which shares the words silver needle, is a yellow tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia opened; four places agree on buds only and Da Bai; Yunnan and Junshan match live pages",
-        "evidenceIds": [
-          "EVIDENCE-0754C8F484D3AA5748A3F4E2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:history",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "history",
-    "label": "Older than its big buds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "seed grown local bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin date as tradition and the change of bush",
-    "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin date as tradition and the change of bush",
-        "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1796 told as tradition only; bush change agrees with live fujian-white and zhenghe pages; 1891 export dropped, live page says around 1890",
-        "evidenceIds": [
-          "EVIDENCE-B1236B237D494C9D97A78D15"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:notice",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In Silver Needle people often notice a pale yellow liquor with fine white hairs catching the light, a slightly silky feel, a smell of fresh cut hay, and a sweet, delicate, faintly green taste.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the kind",
-        "text": "In Silver Needle people often notice a pale yellow liquor with fine white hairs catching the light, a slightly silky feel, a smell of fresh cut hay, and a sweet, delicate, faintly green taste.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each note is in the opened entry; matches live white page",
-        "evidenceIds": [
-          "EVIDENCE-4107EADDB82FB04F522D5AC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:picking",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "picking",
-    "label": "A short window",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Plucking time, weather and withering",
-    "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plucking time, weather and withering",
-        "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every step stated in the opened entry, which cites two Chinese tea reference books",
-        "evidenceIds": [
-          "EVIDENCE-FDE1CF10B352396098C1CF36"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:quiet-cup-why",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "quiet-cup-why",
-    "label": "Why a rich bud gives a quiet cup",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf chemistry by grade in one study, infusion yield in another; the last two sentences are interpretation",
-    "text": "A bud is the richest part of the shoot. When researchers in 2026 made white tea from four Fujian bushes at three pickings, the single buds had the most amino acids and catechins, and tasters found them the sweetest and most savoury. The liquor tells another story. A 2018 study compared Fuding Silver Needle, White Peony and Shou Mei by what reached the water, and the two leafier teas gave up more of the main compounds than the needle did. Its authors suggest harvest time, processing or leaf shape as the cause and do not separate them. A closed, unbroken bud under a coat of hair is a harder thing for water to enter than an open leaf, which may be part of the answer. So the softness of a needle need not mean there is little in it.",
-    "sourceIds": [
-      "fuding-white-infusions-2018",
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf chemistry by grade in one study, infusion yield in another; the last two sentences are interpretation",
-        "text": "A bud is the richest part of the shoot. When researchers in 2026 made white tea from four Fujian bushes at three pickings, the single buds had the most amino acids and catechins, and tasters found them the sweetest and most savoury. The liquor tells another story. A 2018 study compared Fuding Silver Needle, White Peony and Shou Mei by what reached the water, and the two leafier teas gave up more of the main compounds than the needle did. Its authors suggest harvest time, processing or leaf shape as the cause and do not separate them. A closed, unbroken bud under a coat of hair is a harder thing for water to enter than an open leaf, which may be part of the answer. So the softness of a needle need not mean there is little in it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened: 2026 full text sections 2.1 and 3.1, 2018 abstract; inference marked as such",
-        "evidenceIds": [
-          "EVIDENCE-84F5A2467EA903A8D483E629",
-          "EVIDENCE-F15396A5A216BF6BC8380E74"
-        ]
       }
     ],
     "pageVisibility": "public"

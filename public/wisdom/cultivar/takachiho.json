@@ -1,28 +1,22 @@
 {
   "id": "takachiho",
   "name": "Takachiho",
-  "chineseName": "高千穂",
+  "chineseName": "たかちほ",
   "altNames": [],
   "originCountry": "Japan",
-  "originRegion": "Miyazaki",
-  "developedYear": 1953,
-  "parentage": "Selected from local native seedlings in Miyazaki.",
-  "description": "A Miyazaki plant named after the town of Takachiho and registered in 1953. It was chosen from local seedlings for kamairicha, Japan's pan fired green tea. It is a parent of Unkai, a later plant bred for the same kind of tea.",
+  "originRegion": "Miyazaki Prefecture",
+  "developedYear": null,
+  "parentage": "Selected from local seed-grown tea in Miyazaki; parents unknown",
+  "description": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Miyazaki"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Kamairicha (Pan-Fired Green Tea)": {
-      "Kamairicha": "The pan fired green tea it was chosen for."
-    }
+    "Kamairicha (Pan-Fired Green Tea)": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

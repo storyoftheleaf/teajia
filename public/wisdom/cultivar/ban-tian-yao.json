@@ -3,30 +3,25 @@
   "name": "Ban Tian Yao",
   "chineseName": "半天腰",
   "altNames": [
-    "Half-way to Heaven",
+    "Half-way to the Sky",
     "半天妖",
-    "半天夭"
+    "半天夭",
+    "Half-way to Heaven"
   ],
   "originCountry": "China",
-  "originRegion": "Wuyi Mountains (Fujian)",
+  "originRegion": "Wuyi Mountains, Fujian",
   "developedYear": null,
   "parentage": null,
-  "description": "'Half-way to the Sky'. One of the old named bushes of the Wuyi Mountains, traced to a high cliff on Sanhua Peak. Legend has a bird dropping the seed there. The name is written several ways, all of them sounding alike.",
+  "description": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Fujian Province (Wuyi Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Wuyi Rock Oolong (Yancha)": {
-      "Ban Tian Yao Yancha": "A Wuyi rock oolong."
-    }
+    "Wuyi Rock Oolong (Yancha)": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

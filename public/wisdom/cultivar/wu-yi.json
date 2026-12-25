@@ -3,13 +3,13 @@
   "name": "Wu Yi",
   "chineseName": "武夷",
   "altNames": [
-    "Wuyi Oolong"
+    "Wuyi (Taiwan bush)"
   ],
   "originCountry": "Taiwan",
-  "originRegion": null,
+  "originRegion": "Northern Taiwan; introduced from China",
   "developedYear": null,
-  "parentage": "Introduced from China.",
-  "description": "'Wuyi'. An oolong plant that came to Taiwan from China and carries the name of the Wuyi Mountains. A DNA study of Taiwan's tea plants lists it apart from Shui Xian and found it close to Qing Xin. It is used for oolong and Baozhong.",
+  "parentage": null,
+  "description": "In Taiwan, Wu Yi can mean a particular tea plant: an oolong bush brought from China that carries the name of the mountains in northern Fujian. It belongs to the Chinese small leaf type and is listed for Baozhong and oolong. The name on its own is no sign that a tea came from the Wuyi Mountains, and the bush is not the same thing as Wuyi rock oolong.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -18,9 +18,7 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Oolong Tea": {
-      "Taiwan oolong": "Listed for oolong and Baozhong."
-    }
+    "Oolong Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

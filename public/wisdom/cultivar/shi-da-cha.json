@@ -3,28 +3,23 @@
   "name": "Shi Da Cha",
   "chineseName": "柿大茶",
   "altNames": [
+    "Shidacha",
     "Persimmon Big Tea"
   ],
   "originCountry": "China",
-  "originRegion": "Taiping, Anhui",
+  "originRegion": "Taiping (Huangshan District), Anhui",
   "developedYear": null,
-  "parentage": "The local seed grown population of Taiping.",
-  "description": "'Persimmon Big Tea'. The large leaved local bushes of the old Taiping county in Anhui. They are a seed grown population with several strains, not one single plant. Their thick, sturdy shoots are the main material for Tai Ping Hou Kui, a green tea pressed long and flat.",
+  "parentage": null,
+  "description": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Anhui Province (Huangshan City - former Taiping County area)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Tai Ping Hou Kui": "A green tea of long shoots pressed flat."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

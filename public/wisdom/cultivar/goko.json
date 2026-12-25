@@ -2,12 +2,14 @@
   "id": "goko",
   "name": "Goko",
   "chineseName": "ごこう",
-  "altNames": [],
+  "altNames": [
+    "Gokou"
+  ],
   "originCountry": "Japan",
-  "originRegion": "Kyoto (Uji)",
+  "originRegion": "Uji, Kyoto Prefecture",
   "developedYear": 1954,
-  "parentage": "Selected from Uji native seedlings by the Kyoto prefectural tea institute.",
-  "description": "An Uji plant chosen from local seedlings by the Kyoto prefectural tea institute, which dates it to 1954. It is grown in shade, above all for gyokuro, and also for the leaf that becomes matcha.",
+  "parentage": "Selected from Uji seed-grown tea; parents unknown",
+  "description": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
   "plantType": null,
   "environment": null,
   "processing": null,

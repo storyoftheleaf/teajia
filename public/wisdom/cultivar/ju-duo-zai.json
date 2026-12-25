@@ -3,28 +3,22 @@
   "name": "Ju Duo Zai",
   "chineseName": "锯朵仔",
   "altNames": [
-    "Saw-leaf Dan Cong"
+    "Saw Leaf Dancong"
   ],
   "originCountry": "China",
-  "originRegion": "Phoenix Mountains (Guangdong)",
+  "originRegion": "Phoenix Mountains, Guangdong",
   "developedYear": null,
   "parentage": null,
-  "description": "'Saw-leaf'. A Phoenix Mountain plant grown for Dan Cong oolong, named for the small, deep teeth along the edge of its leaf, like a little saw. In the Chaozhou naming standard it is paired with the almond fragrance type.",
+  "description": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Ju Duo Zai Dan Cong": "A Phoenix Mountain oolong."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

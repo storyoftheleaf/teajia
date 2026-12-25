@@ -3,8 +3,9 @@
   "name": "Kagoshima Prefecture",
   "country": "Japan",
   "province": "Kagoshima",
-  "altitude": "100-800m",
-  "climate": "Southernmost major tea region with volcanic soil",
+  "altitude": null,
+  "climate": "About 18 degrees over the year, with a long growing season and first picking from mid April.",
+  "description": "The warm, volcanic southern end of Kyushu, first in Japan for weight of tea made since 2024.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

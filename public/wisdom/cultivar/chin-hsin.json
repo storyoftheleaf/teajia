@@ -3,14 +3,16 @@
   "name": "Qin Yu",
   "chineseName": "沁玉",
   "altNames": [
+    "TTES 22",
+    "Tai Cha 22",
     "TTES No. 22",
     "TRES #22"
   ],
   "originCountry": "Taiwan",
-  "originRegion": null,
+  "originRegion": "Taiwan",
   "developedYear": 2014,
   "parentage": "Jin Xuan x Qing Xin",
-  "description": "Number 22 from Taiwan's tea research station, released in 2014 after about 20 years of selection. Its parents are two of the island's main oolong plants, Jin Xuan on the mother's side and Qing Xin on the father's. It is grown for oolong.",
+  "description": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -19,9 +21,7 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Oolong Tea": {
-      "Taiwan oolong": "Grown for oolong."
-    }
+    "Oolong Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

@@ -3,8 +3,9 @@
   "name": "Wazuka Town, Kyoto",
   "country": "Japan",
   "province": "Kyoto",
-  "altitude": "200-500m",
-  "climate": "Mountain area known for traditional tea cultivation",
+  "altitude": null,
+  "climate": null,
+  "description": "A small hill town in southeastern Kyoto that grows a large part of Uji tea, sencha above all.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

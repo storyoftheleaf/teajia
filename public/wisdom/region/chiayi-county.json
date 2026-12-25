@@ -3,8 +3,9 @@
   "name": "Chiayi County",
   "country": "Taiwan",
   "province": "Chiayi",
-  "altitude": "200-2000m",
-  "climate": "Includes Alishan mountain area for high-altitude teas",
+  "altitude": "Mostly about 1,000 to 1,400 metres for the high mountain gardens",
+  "climate": null,
+  "description": "A southwestern county whose eastern hill townships grow Alishan and Meishan oolong.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

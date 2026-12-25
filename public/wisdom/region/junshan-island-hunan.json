@@ -3,8 +3,9 @@
   "name": "Junshan Island, Hunan",
   "country": "China",
   "province": "Hunan",
-  "altitude": "50-100m",
-  "climate": "Lake island with unique microclimate for yellow tea",
+  "altitude": null,
+  "climate": null,
+  "description": "A lake island under 1 square kilometre at Yueyang, home of Junshan Yinzhen yellow tea.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

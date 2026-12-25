@@ -2,27 +2,23 @@
   "id": "koshun",
   "name": "Koshun",
   "chineseName": "香駿",
-  "altNames": [],
+  "altNames": [
+    "Koushun"
+  ],
   "originCountry": "Japan",
-  "originRegion": "Shizuoka",
+  "originRegion": "Shizuoka Prefecture",
   "developedYear": 2000,
   "parentage": "Kurasawa x Kanayamidori",
-  "description": "A Shizuoka green tea plant registered in 2000, a cross of Kurasawa and Kanayamidori. It was bred for sencha and is known for its aroma, which is fresh, cool and floral. It is picked at about the same time as Yabukita.",
+  "description": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "japan": [
-      "Shizuoka"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Green Tea": {
-      "Sencha": "A green tea known for its aroma."
-    }
+    "Green Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

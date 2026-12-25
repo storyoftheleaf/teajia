@@ -3,8 +3,9 @@
   "name": "Fu'an City, Fujian",
   "country": "China",
   "province": "Fujian",
-  "altitude": "300-700m",
-  "climate": "Mountain region supporting Da Bai cultivation",
+  "altitude": "Highest point 1,449 metres",
+  "climate": null,
+  "description": "A river valley city of Ningde, home of Tanyang Gongfu red tea.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

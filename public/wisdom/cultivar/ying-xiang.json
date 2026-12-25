@@ -4,14 +4,16 @@
   "chineseName": "迎香",
   "altNames": [
     "Welcome Fragrance",
+    "TTES 20",
+    "Tai Cha 20",
     "TTES No. 20",
     "TRES #20"
   ],
   "originCountry": "Taiwan",
-  "originRegion": null,
+  "originRegion": "Taiwan",
   "developedYear": 2004,
   "parentage": "TRES-2022 x Qing Xin",
-  "description": "'Welcome Fragrance'. Number 20 from Taiwan's tea research station, released in 2004 for oolong and Baozhong. Qing Xin is its father. Its mother is a breeding line, number 2022, that goes back to Da Yeh Oolong.",
+  "description": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
   "plantType": null,
   "environment": null,
   "processing": null,
@@ -20,9 +22,7 @@
   "versatility": null,
   "distribution": null,
   "expressions": {
-    "Oolong Tea": {
-      "Ying Xiang Oolong": "Bred for oolong and Baozhong."
-    }
+    "Oolong Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

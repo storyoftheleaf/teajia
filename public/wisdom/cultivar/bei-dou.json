@@ -3,29 +3,24 @@
   "name": "Bei Dou",
   "chineseName": "北斗",
   "altNames": [
+    "Bei Dou Yi Hao",
     "Northern Dipper",
     "Bei Dou Yi Hao (Bei Dou No. 1)"
   ],
   "originCountry": "China",
-  "originRegion": "Wuyi Mountains (Fujian)",
+  "originRegion": "Wuyi Mountains, Fujian",
   "developedYear": null,
   "parentage": null,
-  "description": "'Northern Dipper'. A Wuyi plant grown for rock oolong. It has long been linked with Da Hong Pao, and the two were often spoken of together. A genetic comparison reported in 2009 found them to be different plants.",
+  "description": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. Global Tea Hut describes them as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, and counts Bei Dou the nearest an ordinary drinker comes to them.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Fujian Province (Wuyi Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Wuyi Rock Oolong (Yancha)": {
-      "Bei Dou Yancha": "A Wuyi rock oolong."
-    }
+    "Wuyi Rock Oolong (Yancha)": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",
