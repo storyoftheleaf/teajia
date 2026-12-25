@@ -5,7 +5,6 @@ import { Button } from '../shared/Button';
 import { PhotographCrop, PhotographShapeChoice, PhotographThumb, PhotographZoom, type ZoomPhotograph } from '../shared/Photographs';
 import { PHOTO_QUIET } from '../shared/photoWords';
 import type { FamilyPhotographFrame, FamilyPhotographShape } from '../../lib/familyContract';
-import { SoldOutLine } from '../people/PersonTastings';
 import { personPath, type TeaRowPhotograph } from './useTeaFamily';
 
 // What sits under the tea's plaque: one quiet row of photographs, the way the

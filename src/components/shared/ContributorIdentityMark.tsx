@@ -33,5 +33,3 @@ export const ContributorIdentityMark: React.FC<ContributorIdentityMarkProps> = (
     </div>
   );
 };
-
-export default ContributorIdentityMark;

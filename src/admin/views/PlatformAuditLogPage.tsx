@@ -300,5 +300,3 @@ export const PlatformAuditLogPage: React.FC = () => {
     </div>
   );
 };
-
-export default PlatformAuditLogPage;

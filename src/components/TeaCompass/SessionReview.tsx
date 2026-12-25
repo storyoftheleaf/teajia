@@ -206,5 +206,3 @@ export const SessionReview: React.FC<SessionReviewProps> = ({ entries, onClose }
     document.body
   );
 };
-
-export default SessionReview;

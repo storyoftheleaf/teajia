@@ -46,7 +46,6 @@ function markReload(now: number) {
   sessionStorage.setItem(RELOAD_KEY, `${now}:${thisBuild()}`);
 }
 
-let lastCheck = 0;
 let reloading = false;
 
 // Recovery must still show its reload action if the version endpoint
@@ -59,29 +58,6 @@ async function readBuild(now: number): Promise<{ buildId?: string }> {
     return res.ok ? await res.json() : {};
   } finally {
     clearTimeout(timer);
-  }
-}
-
-async function check() {
-  if (reloading || !navigator.onLine) return;
-  const now = Date.now();
-  if (now - lastCheck < 60_000) return; // at most once a minute
-  lastCheck = now;
-  try {
-    const data = await readBuild(now);
-    const current = thisBuild();
-    if (current && data.buildId && data.buildId !== current) {
-      // Already reloaded for a version mismatch a moment ago and still stale?
-      // Stop, don't loop; the shipped chunk-error recovery + next real visit
-      // will converge.
-      if (reloadedFromThisBuildJustNow(now, data.buildId)) return;
-      markReload(now);
-      reloading = true;
-      await clearStaleAppCaches();
-      window.location.reload();
-    }
-  } catch {
-    // offline or blocked, ignore and try again next trigger
   }
 }
 
@@ -119,13 +95,4 @@ export async function reloadIntoNewerBuild(): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/** Start the self-heal: check on load, when the tab regains focus, and hourly. */
-export function startVersionCheck() {
-  check();
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') check();
-  });
-  window.setInterval(check, 60 * 60 * 1000);
 }

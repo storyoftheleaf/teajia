@@ -10,7 +10,6 @@ import {
   TeaEvent,
   EventAttendee,
   TeaMenuItem,
-  TastingNote,
 } from '../types/events';
 
 // --- Snake-to-camelCase mapping helpers ---
@@ -199,16 +198,6 @@ export const useGuestManagement = (token: string) => {
 
 // --- Mutation hooks ---
 
-/** Toggle +1 guest. */
-export function useUpdatePlusOne(token: string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ plusOne, plusOneName }: { plusOne: boolean; plusOneName?: string }) =>
-      api.rsvp.update(token, { plus_one: plusOne ? 1 : 0, plus_one_name: plusOneName }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['guest-management', token] }),
-  });
-}
-
 /** Cancel RSVP with optional cancellation note. */
 export function useCancelRSVP(token: string) {
   const queryClient = useQueryClient();
@@ -305,63 +294,4 @@ export function useUpdateGuestListVisibility(token: string) {
   });
 }
 
-/** Submit tasting notes after session. */
-export function useSubmitTastingNotes(token: string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (notes: Array<{ teaMenuId?: string; rating?: number; impression?: string; isFavorite: boolean }>) =>
-      api.rsvp.submitTastingNotes(token, notes.map(n => ({
-        tea_menu_id: n.teaMenuId,
-        rating: n.rating,
-        impression: n.impression,
-        is_favorite: n.isFavorite,
-      }))),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['guest-management', token] });
-    },
-  });
-}
-
 // --- Named polling hooks (explicit interval overrides) ---
-
-/**
- * Poll event availability at a configurable interval.
- * Alias of useEventAvailability with an explicit interval parameter.
- */
-export const useAvailabilityPolling = (slug: string, interval = 30_000) => {
-  return useQuery({
-    queryKey: ['event-availability', slug],
-    queryFn: async () => {
-      const data = await api.events.getAvailability(slug);
-      return {
-        totalCapacity: Number(data.total_capacity),
-        confirmedCount: Number(data.confirmed_count),
-        seatsRemaining: Number(data.seats_remaining),
-        isFull: !!data.is_full,
-      } as EventAvailability;
-    },
-    enabled: !!slug,
-    refetchInterval: interval,
-    staleTime: Math.min(interval / 3, 10_000),
-  });
-};
-
-/**
- * Poll the attendee's RSVP status at a configurable interval.
- * Useful for detecting approval/denial/waitlist promotion in real time.
- */
-export const useRSVPStatusPolling = (token: string, interval = 15_000) => {
-  return useQuery({
-    queryKey: ['rsvp-status', token],
-    queryFn: async () => {
-      const data = await api.rsvp.get(token);
-      return {
-        status: (data.attendee?.status ?? data.status) as string,
-        attendee: data.attendee ? mapAttendee(data.attendee) : undefined,
-      };
-    },
-    enabled: !!token,
-    refetchInterval: interval,
-    staleTime: Math.min(interval / 3, 5_000),
-  });
-};

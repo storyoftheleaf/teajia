@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ invalidate: vi.fn().mockResolvedValue(undefined), editor: undefined as undefined | { onSave: (value: string) => Promise<void>; readOnly?: boolean; value: string } }));

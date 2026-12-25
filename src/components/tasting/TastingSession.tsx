@@ -10,7 +10,7 @@ import {
   X, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import type { TastingData, CustomerTasting, TastingRecord } from '../../types';
+import type { TastingData, TastingRecord } from '../../types';
 import { TastingNavigation } from './TastingNavigation';
 import { TastingFlow, ALL_SECTIONS, type SectionId } from './TastingFlow';
 import { useAppStore } from '../../lib/store';
@@ -19,7 +19,6 @@ import { TastingExcerptOffer } from './TastingExcerptOffer';
 import { persistTastingJournalEntry, syncTastingJournal } from '../../lib/tastingJournalSync';
 import { injectTastingNote } from '../shared/NoteThread';
 import { useNotesStore } from '../../lib/notesStore';
-import { syncNotes } from '../../lib/notesSync';
 import { api, hasToken } from '../../lib/api';
 import { resolveTermLabel, resolveTermIcon } from '../../data/tastingTaxonomy';
 import { CuratorNotesChoice } from './CuratorNotesChoice';

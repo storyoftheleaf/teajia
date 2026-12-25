@@ -15,9 +15,9 @@ import { Button } from '../../components/shared/Button';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import {
-  X as XIcon, ChevronLeft, ChevronRight, ChevronDown, QrCode, Star, Sparkles,
-  FlaskConical, RefreshCw, Pencil, Plus, Loader2, Check, Globe, Receipt, BookOpen,
-  Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square, Package, ArrowRight,
+  X as XIcon, ChevronLeft, ChevronRight, ChevronDown,
+  Pencil, Plus, Loader2, Check,
+  Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square, ArrowRight,
 } from 'lucide-react';
 import { refreshCommerceQueries } from '../../lib/refreshCommerce';
 import { SHOP_MARKUP_MULTIPLIER } from '../../lib/markup';
@@ -25,7 +25,7 @@ import { api } from '../../lib/api';
 import { SquareCropModal } from '../../components/shared/SquareCropModal';
 import { useAppStore } from '../store';
 import { selectHasBundle, selectIsOwnerTier } from '../../lib/store';
-import type { Product, ExchangeRate, Currency } from '../types';
+import type { Product, ExchangeRate } from '../types';
 import { calculatePricing } from '../utils';
 import { useCustomers } from '../hooks/useAdminData';
 import { useToast } from './Toast';
@@ -43,12 +43,11 @@ import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { addTeaToDraftOrder } from '../../components/curate/orderBuy';
-import { buildProductUpdatePayload, enteredNumber } from '../productUpdatePayload';
-import { shopRateInCurrency, shippingRateUsdFor } from '../../lib/shippingRate';
+import { buildProductUpdatePayload } from '../productUpdatePayload';
+import { shopRateInCurrency } from '../../lib/shippingRate';
 import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
 import { useShopFreightDefault, teaFallbackFreightUsd } from '../hooks/useAdminData';
 import { TeaFreight } from './inventory/stock/TeaFreight';
-import { getThemeColor } from '../themeUtils';
 import { INVENTORY_TEA_TYPES } from '../../wisdom';
 import { getTeaReadiness } from './inventory/domain';
 import { StockListingReview } from './inventory/StockListingReview';
@@ -57,10 +56,6 @@ import { StockOfferSource } from './inventory/StockPersonalOffer';
 import { shippingRatesHref } from './inventory/logisticsLinks';
 import {
   flattenTastingNotes,
-  resolveTermLabel,
-  LIQUOR_COLORS,
-  TASTING_CATEGORY_ORDER,
-  SECTION_ICONS,
 } from '../../data/tastingTaxonomy';
 
 // The Wisdom pages are heavy; the tea's Wisdom Base list loads them on its own.
@@ -445,48 +440,6 @@ export const CollapsibleSection = ({ title, description, defaultOpen = true, mob
 /* Field primitives for the Quick Entry block                          */
 /* ------------------------------------------------------------------ */
 
-/** Labeled cell in a multi-column quick-entry row. Caps label above input. */
-export const FieldCell = ({ label, labelAdornment, children }: {
-  label: string;
-  labelAdornment?: React.ReactNode;
-  children: React.ReactNode;
-}) => (
-  <label className="flex flex-col gap-1.5 min-w-0">
-    <span className="text-ui-11 text-admin-text-dim uppercase tracking-[0.08em] flex items-center gap-1 leading-none">
-      {label}
-      {labelAdornment}
-    </span>
-    <div className="flex items-center min-w-0">{children}</div>
-  </label>
-);
-
-/** Multi-column row of FieldCells. cols=2 -> 2-up; cols=3 -> 3-up. */
-export const FieldGrid = ({ cols, children }: { cols: 2 | 3; children: React.ReactNode }) => (
-  <div className={`mt-4 grid gap-x-3 gap-y-4 ${cols === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
-    {children}
-  </div>
-);
-
-/** Single full-width labeled row. */
-export const FieldRowFull = ({ label, labelAdornment, children }: {
-  label: string;
-  labelAdornment?: React.ReactNode;
-  children: React.ReactNode;
-}) => (
-  <div className="mt-4 flex flex-col gap-1.5">
-    <span className="text-ui-11 text-admin-text-dim uppercase tracking-[0.08em] flex items-center gap-1.5 leading-none">
-      {label}
-      {labelAdornment}
-    </span>
-    <div className="flex items-center min-w-0">{children}</div>
-  </div>
-);
-
-/** Hairline divider between logical sub-groups in Quick Entry. */
-export const FieldGroupDivider = () => (
-  <div className="mt-5 mb-1 border-t border-admin-border" />
-);
-
 /* ------------------------------------------------------------------ */
 /* Tasting notes editor, listed inside the Story & background section */
 /* ------------------------------------------------------------------ */
@@ -707,7 +660,7 @@ const TastingNotesEditor: React.FC<{
 // Slot 3 is the bag photo: the capture-time bag shot keeps its own slot so
 // product photo edits never displace it. Replaceable, but not removable.
 const SLOT_KEYS = ['main', '1', '2', 'bag'] as const;
-type SlotKey = typeof SLOT_KEYS[number];
+
 const BAG_SLOT = 3;
 
 export const ImageManager = ({ product, onUpdate }: {

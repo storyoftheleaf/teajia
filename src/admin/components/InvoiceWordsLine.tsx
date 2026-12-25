@@ -5,10 +5,9 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/shared/Button';
 import { fmtShopPrice } from '../../utils/formatNumber';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
+import { FIELD } from './OpenInvoiceSheet';
 import { readInvoiceWords } from './invoiceWords';
 import { amountWords, invoiceAmountTotal, invoiceStartAmount } from './invoiceLineAmounts';
-
-const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
 
 interface Props {
   teas: EligibleQuickInvoiceSuggestion[];

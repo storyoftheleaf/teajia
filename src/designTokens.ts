@@ -375,14 +375,6 @@ export const COLORS = {
   },
 } as const;
 
-/** Utility color aliases, not for component className use */
-export const UTIL_COLORS = {
-  'tea-green':    '#5A6E5A',
-  'tea-moss':     '#2A3430',
-  'tea-shadow':   'rgba(0,0,0,0.15)',
-} as const;
-
-
 // ─────────────────────────────────────────────────────────────
 // 3. TEA TYPE COLORS
 // ─────────────────────────────────────────────────────────────
@@ -610,15 +602,6 @@ export const TEXTURES = {
   /** Fabric / linen weave, warm thread pattern */
   fabricTexture: `repeating-linear-gradient(90deg, rgba(200,170,120,0.03) 0px, rgba(200,170,120,0.03) 1px, transparent 1px, transparent 4px), repeating-linear-gradient(0deg, rgba(200,170,120,0.03) 0px, rgba(200,170,120,0.03) 1px, transparent 1px, transparent 4px)`,
 } as const;
-
-/** How textures are applied in CSS */
-export const TEXTURE_USAGE = {
-  grainOverlay: { opacity: 0.06, position: 'fixed', zIndex: 1, pointerEvents: 'none' },
-  surfaceGrain: { blendMode: 'multiply' },
-  alcoveGrain:  { opacity: 0.05, backgroundSize: '120px' },
-  insetGrain:   { opacity: 0.08, backgroundSize: '120px' },
-} as const;
-
 
 // ─────────────────────────────────────────────────────────────
 // 7. SHADOWS
@@ -1098,40 +1081,6 @@ export const DESIGN_TOKENS = {
   iconSizes:       ICON_SIZES,
   zIndex:          Z_INDEX,
   backgroundImage: { 'paper-texture': TEXTURES.paperTexture },
-} as const;
-
-// Font Theme Presets for testing and customization
-export const FONT_THEMES = {
-  default: {
-    name: 'Default (Cormorant Garamond + Lora)',
-    display: FONT_STACKS.display,
-    serif: FONT_STACKS.body,
-    sans: FONT_STACKS.sans,
-    mono: FONT_STACKS.mono,
-  },
-  georgia: {
-    name: 'Georgia Classic',
-    display: ['Georgia', 'serif'],
-    serif: ['Georgia', 'serif'],
-    sans: ['Arial', 'sans-serif'],
-    mono: ['Courier New', 'monospace'],
-  },
-  modern: {
-    name: 'Modern (System)',
-    display: ['Georgia', 'serif'],
-    serif: ['Georgia', 'serif'],
-    sans: ['system-ui', 'sans-serif'],
-    mono: ['monospace'],
-  },
-} as const;
-
-// Font Size Scales for proportional sizing
-export const FONT_SIZE_SCALES = {
-  compact:     { name: 'Compact (90%)',      multiplier: 0.9 },
-  default:     { name: 'Default (100%)',      multiplier: 1.0 },
-  comfortable: { name: 'Comfortable (110%)', multiplier: 1.1 },
-  large:       { name: 'Large (120%)',        multiplier: 1.2 },
-  xlarge:      { name: 'Extra Large (130%)',  multiplier: 1.3 },
 } as const;
 
 export type DesignTokens = typeof DESIGN_TOKENS;

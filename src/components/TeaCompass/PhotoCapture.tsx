@@ -1291,5 +1291,3 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
     </>
   );
 };
-
-export default PhotoCapture;

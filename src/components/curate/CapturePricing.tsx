@@ -1,18 +1,5 @@
-import React from 'react';
 import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
-import type { Currency } from '../../admin/types';
 import { curateShelfPreview } from './curatePricing';
-
-// Currency options for teaware price input
-export const CURRENCIES: { value: Currency; label: string }[] = [
-  { value: 'NT', label: 'NT' },
-  { value: 'USD', label: 'USD' },
-  { value: 'Yuan', label: '\u00A5' },
-  { value: 'MYR', label: 'MYR' },
-  { value: 'IDR', label: 'IDR' },
-  { value: 'JPY', label: 'JPY' },
-  { value: 'HKD', label: 'HKD' },
-];
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
   NT: 'NT$', USD: '$', Yuan: 'CN¥', MYR: 'RM', IDR: 'Rp', JPY: 'JP¥', HKD: 'HK$', UNK: '?',

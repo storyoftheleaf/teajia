@@ -1,3 +1,4 @@
+import { fmtCodeAmount } from '../../utils/formatNumber';
 import React, { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -34,11 +35,6 @@ function formatDateTime(iso: string | null | undefined): string {
   const date = d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
   const time = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   return `${date} · ${time}`;
-}
-
-function formatAmount(amount: number | null | undefined, currency: string): string {
-  if (amount == null) return '';
-  return `${currency} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function transitionError(error: unknown, refreshOrder: () => void): string | null {
@@ -911,7 +907,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
               </span>
             </div>
             {showPrices && <span className="font-mono text-ui-13 text-tea-text shrink-0">
-              {formatAmount(item.line_total, item.unit_price_currency || currency)}
+              {fmtCodeAmount(item.line_total, item.unit_price_currency || currency)}
             </span>}
           </div>
         ))}
@@ -927,7 +923,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
         {!hasMixedCurrency && subtotal_amount != null && (
           <div className="flex items-baseline justify-between gap-4">
             <span className="font-sans text-ui-11 uppercase tracking-[0.1em] text-tea-text-sec">Subtotal</span>
-            <span className="font-mono text-ui-13 text-tea-text">{formatAmount(subtotal_amount, currency)}</span>
+            <span className="font-mono text-ui-13 text-tea-text">{fmtCodeAmount(subtotal_amount, currency)}</span>
           </div>
         )}
         <div className="flex items-baseline justify-between gap-4">
@@ -935,13 +931,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
             {shipping_amount != null ? 'Shipping (added on confirm)' : 'Shipping'}
           </span>
           <span className="font-mono text-ui-13 text-tea-text">
-            {shipping_amount != null ? formatAmount(shipping_amount, currency) : 'Quote pending'}
+            {shipping_amount != null ? fmtCodeAmount(shipping_amount, currency) : 'Quote pending'}
           </span>
         </div>
         {!hasMixedCurrency && total_amount != null && (
           <div className="flex items-baseline justify-between gap-4 pt-1">
             <span className="font-sans text-ui-11 uppercase tracking-[0.1em] text-tea-text">Total</span>
-            <span className="font-mono text-ui-13 text-tea-text font-medium">{formatAmount(total_amount, currency)}{shipping_amount == null && ' + shipping'}</span>
+            <span className="font-mono text-ui-13 text-tea-text font-medium">{fmtCodeAmount(total_amount, currency)}{shipping_amount == null && ' + shipping'}</span>
           </div>
         )}
       </div>

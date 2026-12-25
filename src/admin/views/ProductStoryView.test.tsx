@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import React from 'react';
 
 const detail = vi.hoisted(() => ({ price: 0.25 as number | null }));
 

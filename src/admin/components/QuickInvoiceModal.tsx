@@ -20,7 +20,6 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { ManualCopyLink } from '../../components/shared/ManualCopyLink';
 import { useStepParam } from '../../hooks/useStepParam';
-import { rateToUsd } from '../../lib/currency';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { PickPhoto, TeaPickList, type PickAmounts } from '../../components/shared/TeaPickList';
 import { pickKeys } from '../../components/shared/TeaPickDialog';

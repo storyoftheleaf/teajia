@@ -67,26 +67,6 @@ export const GROUP_ICON_MAP: Record<string, LucideIcon> = {
   'Spatial': Maximize2,
 };
 
-/** Icons for each tasting section tab */
-export const SECTION_ICONS: Record<string, LucideIcon> = {
-  'body': Circle,
-  'finish': Wind,
-  'feeling': Moon,
-  'flavor': Leaf,
-  'liquor-color': Palette,
-  'brewing': TeaCup,
-};
-
-/** One-line descriptions for each section */
-export const SECTION_DESCRIPTIONS: Record<string, string> = {
-  'body': 'What your mouth reports. Temperature, weight, texture.',
-  'finish': 'What happens as you swallow. Follow the tea down.',
-  'feeling': 'What the tea does to your state. Beyond flavor, into presence.',
-  'flavor': 'What you taste. Pick the family first, then get specific if you want.',
-  'liquor-color': 'What you see in the cup.',
-  'brewing': 'A nudge, not a recipe. How to approach this tea.',
-};
-
 // Fallback icons per category
 const CATEGORY_ICON_FALLBACK: Record<string, LucideIcon> = {
   'flavor': Leaf,
@@ -162,19 +142,6 @@ export const LIQUOR_COLORS: Record<string, string> = {
   'ink': '#1a1a1a',
 };
 
-/** Suggested flavor terms per tea type */
-export const TEA_TYPE_SUGGESTIONS: Record<string, string[]> = {
-  'Green': ['fresh-grass', 'vegetal', 'herbaceous', 'floral', 'chestnut'],
-  'White': ['floral', 'honey', 'peach', 'vanilla', 'cream'],
-  'Yellow': ['chestnut', 'honey', 'floral', 'vanilla'],
-  'Oolong': ['floral', 'orchid', 'stone-fruit', 'honey', 'toasted', 'cinnamon', 'cream'],
-  'Red': ['honey', 'malt', 'cocoa', 'dried-fruit', 'caramel', 'lychee'],
-  'Dark': ['earthy', 'mushroom', 'leather', 'woody', 'aged', 'fermented'],
-  'Sheng': ['floral', 'honey', 'bitter', 'camphor', 'mineral', 'sour'],
-  'Shou': ['earthy', 'woody', 'aged', 'date', 'fig', 'cocoa', 'mushroom', 'fermented'],
-  'Herbal': ['floral', 'herbaceous', 'honey', 'citrus', 'vanilla'],
-};
-
 /** Flatten a TastingData object into an ordered list of term IDs (flavor first, then body, finish, feeling, liquor-color) */
 export function flattenTastingNotes(tasting: TastingData): string[] {
   const displayOrder: TastingCategoryId[] = ['flavor', 'body', 'finish', 'feeling', 'liquor-color'];
@@ -184,9 +151,4 @@ export function flattenTastingNotes(tasting: TastingData): string[] {
     if (terms?.length) result.push(...terms);
   }
   return result;
-}
-
-/** Get brewing notes separately (displayed differently from main notes) */
-export function getBrewingNotes(tasting: TastingData): string[] {
-  return tasting.brewing ?? [];
 }

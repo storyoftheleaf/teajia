@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 import type { Product } from '../types';
 import { ProductEditPanel } from '../components/ProductEditPanel';
 import { createRoot } from 'react-dom/client';

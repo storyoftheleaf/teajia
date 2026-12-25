@@ -1006,5 +1006,3 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
     </div>
   );
 };
-
-export default LedgerView;

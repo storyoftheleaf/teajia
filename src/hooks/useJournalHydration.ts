@@ -1,5 +1,4 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { AUTH_TOKEN_CHANGED_EVENT } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { hydrateTastingJournal, isCurrentJournalScope } from '../lib/tastingJournalSync';
 import { subscribeToToken } from './useMayHost';

@@ -139,5 +139,3 @@ export const EntryResearchSection: React.FC<EntryResearchSectionProps> = ({
     </>
   );
 };
-
-export default EntryResearchSection;

@@ -57,9 +57,3 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', cla
     </svg>
   );
 };
-
-export const LoadingSkeleton: React.FC<{ className?: string }> = ({ className = '' }) => {
-  return (
-    <div className={`animate-pulse bg-tea-text/10 rounded ${className}`} />
-  );
-};
