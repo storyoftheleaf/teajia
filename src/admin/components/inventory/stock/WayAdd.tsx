@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
-import { typedGrams } from '../../../../components/curate/nextOrder';
+import { addToNextOrder, typedGrams } from '../../../../components/curate/nextOrder';
 import type { TeaCompassEntry } from '../../../../components/curate/types';
 import { useAppStore } from '../../../../lib/store';
 import type { Product } from '../../../types';
@@ -23,7 +23,8 @@ export function wayChoices(products: readonly Product[], entries: readonly TeaCo
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Put a tea on the way (Adrian, 2026-12-23): find it, say how much, and whether it has left. */
+/** Put a tea on the way (Adrian, 2026-12-23): find it, say how much, and whether it has left.
+ *  Opened by a sample's own Order, it starts on the supplier's next order. */
 export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
   choices: readonly WayChoice[]; chosen: WayChoice | null; onChoose: (id: string | null) => void;
   onDone: () => void; say: (message: string, type: 'success' | 'error') => void;
@@ -32,12 +33,12 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
   const accountId = useAppStore(state => state.activeAccountId);
   const [words, setWords] = useState('');
   const [typed, setTypedText] = useState('');
-  const [step, setStepWord] = useState<'ordered' | 'shipped'>('ordered');
+  const [step, setStepWord] = useState<'next' | 'ordered' | 'shipped'>(chosen?.entryId ? 'next' : 'ordered');
   const [busy, setBusy] = useState(false);
   // One key for one set of facts: a retry repeats it, a changed amount or step is a new ask.
   const tap = useRef(crypto.randomUUID());
   const setTyped = (value: string) => { tap.current = crypto.randomUUID(); setTypedText(value); };
-  const setStep = (value: 'ordered' | 'shipped') => { tap.current = crypto.randomUUID(); setStepWord(value); };
+  const setStep = (value: 'next' | 'ordered' | 'shipped') => { tap.current = crypto.randomUUID(); setStepWord(value); };
   const wanted = words.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const found = choices.filter(choice => wanted.every(word => `${choice.name} ${choice.vendor}`.toLowerCase().includes(word))).slice(0, 12);
   const amount = typedGrams(typed);
@@ -45,9 +46,15 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
 
   const put = async () => {
     if (!chosen || !good || busy) return;
+    if (step === 'next' && chosen.entryId) {
+      if (!addToNextOrder(chosen.entryId, amount!, chosen.ware ? 'unit' : 'g')) { say('It could not be put on the order. Try again.', 'error'); return; }
+      say(`${chosen.name} is on the next order.`, 'success');
+      onDone();
+      return;
+    }
     setBusy(true);
     try {
-      await putOnTheWay(chosen, amount!, step, tap.current);
+      await putOnTheWay(chosen, amount!, step === 'shipped' ? 'shipped' : 'ordered', tap.current);
       await refreshOnTheWay(client, accountId).catch(() => {});
       say(`${chosen.name} is on the way.`, 'success');
       onDone();
@@ -75,9 +82,9 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
       <span>{chosen.ware ? 'pc' : 'g'}</span>
     </label>
     <div role="group" aria-label="Where it is" className="stock-tea-rail-acts">
-      {([['ordered', 'Ordered'], ['shipped', 'Shipped']] as const).map(([value, label]) => <Button key={value} variant="chip" type="button" aria-pressed={step === value} onClick={() => setStep(value)}>{label}</Button>)}
+      {([...(chosen.entryId ? [['next', 'Next order'] as const] : []), ['ordered', 'Ordered'], ['shipped', 'Shipped']] as const).map(([value, label]) => <Button key={value} variant="chip" type="button" aria-pressed={step === value} onClick={() => setStep(value)}>{label}</Button>)}
     </div>
-    <button type="submit" className="tea-sheet-next mt-4 w-full disabled:opacity-60" disabled={!good || busy}>Put on the way</button>
+    <button type="submit" className="tea-sheet-next mt-4 w-full disabled:opacity-60" disabled={!good || busy}>{step === 'next' ? 'Put on the next order' : 'Put on the way'}</button>
     <Button variant="plain" type="button" className="tap-target mt-2 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={() => onChoose(null)}>Another tea</Button>
   </form>;
 }

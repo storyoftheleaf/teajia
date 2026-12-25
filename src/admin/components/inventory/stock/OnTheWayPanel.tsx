@@ -1,10 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, MessageSquare, Truck, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MessageSquare, Tag, Truck, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
 import { money } from '../../../../components/shared/BuyingBasket';
 import { OrderMessageSheet } from '../../../../components/curate/OrderMessageSheet';
 import { parcelMessage } from '../../../../components/curate/orderMessage';
+import { useOpenTagList } from '../../../../components/curate/TagListDoor';
+import { useTeaTagList } from '../../../../components/curate/teaTagList';
 import type { LedgerTransaction } from '../../../../lib/ledgerStore';
 import { useAppStore } from '../../../../lib/store';
 import { noteDay } from '../../../../lib/teaNotes';
@@ -136,6 +138,9 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
   onArrived: () => void; onOrder: () => void; onOpen: (row: WayRow) => void; say: Say;
 }) {
   const [tracking, setTracking] = useState(false);
+  const account = useAppStore(state => state.activeAccountId) || 'guest';
+  const openTags = useOpenTagList();
+  const tagged = [...new Set(group.rows.flatMap(row => row.entryId ?? []))];
   const [messaging, setMessaging] = useState<LedgerTransaction | null>(null);
   const parts = group.rows.flatMap(row => row.parts);
   const placed = arrivable(parts);
@@ -151,9 +156,10 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
   const missing = wayCosts(placed).missing;
   return <div data-testid="way-supplier">
     <h2 className="stock-tea-rail-name">{group.label}</h2>
-    {placed.length > 0 ? <div className="stock-tea-rail-acts">
-      <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={message}><MessageSquare size={16} aria-hidden="true" /><span>Message</span></Button>
-      {parcels.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button> : null}
+    {placed.length > 0 || tagged.length > 0 ? <div className="stock-tea-rail-acts">
+      {placed.length > 0 ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={message}><MessageSquare size={16} aria-hidden="true" /><span>Message</span></Button> : null}
+      {placed.length > 0 && parcels.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button> : null}
+      {tagged.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={() => { useTeaTagList.getState().add(account, tagged); openTags(); }}><Tag size={16} aria-hidden="true" /><span>Tags</span></Button> : null}
       {documents.map(document => <PurchaseInvoiceEvidence key={document.import_id} look="square" importId={document.import_id} title={document.title} />)}
     </div> : null}
     {tracking ? parcels.map(parcel => <TrackingLine key={parcel.key} parcel={parcel} alone={parcels.length === 1} say={say} />) : null}

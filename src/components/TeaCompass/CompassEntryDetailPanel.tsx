@@ -27,7 +27,8 @@ import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
 import { ArrowRight, Share2, Sparkles, Star, Tag, Trash2, X } from 'lucide-react';
-import { TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
+import { useOpenTagList } from '../curate/TagListDoor';
+import { useTeaTagList } from '../curate/teaTagList';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -97,7 +98,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const tagAccount = useAppStore(s => s.activeAccountId) || 'guest';
   const tagCount = useTeaTagList(s => s.lists[tagAccount]?.find(row => row.id === entryId)?.count ?? 0);
   // Tea tags (Adrian, 2026-12-03): add this tea to the tags to print; once on the list, open it.
-  const onTags = () => tagCount ? navigate(TAG_LIST_HREF) : useTeaTagList.getState().add(tagAccount, [entryId]);
+  const openTags = useOpenTagList();
+  const onTags = () => tagCount ? openTags() : useTeaTagList.getState().add(tagAccount, [entryId]);
   const tagWords = tagCount ? `On tags to print · ${tagCount}` : 'Add to tags';
   // Collections sit behind Publish, like their own room (/admin/collections).
   const canCollect = useAppStore(s => selectIsOwnerTier(s) || selectHasBundle(s, 'publish'));

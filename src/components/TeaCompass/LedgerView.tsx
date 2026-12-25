@@ -36,7 +36,8 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import type { LedgerTransaction, LedgerLineItem } from '../../lib/ledgerStore';
 import type { Currency } from '../../admin/types';
 import { selectHasBundle, useAppStore } from '../../lib/store';
-import { orderTagIds, TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
+import { useOpenTagList } from '../curate/TagListDoor';
+import { orderTagIds, useTeaTagList } from '../curate/teaTagList';
 import { api } from '../../lib/api';
 import { compressImage } from '../../lib/imageCompressor';
 import { useRates } from '../../admin/hooks/useAdminData';
@@ -505,6 +506,7 @@ const TransactionCard: React.FC<{
   const removeTransaction = useLedgerStore((s) => s.removeTransaction);
   const [justConfirmed, setJustConfirmed] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const openTags = useOpenTagList();
   const navigate = useNavigate();
   const [showPurchaseActions, setShowPurchaseActions] = useState(false);
 
@@ -788,7 +790,7 @@ const TransactionCard: React.FC<{
             // The order's teas join the one list of tags to print, and it opens.
             setShowPurchaseActions(false);
             useTeaTagList.getState().add(useAppStore.getState().activeAccountId || 'guest', orderTagIds(tx));
-            navigate(TAG_LIST_HREF);
+            openTags();
           }} />}
           {tx.items.length > 0 && <SheetOption label="Share as PDF" leading={<Share2 size={17} aria-hidden="true" />} onSelect={() => {
             setShowPurchaseActions(false);

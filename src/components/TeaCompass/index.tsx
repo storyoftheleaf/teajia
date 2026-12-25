@@ -17,6 +17,7 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import { syncCompassEntries } from '../../lib/teaCompassSync';
 import { BottomSheet } from '../shared/BottomSheet';
 import { FairDoor } from '../curate/fair/FairDoor';
+import { TagListDoor } from '../curate/TagListDoor';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../curate/BringInSheet';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
@@ -156,8 +157,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // Mode: sourcing (editing an entry), library (browse past captures), or buying (ledger).
   // Tasting (the Tasting Journal) is its own surface at /account/journal, not a Compass mode.
   const [mode, setMode] = useState<CompassMode>(initialMode || 'sourcing');
-  // Tags to print, a step of the Library (`?tab=library&tags=1`).
-  const [tagsStep] = useStepParam('tags');
   const [libraryAddOpen, setLibraryAddOpen] = useState(!!initialBringIn);
   // Bring in's "Sample, or bought?" answer, opened on the new capture once it is drawn.
   const pendingCaptureAction = useRef<BringInKind | null>(null);
@@ -1360,12 +1359,10 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
           ) : null;
         })()}
       </AnimatePresence>
-      {mode === 'library' && tagsStep === '1' && <React.Suspense fallback={null}><LazyTeaTagList /></React.Suspense>}
+      <TagListDoor />
       {saved.panel}
     </div>
   );
 };
-
-const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList.tsx'));
 
 export default TeaCompass;
