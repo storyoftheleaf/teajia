@@ -272,13 +272,13 @@ const EventsPage: React.FC = () => {
             tables that happened and the doors above. */}
 
         {/* The join screen takes the six-digit code a host reads out at a
-            session. It had no door; this is it. */}
-        <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
+            session. It had no door; this is it. It waits for the list, so it never jumps. */}
+        {!isPending && <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
           At a table?{' '}
           <Link to="/join" className="inline-block py-3 -my-3 text-tea-gold hover:text-tea-gold-lt transition-colors">
             Enter its code
           </Link>
-        </p>
+        </p>}
       </div>
     </div>
   );

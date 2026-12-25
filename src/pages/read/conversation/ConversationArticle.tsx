@@ -267,6 +267,7 @@ const Cover: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (!spec.portrai
         slot={spec.portrait.slot}
         alt={spec.portrait.alt}
         fill
+        eager
         defaultPhoto={{ url: spec.images + spec.portrait.file, x: spec.portrait.x, y: spec.portrait.y }}
         placeholder={<div aria-hidden="true" style={{ ...grainCss('0.8', 150), opacity: 0.08 }} />}
       />

@@ -296,7 +296,7 @@ const cultivars = defineHolding<Cultivar>({
   // them in. What is left is what the row carries and the list does not show.
   beyondColumns: row => [row.chineseName, ...row.altNames],
   matchEntity: query => matchCultivar(query),
-  reach: 'Read by the lineage block on every shop page, by the import editor, and by /wisdom/cultivars.',
+  reach: 'Shown on each tea page in the shop, used when you bring a tea in, and listed for readers at /wisdom/cultivars.',
   publicRef: { index: '/wisdom/cultivars', entry: row => `/wisdom/cultivar/${row.id}` },
   columns: [
     {
@@ -322,8 +322,8 @@ const cultivars = defineHolding<Cultivar>({
   gap: {
     test: row => unheldPlace(row.originRegion),
     sentence: (missing, total) =>
-      `${missing} of the ${total} cultivars name an origin the base does not hold as a region, so their place cannot be opened or read back.`,
-    whole: total => `All ${total} cultivars name an origin the base holds as a region. Nothing to chase here.`,
+      `${missing} of the ${total} cultivars come from a place with no page of its own yet, so the place cannot be opened.`,
+    whole: total => `All ${total} cultivars come from a place with its own page. Nothing to add here.`,
   },
   detail: (row, ctx) => ({
     kind: 'Cultivar',
@@ -386,7 +386,7 @@ const regions = defineHolding<Region>({
   // shows and the list does not, so it is the only thing left to declare.
   beyondColumns: row => [row.climate],
   matchEntity: query => findRegion(query),
-  reach: 'Suggests places at capture and import, fills the country a record leaves blank, and backs /wisdom/regions.',
+  reach: 'Suggests a place when you write down or bring in a tea, fills in its country, and is listed for readers at /wisdom/regions.',
   publicRef: { index: '/wisdom/regions', entry: row => `/wisdom/region/${row.id}` },
   columns: [
     {
@@ -420,9 +420,9 @@ const regions = defineHolding<Region>({
   gap: {
     test: (row, ctx) => namesNothing(row.id) && (ctx?.used(row.id) ?? 0) === 0,
     sentence: (missing, total) =>
-      `${missing} of the ${total} regions are named by no cultivar, no variety and no product in this account, so they are held and never read.`,
+      `${missing} of the ${total} regions are not used by any cultivar, variety or tea of yours yet.`,
     whole: total =>
-      `All ${total} regions are named by a cultivar, a variety or a product in this account. Nothing is held and never read.`,
+      `All ${total} regions are used by a cultivar, a variety or a tea of yours.`,
     // The half the base cannot answer alone. Stated as provisional until the
     // products land, rather than shown as a number that quietly falls.
     needsAccount: true,
@@ -539,7 +539,7 @@ const varieties = defineHolding<FlatVariety>({
     if (!match) return null;
     return ALL_VARIETIES.find(row => row.type === match.type && row.name === match.name) ?? null;
   },
-  reach: 'Teaches the import editor, the capture card and the worker to recognise a type. It has no public page of its own: a variety reaches a reader through the cultivar and the region it resolves to.',
+  reach: 'Helps Teajia recognise a type of tea when you write it down or bring it in. It has no public page of its own: readers see it through its cultivar and its region.',
   columns: [
     {
       key: 'name',
@@ -562,9 +562,9 @@ const varieties = defineHolding<FlatVariety>({
   gap: {
     test: row => unheldPlace(row.region),
     sentence: (missing, total) =>
-      `${missing} of the ${total} varieties name a place the base does not hold as a region, so the type resolves at import and the place does not.`,
+      `${missing} of the ${total} varieties come from a place with no page of its own yet. The type is still recognised when a tea comes in.`,
     whole: total =>
-      `Every one of the ${total} varieties that names a place names one the base holds as a region. Type and place both resolve at import.`,
+      `Every one of the ${total} varieties that names a place names one with its own page, so both are recognised when a tea comes in.`,
   },
   detail: varietyDetail,
   renderDetail: (row, ctx) => {
@@ -622,7 +622,7 @@ const producers = defineHolding<Producer>({
   // country with it. The marks a producer is known for are only in the panel.
   beyondColumns: row => [row.chineseName, ...row.altNames, ...row.notableMarks],
   matchEntity: query => matchProducer(query),
-  reach: 'Answers who made a tea at import and in the shop, and backs /wisdom/producers.',
+  reach: 'Says who made a tea, when you bring one in and in the shop, and is listed for readers at /wisdom/producers.',
   publicRef: { index: '/wisdom/producers', entry: row => `/wisdom/producer/${row.id}` },
   // Not "no hole": no hole COUNTED. A producer whose notable marks the base does
   // not hold as marks is the same shape of absence as every other gap on this
@@ -693,7 +693,7 @@ const marks = defineHolding<Mark>({
   // Name, era and producer are columns. The wrapper names are not.
   beyondColumns: row => [row.chineseName, ...row.altNames],
   matchEntity: query => matchMark(query),
-  reach: 'Turns a recipe number on a wrapper into a producer and an era at import, and backs /wisdom/marks.',
+  reach: 'Turns a number on a wrapper into who made the tea and when, and is listed for readers at /wisdom/marks.',
   publicRef: { index: '/wisdom/marks', entry: row => `/wisdom/mark/${row.id}` },
   columns: [
     {
@@ -731,8 +731,8 @@ const marks = defineHolding<Mark>({
   gap: {
     test: row => !findProducerById(row.producerId),
     sentence: (missing, total) =>
-      `${missing} of the ${total} marks name no producer the base holds, so a wrapper carrying one resolves to a recipe and stops there.`,
-    whole: total => `All ${total} marks name a producer the base holds, so every wrapper resolves the whole way.`,
+      `${missing} of the ${total} marks have no known producer, so a wrapper carrying one tells the recipe but not who made it.`,
+    whole: total => `All ${total} marks have a known producer, so every wrapper tells who made it.`,
     // Grouping by producer piles these exact rows under one heading, which is
     // the same fact the count states. The toggle sets it, so the two agree.
     revealBy: 'producer',
@@ -771,7 +771,7 @@ const styles = defineHolding<Style>({
   // Name, applies-to and region are columns. The alternate names are not.
   beyondColumns: row => [row.chineseName, ...row.altNames],
   matchEntity: query => matchStyle(query),
-  reach: 'Names how a tea was made or pressed when that is not simply its form, and backs /wisdom/styles.',
+  reach: 'Names a way of making or pressing a tea, and is listed for readers at /wisdom/styles.',
   publicRef: { index: '/wisdom/styles', entry: row => `/wisdom/style/${row.id}` },
   columns: [
     {
@@ -798,9 +798,9 @@ const styles = defineHolding<Style>({
   gap: {
     test: row => unheldPlace(row.region),
     sentence: (missing, total) =>
-      `${missing} of the ${total} styles name a place the base does not hold as a region, so the style resolves at import and the place does not.`,
+      `${missing} of the ${total} styles come from a place with no page of its own yet. The style is still recognised when a tea comes in.`,
     whole: total =>
-      `Every one of the ${total} styles that names a place names one the base holds as a region. Style and place both resolve at import.`,
+      `Every one of the ${total} styles that names a place names one with its own page, so both are recognised when a tea comes in.`,
   },
   detail: row => ({
     kind: 'Style',
@@ -834,7 +834,7 @@ const namedTeas = defineHolding<NamedTea>({
   // country. Where a named tea came from and what it belongs to are not columns.
   beyondColumns: row => [row.chineseName, ...row.altNames, row.collection, row.tradition],
   matchEntity: query => matchNamedTea(query),
-  reach: 'Lets a tea that arrived already named resolve at import, and backs /wisdom/named.',
+  reach: 'Recognises a tea that arrives already named, and is listed for readers at /wisdom/named.',
   publicRef: { index: '/wisdom/named', entry: row => `/wisdom/named/${row.id}` },
   // The one holding where absence is the record rather than a hole in it: a
   // named tea is whatever a vendor called it, and an undisclosed provenance is

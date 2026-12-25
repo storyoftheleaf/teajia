@@ -12,7 +12,7 @@ import { CURATOR } from '../lib/curator';
 
 /** One of the page's photographs, droppable and framed in the shared editor while Adrian edits the page. */
 const AboutPhoto: React.FC<{ name: string; y: number }> = ({ name, y }) => (
-  <EditablePhoto slot={name} alt="" fill placeholderBg="var(--tea-elevated)" defaultPhoto={{ url: `/photos/about/${name}.webp`, y }} />
+  <EditablePhoto slot={name} alt="" fill eager={name === 'hero'} placeholderBg="var(--tea-elevated)" defaultPhoto={{ url: `/photos/about/${name}.webp`, y }} />
 );
 
 /** Adrian's own page on Teajia, and his studio for his own work. */

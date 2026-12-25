@@ -6,6 +6,8 @@
  * On success → redirect to their new /m/:magicToken
  */
 
+import { couldNotLoad } from '../lib/keepTrying';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -28,9 +30,11 @@ const GuestInviteClaimPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const { data: invite, isLoading, isError } = useQuery({
+  const { data: invite, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['guest-invite', token],
     queryFn: () => api.guestInvites.get(token!),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: !!token,
     retry: false,
   });
@@ -70,7 +74,16 @@ const GuestInviteClaimPage: React.FC = () => {
   }
 
   // Not a session invite: account and tea master invites share this address.
-  if (isError || !invite) {
+  if (isError && !invite && couldNotLoad(error)) {
+    return (
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
+        <LoadFailed sentence="Could not open this invite just now." onRetry={() => void refetch()} />
+      </div>
+    );
+  }
+
+  // A missed check on a weak connection keeps the invite already on screen.
+  if (!invite || (isError && !couldNotLoad(error))) {
     if (token && /^[a-f0-9]{32,128}$/i.test(token)) return <AccountInviteAccept token={token} />;
     return (
       <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap">

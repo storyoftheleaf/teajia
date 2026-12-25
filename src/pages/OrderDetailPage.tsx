@@ -134,7 +134,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
       {(isMissing || query.isError) && !query.isLoading && (
         <div role={isMissing ? undefined : 'alert'} className="rounded border border-tea-border bg-tea-surface p-6 text-center">
           <p className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>
-            {isMissing ? 'Order not found' : (query.error as Error).message || 'We could not load this order.'}
+            {isMissing ? 'Order not found' : 'We could not load this order.'}
           </p>
           <p className="text-ui-13 text-tea-text-sec mb-4">
             {isMissing ? 'This order may no longer be available.' : 'Please try again in a moment.'}

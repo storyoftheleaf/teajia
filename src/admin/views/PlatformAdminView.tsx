@@ -972,7 +972,7 @@ export const PlatformAdminView: React.FC<PlatformAdminViewProps> = ({ embedded =
     <div className="flex flex-col items-center justify-center py-20 text-center px-4">
       <Shield size={32} className="text-tea-text-dim mb-3" />
       <p className="text-tea-text font-serif text-base">Platform access required</p>
-      <p className="text-tea-text-sec text-sm mt-1">You don't have platform admin permissions. If you think this is a mistake, ask a Super Owner to grant you the Platform Admin role.</p>
+      <p className="text-tea-text-sec text-sm mt-1">This page is only for the people who run Teajia. If you should see it, ask Teajia to add you.</p>
     </div>
   );
 

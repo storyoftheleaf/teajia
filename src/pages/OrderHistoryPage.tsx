@@ -1,4 +1,5 @@
 import { PageTop } from '../components/shared/PageTop';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -34,9 +35,11 @@ export default function OrderHistoryPage() {
     }
   }, [authed, navigate]);
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['me', 'orders'],
     queryFn: () => api.me.orders(),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: authed,
     ...REVOCABLE_QUERY,
   });
@@ -58,9 +61,8 @@ export default function OrderHistoryPage() {
       )}
 
       {isError && !isLoading && (
-        <div className="rounded border border-tea-border bg-tea-surface p-6 text-center">
-          <p className="text-ui-14 text-tea-text-sec">We couldn't load your orders right now. Please try again in a moment.</p>
-        </div>
+        <LoadFailed className="justify-center rounded border border-tea-border bg-tea-surface p-6 text-center"
+          sentence="We couldn’t load your orders just now." onRetry={() => void refetch()} />
       )}
 
       {!isLoading && !isError && orders.length === 0 && (

@@ -98,7 +98,7 @@ test('retryable detail error can recover', async ({ page }) => {
     });
   });
   await page.goto('/account/orders/inv-a');
-  await expect(page.getByRole('alert')).toContainText('Order service unavailable');
+  await expect(page.getByRole('alert')).toContainText('We could not load this order.');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading', { name: 'Order A-001' })).toBeVisible();
   expect(attempts).toBe(2);

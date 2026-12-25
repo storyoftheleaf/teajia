@@ -10,6 +10,8 @@
  *   5. Preferences, contact preference, notification opt-in, delete data
  */
 
+import { couldNotLoad } from '../lib/keepTrying';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useState, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -336,9 +338,11 @@ const JourneyPage: React.FC = () => {
   const [showVerify, setShowVerify] = useState(!verifiedContact || !sessionToken);
   const [expandedSeal, setExpandedSeal] = useState<JourneySeal | null>(null);
 
-  const { data: journey, isLoading } = useQuery<JourneyData>({
+  const { data: journey, isLoading, isError, error, refetch } = useQuery<JourneyData>({
     queryKey: ['journey', verifiedContact, sessionToken],
     queryFn: () => api.journey.get(verifiedContact!, sessionToken!),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: !!verifiedContact && !!sessionToken,
     staleTime: 60_000,
   });
@@ -384,6 +388,14 @@ const JourneyPage: React.FC = () => {
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-40 bg-tea-text-sec/10 rounded-xl mx-auto" />
         </div>
+      </div>
+    );
+  }
+
+  if (!journey && isError && couldNotLoad(error)) {
+    return (
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
+        <LoadFailed sentence="Could not open your journey just now." onRetry={() => void refetch()} />
       </div>
     );
   }
@@ -530,62 +542,20 @@ const JourneyPage: React.FC = () => {
 // ----------------------------------------------------------------
 // Preferences panel (contact, notifications, delete)
 // ----------------------------------------------------------------
-const PreferencesPanel: React.FC<{ contact: string; token: string }> = ({ contact }) => {
-  const [deleteConfirm, setDeleteConfirm] = useState(false);
-  const [deleted, setDeleted] = useState(false);
-  const navigate = useNavigate();
-
-  const handleDelete = () => {
-    // In a real implementation: call api.journey.deleteData(token)
-    sessionStorage.removeItem('journey_contact');
-    sessionStorage.removeItem('journey_token');
-    setDeleted(true);
-    setTimeout(() => navigate('/'), 2000);
-  };
-
-  if (deleted) {
-    return (
-      <p className="body-light">Your data has been removed. Redirecting…</p>
-    );
-  }
-
-  return (
-    <div className="space-y-5">
-      <div className="p-4 bg-tea-surface border border-tea-border rounded-xl">
-        <p className="label-caps text-tea-text-dim mb-1">Verified as</p>
-        <p className="text-ui-14 text-tea-text">{contact}</p>
-      </div>
-
-      {!deleteConfirm ? (
-        <button
-          onClick={() => setDeleteConfirm(true)}
-          className="text-ui-12 text-tea-text-sec hover:text-tea-error transition-colors"
-        >
-          Delete my data
-        </button>
-      ) : (
-        <div className="p-4 bg-tea-surface border border-tea-error/30 rounded-xl space-y-3">
-          <p className="text-ui-14 text-tea-text-sec">
-            This will permanently remove your journey data. This cannot be undone.
-          </p>
-          <div className="flex justify-between gap-3">
-            <button
-              onClick={() => setDeleteConfirm(false)}
-              className="px-3 py-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleDelete}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors"
-            >
-              Delete
-            </button>
-          </div>
-        </div>
-      )}
+const PreferencesPanel: React.FC<{ contact: string; token: string }> = ({ contact }) => (
+  <div className="space-y-5">
+    <div className="p-4 bg-tea-surface border border-tea-border rounded-xl">
+      <p className="label-caps text-tea-text-dim mb-1">Verified as</p>
+      <p className="text-ui-14 text-tea-text">{contact}</p>
     </div>
-  );
-};
+    <p className="text-ui-14 text-tea-text-sec">
+      To have what we hold about you deleted, write to{' '}
+      <a href="mailto:hello@teajia.com?subject=Delete%20my%20data" className="text-tea-gold hover:text-tea-gold-lt transition-colors">
+        hello@teajia.com
+      </a>
+      . We answer within thirty days.
+    </p>
+  </div>
+);
 
 export default JourneyPage;

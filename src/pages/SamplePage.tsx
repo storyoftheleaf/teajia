@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { couldNotLoad } from '../lib/keepTrying';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { PageBack } from '../components/shared/PageBack';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -59,6 +61,8 @@ const SamplePage: React.FC = () => {
   const [sample, setSample] = useState<TeaSample | null>(storeSample ? { ...storeSample, tastings: [] } : null);
   const [loading, setLoading] = useState(!storeSample);
   const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   // Tasting session state
   const [showTasting, setShowTasting] = useState(false);
@@ -97,20 +101,22 @@ const SamplePage: React.FC = () => {
     if (!sampleId) return;
     let cancelled = false;
     if (!storeSample) setLoading(true);
+    setFailed(false);
     api.samples.get(sampleId)
       .then((data: any) => {
         if (cancelled) return;
         setSample(sampleFromApi(data));
         setLoading(false);
       })
-      .catch(() => {
+      .catch((failure: unknown) => {
         if (cancelled) return;
         if (storeSample) setSample(storeSample);
+        else if (couldNotLoad(failure)) setFailed(true);
         else setError('Sample not found');
         setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [sampleId, storeSample]);
+  }, [sampleId, storeSample, attempt]);
 
   useEffect(() => {
     if (sample) {
@@ -233,6 +239,14 @@ const SamplePage: React.FC = () => {
     return (
       <div className="flex items-center justify-center min-h-screen bg-tea-bg">
         <div className="w-8 h-8 border-2 border-tea-gold border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (failed && !sample) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
+        <LoadFailed className="justify-center py-20" sentence="Could not open this sample just now." onRetry={() => setAttempt(n => n + 1)} />
       </div>
     );
   }

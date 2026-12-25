@@ -81,7 +81,7 @@ const PeopleAuditView: React.FC = () => {
         'success',
       );
     },
-    onError: () => showToast('Could not apply the relationship audit.', 'error'),
+    onError: () => showToast('The suggestions were not applied. Try again.', 'error'),
   });
 
   const handleContributorContactChange = async (contributorId: string, customerId: string) => {
@@ -114,8 +114,8 @@ const PeopleAuditView: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-10 space-y-6">
         <PageTop
           room
-          title="Keep the people layer honest"
-          line="This checks where real product behavior implies a relationship that has not been made explicit yet."
+          title="Check your people"
+          line="Someone who has bought from you, supplied a tea or sat at your table but is not marked that way, or a host whose page is not joined to a contact, shows up here. Apply suggestions adds the marks and joins them."
           aside={
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -139,15 +139,15 @@ const PeopleAuditView: React.FC = () => {
 
         <div className="room-group flex flex-wrap gap-x-12 gap-y-4 !pt-4">
           <div>
-            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Missing meaning</p>
+            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">To mark</p>
             <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{relationshipSuggestions.length}</p>
           </div>
           <div>
-            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Contributor links</p>
+            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">To join</p>
             <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{contributorLinkSuggestions.length}</p>
           </div>
           <div>
-            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Contributors</p>
+            <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Hosts</p>
             <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{contributors.length}</p>
           </div>
         </div>
@@ -156,12 +156,12 @@ const PeopleAuditView: React.FC = () => {
           <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-tea-gold" />
-              <h2 className="font-serif text-tea-text">Suggested relationship updates</h2>
+              <h2 className="font-serif text-tea-text">People to mark</h2>
             </div>
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{relationshipSuggestions.length}</span>
           </div>
           {relationshipSuggestions.length === 0 ? (
-            <div className="py-5 text-sm text-tea-text-sec">No missing relationship meanings found.</div>
+            <div className="py-5 text-sm text-tea-text-sec">Everyone is marked. Nothing to do here.</div>
           ) : (
             <div className="divide-y divide-tea-border">
               {relationshipSuggestions.map(suggestion => (
@@ -188,12 +188,12 @@ const PeopleAuditView: React.FC = () => {
           <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Link2 size={16} className="text-tea-gold" />
-              <h2 className="font-serif text-tea-text">Contributor contact bridge</h2>
+              <h2 className="font-serif text-tea-text">Hosts and their contacts</h2>
             </div>
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{contributors.length}</span>
           </div>
           {contributors.length === 0 ? (
-            <div className="py-5 text-sm text-tea-text-sec">No contributor profiles exist yet.</div>
+            <div className="py-5 text-sm text-tea-text-sec">No hosts yet.</div>
           ) : (
             <div className="divide-y divide-tea-border">
               {contributors.map(contributor => (
