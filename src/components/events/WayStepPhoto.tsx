@@ -68,7 +68,7 @@ export function WayStepPhoto({ step, imageUrl, upload, onChange, onError, compac
           icon={busy ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <ImagePlus size={14} aria-hidden />}>
           {busy ? 'Uploading…' : shown ? 'Change photograph' : many && many > 1 ? 'Add photographs' : 'Add a photograph'}
         </Button>
-        {!busy && <span className="type-small text-tea-text-sec">or drop {many && many > 1 ? 'them' : 'one'} here</span>}
+        {!busy && <span className="type-small hidden text-tea-text-sec lg:inline">or drop {many && many > 1 ? 'them' : 'one'} here</span>}
         {shown && !busy && (
           <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => onChange('')}
             aria-label={`Take out the photograph for ${what}`}>
