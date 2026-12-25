@@ -49,7 +49,7 @@ function isReadyToApprove(p: Product): boolean {
   const hasName = !!p.givenName && p.givenName !== 'Unnamed Tea' && p.givenName.trim().length > 0;
   const hasType = !!p.type && p.type !== 'Misc' && (p.type as string) !== 'MISSING_TYPE';
   const hasCost = (p.costAmount ?? 0) > 0;
-  const hasStock = (p.stockGrams ?? 0) > 0 || ((p.quantityUnits ?? 0) > 0);
+  const hasStock = ((p.type === 'Teaware' ? p.quantityUnits ?? p.stockGrams : p.stockGrams) ?? 0) > 0;
   return hasName && hasType && hasCost && hasStock;
 }
 

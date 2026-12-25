@@ -4363,7 +4363,7 @@ const handleGetCatalog: Handler = async (request, env) => {
       material: p.material, capacity_ml: p.capacity_ml, teaware_category: p.teaware_category,
       quantity_units: p.quantity_units,
       piece_weight_g: p.piece_weight_g,
-      is_available: (p.stock_grams || 0) > 0,
+      is_available: ((p.type === 'Teaware' ? p.quantity_units ?? p.stock_grams : p.stock_grams) || 0) > 0,
     };
     if (trust_tier === 'verified' || trust_tier === 'partner') {
       out.wholesale_price = p.wholesale_price;
