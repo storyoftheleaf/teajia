@@ -9,6 +9,7 @@ import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
 import { GearSix } from '@phosphor-icons/react/dist/csr/GearSix';
 import { useAuth } from '../hooks/useAuth';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
+import { COLLECTIONS_TAB_PATH } from '../lib/sentPaths';
 import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationConnections';
 
 // The Manage rooms, in one place. Seven since 2026-09-29, each named for the
@@ -123,7 +124,11 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     {
       id: 'orders', label: 'Sales', Icon: Receipt, path: '/admin/activity',
       children: f.hasSell || f.isAdmin
-        ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
+        ? [
+          // A tab of the Sales page (Adrian, 2026-12-25; it sat under Publish).
+          ...(f.hasPublish || f.isAdmin ? [{ id: 'collections', path: COLLECTIONS_TAB_PATH, label: 'Collections' }] : []),
+          { id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' },
+        ]
         : [],
     },
     // Who you know. Its own room so a member who gathers or publishes, and so
@@ -145,7 +150,8 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     {
       id: 'publish', label: 'Publish', Icon: BookOpen, path: '/admin/magazine',
       children: [
-        { id: 'collections', path: '/admin/collections', label: 'Collections' },
+        // Whoever publishes but does not sell cannot open Sales, so Collections stays here for them.
+        ...(f.hasSell || f.isAdmin ? [] : [{ id: 'collections', path: '/admin/collections', label: 'Collections' }]),
         // Tasting notes guests wrote, waiting to be published.
         { id: 'guest-notes', path: '/admin/tasting-notes', label: 'Guest notes' },
         { id: 'wisdom', path: '/admin/wisdom', label: 'Wisdom' },
@@ -212,6 +218,8 @@ export function useManageNav(): ManageNav {
  */
 export function isManagePathActive(path: string, pathname: string, search = ''): boolean {
   const [base, query] = path.split('?');
+  // An open collection keeps its own address, under the Sales tab that lists it.
+  if (path === COLLECTIONS_TAB_PATH && pathname.startsWith('/admin/collections')) return true;
   if (query) {
     if (pathname !== base) return false;
     const here = new URLSearchParams(search);

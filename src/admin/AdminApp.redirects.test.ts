@@ -8,8 +8,8 @@ describe('legacy admin redirects keep the incoming query', () => {
     const tags = source.match(/<Navigate\b[^>]*?\/>/g) ?? [];
     expect(tags.length).toBeGreaterThan(10);
     for (const tag of tags) {
-      // An old Sent address is translated word by word, not appended to (`sentPaths.test.ts`).
-      expect(tag, tag).toMatch(/(?:carryQuery\([^)]*|salesPathFromSent\()location\.search\)/);
+      // An old Sent or Collections address is translated word by word, not appended to (`sentPaths.test.ts`).
+      expect(tag, tag).toMatch(/(?:carryQuery\([^)]*|salesPathFrom(?:Sent|Collections)\()location\.search\)/);
     }
   });
   it('seeds the Stock search from ?search=', () => {

@@ -31,3 +31,22 @@ export function salesPathFromSent(search: string): string {
   if (q) next.set('search', q);
   return `/admin/activity?${next}`;
 }
+
+/** Collections, a tab of Sales for someone who both sells and publishes. */
+export const COLLECTIONS_TAB_PATH = '/admin/activity?tab=collections';
+
+export const COLLECTION_SHOWS = ['all', 'draft', 'active', 'archived', 'inbound'] as const;
+export type CollectionShow = typeof COLLECTION_SHOWS[number];
+
+/** Which collections an address asks for. The page's older links said `tab=draft` and `list=inbound`. */
+export function collectionShow(params: URLSearchParams): CollectionShow {
+  const asked = [params.get('show'), params.get('list'), params.get('tab')];
+  return COLLECTION_SHOWS.find(show => asked.includes(show)) ?? 'all';
+}
+
+/** Where a link to the old Collections page (`/admin/collections?...`) opens in Sales. */
+export function salesPathFromCollections(search: string): string {
+  const old = new URLSearchParams(search);
+  const show = collectionShow(old);
+  return `${COLLECTIONS_TAB_PATH}${show === 'all' ? '' : `&show=${show}`}${old.get('new') === '1' ? '&new=1' : ''}`;
+}

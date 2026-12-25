@@ -2,6 +2,7 @@ import React from 'react';
 import { stampMoment } from '../../lib/serverStamp';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { lazyPreload } from '../../lib/lazyWithRetry';
 import { useStepParam } from '../../hooks/useStepParam';
 import { RefreshCw } from 'lucide-react';
 import { Button } from '../../components/shared/Button';
@@ -26,14 +27,17 @@ import { useToast } from './Toast';
 import { Product } from '../types';
 import { useAppStore } from '../../lib/store';
 
-// Sales, four tabs (2026-09-29, todo/plans/archive/manage-regroup.md): Waiting holds
+const CollectionsView = lazyPreload(() => import('../views/CollectionsView').then(m => ({ default: m.CollectionsView })));
+
+// Sales. Collections came in from Publish, for someone who does both (Adrian,
+// 2026-12-25). The rest are four tabs (2026-09-29, todo/plans/archive/manage-regroup.md): Waiting holds
 // what used to be Pending and Inquiries, one queue of things someone is
 // waiting on; Ledger holds the stock ledger, the activity log and the sold-out
 // archive under one tab with its own switch; Wholesale moved in from Network.
 // The old tab names still open the tab that now holds them, because the
 // dashboard, Your Table and older links carry them.
-type ActivityTab = 'waiting' | 'orders' | 'wholesale' | 'ledger';
-const VALID_TABS: ActivityTab[] = ['waiting', 'orders', 'wholesale', 'ledger'];
+type ActivityTab = 'waiting' | 'orders' | 'collections' | 'wholesale' | 'ledger';
+const VALID_TABS: ActivityTab[] = ['waiting', 'orders', 'collections', 'wholesale', 'ledger'];
 const TAB_ALIASES: Record<string, ActivityTab> = { pending: 'waiting', inquiries: 'waiting', log: 'ledger' };
 
 function resolveTab(raw: string | null): ActivityTab {
@@ -45,6 +49,8 @@ function resolveTab(raw: string | null): ActivityTab {
 interface ActivityViewProps {
   products: Product[];
   canManageInventory?: boolean;
+  /** Collections ask for the publish permission as well as the one that opens Sales. */
+  canUseCollections?: boolean;
 }
 
 function usePendingCount() {
@@ -77,10 +83,11 @@ function useClaimsPendingCount() {
   return scope.ready ? data ?? 0 : 0;
 }
 
-export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageInventory = false }) => {
+export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageInventory = false, canUseCollections = false }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab');
-  const activeTab: ActivityTab = resolveTab(rawTab);
+  const asked = resolveTab(rawTab);
+  const activeTab: ActivityTab = asked === 'collections' && !canUseCollections ? 'waiting' : asked;
   // Which part of the ledger an old ?tab=log link asked for.
   const ledgerStart: 'ledger' | 'log' = rawTab === 'log' ? 'log' : 'ledger';
   // Each tab is a step in history (CLAUDE.md, "Back and forward").
@@ -107,6 +114,15 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
   const newInquiryCount = !inquiryAccountReady || inquiryCountQuery.isError ? undefined : inquiryCountQuery.data?.length;
   const claimsPendingCount = useClaimsPendingCount();
 
+  // The Collections tab's own list, so opening it is instant.
+  const collectionsQuery = useQuery({
+    queryKey: ['admin-collections'],
+    queryFn: () => api.collections.list(),
+    staleTime: 60_000,
+    enabled: canUseCollections && scope.ready,
+  });
+  const collectionCount = collectionsQuery.data?.collections?.length;
+
   const waitingCount = pendingCount + (newInquiryCount ?? 0);
   const countUnavailable = inquiryAccountReady && inquiryCountQuery.isError;
   // Keep the retry target intact. On a narrow phone the tabs can use some
@@ -123,6 +139,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
         : waitingCount > 0 ? <span aria-label={`Waiting count ${waitingCount}`}>{waitingCount}</span> : undefined,
     },
     { id: 'orders', label: 'Orders', count: claimsPendingCount > 0 ? <span aria-label={`Orders count ${claimsPendingCount}`}>{claimsPendingCount}</span> : undefined },
+    ...(canUseCollections ? [{ id: 'collections' as const, label: 'Collections', count: collectionCount || undefined }] : []),
     // The Sales route admits only the sell bundle, which is what wholesale needs.
     { id: 'wholesale', label: 'Wholesale' },
     { id: 'ledger', label: 'Ledger' },
@@ -164,6 +181,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
           </InquiriesView>
         )}
         {activeTab === 'orders' && <OrdersView headSlot={headSlot} />}
+        {activeTab === 'collections' && <React.Suspense fallback={null}><CollectionsView inSales headSlot={headSlot} /></React.Suspense>}
         {activeTab === 'wholesale' && <WholesaleOrdersList embedded />}
         {/* One Ledger: the stock ledger, the activity log and the sold-out
             archive, switched inside it rather than as three Sales tabs. */}
