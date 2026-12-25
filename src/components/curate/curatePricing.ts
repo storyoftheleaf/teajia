@@ -64,6 +64,12 @@ export function curateShelfPreview(input: {
   };
 }
 
+/** Capture and Orders show the same precision for a supplier amount. */
+export function formatOrderAmount(amount: number, currency: Currency): string {
+  const decimals = ['NT', 'IDR', 'JPY'].includes(currency) ? 0 : 2;
+  return amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
 /** One line's amount in its own currency. */
 export function ledgerItemAmount(item: LedgerLineItem): number {
   if (item.priceIsPerGram && item.quantityGrams) return item.pricePerUnit * item.quantityGrams;
@@ -117,6 +123,10 @@ export function purchaseSpendInUsd(
   return { priced, unpricedByCurrency };
 }
 
+/** Two spellings of one money ("Yuan", "CNY") are the same money. */
+export const sameMoney = (a: string | undefined, b: string | undefined) =>
+  (canonicalCurrency(a) ?? a) === (canonicalCurrency(b) ?? b);
+
 export interface OrderMoney {
   /** The order's money: the one every priced line is in (the order's own when it has none). */
   currency: Currency;
@@ -141,8 +151,7 @@ export function orderMoney(tx: Pick<LedgerTransaction, 'items' | 'currency'>): O
   for (const item of tx.items) {
     if (item.unpriced) { unpriced += 1; continue; }
     const money = (item.currency || tx.currency) as Currency;
-    const key = canonicalCurrency(money) ?? money;
-    const found = parts.find((part) => (canonicalCurrency(part.currency) ?? part.currency) === key);
+    const found = parts.find((part) => sameMoney(part.currency, money));
     if (found) found.amount += ledgerItemAmount(item);
     else parts.push({ currency: money, amount: ledgerItemAmount(item) });
   }
@@ -159,3 +168,35 @@ export function ledgerItemGrams(item: LedgerLineItem): number {
   return (item.quantityUnits ?? 1) * (item.unitWeightGrams ?? PIECE_GRAMS[String(item.form)] ?? 0);
 }
 
+/**
+ * What a confirmed purchase order records as `total_usd`: the order converted
+ * at the shop's rates, or undefined when there is no honest dollar figure.
+ * Undefined when a line's currency has no rate (never read at 1, which stored
+ * ¥450 as $450) and when a line has no price yet (a total with a blank counted
+ * as zero records the order as cheaper than it was). Rounded to cents.
+ */
+export function purchaseOrderTotalUsd(
+  tx: LedgerTransaction,
+  rates: readonly ExchangeRate[] | null | undefined,
+): number | undefined {
+  if (tx.items.length === 0 || tx.items.some((item) => item.unpriced)) return undefined;
+  const usd = purchaseSpendInUsd([tx], rates).priced[0]?.usd;
+  return usd === undefined ? undefined : Math.round(usd * 100) / 100;
+}
+
+/**
+ * What an order line carries for a tea's price. A tea sold by the piece (a
+ * cake, a brick, teaware) is priced per piece. A loose tea priced "per N
+ * grams" is priced PER GRAM on the line, because the line multiplies by grams:
+ * putting the per-100 g figure there as if it were per gram counted 200 g of a
+ * ¥450/100 g tea as ¥90,000. A loose tea with no gram size is its price whole.
+ */
+export function ledgerLinePrice(
+  priceAmount: number | null | undefined,
+  pricePerUnitGrams: number | null | undefined,
+  soldByPiece: boolean,
+): { pricePerUnit: number; priceIsPerGram: boolean } {
+  const amount = priceAmount ?? 0;
+  if (soldByPiece || !pricePerUnitGrams || pricePerUnitGrams <= 0) return { pricePerUnit: amount, priceIsPerGram: false };
+  return { pricePerUnit: amount / pricePerUnitGrams, priceIsPerGram: true };
+}

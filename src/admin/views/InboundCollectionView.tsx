@@ -7,11 +7,7 @@ import {
 import { api } from '../../lib/api';
 import { useToast } from '../components/Toast';
 import type { InboundCollectionDetail } from '../../types';
-
-function formatWhen(iso?: string | null): string {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
+import { stampDay } from '../../lib/serverStamp';
 
 export const InboundCollectionView: React.FC = () => {
   const { pubId } = useParams<{ pubId: string }>();
@@ -142,7 +138,7 @@ export const InboundCollectionView: React.FC = () => {
               </p>
             )}
             <p className="text-ui-11 text-tea-text-dim mt-1">
-              Shared {formatWhen(pub.published_at)}
+              Shared {stampDay(pub.published_at) || '—'}
             </p>
           </section>
 

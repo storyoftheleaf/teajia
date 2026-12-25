@@ -5,6 +5,7 @@ import { useAppStore } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { AccountApplication, AccountKind } from '../../types';
 import { useStepParam } from '../../hooks/useStepParam';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 const initialsForName = (raw: string): string => {
   const source = (raw || '').trim();
@@ -39,13 +40,6 @@ const TIER_LABEL: Record<string, string> = {
   basic: 'Basic',
   verified: 'Verified',
   partner: 'Partner',
-};
-
-const formatDate = (iso: string | null | undefined): string => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
 };
 
 export const PlatformAccessView: React.FC = () => {
@@ -393,7 +387,7 @@ const PendingRow: React.FC<{ application: AccountApplication; onChange: () => Pr
           <div className="font-display text-ui-15 text-tea-text truncate">{displayName}</div>
           <div className="text-ui-12 text-tea-text-dim mt-0.5 truncate">{application.applicant_email}</div>
           <div className="text-ui-12 text-tea-text-sec mt-1">
-            Applied {formatDate(application.created_at)} for a {kindLabel} account.
+            Applied {stampDayMonth(application.created_at)} for a {kindLabel} account.
           </div>
         </div>
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-ui-9 uppercase font-sans tracking-caps bg-tea-elevated text-tea-text-sec flex-shrink-0">
@@ -644,7 +638,7 @@ const PlatformRegister: React.FC<{ onChange: () => Promise<void> | void }> = ({ 
           <div className="space-y-3">
             {auditEntries.map(entry => (
               <div key={entry.id} className="text-tea-text text-ui-14 leading-[1.6]">
-                <span className="text-tea-text-dim font-mono text-ui-12">{formatDate(entry.created_at)}</span>
+                <span className="text-tea-text-dim font-mono text-ui-12">{stampDayMonth(entry.created_at)}</span>
                 {' · '}
                 <span>{entry.actor_email || 'system'} {entry.action.replace(/_/g, ' ').replace(/\./g, ' ')}{entry.target_id ? ` · ${entry.target_id}` : ''}</span>
               </div>

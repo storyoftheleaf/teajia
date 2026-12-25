@@ -6,6 +6,7 @@ import { api } from '../../../lib/api';
 import { LoadFailed } from '../../../components/shared/LoadFailed';
 import { usePrivateQueryScope } from '../../hooks/usePrivateQueryScope';
 import type { HostLiveProps } from './TastingControlRoom';
+import { romanShort } from '../../../lib/roman';
 
 interface ShareScreenProps extends HostLiveProps {
   sessionId: string;
@@ -161,5 +162,3 @@ export function ShareScreen({ sessionId, completed, liveQuery }: ShareScreenProp
   );
 }
 
-const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function romanShort(i: number): string { return ROMAN[i] ?? String(i + 1); }

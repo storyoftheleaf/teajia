@@ -3,7 +3,7 @@ import React from 'react';
 import { Page, Text, View, Document, StyleSheet, Font } from '@react-pdf/renderer';
 import type { LedgerTransaction, LedgerLineItem } from '../../lib/ledgerStore';
 import type { Currency } from '../../admin/types';
-import { orderMoney } from './curatePricing';
+import { orderMoney } from '../curate/curatePricing';
 
 Font.register({
   family: 'Plus Jakarta Sans',

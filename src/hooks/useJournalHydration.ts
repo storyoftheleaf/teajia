@@ -2,11 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { AUTH_TOKEN_CHANGED_EVENT } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { hydrateTastingJournal, isCurrentJournalScope } from '../lib/tastingJournalSync';
-
-function subscribeToToken(listener: () => void): () => void {
-  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
-  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
-}
+import { subscribeToToken } from './useMayHost';
 
 export function useJournalHydration(enabled = true) {
   const accountId = useAppStore(state => state.activeAccountId);

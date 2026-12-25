@@ -6,6 +6,7 @@ import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useAppStore, selectHasBundle } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { ProfileSuggestion, ProfileSuggestionDecision, ProfileSuggestionFieldStatus } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── Suggestions Inbox: Surface 6 per docs/NETWORK_UI_BRIEF.md ───────────────
 //
@@ -18,13 +19,6 @@ import type { ProfileSuggestion, ProfileSuggestionDecision, ProfileSuggestionFie
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-}
 
 /** Human-readable label for a canonical field name. */
 function fieldLabel(name: string): string {
@@ -392,7 +386,7 @@ const BundleRow: React.FC<BundleRowProps> = ({ suggestion, onRefetch }) => {
   const suggestedByLine = [
     suggestion.suggested_by_user_name || suggestion.suggested_by_email || 'a partner',
     suggestion.suggested_by_account_name,
-    formatDate(suggestion.created_at),
+    stampDayMonth(suggestion.created_at),
   ].filter(Boolean).join(' · ');
 
   return (

@@ -10,6 +10,7 @@ import { Figure, IndexFrame, IndexRow, Settled } from '../components/IndexRow';
 import { ActionWord, Trouble } from '../components/Sheet';
 import { Dot, NOTE, Waits } from '../components/sendType';
 import type { WholesaleOrderStatus, WholesaleOrderSummary } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── WholesaleOrdersList: Surface 9 (index) per docs/NETWORK_UI_BRIEF.md ─────
 //
@@ -22,13 +23,6 @@ import type { WholesaleOrderStatus, WholesaleOrderSummary } from '../../types';
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-}
 
 function formatAmount(amount: number | null, currency: string): string {
   if (amount == null) return '';
@@ -68,7 +62,7 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, hasSell, on
   const when = order.submitted_at ?? order.created_at;
   const date = when ? new Date(when) : null;
   const dated = date && !isNaN(date.getTime()) ? date : null;
-  const dateLabel = formatDate(when);
+  const dateLabel = stampDayMonth(when);
 
   const totalLine = !hasSell ? null : order.total_amount != null
     ? `${formatAmount(order.total_amount, order.currency)} total`

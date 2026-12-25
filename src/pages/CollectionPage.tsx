@@ -10,12 +10,12 @@ export default function CollectionPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   if (params.get('card')) return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
+    <div className="page-column pt-6 pb-nav-gap-lg">
       <ReceivedCards />
     </div>
   );
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
+    <div className="page-column pb-nav-gap-lg">
       <MyCollection
         onBack={() => navigate(-1)}
         onViewItem={(item: InventoryItem) => navigate(`/shop/product/${item.id}`)}

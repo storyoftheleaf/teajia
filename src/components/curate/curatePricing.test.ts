@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { curateShelfPreview, orderMoney, purchaseSpendInUsd } from './curatePricing';
+import { curateShelfPreview, ledgerItemAmount, ledgerLinePrice, orderMoney, purchaseOrderTotalUsd, purchaseSpendInUsd } from './curatePricing';
 import { calculatePricing } from '../../admin/utils';
 import { roundPriceUp } from '../../lib/markup';
 import type { LedgerTransaction } from '../../lib/ledgerStore';
@@ -16,12 +16,21 @@ const rates: ExchangeRate[] = [
 const shopFreightPerKgUsd = 85 / 7;
 
 describe('curateShelfPreview', () => {
+  it('declines absent costs but keeps an explicitly free tea priceable', () => {
+    const input = { costAmount: 0, grams: 100, currency: 'Yuan', rates, shopFreightPerKgUsd };
+    for (const absent of [null, undefined]) {
+      expect(curateShelfPreview({ ...input, costAmount: absent as unknown as number })).toBeNull();
+    }
+    expect(curateShelfPreview(input)).toMatchObject({ costPerGramSource: 0 });
+    const capture = readFileSync(resolve('src/components/TeaCompass/CaptureCard.tsx'), 'utf8');
+    expect(capture).toContain("entry.category === 'tea' && entry.priceAmount != null && entry.pricePerUnitGrams");
+  });
   it('prices a yuan tea exactly as the admin price preview does, freight and markup included', () => {
     const preview = curateShelfPreview({ costAmount: 380, grams: 100, currency: 'Yuan', rates, shopFreightPerKgUsd });
     const admin = calculatePricing(380, 85, 100, 'Yuan', rates);
     expect(preview).not.toBeNull();
     expect(preview!.retailPerGramUsd).toBeCloseTo(admin.suggestedRetailUSD, 10);
-    // (3.8 + 0.085) yuan a gram, in dollars, times three.
+    // 3.8 yuan a gram times three, plus 0.085 of freight, in dollars, rounded up to the cent.
     expect(preview!.retailPerGramUsd).toBeCloseTo(roundPriceUp((3.8 / 7) * 3 + 0.085 / 7), 10);
     expect(preview!.freightPerKgSource).toBeCloseTo(85, 10);
   });
@@ -91,11 +100,63 @@ describe('purchaseSpendInUsd', () => {
 
 describe('Curate holds no pricing of its own', () => {
   it('the capture card has no freight setting, and no markup written into it', () => {
-    const card = readFileSync(resolve(__dirname, 'CaptureCard.tsx'), 'utf8');
+    const card = readFileSync(resolve(__dirname, '../TeaCompass/CaptureCard.tsx'), 'utf8');
     const store = readFileSync(resolve(__dirname, '../../lib/teaCompassStore.ts'), 'utf8');
     expect(store).not.toMatch(/shippingRatePerKg/);
     expect(card).not.toMatch(/shippingRatePerKg/);
     expect(card).not.toMatch(/\)\s*\*\s*3\b/);
+  });
+});
+
+describe('an order\'s money (v1 ledger)', () => {
+  const tx = (items: Array<Partial<import('../../lib/ledgerStore').LedgerLineItem>>, currency = 'Yuan'): LedgerTransaction => ({
+    id: 'tx-1', direction: 'purchase', counterpartyName: 'Wang Laoshi', counterpartyId: 'vendor-wang', status: 'draft',
+    currency: currency as never, createdAt: '', updatedAt: '', photos: [],
+    items: items.map((item, i) => ({ id: `l-${i}`, addedAt: '', name: `Tea ${i}`, quantityUnits: 1, priceIsPerGram: false, pricePerUnit: 0, currency: 'Yuan', ...item })) as never,
+  });
+
+  it('never adds yuan and Taiwan dollars into one figure', () => {
+    const money = orderMoney(tx([{ pricePerUnit: 450, currency: 'Yuan' }, { pricePerUnit: 1800, currency: 'NT' }]));
+    expect(money.mixed).toBe(true);
+    expect(money.parts).toEqual([{ currency: 'Yuan', amount: 450 }, { currency: 'NT', amount: 1800 }]);
+  });
+
+  it('counts one money as one figure, and leaves a tea with no price out', () => {
+    const money = orderMoney(tx([{ pricePerUnit: 450 }, { pricePerUnit: 300 }, { pricePerUnit: 0, unpriced: true }]));
+    expect(money).toMatchObject({ mixed: false, parts: [{ currency: 'Yuan', amount: 750 }], unpriced: 1 });
+  });
+
+  it('records total_usd in dollars, converted at the shop\'s rates', () => {
+    expect(purchaseOrderTotalUsd(tx([{ pricePerUnit: 450 }]), rates)).toBeCloseTo(450 / 7, 2);
+    // A basket holding two moneys converts each line in its own.
+    expect(purchaseOrderTotalUsd(tx([{ pricePerUnit: 700 }, { pricePerUnit: 3200, currency: 'NT' }]), rates)).toBe(200);
+  });
+
+  it('leaves total_usd out when a currency has no rate, never reading it at 1', () => {
+    expect(purchaseOrderTotalUsd(tx([{ pricePerUnit: 450, currency: 'HKD' }], 'HKD'), rates)).toBeUndefined();
+    expect(purchaseOrderTotalUsd(tx([{ pricePerUnit: 450 }]), null)).toBeUndefined();
+  });
+
+  it('leaves total_usd out when a tea has no price yet, rather than understating the order', () => {
+    expect(purchaseOrderTotalUsd(tx([{ pricePerUnit: 450 }, { pricePerUnit: 0, unpriced: true }]), rates)).toBeUndefined();
+  });
+});
+
+describe('an order line\'s price (v1 ledger)', () => {
+  it('prices a loose tea sold "per 100 g" per gram, so 200 g of ¥450/100 g is ¥900, not ¥90,000', () => {
+    const price = ledgerLinePrice(450, 100, false);
+    expect(price).toEqual({ pricePerUnit: 4.5, priceIsPerGram: true });
+    const line = { id: 'l', addedAt: '', name: 'Jingmai', quantityGrams: 200, currency: 'Yuan' as const, ...price };
+    expect(ledgerItemAmount(line)).toBe(900);
+  });
+
+  it('prices a cake or teaware by the piece, whatever gram size is written beside it', () => {
+    expect(ledgerLinePrice(1200, 357, true)).toEqual({ pricePerUnit: 1200, priceIsPerGram: false });
+  });
+
+  it('takes a loose tea with no gram size as its price whole, and no price as a placeholder 0', () => {
+    expect(ledgerLinePrice(300, undefined, false)).toEqual({ pricePerUnit: 300, priceIsPerGram: false });
+    expect(ledgerLinePrice(undefined, 100, false)).toEqual({ pricePerUnit: 0, priceIsPerGram: true });
   });
 });
 

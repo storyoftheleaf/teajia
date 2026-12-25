@@ -6,7 +6,7 @@ import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../tea/TeaCar
 import { useRates } from '../../admin/hooks/useAdminData';
 import { formatCurrency } from '../../admin/utils';
 import { rateToUsd } from '../../lib/currency';
-import { purchaseSpendInUsd } from './curatePricing';
+import { purchaseSpendInUsd } from '../curate/curatePricing';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

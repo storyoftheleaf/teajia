@@ -27,9 +27,10 @@ export function quickStarts({ sells, stocks, hosts, owns, onNote }: { sells: boo
   ];
 }
 
-/** One storey above the phone's bottom bar. Drawn on the page itself, so the fade behind the bars stays under it. */
+/** One storey above the phone's bottom bar. Drawn on the page itself, so the fade behind the bars stays under it.
+    The storey is dark in both themes, so its words keep the dark theme's colours. */
 export function Storey({ label, testId, children }: { label: string; testId: string; children: React.ReactNode }) {
-  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey z-nav">{children}</nav>, document.body);
+  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey dark z-nav">{children}</nav>, document.body);
 }
 
 export function QuickStarts({ starts, storey }: { starts: QuickStart[]; storey: boolean }) {

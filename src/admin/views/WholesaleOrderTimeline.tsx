@@ -13,6 +13,7 @@ import type {
   WholesaleOrderStatus,
   WholesaleTransitionBody,
 } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── WholesaleOrderTimeline: Surface 9 per docs/NETWORK_UI_BRIEF.md ──────────
 //
@@ -25,13 +26,6 @@ import type {
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
-
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-}
 
 function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return '';
@@ -105,29 +99,29 @@ function currentStateSentence(
 
     case 'submitted':
       return role === 'buyer' ? (
-        <>You sent this to {supplierName} on {formatDate(order.submitted_at)}. Awaiting his confirmation.</>
+        <>You sent this to {supplierName} on {stampDayMonth(order.submitted_at)}. Awaiting his confirmation.</>
       ) : (
-        <>{buyerName} sent this on {formatDate(order.submitted_at)}. Confirm or reply with adjustments.</>
+        <>{buyerName} sent this on {stampDayMonth(order.submitted_at)}. Confirm or reply with adjustments.</>
       );
 
     case 'replied':
       return role === 'buyer' ? (
-        <>{supplierName} replied with adjustments on {formatDate(order.replied_at)}. Review the note and resubmit.</>
+        <>{supplierName} replied with adjustments on {stampDayMonth(order.replied_at)}. Review the note and resubmit.</>
       ) : (
-        <>You replied with adjustments on {formatDate(order.replied_at)}. Awaiting {buyerName}'s response.</>
+        <>You replied with adjustments on {stampDayMonth(order.replied_at)}. Awaiting {buyerName}'s response.</>
       );
 
     case 'confirmed':
       return role === 'buyer' ? (
-        <>{supplierName} confirmed your order on {formatDate(order.confirmed_at)}. They'll ship within the week and update with tracking when it goes out.</>
+        <>{supplierName} confirmed your order on {stampDayMonth(order.confirmed_at)}. They'll ship within the week and update with tracking when it goes out.</>
       ) : (
-        <>You confirmed {buyerName}'s order on {formatDate(order.confirmed_at)}. Ship when ready and add tracking.</>
+        <>You confirmed {buyerName}'s order on {stampDayMonth(order.confirmed_at)}. Ship when ready and add tracking.</>
       );
 
     case 'shipped':
       return role === 'buyer' ? (
         <>
-          {supplierName} shipped your order on {formatDate(order.shipped_at)}
+          {supplierName} shipped your order on {stampDayMonth(order.shipped_at)}
           {order.carrier ? ` with ${order.carrier}` : ''}.{' '}
           {order.tracking_number ? (
             <>
@@ -149,18 +143,18 @@ function currentStateSentence(
           ) : null}
         </>
       ) : (
-        <>You marked this shipped on {formatDate(order.shipped_at)}. {buyerName} will record receipt when it arrives.</>
+        <>You marked this shipped on {stampDayMonth(order.shipped_at)}. {buyerName} will record receipt when it arrives.</>
       );
 
     case 'received':
       return role === 'buyer' ? (
-        <>Receipt was recorded on {formatDate(order.received_at)}. Stock is in your inventory.</>
+        <>Receipt was recorded on {stampDayMonth(order.received_at)}. Stock is in your inventory.</>
       ) : (
-        <>{buyerName} marked this received on {formatDate(order.received_at)}.</>
+        <>{buyerName} marked this received on {stampDayMonth(order.received_at)}.</>
       );
 
     case 'cancelled': {
-      const cancelDate = formatDate(order.cancelled_at);
+      const cancelDate = stampDayMonth(order.cancelled_at);
       const cancelledBy =
         supplier && order.cancelled_by_account_id === supplier.id ? supplierName
         : order.cancelled_by_account_id === buyer.id ? buyerName
@@ -1054,12 +1048,12 @@ function ScopedTimeline({ accountId, orderId }: { accountId: string; orderId?: s
 
   // Build timestamps for header
   const timestampParts: string[] = [];
-  if (order.submitted_at) timestampParts.push(`Submitted ${formatDate(order.submitted_at)}`);
-  if (order.replied_at) timestampParts.push(`Replied ${formatDate(order.replied_at)}`);
-  if (order.confirmed_at) timestampParts.push(`Confirmed ${formatDate(order.confirmed_at)}`);
-  if (order.shipped_at) timestampParts.push(`Shipped ${formatDate(order.shipped_at)}`);
-  if (order.received_at) timestampParts.push(`Received ${formatDate(order.received_at)}`);
-  if (order.cancelled_at) timestampParts.push(`Cancelled ${formatDate(order.cancelled_at)}`);
+  if (order.submitted_at) timestampParts.push(`Submitted ${stampDayMonth(order.submitted_at)}`);
+  if (order.replied_at) timestampParts.push(`Replied ${stampDayMonth(order.replied_at)}`);
+  if (order.confirmed_at) timestampParts.push(`Confirmed ${stampDayMonth(order.confirmed_at)}`);
+  if (order.shipped_at) timestampParts.push(`Shipped ${stampDayMonth(order.shipped_at)}`);
+  if (order.received_at) timestampParts.push(`Received ${stampDayMonth(order.received_at)}`);
+  if (order.cancelled_at) timestampParts.push(`Cancelled ${stampDayMonth(order.cancelled_at)}`);
 
   const timelineEvents = buildTimeline(order, supplier, buyer, hasSell);
 

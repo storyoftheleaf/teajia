@@ -43,7 +43,7 @@ import { useRates } from '../../admin/hooks/useAdminData';
 import { usePurchaseLogistics } from '../../admin/hooks/usePurchaseLogistics';
 import type { LogisticsTracking } from '../../lib/logisticsTypes';
 import { purchaseArrivalAction, purchaseArrivalTiming } from '../../lib/purchaseArrivalTiming';
-import { formatOrderAmount, orderMoney } from './curatePricing';
+import { formatOrderAmount, orderMoney } from '../curate/curatePricing';
 import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../tea/TeaCard';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 

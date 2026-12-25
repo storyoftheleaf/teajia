@@ -23,6 +23,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, ACCENTS,
 } from './immersive';
+import { hexA } from './articleParts';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -63,15 +64,6 @@ const TEA_PROFILES: Record<string, TeaProfile> = {
 const RADAR_AXES = ['Floral', 'Fruity', 'Sweet', 'Roasted', 'Woody', 'Mineral'];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-/** Convert a hex colour + alpha to rgba(...) string. */
-function hexA(hex: string, a: number): string {
-  const h = hex.replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return `rgba(${r},${g},${b},${a})`;
-}
 
 /**
  * Build an SVG arc path for one wheel segment (annular sector).

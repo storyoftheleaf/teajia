@@ -119,6 +119,15 @@
   --fs-article-aside: clamp(17px, 2.1vw, 20px);    /* magazine italic asides and captions */
   --fs-article-heading: clamp(28px, 4.8vw, 54px);  /* magazine chapter headings */
   --fs-article-subheading: clamp(28px, 4.2vw, 42px);
+  /* The parts the Read articles share (src/pages/read/articleParts.tsx). */
+  --fs-read-plate-label: 9px;
+  --fs-read-caption: 13px;
+  --fs-read-question: clamp(21px, 2.6vw, 26px);
+  --fs-read-fact-key: 11px;                     /* "In brief": the fact's name */
+  --fs-read-fact: 15px;
+  --fs-read-kicker: 10px;
+  --read-question-indent: 20px;
+  --fs-read-numeral: 30px;                      /* a movement's italic numeral */
   /* Fixed-canvas sizes scale with the Magazine Carousel card. */
   --fs-carousel-quote-credit: 20px;
   --fs-carousel-continued-quote-credit: 37px;
