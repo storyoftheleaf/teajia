@@ -84,9 +84,9 @@ export async function startWalk(journey) {
   return { person, shoot, finish };
 }
 
-export async function signInAs(name) {
-  const answer = await fetch(`${API}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifier: name, password: name }) });
+export async function signInAs(name, password = name) {
+  const answer = await fetch(`${API}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifier: name, password }) });
   if (!answer.ok) throw new Error(`Sign in as ${name}: ${answer.status}`);
   const body = await answer.json();
-  return { token: body.token, account: body.active_account_id };
+  return { token: body.token, account: body.active_account_id ?? '' };
 }

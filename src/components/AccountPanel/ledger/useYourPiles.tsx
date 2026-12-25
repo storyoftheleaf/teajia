@@ -18,7 +18,7 @@ import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { HOST_TABLE_PATH } from '../../../hooks/useMayHost';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
 import type { PayAccessTable } from '../../profile/types';
-import { guestWhatsApp, hostTableQueryKey } from '../../host/hostTableParts';
+import { guestWhatsApp, hostTableQueryKey, seatWhatsApp } from '../../host/hostTableParts';
 import type { InvoicesTable } from '../invoicesWaiting';
 import { daysWord } from '../primitives';
 import { RecordQuestionAsk } from './RecordQuestions';
@@ -200,26 +200,29 @@ export function useYourPiles(input: YourPilesInput): { piles: Pile[]; tidy: () =
     actions: [{ label: 'Answer', to: teasPath(table.table_id), primary: true }],
     more: `${table.count === 1 ? 'Someone coming would like' : 'People coming would like'} a certain tea at ${table.title}. Answer opens the table’s teas, where you say yes or no.`,
   });
-  const seatRow = (table: HostedTableSummary, guest: HostedTableGuest): PileRow => {
-    const message = guestWhatsApp(guest);
+  const seatRow = (table: HostedTableDetail['table'], guest: HostedTableGuest): PileRow => {
+    const key = `seat-${table.id}-${guest.id}`;
     const who = firstName(guest.full_name);
+    const seated = `${who} has a seat`;
+    const message = answered.get(key)?.words === seated ? seatWhatsApp(guest, table) : guestWhatsApp(guest);
     const words = [guest.plus_one ? `Would bring ${daysWord(guest.plus_one)} more.` : '', guest.note ? `“${guest.note}”` : '', guest.asked_again_note ? `Asked again: “${guest.asked_again_note}”` : ''].filter(Boolean).join(' ');
     return stand(yesNo('tables', {
-      key: `seat-${table.id}-${guest.id}`, testId: 'ledger-ask-seat', inset: true, title: guest.full_name,
+      key, testId: 'ledger-ask-seat', inset: true, title: guest.full_name,
       line: guest.asked_again ? 'Asks once more for a seat' : 'Asks for a seat',
       more: `${words ? `${words} ` : ''}Yes gives ${who} a seat at ${table.title}, on ${dayWords(table.event_date, table.timezone)}. No closes the ask.${message ? ' Then Message opens WhatsApp to tell them.' : ''}`,
       go: { label: 'All the guests', to: guestsPath(table.id) },
       actions: message ? [{ label: 'Message', href: message }] : [],
-    }, () => api.tables.sayYes(table.id, guest.id), () => api.tables.sayNo(table.id, guest.id), [`${who} has a seat`, `${who} was told no`], [hostTableQueryKey(table.id), ['me-tables']]));
+    }, () => api.tables.sayYes(table.id, guest.id), () => api.tables.sayNo(table.id, guest.id), [seated, `${who} was told no`], [hostTableQueryKey(table.id), ['me-tables']]));
   };
   const tableRows: PileRow[] = [];
   const teaAsks = needs?.tea_asks ?? [];
   for (const table of tables) {
     const at = seatTables.indexOf(table);
-    const guests = at < 0 ? undefined : details[at]?.data?.guests;
+    const detail = at < 0 ? undefined : details[at]?.data;
+    const guests = detail?.guests;
     const teas = teaAsks.find(ask => ask.table_id === table.id);
-    const rows: PileRow[] = Array.isArray(guests)
-      ? guests.filter(guest => guest.status === 'requested' || answered.has(`seat-${table.id}-${guest.id}`)).map(guest => seatRow(table, guest))
+    const rows: PileRow[] = detail && Array.isArray(guests)
+      ? guests.filter(guest => guest.status === 'requested' || answered.has(`seat-${table.id}-${guest.id}`)).map(guest => seatRow(detail.table, guest))
       : [];
     if (at >= 0 && rows.length === 0 && table.guests.requested > 0) rows.push({
       key: `ask-${table.id}`, testId: 'ledger-ask-seat', inset: true, count: table.guests.requested,

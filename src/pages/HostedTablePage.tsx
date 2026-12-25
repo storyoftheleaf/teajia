@@ -96,7 +96,10 @@ function TableLines(props: HostTablePartProps) {
   // An older link's part (`after`, `guests`) opens what is next too.
   // A line the address names opens at once, even while the others are still being read,
   // and one that is open stays open while saving who came reads them again.
-  const next = first && moments.some(moment => moment.key === first) ? first : nextMoment(moments);
+  const has = (key: TableMoment['key'] | null | undefined) => moments.some(moment => moment.key === key);
+  // Once the last guest asking is answered, their line goes and who is coming opens, where the host can write to them.
+  const allAnswered = (first === 'asked' || part === 'asked') && !has('asked') && has('coming');
+  const next = allAnswered ? 'coming' : first && has(first) ? first : nextMoment(moments);
   const open = part === 'none' ? null : moments.find(moment => moment.key === part && !moment.waits)?.key ?? (first === undefined ? null : next);
   const notices = <SeatNoticeList notices={props.detail.notices ?? []} headingId="host-table-notices" />;
   return (

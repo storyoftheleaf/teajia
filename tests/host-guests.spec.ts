@@ -98,14 +98,16 @@ test('a waiting guest becomes Coming on Yes, a No moves them, and the photograph
   await mei.getByRole('button', { name: 'Yes to Mei Asks' }).click();
   await expect(waiting.locator('[data-host-guest="g-mei"]')).toHaveCount(0);
   await openLine(page, 'coming');
-  await expect(coming.locator('[data-host-guest="g-mei"]')).toBeVisible();
+  // The good news is already written, with the invitation's link; the host sends it.
+  await expect(coming.locator('[data-host-guest="g-mei"]').getByRole('link', { name: 'Message in WhatsApp' })).toHaveAttribute('href',
+    `https://wa.me/6281200000001?text=${encodeURIComponent('You have a seat. Open the invitation again to see the way in. https://teajia.test/event/ana-next')}`);
   await expect(page.getByText('2 of 4 seats taken')).toBeVisible();
 
   await openLine(page, 'asked');
   await waiting.getByRole('button', { name: 'No to Tao Asks' }).click();
   // Nobody is left asking, so the line itself goes.
   await expect(page.locator('[data-host-moment="asked"]')).toHaveCount(0);
-  await openLine(page, 'coming');
+  // Who is coming opens by itself once everyone is answered.
   await expect(notComing.locator('[data-host-guest="g-tao"]')).toBeVisible();
   expect(calls).toEqual(['yes g-mei', 'no g-tao']);
   await noSideScroll(page);

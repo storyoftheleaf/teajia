@@ -74,6 +74,18 @@ export function guestWhatsApp(guest: Pick<HostedTableGuest, 'phone'>, text?: str
   return text ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : `https://wa.me/${digits}`;
 }
 
+type SeatTable = Pick<HostedTableDetail['table'], 'event_date' | 'link' | 'has_address'>;
+
+/** What a host's Yes says to the guest, with the invitation's link. The way in is named only once the host has written the address. */
+export function seatMessage(table: Pick<SeatTable, 'link' | 'has_address'>): string {
+  return `You have a seat. Open the invitation again to see ${table.has_address === 0 ? 'it' : 'the way in'}. ${table.link}`;
+}
+
+/** WhatsApp to a guest with a seat at a table still to come: the good news already written, for the host to send. */
+export function seatWhatsApp(guest: Pick<HostedTableGuest, 'phone'>, table: SeatTable): string | null {
+  return guestWhatsApp(guest, tableHasBegun(table.event_date) ? undefined : seatMessage(table));
+}
+
 /** The words that go with a guest's thank-you link, the same in WhatsApp and in an email. */
 export function thanksMessage(title: string, link: string): string {
   return `Thank you for sitting at ${title}. Here is a place to keep the sit: ${link}`;
