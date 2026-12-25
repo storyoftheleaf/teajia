@@ -1,3 +1,14 @@
+---
+title: "How a tea listing is written"
+kg:
+  id: teajia:tea-writing-style
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:tea-ladders", "teajia:wisdom-base"]
+---
+
 # Teajia Product Description Style Guide
 
 > The permanent, always-referenced standard for writing product descriptions on

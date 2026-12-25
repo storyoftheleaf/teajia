@@ -1,3 +1,14 @@
+---
+title: "One tea record and the material joined to it"
+kg:
+  id: teajia:tea-record
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:ar-create-connection"]
+---
+
 # One tea record, connected source material
 
 ## Working in this change

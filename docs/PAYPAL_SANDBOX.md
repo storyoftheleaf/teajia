@@ -1,3 +1,14 @@
+---
+title: "Rehearsing PayPal payments"
+kg:
+  id: teajia:paypal-sandbox
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:us-shipping"]
+---
+
 # PayPal sandbox checkout
 
 The customer order page can create a PayPal Sandbox order, redirect the customer to PayPal for approval, then capture and verify the payment on return. Verified completed receipts enter the existing invoice payment ledger and trigger the existing paid-stock transition. A return URL, customer report, approved-but-uncaptured order, pending receipt, wrong amount/currency/merchant or mismatched order never marks an invoice paid.

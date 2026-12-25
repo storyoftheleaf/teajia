@@ -669,7 +669,8 @@ test.describe('refined public shop', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
       for (const choice of [amount, purchase.getByRole('button', { name: 'Add to order', exact: true })]) {
-        await expect.poll(() => choice.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        // The box is drawn smaller than a fingertip needs; the tap reaches past it (Adrian, 2026-12-25).
+        await expect.poll(() => choice.evaluate(el => parseFloat(getComputedStyle(el, '::after').height))).toBeGreaterThanOrEqual(44);
       }
     }
     const rate = amount.locator('.alcove-dock-rate');
@@ -723,7 +724,16 @@ test.describe('refined public shop', () => {
     await expect(page.locator('.label-plate')).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Keep']);
+    // Below 1024px the order bar is the tea page's own, and its heart is Keep (Adrian, 2026-12-25).
+    const ribbon = page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button');
+    if (page.viewportSize()!.width < 1024) {
+      await expect(ribbon).toHaveCount(0);
+      const bar = page.locator('.commerce-dock');
+      await expect(bar.getByRole('button', { name: 'Collect' })).toBeVisible();
+      const [dock, add, nav] = await Promise.all([bar.boundingBox(), bar.getByRole('button', { name: 'Add to order' }).boundingBox(), page.getByTestId('bottom-tab-bar').boundingBox()]);
+      // As much room above the boxes as below them.
+      expect(Math.abs((add!.y - dock!.y) - (nav!.y - add!.y - add!.height))).toBeLessThanOrEqual(1.5);
+    } else await expect(ribbon).toHaveText(['Keep']);
 
     // Back is a real history step now rather than a modal dismissal, and it
     // still has to land on the shop with the right tab showing. The tab is in

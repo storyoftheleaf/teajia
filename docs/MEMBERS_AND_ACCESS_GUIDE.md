@@ -1,3 +1,12 @@
+---
+title: "Who may do what in an account"
+kg:
+  id: teajia:members-and-access
+  type: document
+  status: active
+  audience: private
+---
+
 # Members and Access Guide
 
 Members belong to one account. Australia members operate only inside Australia unless they are also invited to another account.

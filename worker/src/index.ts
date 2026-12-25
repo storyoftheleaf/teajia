@@ -22127,7 +22127,43 @@ const handleGetGuestInvite: Handler = async (_request, env, params) => {
 };
 
 // POST /api/events/:slug/interest
+// Forms anyone can send without signing in. Guests at one table share a network,
+// so they use the after-sit limit (90 a minute), not the tighter RSVP one.
+const OPEN_TASTING_MAX_BYTES = 64 * 1024;
+const OPEN_INTEREST_MAX_BYTES = 8 * 1024;
+
+async function limitOpenForm(request: Request, env: Env, form: string): Promise<Response | null> {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  return enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', `${form}:${ip}`);
+}
+
+/** Reads an open form's JSON, stopping as soon as it passes maxBytes. */
+async function readOpenForm(request: Request, maxBytes: number): Promise<{ body: Record<string, any> } | { error: Response }> {
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = '';
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > maxBytes) {
+      await reader.cancel();
+      return { error: restError(413, 'That is too long to save', 'payload_too_large') };
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  text += decoder.decode();
+  try {
+    const body = JSON.parse(text);
+    if (body && typeof body === 'object' && !Array.isArray(body)) return { body };
+  } catch { /* answered below */ }
+  return { error: restError(400, 'Invalid JSON', 'invalid_json') };
+}
+
 const handleEventInterest: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'event-interest');
+  if (limited) return limited;
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id FROM events e JOIN accounts a ON a.id = e.account_id
      WHERE e.slug = ? AND ${privateHostDoorSql(env)}`
@@ -22136,7 +22172,9 @@ const handleEventInterest: Handler = async (request, env, params) => {
   if (!event) return json({ error: 'Event not found' }, 404);
   const accountId = event.account_id as string;
 
-  const body = await request.json() as { name?: string; phone?: string; email?: string };
+  const form = await readOpenForm(request, OPEN_INTEREST_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body as { name?: string; phone?: string; email?: string };
   const name = body.name?.trim() || '';
   const phone = body.phone?.trim() || '';
   const email = body.email?.trim() || '';
@@ -22759,13 +22797,17 @@ const handleGetSamplesBySet: Handler = async (request, env, params) => {
 // Public/Guest: POST /api/samples/:id/tastings
 // Resolve account from the sample row so tastings carry the same account_id.
 const handleAddSampleTasting: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'sample-tasting');
+  if (limited) return limited;
   const sample = await env.DB.prepare(
     'SELECT id, account_id FROM tea_samples WHERE id = ? AND archived_at IS NULL'
   ).bind(params.id).first();
   if (!sample) return json({ error: 'Sample not found' }, 404);
   const accountId = (sample.account_id as string) || BALI_ACCOUNT_ID;
 
-  const body = await request.json() as Record<string, any>;
+  const form = await readOpenForm(request, OPEN_TASTING_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body;
   const requestedId = typeof body.id === 'string' && body.id ? body.id : null;
   const id = requestedId || crypto.randomUUID();
 
@@ -28854,12 +28896,16 @@ const handleGetTableCard: Handler = async (request, env, params) => {
 };
 
 const handleSubmitTableVerdict: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'table-verdict');
+  if (limited) return limited;
   const tokenRow = await env.DB.prepare(
     'SELECT * FROM table_share_tokens WHERE token = ? AND expires_at > ?'
   ).bind(params.token, new Date().toISOString()).first() as Record<string, any> | null;
   if (!tokenRow) return json({ error: 'Card not found or expired' }, 404);
 
-  const body = await request.json() as {
+  const form = await readOpenForm(request, OPEN_TASTING_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body as {
     browser_token: string;
     verdict: string;
     notes?: string;
@@ -28886,66 +28932,6 @@ const handleSubmitTableVerdict: Handler = async (request, env, params) => {
   ]);
 
   return json({ success: true });
-};
-
-// ── Gift Sample (admin creates $0 gift order → populates recipient's queue) ──
-
-const handleGiftSample: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
-  const { accountId, userId } = ctx;
-
-  const body = await request.json() as {
-    customer_user_id: string;
-    entry_ids: string[];
-    note?: string;
-  };
-  if (!body.customer_user_id || !body.entry_ids?.length) {
-    return json({ error: 'customer_user_id and entry_ids required' }, 400);
-  }
-
-  const now = new Date().toISOString();
-
-  // Create compass entries in recipient's account with status = available_to_taste
-  const created: string[] = [];
-  for (const entryId of body.entry_ids) {
-    const entry = await env.DB.prepare(
-      'SELECT * FROM tea_compass_entries WHERE id = ? AND account_id = ?'
-    ).bind(entryId, accountId).first() as Record<string, any> | null;
-    if (!entry) continue;
-
-    const newId = crypto.randomUUID();
-    // Find recipient's account membership
-    const recipientMembership = await env.DB.prepare(
-      'SELECT account_id FROM account_members WHERE user_id = ? LIMIT 1'
-    ).bind(body.customer_user_id).first() as any;
-    const targetAccountId = recipientMembership?.account_id || accountId;
-
-    await env.DB.prepare(
-      `INSERT INTO tea_compass_entries
-         (id, user_id, account_id, name, chinese_name, type, form, year, season, origin_region,
-          category, photos, tea_key, status, notes, quantity, price_currency,
-          source_entry_id, is_sample, sample_grams, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'available_to_taste', ?, 1, 'NT', ?, 1, ?, ?, ?)`
-    ).bind(
-      newId, body.customer_user_id, targetAccountId,
-      entry.name, entry.chinese_name, entry.type, entry.form,
-      entry.year, entry.season, entry.origin_region, entry.category || 'tea',
-      '[]', entry.tea_key,
-      body.note || `Gifted sample from Teajia`, entry.id,
-      entry.sample_grams || null, now, now
-    ).run();
-    created.push(newId);
-
-    // Auto-create member connection (gift source)
-    const [ua, ub] = [userId, body.customer_user_id].sort();
-    await env.DB.prepare(
-      `INSERT OR IGNORE INTO member_connections (id, user_id_a, user_id_b, source, source_ref, created_at)
-       VALUES (?, ?, ?, 'gift', ?, ?)`
-    ).bind(crypto.randomUUID(), ua, ub, entryId, now).run();
-  }
-
-  return json({ created_entry_ids: created }, 201);
 };
 
 // ── Helper: upsert taste profile silently ──
@@ -36682,7 +36668,6 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/t/:token/verdict', handleSubmitTableVerdict],
 
   // Gift Sample RPC
-  ['POST', '/api/rpc/gift-sample', handleGiftSample],
 
   // Articles — Public
   ['GET', '/api/read/editorial-issue', handleGetReadIssue],

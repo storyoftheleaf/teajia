@@ -1,3 +1,12 @@
+---
+title: "What Teajia is, who it serves and who controls what"
+kg:
+  id: teajia:pillar
+  type: document
+  status: active
+  audience: private
+---
+
 # Teajia
 
 Teajia is a home for fine tea and the people who source it, study it and share it around a table. It grew out of Adrian’s twenty years of sourcing relationships. A tea can stay in a private collection, become something a shop offers, appear at a sit, or lead a reader to a grower’s story.

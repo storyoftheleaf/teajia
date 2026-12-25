@@ -1,3 +1,12 @@
+---
+title: "Known tradeoffs and when to revisit them"
+kg:
+  id: teajia:operational-notes
+  type: document
+  status: active
+  audience: private
+---
+
 # Operational Notes & Tradeoffs
 
 > Watch-list of intentional tradeoffs, residual risks, and items worth

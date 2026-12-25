@@ -1,5 +1,9 @@
 {
   "project": "teajia",
   "neighbours": ["ar-create"],
-  "pages": ["docs/*.md"]
+  "pages": [
+    "docs/*.md",
+    "docs/claude/*.md",
+    "docs/agents/*.md"
+  ]
 }

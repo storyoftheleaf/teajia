@@ -1,3 +1,14 @@
+---
+title: "Being found on Google and by AI"
+kg:
+  id: teajia:search-rules
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:homepage-search-text"]
+---
+
 # Being found on Google and by AI
 
 Built and **switched off**. Adrian, 2026-12-24: "I haven't figured out fulfillment and am not ready to launch this yet. However, I'm open to putting all that together as long as it's not switched on." Nothing here goes on without his word.

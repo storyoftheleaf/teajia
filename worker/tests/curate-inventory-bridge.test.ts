@@ -67,7 +67,7 @@ describe('actual HTTP sample bridge and durable tenancy', () => {
     const s = sample(db);
     await checked(await call(db, `/api/admin/samples/${s.id}`, 'PUT', { status: 'received' }));
     expect(tea(db).sample_state).toBe('received');
-    const response = await worker.fetch(new Request(`https://worker.test/api/samples/${s.id}/tastings`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'guest-tasting', tasterName: 'Guest', tasting: { body: ['full'] }, verdict: 'love', rating: 8 }) }), { DB: db as any, JWT_SECRET: JWT } as any);
+    const response = await worker.fetch(new Request(`https://worker.test/api/samples/${s.id}/tastings`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'guest-tasting', tasterName: 'Guest', tasting: { body: ['full'] }, verdict: 'love', rating: 8 }) }), { DB: db as any, JWT_SECRET: JWT, AFTER_SIT_LIMITER: { limit: async () => ({ success: true }) } } as any);
     await checked(response, 201);
     expect(sample(db).status).toBe('tasted');
     expect(tea(db).sample_state).toBe('tasted');

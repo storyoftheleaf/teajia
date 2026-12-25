@@ -1,3 +1,12 @@
+---
+title: "The six ladders and three depths a tea is told in"
+kg:
+  id: teajia:tea-ladders
+  type: document
+  status: active
+  audience: private
+---
+
 # How a tea is told: six ladders, three depths
 
 The one structure behind every tea page's reading (About this tea). It decides

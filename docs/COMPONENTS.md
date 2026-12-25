@@ -1,3 +1,14 @@
+---
+title: "The shared parts every screen is built from"
+kg:
+  id: teajia:components
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:design-system", "teajia:color-rules"]
+---
+
 # The shared parts: look here before building anything
 Teajia is one connected system. Every screen is built from the same shared
 parts, so when Adrian tunes one of them (the photo editor, the shop's tea
@@ -255,7 +266,7 @@ Never write `/signin?returnTo=...` by hand.
 | What a bar or rail word does when tapped: it always opens its section's front page with filters cleared, and only scrolls to the top when already there (Adrian, 2026-12-16, "Shop always takes you home to the shop"); a page that keeps filters in its own state takes `useFrontKey(front)` as its key so the tap opens it fresh | `barTapScrollsOnly`, `reopenFront`, `useFrontKey` | `src/lib/barFront.ts`, used by `BottomTabBar`, `LeftSidebar` and the shop route in `App.tsx` |
 | The fade behind the phone's bottom bars (the page's ground rising behind the capsule, taller under the bar's upper storey) | `.edge-fade`, mounted once beside `BottomTabBar`; its reach is `--edge-fade-reach` | `src/App.tsx`, `src/styles/card-utilities.css` |
 | The phone bottom bar's upper bar: a second capsule of the navigation's exact shape (same width, round ends and keyline), 8px above it (`--nav-storey-gap`), in the price list's dark ground; the navigation capsule stays whole; the fade, footer and cart toast clear it by `--nav-storey-top` | `.nav-storey` (phone only); used by the order bar only (the shop list's search and filters are in its top bar, Adrian 2026-12-15), never a second storey | `src/styles/card-utilities.css`, sizes in `src/styles/tokens.css` (`--nav-storey-*`) |
-| A shop page's order bar: on a phone the storey's one line of type (keep and share, amount opening the price list, total, Add as a gold field filling the bar's round right end; "Add" alone under 375px); on the desk the long bar. No stock line on the bar; the session-reserve sentence is in the opened price list | `AlcoveCommerceFooter` `variant="docked"` with `onChooseAmount`, inside `ProductDetailLayout`'s `order` slot (`.commerce-dock.nav-storey`); on a tea page in the ledger's brown | `src/components/shop/alcove/AlcoveCommerceFooter.tsx`, `src/components/shop/ProductDetailLayout.tsx` |
+| A shop page's order bar: below 1024px one ledge for tea and teaware alike (Adrian, 2026-12-25): the heart, the amount or how many pieces, and Add with the total, the boxes as far from the hairline above as from the navigation below; on the desk teaware keeps the long bar. No stock line on the bar; the session-reserve sentence is in the opened price list | `AlcoveCommerceFooter` `variant="docked"` with `onChooseAmount`, inside `ProductDetailLayout`'s `order` slot (`.commerce-dock.nav-storey`), with `teaOrder` for the ledge | `src/components/shop/alcove/AlcoveCommerceFooter.tsx`, `src/components/shop/ProductDetailLayout.tsx` |
 | A tea page's order beside the reading on a wide screen (75rem up): the tea's name, every amount standing open with its words and per gram price, currency, other amount, the total, keep and share, then Add to order across the width; brown ground with the plate's inset hairline, sticky while reading. Below 75rem the bar returns | `AlcoveCommerceFooter` `variant="ledger"` in `ProductDetailLayout`'s `ledger` slot (`.order-ledger`) | `src/components/shop/alcove/AlcoveCommerceFooter.tsx`, `src/components/shop/ProductDetailLayout.tsx` |
 | The foot of every page but Home: photograph, Teajia's line, "Come to a table", the four sections' pages on the desk, About / Start here / Instagram / Write to us, Privacy and Manage | `Footer` (section words and shelves come from `navSections.ts`) | `src/components/shared/Footer.tsx` |
 | Home's opening, one quiet day of tea (Adrian chose it, 2026-12-23): the statement, then the four doors, each a still picture out of the dark with its links under it, dissolving from dawn to night as the page scrolls; the night pauses before the page goes on. Doors and their links from `homeDoors.ts` | `HomeDay` | `src/pages/home/HomeDay.tsx`, `src/pages/home/homeDay.css` |

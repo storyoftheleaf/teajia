@@ -54,7 +54,7 @@
   /* Cormorant's own italic, for headlines only (36px and up). Below that, italics
      named Cormorant are drawn in Lora's italic: see the note at the top of
      public/fonts/fonts.css (Adrian, 2026-12-20). */
-  --font-display-italic: 'Cormorant Garamond Italic', 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-display-italic: 'Cormorant Garamond Italic', 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Noto Serif SC', Georgia, serif;
   /* Display text set small (under 20px) reads in Lora at this share of its size,
      since Lora's small letters are taller than Cormorant's. */
   --display-small-scale: 0.88;

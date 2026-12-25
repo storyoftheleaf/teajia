@@ -1,3 +1,14 @@
+---
+title: "The screens stores use to work with each other"
+kg:
+  id: teajia:network-screens
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:architecture"]
+---
+
 # Network UI Brief
 
 *Design direction for every new screen introduced by NETWORK_ROLLOUT_PLAN.md. Anchored in `.impeccable.md` (brand) and MEMBERS_AND_ACCESS_BRIEF.md §6 (Members & Access design language). Read both first.*
