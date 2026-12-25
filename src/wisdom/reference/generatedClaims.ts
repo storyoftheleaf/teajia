@@ -27,5 +27,11 @@ import { PART as claims24 } from './generatedPublic/claims-24';
 import { PART as claims25 } from './generatedPublic/claims-25';
 import { PART as claims26 } from './generatedPublic/claims-26';
 import { PART as claims27 } from './generatedPublic/claims-27';
+import { PART as claims28 } from './generatedPublic/claims-28';
+import { PART as claims29 } from './generatedPublic/claims-29';
+import { PART as claims30 } from './generatedPublic/claims-30';
+import { PART as claims31 } from './generatedPublic/claims-31';
+import { PART as claims32 } from './generatedPublic/claims-32';
+import { PART as claims33 } from './generatedPublic/claims-33';
 
-export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27];
+export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27, ...claims28, ...claims29, ...claims30, ...claims31, ...claims32, ...claims33];

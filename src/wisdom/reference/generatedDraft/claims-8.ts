@@ -5,959 +5,929 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "dark:definition",
-    "pageId": "dark",
+    "claimId": "da-li-cha:definition",
+    "pageId": "da-li-cha",
     "sectionKey": "definition",
-    "label": "What dark tea is",
-    "axis": "type",
+    "label": "What Dali tea is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "da li cha",
+        "gloss": "Dali tea"
+      },
+      {
+        "original": "野茶",
+        "pinyin": "ye cha",
+        "gloss": "wild tea"
+      },
+      {
+        "original": "本山茶",
+        "pinyin": "ben shan cha",
+        "gloss": "local mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The species Camellia taliensis",
+    "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
+    "sourceIds": [
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The species Camellia taliensis",
+        "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height, range and names read in the 2014 study",
+        "evidenceIds": [
+          "EVIDENCE-531EBBC5661BC02A822D3BF9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-li-cha:origin",
+    "pageId": "da-li-cha",
+    "sectionKey": "origin",
+    "label": "Planted trees from the forest",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Domestication of Camellia taliensis in Yunnan",
+    "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
+    "sourceIds": [
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Domestication of Camellia taliensis in Yunnan",
+        "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 587 trees, 25 groups and 14 markers matched",
+        "evidenceIds": [
+          "EVIDENCE-69E291CE0BE181BE4001E963"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-li-cha:parentage-why",
+    "pageId": "da-li-cha",
+    "sectionKey": "parentage-why",
+    "label": "A wild cousin in the family tree",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
+    "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "ddrad-yunnan-2024",
+      "liu-2012-taliensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
+        "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1.25 and 98.75 percent, one in ten and the main donor all matched",
+        "evidenceIds": [
+          "EVIDENCE-63ABA533C1B52ED794704F4B",
+          "EVIDENCE-5B161EA5783E125BEEB8985E",
+          "EVIDENCE-6B7BA8F9277B94E022744FA3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-li-cha:plant",
+    "pageId": "da-li-cha",
+    "sectionKey": "plant",
+    "label": "How it is told from tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "野生茶",
+        "pinyin": "ye sheng cha",
+        "gloss": "wild tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
+    "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
+    "sourceIds": [
+      "li-2024-two-camellia",
+      "liu-2012-taliensis",
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
+        "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ovary and bud marks read, with the exception stated",
+        "evidenceIds": [
+          "EVIDENCE-C734CE8EA601C1639DDCFDB0",
+          "EVIDENCE-57DB3DC32F2448518D4581EF",
+          "EVIDENCE-B0F66B12A127504100C78B46"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-li-cha:protection-history",
+    "pageId": "da-li-cha",
+    "sectionKey": "protection-history",
+    "label": "A protected plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "国家重点保护野生植物名录",
+        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
+        "gloss": "list of nationally protected wild plants"
+      }
+    ],
+    "rev": 1,
+    "scope": "Legal protection and conservation",
+    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+    "sourceIds": [
+      "enwiki-taliensis",
+      "liu-2012-taliensis",
+      "zhwiki-protected-plants-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legal protection and conservation",
+        "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Second class listing and both threat ratings read",
+        "evidenceIds": [
+          "EVIDENCE-E121F65AC28C8690B83C6A19",
+          "EVIDENCE-E8943BC5E0076627A83397BA",
+          "EVIDENCE-E6A1F984BC973406F72902B6",
+          "EVIDENCE-17B17DF12992BF3F70FF1468"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-xue-shan:on-a-label",
+    "pageId": "da-xue-shan",
+    "sectionKey": "on-a-label",
+    "label": "Da Xue Shan on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reading Da Xue Shan on a label",
+    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reading Da Xue Shan on a label",
+        "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-xue-shan:where-it-is",
+    "pageId": "da-xue-shan",
+    "sectionKey": "where-it-is",
+    "label": "One name, several mountains",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark"
+      "origin_includes": [
+        "da xue shan"
+      ]
     },
     "terms": [
       {
-        "original": "黑茶",
-        "pinyin": "hēi chá",
-        "gloss": "dark tea"
+        "original": "大雪山",
+        "pinyin": "dàxuěshān",
+        "gloss": "Big Snow Mountain"
       }
     ],
     "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
+    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
+    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
+        "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dark:history",
-    "pageId": "dark",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:making",
-    "pageId": "dark",
-    "sectionKey": "making",
-    "label": "How dark tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:why",
-    "pageId": "dark",
-    "sectionKey": "why",
-    "label": "Why it was made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "边销茶",
-        "pinyin": "biān xiāo chá",
-        "gloss": "border tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:ageing",
-    "pageId": "dian-hong",
-    "sectionKey": "ageing",
-    "label": "Keeping Dian Hong",
-    "axis": "type",
+    "claimId": "da-xue-shan:which-one",
+    "pageId": "da-xue-shan",
+    "sectionKey": "which-one",
+    "label": "The one the trade usually means",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
+        "da xue shan"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong changes in storage, but the trade treats it as best in its first one to three years. It is kept for freshness rather than for age.",
+    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
+    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Dian Hong changes in storage, but the trade treats it as best in its first one to three years. It is kept for freshness rather than for age.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
+        "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:brewing",
-    "pageId": "dian-hong",
-    "sectionKey": "brewing",
-    "label": "Brewing Dian Hong",
-    "axis": "type",
+    "claimId": "da-xue-shan:wild-and-old",
+    "pageId": "da-xue-shan",
+    "sectionKey": "wild-and-old",
+    "label": "Wild tea is not the same as old garden tea",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
+        "da xue shan"
       ]
     },
     "terms": [],
-    "rev": 2,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
+    "rev": 1,
+    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
+    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
+        "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-xue-shan:wild-trees",
+    "pageId": "da-xue-shan",
+    "sectionKey": "wild-trees",
+    "label": "Wild trees in the forest",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
+    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
+        "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:definition",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yunnan large leaf is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "云南大叶种",
+        "pinyin": "yunnan da ye zhong",
+        "gloss": "Yunnan large-leaf kind"
       },
       {
-        "rev": 2,
+        "original": "普洱茶树",
+        "pinyin": "pu er cha shu",
+        "gloss": "pu'er tea tree, another name for the variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+    "sourceIds": [
+      "dayecha-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
+        "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+        "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
+        "evidenceIds": [
+          "EVIDENCE-3500A99AE014F871721AC569",
+          "EVIDENCE-77A3671654D6F1660A720C74"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:common-impressions",
-    "pageId": "dian-hong",
-    "sectionKey": "common-impressions",
+    "claimId": "da-ye-zhong:notice",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "sensory_observation",
+    "axis": "plant",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
+      "cultivar": "da-ye-zhong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness.",
+    "scope": "Common impressions of teas from Yunnan large leaf.",
+    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "scope": "Common impressions of teas from Yunnan large leaf.",
+        "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions agreed in the note.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:definition",
-    "pageId": "dian-hong",
-    "sectionKey": "definition",
-    "label": "What Dian Hong is",
+    "claimId": "da-ye-zhong:origin-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "origin-why",
+    "label": "More than one birth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+        "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Markers, lineages, maternal groups and date checked in both open papers.",
+        "evidenceIds": [
+          "EVIDENCE-61B1717DD954E96105422670",
+          "EVIDENCE-750AF99CAE1C5E764DE2DF39"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:parentage-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "parentage-why",
+    "label": "Pools and wild cousins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Gene pools and hybridisation in old Yunnan trees",
+    "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gene pools and hybridisation in old Yunnan trees",
+        "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the abstract; agrees with the live Yunnan page.",
+        "evidenceIds": [
+          "EVIDENCE-ED7FDD1D8FEDAFBD3BC02D65"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:plant",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "plant",
+    "label": "The plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit, leaf size and what it does and does not indicate",
+    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit, leaf size and what it does and does not indicate",
+        "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf and trunk points checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-58E15C0EFC001E5F9A273EDC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:relatives",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Look-alikes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+        "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected to the article that has the Yibang quote.",
+        "evidenceIds": [
+          "EVIDENCE-F6B6F316389D0846A032770C",
+          "EVIDENCE-570360239E9CE39818947181",
+          "EVIDENCE-A342B14A37B3376860ED1BB3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:grown-in-dali",
+    "pageId": "dali",
+    "sectionKey": "grown-in-dali",
+    "label": "Tea grown in Dali",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+        "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:on-a-label",
+    "pageId": "dali",
+    "sectionKey": "on-a-label",
+    "label": "Pressed in Dali, grown elsewhere",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+        "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:tuocha-trade",
+    "pageId": "dali",
+    "sectionKey": "tuocha-trade",
+    "label": "The tuocha trade at Xiaguan",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
+    "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
+        "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:where-it-is",
+    "pageId": "dali",
+    "sectionKey": "where-it-is",
+    "label": "Where Dali is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
+    "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
+        "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dancong:aged",
+    "pageId": "dancong",
+    "sectionKey": "aged",
+    "label": "Aged Dancong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
+        "phoenix mountain"
       ],
-      "type": "Red",
+      "type": "Oolong",
       "name_any": [
-        "dian",
-        "dianhong"
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [
       {
-        "original": "滇红",
-        "pinyin": "diān hóng",
-        "gloss": "Yunnan red"
+        "original": "陈年",
+        "pinyin": "chénnián",
+        "gloss": "aged, kept for years"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged aroma"
       }
     ],
     "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
+    "scope": "Chen nian, aged Dancong",
+    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "scope": "Chen nian, aged Dancong",
+        "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft, trimmed: no keeping practice, no unsourced storage figures.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:definition-tcm",
-    "pageId": "dian-hong",
-    "sectionKey": "definition-tcm",
-    "label": "Yang to pu'er's yin",
+    "claimId": "dancong:aged-tcm",
+    "pageId": "dancong",
+    "sectionKey": "aged-tcm",
+    "label": "Warmer with age",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
+        "phoenix mountain"
       ],
-      "type": "Red",
+      "type": "Oolong",
       "name_any": [
-        "dian",
-        "dianhong"
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Yang to pu'er's yin",
-    "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
-    "sourceIds": [
-      "global-tea-hut-2017-02-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yang to pu'er's yin",
-        "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-A8A14A5B1D64363EB2E0F477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:history",
-    "pageId": "dian-hong",
-    "sectionKey": "history",
-    "label": "How Dian Hong began",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
+    "scope": "What Chinese medicine says of aged oolong",
+    "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "scope": "What Chinese medicine says of aged oolong",
+        "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Told as the tradition of Chinese medicine (nature judged by long use, not measured), never as a finding.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:history-history",
-    "pageId": "dian-hong",
-    "sectionKey": "history-history",
-    "label": "The first batch to London",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The first batch to London",
-    "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The first batch to London",
-        "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-08615F010F08D6430BF7ADA4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:large-leaf",
-    "pageId": "dian-hong",
-    "sectionKey": "large-leaf",
-    "label": "Why the large leaf matters",
+    "claimId": "dancong:aged-why",
+    "pageId": "dancong",
+    "sectionKey": "aged-why",
+    "label": "What the years change in the leaf",
     "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金毫",
-        "pinyin": "jīn háo",
-        "gloss": "golden buds"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:making",
-    "pageId": "dian-hong",
-    "sectionKey": "making",
-    "label": "How Dian Hong is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金芽",
-        "pinyin": "jīn yá",
-        "gloss": "golden bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:making-why",
-    "pageId": "dian-hong",
-    "sectionKey": "making-why",
-    "label": "What the leaf does while it is made",
-    "axis": "process",
-    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
+        "phoenix mountain"
       ],
-      "type": "Red",
+      "type": "Oolong",
       "name_any": [
-        "dian",
-        "dianhong"
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "What the leaf does while it is made",
-    "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+    "scope": "What the years change in oolong leaf: the 2021 storage study.",
+    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
     "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024"
+      "oolong-storage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the leaf does while it is made",
-        "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-10-16).",
+        "scope": "What the years change in oolong leaf: the 2021 storage study.",
+        "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Molecules 2021 (Hong et al., PMC8658923) abstract: with storage time nongalloylated catechins, tannins, flavonols, amino acids declined; fatty and organic acids rose; galloylated catechins and caffeine stable.",
         "evidenceIds": [
-          "EVIDENCE-317F214DD9A6BCD69B41227D"
+          "EVIDENCE-8DF569B6E0A9823E2510894D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dian-hong:old-tree-and-sun-dried",
-    "pageId": "dian-hong",
-    "sectionKey": "old-tree-and-sun-dried",
-    "label": "Old-tree and sun-dried red",
-    "axis": "process",
+    "claimId": "dancong:ageing",
+    "pageId": "dancong",
+    "sectionKey": "ageing",
+    "label": "Keeping Dancong",
+    "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
+        "phoenix mountain"
       ],
-      "type": "Red",
+      "type": "Oolong",
       "name_any": [
-        "dian",
-        "dianhong"
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:genes-why",
-    "pageId": "fengqing",
-    "sectionKey": "genes-why",
-    "label": "What the genomes say about Fengqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "One genetic study of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
-    "sourceIds": [
-      "lincang-genomes-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One genetic study of Lincang tea.",
-        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; both-way gene flow confirmed in the results.",
-        "evidenceIds": [
-          "EVIDENCE-50093EFC6DEE5A038797DF7F",
-          "EVIDENCE-7BABFE5D26182ED1A732E728",
-          "EVIDENCE-33EAAC226BAC6EB85C320434",
-          "EVIDENCE-12AFB987A33D2A26BE0BAF8D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:history",
-    "pageId": "fengqing",
-    "sectionKey": "history",
-    "label": "A cup in 1639",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "徐霞客",
-        "pinyin": "Xú Xiákè",
-        "gloss": "Ming traveller and diarist"
-      },
-      {
-        "original": "太华茶",
-        "pinyin": "Tàihuá chá",
-        "gloss": "Taihua tea"
-      },
-      {
-        "original": "冯绍裘",
-        "pinyin": "Féng Shàoqiú",
-        "gloss": "tea technician"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two dated episodes, 1639 and 1938.",
-    "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-    "sourceIds": [
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two dated episodes, 1639 and 1938.",
-        "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both episodes checked in the Chinese entry; the factory line left to the Dian Hong page.",
-        "evidenceIds": [
-          "EVIDENCE-FDC529E15CDF8C52521DB353",
-          "EVIDENCE-DEA991ED5476AC744E713E6A",
-          "EVIDENCE-D8D34725570434EDB7D7B7C7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:jinxiu-tree",
-    "pageId": "fengqing",
-    "sectionKey": "jinxiu-tree",
-    "label": "The great tree at Xiangzhuqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "香竹箐",
-        "pinyin": "Xiāngzhúqìng",
-        "gloss": "Xiangzhuqing, site of the tree"
-      },
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Size and inferred age of one tree.",
-    "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Size and inferred age of one tree.",
-        "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Size and inferred age checked; talk of what was not found removed.",
-        "evidenceIds": [
-          "EVIDENCE-2C221AE1F9E73CF8B79CC66F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:large-leaf",
-    "pageId": "fengqing",
-    "sectionKey": "large-leaf",
-    "label": "The Fengqing large leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤庆大叶种",
-        "pinyin": "Fèngqìng dàyè zhǒng",
-        "gloss": "Fengqing large-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Fengqing large-leaf variety.",
-    "text": "The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too.",
-    "sourceIds": [
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Fengqing large-leaf variety.",
-        "text": "The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry.",
-        "evidenceIds": [
-          "EVIDENCE-7FE22FF52D9769123B49319B",
-          "EVIDENCE-782C698D5220C474CDE3B9DB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:where",
-    "pageId": "fengqing",
-    "sectionKey": "where",
-    "label": "Where Fengqing is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤庆",
-        "pinyin": "Fèngqìng",
-        "gloss": "Fengqing County"
-      },
-      {
-        "original": "顺宁",
-        "pinyin": "Shùnníng",
-        "gloss": "Shunning, the older name"
-      },
-      {
-        "original": "滇红",
-        "pinyin": "Diān Hóng",
-        "gloss": "Yunnan red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county and its older name.",
-    "text": "Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. South of the river the mountains belong to the Nu range, north of it to the Yunling range. The county was called Shunning until 1954. Tea and walnuts are its chief crops. It is known above all as the home of Dian Hong, Yunnan's red tea.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The county and its older name.",
-        "text": "Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. South of the river the mountains belong to the Nu range, north of it to the Yunling range. The county was called Shunning until 1954. Tea and walnuts are its chief crops. It is known above all as the home of Dian Hong, Yunnan's red tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All facts checked in the Chinese entry.",
-        "evidenceIds": [
-          "EVIDENCE-D2E86AEF8ACD7FBC5BE86FCF",
-          "EVIDENCE-B427BCA8BA0E3D688F16F5DA",
-          "EVIDENCE-5CC7EDDF7BE33D2CAE87A9E2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fo-shou:definition",
-    "pageId": "fo-shou",
-    "sectionKey": "definition",
-    "label": "The big leaf named for a citron",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [
-      {
-        "original": "佛手",
-        "pinyin": "fo shou",
-        "gloss": "Buddha's hand"
-      },
-      {
-        "original": "香橼种",
-        "pinyin": "xiang yuan zhong",
-        "gloss": "citron strain, another name for the bush"
-      },
-      {
-        "original": "永春",
-        "pinyin": "Yongchun",
-        "gloss": "the home county, in Quanzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home and kind of plant",
-    "text": "Fo Shou, Buddha's Hand, is an oolong cultivar whose home is Yongchun County in southern Fujian. Its name comes from the Buddha's hand citron, a fragrant fruit that splits into lobes like fingers. The leaf is very large, but large leaf here describes the look of the plant: botanically it belongs to the Chinese variety of tea, not to the Assam kind. It is also grown in the Wuyi mountains and in Taiwan.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, home and kind of plant",
-        "text": "Fo Shou, Buddha's Hand, is an oolong cultivar whose home is Yongchun County in southern Fujian. Its name comes from the Buddha's hand citron, a fragrant fruit that splits into lobes like fingers. The leaf is very large, but large leaf here describes the look of the plant: botanically it belongs to the Chinese variety of tea, not to the Assam kind. It is also grown in the Wuyi mountains and in Taiwan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction opened for variety and leaf; home and spread agreed in six places",
-        "evidenceIds": [
-          "EVIDENCE-235A4327515051848EAFA85C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fo-shou:history",
-    "pageId": "fo-shou",
-    "sectionKey": "history",
-    "label": "The grafting monk",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Origin legend and unknown parentage",
-    "text": "The story told in Yongchun is that a monk grafted a tea shoot onto a Buddha's hand citron, and the leaves took on the fruit's shape and scent. It is a legend. Tea and citron belong to unrelated plant families, so the story explains a name and not a pedigree. Where the cultivar first arose, and from which parents, is not known.",
+    "scope": "Phoenix Dancong style kit",
+    "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Origin legend and unknown parentage",
-        "text": "The story told in Yongchun is that a monk grafted a tea shoot onto a Buddha's hand citron, and the leaves took on the fruit's shape and scent. It is a legend. Tea and citron belong to unrelated plant families, so the story explains a name and not a pedigree. Where the cultivar first arose, and from which parents, is not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Told as legend; three places agree; parentage left open",
+        "scope": "Phoenix Dancong style kit",
+        "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fo-shou:lookalikes",
-    "pageId": "fo-shou",
-    "sectionKey": "lookalikes",
-    "label": "The fruit that is also called tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [
-      {
-        "original": "佛手柑",
-        "pinyin": "fo shou gan",
-        "gloss": "Buddha's hand citron"
-      }
-    ],
-    "rev": 1,
-    "scope": "The citron fruit preparation",
-    "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
-    "sourceIds": [
-      "doaj-foshou-fruit-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The citron fruit preparation",
-        "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Title of the 2026 study opened; three places agree",
-        "evidenceIds": [
-          "EVIDENCE-F19E006421E29DCEAF8EE70B"
-        ]
       }
     ],
     "pageVisibility": "public"

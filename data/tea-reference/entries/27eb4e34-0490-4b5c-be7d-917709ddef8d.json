@@ -27,7 +27,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This is a [raw pu’er](sheng:identity) cake from Yunnan, made in 1990. Raw means it never went through the fast pile fermentation of ripe pu’er, so whatever it has become since came from its years. The leaf was picked from Yunnan’s large-leaf trees, withered and [fried in a wok to kill the green](sheng:making), then rolled and dried in the sun. That frying stops most of the leaf’s enzymes but not all, and because the leaf is never dried with hot air afterwards, the activity that survives is what lets the tea keep changing for decades. The rough tea was then [pressed into a cake](sheng:pressing), a form that began so tea could travel on pack animals along the old trade routes and that still decides how a tea ages: a tight, large cake changes slowly, a loose or small one faster."
+        "text": "This is a [raw pu’er](sheng:identity) cake from Yunnan, made in 1990. Raw means it never went through the fast pile fermentation of ripe pu’er, so whatever it has become since came from its years. The leaf was picked from Yunnan’s large-leaf trees, withered and [fried in a wok to kill the green](sheng:making), then rolled and dried in the sun. That frying stops most of the leaf’s enzymes but not all, and because the leaf is never dried with hot air afterwards, the activity that survives is part of what lets the tea keep changing for decades. The rough tea was then [pressed into a cake](sheng:pressing), a form that began so tea could travel on pack animals along the old trade routes and that still decides how a tea ages: a tight, large cake changes slowly, a loose or small one faster."
       },
       {
         "layer": "age",
@@ -55,7 +55,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -67,7 +67,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:history-modern",

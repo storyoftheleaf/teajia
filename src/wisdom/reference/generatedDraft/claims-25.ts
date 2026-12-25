@@ -5,951 +5,962 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "phoenix-mountain:mist-and-climate",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate",
-    "label": "Mist, cool air and slow leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "mao-jian:xinyang-history",
+    "pageId": "mao-jian",
+    "sectionKey": "xinyang-history",
+    "label": "When Xinyang took the name",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
-    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
-        "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate-why",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate-why",
-    "label": "What mist does to the leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
+      "grade": "mao-jian"
     },
     "terms": [],
     "rev": 1,
-    "scope": "What mist and soft light do to tea leaf",
-    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+    "scope": "the history of the name Xinyang Maojian",
+    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
     "sourceIds": [
-      "tea-shading-2022"
+      "wikipedia-zh-xinyang"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What mist and soft light do to tea leaf",
-        "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof. Chen et al., IJMS 2022 (PMC9696345) abstract: shading increased theanine and caffeine, decreased epicatechin and epigallocatechin. The cloud comparison is the page's own reasoning.",
+        "scope": "the history of the name Xinyang Maojian",
+        "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-F4A21463550ECEE9BEDD388F"
+          "EVIDENCE-BB70E77FAC1BA08506795324"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "phoenix-mountain:old-trees",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "old-trees",
-    "label": "The old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ cháshù",
-        "gloss": "old tea tree"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "Sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-        "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "phoenix-mountain:people",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "people",
-    "label": "The people of the mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "畲族",
-        "pinyin": "Shēzú",
-        "gloss": "She people"
-      },
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "Cháozhōu gōngfū chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
-    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
-        "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "phoenix-mountain:where-it-is",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Phoenix Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰山",
-        "pinyin": "Fènghuáng Shān",
-        "gloss": "Phoenix Mountain"
-      },
-      {
-        "original": "凤凰镇",
-        "pinyin": "Fènghuáng zhèn",
-        "gloss": "Fenghuang town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
-    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
-        "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "phoenix-mountain:wudong-and-villages",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "wudong-and-villages",
-    "label": "Wudong and the other gardens",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌岽",
-        "pinyin": "Wūdōng",
-        "gloss": "Wudong"
-      },
-      {
-        "original": "大庵",
-        "pinyin": "Dà'ān",
-        "gloss": "Da'an"
-      },
-      {
-        "original": "石古坪",
-        "pinyin": "Shígǔpíng",
-        "gloss": "Shiguping"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
-    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
-        "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:history",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "history",
-    "label": "From indigo to tea",
-    "axis": "place",
+    "claimId": "mao-xie:aroma",
+    "pageId": "mao-xie",
+    "sectionKey": "aroma",
+    "label": "What it smells of",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大菁",
-        "pinyin": "da jing",
-        "gloss": "Assam indigo, a dye plant"
-      },
-      {
-        "original": "南港",
-        "pinyin": "Nan Gang",
-        "gloss": "Taipei district where fragrant Baozhong was worked out"
-      }
-    ],
-    "rev": 1,
-    "scope": "Settlement, crops and markets",
-    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-    "sourceIds": [
-      "gth-tw-history-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement, crops and markets",
-        "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1821 opening, indigo and export trade read in the entry; Nangang makers read in the 2016 article",
-        "evidenceIds": [
-          "EVIDENCE-82C7B7DDC9290940C64F0026",
-          "EVIDENCE-AFBFEF7869EB0F3AFA1D9520"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:land",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "land",
-    "label": "Mist on acid slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
+      "cultivar": "mao-xie"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Soil, weather and the look of the gardens",
-    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
+    "scope": "Volatiles of one same-garden comparison",
+    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
     "sourceIds": [
-      "gth-north-2016",
-      "li-water-2024",
-      "wiki-pinglin-zh"
+      "wang-anxi-six-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Soil, weather and the look of the gardens",
-        "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
+        "scope": "Volatiles of one same-garden comparison",
+        "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, height, mist and gardens each quoted from an opened source",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Clustering, alcohol figure and the two esters checked in the paper",
         "evidenceIds": [
-          "EVIDENCE-85CD2B1EAA2E2F64EC39F7D4",
-          "EVIDENCE-3502DAA74DEB4FEF7B5E230E",
-          "EVIDENCE-695D3429C242B41AF7F77DB8"
+          "EVIDENCE-40244ACDFA92D4F5B7ED57B7",
+          "EVIDENCE-92594911294FDF05C95CD917",
+          "EVIDENCE-FD6A2218DEF6DE6D33B39803"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "pinglin-district-new-taipei:water",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water",
-    "label": "Tea above the city's water",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "翡翠水库",
-        "pinyin": "Fei Cui Shui Ku",
-        "gloss": "Feitsui, or Jade, Reservoir"
-      },
-      {
-        "original": "水源保护区",
-        "pinyin": "shui yuan bao hu qu",
-        "gloss": "water source protection area"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reservoir watershed and farming",
-    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-    "sourceIds": [
-      "gth-north-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reservoir watershed and farming",
-        "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Population, sewage share and run-off quoted from two studies",
-        "evidenceIds": [
-          "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
-          "EVIDENCE-6C3A50992897D482DB9E15F9",
-          "EVIDENCE-48D5089AC0FAA44B33BDE006"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One fertiliser trial in the Feitsui watershed",
-        "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fertiliser, run-off, yield, theanine and scores checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-0CA1E8621BD3673008C7CCC4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:where-it-is",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Where Pinglin is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北势溪",
-        "pinyin": "Bei Shi Xi",
-        "gloss": "north stream"
-      },
-      {
-        "original": "文山",
-        "pinyin": "Wen Shan",
-        "gloss": "old district name covering Pinglin and neighbours"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the Wenshan name",
-    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-    "sourceIds": [
-      "gth-north-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and the Wenshan name",
-        "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location quoted; the share of Baozhong quoted from the 2016 article",
-        "evidenceIds": [
-          "EVIDENCE-821949965B7D23438E8D9262",
-          "EVIDENCE-56BBAE079847F4E73A577425"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:definition",
-    "pageId": "pre-qingming",
+    "claimId": "mao-xie:definition",
+    "pageId": "mao-xie",
     "sectionKey": "definition",
-    "label": "What Pre-Qingming means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
-    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
-        "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every specific in the section is common tea-trade knowledge and appears in the research note's agreed list: ming qian means picked before Qingming, around 4 or 5 April (point 1); yu qian is the next picking, to about 20 April (point 2); and the word belongs to Yangtze valley green tea (point 6). It invents nothing, keeps the picking time apart from type and place, uses no em dashes, and reads clearly without being thinned.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:grade-and-quality",
-    "pageId": "pre-qingming",
-    "sectionKey": "grade-and-quality",
-    "label": "What it does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-        "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: names a picking time only (point 1), later leaf is held by some to be stronger and to stand more steeps, and the price comes largely from low volume (point 5). It keeps time apart from place, type and quality as rule 4 requires, and it follows the house voice with no em dashes, no hype and no tasting notes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:on-puer",
-    "pageId": "pre-qingming",
-    "sectionKey": "on-puer",
-    "label": "On pu’er and ripe pu’er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-        "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is backed by the research note: points 6 and 7 cover the word being borrowed from Jiangnan green tea and the first, main and late spring division with late budding on high old trees. The ripe sentence claims no more than the note, which found no standard and no source for pre-Qingming leaf in ripe pu'er. The text keeps grade, type and place apart and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:where-used",
-    "pageId": "pre-qingming",
-    "sectionKey": "where-used",
-    "label": "Where the word belongs",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-        "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim, that the word is a green tea word from the Yangtze valley tied to Longjing and Biluochun, borrowed elsewhere, and that the warmer south-west including Yunnan does not use it the same way, matches point 6 of the research note's agreed list and is common trade knowledge; it follows the page rules and house voice, uses no em-dashes and keeps the grade word apart from the places and teas.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:why-valued",
-    "pageId": "pre-qingming",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-        "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (slow growth after winter, a pick window of days to a couple of weeks, mostly buds or a bud and one leaf, fresher and less bitter, a price above later leaf for both the cup and the scarcity) matches points 3, 4 and 5 of the research note's commonly agreed list and is well-known in the tea trade; it ties the claims to green teas like Longjing and Biluochun instead of tea in general, which keeps the grade apart from types such as pu'er where the word is borrowed; and it says why people care in plain, unhyped words with no em-dashes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "puer:history",
-    "pageId": "puer",
-    "sectionKey": "history",
-    "label": "Trade and continuity",
-    "axis": "type",
+    "label": "The hairy crab bush",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pu’er",
-        "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-5829FD880D9AD20B72092E01"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "puer:identity",
-    "pageId": "puer",
-    "sectionKey": "identity",
-    "label": "A tea rooted in Yunnan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pu’er",
-        "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-5B1AC33CAC9C5C015CA7CA80"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "puer:modern-family",
-    "pageId": "puer",
-    "sectionKey": "modern-family",
-    "label": "The modern family",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pu’er",
-        "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-AAAA07C79A04F58BAF100676"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:colour-why",
-    "pageId": "purple-bud",
-    "sectionKey": "colour-why",
-    "label": "Sunscreen in the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
     "appliesWhen": {
-      "grade": "purple-bud"
+      "cultivar": "mao-xie"
     },
     "terms": [
       {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pigment chemistry, light, and born against stress colour",
-    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "ziyan-uv-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pigment chemistry, light, and born against stress colour",
-        "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened; 66 percent, CsAN1 and two types match",
-        "evidenceIds": [
-          "EVIDENCE-89FD33C3C4869638B1829EDD",
-          "EVIDENCE-FE1077E63D339F00D304BE54",
-          "EVIDENCE-B85B18AF60A8802BE1F7062E",
-          "EVIDENCE-A27C6657774EEA4DF8E8C326"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:definition",
-    "pageId": "purple-bud",
-    "sectionKey": "definition",
-    "label": "What purple bud means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the term",
-        "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Opened: not a genre, seed raised trees, buds turning green",
-        "evidenceIds": [
-          "EVIDENCE-604542EE40BAC4F14A2BE72B",
-          "EVIDENCE-D66646DC4635315C8D92320A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:history",
-    "pageId": "purple-bud",
-    "sectionKey": "history",
-    "label": "From nuisance to name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫者上",
-        "pinyin": "zi zhe shang",
-        "gloss": "purple ones are superior"
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "hairy crab"
       },
       {
-        "original": "紫笋",
-        "pinyin": "zi sun",
-        "gloss": "purple bamboo shoot, a Zhejiang green tea"
+        "original": "福美",
+        "pinyin": "Fumei",
+        "gloss": "the village named as its home"
       }
     ],
     "rev": 1,
-    "scope": "Changing value of purple leaf and the Lu Yu line",
-    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+    "scope": "Name, home, habit and standing",
+    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zisun-zhwiki"
+      "global-tea-hut-2018-08-p23",
+      "wikipedia-zh-maoxie-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Changing value of purple leaf and the Lu Yu line",
-        "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+        "scope": "Name, home, habit and standing",
+        "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2000 and 2008 opened; Zi Sun naming opened",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Home, name and 1985 list opened; habit agreed in five places in the note",
         "evidenceIds": [
-          "EVIDENCE-03396BFE7CF3BEF49017B829",
-          "EVIDENCE-EDBD5F7BBEDA1C9DCF0A07AC"
+          "EVIDENCE-83221C69FF3A809D6A6650BC",
+          "EVIDENCE-40D29EF72E8CDA99E1261565"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "purple-bud:notice",
-    "pageId": "purple-bud",
+    "claimId": "mao-xie:notice",
+    "pageId": "mao-xie",
     "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "purple-bud"
+      "cultivar": "mao-xie"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions of purple bud teas",
-    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+    "scope": "Commonly noticed traits",
+    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Commonly noticed traits",
+        "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three traits read in the 2018 article",
+        "evidenceIds": [
+          "EVIDENCE-148235526312001EB6AB7FA6",
+          "EVIDENCE-722805A47ECAC306F95FFA32"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mao-xie:plant",
+    "pageId": "mao-xie",
+    "sectionKey": "plant",
+    "label": "Down and teeth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits and the finished leaf",
+    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Field traits and the finished leaf",
+        "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both traits quoted from opened sources; claim of vigour removed",
+        "evidenceIds": [
+          "EVIDENCE-B2ED41E21C916E8095AF11A0",
+          "EVIDENCE-2085315836EFBF4BF0D224D9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mao-xie:standing",
+    "pageId": "mao-xie",
+    "sectionKey": "standing",
+    "label": "An everyday Anxi oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Price, substitution and unknown parentage",
+    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Price, substitution and unknown parentage",
+        "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Price and substitution quoted from the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-06C767AC3A48ED3575ACA49D",
+          "EVIDENCE-695B5F83FA242A995574A5D7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mao-xie:trichomes-why",
+    "pageId": "mao-xie",
+    "sectionKey": "trichomes-why",
+    "label": "What is in the down",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea leaf hairs, measured on a different cultivar",
+    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
+    "sourceIds": [
+      "cao-trichomes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea leaf hairs, measured on a different cultivar",
+        "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; caffeine 31.2 against 1.01 mg per g checked",
+        "evidenceIds": [
+          "EVIDENCE-035B194BD1A2D89E683F94A4",
+          "EVIDENCE-27BC215BE20A647A0CC741DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:aroma-why",
+    "pageId": "mei-zhan",
+    "sectionKey": "aroma-why",
+    "label": "A scent that follows the bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "cultivar aroma chemistry",
+    "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
+    "sourceIds": [
+      "he-suitability-2022",
+      "ou-meizhan-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "cultivar aroma chemistry",
+        "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and the split between plant and making checked",
+        "evidenceIds": [
+          "EVIDENCE-C94B41E8E2E23DED82E0AC92",
+          "EVIDENCE-922F4D14FA8D168712A9A66E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:definition",
+    "pageId": "mei-zhan",
+    "sectionKey": "definition",
+    "label": "One bush, many teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "梅占",
+        "pinyin": "méi zhàn",
+        "gloss": "plum takes first place"
+      },
+      {
+        "original": "梅占百花魁",
+        "pinyin": "méi zhàn bǎi huā kuí",
+        "gloss": "the plum leads the hundred flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, home, versatility",
+    "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+    "sourceIds": [
+      "he-suitability-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name, home, versatility",
+        "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration and its three teas quoted from the 2022 study; home agreed in the note and on the live Anxi page",
+        "evidenceIds": [
+          "EVIDENCE-418E28421EF43BCA60A029C2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:history",
+    "pageId": "mei-zhan",
+    "sectionKey": "history",
+    "label": "A name read off a doorway",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "芦田",
+        "pinyin": "lú tián",
+        "gloss": "Lutian township"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin and naming",
+    "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin and naming",
+        "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Legends agree in three places in the note; the Wuyi account and 1985 list opened",
+        "evidenceIds": [
+          "EVIDENCE-22AB6E5DC8F11C2724E8255E",
+          "EVIDENCE-408B25ACD5D219E2C6A0E750"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:made-into",
+    "pageId": "mei-zhan",
+    "sectionKey": "made-into",
+    "label": "Where it shows up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "色种",
+        "pinyin": "sè zhǒng",
+        "gloss": "the other cultivar oolongs of Anxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from the cultivar",
+    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "lin-meizhan-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "teas made from the cultivar",
+        "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming custom and the black and white comparison opened",
+        "evidenceIds": [
+          "EVIDENCE-7241DC751B0ECE06469B5C71",
+          "EVIDENCE-3AF6154267C005F606FC1E22"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:notice",
+    "pageId": "mei-zhan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions across teas of the cultivar",
+    "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
+    "sourceIds": [
+      "ou-meizhan-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general impressions across teas of the cultivar",
+        "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Floral and milky oolong quoted; honeyed black agreed in the note",
+        "evidenceIds": [
+          "EVIDENCE-AB605EA7543A58541C8A998E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:plant",
+    "pageId": "mei-zhan",
+    "sectionKey": "plant",
+    "label": "Upright, with long joints",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "小乔木",
+        "pinyin": "xiǎo qiáo mù",
+        "gloss": "small tree"
+      },
+      {
+        "original": "高脚乌龙",
+        "pinyin": "gāo jiǎo wū lóng",
+        "gloss": "tall-legged oolong, a local name"
+      }
+    ],
+    "rev": 1,
+    "scope": "growth habit, season, registration",
+    "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "growth habit, season, registration",
+        "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed in four places in the note; leaf shape quoted",
+        "evidenceIds": [
+          "EVIDENCE-EB182C00A8358A19523C741D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:cloud-why",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "cloud-why",
+    "label": "What cloud and height do",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+    "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
+    "sourceIds": [
+      "lushan-altitude-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+        "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; cause reworded to what the authors say",
+        "evidenceIds": [
+          "EVIDENCE-E8733D43DA5542F2FFDCA8F4",
+          "EVIDENCE-DC11B80EF951F4D6F70F9FE9",
+          "EVIDENCE-35CAB58D72D459E98E50D25F",
+          "EVIDENCE-70F92BB8808ADF0D1F7AD5B7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:five-peaks",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "five-peaks",
+    "label": "Five peaks in Mingshan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶",
+        "pinyin": "Mengding",
+        "gloss": "the summit of Meng Mountain"
+      },
+      {
+        "original": "上清峰",
+        "pinyin": "Shangqing feng",
+        "gloss": "the highest of the five peaks"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform of the mountain",
+    "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+    "sourceIds": [
+      "wikipedia-mengding-shan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Landform of the mountain",
+        "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peaks, height, rain and temples all on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-ACE14FA5FCFD68ADA3516918"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:many-teas",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "many-teas",
+    "label": "One mountain, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶甘露",
+        "pinyin": "Mengding Ganlu",
+        "gloss": "sweet dew of Mengding"
+      },
+      {
+        "original": "蒙顶黄芽",
+        "pinyin": "Mengding Huangya",
+        "gloss": "Mengding yellow bud"
+      },
+      {
+        "original": "石花",
+        "pinyin": "shihua",
+        "gloss": "stone flower"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made on the mountain",
+    "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made on the mountain",
+        "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Huangya buds and cultivar read in the study; comparisons with other mountains cut",
+        "evidenceIds": [
+          "EVIDENCE-C03E1DB4C0E93DC78353247D",
+          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:seven-bushes-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "seven-bushes-history",
+    "label": "Seven bushes and a title",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吴理真",
+        "pinyin": "Wu Lizhen",
+        "gloss": "the planter of the legend"
+      },
+      {
+        "original": "皇茶园",
+        "pinyin": "huang cha yuan",
+        "gloss": "Imperial Tea Garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wu Lizhen legend",
+    "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+    "sourceIds": [
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wu Lizhen legend",
+        "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend named once as legend; dates and title on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-F83475CBA17BFBF65BEAD0C5",
+          "EVIDENCE-1FFE32E4492270F694FB183C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:tribute-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "tribute-history",
+    "label": "Three hundred and sixty leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tribute tea from Mengding",
+    "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tea from Mengding",
+        "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute cited twice; 360 leaves told as tradition",
+        "evidenceIds": [
+          "EVIDENCE-737EBF6AC682A5123C7DF52A",
+          "EVIDENCE-24BD2564493E7834CD0F7D0B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:common-character",
+    "pageId": "menghai-county",
+    "sectionKey": "common-character",
+    "label": "A forceful reputation",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "attribution": {
+      "sourceId": "teadb-menghai-county",
+      "sourceRole": "specialist_editorial",
+      "sample": "Regional convention reported in specialist writing about Menghai County"
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "Menghai County",
+    "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Specialist writing often contrasts Menghai’s strength and bitterness with the gentler reputation of eastern Xishuangbanna. That comparison is a broad regional convention: tree material, craft, blend, age, and storage still create large differences within the county.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai raw pu’er has a reputation for strength and bitterness, set against the gentler teas of eastern Xishuangbanna. Treat that as a regional convention rather than a rule: tree age, craft, blend, age and storage all make large differences within the county.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every claim has support in the research note: Bulang is strong and bitter before turning sweet, Nannuo is softer and more floral, and the county-wide contrast is called only a trade convention, as the note asks. Tree age, craft, blend and storage changing the cup is also supported. It follows rule 3 (clear, with the substance kept) and is more precise and truer than the live text.",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:county-and-factory",
+    "pageId": "menghai-county",
+    "sectionKey": "county-and-factory",
+    "label": "Menghai the place, Menghai Tea Factory the maker",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐海茶厂",
+        "pinyin": "Měnghǎi Cháchǎng",
+        "gloss": "Menghai Tea Factory"
+      },
+      {
+        "original": "大益",
+        "pinyin": "Dàyì",
+        "gloss": "Dayi"
+      }
+    ],
+    "rev": 1,
+    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions of purple bud teas",
-        "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of four places agree",
+        "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+        "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "purple-bud:picking",
-    "pageId": "purple-bud",
-    "sectionKey": "picking",
-    "label": "A few shoots to a tree",
-    "axis": "grade",
+    "claimId": "menghai-county:history",
+    "pageId": "menghai-county",
+    "sectionKey": "history",
+    "label": "Why the name is so well known",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
+    "listingEligible": false,
+    "appliesWhen": {},
     "terms": [],
-    "rev": 1,
-    "scope": "Scarcity and picking of natural purple shoots",
-    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p15"
+      "teadb-menghai-county"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Scarcity and picking of natural purple shoots",
-        "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Count corrected to the source: three to about twenty shoots",
+        "scope": "Menghai County",
+        "text": "The establishment of Menghai Tea Factory and the post-1950 shift toward large-scale production made the county central to twentieth-century Pu’er. Regional leaf increasingly entered factory blends, connecting Menghai with many benchmark raw and ripe productions.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
         "evidenceIds": [
-          "EVIDENCE-E9DBCA29FA583A49D4871B2D"
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
         ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:mengsong-naka",
+    "pageId": "menghai-county",
+    "sectionKey": "mengsong-naka",
+    "label": "Mengsong and Naka",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ],
+      "name_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Měngsòng",
+        "gloss": "Mengsong township"
+      },
+      {
+        "original": "那卡",
+        "pinyin": "Nàkǎ",
+        "gloss": "Naka village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka village in Mengsong, Menghai County",
+    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naka village in Mengsong, Menghai County",
+        "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the listing wording and requested that the verified place lead.",
+        "evidenceIds": [
+          "EVIDENCE-44D0521EB5689FC6FA0D2B95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:old-gardens",
+    "pageId": "menghai-county",
+    "sectionKey": "old-gardens",
+    "label": "Old trees, left to grow",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶园",
+        "pinyin": "gǔ cháyuán",
+        "gloss": "old tea garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+    "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+        "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

@@ -27,7 +27,7 @@
       {
         "layer": "lot",
         "label": "The making",
-        "text": "This cake of [raw pu’er](sheng:identity) was made in Yunnan in 2007 and has been wet stored. Its leaf comes from Yunnan’s large-leaf tea trees and is fried in a wok to [kill the green](sheng:making), a heat that stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. The rough tea, maocha, is then [pressed into a cake](sheng:pressing), and how tight and large the cake is decides how fast it ages."
+        "text": "This cake of [raw pu’er](sheng:identity) was made in Yunnan in 2007 and has been wet stored. Its leaf comes from Yunnan’s large-leaf tea trees and is fried in a wok to [kill the green](sheng:making), a heat that stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. The rough tea, maocha, is then [pressed into a cake](sheng:pressing), and how tight and large the cake is decides how fast it ages."
       },
       {
         "layer": "age",
@@ -55,7 +55,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -67,7 +67,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:history",

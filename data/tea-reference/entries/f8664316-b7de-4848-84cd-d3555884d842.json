@@ -21,7 +21,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "Alishan is a [mountain range in Chiayi County](alishan:where-it-is), in the southwest of central Taiwan, and its tea is often the first high mountain oolong people try. Cloud and fog [cover the gardens](alishan:why-people-value-it) for much of the day, the sun comes through filtered, and the nights are cool, so the leaf grows slowly. The name reaches further than one peak: tea grows across [three townships](alishan:sub-areas), from the lower and middle gardens of Meishan in the north, through Zhuqi in the centre, to the higher ground along the mountain road in Alishan Township."
+        "text": "Alishan is a [mountain range in Chiayi County](alishan:where-it-is), in the southwest of central Taiwan, and its tea is often the first high mountain oolong people try. Cloud and fog [cover the gardens](alishan:why-people-value-it) for much of the day, the sun comes through filtered, and the nights are cool, so the leaf grows slowly. The name reaches further than one peak: tea grows across [four townships](alishan:sub-areas), from the lower and middle gardens of Meishan in the north, through Zhuqi and Fanlu, to the higher ground along the mountain road in Alishan Township."
       },
       {
         "layer": "type",
@@ -53,7 +53,7 @@
     },
     {
       "claimId": "alishan:sub-areas",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:high-mountain",

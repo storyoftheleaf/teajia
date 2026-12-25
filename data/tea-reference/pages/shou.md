@@ -8,13 +8,14 @@ parent: puer
 visibility: public
 source_ids:
   - flagstaff-puer-hong-kong-2022
-  - yee-on-tea-company-history
   - mofcom-menghai-dayi-history
-  - white2tea-ripe-puer
-  - pu-erh-pile-multiomics-2025
   - pu-erh-microbiome-metabolites-2016
   - pu-erh-pile-microbiome-2025
+  - pu-erh-pile-multiomics-2025
   - two-ap-foods-review-2017
+  - white2tea-ripe-puer
+  - wikipedia-puer
+  - yee-on-tea-company-history
 ---
 
 ## What ripe pu’er is {#definition}
@@ -55,11 +56,11 @@ After ten years or more, a well-kept ripe pu’er grows smooth and deep, with wo
 
 ## A sticky rice scent {#rice-scent}
 
-A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. [cite:pu-erh-pile-microbiome-2025] So the rice smell can come from the pile itself.
+Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. [cite:wikipedia-puer] The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. [cite:pu-erh-pile-microbiome-2025] So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.
 
 ## Why it smells of sticky rice {#rice-scent-why}
 
-The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. [cite:two-ap-foods-review-2017] A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. [cite:pu-erh-pile-microbiome-2025] So the rice scent can come from the pile with nothing added.
+The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. [cite:two-ap-foods-review-2017] A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. [cite:pu-erh-pile-microbiome-2025] So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.
 
 ## Brewing ripe pu’er {#brewing}
 

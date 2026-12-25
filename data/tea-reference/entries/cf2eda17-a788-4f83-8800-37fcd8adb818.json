@@ -31,7 +31,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "As [raw pu'er](sheng:identity), this tea was never given the fast fermentation that makes shou. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and because the wok heat leaves some of the leaf's own activity alive, the tea goes on changing for years. The maocha was then pressed into a [tuo](sheng:pressing), the small bowl shape. Pressing began so tea could travel well on pack animals along the old trade routes, and the shape and tightness of a pressing also decide how quickly a tea changes in storage."
+        "text": "As [raw pu'er](sheng:identity), this tea was never given the fast fermentation that makes shou. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and the wok heat leaves some of the leaf's own activity alive, which helps the tea go on changing for years. The maocha was then pressed into a [tuo](sheng:pressing), the small bowl shape. Pressing began so tea could travel well on pack animals along the old trade routes, and the shape and tightness of a pressing also decide how quickly a tea changes in storage."
       },
       {
         "layer": "age",
@@ -66,7 +66,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",

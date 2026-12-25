@@ -26,7 +26,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "[Wuzhou](wuzhou:where-it-is) stands in the east of Guangxi, on the border with Guangdong, where the Xi and Gui rivers meet. [Liu Bao](liu-bao:definition) is named for Liubao, a town in Cangwu County under the city, and Wuzhou was where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and out to the Chinese communities of Malaya. The city lies near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages in cool storehouses."
+        "text": "[Wuzhou](wuzhou:where-it-is) stands in the east of Guangxi, on the border with Guangdong, where the Gui and Xun rivers meet to form the Xi. [Liu Bao](liu-bao:definition) is named for Liubao, a town in Cangwu County under the city, and Wuzhou was where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and out to the Chinese communities of Malaya. The city lies near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages in cool storehouses."
       },
       {
         "layer": "named",
@@ -62,7 +62,7 @@
     },
     {
       "claimId": "wuzhou:where-it-is",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "liu-bao:definition",

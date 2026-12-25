@@ -312,7 +312,7 @@ export const PART: readonly PublicClaim[] = [
     "sectionKey": "sub-areas",
     "label": "Townships and sub-areas",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
@@ -341,10 +341,12 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Shizhuo, a sub-area"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-    "text": "The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-    "sourceIds": [],
+    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
     "reviewState": "approved"
   },
   {
@@ -688,9 +690,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Tangjiaguan, old tea trading town"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
-    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went north and north-west by road and river to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
+    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went by river and road to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
     "sourceIds": [],
     "reviewState": "approved"
   },

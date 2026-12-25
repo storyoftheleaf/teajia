@@ -1,0 +1,26 @@
+{
+  "id": "assam",
+  "name": "Assam",
+  "chineseName": "阿萨姆",
+  "altNames": [
+    "Camellia sinensis var. assamica"
+  ],
+  "originCountry": "India",
+  "originRegion": "Assam",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": null,
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

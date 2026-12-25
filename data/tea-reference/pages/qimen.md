@@ -7,6 +7,8 @@ native_name: 祁门
 parent: anhui
 leaf: red-dark
 visibility: public
+source_ids:
+  - global-tea-hut-2017-06-p21
 ---
 
 ## Where Qimen is {#where-it-is}
@@ -19,7 +21,7 @@ Qimen is known for one tea, Keemun, the red tea named after the county. The land
 
 ## How Keemun began {#how-keemun-began}
 
-Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.
+Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. [cite:global-tea-hut-2017-06-p21] The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.
 
 ## Keemun on a label {#on-a-label}
 

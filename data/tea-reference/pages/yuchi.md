@@ -7,6 +7,8 @@ native_name: 魚池
 parent: nantou
 leaf: red-dark
 visibility: public
+source_ids:
+  - wikipedia-zh-tbrs-2026
 ---
 
 ## Where Yuchi is {#where-it-is}
@@ -23,7 +25,7 @@ Under Japanese rule, the colonial government wanted red tea for export and broug
 
 ## The research station {#research-station}
 
-A tea research station was set up at Yuchi to work on red tea, and the station still stands, now part of Taiwan's national tea research service (the Tea Research and Extension Station). Its work after the war gave Yuchi its named cultivars, among them the Assam type Taicha 8 and the later Taicha 18, called Ruby (Hong Yu), a cross of a Taiwanese wild tea with a Burmese large leaf red tea. The cultivar is a separate fact from the place: Yuchi makes red tea from more than one of them.
+A tea research station was set up at Yuchi to work on red tea, and the station still stands, now a branch of Taiwan's Tea and Beverage Research Station, as the national service has been called since 2023. [cite:wikipedia-zh-tbrs-2026] Its work after the war gave Yuchi its named cultivars, among them the Assam type Taicha 8 and the later Taicha 18, called Ruby (Hong Yu), a cross of a Taiwanese wild tea with a Burmese large leaf red tea. The cultivar is a separate fact from the place: Yuchi makes red tea from more than one of them.
 
 ## Decline and return {#decline-and-return}
 

@@ -1,9 +1,12 @@
 id,name,chineseName,altNames,producerId,era,appliesToTypes,description
 7572,7572,7572,,menghai-tea-factory,1975,Shou,"Menghai Tea Factory's benchmark shou pu-erh recipe number. The digits encode its identity: 1975 formula, grade 7 leaf, factory number 2."
 aaa-grade,AAA,,Triple-A,,,,"A letter-grade quality designation indicating premium leaf selection and processing, part of a broader letter-grading convention used across Chinese tea classification. In this collection it appears on the Liao Fu Wan Yan product line."
+bamboo-tube,Bamboo tube tea,竹筒茶,Bamboo Tube;Zhu Tong Cha;Zhutong;Zhu Tong;竹筒香茶;竹筒普洱,,,,Tea packed hard into a section of bamboo and dried over fire inside it.
+basket-tea,Basket tea,篓装茶,Lou Zhuang;篓装;簍裝;篓茶;簍茶;簍裝茶,,,Dark,"Dark tea steamed and pressed into a woven bamboo basket, and aged in it."
 blue-seal-green-label,Blue Seal Green Label,蓝印绿标,,china-national-tea-corporation,,Sheng,A colored seal and label designation used by the China National Tea Corporation to classify pu-erh production batches during the era of state-controlled production.
 bullet-tuo,Bullet tuo and dragon pearls,子弹沱,Bullet Tuo;子彈沱;Dragon Pearl;Dragon Pearls;Dragon Ball;Dragon Balls;龙珠;龍珠,,,,"Very small pressed or hand rolled pieces of tea, most often pu'er."
 camphor-aroma,Camphor aroma,樟香,Zhang Xiang;Zhangxiang;Camphor Fragrance;Camphor Scent,,,,"A cool, woody, camphor-like scent named in aged tea, above all in pu'er."
+charcoal-roast,Charcoal roast,炭焙,Charcoal Roasted;Charcoal-Roasted;Charcoal-Roast;炭火焙;Tan Bei;Tanbei,,,,Oolong given its finishing roast slowly over charcoal embers.
 tai-di-cha,Garden bushes,台地茶,Tai Di Cha;Taidi Cha;Taidicha;Terrace Tea;Plantation Tea;臺地茶,,,,"A word about the plant: leaf from low, clipped bushes planted in rows on terraces, the other end from gushu."
 shen-xiang,Ginseng aroma,参香,Shen Xiang;Shenxiang;Ginseng Scent;Ginseng Aroma;Ginseng-scented;蔘香;參香,,,,"A scent word: the dry, rooty, faintly bittersweet scent of tea kept a long time, likened to ginseng root. No ginseng in the tea."
 golden-bull,Golden Bull,金牛,Jin Niu,hengfengyuan,,Shou,"A named product line under the Hengfengyuan producer. The source product carries no prose body, so nothing beyond the name itself is confirmed."
@@ -13,15 +16,21 @@ gong-ting,Gong Ting,宫廷,Gongting;Palace Grade,,,Oolong;Shou,"A 'palace' or 'i
 gongjian,Gongjian,贡尖,Tribute Tip,,,Dark,"A grade word for loose basket dark tea, naming how tender the leaf is. On Anhua tea it is the middle of the three tips, between Tianjian and Shengjian; on An Cha from Qimen it sits above Maojian and below Tegong."
 gushu,Gushu,古树,Gu Shu;Old Tree;Ancient Tree;Old-tree,,,,"A word about the tree: leaf from old tea trees, usually a hundred years or more. Seen on raw, ripe and red tea from Yunnan."
 high-mountain,High mountain (gao shan),高山,High Mountain;High-Mountain;Gao Shan Cha;Gaoshan Cha;高山茶;高山乌龙;高山烏龍,,,,"A word for where tea grew: 1,000 metres and higher in Taiwan, with no fixed height elsewhere."
+honey-fragrance,"Honey fragrance, mi xiang",蜜香,Mi Xiang;Mixiang;Honey Fragrance;Honey Aroma;Bug Bitten;Bug-Bitten,,,,"Tea that smells of honey with nothing added, often because leafhoppers fed on the shoots."
 hua-juan,"Hua juan, the Anhua rolled logs",花卷茶,Hua Juan;Huajuan;Qian Liang;Qianliang;千两;千兩;Bai Liang Cha;Bailiang;百两茶;百兩茶;Thousand Tael;Hundred Tael,,,Dark,"Anhua dark tea pressed into a woven bamboo basket as a long, hard log and named by its old weight."
 huang-pian,"Huang pian, yellow leaf",黄片,Huang Pian;Huangpian;黃片,,,,"The larger, older leaves sorted out of a tea, or picked mature on purpose, and often pressed on their own."
+tie-bing,Iron cake,铁饼,Tie Bing;Tiebing;鐵餅,,,Sheng;Shou,"Pu'er pressed very hard into a flat disc in a metal mould, with no cloth bag."
 jia-ji,Jia Ji,甲级,Grade A,,,Dark,"A first/A-grade leaf classification indicating higher-quality selection than standard production. Appears in this collection under more than one producer (Menghai, Liao Fu), so it is a shared grading term rather than one producer's exclusive mark."
 kang-brick,Kang brick,康砖,Kang Zhuan;Kangzhuan;康磚,,,Dark,The leafier and more widely drunk of the pressed bricks of Ya'an Tibetan tea.
+mao-jian,"Mao Jian, downy tips",毛尖,Mao Jian;Maojian,,,,"Downy, pointed young shoots; a name for several green and yellow teas and a grade word on others."
 mother-tree,Mother tree,母树,Mu Shu;Mushu;Mother Tree;Mother-tree;母樹,,,,"A word about the plant: leaf picked from the first tree a line of tea was grown from, not from its cuttings. Seen most on Phoenix Dancong."
+mushroom-tuo,Mushroom tuo (jincha),紧茶,Mushroom Tuo;Mushroom Tuocha;Jincha;緊茶;蘑菇沱;班禅沱;班禪沱;Jin Cha,,,Sheng;Shou,"Pu'er pressed into a thick head on a short stem, made above all for Tibet."
 old-tea-stems,Old tea stems,老茶梗,Old Tea Stem;Aged Tea Stems;Lao Cha Geng,,,,"Stalks sorted out of tea and kept for years, from any family of tea."
+osmanthus-scented,Osmanthus scented tea,桂花茶,Osmanthus Scented;Osmanthus-Scented;Osmanthus Oolong;Osmanthus Black;Osmanthus Red;Osmanthus Green;Osmanthus Tea;Gui Hua Cha;桂花乌龙;桂花烏龍;桂花红茶;桂花紅茶;桂花龙井;桂花龍井,,,,Finished tea rested with fresh osmanthus blossom until it takes up the scent.
 pre-qingming,Pre-Qingming,明前,Mingqian;Ming Qian;Before Qingming,,,,"A picking-time word: leaf picked before the Qingming festival in early spring. Mainly a green tea term, also seen on other teas."
 purple-bud,Purple bud (zi ya),紫芽,Purple Bud;Purple-Bud;Purple Buds;Zi Ya;Ziya,,,,A word for tea made from young shoots that come up purple instead of green.
 red-seal,Red Seal,紅印,Hongyin;Hong Yin,china-national-tea-corporation,,Sheng,"One of the most revered designations in pu-erh history, originally referring to cakes marked with a red seal on the wrapper by the China National Tea Corporation. The name persisted for high-grade productions after the original Red Seal era passed."
+qi-zi-bing,Seven-son cake,七子饼,Qi Zi Bing;Qizi Bing;Qizibing;Chi Tse Beeng;Seven Son;Seven Sons;七子餅,,,Sheng;Shou,"The round, flat pu'er cake, usually 357 grams, stacked and wrapped in sevens."
 single-bush,Single bush,单株,Dan Zhu;Danzhu;Single Bush;Single Plant;單株,,,,A word about the plant: leaf of one bush picked and made on its own. Seen on Phoenix Dancong.
 small-yellow-mark,Small Yellow Mark,小黄印,Little Yellow Mark;Xiao Huang Yin;Xiaohuangyin;Small Yellow Seal;小黃印,,,Sheng,A collectors' wrapper name for raw pu'er cakes of the 1970s with a yellow print.
 sticky-rice,Sticky Rice,糯米香,Nuo mi xiang;Nuomixiang;Sticky-rice,,,,"A word for tea mixed with the dried leaf of the nuo mi xiang herb of southern Yunnan, which smells of cooked sticky rice. Used on green tea and on raw and ripe pu'er."
@@ -29,8 +38,10 @@ suan-gan-cha,Suan Gan Cha,酸柑茶,Sour Citrus Tea;Suan Gan Tea;Sour Orange Tea
 cha-wang-shu,Tea King Tree,茶王树,Cha Wang Shu;Chawangshu;King Tea Tree;Tea-King Tree;茶王樹;茶树王;茶樹王,,,,"A word about the plant: the one tree a village or tea mountain names as king of its tea trees, usually its biggest or oldest. Also used for the garden around such a tree."
 tender-bud,Tender Bud,嫩芽,Tender-Bud;Nen Ya;Nenya,,,,"A picking word for young, bud-rich leaf. Seen across tea types, including fine ripe pu-erh grades."
 three-cranes,Three Cranes,三鹤,San He,wuzhou-tea-factory,1953-,Dark,"The most recognized liu bao brand, produced by the Wuzhou Tea Factory in Guangxi since 1953. Known for a cleaner, more refined fermentation profile than village-produced liu bao."
+tribute-tea,Tribute tea,贡茶,Gong Cha;貢茶,,,,"Tea a province once sent to the court as a form of tax; on a modern label, a grade word or a claim about the past."
 tuo-cha,Tuo cha,沱茶,Tuocha;小沱;Small Tuo;Mini Tuo,,,,"Tea pressed into a small, tight dome with a hollow underneath."
 wan-yan,Wan Yan,万言,Ten Thousand Words,liao-fu,,Dark,"A named premium product line ('Ten Thousand Words') within the Liao Fu dark tea lineage, produced at AAA grade."
+wet-stored,Wet storage,湿仓,Wet Stored;Wet-Stored;Shi Cang;Shicang;濕倉;传统仓;傳統倉;Traditional Storage,,,,"Tea kept in a close, humid store so that it ages faster."
 white-needle-golden-lotus,White Needle Golden Lotus,白针金莲,Bai Zhen Jin Lian;白針金蓮;Golden Needle White Lotus;Jin Zhen Bai Lian;金针白莲;金針白蓮,,,Shou,"A name for a bud rich ripe pu'er tied to the Menghai Tea Factory, with a lotus scent in its description."
 wild,Wild,野生,Ye sheng;Yesheng;Huang ye;Huangye;荒野;Ye fang;Yefang;野放;Wild-grown,,,,"A growing word: leaf from trees that grew up by themselves, or, far more often, from planted gardens left untended for years (huang ye). Used on every kind of tea."
 ya-bao,Ya Bao,芽苞,Yabao;Yaobao;Ya Bao Cha;Bud Pod,,,,"A bud-only tea: the plump unopened buds of wild or old Yunnan trees, sun dried. Seen loose and pressed."

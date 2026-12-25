@@ -7,6 +7,8 @@ native_name: 政和
 parent: fujian
 leaf: white
 visibility: public
+source_ids:
+  - wikipedia-zh-zhenghe-2026
 ---
 
 ## Where Zhenghe is {#where-it-is}
@@ -27,4 +29,4 @@ Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named 
 
 ## How Zhenghe's tea story is told {#history}
 
-Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.
+Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. [cite:wikipedia-zh-zhenghe-2026] The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.

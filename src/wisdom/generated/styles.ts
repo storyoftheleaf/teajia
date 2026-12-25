@@ -26,19 +26,20 @@ export const STYLES: Style[] = [
     ],
     "appliesToTypes": [],
     "region": "Xishuangbanna, Yunnan",
-    "description": "Tea packed into fresh-cut bamboo segments and roasted or dried, a traditional preparation among the Dai, Hani and other ethnic minorities of Xishuangbanna, Yunnan. The bamboo imparts its own fragrance into the tea, becoming part of its identity over time."
+    "description": "Tea packed into a section of fresh bamboo and dried over fire inside it, a preparation known from the Dai villages of Xishuangbanna, Yunnan. The bamboo lends its own scent to the tea."
   },
   {
     "id": "basket-tea",
     "name": "Basket Tea",
-    "chineseName": "篮茶",
+    "chineseName": "篓装茶",
     "altNames": [
-      "Basket-Aged"
+      "Basket-Aged",
+      "Lou Zhuang"
     ],
     "appliesToTypes": [
       "Dark"
     ],
-    "description": "Dark tea packed loose into bamboo baskets lined with bamboo leaves and sealed for long-term aging, historically used for Liu An (Anhui) and Liu Bao (Guangxi). The bamboo lining creates a micro-environment that slowly flavors the tea over decades, distinct from cedar or camphor storage."
+    "description": "Dark tea steamed and pressed into a woven bamboo basket and aged in it, as Liu An of Anhui and Liu Bao of Guangxi are."
   },
   {
     "id": "camphor-stored",
@@ -93,7 +94,7 @@ export const STYLES: Style[] = [
       "Shou"
     ],
     "region": "Yunnan",
-    "description": "The standard 357-gram pu-erh cake format pressed for over a century, named for the traditional practice of wrapping seven cakes together into one bamboo tong (basket) for trade and transport."
+    "description": "The round, flat pu-erh cake, usually 357 grams, named for the way seven cakes are stacked and wrapped together in one bamboo-sheath bundle, the tong."
   },
   {
     "id": "tie-bing",
@@ -106,7 +107,7 @@ export const STYLES: Style[] = [
       "Sheng",
       "Shou"
     ],
-    "description": "A pu-erh cake pressed hydraulically to extreme density rather than with a traditional stone mold. The heavier compression slows aging and concentrates flavor, and can create distinct flavor zones between a cake's interior and exterior."
+    "description": "Pu-erh pressed very hard into a flat disc in a metal mould, with no cloth bag. The tight pressing slows the ageing of the leaf inside."
   },
   {
     "id": "wet-stored",

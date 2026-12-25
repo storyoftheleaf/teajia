@@ -7,6 +7,8 @@ native_name: 阿里山
 parent: taiwan
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - wikipedia-zh-gaoshan
 ---
 
 ## Where Alishan is {#where-it-is}
@@ -23,7 +25,7 @@ Qingxin oolong is the main cultivar, and it is the one people most often mean by
 
 ## Townships and sub-areas {#sub-areas}
 
-The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.
+The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. [cite:wikipedia-zh-gaoshan] Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.
 
 ## Alishan on a label {#on-a-label}
 
