@@ -1,6 +1,7 @@
 import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { holdsText } from './textSearch';
 import { ID_LIST, idList } from './idList';
+import { priceOrderRequest } from './orderRequestPricing';
 import { invoiceStockReturnStatements } from './voidStockReturn';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
@@ -157,9 +158,7 @@ import {
   type CurateImportContext,
   type CurateFinalizeMovement,
 } from './curateImports';
-// A leaf module shared with index.ts, so no cycle. convert_order_request needs
-// the same tea-versus-teaware rule the REST convert applies to its lines.
-import { isTeaType, normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
+import { normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
 import { reviewedDescription } from './wisdomWordingReview';
 import { mergeProductTasting, readStoredTasting, tastingHasTerms, tastingTermLabel } from './curateImportTasting';
 import { MCP_SERVER_ICONS, MCP_SERVER_WEBSITE } from './siteIcons';
@@ -5323,73 +5322,6 @@ async function toolListPaymentClaims(env: Env, accountId: string, args: any) {
 // order and the concurrent-claim unwind, so a voice convert and a click convert
 // land in exactly the same place.
 
-interface ConvertedLine {
-  quantity_unit?:'g'|'unit';
-  product_id: string | null;
-  custom_name: string | null;
-  quantity: number;
-  price_at_sale: number;
-  name: string;
-}
-
-/** Mirrors the line resolution in handleConvertInquiry, index.ts. */
-async function resolveOrderRequestLines(
-  env: Env,
-  accountId: string,
-  rawItems: unknown,
-): Promise<ConvertedLine[] | null> {
-  let items: Array<Record<string, any>> = [];
-  try {
-    const parsed = JSON.parse(String(rawItems || '[]'));
-    if (Array.isArray(parsed)) items = parsed.filter(item => item && typeof item === 'object');
-  } catch {
-    items = [];
-  }
-  if (items.length === 0) return null;
-
-  const productIds = [...new Set(items.map(item => String(item.id || '')).filter(Boolean))];
-  const productRows = productIds.length
-    ? await env.DB.prepare(
-      `SELECT id, type, fixed_retail_price_usd,
-              COALESCE(given_name, product_name) AS product_name
-         FROM products
-        WHERE account_id = ? AND id IN ${ID_LIST}`
-    ).bind(accountId, idList(productIds)).all()
-    : { results: [] as unknown[] };
-  const products = new Map<string, Record<string, any>>();
-  for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    products.set(row.id as string, row);
-  }
-
-  return items.map(item => {
-    const product = products.get(String(item.id || ''));
-    const rawQuantity = Number(item.quantityGrams ?? item.qty ?? 1);
-    const quantity = Math.max(1, Math.round(Number.isFinite(rawQuantity) ? rawQuantity : 1));
-    const name = String(item.name || product?.product_name || 'Item');
-    // Anything the shop no longer carries becomes a named custom line at zero,
-    // so nothing is dropped and the price is set by hand.
-    if (!product) {
-      return { product_id: null, custom_name: name, quantity, price_at_sale: 0, name };
-    }
-    // Same linking rule as the collection-picks path: teas stay linked to the
-    // product row, teaware is carried as a named line.
-    const mayRemainLinked = isTeaType(String(product.type || ''))||product.type==='Teaware';
-    const catalogPrice = product.fixed_retail_price_usd == null ? null : Number(product.fixed_retail_price_usd);
-    const fallbackPrice = Number(item.pricePerGram);
-    const price = catalogPrice != null && Number.isFinite(catalogPrice)
-      ? catalogPrice
-      : (Number.isFinite(fallbackPrice) && fallbackPrice >= 0 ? fallbackPrice : 0);
-    return {
-      quantity_unit:product.type==='Teaware'?'unit':'g',
-      product_id: mayRemainLinked ? (product.id as string) : null,
-      custom_name: mayRemainLinked ? null : (product.product_name as string) || name,
-      quantity,
-      price_at_sale: price,
-      name: (product.product_name as string) || name,
-    };
-  });
-}
-
 async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
   const confirm = args?.confirm ? String(args.confirm) : null;
   if (confirm) {
@@ -5447,10 +5379,11 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
     };
   }
 
-  const lines = await resolveOrderRequestLines(env, auth.accountId, inquiry.items);
-  if (!lines) {
-    return { error: 'no_items_to_price', status: 400, spoken: 'That request has no items to price, so there is nothing to turn into an order.' };
+  const order = await priceOrderRequest(env, auth.accountId, inquiry.items);
+  if ('error' in order) {
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error.replace(/\.?$/, '.')} Nothing was created.` };
   }
+  const { lines } = order;
 
   const total = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
   const unpriced = lines.filter(line => !(line.price_at_sale > 0));
@@ -5522,10 +5455,11 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
     };
   }
 
-  const lines = await resolveOrderRequestLines(env, m.accountId, inquiry.items);
-  if (!lines) {
-    return { error: 'no_items_to_price', status: 400, spoken: 'That request has no items to price. Nothing was created.' };
+  const order = await priceOrderRequest(env, m.accountId, inquiry.items);
+  if ('error' in order) {
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error.replace(/\.?$/, '.')} Nothing was created.` };
   }
+  const { lines } = order;
 
   const customerName = String(inquiry.name || 'Customer');
   const contact = String(inquiry.email || '').trim();
@@ -5552,7 +5486,7 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
 
   const lineStmts = lines.map(line => env.DB.prepare(
     'INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale,quantity_unit) VALUES (?, ?, ?, ?, ?, ?, ?,?)'
-  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale, line.quantity_unit ?? 'g'));
+  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale, line.quantity_unit));
 
   // Invoice number from the account's sequence, retried on the unique index
   // collision.
@@ -7364,7 +7298,7 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'convert_order_request',
     scope: 'sales:write',
-    description: 'Turn an order request into a real Draft order, pricing what the shop still carries from the catalogue and leaving anything it does not as a named line at no price. Two-step preview/confirm: the first call reads the lines back and returns a confirmation_token, the second call with confirm: <token> creates the draft. Refuses a request that is already an order, and says which order it became. Nothing is sent to the customer.',
+    description: 'Turn an order request into a real Draft order, pricing what the shop still carries from the catalogue and leaving anything it does not as a named line at no price. Two-step preview/confirm: the first call reads the lines back and returns a confirmation_token, the second call with confirm: <token> creates the draft. Refuses a request that is already an order, and says which order it became, and refuses, saying why, when a line for something the shop still carries cannot be priced. Nothing is sent to the customer.',
     inputSchema: {
       type: 'object',
       properties: {

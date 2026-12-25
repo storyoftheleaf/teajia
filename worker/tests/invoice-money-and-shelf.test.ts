@@ -237,3 +237,21 @@ describe('a listing edit', () => {
     expect(one("SELECT image_url, fixed_retail_price_usd FROM products WHERE id='tea'")).toEqual({ image_url: 'https://x.test/own.jpg', fixed_retail_price_usd: 2 });
   });
 });
+
+describe('an order request becomes the same order through either door', () => {
+  it('prices the lines from the shop, whatever amount the request arrived with', async () => {
+    const { db, call, twice, many } = await shop();
+    db.sqlite.exec(`UPDATE products SET cost_amount=50, cost_currency='USD', quantity_purchased=100 WHERE id='tea';
+      INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd) VALUES ('USD', 1)`);
+    const items = JSON.stringify([{ id: 'tea', name: 'Rougui', quantityGrams: 50, packGrams: 25, packs: 2, pricePerGram: 0.01 }]);
+    for (const id of ['clicked', 'asked']) {
+      db.sqlite.prepare("INSERT INTO inquiries (id, account_id, name, email, items) VALUES (?, ?, 'Mei', 'mei@test.dev', ?)").run(id, SHOP, items);
+    }
+    expect(await call('/api/inquiries/clicked/convert', 'POST', {})).toMatchObject({ status: 200 });
+    expect((await twice('convert_order_request', { request_id: 'asked' })).committed).toBe(true);
+    const lines = many('SELECT product_id, quantity, price_at_sale FROM invoice_line_items ORDER BY price_at_sale');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toEqual(lines[1]);
+    expect(lines[0].price_at_sale).toBeGreaterThan(1);
+  });
+});

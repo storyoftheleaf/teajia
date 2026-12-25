@@ -186,7 +186,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | A record's written text with the import's empty placeholder comment ("No lore yet") read as nothing written; the public product, private-link and link-preview readers go through it | `writtenProse` | `shared/writtenProse.ts` |
 | Taking an order's stock once its money is confirmed, and leaving the reason on the order when the shelf cannot give it | `takeStockForConfirmedPayment` | `worker/src/orderLifecycle.ts`; Payments, Mark paid, PayPal and the agent's payment tools use it |
 | The shop listing that mirrors a product, carried listings too (one bound value, the product's id) | `LISTING_OF_PRODUCT` | `worker/src/listingOfProduct.ts` |
-| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen uses it |
+| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen and `convert_order_request` use it |
 | JSON about one person that no browser or edge may keep; `privateLinkJson` for a page opened by a secret link, whose address is never passed on | `privateJson`, `privateLinkJson` | `worker/src/privateJson.ts` |
 | Bytes as hex text, a file's fingerprint, comparing two secrets | `toHex`, `digestOf`, `sameSecret` (a string's fingerprint: `sha256Hex` in `inquiryDomain.ts`) | `worker/src/secretText.ts` |
 | Is this person the platform owner, read from the database (server) | `isPlatformOwner` | `worker/src/platformOwner.ts` |

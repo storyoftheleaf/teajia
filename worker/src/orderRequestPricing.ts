@@ -1,6 +1,7 @@
 /**
  * What an order request comes to as invoice lines, priced from the shop's own
- * catalogue, for the Orders screen's convert.
+ * catalogue. The Orders screen's convert and the agent's convert_order_request
+ * both ask here, so a request becomes the same order through either door.
  *
  * The amounts the shopper's browser sent are an estimate and never a price.
  */
