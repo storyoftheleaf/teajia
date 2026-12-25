@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The tea was made in 1930, which makes it ninety-six years old. Pu’er still belonged to the [private tea houses](sheng:history) then. They were folded into state factories after 1949, when this leaf was already nineteen years old. When [collectors](sheng:history-modern) went looking for aged raw pu’er in the 1980s, it had passed fifty."
+        "text": "The tea was made in 1930, which makes it {age 1930} years old. Pu’er still belonged to the [private tea houses](sheng:history) then. They were folded into state factories after 1949, when this leaf was already nineteen years old. When [collectors](sheng:history-modern) went looking for aged raw pu’er in the 1980s, it had passed fifty."
       }
     ],
     "notice": {

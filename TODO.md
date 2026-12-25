@@ -45,6 +45,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] When Adrian asks for a Running low group in Curate's Waiting, build it on one rule that also feeds Today's low-stock line, and ask him first. _(band: you-required)_ _(effort: moderate)_
 
 ## New observations
+- [ ] A few tea entries call a tea young (seven An Cha, red and oolong lots from 2022 to 2025, and the 2023 raw pu'er cake a488b5ae): their age counts itself, but re-read the word "young" on each by 2029. _(band: agent-runnable)_ _(effort: quick)_
 
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_

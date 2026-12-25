@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "This tea was made in 1996 and has had thirty years since, which places it in Taiwan's tradition of keeping oolong as [lao cha](taiwan-oolong:ageing), old tea. Oolong kept this way is stored cool, dry, dark and sealed, and roasted again at low heat from time to time to drive out the moisture it takes in. No standard says how many years make an oolong old. Those who give a figure put it somewhere between ten and thirty, so at thirty years this tea sits at the far end of that count."
+        "text": "This tea was made in 1996 and has had {age 1996} years since, which places it in Taiwan's tradition of keeping oolong as [lao cha](taiwan-oolong:ageing), old tea. Oolong kept this way is stored cool, dry, dark and sealed, and roasted again at low heat from time to time to drive out the moisture it takes in. No standard says how many years make an oolong old. Those who give a figure put it somewhere between ten and thirty, so at {age 1996} years this tea has reached the far end of that count."
       }
     ],
     "notice": {

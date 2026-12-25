@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1970, this tea is fifty-six years old. Taiwan has its own tradition of keeping oolong for years, called [lao cha, old tea](taiwan-oolong:ageing). The tea chosen for keeping starts well roasted and dry, and keepers roast it again at low heat from time to time to drive out the moisture it takes in, judging for themselves how often. No standard says how many years make an oolong old. Those who give a figure put it somewhere between ten and thirty years, and this one is well past both."
+        "text": "Made in 1970, this tea is {age 1970} years old. Taiwan has its own tradition of keeping oolong for years, called [lao cha, old tea](taiwan-oolong:ageing). The tea chosen for keeping starts well roasted and dry, and keepers roast it again at low heat from time to time to drive out the moisture it takes in, judging for themselves how often. No standard says how many years make an oolong old. Those who give a figure put it somewhere between ten and thirty years, and this one is well past both."
       }
     ],
     "notice": {

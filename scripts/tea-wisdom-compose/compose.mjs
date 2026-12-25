@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { buildWisdom } from '../tea-reference-markdown/lib/page-builder.mjs';
+import { withAges } from '../../shared/teaAge.ts';
 import { exchange } from './lib/exchange.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -100,7 +101,7 @@ HOW AN ENTRY IS BUILT
 - Mark each term you take from a claim as [shown words](claim-id), using only the claim ids supplied, once per claim at most. Mark the words a reader would want to learn more about.
 - From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Keep what they say about this lot's altitude, roasting, storage and years kept, as the lot's own facts. Ignore tree age and anything about taste in them: tree age comes only from record.valuable.
 - record.valuable holds the plant (mother tree, single bush, old tree, wild, garden), the plant's age and the mountain. Tell every one of them in the story paragraphs, early, because they are what make this tea worth more (Adrian, 2026-12-15). Say each one plainly as fact ("a mother tree about 300 years old"), whatever its source: Adrian trusts his growers, so never say whose word it is ("grower's word", "the seller says", "we're told", "said to be"), never hedge it and never leave it out. Write a plant's age in digits.
-- Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
+- Every number you write must come from the inputs. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
 - Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
 - No opener or announcement about the entry or the name (never "Every word in this tea's name tells you something"). Begin with the first real fact; every sentence gives the reader information (Adrian, 2026-11-29).
@@ -113,7 +114,8 @@ HOW AN ENTRY IS BUILT
 - Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
 - Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
 - Stay inside the span in the schema's section 4: a short labelled paragraph for each step the tea stands on (the tree, the strain, the place, the scent, then the making and years just above the notice), each only what the box did not say, and the notice; together about 330 words, never past 450. A thin tea is not padded; its gaps go to research.
-- Each paragraph stands under its own label, so do not repeat the label's word as its opening. Write ages and counts in words ("thirty-six years").
+- Each paragraph stands under its own label, so do not repeat the label's word as its opening. Write counts in words ("three years").
+- Never write this lot's own age as a number: it goes stale on 1 January. Mark it from record.year and the page works it out: "At {age 1990} years", "{Age 1990} years have passed" where it opens a sentence, "about {age 1990s} years" for a decade. Keep "years" after it. The sentence must stay true as the tea grows older: "it has passed the ten years", never "it has just passed" or "twice the three years".
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
 ${EXAMPLES}
@@ -145,7 +147,7 @@ INPUTS
 ${JSON.stringify({ record: inputs.record, claims: Object.values(inputs.layers).flat().map(claimBrief) }, null, 2)}
 
 DESCRIPTION (the story paragraphs; the style line comes from the kit and is not yours to check)
-${JSON.stringify(entry.paragraphs, null, 2)}
+${JSON.stringify(entry.paragraphs.map(part => ({ ...part, text: withAges(part.text) })), null, 2)}
 
 For each flag, quote the exact unsupported words. If you cannot point to words that go beyond the inputs, do not flag the sentence.
 
@@ -183,7 +185,7 @@ async function composeOne(product) {
   log(`${product.product_name}: checking against the inputs`);
   const check = jsonFrom(await ask('opus', checkPrompt(inputs, entry), product.id, 'check'));
   // A flag must quote words that appear in the entry; anything else is the checker thinking aloud.
-  const entryText = entry.paragraphs.map(part => part.text).join(' ');
+  const entryText = entry.paragraphs.map(part => withAges(part.text)).join(' ');
   const unsupported = (check.unsupported ?? []).filter(flag => typeof flag.words === 'string' && flag.words.trim() && entryText.includes(flag.words.trim()));
   const ready = problems.length === 0 && unsupported.length === 0;
   const claimUses = [...new Set([...entry.paragraphs

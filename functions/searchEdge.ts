@@ -4,6 +4,7 @@
 // build wrote (src/search/searchPages.ts); teas, tea spaces and stories in the
 // shop's own records are read live, with public fields only.
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
+import { withAges } from '../shared/teaAge';
 import { buildPublicProductHref } from '../src/lib/publicProductNavigation';
 import { publicProductToInventoryItem, normalizeProduct } from '../src/lib/adapters';
 import { productOffers } from '../src/lib/productOffers';
@@ -208,7 +209,8 @@ export async function searchPageFor(path: string, source: SearchSource): Promise
 }
 
 export async function teaEntry(source: SearchSource, productId: string): Promise<string | null> {
-  return (await builtFile<{ html: string }>(source, `/tea/${encodeURIComponent(productId)}`))?.html ?? null;
+  const html = (await builtFile<{ html: string }>(source, `/tea/${encodeURIComponent(productId)}`))?.html;
+  return html ? withAges(html) : null;
 }
 
 /**

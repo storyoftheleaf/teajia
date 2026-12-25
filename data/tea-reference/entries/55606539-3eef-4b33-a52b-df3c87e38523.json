@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The leaf is from the spring of 1990, so it is thirty-six years old. People begin to call a ripe pu’er [aged](shou:age-aged) at around ten years, and this one is well past that. The leaf goes on changing slowly, with the air and the moisture around it."
+        "text": "The leaf is from the spring of 1990, so it is {age 1990} years old. People begin to call a ripe pu’er [aged](shou:age-aged) at around ten years, and this one is well past that. The leaf goes on changing slowly, with the air and the moisture around it."
       }
     ],
     "notice": {

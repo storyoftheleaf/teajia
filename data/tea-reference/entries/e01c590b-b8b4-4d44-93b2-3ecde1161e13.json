@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "They go back to 1990, which makes them thirty-six years old. Dark tea is [made to be kept](dark:ageing): over the years it brews darker and redder, it grows mellower, and the trade values it more."
+        "text": "They go back to 1990, which makes them {age 1990} years old. Dark tea is [made to be kept](dark:ageing): over the years it brews darker and redder, it grows mellower, and the trade values it more."
       }
     ],
     "notice": {

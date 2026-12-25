@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This lot dates from the 1990s and is now about thirty years old, and Guangzhou was one of the places it was stored. At the factory, tea rests after fermentation in a [brick and timber warehouse](san-he-liu-bao:aging-warehouse) begun in 1953, whose porous wooden boards help moderate moisture and temperature. After about ten years the trade counts a Liu Bao as [aged](liu-bao:age-aged), and how a tea was kept matters as much as how long."
+        "text": "This lot dates from the 1990s and is now about {age 1990s} years old, and Guangzhou was one of the places it was stored. At the factory, tea rests after fermentation in a [brick and timber warehouse](san-he-liu-bao:aging-warehouse) begun in 1953, whose porous wooden boards help moderate moisture and temperature. After about ten years the trade counts a Liu Bao as [aged](liu-bao:age-aged), and how a tea was kept matters as much as how long."
       }
     ],
     "notice": {

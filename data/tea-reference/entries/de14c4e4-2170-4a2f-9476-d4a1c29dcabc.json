@@ -39,7 +39,7 @@
       {
         "layer": "type",
         "label": "The years",
-        "text": "This one was made in 2015 and is eleven years old. People have long put this tea away. [Old baskets](liu-an:old-stock) were kept in the tea houses, medicine shops and homes of Hong Kong and Macau, and the oldest of them are now collector’s pieces. [With the years](liu-an:ageing) the cup turns redder."
+        "text": "This one was made in 2015 and is {age 2015} years old. People have long put this tea away. [Old baskets](liu-an:old-stock) were kept in the tea houses, medicine shops and homes of Hong Kong and Macau, and the oldest of them are now collector’s pieces. [With the years](liu-an:ageing) the cup turns redder."
       }
     ],
     "notice": {

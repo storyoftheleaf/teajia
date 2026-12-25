@@ -28,7 +28,7 @@
       },
       {
         "layer": "age",
-        "text": "Picked in 2024, the tea is two years old. Rock tea with a medium or full roast is the kind [kept for years](yancha:ageing), and the heavier the roast, the longer it is said to stay good, provided it is kept sealed, dry and cool."
+        "text": "Picked in 2024, the tea is {age 2024} years old. Rock tea with a medium or full roast is the kind [kept for years](yancha:ageing), and the heavier the roast, the longer it is said to stay good, provided it is kept sealed, dry and cool."
       }
     ],
     "notice": {

@@ -21,7 +21,7 @@
       {
         "layer": "type",
         "label": "The strain",
-        "text": "This An Cha was made in 2015, so it has eleven years behind it. An Cha is the [basket tea](liu-an:definition) of Qimen County, and down in the south of China it was sold as Liu An. You will still see both names today, along with Lao Liu An, and they all mean this same dark tea."
+        "text": "This An Cha was made in 2015, so it has {age 2015} years behind it. An Cha is the [basket tea](liu-an:definition) of Qimen County, and down in the south of China it was sold as Liu An. You will still see both names today, along with Lao Liu An, and they all mean this same dark tea."
       },
       {
         "layer": "place",

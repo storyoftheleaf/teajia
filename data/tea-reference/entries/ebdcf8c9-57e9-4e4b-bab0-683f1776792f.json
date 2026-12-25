@@ -23,7 +23,7 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "This is a [red tea](red:definition) from Yunnan, made in 1997, so it has been kept for twenty-nine years. The word aged in its name means just that. Keeping a red this long is unusual, because [red tea has no tradition of ageing](red:ageing). It is made to be drunk fresh, and when sealed it is counted on to hold its quality for about a year and a half to three years. A red kept for close to three decades sits well outside the way the style is usually drunk."
+        "text": "This is a [red tea](red:definition) from Yunnan, made in 1997, so it has been kept for {age 1997} years. The word aged in its name means just that. Keeping a red this long is unusual, because [red tea has no tradition of ageing](red:ageing). It is made to be drunk fresh, and when sealed it is counted on to hold its quality for about a year and a half to three years. A red kept for about three decades sits well outside the way the style is usually drunk."
       },
       {
         "layer": "type",

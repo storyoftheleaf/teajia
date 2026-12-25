@@ -39,7 +39,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This An Cha was made in 2020, so it is six years old. That is twice the three years it commonly rests before it is sold. People say An Cha [improves with its years](liu-an:ageing) in the basket."
+        "text": "This An Cha was made in 2020, so it is {age 2020} years old. That is at least twice the three years it commonly rests before it is sold. People say An Cha [improves with its years](liu-an:ageing) in the basket."
       }
     ],
     "notice": {

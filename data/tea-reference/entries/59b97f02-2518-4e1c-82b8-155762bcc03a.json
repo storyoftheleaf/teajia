@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 2001, this cake is twenty-five years old. The trade does not agree where [aged raw pu’er](sheng:ageing) begins: some say ten years, and many wait for twenty or more, so this cake sits past both marks. Its years work through slow oxidation and through microbes, which is why heat and humidity decide how fast a raw pu’er changes. [Humid, warm stores](sheng:storage), the traditional storage of Hong Kong and Guangdong, change it quickly, while dry, cool stores such as Kunming’s change it slowly. Chinese medicine counts young raw pu’er as cold, and says that [years of slow change](sheng:ageing-tcm) turn that cold into a soft warmth."
+        "text": "Made in 2001, this cake is {age 2001} years old. The trade does not agree where [aged raw pu’er](sheng:ageing) begins: some say ten years, and many wait for twenty or more, so this cake sits past both marks. Its years work through slow oxidation and through microbes, which is why heat and humidity decide how fast a raw pu’er changes. [Humid, warm stores](sheng:storage), the traditional storage of Hong Kong and Guangdong, change it quickly, while dry, cool stores such as Kunming’s change it slowly. Chinese medicine counts young raw pu’er as cold, and says that [years of slow change](sheng:ageing-tcm) turn that cold into a soft warmth."
       }
     ],
     "notice": {

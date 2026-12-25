@@ -5,12 +5,14 @@
  * maker, grade, place, age, type), closed, where allowed, by what people often
  * notice about the style. No brewing: it stays on the Wisdom type pages (Adrian, 2026-11-30). Terms the writer used are marked
  * `[shown text](page:section)`; the page turns a mark into a link only when
- * the Wisdom page behind it says more than the sentence did.
+ * the Wisdom page behind it says more than the sentence did. This lot's age is
+ * marked `{age 1990} years` and worked out when it is shown (shared/teaAge.ts).
  *
  * Phase 1 entries are written by hand as the target. Phase 2's composer must
  * produce the same shape.
  */
 import type { PublicClaim } from './claims';
+import { withAges } from '../../../shared/teaAge';
 import { wisdomHrefFor } from './listingPassages';
 import { GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from './wisdomData';
 
@@ -39,7 +41,7 @@ export type EntryLayer = 'lot' | 'named' | 'maker' | 'strain' | 'grade' | 'place
 
 export interface ComposedParagraph {
   layer: EntryLayer | 'notice';
-  /** Plain prose with `[term](page:section)` marks. */
+  /** Plain prose with `[term](page:section)` and `{age 1990}` marks. */
   text: string;
   /** The step this paragraph tells, shown above it: "The tree", "The place" (Adrian, 2026-12-15). */
   label?: string;
@@ -60,7 +62,9 @@ export type EntrySegment = { text: string; claimId?: undefined } | { text: strin
 
 const MARK = /\[([^\]]+)\]\(([a-z0-9-]+:[a-z0-9-]+)\)/g;
 
-export function entrySegments(text: string): EntrySegment[] {
+/** The text as the page shows it, ages worked out for this year. `ages: 'marked'` leaves them for whoever serves it. */
+export function entrySegments(source: string, { ages = 'shown' }: { ages?: 'shown' | 'marked' } = {}): EntrySegment[] {
+  const text = ages === 'shown' ? withAges(source) : source;
   const segments: EntrySegment[] = [];
   let last = 0;
   for (const match of text.matchAll(MARK)) {

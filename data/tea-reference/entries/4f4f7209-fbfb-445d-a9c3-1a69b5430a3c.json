@@ -49,7 +49,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This lot was made in 2006, so it has had twenty years. Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
+        "text": "This lot was made in 2006, so it has had {age 2006} years. Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
       }
     ],
     "notice": {

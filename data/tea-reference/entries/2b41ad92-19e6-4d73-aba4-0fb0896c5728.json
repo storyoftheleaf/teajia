@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The year this leaf was made is a quiet moment in the county’s story: by the early 1990s [very few tea gardens](cangwu:decline-and-return) in Cangwu were still worked, and interest only returned in the 2000s. At thirty-six years, the tea is well past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged), and where it spent those years matters as much as how many there were."
+        "text": "The year this leaf was made is a quiet moment in the county’s story: by the early 1990s [very few tea gardens](cangwu:decline-and-return) in Cangwu were still worked, and interest only returned in the 2000s. At {age 1990} years, the tea is well past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged), and where it spent those years matters as much as how many there were."
       }
     ],
     "notice": {

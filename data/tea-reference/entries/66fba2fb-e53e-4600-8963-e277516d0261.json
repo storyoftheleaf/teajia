@@ -24,7 +24,7 @@
       },
       {
         "layer": "age",
-        "text": "It is [raw pu’er](sheng:identity) from 1980, kept loose rather than pressed. Raw pu’er begins as [maocha](sheng:making), the sun-dried rough tea, and is never put through shou’s fast fermentation, so it changes slowly in [storage](sheng:aging), and the store it was kept in is part of its history. After forty-six years it is well past the ten or twenty years the trade counts as [aged](sheng:ageing)."
+        "text": "It is [raw pu’er](sheng:identity) from 1980, kept loose rather than pressed. Raw pu’er begins as [maocha](sheng:making), the sun-dried rough tea, and is never put through shou’s fast fermentation, so it changes slowly in [storage](sheng:aging), and the store it was kept in is part of its history. After {age 1980} years it is well past the ten or twenty years the trade counts as [aged](sheng:ageing)."
       }
     ],
     "notice": {

@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tuo was made in 1996, so it has had thirty years to change. People in the trade argue about [when a raw pu’er counts as aged](sheng:ageing). Some are happy with ten years and many hold out for twenty or more, and this one is past both marks. It also dates from the years when [collectors](sheng:history-modern), led at first by Taiwan, were hunting for old raw pu’er and demand was climbing."
+        "text": "This tuo was made in 1996, so it has had {age 1996} years to change. People in the trade argue about [when a raw pu’er counts as aged](sheng:ageing). Some are happy with ten years and many hold out for twenty or more, and this one is past both marks. It also dates from the years when [collectors](sheng:history-modern), led at first by Taiwan, were hunting for old raw pu’er and demand was climbing."
       }
     ],
     "notice": {

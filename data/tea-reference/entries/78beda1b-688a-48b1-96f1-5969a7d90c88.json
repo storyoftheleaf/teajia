@@ -28,7 +28,7 @@
       },
       {
         "layer": "age",
-        "text": "Made in 1979, it has now been kept for forty-seven years. Taiwan has its own tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), or old tea. The leaf chosen for keeping starts dry and well roasted. It is roasted again at low heat from time to time to drive out the moisture it takes in, and it is stored cool, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longest of them."
+        "text": "Made in 1979, it has now been kept for {age 1979} years. Taiwan has its own tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), or old tea. The leaf chosen for keeping starts dry and well roasted. It is roasted again at low heat from time to time to drive out the moisture it takes in, and it is stored cool, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longest of them."
       }
     ],
     "notice": {

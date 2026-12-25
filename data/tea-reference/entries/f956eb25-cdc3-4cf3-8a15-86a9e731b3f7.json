@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The leaf is from 2024, two years ago. Taiwan has a long habit of putting oolong away to become [lao cha, old tea](taiwan-oolong:ageing), and the people who give that a number say somewhere from ten to thirty years, so this one is still young."
+        "text": "The leaf is from 2024, {age 2024} years ago. Taiwan has a long habit of putting oolong away to become [lao cha, old tea](taiwan-oolong:ageing), and the people who give that a number say somewhere from ten to thirty years, so this one is still young."
       }
     ],
     "notice": {

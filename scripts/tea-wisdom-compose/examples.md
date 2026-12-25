@@ -2,7 +2,7 @@ Ripe Puerh Brick (record: ripe pu'er brick, 1990, Yunnan; note: kept in Guangzho
 
 A brick of [ripe pu’er](shou:definition) pressed in Yunnan in 1990, which spent the decades since in Guangzhou’s tea trade. That puts it in the style’s first two decades: the [wet-pile method](shou:wet-piling) only reached production in 1973.
 
-At thirty-six years the [smell of the pile](shou:age-young) is long gone, and the tea has settled into what the trade counts as [aged ripe pu’er](shou:age-aged). Storage shapes it as much as the years do.
+At {age 1990} years the [smell of the pile](shou:age-young) is long gone, and the tea has settled into what the trade counts as [aged ripe pu’er](shou:age-aged). Storage shapes it as much as the years do.
 
 
 

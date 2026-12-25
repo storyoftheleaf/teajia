@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "The word [old](tea-heads:old) in the name describes the heads and not the raw leaf. Fresh tea heads smell strongly of the pile, so people usually leave them for some years until the smell fades, and that wait is what earns them the word. These were made in 2000, which gives them twenty-six years, well into what the trade calls [aged](shou:age-aged)."
+        "text": "The word [old](tea-heads:old) in the name describes the heads and not the raw leaf. Fresh tea heads smell strongly of the pile, so people usually leave them for some years until the smell fades, and that wait is what earns them the word. These were made in 2000, which gives them {age 2000} years, well into what the trade calls [aged](shou:age-aged)."
       }
     ],
     "notice": {

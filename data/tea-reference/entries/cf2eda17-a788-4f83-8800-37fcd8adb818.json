@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in 1998, this tuo has had twenty-eight years to change. The trade does not agree where [aged raw pu'er](sheng:ageing) begins: some count from ten years, while many wait for twenty or more, and this tea is past both marks. Over that kind of span a raw pu'er moves in the cup from pale gold toward amber and then red. Since sheng changes slowly in storage rather than in a pile, the [years it has been kept](sheng:aging) are part of this tuo's own history."
+        "text": "Made in 1998, this tuo has had {age 1998} years to change. The trade does not agree where [aged raw pu'er](sheng:ageing) begins: some count from ten years, while many wait for twenty or more, and this tea is past both marks. Over that kind of span a raw pu'er moves in the cup from pale gold toward amber and then red. Since sheng changes slowly in storage rather than in a pile, the [years it has been kept](sheng:aging) are part of this tuo's own history."
       }
     ],
     "notice": {

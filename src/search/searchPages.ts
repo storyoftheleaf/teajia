@@ -217,10 +217,10 @@ function storyPage(spec: ConversationSpec): SearchPage {
   };
 }
 
-/** A tea's composed entry as its page tells it, with its links into Wisdom. */
+/** A tea's composed entry as its page tells it, with its links into Wisdom. Ages stay marked: the file is built once, and `teaEntry` writes them for the year it is asked. */
 export function teaEntryHtml(entry: ComposedEntry): string {
   return [...entry.paragraphs, ...(entry.notice ? [entry.notice] : [])].map(part => {
-    const text = entrySegments(part.text).map(segment => {
+    const text = entrySegments(part.text, { ages: 'marked' }).map(segment => {
       const href = segment.claimId ? entryLinkFor(segment.claimId, GENERATED_CLAIMS) : null;
       return href ? `<a href="${escapeHtml(href)}">${escapeHtml(segment.text)}</a>` : escapeHtml(segment.text);
     }).join('');

@@ -36,7 +36,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This Gongjian was made in 2024 and is two years old, which is young for An Cha. A young basket still has an edge of charcoal from the firing, and [time in the basket](liu-an:ageing) is what settles it."
+        "text": "This Gongjian was made in 2024 and is {age 2024} years old, which is young for An Cha. A young basket still has an edge of charcoal from the firing, and [time in the basket](liu-an:ageing) is what settles it."
       }
     ],
     "notice": {
