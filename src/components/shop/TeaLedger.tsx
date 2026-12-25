@@ -25,6 +25,8 @@ const SHOP_RECOMMENDATIONS = new Set([
 export interface TeaLedgerGroup {
   type: string;
   items: InventoryItem[];
+  /** The one word the jump row says, where the heading is longer; '' leaves the group out of it. */
+  short?: string;
 }
 
 interface TeaLedgerProps {
@@ -62,6 +64,14 @@ interface TeaLedgerProps {
   shopList?: boolean;
   /** "In your order · 50g" on a tea already in the person's order; its Add then reads "Add more". */
   inOrderFor?: (item: InventoryItem) => string | null;
+  /** The list holds teaware: what a row says and draws in a tea's place, and its own buy control. */
+  ware?: {
+    label: (item: InventoryItem) => string | null;
+    mark: (item: InventoryItem) => ReactNode;
+    trailing: (item: InventoryItem, addWord?: string) => ReactNode;
+    /** One piece's price in dollars; null when it cannot be bought. */
+    price: (item: InventoryItem) => number | null;
+  };
   /** Where the closing line leads ("Teaware for pouring them"). */
   onEnd?: { label: string; go: () => void };
   /** The shop list as rows or squares, and the switch between them (Adrian, 2026-12-19). */
@@ -121,7 +131,7 @@ function curatorLine(item: TeaLedgerIdentity): string {
   };
   // Sentence by sentence: a terroir that opens "Wuyi Mountains, Fujian." and then
   // says something about the rock gives the row that second sentence.
-  const sentences = (value: string) => value.match(/[^.!?]+[.!?]*(\s+|$)/g)?.map(part => part.trim()).filter(Boolean) ?? [];
+  const sentences = (value: string) => value.match(/(?:[^.!?]|\.(?=\d))+[.!?]*(\s+|$)/g)?.map(part => part.trim()).filter(Boolean) ?? [];
   for (const field of [item.terroir, item.processingNotes, item.description]) {
     const line = sentences((field || '').trim()).find(sentence => !restatesOrigin(sentence));
     if (line) return line;
@@ -220,7 +230,9 @@ export function TeaLedger({
   inOrderFor,
   onEnd,
   view,
+  ware,
 }: TeaLedgerProps) {
+  const noun = (n: number) => ware ? (n === 1 ? 'piece' : 'pieces') : n === 1 ? 'tea' : 'teas';
   const squares = Boolean(shopList && view?.current === 'squares');
   const renderRow = (item: InventoryItem) => {
     const isFavorite = favoriteIds.has(item.id);
@@ -228,7 +240,8 @@ export function TeaLedger({
     const acts = Boolean(productId);
     const collectId = onToggleFavorite && productId ? productId : undefined;
     const linkOptions = weighOptionsFor?.(item);
-    const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
+    const warePrice = ware?.price(item) ?? null;
+    const purchase = ware ? (warePrice == null ? null : { grams: 1, totalUsd: warePrice }) : linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
     const stockG = item.stock_g ?? 0;
     const showType = activeType !== 'All' || specialFilter !== 'None';
     const soldOut = item.category === 'tea' && stockG <= 0;
@@ -239,7 +252,7 @@ export function TeaLedger({
     const inOrder = inOrderFor?.(item) ?? null;
     const solePackInOrder = item.exactPackPriceUsd != null && !!inOrder;
 
-    const trailing = purchase ? (
+    const trailing = ware ? ware.trailing(item, inOrder ? 'Add more' : undefined) : purchase ? (
       <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
         onAddToCart={solePackInOrder ? undefined : onAddToCart}
         onChooseAmount={solePackInOrder ? undefined : onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
@@ -266,6 +279,7 @@ export function TeaLedger({
           formatPrice={formatPrice}
           onAdd={solePackInOrder ? undefined : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
+          ware={ware && { label: ware.label(item), mark: ware.mark(item), quote: purchase && { grams: 1, totalUsd: purchase.totalUsd } }}
         />
       );
     }
@@ -273,7 +287,9 @@ export function TeaLedger({
       <TeaLedgerRow
         key={item.id}
         item={item}
-        showType={showType}
+        showType={!ware && showType}
+        label={ware?.label(item)}
+        mark={ware && !item.year ? ware.mark(item) : undefined}
         saved={isFavorite}
         onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
         collectId={collectId}
@@ -297,14 +313,14 @@ export function TeaLedger({
         <div className="tea-ledger-jump-row">
         {headed && groups.length > 1 && (
           /* Every type in reach from the top: one tap brings its heading up (Adrian, 2026-12-19). */
-          <nav aria-label="Tea types" className="tea-ledger-jump">
-            {groups.map(group => (
+          <nav aria-label={ware ? 'Teaware kinds' : 'Tea types'} className="tea-ledger-jump">
+            {groups.filter(group => group.short !== '').map(group => (
               <a key={group.type} href={`#${teaTypeAnchor(group.type)}`}
                 onClick={event => {
                   event.preventDefault();
                   document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
                 }}>
-                {group.type}
+                {group.short ?? group.type}
               </a>
             ))}
           </nav>
@@ -333,7 +349,7 @@ export function TeaLedger({
           return (
             /* In the shop a type's teas share one tray, so the list reads as sets, not loose cards. */
             <section key={group.type} id={headed ? teaTypeAnchor(group.type) : undefined} className="tea-ledger-group">
-              {headed && <ShopTypeHead type={group.type} count={group.items.length} />}
+              {headed && <ShopTypeHead type={group.type} count={ware ? `${group.items.length} ${noun(group.items.length)}` : group.items.length} />}
               {rule}
               <div className={squares ? 'tea-ledger-squares' : 'tea-ledger-tray'}>{group.items.map(renderRow)}</div>
             </section>
@@ -365,7 +381,7 @@ export function TeaLedger({
       })}
       {shopList && onEnd && teaCount > 0 && (
         <div className="tea-ledger-end">
-          {teaCount > 1 && <p className="tea-ledger-end-count">That is all {teaCount} teas</p>}
+          {teaCount > 1 && <p className="tea-ledger-end-count">That is all {teaCount} {noun(teaCount)}</p>}
           <button type="button" onClick={onEnd.go} className="tea-ledger-end-link">
             {onEnd.label} <span aria-hidden="true">&rarr;</span>
           </button>
@@ -516,7 +532,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             )}
             {/* Each part carries the dot before it, so in the shop a part that does not fit leaves whole, dot and all. */}
             <span className="tea-ledger-place-parts min-w-0 truncate">
-              {[leading, origin.near, origin.mid].map((part, index, parts) => part && (
+              {[...(leading?.split(' \u00b7 ') ?? []), origin.near, origin.mid].map((part, index, parts) => part && (
                 <span key={index} className="tea-ledger-place-part whitespace-nowrap">
                   {(recommended || parts.slice(0, index).some(Boolean)) && <span className="px-1.5 text-tea-text-dim" aria-hidden="true">&middot;</span>}
                   <span className={index === 0 ? 'uppercase' : undefined}>{part}</span>
@@ -573,6 +589,8 @@ interface TeaSquareProps {
   onAdd?: (item: InventoryItem, quote: { grams: number; totalUsd: number }) => void;
   /** What stands in the price's place when the tea cannot be bought (sold out, paused). */
   closed: ReactNode;
+  /** A piece of teaware: its material and size, its drawing, and one piece's price. */
+  ware?: { label: string | null; mark: ReactNode; quote: { grams: number; totalUsd: number } | null };
 }
 
 /** Upright columns of a Chinese name, read right to left, evenly filled (3 + 3, never 4 + 2). */
@@ -604,18 +622,18 @@ function shortHan(name?: string | null): string | null {
  * brick, otherwise the shop's chosen weight. Add opens the tea page's own
  * amount list, so any amount is still one tap away.
  */
-function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, bought, recommended, priceWeight, formatPrice, onAdd, closed }: TeaSquareProps) {
+function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, bought, recommended, priceWeight, formatPrice, onAdd, closed, ware }: TeaSquareProps) {
   const { theme } = useTheme();
   const tones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
-  const placeParts = [origin.near, origin.mid].filter(Boolean);
+  const placeParts = ware ? (ware.label ? [ware.label] : []) : [origin.near, origin.mid].filter(Boolean);
   const styleWord = item.year ? null : teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type });
   const photo = item.image || null;
   const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
-  const quote = closed ? null : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
+  const quote = closed ? null : ware ? ware.quote : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
   const fixedPack = item.exactPackPriceUsd != null;
   const stock = Math.floor(item.stock_g ?? 0);
-  const amount = !quote ? '' : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
+  const amount = !quote ? '' : ware ? (stock <= 1 ? 'Last one' : 'a piece') : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
   const han = !photo && item.chineseName ? hanColumns(item.chineseName) : null;
   return (
@@ -627,7 +645,7 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
               <span className="tea-square-han" lang="zh" aria-hidden="true">
                 {han.map((column, index) => <span key={index}>{column.join('')}</span>)}
               </span>
-            ) : <span className="tea-square-word">{styleWord || item.type}</span>}
+            ) : <span className="tea-square-word">{ware?.mark || styleWord || item.type}</span>}
         </button>
       </div>
       <div className="tea-square-eyebrow">
@@ -657,8 +675,8 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
             <span className="tea-square-price">{fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
             <span className="tea-square-amount">{amount}</span>
             {onAdd && (
-              <button type="button" className="tea-square-add" aria-haspopup={fixedPack ? undefined : 'dialog'}
-                aria-label={fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
+              <button type="button" className="tea-square-add" aria-haspopup={fixedPack || ware ? undefined : 'dialog'}
+                aria-label={ware ? `Add ${item.name} to cart` : fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
                 onClick={() => onAdd(item, quote)}>
                 {inOrder ? 'Add more' : 'Add'}
               </button>
