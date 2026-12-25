@@ -7637,6 +7637,9 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; border-width: 0; padding: 0 var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
+  /* The words are cut inside the amount box, never the box itself, or the reach below would be cut off with them. */
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { overflow: visible; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount .alcove-dock-amount-text { overflow: hidden; padding-block: var(--space-1); }
   /* The box is smaller than a fingertip needs, so the tap reaches past it. */
   .commerce-dock[data-tea-product-order] :is(.alcove-dock-amount, .alcove-dock-add, .alcove-dock-collect) { position: relative; }
   .commerce-dock[data-tea-product-order] :is(.alcove-dock-amount, .alcove-dock-add, .alcove-dock-collect)::after {

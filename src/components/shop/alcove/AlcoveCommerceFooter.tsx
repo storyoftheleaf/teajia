@@ -465,8 +465,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           )}
         </>
       ) : isDocked && onChooseAmount ? (
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={(!isSoldOut && resolvedTotal(addTotalUsd).length > 6) || undefined}>
-          {/* Keep and share come first on a phone; the desk puts them last. */}
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined}>
           {/* The bar has one Collect: keep it, put it in a collection or share it
               (Adrian, 2026-12-17; teaware the same, 2026-12-25). */}
           {!(isTea && dockedSoldOut) && (

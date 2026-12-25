@@ -58,9 +58,10 @@ export function TeawareProductContent({
   }
 
   const card = layout === 'card';
-  // Below the laptop width the order bar is the tea page's own (Adrian, 2026-12-25).
-  const ledge = !useIsWide(1024) && !card;
   const noPrice = unitPrice == null;
+  // Below the laptop width the order bar is the tea page's own (Adrian, 2026-12-25). With no price or
+  // ordering paused there is no order to make, so the page keeps its Keep and its plain line.
+  const ledge = !useIsWide(1024) && !card && !noPrice && !item.ordersPaused;
   const allOrderedNote = unitPrice != null && units > 0 && remaining === 0
     ? units === 1 ? 'This piece is in your order.' : 'All available pieces are in your order.' : undefined;
   const order = card || !noPrice || availabilityContact && units === 0 ? (
@@ -76,7 +77,7 @@ export function TeawareProductContent({
         variant={card ? 'pinned' : 'docked'} toggleFavoriteTea={toggleFavoriteTea} toggleSampleCart={() => {}}
         handleShare={handleShare} handleAdd={handleAdd}
         {...(ledge && { onChooseAmount: setChosenUnits, onAdd: handleAdd, allOrderedNote, availabilityContact, formatPlainTotal: shopPrice.plainTotal })} />}
-      {!units && availabilityContact && !(ledge && !noPrice) && (
+      {!units && availabilityContact && !ledge && (
         <div className="px-4 pb-3 text-center">
           <a className={QUIET_LINK} href={availabilityContact.href} target={availabilityContact.opensNewTab ? '_blank' : undefined}
             rel={availabilityContact.opensNewTab ? 'noreferrer' : undefined}>Ask about availability</a>
@@ -102,7 +103,7 @@ export function TeawareProductContent({
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
       reading={teawareReading(item, store)}
-      teaOrder={ledge && !noPrice}
+      teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}
       modals={shareSheet}
     />
