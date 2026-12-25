@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { databaseFromTemplate, templateKey } from './databaseTemplate';
+import { databaseFromTemplate, templateKey } from './databaseTemplate.ts';
 
 /**
  * Build a scratch database the way the LIVE one was built.
