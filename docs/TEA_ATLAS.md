@@ -1,3 +1,12 @@
+---
+title: "The private reading library"
+kg:
+  id: teajia:tea-atlas
+  type: document
+  status: active
+  audience: private
+---
+
 # Tea Atlas
 
 A private reading library inside teajia.com: the Global Tea Hut archive (and any

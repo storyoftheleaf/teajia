@@ -1,3 +1,12 @@
+---
+title: "How a change goes live quickly"
+kg:
+  id: teajia:ship-fast
+  type: document
+  status: active
+  audience: private
+---
+
 # Ship fast
 
 Adrian, 2026-11-27: "My goal is to be able to ship way faster." A change

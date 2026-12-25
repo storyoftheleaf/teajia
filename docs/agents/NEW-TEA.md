@@ -1,3 +1,14 @@
+---
+title: "A new tea, from its package to the shop"
+kg:
+  id: teajia:new-tea-steps
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:money-rules", "teajia:curate-intake", "teajia:wisdom-steps", "teajia:tea-ladders", "teajia:tea-writing-style"]
+---
+
 # A new tea, from its package to the shop
 
 Adrian (2026-12-15): "use this as an opportunity to create the whole workflow, as

@@ -1,3 +1,14 @@
+---
+title: "One set of rules for buttons, corners and fields"
+kg:
+  id: teajia:ui-consistency
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:color-rules"]
+---
+
 # UI Consistency Standard
 
 > The visual contract. Buttons, corner radii, inputs, focus states — one set of rules so every interface feels like the same product. Modeled on `COLOR_RULES.md`, enforced the same way.

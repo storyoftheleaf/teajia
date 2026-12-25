@@ -1,3 +1,12 @@
+---
+title: "Where every file in the repository lives"
+kg:
+  id: teajia:file-map
+  type: document
+  status: active
+  audience: private
+---
+
 # Where things live
 
 One map of the repository, so every file has one obvious home. When you add a file, put it where this page says. When a feature is retired, remove its code, routes and docs in the same change (deleting files waits for the owner's yes, see CLAUDE.md).

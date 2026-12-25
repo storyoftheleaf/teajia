@@ -1,3 +1,12 @@
+---
+title: "How a contributor page is edited"
+kg:
+  id: teajia:contributor-editor
+  type: document
+  status: active
+  audience: private
+---
+
 # The contributor editor
 
 `/admin/contributors` (Create contributor, Edit) and `/account/profile` (a tea master's own page). Written 2026-09-28, before the

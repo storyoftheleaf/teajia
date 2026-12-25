@@ -1,3 +1,12 @@
+---
+title: "How a purchase travels and is received"
+kg:
+  id: teajia:purchases
+  type: document
+  status: active
+  audience: private
+---
+
 # Purchases, logistics services and studio arrivals
 
 Implemented on 2026-10-29; migrations `0052_logistics_shipments.sql`, `0053_logistics_addresses.sql` and `0054_logistics_tracking.sql` and the matching Worker/frontend release are required. Do not treat this document as live deployment proof.

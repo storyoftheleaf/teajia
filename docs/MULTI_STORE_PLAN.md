@@ -1,3 +1,14 @@
+---
+title: "Many stores on one platform: the design"
+kg:
+  id: teajia:multi-store
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:pillar", "teajia:architecture"]
+---
+
 # Multi-Store Architecture — Teajia
 
 *Phase 1A shipped. Read the [Pillar](PILLAR.md) and `CONSOLIDATED_DIRECTION.md` first (the track file once named here no longer exists; marked 2026-11-25). An account is a tea house: for building tea houses as an offering and how a finished house joins the network, read [the tea houses plan](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-houses.md). This document is an implementation reference, not an active roadmap.*

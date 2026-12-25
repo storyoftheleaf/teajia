@@ -1,3 +1,14 @@
+---
+title: "Taking real PayPal payments"
+kg:
+  id: teajia:paypal-live
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:us-shipping"]
+---
+
 # Live PayPal checkout
 
 A new flagship [US shipping request](US_SHIPPING.md) waits for the shop to confirm shipping and accept the order. The private order page then offers the full balance through PayPal for the 24-hour hold. An order already accepted with postage outstanding keeps its tea-first terms and the same private link. Dispatch requires confirmed shipping and full payment. Pickup is a separate choice with no shipping charge.

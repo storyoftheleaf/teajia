@@ -1,3 +1,14 @@
+---
+title: "The one home for tea knowledge"
+kg:
+  id: teajia:wisdom-base
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:tea-ladders"]
+---
+
 # Tea Wisdom Base
 
 > One answer to "what is this tea", held once, read by every surface.

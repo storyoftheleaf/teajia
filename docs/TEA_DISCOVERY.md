@@ -1,3 +1,12 @@
+---
+title: "The questions that find how someone drinks tea"
+kg:
+  id: teajia:tea-discovery
+  type: document
+  status: active
+  audience: private
+---
+
 # Tea Discovery — onboarding profile & integration schema
 
 > **Status:** Phase 1 (flow + local profile + Your Table), Phase 2 (server persistence, tea-master

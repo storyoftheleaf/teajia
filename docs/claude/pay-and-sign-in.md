@@ -1,3 +1,12 @@
+---
+title: "Rules for payment privacy and sign-in"
+kg:
+  id: teajia:pay-and-sign-in
+  type: document
+  status: active
+  audience: private
+---
+
 # Pay privacy and customer sign-in
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

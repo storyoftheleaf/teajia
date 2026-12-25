@@ -1,3 +1,12 @@
+---
+title: "Orders to the United States and the payment window"
+kg:
+  id: teajia:us-shipping
+  type: document
+  status: active
+  audience: private
+---
+
 # US shipping and the payment window
 
 The Teajia flagship ships website orders to the United States. The buyer enters a recipient name, street and apartment, city, state and ZIP code. The full address stays with the selling shop. Free pickup by arrangement in Bali is a separate choice. Other stores keep their own terms.

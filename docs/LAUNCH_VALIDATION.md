@@ -1,3 +1,14 @@
+---
+title: "What has been proven with real people, and what is still open"
+kg:
+  id: teajia:launch-evidence
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:direction"]
+---
+
 # Launch Validation
 
 > **This is the evidence record for human, operator, editorial and deployed-environment checks.** Direction sets the order and the conditions for exercising the checks below.

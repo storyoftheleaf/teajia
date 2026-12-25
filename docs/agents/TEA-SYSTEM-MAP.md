@@ -1,3 +1,14 @@
+---
+title: "How a tea moves through Teajia, end to end"
+kg:
+  id: teajia:tea-system-map
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:direction", "teajia:curate", "teajia:purchases", "teajia:money-rules", "teajia:wisdom-base", "teajia:tea-writing-style", "teajia:payment-notices"]
+---
+
 # The tea system, end to end
 The one map of how a tea moves through Teajia, from the moment Adrian meets it to the moment someone drinks it and comes back. Read this before you change any step, so you know what the step reaches and who owns it. Written 2026-11-27 from the code on `main`, the open pull requests and the day's threads.
 Related diagrams from the November 27 review:

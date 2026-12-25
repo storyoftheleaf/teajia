@@ -1,3 +1,12 @@
+---
+title: "Order confirmations on WhatsApp"
+kg:
+  id: teajia:whatsapp-orders
+  type: document
+  status: active
+  audience: private
+---
+
 # Website order confirmations from the existing Teajia WhatsApp
 
 The business uses one number: **+6281339712339**. A website order creates the pending request and draft invoice whether or not the customer uses WhatsApp. The customer can select an unchecked, optional consent box for an order confirmation and replies about that order. Only explicit `whatsapp_confirmation_consent: true` queues a confirmation, and the contact must be an international customer number beginning with `+`. No WhatsApp app opens and the customer does not need to press Send elsewhere.

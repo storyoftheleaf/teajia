@@ -1,3 +1,12 @@
+---
+title: "What keeps the first page fast"
+kg:
+  id: teajia:speed-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # Speed: the front page is there the moment you type teajia.com
 
 Adrian, 2026-12-15: "The goal is you type it in and it's there instantly. It's fast and responsive." This file holds the measured state of a first visit, the rules that keep it fast, and the remaining work ranked by what it saves. Change it in the same commit as any change to what a first visit downloads.

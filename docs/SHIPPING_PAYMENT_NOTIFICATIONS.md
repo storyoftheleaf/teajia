@@ -1,3 +1,14 @@
+---
+title: "The messages sent when shipping is priced"
+kg:
+  id: teajia:payment-notices
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:us-shipping"]
+---
+
 # Shipping payment notifications
 
 Saving a positive quote queues the existing private order page for the eligible buyer. A draft stays private. On acceptance the sender checks the current charge, remaining balance and invoice selection. A new US order includes tea and shipping in the balance. A previous tea payment reduces the balance. Sending a notice never records a payment.
