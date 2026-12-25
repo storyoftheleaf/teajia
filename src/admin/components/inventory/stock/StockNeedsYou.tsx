@@ -36,9 +36,13 @@ export const NEEDS_COLUMNS = [
 const nameOf = (product: Product) => splitItemCode(product.givenName || product.productName).name || 'Unnamed tea';
 
 /** Reject and Want. The answered tea stays where it is and says so, with Undo. */
-function NeedsDecide({ entryId, name, onAnswered, onReason }: { entryId: string; name: string; onAnswered: (id: string, held: boolean) => void; onReason: (id: string) => void }) {
+function NeedsDecide({ entryId, name, before, onAnswered, onReason }: {
+  entryId: string; name: string;
+  /** What the tea said before the answer just given; the list keeps it, so a folded or redrawn row still offers Undo. */
+  before: PairAnswer | undefined;
+  onAnswered: (id: string, held: boolean, before?: PairAnswer) => void; onReason: (id: string) => void;
+}) {
   const entry = useTeaCompassStore(state => state.entries.find(found => found.id === entryId));
-  const [before, setBefore] = useState<PairAnswer | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
   if (!entry) return null;
@@ -46,8 +50,7 @@ function NeedsDecide({ entryId, name, onAnswered, onReason }: { entryId: string;
     const previous = pairAnswerOf(entry);
     setBusy(true); setFailure('');
     // Held first, so the row is still here when the answer lands.
-    onAnswered(entryId, true);
-    setBefore(undoing ? undefined : previous);
+    onAnswered(entryId, true, undoing ? undefined : previous);
     try { await saveCompassEntry(entryId, pairPatch(entry, next)); if (undoing) onAnswered(entryId, false); }
     catch (error) { setFailure(plainFailure(error, undoing ? 'Undo' : next === 'want' ? 'Want' : 'Reject')); }
     finally { setBusy(false); }
@@ -75,7 +78,8 @@ export interface StockNeedsYou {
   cell: (colKey: string, product: Product) => { content: ReactNode; number?: boolean } | undefined;
   /** Said in place of the list while there is nothing to show. */
   empty: ReactNode;
-  phoneList: (products: readonly Product[]) => ReactNode;
+  /** `folded` and `onFold` are Stock's own folds, kept in the address. */
+  phoneList: (products: readonly Product[], folded: ReadonlySet<string>, onFold: (key: string) => void) => ReactNode;
   /** The arrival, the tasting and the reason, each over the list. */
   over: ReactNode;
 }
@@ -92,12 +96,13 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
   const { open: openArrival } = arrival;
   const taste = useTasteStep(on);
   const { set: openTaste } = taste;
-  const [held, setHeld] = useState<ReadonlySet<string>>(() => new Set());
+  // The teas answered on this visit, each with what it said before.
+  const [answers, setAnswers] = useState<ReadonlyMap<string, PairAnswer | undefined>>(() => new Map());
+  const held = useMemo(() => new Set(answers.keys()), [answers]);
   const [reasonFor, setReasonFor] = useState<string | null>(null);
   const [reasonFailed, setReasonFailed] = useState('');
-  const [folded, setFolded] = useState<ReadonlySet<string>>(() => new Set());
   // Answered teas leave once the list is left.
-  useEffect(() => { if (!on) setHeld(now => now.size ? new Set() : now); }, [on]);
+  useEffect(() => { if (!on) setAnswers(now => now.size ? new Map() : now); }, [on]);
 
   const { rows, count } = useMemo(() => allowed ? needsYouRows({ entries, products, proposals: receiptProposals, wares, held,
     purchaseStatusFor: (entry, productId) => stateFor({ entryId: entry.id, productId: productId ?? entry.draftProductId, chosen: entry.decision === 'selected' }).status,
@@ -111,8 +116,8 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
     wasOpen.current = arrivalOpen;
   }, [arrivalOpen, client, accountId]);
 
-  const answered = useCallback((id: string, keep: boolean) => {
-    setHeld(now => { const next = new Set(now); if (keep) next.add(id); else next.delete(id); return next; });
+  const answered = useCallback((id: string, keep: boolean, before?: PairAnswer) => {
+    setAnswers(now => { const next = new Map(now); if (keep) next.set(id, before); else next.delete(id); return next; });
     refreshSamples(client);
   }, [client]);
 
@@ -124,9 +129,9 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
     return { content: <span className="needs-act" onClick={event => event.stopPropagation()}>
       {needs === 'arrival' ? <Button variant="secondary" type="button" className="way-act btn-words" aria-label={`${name} arrived`} onClick={() => openArrival({ kind: 'tea', entryId: needsEntryId })}>It arrived</Button>
         : needs === 'taste' ? <Button variant="secondary" type="button" className="way-act btn-words" aria-label={`Taste ${name}`} onClick={() => openTaste(needsEntryId)}>Taste</Button>
-          : <NeedsDecide entryId={needsEntryId} name={name} onAnswered={answered} onReason={setReasonFor} />}
+          : <NeedsDecide entryId={needsEntryId} name={name} before={answers.get(needsEntryId)} onAnswered={answered} onReason={setReasonFor} />}
     </span> };
-  }, [openArrival, openTaste, answered]);
+  }, [openArrival, openTaste, answered, answers]);
 
   // The samples in the order they are drawn, so a run of tastings follows the list.
   const drawn = useRef<string[]>([]);
@@ -154,12 +159,12 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
   const empty = !on || rows.length ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : 'Nothing needs you.';
   return {
     on, empty, count: purchases.isLoading ? null : count, products: rows, group, cell,
-    phoneList: list => {
+    phoneList: (list, folded, onFold) => {
       const groups = group(list);
       if (!groups.length) return <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
       return <div data-testid="needs-phone-list">{groups.map(({ key, label, items }) => <section key={key} aria-label={label}>
         <div className="px-2"><SupplierLine plain name={label} meta={items.length} expanded={!folded.has(key)}
-          onToggle={() => setFolded(now => { const next = new Set(now); if (!next.delete(key)) next.add(key); return next; })} /></div>
+          onToggle={() => onFold(key)} /></div>
         {!folded.has(key) && <ul>{items.map(product => <li key={product.id} data-product-id={product.id} className="needs-phone-row">
           <button type="button" className="min-h-tap min-w-0 flex-1 text-left" onClick={() => onOpenTea(product)}>
             <span className="block break-words font-display text-ui-16 leading-snug text-tea-text">{nameOf(product)}</span>

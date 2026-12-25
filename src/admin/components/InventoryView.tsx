@@ -2369,7 +2369,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {/* On a phone this data-heavy table goes edge-to-edge: no side gutter, no
             card border, no rounding (those only chrome a narrow column on a small
             screen and steal width). Desktop keeps the bordered card. */}
-        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? needs.phoneList(processedProducts) : phoneList ? (<>
+        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup) : phoneList ? (<>
           <PhoneStockList
             emptyText={filterType === 'Samples' ? null : undefined}
             // Samples are drawn below as sample rows, bought ones included.

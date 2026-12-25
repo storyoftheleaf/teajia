@@ -219,7 +219,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   if (!on || !groups) return { active: null, rail: null, only: null, menu: null, full: false };
   const full = open && (!!fullParam || actions?.tea?.id === arrivedFor);
   const active = room !== null && groups.some(group => group.key === room) ? room : null;
-  const only = active && flag ? FLAG_TEST[flag] : null;
+  const only = active && flag && !actions?.tally ? FLAG_TEST[flag] : null;
   // Suppliers stand in one order on every tab, the Published one or his own; types
   // and stages keep the order the list itself uses.
   const order = groupBy === 'vendor' ? actions?.supplierOrder : undefined;
