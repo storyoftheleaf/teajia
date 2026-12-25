@@ -32754,9 +32754,15 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   const customerPhone: string | null =
     (typeof body.contact_phone === 'string' && body.contact_phone.trim()) ||
     firstRecipient?.phone || null;
-  // A named customer can be answered from their own record; anyone else must leave a number.
-  if (!customerId && !inquiryPhone(customerPhone)) {
-    return json({ error: 'Enter your WhatsApp number so the shop can reply.' }, 400);
+  // A customer whose record holds a phone or email can be answered from it; anyone else must leave a number.
+  if (!inquiryPhone(customerPhone)) {
+    const known = customerId
+      ? await env.DB.prepare('SELECT email, phone, whatsapp FROM customers WHERE id = ? AND account_id = ?')
+        .bind(customerId, accountId).first<{ email: string | null; phone: string | null; whatsapp: string | null }>()
+      : null;
+    if (!inquiryEmail(known?.email || '') && !inquiryPhone(known?.phone) && !inquiryPhone(known?.whatsapp)) {
+      return json({ error: 'Enter your WhatsApp number so the shop can reply.' }, 400);
+    }
   }
 
   // Validate picks against the collection's items. Only Active products. Pricing

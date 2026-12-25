@@ -8794,17 +8794,18 @@ async function publicPrepareOrder(env: Env, account: PublicAccount, args: any) {
   const message = msgLines.join('\n');
   const digits = account.whatsapp_number.replace(/\D/g, '');
 
-  // Contact details are optional here (unlike the cart/consult inquiry paths,
-  // which require a name plus a contact string) — this row is a trace of what
-  // an AI assembled, not a request the customer necessarily sent. Persisting
-  // is best-effort; a D1 failure must not stop the customer getting their link.
+  // The WhatsApp link always works, but the shop keeps a copy only when it could
+  // answer it: no usable email or phone, nothing saved (Adrian, 2026-12-25).
+  // Persisting is best-effort; a D1 failure must not stop the customer getting
+  // their link.
+  const givenEmail = clampStr(args?.email, PUBLIC_PREPARE_ORDER_MAX_STR);
+  const customerEmail = inquiryEmail(givenEmail) ? givenEmail : '';
+  const customerPhone = inquiryPhone(clampStr(args?.phone, PUBLIC_PREPARE_ORDER_MAX_STR)) || null;
   let reference: string | null = null;
-  try {
+  if (customerEmail || customerPhone) try {
     const id = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
     const refNumber = createPreparedOrderRef();
     const customerName = clampStr(args?.name, PUBLIC_PREPARE_ORDER_MAX_STR);
-    const customerEmail = clampStr(args?.email, PUBLIC_PREPARE_ORDER_MAX_STR);
-    const customerPhone = clampStr(args?.phone, PUBLIC_PREPARE_ORDER_MAX_STR) || null;
     const itemsJson = JSON.stringify(lines.map(l => ({
       id: l.id,
       name: l.name,

@@ -2,6 +2,9 @@ import { usStateCode, validateUsShippingAddress } from './usShippingAddress';
 import { internationalWhatsAppNumber } from './whatsappContact';
 
 export type DeliveryChoice = 'bali-delivery' | 'bali-pickup' | 'indonesia' | 'international';
+/** The same shape the server accepts (`inquiryEmail`). */
+export const isEmailAddress = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
 export type ReplyChannel = 'whatsapp' | 'website';
 
 export interface CheckoutDetails {
@@ -61,7 +64,7 @@ export function validateCheckoutDetails(details: CheckoutDetails, channel: Reply
   if (!details.name.trim()) errors.name = 'Enter your name.';
   const contact = details.contact.trim();
   if (channel === 'website') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) errors.contact = 'Enter an email address so we can reply.';
+    if (!isEmailAddress(contact)) errors.contact = 'Enter an email address so we can reply.';
   } else if (!contact) {
     // No order is saved without a way to answer it (Adrian, 2026-12-25).
     errors.contact = 'Enter your WhatsApp number so we can reply, or choose Email above.';

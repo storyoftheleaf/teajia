@@ -65,7 +65,7 @@ type SavedOrder = {
   checkExistingOrder: boolean;
   /** Collected in Bali: nothing is shipped, so the receipt must not talk about shipping. */
   pickup: boolean;
-  /** The customer chose WhatsApp (with or without a number), not email. */
+  /** The customer chose WhatsApp for our reply, not email. */
   viaWhatsApp: boolean;
   credit?: { userId: string; invoiceId?: string; request?: TeaCreditUse };
 };
@@ -238,8 +238,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     ...cart.map(item => `- ${item.name}${item.category === 'tea' ? `, ${(item.packs ?? 1) > 1 ? `${item.packs} × ` : ''}${item.packGrams ?? item.quantityGrams} g` : ''}`),
     'Can it be sent here?',
   ].join('\n');
-  const replyMode: 'whatsapp' | 'website' = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
-  const channel: ReplyChannel = replyMode;
+  const channel: ReplyChannel = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
   const subtotal = useMemo(() => cart.reduce((total, item) => total + item.totalPrice, 0), [cart]);
   const paymentUnavailable = isFixedPackOrder && canBePaid === false;
   const unavailable = checkoutState !== 'ready' || paymentUnavailable;
@@ -285,7 +284,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
 
   // A signed-in guest is not asked what the account already knows: her name, and the way to reach her
   // (email for a reply on the website, her saved number for WhatsApp). Both stay editable.
-  const accountContact = replyMode === 'website' ? account?.email ?? '' : account?.phone ?? '';
+  const accountContact = channel === 'website' ? account?.email ?? '' : account?.phone ?? '';
   useEffect(() => {
     if (!account) return;
     setDetails(previous => (previous.name.trim() && previous.contact.trim() ? previous : {
@@ -752,8 +751,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             {channels.whatsapp && <fieldset className="space-y-3 min-w-0">
               <legend className={`${T.h3} text-tea-text`}>How we reply</legend>
               <div className="grid gap-1 grid-cols-2">
-                {REPLY_TILES.map(([value, main]) => <label key={value} className={`relative flex min-h-tap items-center justify-center px-3 py-2 cursor-pointer ${tileFill(replyMode === value)}`}>
-                  <input type="radio" name="reply-channel" value={value} aria-label={main} checked={replyMode === value} onChange={() => { if (value !== replyMode) updateDetail('contact', value === 'website' ? account?.email ?? '' : account?.phone ?? ''); setReplyChoice(value); editUpdates({ whatsappConsent: WHATSAPP_UPDATES_DEFAULT }); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+                {REPLY_TILES.map(([value, main]) => <label key={value} className={`relative flex min-h-tap items-center justify-center px-3 py-2 cursor-pointer ${tileFill(channel === value)}`}>
+                  <input type="radio" name="reply-channel" value={value} aria-label={main} checked={channel === value} onChange={() => { if (value !== channel) updateDetail('contact', value === 'website' ? account?.email ?? '' : account?.phone ?? ''); setReplyChoice(value); editUpdates({ whatsappConsent: WHATSAPP_UPDATES_DEFAULT }); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
                   <span className="font-body text-ui-15 leading-tight">{main}</span>
                 </label>)}
               </div>
@@ -768,7 +767,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               <span className="font-body text-ui-12 leading-tight text-tea-text-sec">{restoreCredit ? 'Your choice from the previous attempt is saved.' : `You have ${formatCredit(creditAvailable)}. The shop approves it by hand.`}</span>
             </label>}
             {field('name', 'Your name', { autoComplete: 'name' })}
-            {replyMode === 'website'
+            {channel === 'website'
               ? field('contact', 'Your email address', {
                   type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@example.com',
                 }, channels.whatsapp ? undefined : 'We’ll reply by email.')
