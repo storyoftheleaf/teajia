@@ -44,8 +44,8 @@ and neither mobile spec opens the admin route that does. Fixed in `2f1b7ea3`.
 every push to main whose exact tree no pull request already passed. Its
 `checks` job joins `checks-static` (`npm run lint`, `lint:worker-types`,
 `test:src`, `lint:colors`, `test:china-scan`, `test:platform-hardening`),
-`build` and the two `worker-tests` shards: none of them depend on a route being
-visited. `npm run lint` covers `src` only, not `worker/tsconfig.json`, and
+`build` and the two `worker-tests` shards. Apart from the admin journeys in
+`build` (below), none of them depend on a route being visited. `npm run lint` covers `src` only, not `worker/tsconfig.json`, and
 `wrangler deploy --dry-run` builds with esbuild, which strips types rather than
 checking them; worker type errors are ratcheted by `lint:worker-types`.
 `build` also runs `test:admin-behavior`; `mobile` runs `test:mobile`. `e2e-changed` runs the
