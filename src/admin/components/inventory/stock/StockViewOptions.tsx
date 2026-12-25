@@ -17,7 +17,7 @@ type Props = {
   onPriceModeChange: (value: 'retail' | 'cost') => void;
   columns?: readonly { key: string; label: string; checked: boolean; disabled?: boolean }[];
   onColumnChange: (key: string) => void;
-  /** The phone keeps type, supplier and tasting here, off its one header line. */
+  /** The phone's type, supplier and tasting, and in Samples the words that narrow them. */
   filters?: ReactNode;
   previewCurrency: { value: string; options: readonly string[]; onChange: (value: string) => void };
   /** Optional: one row that starts Count mode over the teas in view (the phone). */
@@ -30,7 +30,7 @@ type Props = {
 };
 
 /** One choice among several, as words to tap rather than a drop-down (Adrian, 2026-12-23). */
-function Words({ label, value, options, onChange }: { label: string; value: string; options: readonly (readonly [string, string])[]; onChange: (value: string) => void }) {
+export function Words({ label, value, options, onChange }: { label: string; value: string; options: readonly (readonly [string, string])[]; onChange: (value: string) => void }) {
   return <fieldset><legend className={T.label}>{label}</legend><div className="stock-show-words">
     {options.map(([key, name]) => <button key={key} type="button" className="stock-drafts-chip" aria-pressed={value === key} onClick={() => onChange(key)}>{name}</button>)}
   </div></fieldset>;

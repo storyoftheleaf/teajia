@@ -6,9 +6,12 @@ import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { teaShortCode } from '../../lib/shortCodes';
 import { linkedEntryId } from '../components/inventory/sampleRows';
 
+// One empty list, so the codes keep their identity while customers load or are refused.
+const NO_SUPPLIERS: never[] = [];
+
 /** The supplier codes, V1 by supplier id, from the one customers list. */
 export function useSupplierCodes(): Map<string, string> {
-  const { data: suppliers = [] } = useCustomers();
+  const { data: suppliers = NO_SUPPLIERS } = useCustomers();
   return useMemo(() => new Map(suppliers.filter(supplier => supplier.vendorCode).map(supplier => [supplier.id, supplier.vendorCode!])), [suppliers]);
 }
 

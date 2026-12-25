@@ -20,6 +20,8 @@ type UseInventoryProductsArgs = {
   localProducts: Product[];
   inventoryCategory: InventoryCategory;
   searchQuery: string;
+  /** Rows a search finds by words the list's own row does not carry, such as a sample's trip. */
+  alsoFound?: (product: Product, query: string) => boolean;
   filterType: string;
   draftTriage?: 'ready' | 'review' | '';
   teaTypeFilter?: string;
@@ -51,6 +53,7 @@ export function useInventoryProducts({
   localProducts,
   inventoryCategory,
   searchQuery,
+  alsoFound,
   filterType,
   draftTriage = '',
   teaTypeFilter = '',
@@ -99,7 +102,10 @@ export function useInventoryProducts({
     result = result.filter(p => onSide(p, inventoryCategory));
 
     if (searchIndex) {
-      result = searchIndex.search(searchQuery).map(r => r.item).filter(p => onSide(p, inventoryCategory));
+      const found = searchIndex.search(searchQuery).map(r => r.item);
+      const listed = new Set(found);
+      if (alsoFound) found.push(...localProducts.filter(p => !listed.has(p) && alsoFound(p, searchQuery)));
+      result = found.filter(p => onSide(p, inventoryCategory));
     }
 
     if (teaTypeFilter) result = result.filter(product => inventoryTeaType(product.type) === inventoryTeaType(teaTypeFilter));
@@ -211,7 +217,7 @@ export function useInventoryProducts({
     }
 
     return sorted;
-  }, [localProducts, searchIndex, searchQuery, filterType, draftTriage, teaTypeFilter, tastingFilter, inventorySortConfig, inventoryCategory, isEditMode, personalTastingByProductId, writingSummaryByProductId, incomingByProductId, summaryStatus]);
+  }, [localProducts, searchIndex, searchQuery, alsoFound, filterType, draftTriage, teaTypeFilter, tastingFilter, inventorySortConfig, inventoryCategory, isEditMode, personalTastingByProductId, writingSummaryByProductId, incomingByProductId, summaryStatus]);
 
   const visibleCols = useMemo(() => activeColumnDefs.filter(col => {
     const isCostCol = col.key === 'costAmount' || col.key === 'costPerGramUSD';

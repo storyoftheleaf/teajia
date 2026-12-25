@@ -24,6 +24,8 @@ export type StockBrowseProps = {
   needsCount?: number | null;
   /** Puts every choice back to All. Shown only while at least one choice narrows the list. */
   onClearAll?: () => void;
+  /** What else narrows the list, in plain words, such as "Missing: Price" in Samples. */
+  also?: readonly string[];
 };
 type Props = StockBrowseProps & {
   children?: ReactNode;
@@ -57,7 +59,7 @@ const SHOW_WORDS: readonly (readonly [string, string])[] = [
 const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 
 /** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
-export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting' | 'placeSwitch'>): string[] {
+export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting' | 'placeSwitch' | 'also'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
   // Samples (with the tabs on screen), On the way and Needs you are lists of their own, not choices hiding teas.
@@ -65,7 +67,7 @@ export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier
   if (props.tea && props.type) active.push(`Type: ${props.type}`);
   if (props.supplier) active.push(`Supplier: ${props.supplier}`);
   if (props.tea && props.tasting) active.push(`Tasting: ${TASTING_LABELS[props.tasting] ?? props.tasting}`);
-  return active;
+  return [...active, ...(props.also ?? [])];
 }
 
 const viewSection = (filter: string) => ['All', 'Working', 'ForSale', 'Samples', 'Way', 'Personal'].includes(filter) ? 'Collection'
