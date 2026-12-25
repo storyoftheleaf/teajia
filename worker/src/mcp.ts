@@ -115,6 +115,7 @@ import {
   canonicalCurrency,
 } from './teaMasterSales';
 import { US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
+import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import {
   PAYMENT_EPSILON,
   PAYMENT_AMOUNT_CEILING,
@@ -8650,7 +8651,7 @@ function publicProductSummary(accountId: string, p: PublicProductRow, prices?: M
     price_per_gram_usd: ordersPaused ? null : (prices?.has(p.id) ? prices.get(p.id) ?? null : p.fixed_retail_price_usd ?? null),
     in_stock: !ordersPaused && p.status === 'Active'
       && Number(p.type === 'Teaware' ? (p.quantity_units ?? p.stock_grams) : p.stock_grams) > 0,
-    shop_url: `${PUBLIC_SITE_ORIGIN}/shop/product/${encodeURIComponent(p.slug || p.id)}`,
+    shop_url: `${PUBLIC_SITE_ORIGIN}${buildPublicProductHref({ id: p.id, slug: p.slug })}`,
   };
 }
 
@@ -8802,7 +8803,7 @@ async function publicPrepareOrder(env: Env, account: PublicAccount, args: any) {
       price_per_gram_usd: price,
       line_total_usd: price != null && grams > 0 ? Math.round(price * grams * 100) / 100 : null,
       in_stock: Number(match.stock_grams || 0) > 0,
-      shop_url: `${PUBLIC_SITE_ORIGIN}/shop/product/${encodeURIComponent(match.slug || match.id)}`,
+      shop_url: `${PUBLIC_SITE_ORIGIN}${buildPublicProductHref({ id: match.id, slug: match.slug })}`,
     });
   }
 

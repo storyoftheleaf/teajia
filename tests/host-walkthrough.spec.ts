@@ -493,7 +493,7 @@ test('a temporary interruption can be retried, and a withdrawn reservation clear
   const reservation = '**/api/rsvp/tok-rui';
   await page.route(reservation, route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Could not load your reservation' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Could not open your seat' })).toBeVisible();
   await expect(page.getByText('Jalan Raya Ubud 12')).toHaveCount(0);
   expect((await keptOnPhone(page)).photos).toBe(3);
   await page.unroute(reservation);

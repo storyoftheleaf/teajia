@@ -277,7 +277,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
         />
         <Plate
           label="On the shelf"
-          to={tea ? `/shop/product/${encodeURIComponent(tea.slug ?? tea.id)}` : '/shop'}
+          to={tea ? buildPublicProductHref({ id: tea.id, slug: tea.slug }) : '/shop'}
           title={tea ? (tea.givenName || tea.productName) : 'Fine tea, old and new'}
           body={tea ? teaLine(tea) : 'Twenty teas, chosen one lot at a time.'}
           meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}

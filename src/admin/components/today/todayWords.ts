@@ -1,5 +1,6 @@
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import { formatUsd } from '../../../components/shared/paymentClaimDomain';
+import { sentInvoicePath } from '../../../lib/sentPaths';
 
 /**
  * The one action an order on Your Table carries, the question it asks first
@@ -14,7 +15,7 @@ export const needsPrice = (item: AttentionItem) => item.kind === 'unpriced' && !
 export const needsQuote = (item: AttentionItem) => item.kind === 'unpriced' && !item.no_price && !!item.needs_quote;
 
 /** Where that order's shipping is set. */
-export const quotePath = (item: AttentionItem) => `/admin/activity?tab=orders&invoice=${encodeURIComponent(item.invoice_id ?? item.id)}`;
+export const quotePath = (item: AttentionItem) => sentInvoicePath(item.invoice_id ?? item.id);
 
 /** True for a paid order whose stock has not been taken yet: that comes before sending. */
 export const needsStock = (item: AttentionItem) => item.kind === 'unsent' && item.stock_taken === false;
