@@ -346,7 +346,7 @@ export const WisdomToolbar: React.FC<{
   noun: string;
   children?: React.ReactNode;
 }> = ({ query, onQueryChange, placeholder, searchLabel, visible, total, noun, children }) => (
-  <div className={`pb-2 flex flex-wrap items-center gap-x-6 gap-y-1 ${RULE_UNDER}`}>
+  <div className={`pb-2 flex flex-wrap items-center gap-x-6 gap-y-3 ${RULE_UNDER}`}>
     {children}
     <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-x-4 min-w-0">
       <div className="relative flex-1 sm:flex-none sm:w-[188px] min-w-0">
@@ -453,10 +453,8 @@ export const GroupJump: React.FC<{
 /**
  * A group inside an index, marked the way a dictionary marks a break.
  *
- * The guide mark half-hangs into the label margin: it starts halfway across the
- * 7.5rem column, so it sits neither on the label axis nor on the value axis and
- * cannot be mistaken for either. That is what a guide letter does on a printed
- * page, and it is why it can be large and dim rather than small and loud.
+ * The guide mark starts on the same left edge as the rows it heads, and it is
+ * large and dim rather than small and loud, so it cannot be mistaken for one.
  *
  * This is the one deliberate exception to the three-size rule, and it is worth
  * stating why it is not the noise that rule exists to remove. The noise was 17
@@ -465,7 +463,7 @@ export const GroupJump: React.FC<{
  * page. A group label at body size with no other signal was tried and vanished
  * into the rows it was meant to break.
  *
- * `sub` is a group inside a group: the same mark, at body size and indented, so
+ * `sub` is a group inside a group: the same mark at body size, so
  * a province reads as belonging to the country above it.
  *
  * It no longer sticks. What sticks is one thin running head at the top of the
@@ -484,7 +482,7 @@ export const GroupHead: React.FC<{ label: string; count: number; id?: string; su
     /* scroll-mt clears the running head, which is 33px of line plus its rule.
        Without it the jump control lands a group underneath the very bar that
        is meant to name it. */
-    className={`scroll-mt-12 ${sub ? 'pt-6 sm:pl-[5.25rem]' : 'pt-10 sm:pl-[3.75rem]'} ${SPACE.label} flex items-baseline gap-3`}
+    className={`scroll-mt-12 ${sub ? 'pt-6' : 'pt-10'} ${SPACE.label} flex items-baseline gap-3`}
   >
     <h2
       className={
@@ -694,9 +692,12 @@ export const HoldingRow: React.FC<{
             {runIn.map((cell, index) => (
               <React.Fragment key={index}>
                 {index > 0 && (
-                  <span aria-hidden className="px-1.5">
-                    ·
-                  </span>
+                  <>
+                    <span aria-hidden className="px-1.5">
+                      ·
+                    </span>
+                    <wbr />
+                  </>
                 )}
                 {isLink(cell) ? (
                   /* The metadata link sits above the stretched name link.
@@ -707,7 +708,8 @@ export const HoldingRow: React.FC<{
                 ) : isAbsent(cell) ? (
                   cell.absent
                 ) : (
-                  <span className="figures-tab">{cellText(cell)}</span>
+                  /* A short fact never breaks across two lines; a long place name may. */
+                  <span className={`figures-tab ${cellText(cell).length <= 36 ? 'whitespace-nowrap' : ''}`}>{cellText(cell)}</span>
                 )}
               </React.Fragment>
             ))}

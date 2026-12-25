@@ -74,7 +74,7 @@ export default function JournalPage() {
           onClose={() => navigate('/account/journal')}
         />
       )}
-      <div className="mx-auto max-w-3xl px-4 pb-nav-gap-lg md:px-6">
+      <div className="page-column pb-nav-gap-lg">
         <PersonalTeaLinks current="journal" />
       </div>
     </>

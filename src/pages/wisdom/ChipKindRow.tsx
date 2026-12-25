@@ -16,7 +16,7 @@ export const ChipKindRow: React.FC<{ active?: ChipKind }> = ({ active }) => (
         key={kind}
         to={`/wisdom/kind/${kind}`}
         aria-current={kind === active ? 'page' : undefined}
-        className={`tea-opener__chip ${kind === active ? 'text-tea-text' : ''}`}
+        className={`tea-opener__chip !px-0 ${kind === active ? 'text-tea-text' : ''}`}
       >
         <span className="tea-opener__mark" aria-hidden>{CHIP_KINDS[kind].mark}</span>
         {CHIP_KINDS[kind].name}

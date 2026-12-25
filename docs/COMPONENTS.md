@@ -328,7 +328,7 @@ Never write `/signin?returnTo=...` by hand.
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A page's code asked for with the page itself, on a cold open of its address (written into `index.html` by the build; a new section or Manage room is added to the list) | `ROUTE_MODULES` in `routeFilesPlugin` | `scripts/route-files-plugin.mjs` |
-| The small copy of a shop photo for a row, a square or a little photo (made by `scripts/shop-photo-small.py`) | `smallShopPhoto` | `src/lib/smallShopPhoto.ts` |
+| The small copy of a site photo (made by `scripts/shop-photo-small.py`): a shop photo in a row or square, a thumbnail or map disc, a tea space's plate | `smallShopPhoto`, `tinyPhoto`, `spacePhotoSet` | `src/lib/smallShopPhoto.ts` |
 | A read `index.html` sends before the scripts arrive (an invoice, the shop, a tea), handed to the page once, only for the same person and address | `takeEarlyRead` | `src/lib/earlyRead.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |

@@ -74,8 +74,8 @@ export function WhatThereIs({ sits = 0, rooms = 3, people = true, doors = [], te
       ))}
       {shown.length === 0 && <PeoplePiece people={pourers} />}
       {doors.length > 0 && (
-        <nav aria-label="Onward" className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-tea-border pt-8">
-          {doors.map(([to, words]) => <Link key={to} to={to} className="tap-target font-display text-ui-24 text-tea-text hover:text-tea-gold">{words}</Link>)}
+        <nav aria-label="Onward" className="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-3 border-t border-tea-border pt-8 sm:gap-x-6">
+          {doors.map(([to, words]) => <Link key={to} to={to} className="tap-target font-display text-ui-20 text-tea-text hover:text-tea-gold sm:text-ui-24">{words}</Link>)}
         </nav>
       )}
     </section>
