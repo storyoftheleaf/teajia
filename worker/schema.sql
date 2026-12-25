@@ -2401,7 +2401,10 @@ CREATE TABLE IF NOT EXISTS notes (
   -- When its words went into the tea's writing (0199); empty while it waits.
   used_at          TEXT,
   -- 1 asks for something to be done, 0 is words about the tea, empty is unsorted (0200).
-  practical        INTEGER);
+  practical        INTEGER,
+  -- A subject these words belong to, and Claude's short point they support (0211).
+  subject          TEXT,
+  subject_point    TEXT);
 
 CREATE TABLE IF NOT EXISTS personal_cellar_items (
   id                TEXT PRIMARY KEY,

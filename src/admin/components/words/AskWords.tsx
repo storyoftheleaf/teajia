@@ -3,7 +3,7 @@ import { ArrowUp } from 'lucide-react';
 import { Button } from '../../../components/shared/Button';
 import { yourWordsApi } from '../../../lib/yourWordsApi';
 import { noteDay } from '../../../lib/teaNotes';
-import type { TeaWords, WordsAnswer, WordsAsk } from '../../../lib/yourWords';
+import { isSubject, type TeaWords, type WordsAnswer, type WordsAsk } from '../../../lib/yourWords';
 
 const line = (name: string, at: string | null) => [name, at && noteDay(at)].filter(Boolean).join(' · ');
 
@@ -43,7 +43,7 @@ export function AskWords({ tea, onOpen, focus }: { tea: TeaWords | undefined; on
     </div>
     {tea && <div className="words-ask__chips">
       <button type="button" disabled={state === 'reading'} onClick={() => void ask(`Find the best lines about ${tea.name}`, { kind: 'best', tea: tea.id })}>Find the best lines</button>
-      <button type="button" disabled={state === 'reading'} onClick={() => void ask(`Write ${tea.name} up`, { kind: 'write', tea: tea.id })}>Write this tea up</button>
+      <button type="button" disabled={state === 'reading'} onClick={() => void ask(`Write ${tea.name} up`, { kind: 'write', tea: tea.id })}>{isSubject(tea) ? 'Write this up' : 'Write this tea up'}</button>
     </div>}
     <form className="words-ask__box" onSubmit={event => { event.preventDefault(); send(); }}>
       <textarea ref={field} rows={1} aria-label="Ask anything about your words" placeholder="Ask anything" value={text} onChange={event => setText(event.target.value)}

@@ -16,11 +16,16 @@ export interface WordPiece {
   /** A note that asks for something to be done; null while unsorted. */
   practical: boolean | null;
   marks: WordMark[];
+  /** On a subject, the short point these words support. Claude's wording, never the writer's. */
+  point?: string;
 }
 export interface TeaWords { id: string; productId: string | null; sampleId: string | null; name: string; image: string | null; pieces: WordPiece[] }
 
 export type WordsAsk = { kind: 'ask'; question: string } | { kind: 'best' | 'write'; tea: string };
 export interface WordsAnswer { say: string; lines: Array<{ tea: string; name: string; at: string | null; quote: string }> }
+
+/** A subject such as tasting language, rather than one tea. */
+export const isSubject = (tea: Pick<TeaWords, 'id'>) => tea.id.startsWith('subject:');
 
 /** Words about the tea that are not on its page or in its writing yet. */
 export const isUnused = (piece: WordPiece) => !piece.practical && !piece.onPage && !piece.usedAt;

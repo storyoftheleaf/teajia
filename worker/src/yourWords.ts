@@ -1,6 +1,6 @@
 import { ID_LIST } from './idList';
 import { marksOn, parseMarks, type WordMark } from '../../src/lib/wordMarks';
-import type { TeaWords, WordPiece, WordsAnswer, WordsAsk } from '../../src/lib/yourWords';
+import { isSubject, type TeaWords, type WordPiece, type WordsAnswer, type WordsAsk } from '../../src/lib/yourWords';
 import { feedbackFromRow } from './familyFeedback';
 import { HIS_WORDS, NOTE_TEA } from './teaNotes';
 
@@ -53,10 +53,12 @@ function teaOf(row: Row, fallback = 'Not on a tea'): Omit<TeaWords, 'pieces'> {
   const photos = parse(row.photos);
   const first = Array.isArray(photos) ? photos[0] : null;
   const photo = typeof first === 'string' ? first : typeof first?.url === 'string' ? first.url : null;
+  // Words about a subject rather than one tea stand under the subject's name.
+  if (row.subject && !row.product_id && !row.entry_id) return { id: `subject:${row.subject}`, productId: null, sampleId: null, name: row.subject, image: null };
   return { id: row.product_id ?? (row.entry_id ? `sample:${row.entry_id}` : `other:${name}`), productId: row.product_id ?? null, sampleId: row.entry_id ?? null, name, image: row.image_url || photo };
 }
 
-const NOTE_ROWS = `SELECT n.id, n.text, n.source_type, n.created_at, n.used_at, n.practical, ${TEA_COLUMNS}
+const NOTE_ROWS = `SELECT n.id, n.text, n.source_type, n.created_at, n.used_at, n.practical, n.subject, n.subject_point, ${TEA_COLUMNS}
   FROM notes n ${NOTE_TEA}
   WHERE n.account_id = ? AND n.author_id = ? AND ${HIS_WORDS} AND TRIM(n.text) <> ''`;
 const ON_TEA = "COALESCE(p.id, 'sample:' || e.id) = ?";
@@ -64,10 +66,14 @@ const ON_TEA = "COALESCE(p.id, 'sample:' || e.id) = ?";
 // Read and sort in the same insertion order so the same copy represents duplicate words.
 function groupNotes(notes: Row[]) {
   const teas = new Map<string, Omit<TeaWords, 'pieces'> & { pieces: Found[] }>();
-  for (const row of notes) gather(teas, teaOf(row), {
-    id: `note:${row.id}`, text: String(row.text).trim(), at: row.created_at, how: row.source_type === 'voice' ? 'voice' : 'typed',
-    noteId: row.id, usedAt: row.used_at ?? null, onPage: false, practical: row.practical == null ? null : !!row.practical,
-  });
+  for (const row of notes) {
+    const tea = teaOf(row);
+    gather(teas, tea, {
+      id: `note:${row.id}`, text: String(row.text).trim(), at: row.created_at, how: row.source_type === 'voice' ? 'voice' : 'typed',
+      noteId: row.id, usedAt: row.used_at ?? null, onPage: false, practical: row.practical == null ? null : !!row.practical,
+      ...(isSubject(tea) && row.subject_point ? { point: String(row.subject_point) } : {}),
+    });
+  }
   return teas;
 }
 
@@ -124,9 +130,12 @@ async function findWords(env: Env, accountId: string, userId: string) {
   const newest = (piece: WordPiece) => Date.parse(piece.at ?? '') || 0;
   for (const tea of teas.values()) {
     for (const piece of tea.pieces) piece.marks = marksOn(piece.text, piece.places.flatMap(place => marks.get(place) ?? []));
-    tea.pieces.sort((a, b) => newest(b) - newest(a));
+    // A subject keeps the order its points were set in, each point's words together and words without one first. A tea reads newest first.
+    const points = [undefined, ...new Set(tea.pieces.flatMap(piece => piece.point ?? []))];
+    tea.pieces.sort((a, b) => isSubject(tea) ? points.indexOf(a.point) - points.indexOf(b.point) : newest(b) - newest(a));
   }
-  return [...teas.values()].sort((a, b) => newest(b.pieces[0]) - newest(a.pieces[0]));
+  const latest = (tea: { pieces: WordPiece[] }) => Math.max(...tea.pieces.map(newest));
+  return [...teas.values()].sort((a, b) => latest(b) - latest(a));
 }
 
 /** Every tea this person has words on, newest words first. */
@@ -225,8 +234,8 @@ const READER = `You help a tea curator go through their own words about teas: no
 - lines: the exact lines from their words that answer, copied letter for letter from one piece, each with that piece's number. Never change, join or shorten the words inside a line. Choose whole sentences where you can, the strongest first, at most eight. Prefer what they highlighted.
 - say: speak to them as "you", in one to three plain sentences, no lists, no dashes. If their words do not answer, say so and leave lines empty. Never add facts about a tea that are not in their words.`;
 const TASKS = {
-  best: 'Find my best lines about this tea: the ones worth quoting. In say, one short sentence.',
-  write: 'Write this tea up from my words. In say, put only the finished piece: my own sentences and my tone, in the order that reads best, fixing only what speech left rough. Highlighted parts come first. Leave out suppliers, costs and anything private. Add nothing I did not say. In lines, the lines you built it on.',
+  best: 'Find my best lines about this: the ones worth quoting. In say, one short sentence.',
+  write: 'Write this up from my words. In say, put only the finished piece: my own sentences and my tone, in the order that reads best, fixing only what speech left rough. Highlighted parts come first. Leave out suppliers, costs and anything private. Add nothing I did not say. In lines, the lines you built it on.',
 };
 
 /** His own words answer: every line the reader hands back is checked against them, and one that is not there letter for letter is dropped. */
