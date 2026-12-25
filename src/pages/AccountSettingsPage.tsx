@@ -238,9 +238,9 @@ export default function AccountSettingsPage() {
 
   if (!auth.isAuthenticated) {
     return (
-      <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-3 pb-nav-gap">
-        <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <p className="text-ui-13 text-tea-text-sec mb-4">You need to be signed in to access account settings.</p>
+      <div className="page-column pb-nav-gap-lg">
+        <PageTop back title="Settings" line="Sign in to see your account settings." />
+        <div className="mt-8">
           <button
             onClick={() => navigate(authPagePath('signin', pathname + search + hash))}
             className="btn-primary tap-target"

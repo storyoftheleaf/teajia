@@ -1,3 +1,14 @@
+---
+title: "What AR Create keeps and Teajia shows"
+kg:
+  id: teajia:ar-create-handoff
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:ar-create-connection", "teajia:ar-create-link"]
+---
+
 # Handoff to AR Create: keep and shape what Adrian shares, Teajia shows it
 
 For the AR Create builder. Written 2026-12-16 by the Teajia thread "Make Teajia a joyful content machine".

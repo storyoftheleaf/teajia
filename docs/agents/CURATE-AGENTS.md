@@ -1,3 +1,14 @@
+---
+title: "How agents work in Curate"
+kg:
+  id: teajia:curate-steps
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:curate-review"]
+---
+
 # Curate for agents
 
 How Claude, ChatGPT, Hermes and GrokBot help Adrian source tea through Curate,

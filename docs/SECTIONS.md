@@ -1,3 +1,14 @@
+---
+title: "The four section names and where each leads"
+kg:
+  id: teajia:sections
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:pillar", "teajia:direction"]
+---
+
 # Teajia’s sections
 
 The phone bar, desktop rail and Home use the same four section names, in this order. The shared navigation module owns their spelling, order, active state and fallback routes. [Navigation definitions](../src/components/navSections.ts)

@@ -1,3 +1,14 @@
+---
+title: "How Teajia looks"
+kg:
+  id: teajia:design-system
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:color-rules"]
+---
+
 # Teajia Design System
 
 > **The values live in [`src/styles/tokens.css`](../src/styles/tokens.css)**, the master style file. This document describes it; if the two disagree, the file wins. Buttons are one of seven classes there: `btn-primary`, `btn-secondary`, `btn-quiet`, `btn-icon`, `btn-tab`, `btn-chip`, `btn-field` (map: [docs/design/master-style-2026-11-19/BUTTON-MAP.md](design/master-style-2026-11-19/BUTTON-MAP.md)).

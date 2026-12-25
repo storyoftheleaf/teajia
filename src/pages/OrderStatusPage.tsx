@@ -383,7 +383,7 @@ const OrderStatusPage: React.FC = () => {
             spellCheck={false}
             required
           />
-          <button type="submit" className="btn-primary shrink-0 whitespace-nowrap">
+          <button type="submit" className="btn-primary shrink-0 whitespace-nowrap [--btn-face:var(--btn-box)]">
             Look up
           </button>
         </div>

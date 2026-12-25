@@ -1,3 +1,14 @@
+---
+title: "How a Wisdom page is written"
+kg:
+  id: teajia:wisdom-style
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:tea-ladders"]
+---
+
 # How a Wisdom page is written
 
 The one written place for how Wisdom pages read: style kits, place pages, grades, producers, named teas. Every agent that writes or rewrites a page reads this first ([the briefs, step 2](agents/TEA-WISDOM-AGENTS.md#step-2-research-and-draft-each-missing-page-sonnet-one-agent-per-page)). The house voice underneath it is [PRODUCT_DESCRIPTION_STYLE.md](PRODUCT_DESCRIPTION_STYLE.md); where the two differ, this file wins for pages.

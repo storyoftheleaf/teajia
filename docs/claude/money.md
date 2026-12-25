@@ -1,3 +1,12 @@
+---
+title: "Freight, exchange rates, cost and price"
+kg:
+  id: teajia:money-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # Money rules: freight, exchange rates, entered numbers, defaults, cost and currency
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).
