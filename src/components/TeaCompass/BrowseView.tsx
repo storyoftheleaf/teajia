@@ -17,6 +17,7 @@ import { useRates, useCustomers } from '../../admin/hooks/useAdminData';
 import { useSupplierCodes } from '../../admin/hooks/useTeaShortCode';
 import { rateToUsd } from '../../lib/currency';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
+import { entryMatchesLibraryFilters, tripWords } from '../curate/libraryFilterMatch';
 import { readLibraryPricePreference, libraryEntryTransferred, type LibraryPricePreference } from './libraryPriceDisplay';
 import { CompassIcon } from './CompassIcon';
 import { BottomSheet, SheetRow } from '../shared/BottomSheet';
@@ -353,11 +354,7 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
 
   const journeyMap = useMemo(() => new Map(journeys.map((journey) => [journey.id, journey])), [journeys]);
   const visitMap = useMemo(() => new Map(visits.map((visit) => [visit.id, visit])), [visits]);
-  const contextText = React.useCallback((entry: TeaCompassEntry) => {
-    const journey = entry.journeyId ? journeyMap.get(entry.journeyId) : undefined;
-    const visit = entry.visitId ? visitMap.get(entry.visitId) : undefined;
-    return [journey?.name, journey?.season, journey?.year, visit?.place, visit?.vendor_name, visit?.notes].filter(Boolean).join(' ');
-  }, [journeyMap, visitMap]);
+  const contextText = React.useCallback((entry: TeaCompassEntry) => tripWords(entry, journeyMap, visitMap), [journeyMap, visitMap]);
 
   // Reusable sort applied within each supplier section.
   const sortEntries = React.useCallback((list: TeaCompassEntry[]): TeaCompassEntry[] => {
@@ -612,44 +609,13 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     if (searchResults !== null) result = result.filter((e) => searchResults.has(e.id));
     const f = libraryFilters;
     result = result.filter((e) => {
-      if (!showRejected && f.decision && (f.decision === 'none' ? (redesign?.pair ? e.decision === 'selected' || e.decision === 'passed_on' : e.decision != null) : e.decision !== f.decision)) return false;
-      if (f.verdict && (e.verdict ?? e.sampleVerdict) !== f.verdict) return false;
       if (f.possession) {
         if (possessionLoading || possessionError) return false;
         const purpose = entryPossession.get(e.id);
         if (f.possession === 'none' && purpose != null) return false;
         if (f.possession !== 'none' && purpose !== f.possession) return false;
       }
-      if (f.journey && e.journeyId !== f.journey) return false;
-      if (f.vendor && !`${e.vendorName ?? ''} ${e.vendorId ?? ''}`.toLowerCase().includes(f.vendor.toLowerCase())) return false;
-      if (f.place && e.visitId !== f.place) return false;
-      if (f.date) {
-        const created = new Date(e.createdAt);
-        const now = new Date();
-        const days = (now.getTime() - created.getTime()) / 86_400_000;
-        if (f.date === 'today' && created.toDateString() !== now.toDateString()) return false;
-        if (f.date === '7_days' && days > 7) return false;
-        if (f.date === '30_days' && days > 30) return false;
-        if (f.date === 'this_year' && created.getFullYear() !== now.getFullYear()) return false;
-      }
-      if (f.category && e.category !== f.category) return false;
-      if (f.type && !`${e.type ?? ''} ${e.teawareCategory ?? ''}`.toLowerCase().includes(f.type.toLowerCase())) return false;
-      if (f.origin && !(e.originRegion ?? '').toLowerCase().includes(f.origin.toLowerCase())) return false;
-      if (f.year && String(e.year ?? '') !== f.year) return false;
-      if (f.price && (f.price === 'known' ? e.priceAmount == null : e.priceAmount != null)) return false;
-      if (f.sampleState) {
-        if (e.sampleState !== f.sampleState) return false;
-      }
-      if (f.photos && (f.photos === 'with' ? !e.photos.some(Boolean) : e.photos.some(Boolean))) return false;
-      if (f.missing) {
-        const missing = f.missing === 'name' ? !e.name.trim()
-          : f.missing === 'price' ? e.priceAmount == null
-          : f.missing === 'type' ? !e.type && !e.teawareCategory
-          : f.missing === 'origin' ? !e.originRegion?.trim()
-          : !e.notes.trim();
-        if (!missing) return false;
-      }
-      return true;
+      return entryMatchesLibraryFilters(e, showRejected ? { ...f, decision: undefined } : f, { pair: !!redesign?.pair });
     });
     return result;
   }, [listScopeEntries, rejectedEntries, showRejected, searchResults, libraryFilters, entryPossession, possessionLoading, possessionError]);

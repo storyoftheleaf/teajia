@@ -5,7 +5,7 @@ import type { InventoryFacetFilter } from './inventory/domain';
 import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
 import { preparationHeadings, preparationHeadingText, stockQuantityLabel, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
-import { useSampleSteps } from './inventory/stock/StockSampleSteps';
+import { SAMPLE_PARAMS, useSampleSteps } from './inventory/stock/StockSampleSteps';
 import { useOnTheWay, WAY_COLUMNS } from './inventory/stock/OnTheWay';
 import { useStockNeedsYou, NEEDS_COLUMNS, NEEDS_TODO } from './inventory/stock/StockNeedsYou';
 import { StockTeaYours } from './inventory/stock/StockTeaYours';
@@ -744,7 +744,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory, archivedStep]);
   const sideProducts = useMemo(() => tableProducts.filter(p => onSide(p, inventoryCategory)), [tableProducts, inventoryCategory]);
   // Private · Shop · Published narrows the list to one place (?place=); samples narrow to one step (?step=).
-  const sampleSteps = useSampleSteps(sideProducts, compassEntries, curateSampleHoldings.data, filterType === 'Samples' && !isMobile, inventoryCategory === 'teaware');
+  const sampleSteps = useSampleSteps({ products: sideProducts, entries: compassEntries, holdings: curateSampleHoldings.data, on: filterType === 'Samples', wares: inventoryCategory === 'teaware', accountId: sampleAccountId });
   const supplierOrder = useSupplierOrder(localProducts, inventoryCategory === 'teaware');
   const way = useOnTheWay({ order: supplierOrder, view: filterType === 'Way' ? 'way' : filterType === 'Samples' ? 'samples' : null, accountId: sampleAccountId, products: localProducts, entries: compassEntries, holdings: curateSampleHoldings.data, teaware: inventoryCategory === 'teaware', phone: isMobile, onOpenTea: p => setPanelProduct(p), say: (message, type) => showToast(message, type) });
   const needs = useStockNeedsYou({ allowed: canReviewDrafts, on: canReviewDrafts && filterType === 'Needs', accountId: sampleAccountId, products: localProducts, entries: compassEntries, wares: inventoryCategory === 'teaware', onOpenTea: p => setPanelProduct(p) });
@@ -762,6 +762,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     localProducts: placeProducts,
     inventoryCategory,
     searchQuery,
+    alsoFound: sampleSteps.alsoFound,
     filterType: way.on || filterType === 'Needs' ? 'All' : filterType,
     draftTriage,
     teaTypeFilter: inventoryCategory === 'tea' ? teaTypeFilter : '',
@@ -2000,12 +2001,12 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     needsCount: needs.count, view: way.on ? 'stock-way' : stockStep ? `stock-${stockStep}` : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'stock-way', label: 'On the way', filter: 'Way' },
       ...stockSteps.map(step => ({ value: `stock-${step}`, label: VIEW_FILTER_LABELS[STOCK_VIEW_STEPS[step]], filter: STOCK_VIEW_STEPS[step] }))],
     onView: id => { if (id === 'stock-way') return openIncoming(); const step = stockSteps.find(name => `stock-${name}` === id); if (step) return setSearchParams(params => withParam(withParam(step === 'needs' ? withParam(params, 'place', null) : params, 'view', step), 'triage', null)); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
-    about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
+    also: sampleSteps.active, about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
     onTasting: value => setSearchParams(params => withParam(params, 'tasting', value || null), { replace: true }),
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');
-      if (everything) selectStockView(everything);
-      setSearchParams(params => withParam(withParam(withParam(withParam(params, 'view', null), 'teaType', null), 'vendor', null), 'tasting', null), { replace: true }); // history: refine
+      if (everything && (phoneList || filterType !== 'Samples')) selectStockView(everything); // a laptop's Samples is a tab of its own
+      setSearchParams(params => ['view', 'teaType', 'vendor', 'tasting', ...SAMPLE_PARAMS].reduce((next, key) => withParam(next, key, null), params), { replace: true }); // history: refine
     } };
   // The tools that stay with Stock (Adrian, 2026-12-23): Pending AI, Enrich Wisdom,
   // the glossary and tasting library left; Import and Bulk intake live in + (Bring in);
@@ -2035,7 +2036,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         (stored.length ? stored : [key]).forEach(toggleInventoryColumn);
       }} onEdit={phoneList || isEditMode || way.on || needs.on ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
       fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key), ...(todoListed ? [NEEDS_TODO] : [])])) } : undefined}
-      filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : undefined}
+      filters={<>{sampleSteps.words?.(isMobile)}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
   const adjustMenu = <>
@@ -2418,7 +2419,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               rowsOnly
               products={processedProducts}
               allProducts={localProducts}
-              matchesHolding={(product, holding) => (!teaTypeFilter || inventoryTeaType(product.type) === teaTypeFilter)
+              found={product => !!sampleSteps.alsoFound?.(product, searchQuery)}
+              showRejected={sampleSteps.step === 'archived'}
+              matchesHolding={(product, holding) => sampleSteps.matches(product) && (!teaTypeFilter || inventoryTeaType(product.type) === teaTypeFilter)
                 && (!vendorFilter || product.vendor?.trim().toLowerCase() === vendorFilter.trim().toLowerCase())
                 && (!tastingFilter || inventoryMatchesFacetFilter(product, tastingFilter,
                   effectivePersonalTastingByProductId[product.id] ?? { count: tastingJournal.filter(entry => !entry.archived && entry.compassEntryId === holding.entry.id && (!entry.accountId || entry.accountId === tastingAccountId)).reduce((count, entry) => count + Math.max(1, entry.tastings?.length ?? 0), 0) },

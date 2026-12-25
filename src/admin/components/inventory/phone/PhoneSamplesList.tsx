@@ -46,6 +46,8 @@ export interface PhoneSamplesListProps {
   supplierOrder?: SupplierOrder;
   /** Inside the Stock list: no header of its own, Stock's columns, and Stock's sort. */
   rowsOnly?: boolean;
+  /** Opens with the teas passed on already showing (Samples' Archived step). */
+  startRejected?: boolean;
   sortKey?: string | null;
   sortDir?: 'asc' | 'desc';
   onEditTea: (id: string) => void;
@@ -61,7 +63,7 @@ export interface PhoneSamplesListProps {
 
 type SampleSort = 'name' | 'type' | 'year' | 'grams' | 'quote' | 'perGram';
 
-export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, groupBy = 'vendor', supplierOrder, rowsOnly = false, sortKey = null, sortDir = 'asc', onEditTea, onOrder, onChanged, writesFor, onOpenHolding, onOpenSupplier }) => {
+export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, groupBy = 'vendor', supplierOrder, rowsOnly = false, startRejected = false, sortKey = null, sortDir = 'asc', onEditTea, onOrder, onChanged, writesFor, onOpenHolding, onOpenSupplier }) => {
   const [ownSort, setSort] = useState<{ key: SampleSort; dir: 'asc' | 'desc' }>({ key: 'name', dir: 'asc' });
   // In the Stock list the column headings above sort these rows too.
   const sort: { key: SampleSort; dir: 'asc' | 'desc' } = rowsOnly
@@ -73,7 +75,7 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
   const [focusedId, setFocusedId] = useState<string | null>(null);
   // One sample open at a time, as a Stock tea opens one sheet at a time.
   const [openRowId, setOpenRowId] = useState<string | null>(null);
-  const [showRejected, setShowRejected] = useState(false);
+  const [showRejected, setShowRejected] = useState(startRejected);
   const liveDecisions = useTeaCompassStore((st) => st.entries);
   const decisionOf = (h: SampleHolding) => liveDecisions.find((e) => e.id === h.entry.id)?.decision ?? h.entry.decision;
   const rejectedCount = holdings.filter((h) => decisionOf(h) === 'passed_on').length;
