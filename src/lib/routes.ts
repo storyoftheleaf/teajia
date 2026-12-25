@@ -43,8 +43,8 @@ const FOOTED_PAGES = ['/wisdom', '/tea-table', '/tea-houses', '/people', '/priva
 
 /**
  * The footer closes every page but Home (docs/SECTIONS.md). An address no section owns
- * reads as Home above, so those pages are named here; sign-in, a table's code and the
- * Wisdom map fill the screen by themselves and go without.
+ * reads as Home above, so those pages are named here; sign-in, pages opened from
+ * someone's own link and the Wisdom map go without.
  */
 export function hasSiteFooter(pathname: string): boolean {
   if (pathname === '/wisdom/map') return false;

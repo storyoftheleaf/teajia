@@ -124,7 +124,8 @@ test('the profile footer and final directory card stay reachable at the end in l
   await page.route('**/api/people', route => route.fulfill({ json: { contributors: [person] } }));
   const scrollToEnd = () => page.evaluate(async () => {
     await document.fonts.ready;
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    // The page's own end; the site footer follows it.
+    document.getElementById('main-content')!.scrollIntoView({ block: 'end', behavior: 'instant' });
   });
 
   await page.goto('/people/publishing-fixture');

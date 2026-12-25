@@ -74,7 +74,8 @@ test('public favorites can be shared without a clipboard', async ({ page }) => {
   await expect(copy).toBeVisible();
   await page.evaluate(async () => {
     await document.fonts.ready;
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    // The page's own end; the site footer follows it.
+    document.getElementById('main-content')!.scrollIntoView({ block: 'end', behavior: 'instant' });
   });
   await expect(page.getByRole('heading', { name: 'Favorite teas', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(copy).toBeInViewport({ ratio: 1 });

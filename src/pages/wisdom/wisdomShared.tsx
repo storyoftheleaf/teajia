@@ -991,7 +991,7 @@ export function searchHoldings(query: string, limit = 40, states: readonly Publi
       mark.chineseName,
       mark.altNames,
       [mark.era, producer?.name, producer?.chineseName, ...mark.appliesToTypes],
-      mark.era || producer?.name,
+      eraLabel(mark.era) || producer?.name,
     );
   }
   for (const style of filterPublicWisdomEntries('style', STYLES, states)) {
