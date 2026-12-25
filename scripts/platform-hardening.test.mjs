@@ -92,11 +92,11 @@ test('a deploy skips the worker suite only for a tree Playwright proved', () => 
   const deploy = read('.github/workflows/deploy-worker.yml');
   // The name Playwright records and the name the deploy looks up must agree.
   assert.match(playwright, /name: worker-tests-passed-\$\{\{ needs\.gate\.outputs\.tree \}\}/);
-  assert.match(deploy, /actions\/artifacts\?name=worker-tests-passed-\$tree/);
+  assert.match(deploy, /tree-mark\.sh worker-tests-passed "\$tree"/);
   // The proof is recorded only after the static lane, the build and every shard passed.
   assert.match(playwright, /test "\$STATIC_RESULT" = success && test "\$BUILD_RESULT" = success && test "\$WORKER_RESULT" = success/);
   // Only a Playwright run in this repository counts as proof.
-  assert.match(deploy, /"\.github\/workflows\/playwright\.yml \$GITHUB_REPOSITORY"/);
+  assert.match(read('scripts/tree-mark.sh'), /"\.github\/workflows\/playwright\.yml \$GITHUB_REPOSITORY"/);
   // Unproven trees run the whole suite, sharded, before the deploy job.
   assert.match(deploy, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/2/);
   assert.match(playwright, /npm run test:worker -- --shard=\$\{\{ matrix\.shard \}\}\/2/);
@@ -117,7 +117,7 @@ test('every worker and browser shard is on the list its command divides by', () 
 
 test('main skips the checks only when both marks for its tree are there', () => {
   const workflow = read('.github/workflows/playwright.yml');
-  assert.match(workflow, /if marked worker-tests-passed && marked mobile-passed; then\s+run=false/);
+  assert.match(workflow, /if bash scripts\/tree-mark\.sh worker-tests-passed "\$tree" >\/dev\/null &&\s+bash scripts\/tree-mark\.sh mobile-passed "\$tree" >\/dev\/null; then\s+run=false/);
   // The mobile mark is left only after both of its suites passed.
   const mobile = workflow.slice(workflow.indexOf('\n  mobile:\n'), workflow.indexOf('\n  e2e-changed-select:\n'));
   assert.ok(mobile.indexOf('npm run test:mobile') > 0);

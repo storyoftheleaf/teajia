@@ -82,23 +82,15 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # A pull_request checkout is GitHub's merge of the PR into its
             # base, so the first parent is the base and the diff is the PR.
-            files="$(git diff --name-only HEAD^1 HEAD)"
+            # --no-renames: code moved into docs/ must still list the code path.
+            files="$(git diff --no-renames --name-only HEAD^1 HEAD)"
             if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -qvE '^([^/]*\.md|docs/.*|todo/.*)$'; then
               run=false; why="pull request changes only prose (*.md, docs/, todo/)"
             fi
           fi
-          # Did this workflow, in this repository, leave this mark?
-          marked() {
-            local id path
-            for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$1-$tree&per_page=20" \
-              --jq '.artifacts[] | select(.expired == false) | .workflow_run.id' 2>/dev/null || true); do
-              path="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.path + " " + .repository.full_name' 2>/dev/null || true)"
-              if [ "$path" = ".github/workflows/playwright.yml $GITHUB_REPOSITORY" ]; then return 0; fi
-            done
-            return 1
-          }
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            if marked worker-tests-passed && marked mobile-passed; then
+            if bash scripts/tree-mark.sh worker-tests-passed "$tree" >/dev/null &&
+              bash scripts/tree-mark.sh mobile-passed "$tree" >/dev/null; then
               run=false; why="tree $tree already passed checks and mobile"
             else
               why="tree $tree has not passed checks and mobile before"
@@ -393,7 +385,7 @@ jobs:
     # .config.ts's own webServer runs `npm run build && npm run preview`),
     # so the built chunk hashes and the self-destroying service worker are
     # exercised as they actually ship, not as the dev server approximates
-    # them in the `e2e` job above.
+    # them in browser-suite.yml.
     #
     # That webServer command has a 120-second budget for the build plus
     # preview startup, timed out of a bare checkout on whatever tier the

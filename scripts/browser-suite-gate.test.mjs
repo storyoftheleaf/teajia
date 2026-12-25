@@ -22,6 +22,7 @@ test('any doubt runs the suite, and so does a hand', () => {
   assert.equal(run({ last: null, changed: null }), true);
   assert.equal(run({ last: began(121), changed: null }), true);
   assert.equal(run({ event: 'workflow_dispatch', last: began(1), changed: [] }), true);
+  assert.equal(run({ event: 'schedule', attempt: 2, last: began(1), changed: [] }), true);
 });
 
 test('only a mark this workflow left on main counts', () => {
@@ -32,7 +33,13 @@ test('only a mark this workflow left on main counts', () => {
     mark(3, 'someone', '2026-12-25T10:00:00Z'),
     mark(4, 'main', '2026-12-25T11:00:00Z'),
   ];
-  const path = id => (id === 4 ? '.github/workflows/playwright.yml' : '.github/workflows/browser-suite.yml');
-  assert.deepEqual(newestMark(artifacts, path), { startedAt: '2026-12-25T09:00:00Z', sha: 'sha-2' });
-  assert.equal(newestMark([], path), null);
+  const runs = {
+    1: { path: '.github/workflows/browser-suite.yml', conclusion: 'success', html_url: 'u1' },
+    2: { path: '.github/workflows/browser-suite.yml', conclusion: 'failure', html_url: 'u2' },
+    4: { path: '.github/workflows/playwright.yml', conclusion: 'success', html_url: 'u4' },
+  };
+  assert.deepEqual(newestMark(artifacts, id => runs[id]), { startedAt: '2026-12-25T09:00:00Z', sha: 'sha-2', conclusion: 'failure', url: 'u2' });
+  runs[2].conclusion = 'cancelled';
+  assert.equal(newestMark(artifacts, id => runs[id]).sha, 'sha-1');
+  assert.equal(newestMark([], id => runs[id]), null);
 });
