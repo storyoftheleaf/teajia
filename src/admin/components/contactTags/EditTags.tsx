@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pencil, Search, Trash2 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { Modal } from '../../../components/shared/Modal';
 import { useToast } from '../Toast';
-import { SUPPLIER_WORD, type TagWord } from './tagWords';
+import { formTagsFirst, SUPPLIER_WORD, type TagWord } from './tagWords';
 
 // Tidying the tag words, opened from the row over the customer list. Rename
 // catches drift (loves: puer vs loves: pu'er); merge joins two words into one;
@@ -14,14 +14,22 @@ const QUIET = 'tap-target text-ui-12 text-tea-text-sec transition-colors hover:t
 const people = (count: number) => `${count} ${count === 1 ? 'person' : 'people'}`;
 
 interface EditTagsProps {
-  words: TagWord[];
   onClose: () => void;
   /** Reads the list again after a word changed. */
   onChanged: () => Promise<unknown>;
 }
 
-export const EditTags: React.FC<EditTagsProps> = ({ words, onClose, onChanged }) => {
+export const EditTags: React.FC<EditTagsProps> = ({ onClose, onChanged }) => {
   const { showToast } = useToast();
+  // Asked of the shop, not taken from the list behind: a change here also
+  // reaches contacts the list leaves out, such as archived ones.
+  const [words, setWords] = useState<TagWord[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const load = async () => {
+    setFailed(false);
+    try { setWords(formTagsFirst(await api.customerTags.listEverywhere())); } catch { setFailed(true); }
+  };
+  useEffect(() => { void load(); }, []);
   const [filter, setFilter] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -32,24 +40,24 @@ export const EditTags: React.FC<EditTagsProps> = ({ words, onClose, onChanged })
 
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    return q ? words.filter(w => w.tag.includes(q)) : words;
+    return (words ?? []).filter(w => w.tag.includes(q));
   }, [words, filter]);
 
   const to = draft.trim().toLowerCase();
   const into = mergeInto.trim().toLowerCase();
-  const joins = !!to && to !== editing && words.some(w => w.tag === to);
-  const targets = words.filter(w => w.tag !== merging?.tag && w.tag !== SUPPLIER_WORD && w.tag.includes(into));
+  const joins = !!to && to !== editing && !!words?.some(w => w.tag === to);
+  const targets = (words ?? []).filter(w => w.tag !== merging?.tag && w.tag !== SUPPLIER_WORD && w.tag.includes(into));
 
-  const change = async (from: string, next: string, done: string, failed: string) => {
+  const change = async (from: string, next: string, done: string, notDone: string) => {
     if (busy) return false;
     setBusy(true);
     try {
       await api.customerTags.rename(from, next);
-      await onChanged();
+      await Promise.all([load(), onChanged()]);
       showToast(done, next ? 'success' : 'info');
       return true;
     } catch {
-      showToast(failed, 'error');
+      showToast(notDone, 'error');
       return false;
     } finally {
       setBusy(false);
@@ -73,14 +81,21 @@ export const EditTags: React.FC<EditTagsProps> = ({ words, onClose, onChanged })
     <>
       <Modal isOpen onClose={onClose} title="Edit tags" variant="sheet" initialFocus="container" className="sm:!max-w-lg">
         <div className="px-6 py-5">
-          {words.length > 8 && (
+          {words && words.length > 8 && (
             <div className="relative mb-3">
               <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim" />
               <input type="text" value={filter} onChange={e => setFilter(e.target.value)} placeholder="Find a tag" aria-label="Find a tag" className={`${FIELD} pl-9`} />
             </div>
           )}
 
-          {shown.length === 0 ? (
+          {failed ? (
+            <div className="flex items-center justify-between py-8 text-ui-13 text-tea-text-sec">
+              Could not load the tags.
+              <button type="button" onClick={() => void load()} className="btn-secondary">Try again</button>
+            </div>
+          ) : !words ? (
+            <p role="status" className="py-8 text-center text-ui-13 text-tea-text-sec">Loading tags</p>
+          ) : shown.length === 0 ? (
             <p className="py-8 text-center text-ui-13 text-tea-text-sec">{words.length ? 'No tag matches.' : 'No tags yet. Add one on a person’s page.'}</p>
           ) : (
             <ul className="divide-y divide-tea-border">

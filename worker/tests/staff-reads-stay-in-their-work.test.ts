@@ -69,6 +69,10 @@ describe('staff read what their work covers', () => {
       form: JSON.parse((db.sqlite.prepare('SELECT tags FROM customers WHERE id = ?').get(id) as any).tags),
       added: (db.sqlite.prepare('SELECT tag FROM customer_tags WHERE customer_id = ? ORDER BY tag').all(id) as any[]).map(r => r.tag),
     });
+    db.sqlite.exec(`UPDATE customers SET archived_at = '2026-12-01' WHERE id = 'c-maker'`);
+    const counted = (await (await call(db, '/api/customer-tags?on=everyone', 'owner')).json()) as { tag: string; count: number }[];
+    expect(counted.find(word => word.tag === 'friend')?.count).toBe(2);
+    expect(counted.find(word => word.tag === 'vip')?.count).toBe(1);
     expect(await change('friend', 'close friend')).toBe(200);
     expect(read('c-buyer')).toEqual({ form: ['VIP', 'close friend'], added: ['close friend'] });
     expect(read('c-maker')).toEqual({ form: ['vendor', 'friendly'], added: ['close friend', 'vendor'] });

@@ -16,6 +16,11 @@ test('tag words narrow the list, and Edit tags deletes one from inside its own s
     people = people.map(person => ({ ...person, contact_tags: [] }));
     return route.fulfill({ json: { success: true } });
   });
+  await page.route('**/api/customer-tags?on=everyone', route => route.fulfill({ json: [
+    { tag: 'retail', count: 2 },
+    // One of the two is archived, so only this sheet knows of them.
+    ...(people[0].contact_tags.length ? [{ tag: 'loves puer', count: 2 }] : []),
+  ] }));
   const named = (name: string) => page.getByRole('main').getByText(name).filter({ visible: true });
 
   await page.goto('/admin/people');
@@ -28,6 +33,7 @@ test('tag words narrow the list, and Edit tags deletes one from inside its own s
   await expect(page).toHaveURL(/tags=edit/);
   const sheet = page.getByRole('dialog', { name: 'Edit tags' });
   await sheet.getByRole('button', { name: 'Delete loves puer' }).click();
+  await expect(page.getByText('off 2 people')).toBeVisible();
   await page.getByRole('dialog', { name: 'Delete tag?' }).getByRole('button', { name: 'Delete', exact: true }).click();
   await expect(sheet.getByText('loves puer')).toHaveCount(0);
 

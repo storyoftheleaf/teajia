@@ -120,7 +120,7 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     // Publishing without it opens the part that is missing.
     await page.getByLabel('How did tea begin for you?').fill('Synthetic beginnings for the publishing test.');
     await page.getByRole('button', { name: 'Publish host' }).click();
-    // Once created the panel is renamed Edit contributor while it saves, so wait for any dialog to close.
+    // Once created the panel is renamed Edit host while it saves, so wait for any dialog to close.
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByText('New Fixture')).toBeVisible();
 

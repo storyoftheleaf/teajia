@@ -21,7 +21,7 @@ import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { StatusPill } from './StatusPill';
 import { initialsOf } from '../../lib/initials';
 import { EditTags } from './contactTags/EditTags';
-import { tagsOf, tagWords } from './contactTags/tagWords';
+import { FORM_TAGS, tagsOf, tagWords } from './contactTags/tagWords';
 import { useStepParam } from '../../hooks/useStepParam';
 import { useAdminBack } from '../hooks/useAdminBack';
 import { selectHasBundle, useAppStore } from '../../lib/store';
@@ -104,8 +104,6 @@ interface CustomerJourney {
   impressions?: Array<{ impression: string; teaName: string; eventTitle: string }>;
   memberSince?: string;
 }
-
-const TAG_OPTIONS: CustomerTag[] = ['wholesale', 'retail', 'friend', 'vendor', 'vip', 'inactive'];
 
 const CHANNEL_CONFIG: Record<ContactChannel, { label: string; Icon: React.ElementType }> = {
   phone:     { label: 'Phone',     Icon: Phone },
@@ -271,7 +269,7 @@ const CustomerModal = ({
   };
 
   // Tags not in the standard set (custom tags from data)
-  const customTags = form.tags.filter(t => !TAG_OPTIONS.includes(t as CustomerTag));
+  const customTags = form.tags.filter(t => !FORM_TAGS.includes(t as CustomerTag));
 
   const Field = ({ label, name, type = 'text', placeholder }: { label: string; name: keyof CustomerFormData; type?: string; placeholder?: string }) => (
     <div>
@@ -432,7 +430,7 @@ const CustomerModal = ({
                 <div>
                   <label className="block text-xs text-tea-text-sec mb-2 uppercase tracking-wider">Tags</label>
                   <div className="flex flex-wrap gap-2 mb-2">
-                    {TAG_OPTIONS.map(tag => {
+                    {FORM_TAGS.map(tag => {
                       const isActive = form.tags.includes(tag);
                       return (
                         <button
@@ -2064,7 +2062,7 @@ export const CustomersView = () => {
         isEditing={!!editingCustomer}
       />
 
-      {tagsStep === 'edit' && canEditTags && <EditTags words={words} onClose={closeTags} onChanged={refetch} />}
+      {tagsStep === 'edit' && canEditTags && <EditTags onClose={closeTags} onChanged={refetch} />}
 
       {/* Detail Panel */}
       {viewingCustomer && (

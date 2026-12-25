@@ -45,11 +45,13 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
   const hasStockAccess = useMainStore(s => selectHasBundle(s, 'stock'));
 
   const canSeeSources = ownsThisShop || hasStockAccess || sourcesAccess.includes(effectiveRole);
+  // The same people the Manage list and the old Hosts address let in.
+  const canSeeHosts = ownsThisShop || effectiveRole === 'owner' || effectiveRole === 'admin';
 
   const tabs: { id: PeopleTab; label: string; visible: boolean }[] = [
     { id: 'customers', label: 'Customers', visible: true },
     { id: 'sources',   label: 'Suppliers', visible: canSeeSources },
-    { id: 'hosts',     label: 'Hosts',  visible: ownsThisShop },
+    { id: 'hosts',     label: 'Hosts',  visible: canSeeHosts },
   ];
 
   const visibleTabs = tabs.filter(t => t.visible);

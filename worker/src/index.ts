@@ -11835,6 +11835,21 @@ const handleListAccountCustomerTags: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
+  // ?on=everyone counts both places a tag is kept, over every contact a rename
+  // reaches (archived ones too), so tidying says the true number of people.
+  if (new URL(request.url).searchParams.get('on') === 'everyone') {
+    const [people, added] = await Promise.all([
+      env.DB.prepare('SELECT id, tags FROM customers WHERE account_id = ?').bind(accountId).all<{ id: string; tags: string }>(),
+      env.DB.prepare('SELECT customer_id, tag FROM customer_tags WHERE account_id = ?').bind(accountId).all<{ customer_id: string; tag: string }>(),
+    ]);
+    const carriers = new Map<string, Set<string>>();
+    const carry = (tag: string, id: string) => carriers.set(tag, (carriers.get(tag) ?? new Set()).add(id));
+    for (const person of people.results ?? []) for (const tag of customerTagList(person.tags)) carry(tag.trim().toLowerCase(), person.id);
+    for (const row of added.results ?? []) carry(row.tag, row.customer_id);
+    return json([...carriers].map(([tag, ids]) => ({ tag, count: ids.size }))
+      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag)));
+  }
+
   const { results } = await env.DB.prepare(
     `SELECT tag, COUNT(*) as count
      FROM customer_tags
@@ -11871,9 +11886,10 @@ const handleRenameOrDeleteCustomerTag: Handler = async (request, env, params) =>
   // is what makes someone a supplier: it is never written or cleared here.
   const onPerson: D1PreparedStatement[] = [];
   if (from !== 'vendor' && to !== 'vendor') {
+    // Matched in code: SQLite's lower() leaves "É" as it is, and JSON escapes quotes.
     const { results } = await env.DB.prepare(
-      `SELECT id, tags FROM customers WHERE account_id = ? AND instr(lower(tags), ?) > 0`
-    ).bind(accountId, from).all<{ id: string; tags: string }>();
+      `SELECT id, tags FROM customers WHERE account_id = ? AND tags NOT IN ('', '[]')`
+    ).bind(accountId).all<{ id: string; tags: string }>();
     for (const person of results ?? []) {
       const next = renameInTagList(person.tags, from, to);
       if (!next) continue;
