@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { databaseFromTemplate, templateKey } from './databaseTemplate';
 
 /**
  * Build a scratch database the way the LIVE one was built.
@@ -78,7 +79,7 @@ export function splitStatements(sql: string): string[] {
 export interface MigratedDatabase {
   db: DatabaseSync;
   /** Statements skipped because the 0000 dump already carried the column. */
-  skipped: string[];
+  readonly skipped: string[];
   /** Files applied, in the order wrangler would apply them. */
   applied: string[];
 }
@@ -90,30 +91,53 @@ export interface MigratedDatabase {
 export function seedFromMigrations(
   { through = '9999', dir = MIGRATIONS_DIR }: { through?: string; dir?: string } = {},
 ): MigratedDatabase {
-  const db = new DatabaseSync(':memory:');
+  const files = ledger(dir, through);
+  const key = templateKey('migrations', ...files.flatMap(file => [file.name, file.sql]));
+  const db = databaseFromTemplate(key, fresh => { replay(fresh, files); });
+  // A copied database opens with foreign keys on, whatever its template had.
+  db.exec('PRAGMA foreign_keys = OFF');
+  return {
+    db,
+    applied: files.map(file => file.name),
+    // Asked for by one test, so replayed when asked rather than kept with every copy.
+    get skipped() {
+      const scratch = new DatabaseSync(':memory:');
+      try { return replay(scratch, files); } finally { scratch.close(); }
+    },
+  };
+}
+
+interface MigrationFile { name: string; sql: string }
+
+/** The live ledger is read once per test file; a test's own folder every time, since it may change. */
+let liveLedger: MigrationFile[] | undefined;
+function ledger(dir: string, through: string): MigrationFile[] {
+  const read = () => migrationFiles(dir).map(name => ({ name, sql: readFileSync(join(dir, name), 'utf8') }));
+  const files = dir === MIGRATIONS_DIR ? (liveLedger ??= read()) : read();
+  return files.filter(file => file.name.slice(0, 4) <= through);
+}
+
+/** Runs the ledger into `db` and returns the statements it skipped. */
+function replay(db: DatabaseSync, files: MigrationFile[]): string[] {
   // OFF for the seed only. The 0000 dump lists tables alphabetically, so a
   // foreign key can name a table that does not exist yet.
   db.exec('PRAGMA foreign_keys = OFF');
   const skipped: string[] = [];
-  const applied: string[] = [];
-  for (const file of migrationFiles(dir)) {
-    if (file.slice(0, 4) > through) continue;
-    applied.push(file);
-    const sql = readFileSync(join(dir, file), 'utf8');
+  for (const { name, sql } of files) {
     for (const statement of splitStatements(sql)) {
       try {
         db.exec(statement);
       } catch (error) {
         const message = String((error as Error).message ?? error);
         if (/duplicate column name|already exists/i.test(message)) {
-          skipped.push(`${file}: ${message}`);
+          skipped.push(`${name}: ${message}`);
           continue;
         }
-        throw new Error(`${file}: ${message}\n--- statement ---\n${statement.slice(0, 400)}`);
+        throw new Error(`${name}: ${message}\n--- statement ---\n${statement.slice(0, 400)}`);
       }
     }
   }
-  return { db, skipped, applied };
+  return skipped;
 }
 
 export interface ColumnInfo { name: string; type: string; notnull: number; dflt_value: string | null; pk: number }
