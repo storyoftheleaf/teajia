@@ -158,8 +158,6 @@ import {
   type CurateImportContext,
   type CurateFinalizeMovement,
 } from './curateImports';
-// A leaf module shared with index.ts, so no cycle. convert_order_request needs
-// the same tea-versus-teaware rule the REST convert applies to its lines.
 import { normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
 import { reviewedDescription } from './wisdomWordingReview';
 import { mergeProductTasting, readStoredTasting, tastingHasTerms, tastingTermLabel } from './curateImportTasting';
@@ -5383,7 +5381,7 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
 
   const order = await priceOrderRequest(env, auth.accountId, inquiry.items);
   if ('error' in order) {
-    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error.replace(/\.?$/, '.')} Nothing was created.` };
   }
   const { lines } = order;
 
@@ -5459,7 +5457,7 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
 
   const order = await priceOrderRequest(env, m.accountId, inquiry.items);
   if ('error' in order) {
-    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error.replace(/\.?$/, '.')} Nothing was created.` };
   }
   const { lines } = order;
 
@@ -7300,7 +7298,7 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'convert_order_request',
     scope: 'sales:write',
-    description: 'Turn an order request into a real Draft order, pricing what the shop still carries from the catalogue and leaving anything it does not as a named line at no price. Two-step preview/confirm: the first call reads the lines back and returns a confirmation_token, the second call with confirm: <token> creates the draft. Refuses a request that is already an order, and says which order it became. Nothing is sent to the customer.',
+    description: 'Turn an order request into a real Draft order, pricing what the shop still carries from the catalogue and leaving anything it does not as a named line at no price. Two-step preview/confirm: the first call reads the lines back and returns a confirmation_token, the second call with confirm: <token> creates the draft. Refuses a request that is already an order, and says which order it became, and refuses, saying why, when a line for something the shop still carries cannot be priced. Nothing is sent to the customer.',
     inputSchema: {
       type: 'object',
       properties: {
