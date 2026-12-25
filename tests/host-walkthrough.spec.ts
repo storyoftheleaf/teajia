@@ -345,7 +345,9 @@ async function guestPage(context: BrowserContext, answer: () => object, signal: 
   await context.route(url => !url.pathname.startsWith('/api/') && url.hostname === 'localhost', async (route: Route) => {
     const key = route.request().url();
     if (signal.on) {
-      const response = await route.fetch();
+      // Leaving a page cuts its open connections, and the dev server can drop
+      // the next one with them. Only that dropped connection is asked again.
+      const response = await route.fetch({ maxRetries: 2 });
       const body = await response.body();
       shell.set(key, { status: response.status(), headers: response.headers(), body });
       return route.fulfill({ response, body });
@@ -427,6 +429,9 @@ test('a long direction and a long place name fit the active card on a narrow pho
     await noSideScroll(page);
   }
 });
+
+// Files still on their way when a test ends belong to nobody.
+test.afterEach(async ({ context }) => { await context.unrouteAll({ behavior: 'ignoreErrors' }); });
 
 test('a confirmed guest steps through the way, and it still opens without signal until the session ends', async ({ page, context }) => {
   test.setTimeout(60_000);

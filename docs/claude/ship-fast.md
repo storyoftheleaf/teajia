@@ -61,7 +61,7 @@ What a PR runs, all side by side (2026-12-25):
 | `e2e-changed-select` | lists the browser specs the PR changed | 1 |
 | `e2e-changed-shard` | only when that list is not empty | 1 to 4 |
 
-Every browser spec runs on main in `browser-suite.yml`, four shards, at most
+Every browser spec runs on main in `browser-suite.yml`, six shards, at most
 once every two hours.
 
 The account runs about twenty jobs at once. Past that, jobs wait for a

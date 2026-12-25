@@ -1,3 +1,7 @@
+## 2026-12-25: A quick second tap in Manage is no longer ignored
+
+Tapping two things in quick succession on a busy phone (All, then Waiting in the Library; closing Samples, then To taste) could ignore the second tap or bring back the panel just closed. `useStepParam` worked from the address as last drawn, and the router draws it a moment after writing it. It now reads the address as it is. Found through three browser tests that passed only on a second try. The full browser suite also runs in six parts instead of four, clear of its time limit. Checks: `tests/compass-library.spec.ts`, `tests/compass-samples-parity.spec.ts`.
+
 ## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
 
 Adrian: "Yes, let's do this." When a buyer taps It arrived, their parcel shows in Since yesterday on the shop's Your Table. When someone keeps a tea, its owner sees which tea, never who, because the page of kept teas says "Only you can see these". Both were already saved; nothing new is stored.
