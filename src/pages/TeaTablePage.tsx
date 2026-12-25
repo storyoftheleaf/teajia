@@ -26,7 +26,7 @@ import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/siteMeta';
 import { useContributors } from '../hooks/useContributor';
 import { SitPiece, TastingPiece, quietLink } from '../components/teaTable/TablePieces';
-import { WhatThereIs } from '../components/teaTable/WhatThereIs';
+import { WhatThereIs, useWhatThereIsLoading } from '../components/teaTable/WhatThereIs';
 import { TeaTablePieceOutline } from '../components/shared/sectionOutlines';
 import { TEA_TABLE_FRONT } from '../lib/teaTable';
 
@@ -197,6 +197,9 @@ export default function TeaTablePage() {
   // While the table is quiet, the rooms and the people fill it: on its front,
   // and on any view of it that holds nothing, which says so by showing them.
   const quiet = !!data && !asideOpen && (pieces === 0 || (!before && show === 'all' && pieces < QUIET_BELOW));
+  // Held until all of it is here, so nothing lands above what a reader has started on.
+  const fillerLoading = useWhatThereIsLoading(quiet);
+  const opening = page.isPending || fillerLoading;
 
   // Open on the site, not yet on the worker: the address is what it was before
   // the Tea Table, the site's not-found page (A10-3).
@@ -221,7 +224,6 @@ export default function TeaTablePage() {
           ))}
         </div>}
 
-        {page.isPending && <div role="status" aria-label="Opening the table"><TeaTablePieceOutline /></div>}
         {view.state === 'failed' && <LoadFailed className="mt-8" sentence="Could not open the Tea Table." onRetry={view.retry} />}
         {data && data.held.length > 0 && (
           <section aria-label="Held at the top for now" data-testid="tea-table-held">
@@ -235,7 +237,8 @@ export default function TeaTablePage() {
           </section>
         )}
 
-        {quiet && <WhatThereIs rooms={Infinity} testId="tea-table-quiet" />}
+        {opening && <div role="status" aria-label="Opening the table"><TeaTablePieceOutline /></div>}
+        {quiet && !opening && <WhatThereIs rooms={Infinity} testId="tea-table-quiet" />}
 
         {data && (data.earlier || before) && (
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
@@ -245,7 +248,7 @@ export default function TeaTablePage() {
         )}
         </>}
 
-        {!page.isPending && <TableFoot questions={questions && !asideOpen} onAsk={() => setAsking('1')} />}
+        {!opening && <TableFoot questions={questions && !asideOpen} onAsk={() => setAsking('1')} />}
       </div>
     </TeaSpaceRoot>
   );
