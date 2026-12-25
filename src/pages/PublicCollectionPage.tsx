@@ -149,7 +149,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   if (status === 'error' || !data) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-6">
-        <LoadFailed sentence="Could not open this collection just now." onRetry={() => setAttempt(n => n + 1)} />
+        <LoadFailed centred sentence="Could not open this collection just now." onRetry={() => setAttempt(n => n + 1)} />
       </div>
     );
   }

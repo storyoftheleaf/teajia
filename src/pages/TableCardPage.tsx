@@ -125,7 +125,7 @@ const TableCardPage: React.FC = () => {
   if (!data && isError && couldNotLoad(error)) {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
-        <LoadFailed sentence="Could not open the table card just now." onRetry={() => void refetch()} />
+        <LoadFailed centred sentence="Could not open the table card just now." onRetry={() => void refetch()} />
       </div>
     );
   }

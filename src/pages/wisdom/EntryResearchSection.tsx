@@ -69,7 +69,7 @@ export const EntryResearchSection: React.FC<EntryResearchSectionProps> = ({
       {profile && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="Potential profile" />
-          <div className={`${AXIS_INDENT} flex max-w-[66ch] flex-wrap gap-x-8 gap-y-4`}>
+          <div className={`${AXIS_INDENT} flex max-w-[60ch] flex-wrap gap-x-8 gap-y-4`}>
             {TASTING_CATEGORY_ORDER.map(category => {
               const terms = profile.tasting[category];
               if (!terms?.length) return null;

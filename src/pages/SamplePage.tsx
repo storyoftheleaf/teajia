@@ -246,7 +246,7 @@ const SamplePage: React.FC = () => {
   if (failed && !sample) {
     return (
       <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
-        <LoadFailed className="justify-center py-20" sentence="Could not open this sample just now." onRetry={() => setAttempt(n => n + 1)} />
+        <LoadFailed centred className="py-20" sentence="Could not open this sample just now." onRetry={() => setAttempt(n => n + 1)} />
       </div>
     );
   }

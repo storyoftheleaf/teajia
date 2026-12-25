@@ -135,7 +135,7 @@ export default function SessionPage() {
     return (
       <div className="min-h-dvh bg-tea-bg flex flex-col items-center justify-center px-6 text-center">
         {isError && passing
-          ? <LoadFailed className="mb-3 justify-center" sentence="Could not open this session just now." onRetry={() => void refetch()} />
+          ? <LoadFailed centred className="mb-3" sentence="Could not open this session just now." onRetry={() => void refetch()} />
           : status === 401
             ? <Link to={authPagePath('signin', `/session/${id}`)} className="btn-primary mb-3">Sign in to open this session</Link>
             : <p className="text-tea-text mb-3">{status === 403 ? 'This session is open to the people at its table.' : 'Session not found'}</p>}
