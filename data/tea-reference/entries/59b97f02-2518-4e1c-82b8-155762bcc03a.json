@@ -26,7 +26,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2001: the branch of pu’er that skips the fermenting pile and changes over years. [It begins](sheng:making) as leaf from Yunnan’s large-leaf tea trees, picked, withered and fried in a wok to stop the leaf’s change. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is dried in the sun rather than with hot air, the activity that survives is what lets the tea keep changing for years. The rough tea that comes out of this, maocha, is then [pressed](sheng:pressing). Pressing began so the tea could travel packed onto animals on the old trade routes, and it still decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster."
+        "text": "This is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2001: the branch of pu’er that skips the fermenting pile and changes over years. [It begins](sheng:making) as leaf from Yunnan’s large-leaf tea trees, picked, withered and fried in a wok to stop the leaf’s change. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is dried in the sun rather than with hot air, the activity that survives is part of what lets the tea keep changing for years. The rough tea that comes out of this, maocha, is then [pressed](sheng:pressing). Pressing began so the tea could travel packed onto animals on the old trade routes, and it still decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster."
       },
       {
         "layer": "age",
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -66,7 +66,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing-tcm",

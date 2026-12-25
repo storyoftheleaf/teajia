@@ -3,8 +3,9 @@
   "name": "West Lake, Hangzhou",
   "country": "China",
   "province": "Zhejiang",
-  "altitude": "100-300m",
-  "climate": "Lake microclimate with morning mist, perfect for Long Jing cultivation",
+  "altitude": null,
+  "climate": null,
+  "description": "Low hills and valleys beside West Lake in Hangzhou, Zhejiang, the protected home ground of West Lake Longjing.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

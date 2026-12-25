@@ -9,6 +9,15 @@
     "nativeName": "安化黑茶"
   },
   {
+    "id": "bi-luo-chun",
+    "parent": "green",
+    "word": "Bi Luo Chun",
+    "names": [
+      "Bi Luo Chun"
+    ],
+    "nativeName": "碧螺春"
+  },
+  {
     "id": "dancong",
     "parent": "oolong",
     "word": "Dancong",
@@ -32,6 +41,15 @@
     "nativeName": "滇红"
   },
   {
+    "id": "dong-ding",
+    "parent": "oolong",
+    "word": "Dong Ding",
+    "names": [
+      "Dong Ding"
+    ],
+    "nativeName": "冻顶"
+  },
+  {
     "id": "fujian-white",
     "parent": "white",
     "word": "Fujian white",
@@ -49,6 +67,26 @@
       "gaba"
     ],
     "nativeName": "佳葉龍茶"
+  },
+  {
+    "id": "jin-jun-mei",
+    "parent": "red",
+    "word": "Jin Jun Mei",
+    "names": [
+      "Jin Jun Mei"
+    ],
+    "nativeName": "金骏眉"
+  },
+  {
+    "id": "keemun",
+    "parent": "red",
+    "word": "Keemun",
+    "names": [
+      "Keemun",
+      "Qimen red tea",
+      "keemun"
+    ],
+    "nativeName": "祁门红茶"
   },
   {
     "id": "lapsang",
@@ -80,6 +118,17 @@
     "nativeName": "六堡茶"
   },
   {
+    "id": "longjing",
+    "parent": "green",
+    "word": "Longjing",
+    "names": [
+      "Longjing",
+      "Dragon Well",
+      "longjing"
+    ],
+    "nativeName": "龙井"
+  },
+  {
     "id": "oriental-beauty",
     "parent": "oolong",
     "word": "Oriental Beauty",
@@ -87,6 +136,16 @@
       "Oriental Beauty"
     ],
     "nativeName": "东方美人"
+  },
+  {
+    "id": "ruicaokui",
+    "parent": "green",
+    "word": "Ruicaokui",
+    "names": [
+      "Ruicaokui",
+      "ruicaokui"
+    ],
+    "nativeName": "瑞草魁"
   },
   {
     "id": "shai-hong",
@@ -158,6 +217,15 @@
       "tieguanyin"
     ],
     "nativeName": "铁观音"
+  },
+  {
+    "id": "wenshan-baozhong",
+    "parent": "oolong",
+    "word": "Wenshan Baozhong",
+    "names": [
+      "Wenshan Baozhong"
+    ],
+    "nativeName": "文山包种"
   },
   {
     "id": "yancha",

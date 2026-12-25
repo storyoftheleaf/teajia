@@ -29,7 +29,7 @@
       },
       {
         "layer": "type",
-        "text": "The leaf was made in the raw way. Large-leaf tea is picked, withered and fried in a wok, then rolled and dried in the sun, giving [maocha](sheng:making). It is never hot-air dried, so some of the leaf's own activity survives, and that is why the tea keeps [changing through storage](sheng:aging), year after year. This lot was [left loose](sheng:processing) rather than pressed."
+        "text": "The leaf was made in the raw way. Large-leaf tea is picked, withered and fried in a wok, then rolled and dried in the sun, giving [maocha](sheng:making). It is never hot-air dried, so some of the leaf's own activity survives, and that is part of why the tea keeps [changing through storage](sheng:aging), year after year. This lot was [left loose](sheng:processing) rather than pressed."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:aging",

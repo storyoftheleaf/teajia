@@ -5,503 +5,965 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "zhong-cha-pai:era",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "era",
-    "label": "Ask when it was made",
-    "axis": "grade",
+    "claimId": "white:brewing",
+    "pageId": "white",
+    "sectionKey": "brewing",
+    "label": "Brewing white tea",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶",
-        "pinyin": "zhōngchá",
-        "gloss": "China Tea; short name of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-        "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:reading-the-label",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "reading-the-label",
-    "label": "Look past the wrapper",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèifēi",
-        "gloss": "inner ticket pressed into a cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nèipiào",
-        "gloss": "insert paper inside the wrapper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-        "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:ripe-cakes",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "ripe-cakes",
-    "label": "Ripe tea under the mark",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea; the trade name for shou pu'er"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-    "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:definition",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "definition",
-    "label": "What Zhuangyuan Hong is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuang yuan hong",
-        "gloss": "top scholar red"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi named bush, its name and its namesakes",
-    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi named bush, its name and its namesakes",
-        "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places list it as a Wuyi named bush; examination title and namesakes opened",
-        "evidenceIds": [
-          "EVIDENCE-D41F75398A7C099704C06ACE",
-          "EVIDENCE-716E0F238F460D971C65BE27",
-          "EVIDENCE-729FF756B9377C45C5899278"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:name-why",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "name-why",
-    "label": "Why one bush can have a name of its own",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuyi named bushes arise",
-    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Wuyi named bushes arise",
-        "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; count corrected to more than 830",
-        "evidenceIds": [
-          "EVIDENCE-2E9DB9BE4906CCCACB7087F0",
-          "EVIDENCE-38C4AA34BA8766258946DD91"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhudong:in-oriental-beauty",
-    "pageId": "zhudong",
-    "sectionKey": "in-oriental-beauty",
-    "label": "Zhudong and Oriental Beauty",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
+      "type": "White"
     },
     "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is sometimes named among the Hsinchu townships that grow Oriental Beauty, the honeyed, insect-bitten oolong of the county. Most places that write about the tea name Beipu and Emei as its heart, and some add Hengshan. Zhudong appears in only a few lists, and what makes its tea different from its neighbours is not established. A label reading Zhudong is a rare find rather than a known style.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zhudong:where-it-is",
-    "pageId": "zhudong",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhudong is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "竹東",
-        "pinyin": "Zhúdōng",
-        "gloss": "Bamboo East; a township in Hsinchu County"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhudong is a township in central Hsinchu County, in northwestern Taiwan, east of Hsinchu city. It sits where the plain begins to rise into the hills. It is a town more than a tea village, and tea is only one of the things grown in the hills around it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "zi-juan:colour-why",
-    "pageId": "zi-juan",
-    "sectionKey": "colour-why",
-    "label": "Why it is purple",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetics and chemistry of the purple colour",
-    "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016"
-    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Genetics and chemistry of the purple colour",
-        "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; gene, tags, temperature test, pigments and fading all matched",
-        "evidenceIds": [
-          "EVIDENCE-8458F0BC86EBB103E32F3C94",
-          "EVIDENCE-9058979FA088B19C408DE1B2",
-          "EVIDENCE-B86CB808999AEAB66F0C506A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:definition",
-    "pageId": "zi-juan",
-    "sectionKey": "definition",
-    "label": "What Zi Juan is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The more delicate the leaf, the cooler the water. Silver Needle and young White Peony take water well below the boil, roughly 75 to 95°C; Shou Mei and aged white tea take water near or at the boil. In a gaiwan or small pot, about 3 to 7 grams to 100 to 150 ml, with short steeps that lengthen each round. White tea is light and bulky, so weigh it rather than measure by the spoon.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      },
       {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, type and registration",
-    "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Name, type and registration",
-        "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study says first registered purple cultivar; the 2005 protection date had only two places and is out",
-        "evidenceIds": [
-          "EVIDENCE-D16CA7CAC3C0FA46564E70D4",
-          "EVIDENCE-EE004A29A2FCBEE77A5EF0EA"
-        ]
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:made-into",
-    "pageId": "zi-juan",
-    "sectionKey": "made-into",
-    "label": "In the leaf and the cup",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "云抗",
-        "pinyin": "Yunkang",
-        "gloss": "a green-leaved Yunnan cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Uses, look and measured difference",
-    "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Uses, look and measured difference",
-        "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and article opened; red tea claim not carried by any source and removed",
-        "evidenceIds": [
-          "EVIDENCE-77977495628599724142336D",
-          "EVIDENCE-5CBFD40578251F2167912749",
-          "EVIDENCE-66AEB0A60F2E41B606B8F0B7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:notice",
-    "pageId": "zi-juan",
-    "sectionKey": "notice",
+    "claimId": "white:common-impressions",
+    "pageId": "white",
+    "sectionKey": "common-impressions",
     "label": "What people often notice",
-    "axis": "plant",
+    "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "type": "White"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Commonly repeated impressions of Zi Juan teas",
-    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Commonly repeated impressions of Zi Juan teas",
-        "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree on leaf, liquor and bitterness",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:origin",
-    "pageId": "zi-juan",
-    "sectionKey": "origin",
-    "label": "One plant among 600,000",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "white:definition",
+    "pageId": "white",
+    "sectionKey": "definition",
+    "label": "What white tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "type": "White"
     },
     "terms": [
       {
-        "original": "南糯山",
-        "pinyin": "Nannuo shan",
-        "gloss": "Nannuo Mountain"
+        "original": "白茶",
+        "pinyin": "bái chá",
+        "gloss": "white tea"
       }
     ],
     "rev": 1,
-    "scope": "Discovery and selection",
-    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Discovery and selection",
-        "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both articles and the genetic study read; 1954 sighting had one place and is out",
-        "evidenceIds": [
-          "EVIDENCE-359BA1E49E2E4DC9A9BC47FD",
-          "EVIDENCE-25662A9E8021A3D8EA165A12",
-          "EVIDENCE-89960B110F6A75F426F39925"
-        ]
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "zi-juan:relatives",
-    "pageId": "zi-juan",
-    "sectionKey": "relatives",
-    "label": "Not every purple tea",
-    "axis": "plant",
+    "claimId": "white:fuding-and-zhenghe",
+    "pageId": "white",
+    "sectionKey": "fuding-and-zhenghe",
+    "label": "Fuding and Zhenghe",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "zi-juan"
+      "type": "White"
     },
     "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      },
       {
         "original": "福鼎大白",
-        "pinyin": "Fuding Da Bai",
-        "gloss": "a green-leaved Fujian plant"
+        "pinyin": "fúdǐng dàbái",
+        "gloss": "Fuding Da Bai"
+      },
+      {
+        "original": "政和大白",
+        "pinyin": "zhènghé dàbái",
+        "gloss": "Zhenghe Da Bai"
       }
     ],
-    "rev": 1,
-    "scope": "Zi Juan against purple bud and wild purple",
-    "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
     "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "zijuan-f1-2022"
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zi Juan against purple bud and wild purple",
-        "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; range of seedling colours matched",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, with large, plump, downy buds, and Zhenghe Da Bai, a taller bush with smaller buds. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": [
-          "EVIDENCE-4B733F1DF3E13F9B1E78DDD1",
-          "EVIDENCE-9F6F7F400B29393B8AAD407A",
-          "EVIDENCE-EBEF0F2BF1731C73B79B6667"
+          "EVIDENCE-6EFDE3061665F82C129E0B05",
+          "EVIDENCE-CEF500EE4B3A810A0F1EB661"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:grades",
+    "pageId": "white",
+    "sectionKey": "grades",
+    "label": "The kinds of white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "白毫银针",
+        "pinyin": "báiháo yínzhēn",
+        "gloss": "Silver Needle"
+      },
+      {
+        "original": "白牡丹",
+        "pinyin": "bái mǔdān",
+        "gloss": "White Peony"
+      },
+      {
+        "original": "贡眉",
+        "pinyin": "gòng méi",
+        "gloss": "Gong Mei"
+      },
+      {
+        "original": "寿眉",
+        "pinyin": "shòu méi",
+        "gloss": "Shou Mei"
+      }
+    ],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:history",
+    "pageId": "white",
+    "sectionKey": "history",
+    "label": "How white tea began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:making",
+    "pageId": "white",
+    "sectionKey": "making",
+    "label": "How white tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:notice-aged",
+    "pageId": "white",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:pressing",
+    "pageId": "white",
+    "sectionKey": "pressing",
+    "label": "Pressed white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wild:definition",
+    "pageId": "wild",
+    "sectionKey": "definition",
+    "label": "What wild means on a tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wild"
+    },
+    "terms": [
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      },
+      {
+        "original": "荒野",
+        "pinyin": "huāngyě",
+        "gloss": "wild-grown; a planted garden left untended"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wild",
+    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wild",
+        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is backed by the research: huang ye means planted gardens later abandoned and is not truly wild tea (agreed by 4 of 5 and 3 of 5 sources), true wild tea is rarely sold, and sellers use the two words loosely. The text keeps the grade apart from type and place, adds no family or style, uses no em dashes, and opens on a real fact in plain, direct words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wild:ye-fang",
+    "pageId": "wild",
+    "sectionKey": "ye-fang",
+    "label": "Ye fang on a label",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wild"
+    },
+    "terms": [
+      {
+        "original": "野放",
+        "pinyin": "yěfàng",
+        "gloss": "let go wild; planted trees left untended"
+      },
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ye fang on a wild tea's label",
+    "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ye fang on a wild tea's label",
+        "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+        "approvedAt": "2026-12-11",
+        "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:altitude-why",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "altitude-why",
+    "label": "What height does, and does not do",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "the plant used in the 2022 study"
+      }
+    ],
+    "rev": 1,
+    "scope": "Studies of altitude in Chaozhou Dancong",
+    "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
+    "sourceIds": [
+      "dancong-gardens-2025",
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Studies of altitude in Chaozhou Dancong",
+        "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both papers opened; the 2025 result was misread as low beats high and is corrected; missed quote replaced",
+        "evidenceIds": [
+          "EVIDENCE-B17CAB54CA208BFD47EC720D",
+          "EVIDENCE-5A8BC85C412AAE9EE5F8D527",
+          "EVIDENCE-5CEB1DF09279480137673B6C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:history",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "history",
+    "label": "Refuge and replanting",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "十里香",
+        "pinyin": "shi li xiang",
+        "gloss": "ten li fragrance, a Dancong name"
+      },
+      {
+        "original": "待诏山",
+        "pinyin": "Daizhao shan",
+        "gloss": "Daizhao mountain"
+      },
+      {
+        "original": "吴六奇",
+        "pinyin": "Wu Liuqi",
+        "gloss": "military commander of Raoping"
+      },
+      {
+        "original": "畲族",
+        "pinyin": "She zu",
+        "gloss": "the She people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tradition and the recorded garden",
+    "text": "In the story the mountain tells, Wudong is where the tea survived. She tradition says that a wildfire once killed the tea trees around the home of their ancestors on the highest peak, and that trees were left only on Wudong and on Daizhao. The first planting with a date comes much later. In 1662 the military commander of Raoping, Wu Liuqi, had land cleared halfway up Wudong for a tea garden and planted it with a Dancong called Shi Li Xiang. The tea went to a temple on the mountain and to county officials, and was sold in the markets.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tradition and the recorded garden",
+        "text": "In the story the mountain tells, Wudong is where the tea survived. She tradition says that a wildfire once killed the tea trees around the home of their ancestors on the highest peak, and that trees were left only on Wudong and on Daizhao. The first planting with a date comes much later. In 1662 the military commander of Raoping, Wu Liuqi, had land cleared halfway up Wudong for a tea garden and planted it with a Dancong called Shi Li Xiang. The tea went to a temple on the mountain and to county officials, and was sold in the markets.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; fire told as tradition, 1662 garden matched",
+        "evidenceIds": [
+          "EVIDENCE-EFCA3B5FD710FC0222AD86FE",
+          "EVIDENCE-11E511F528C93EB7BA198C1B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:neighbours",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "neighbours",
+    "label": "Against its neighbours",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大质山",
+        "pinyin": "Dazhi shan",
+        "gloss": "the present name of Daizhao"
+      }
+    ],
+    "rev": 1,
+    "scope": "Comparison with other parts of the range",
+    "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11",
+      "global-tea-hut-2022-06-p18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Comparison with other parts of the range",
+        "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Articles read in full; paddies were on the middle and upper slopes, not the valleys",
+        "evidenceIds": [
+          "EVIDENCE-8F22E84EE4E3B1C1261AF0AF",
+          "EVIDENCE-D6B893D9A74F940061E58C56",
+          "EVIDENCE-2646A92719C307852B8BDFDE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:trees",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "trees",
+    "label": "Old trees and young terraces",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李仔坪",
+        "pinyin": "Lizaiping",
+        "gloss": "village on Wudong"
+      },
+      {
+        "original": "鸭屎香",
+        "pinyin": "ya shi xiang",
+        "gloss": "duck dung aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Garden types and one strain that began here",
+    "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11",
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Garden types and one strain that began here",
+        "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; the one proven strain kept, several dropped",
+        "evidenceIds": [
+          "EVIDENCE-2A43E992948994AC8C3A6B1F",
+          "EVIDENCE-B104B85AF7120A1707014D9F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:weather",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "weather",
+    "label": "Cloud, rain and frost",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坪",
+        "pinyin": "Daping",
+        "gloss": "a village with more sun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Local climate",
+    "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Local climate",
+        "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; April share, temperature step and 1999 freeze all matched",
+        "evidenceIds": [
+          "EVIDENCE-A495E703B508FF6430748E0E",
+          "EVIDENCE-DE34CE51AEF607E3E3BCBE53",
+          "EVIDENCE-69693C21CBB1229B69405A69"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:where-it-is",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "where-it-is",
+    "label": "A peak inside Phoenix Mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乌岽山",
+        "pinyin": "Wudong shan",
+        "gloss": "Wudong mountain"
+      },
+      {
+        "original": "天池",
+        "pinyin": "Tianchi",
+        "gloss": "Heavenly Lake"
+      },
+      {
+        "original": "鸟髻山",
+        "pinyin": "Niaoji shan",
+        "gloss": "Bird Topknot, the highest peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position within the range",
+    "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
+    "sourceIds": [
+      "phoenix-mountain-wiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position within the range",
+        "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Heights and crater lake matched in the opened entry; lake height agrees with a second source",
+        "evidenceIds": [
+          "EVIDENCE-36815970F1E1D906963D0596",
+          "EVIDENCE-12368EC610A8E7ADDB849544"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:common-impressions",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
+    "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
+        "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:land-and-climate",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "land-and-climate",
+    "label": "A wet, forested mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and forest of the range in general; not any one garden or county",
+    "text": "The range has a monsoon climate: a warm, rainy summer and a drier, misty winter, with large swings between day and night. Climate changes a lot from the valley floors to the high ridges, so the tea on one part of the range can differ from another. Much of it is still forest, and part is a national nature reserve. Old tea trees sit in that forest and in small gardens near villages.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and forest of the range in general; not any one garden or county",
+        "text": "The range has a monsoon climate: a warm, rainy summer and a drier, misty winter, with large swings between day and night. Climate changes a lot from the valley floors to the high ridges, so the tea on one part of the range can differ from another. Much of it is still forest, and part is a national nature reserve. Old tea trees sit in that forest and in small gardens near villages.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:name",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "name",
+    "label": "What the name means",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "无量",
+        "pinyin": "wúliàng",
+        "gloss": "without measure"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
+    "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
+        "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:on-a-label",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "on-a-label",
+    "label": "Wuliang on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
+    "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
+        "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:trees",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "trees",
+    "label": "Old trees, wild and planted",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶树",
+        "pinyin": "gǔ chá shù",
+        "gloss": "old tea trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "That the range is known for old wild and planted trees, mainly around Jingdong and Zhenyuan; no tree counts or variety stated",
+    "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "That the range is known for old wild and planted trees, mainly around Jingdong and Zhenyuan; no tree counts or variety stated",
+        "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:where",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "where",
+    "label": "Where Wuliang Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "无量山",
+        "pinyin": "wúliàng shān",
+        "gloss": "Wuliang Mountain, literally 'without measure'"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
+    "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
+        "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuyi-cai-cha:definition",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "definition",
+    "label": "The old seed-grown bushes of Wuyi",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and kind of plant",
+    "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "lapsang-longan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and kind of plant",
+        "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2026 study opened; landrace quoted",
+        "evidenceIds": [
+          "EVIDENCE-45D02A85C12D6B0829DB15D5",
+          "EVIDENCE-87454F8C188188B2D57B0ACE"
         ]
       }
     ],

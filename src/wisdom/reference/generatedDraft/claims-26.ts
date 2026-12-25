@@ -5,937 +5,959 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "purple-bud:relatives",
-    "pageId": "purple-bud",
-    "sectionKey": "relatives",
-    "label": "Three purples",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "menghai-county:peoples",
+    "pageId": "menghai-county",
+    "sectionKey": "peoples",
+    "label": "Who tends the mountains",
+    "axis": "place",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "purple-bud"
+      "origin_includes": [
+        "menghai"
+      ]
     },
     "terms": [
       {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Bulang people"
       },
       {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      }
-    ],
-    "rev": 1,
-    "scope": "Purple bud against Zi Juan and wild purple",
-    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Purple bud against Zi Juan and wild purple",
-        "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three kinds, Dehong variety and 1985 tree opened",
-        "evidenceIds": [
-          "EVIDENCE-ED0D984AD5911EDC6EF07FBA",
-          "EVIDENCE-043F0ACC29844DFF2A562A8A",
-          "EVIDENCE-3189A43612190A5F04F77ABD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:aroma-why",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "aroma-why",
-    "label": "What makes the Keemun scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "祁门香",
-        "pinyin": "Qimen xiang",
-        "gloss": "Qimen aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "key aroma compounds in Keemun made from Qimen leaf",
-    "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
-    "sourceIds": [
-      "keemun-drying-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "key aroma compounds in Keemun made from Qimen leaf",
-        "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Rebuilt on an open study that used this bush; old version quoted a study nobody could open",
-        "evidenceIds": [
-          "EVIDENCE-53F5E39F4959842D8944979B",
-          "EVIDENCE-5CD750EDE1441CCF20FE4616",
-          "EVIDENCE-CEAA35BDF60EC5DF10AABB47",
-          "EVIDENCE-F04538DEF9AAA92714D7E7BD",
-          "EVIDENCE-AD29E0292A40A5A7D3C5ABD3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:definition",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "definition",
-    "label": "What the Qimen bush is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "祁门种",
-        "pinyin": "Qimen zhong",
-        "gloss": "Qimen variety"
+        "original": "拉祜族",
+        "pinyin": "Lāhùzú",
+        "gloss": "Lahu people"
       },
       {
-        "original": "槠叶种",
-        "pinyin": "zhu ye zhong",
-        "gloss": "zhu-leaf variety"
+        "original": "哈尼族",
+        "pinyin": "Hānízú",
+        "gloss": "Hani people"
       }
     ],
     "rev": 1,
-    "scope": "name and kind of plant",
-    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+    "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+    "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "name and kind of plant",
-        "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine, DNA study of local landraces and two Chinese references agree; unopenable study dropped",
+        "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+        "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "qi-men-zhong:notice",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "menghai-county:ripe-origins",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins",
+    "label": "Where ripe pu’er began",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
     "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year it was first made, 7 for the main leaf grade in the blend, 2 for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific is in the research note's agreed list: ripe pu'er by wet piling in the early 1970s, Menghai Tea Factory among the first to make it, 7572 as the ripe cake others are compared with, and the 75/7/2 reading. It keeps the hedged forms the note asks for ('the year the recipe began', 'main leaf grade'), follows rules 1 to 3 and matches Adrian's own worked example.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ripe-origins-history",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins-history",
+    "label": "A factory before a name",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {},
     "terms": [],
     "rev": 1,
-    "scope": "red tea from Qimen leaf, not one lot",
-    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
+    "scope": "A factory before a name",
+    "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
     "sourceIds": [
-      "global-tea-hut-2017-06-p3"
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "wodui-menghai-enwiki"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "red tea from Qimen leaf, not one lot",
-        "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; agrees with the live Qimen page",
+        "scope": "A factory before a name",
+        "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Chinese Wikipedia None, Chinese Wikipedia None, English Wikipedia None).",
         "evidenceIds": [
-          "EVIDENCE-14F190F02B8CFD508191661F",
-          "EVIDENCE-ECCA5518CD1AEA9C91B3C880"
+          "EVIDENCE-82D63DD77B6FB343677C886E"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "qi-men-zhong:origin-history",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "origin-history",
-    "label": "Older than the red tea",
-    "axis": "plant",
+    "claimId": "menghai-county:scope",
+    "pageId": "menghai-county",
+    "sectionKey": "scope",
+    "label": "Western Xishuangbanna",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County anchors much of western Xishuangbanna’s Pu’er landscape. Names such as Nannuo, Bulang, Mengsong, Hekai, Pasha, and Bada describe distinct mountain areas within the county rather than interchangeable synonyms for Menghai.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:why-people-value-it",
+    "pageId": "menghai-county",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Menghai",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "qi-men-zhong"
+      "origin_includes": [
+        "menghai"
+      ]
     },
     "terms": [
       {
-        "original": "安茶",
-        "pinyin": "An cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
+        "original": "勐海",
+        "pinyin": "Měnghǎi",
+        "gloss": "Menghai"
       }
     ],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in warm, wet hills, and many of the trees are centuries old. That old-tree leaf is what tea people mean by Menghai’s mountain character: a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan, most of all on Bulang, while Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific in the section is in the research note's agreed list: old gardens in and beside forest, a warm wet climate, centuries-old trees, Bulang's bitterness turning quickly sweet (huigan) and Nannuo being softer and more floral. It follows rule 1 by answering why people value Menghai, with history given as the reason the name is known. It has no stray numbers and keeps Bulang and Nannuo apart as places.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:editorial-boundary",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "editorial-boundary",
+    "label": "An itinerary, not an origin",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
     "rev": 1,
-    "scope": "what the bushes made before and after 1875",
-    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
     "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p37"
+      "ctma-menghai-seven-mountains-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "what the bushes made before and after 1875",
-        "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles read in full; 1875 and 1984 are in them; recognition date dropped as unproven",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": [
-          "EVIDENCE-66FB5FB60C3B1C56036B2EBB",
-          "EVIDENCE-84A0551769C30E15AB4678C6",
-          "EVIDENCE-BE6DDE8BA881D99A0FAA9891"
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
         ]
       }
     ],
-    "pageVisibility": "public"
+    "pageVisibility": "draft"
   },
   {
-    "claimId": "qi-men-zhong:parentage",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "parentage",
-    "label": "What the DNA says",
+    "claimId": "menghai-tea-mountain-circuit:reading-the-circuit",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "reading-the-circuit",
+    "label": "Reading the circuit",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-4FD67B451554ADAAE0FEBF68"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:seven-mountain-route",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "seven-mountain-route",
+    "label": "Seven mountain stops",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:definition",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Mengku large leaf is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "qi-men-zhong"
+      "cultivar": "mengku-da-ye-zhong"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "勐库大叶茶",
+        "pinyin": "meng ku da ye cha",
+        "gloss": "Mengku large-leaf tea"
+      },
+      {
+        "original": "双江勐库种",
+        "pinyin": "shuang jiang meng ku zhong",
+        "gloss": "Shuangjiang Mengku kind"
+      }
+    ],
     "rev": 1,
-    "scope": "genetic study of Huangshan landraces",
-    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+    "scope": "What it is and where it comes from.",
+    "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
     "sourceIds": [
-      "huangshan-landraces-2025"
+      "mengku-daye-zhwiki"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "genetic study of Huangshan landraces",
-        "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+        "scope": "What it is and where it comes from.",
+        "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open DNA study read; sample size, result and the authors' own reason match",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
         "evidenceIds": [
-          "EVIDENCE-C48174F5FCEC1822610E6E87",
-          "EVIDENCE-3DA36B697EFBDC75129A15F8",
-          "EVIDENCE-D90BF4C66576F1D3645C224B"
+          "EVIDENCE-519B3E7C3C210B42BB8B8812",
+          "EVIDENCE-0172A7998640B3B468A87FF6"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "qi-men-zhong:plant",
-    "pageId": "qi-men-zhong",
+    "claimId": "mengku-da-ye-zhong:notice",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of raw pu'er from Mengku large leaf.",
+    "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of raw pu'er from Mengku large leaf.",
+        "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions, agreed in the note; Bingdao note matches its live page.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:origin",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "origin",
+    "label": "The Bingdao gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The traditional account of the source gardens.",
+    "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The traditional account of the source gardens.",
+        "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the live Bingdao page; the chief story is told as told.",
+        "evidenceIds": [
+          "EVIDENCE-2F5EBF0113A44FFA89B7FD47"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:plant",
+    "pageId": "mengku-da-ye-zhong",
     "sectionKey": "plant",
-    "label": "The leaf",
+    "label": "The plant",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "qi-men-zhong"
+      "cultivar": "mengku-da-ye-zhong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "leaf form and seed propagation",
-    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
+    "scope": "Habit, leaf, spread and uses.",
+    "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
     "sourceIds": [
-      "global-tea-hut-2017-06-p3"
+      "mengku-daye-zhwiki"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "leaf form and seed propagation",
-        "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
+        "scope": "Habit, leaf, spread and uses.",
+        "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; explains the small-leaf wording on the live Qimen page",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; blistered blade line removed as uncited.",
         "evidenceIds": [
-          "EVIDENCE-B3F9705F2695DFE578CB8A5A",
-          "EVIDENCE-E3DB3058D593F2EAC06558A2"
+          "EVIDENCE-8CD0C4E3808D56790E6B165F"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "qi-men-zhong:relatives",
-    "pageId": "qi-men-zhong",
+    "claimId": "mengku-da-ye-zhong:relatives",
+    "pageId": "mengku-da-ye-zhong",
     "sectionKey": "relatives",
-    "label": "Not the only Keemun bush",
+    "label": "Names around it",
     "axis": "plant",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "qi-men-zhong"
+      "cultivar": "mengku-da-ye-zhong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "other material and names used for Keemun",
-    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "keemun-process-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "other material and names used for Keemun",
-        "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine and study abstract read; the clone name nobody could cite was removed",
-        "evidenceIds": [
-          "EVIDENCE-25BEB57BC94B6B2A84FCA7A2",
-          "EVIDENCE-F4BCD5FF720A7EFBED14373C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:uses",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "uses",
-    "label": "One leaf, three teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An cha",
-        "gloss": "basket-aged dark tea of Luxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from Qimen leaf",
-    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "teas made from Qimen leaf",
-        "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; order of picking and volumes are in it",
-        "evidenceIds": [
-          "EVIDENCE-BE82BA7D54A89BBA87E964BC",
-          "EVIDENCE-910FD2423653ADEC009D1065"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:how-keemun-began",
-    "pageId": "qimen",
-    "sectionKey": "how-keemun-began",
-    "label": "How Keemun began",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡元龙",
-        "pinyin": "Hú Yuánlóng",
-        "gloss": "Hu Yuanlong, usually named as Keemun's founder"
-      },
-      {
-        "original": "余干臣",
-        "pinyin": "Yú Gànchén",
-        "gloss": "Yu Gancheng, tea merchant sometimes given the credit"
-      },
-      {
-        "original": "日顺",
-        "pinyin": "Rìshùn",
-        "gloss": "Rishun, name of the tea factory"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-    "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
+    "scope": "Sister populations, village names and wild trees.",
+    "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Sister populations, village names and wild trees.",
+        "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the Chinese entries and live Bingdao and Da Xue Shan pages.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "qimen:known-for",
-    "pageId": "qimen",
+    "claimId": "mengku-da-ye-zhong:spread-why",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "spread-why",
+    "label": "A trail in the genome",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Population genomics of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
+    "sourceIds": [
+      "lincang-resequencing-frontiers-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Population genomics of Lincang tea.",
+        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; spread from Shuangjiang confirmed in the discussion.",
+        "evidenceIds": [
+          "EVIDENCE-FEDCD8A2FEC118CD0D3BFAD1",
+          "EVIDENCE-FD5C58E53C0975AAA5E53D01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:land",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "land",
+    "label": "Warmth, rain and soil",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Township climate and soil.",
+    "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Township climate and soil.",
+        "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper.",
+        "evidenceIds": [
+          "EVIDENCE-52F8896814850402B051D5E3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:large-leaf",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "large-leaf",
+    "label": "The Mengku large leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐库大叶种",
+        "pinyin": "Měngkù dàyè zhǒng",
+        "gloss": "Mengku large-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The variety, as distinct from the township.",
+    "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The variety, as distinct from the township.",
+        "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry.",
+        "evidenceIds": [
+          "EVIDENCE-2F5EBF0113A44FFA89B7FD47",
+          "EVIDENCE-7CE319DD6BD648FD31BA6336"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:old-gardens-why",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "old-gardens-why",
+    "label": "Why old gardens differ underground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of five Mengku sites, fresh leaf only.",
+    "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One study of five Mengku sites, fresh leaf only.",
+        "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked against the full paper; both excerpts replaced with exact words.",
+        "evidenceIds": [
+          "EVIDENCE-EC5CAD280B4A08821FABBB88",
+          "EVIDENCE-615EAEFD4051431223E4DFF2",
+          "EVIDENCE-968B7A4C9417D72F6C1BFBA4",
+          "EVIDENCE-219862457A4E0C44714DB8E4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:two-halves",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "two-halves",
+    "label": "East half and west half",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东半山",
+        "pinyin": "dōng bànshān",
+        "gloss": "East Half Mountain"
+      },
+      {
+        "original": "西半山",
+        "pinyin": "xī bànshān",
+        "gloss": "West Half Mountain"
+      },
+      {
+        "original": "南勐河",
+        "pinyin": "Nánměng Hé",
+        "gloss": "Nanmeng River"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two sides of the Mengku valley.",
+    "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two sides of the Mengku valley.",
+        "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places agree; Bingdao worded as the old village because its hamlets lie on both sides.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:where",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "where",
+    "label": "Where Mengku is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐库",
+        "pinyin": "Měngkù",
+        "gloss": "Mengku, a township of Shuangjiang County"
+      },
+      {
+        "original": "双江",
+        "pinyin": "Shuāngjiāng",
+        "gloss": "Shuangjiang, the county"
+      }
+    ],
+    "rev": 1,
+    "scope": "The township and what sits inside it.",
+    "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The township and what sits inside it.",
+        "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location checked in the soil study; sub places match live pages.",
+        "evidenceIds": [
+          "EVIDENCE-4DC3597D0B0B8B98801BBF2E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:baotang",
+    "pageId": "mengsong",
+    "sectionKey": "baotang",
+    "label": "Baotang, old and new",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baotang village, Menghai Mengsong",
+    "text": "Baotang is the village most often named for Mengsong's old tea. Around twenty Lahu families live in Old Baotang, high on the southern slope, among well spaced trees in forest that they climb to pick. About a kilometre below is New Baotang, a Han village of traders' descendants who came in the reign of the Guangxu emperor. Old tea covers the ground between the two.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p25"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baotang village, Menghai Mengsong",
+        "text": "Baotang is the village most often named for Mengsong's old tea. Around twenty Lahu families live in Old Baotang, high on the southern slope, among well spaced trees in forest that they climb to pick. About a kilometre below is New Baotang, a Han village of traders' descendants who came in the reign of the Guangxu emperor. Old tea covers the ground between the two.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Families, distance and reign read in the source",
+        "evidenceIds": [
+          "EVIDENCE-0C08D7BB36646EEC9804375F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:height",
+    "pageId": "mengsong",
+    "sectionKey": "height",
+    "label": "Bare rock above, gardens below",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Land use by height on Huazhu Liangzi as one field report describes it",
+    "text": "Height sorts the mountain into bands. The top of the ridge is stony ground where hardly anything grows. Below about 2,100 metres come tea gardens planted in the middle and late 1970s, mostly large leaf raised from seed and set in rows. Lower again the slopes turn green and mixed, and this is where most of the old tea trees stand. Cloud and mist wrap the mountain for much of the year.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Land use by height on Huazhu Liangzi as one field report describes it",
+        "text": "Height sorts the mountain into bands. The top of the ridge is stony ground where hardly anything grows. Below about 2,100 metres come tea gardens planted in the middle and late 1970s, mostly large leaf raised from seed and set in rows. Lower again the slopes turn green and mixed, and this is where most of the old tea trees stand. Cloud and mist wrap the mountain for much of the year.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+        "evidenceIds": [
+          "EVIDENCE-0C6C48364B891D8675CE3028"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:height-why",
+    "pageId": "mengsong",
+    "sectionKey": "height-why",
+    "label": "What height does to the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
+    "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
+        "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Serious error fixed: the study did sample this Mengsong, at Baotang and Banglong",
+        "evidenceIds": [
+          "EVIDENCE-29CF90135B7436F395C51AD2",
+          "EVIDENCE-70F58A0BF5EF956487D47727",
+          "EVIDENCE-3B62FE5113DAA4DA689FE2D4",
+          "EVIDENCE-9A70A676D73EF983FFAF321C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:known-for",
+    "pageId": "mengsong",
     "sectionKey": "known-for",
-    "label": "Why people know Qimen",
+    "label": "Fragrance more than force",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "qimen"
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common character of Mengsong raw tea",
+    "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common character of Mengsong raw tea",
+        "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Character and blending cited; line about cakes cut",
+        "evidenceIds": [
+          "EVIDENCE-44053C77FA154FA2AC61BF8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:people-history",
+    "pageId": "mengsong",
+    "sectionKey": "people-history",
+    "label": "Traders and a wartime factory",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Twentieth century trade in Mengsong",
+    "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Twentieth century trade in Mengsong",
+        "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates and areas read in the source",
+        "evidenceIds": [
+          "EVIDENCE-98A17DB70D7DF5C2349A464A",
+          "EVIDENCE-D26E33728CCA853A1066EFD4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:three-sides",
+    "pageId": "mengsong",
+    "sectionKey": "three-sides",
+    "label": "Three sides of one mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
       ]
     },
     "terms": [
       {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the peak above Mengsong, named for a smooth bamboo"
       },
       {
-        "original": "祁门红茶",
-        "pinyin": "Qímén hóngchá",
-        "gloss": "Keemun, Qimen red tea"
-      },
-      {
-        "original": "祁门香",
-        "pinyin": "Qímén xiāng",
-        "gloss": "Qimen aroma"
+        "original": "保塘",
+        "pinyin": "Baotang",
+        "gloss": "a village on the southern slope"
       }
     ],
     "rev": 1,
-    "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-    "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-        "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:on-a-label",
-    "pageId": "qimen",
-    "sectionKey": "on-a-label",
-    "label": "Keemun on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén hóngchá",
-        "gloss": "Keemun, Qimen red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Keemun and Qimen mean on a tea label, county versus style",
-    "text": "Keemun is a style as well as a place. Tea made by the Keemun method also comes from nearby counties in Anhui, such as Dongzhi, Shitai and Yi County, and from Fuliang in Jiangxi, so Keemun on a label does not by itself mean the leaf grew in Qimen County. The name also sells well, and tea sold as Keemun varies a lot in quality. Qimen, named as the place of origin, is the stronger claim. Black teas from Hubei sold as Hubei Keemun are not Keemun at all.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Keemun and Qimen mean on a tea label, county versus style",
-        "text": "Keemun is a style as well as a place. Tea made by the Keemun method also comes from nearby counties in Anhui, such as Dongzhi, Shitai and Yi County, and from Fuliang in Jiangxi, so Keemun on a label does not by itself mean the leaf grew in Qimen County. The name also sells well, and tea sold as Keemun varies a lot in quality. Qimen, named as the place of origin, is the stronger claim. Black teas from Hubei sold as Hubei Keemun are not Keemun at all.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:where-it-is",
-    "pageId": "qimen",
-    "sectionKey": "where-it-is",
-    "label": "Where Qimen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-    "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-        "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:definition",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "definition",
-    "label": "What Qing Xin Da Mao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "green heart, with a last character meaning hollow, read mou in Taiwanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar",
-    "text": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
+    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
     "sourceIds": [
-      "hu-tea-germplasm-2014"
+      "global-tea-hut-2018-03-p15"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The cultivar",
-        "text": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landrace and north-west planting quoted from the 2014 table",
+        "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+        "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three groups read in the source; the namesake is in the 2026 study's sample list",
         "evidenceIds": [
-          "EVIDENCE-814197EB26A039FEFC8613C7"
+          "EVIDENCE-F5E2C1B6E8FA6F6D9E0115C8"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:leafhopper-why",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "leafhopper-why",
-    "label": "What the making adds to a bitten leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lv ye chan",
-        "gloss": "the small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study on this cultivar during making",
-    "text": "When the tea leafhopper feeds, the leaf defends itself, and the making of the tea carries that further. A 2007 study followed bitten Qing Xin Da Mao leaf through the making of Oriental Beauty. Scented compounds rose along the way, among them linalool oxides, benzyl alcohol and 2-phenylethanol. Many of the genes switched on by the first tossing resembled genes that plants use under stress, and the stress hormone abscisic acid rose too. The authors conclude that the traditional method works by drawing on the plant's own defences to build the aroma of ripe fruit and honey.",
-    "sourceIds": [
-      "cho-2007"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study on this cultivar during making",
-        "text": "When the tea leafhopper feeds, the leaf defends itself, and the making of the tea carries that further. A 2007 study followed bitten Qing Xin Da Mao leaf through the making of Oriental Beauty. Scented compounds rose along the way, among them linalool oxides, benzyl alcohol and 2-phenylethanol. Many of the genes switched on by the first tossing resembled genes that plants use under stress, and the stress hormone abscisic acid rose too. The authors conclude that the traditional method works by drawing on the plant's own defences to build the aroma of ripe fruit and honey.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every finding is in the abstract, which was opened",
-        "evidenceIds": [
-          "EVIDENCE-6CB0E9C874C53481C92E00BD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:made-into",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "made-into",
-    "label": "Oriental Beauty and more",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "dong fang mei ren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong, the same tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Uses quoted from two research tables",
-        "evidenceIds": [
-          "EVIDENCE-A7E24FA80F445EC01042C33D",
-          "EVIDENCE-B2057151B156781ABAB8CD32"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:notice",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of Oriental Beauty from this bush",
-    "text": "Oriental Beauty made from Qing Xin Da Mao is noted for honey and ripe fruit in the aroma, a soft, sweet liquor, and a dry leaf of mixed white, brown and red with downy tips.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of Oriental Beauty from this bush",
-        "text": "Oriental Beauty made from Qing Xin Da Mao is noted for honey and ripe fruit in the aroma, a soft, sweet liquor, and a dry leaf of mixed white, brown and red with downy tips.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:origin-history",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "origin-history",
-    "label": "An old strain of the north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "四大名种",
-        "pinyin": "si da ming zhong",
-        "gloss": "the four great cultivars"
-      }
-    ],
-    "rev": 1,
-    "scope": "History",
-    "text": "Like Taiwan's other old strains, Qing Xin Da Mao goes back to plants brought from Fujian or Guangdong, and no record names its parents. Under Japanese rule it was one of four bushes recommended to farmers, alongside Qing Xin, Da Ye Oolong and Ying Zhi Hong Xin. It is still planted in the hills of Taoyuan, Hsinchu and Miaoli.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "History",
-        "text": "Like Taiwan's other old strains, Qing Xin Da Mao goes back to plants brought from Fujian or Guangdong, and no record names its parents. Under Japanese rule it was one of four bushes recommended to farmers, alongside Qing Xin, Da Ye Oolong and Ying Zhi Hong Xin. It is still planted in the hills of Taoyuan, Hsinchu and Miaoli.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two opened sources agree on the four recommended bushes",
-        "evidenceIds": [
-          "EVIDENCE-41B40A9C02D5AC9BF1475EE8",
-          "EVIDENCE-C577487DEF2084B39769AD25",
-          "EVIDENCE-6FA06ADF073A5C7447559DFB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:relatives",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "relatives",
-    "label": "Not a form of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic position and offspring",
-    "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic position and offspring",
-        "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Branches and the TTES 1 cross checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-19BDD93B001BE72E1E6F0472",
-          "EVIDENCE-918C8207662C41D8879C778E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:altitude-why",
-    "pageId": "qing-xin",
-    "sectionKey": "altitude-why",
-    "label": "Why the cold matters",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "多酚氧化酶",
-        "pinyin": "duo fen yang hua mei",
-        "gloss": "polyphenol oxidase"
-      }
-    ],
-    "rev": 1,
-    "scope": "Measured gene expression in fresh leaf",
-    "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
-    "sourceIds": [
-      "chen-tea-ppo-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Measured gene expression in fresh leaf",
-        "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes, season and equal enzyme activity all checked in the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-55AA3A714B8C0D15ACBE6338"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:definition",
-    "pageId": "qing-xin",
-    "sectionKey": "definition",
-    "label": "What Qing Xin is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      },
-      {
-        "original": "软枝乌龙",
-        "pinyin": "ruan zhi wu long",
-        "gloss": "soft stem oolong, another name"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar as grown in Taiwan",
-    "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar as grown in Taiwan",
-        "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landrace origin and 57.3 percent opened in the 2014 study; habit from the encyclopedia entry",
-        "evidenceIds": [
-          "EVIDENCE-7FE1D8ECB6BFE7143AC55C22",
-          "EVIDENCE-457C1C8A2704167B696769F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:made-into",
-    "pageId": "qing-xin",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      },
-      {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "lightly oxidised strip oolong of the north"
-      },
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "the mountain in Lugu and its oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Teas checked against the table of the 2026 study; aroma agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-54B9D39C8FFCCD1AC2D3A006",
-          "EVIDENCE-81D0A3885D08491CAA178F9B",
-          "EVIDENCE-2C5EAB13CE835543AA693E31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:notice",
-    "pageId": "qing-xin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light oolong from this bush",
-    "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of light oolong from this bush",
-        "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

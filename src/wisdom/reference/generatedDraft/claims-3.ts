@@ -5,6 +5,528 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "assam:yuchi",
+    "pageId": "assam",
+    "sectionKey": "yuchi",
+    "label": "Assam at Sun Moon Lake",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "台茶8号",
+        "pinyin": "Taicha ba hao",
+        "gloss": "TTES 8"
+      },
+      {
+        "original": "鱼池",
+        "pinyin": "Yuchi",
+        "gloss": "the township beside Sun Moon Lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Indian lines in Taiwanese breeding",
+    "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Indian lines in Taiwanese breeding",
+        "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Distances and introductions read; Chinese bushes removed from the crosses",
+        "evidenceIds": [
+          "EVIDENCE-8C0EFF09D62EC18CDCDF91FD",
+          "EVIDENCE-10FAC19FB4971DB5DB1DB12E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:definition",
+    "pageId": "ba-xian",
+    "sectionKey": "definition",
+    "label": "An orchid strain",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "Eight Immortals"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Ba Xian strain",
+    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Ba Xian strain",
+        "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Strain and orchid group agree with the live Zhi Lan Xiang and Dancong pages",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:name",
+    "pageId": "ba-xian",
+    "sectionKey": "name",
+    "label": "Eight crossing the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙过海",
+        "pinyin": "ba xian guo hai",
+        "gloss": "Eight Immortals Crossing the Sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the name",
+        "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Long name read in GTH; unsupported reason for it removed",
+        "evidenceIds": [
+          "EVIDENCE-449B9D4E987088EE3D256B2C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:notice",
+    "pageId": "ba-xian",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "山韵",
+        "pinyin": "shan yun",
+        "gloss": "mountain rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ba Xian Dancong in general",
+    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ba Xian Dancong in general",
+        "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in three places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:parentage-why",
+    "pageId": "ba-xian",
+    "sectionKey": "parentage-why",
+    "label": "What the mother line shows",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "雷扣柴",
+        "pinyin": "lei kou chai",
+        "gloss": "a Dancong strain"
+      },
+      {
+        "original": "陀富后",
+        "pinyin": "tuo fu hou",
+        "gloss": "a Dancong strain"
+      },
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "large black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chloroplast results for the sampled plants only",
+    "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chloroplast results for the sampled plants only",
+        "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pairings matched in the study; tradition stated once as tradition",
+        "evidenceIds": [
+          "EVIDENCE-AFBDAA460D99D39CBB7248B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:plant",
+    "pageId": "ba-xian",
+    "sectionKey": "plant",
+    "label": "One name, many bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Propagation of Ba Xian and other named Dancong",
+    "text": "Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Propagation of Ba Xian and other named Dancong",
+        "text": "Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Grafting and old later generations read in GTH",
+        "evidenceIds": [
+          "EVIDENCE-F7912EECC615881C18218D1B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:relatives",
+    "pageId": "ba-xian",
+    "sectionKey": "relatives",
+    "label": "The other Ba Xian",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙茶",
+        "pinyin": "ba xian cha",
+        "gloss": "Baxian tea of Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fujian Baxian tea beside the Phoenix strain",
+    "text": "A second oolong bush shares the name. Fujian, the province next door, has its own Ba Xian: Pinghe county there is known for Baxian tea alongside Huangdan and Qilan, and a study of eighteen oolong cultivars from Fujian counts Baxian among the early budding ones. The word Dancong, or Phoenix Mountain on the label, points to the Guangdong strain.",
+    "sourceIds": [
+      "oolong-multispectral-2023",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian Baxian tea beside the Phoenix strain",
+        "text": "A second oolong bush shares the name. Fujian, the province next door, has its own Ba Xian: Pinghe county there is known for Baxian tea alongside Huangdan and Qilan, and a study of eighteen oolong cultivars from Fujian counts Baxian among the early budding ones. The word Dancong, or Phoenix Mountain on the label, points to the Guangdong strain.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Added: a separate Fujian Baxian, read in two sources",
+        "evidenceIds": [
+          "EVIDENCE-14967F38B9853CDB813A3F86",
+          "EVIDENCE-8C8E9CCC21D032D83353B866"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:cup-why",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "cup-why",
+    "label": "A pale leaf, a different chemistry",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar in two studies",
+    "text": "The pale leaf is also built differently inside. When 14 Wuyi cultivars grown under the same conditions were measured, Bai Ji Guan had the most theanine, the amino acid behind much of tea's brothy sweetness: 14.3 milligrams per gram of leaf, against 4.0 in Shui Xian. It also had the least EGCG, the main catechin and a source of astringency, at 67 milligrams per gram where the highest cultivar had 128. Among Bai Ji Guan's own seedlings the yellow ones again had less EGCG than the green ones, though their total amino acids did not differ. These are measurements of fresh leaf, before any making or roasting.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "chen-2022-baijiguan-halfsibs"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar in two studies",
+        "text": "The pale leaf is also built differently inside. When 14 Wuyi cultivars grown under the same conditions were measured, Bai Ji Guan had the most theanine, the amino acid behind much of tea's brothy sweetness: 14.3 milligrams per gram of leaf, against 4.0 in Shui Xian. It also had the least EGCG, the main catechin and a source of astringency, at 67 milligrams per gram where the highest cultivar had 128. Among Bai Ji Guan's own seedlings the yellow ones again had less EGCG than the green ones, though their total amino acids did not differ. These are measurements of fresh leaf, before any making or roasting.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened, table figures checked; the half-sib amino acid result added so the point is not overstated",
+        "evidenceIds": [
+          "EVIDENCE-B68FEA992BFE1B4D37F5F902",
+          "EVIDENCE-83FA4CF9143413AB78F7045B",
+          "EVIDENCE-D2EEB35C184E92EF6EBAD882"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:definition",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "definition",
+    "label": "A pale bush among the four",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar and the oolong made from it",
+    "text": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wuyi cultivar and the oolong made from it",
+        "text": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 article opened and read; small leaf wording replaced by its medium-sized bush",
+        "evidenceIds": [
+          "EVIDENCE-75A49EB47634F1E4489D0C27",
+          "EVIDENCE-6DF8AE61B3696B66B813CCB1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:legend-history",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "legend-history",
+    "label": "The rooster",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legend of the name",
+    "text": "The name comes with a legend. A rooster fought off an eagle to save a child, and died of its wounds. It was buried with honour, by a monk in one telling and by a village in the other, and a tea bush with pale leaves grew where it lay.",
+    "sourceIds": [
+      "global-tea-hut-2015-06-p3",
+      "wikipedia-bai-jiguan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legend of the name",
+        "text": "The name comes with a legend. A rooster fought off an eagle to save a child, and died of its wounds. It was buried with honour, by a monk in one telling and by a village in the other, and a tea bush with pale leaves grew where it lay.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two tellings opened; told once as legend; unsupported Ming date removed",
+        "evidenceIds": [
+          "EVIDENCE-14E88D0353F1A5A0B149AE0E",
+          "EVIDENCE-67ECE6DAC41A927D34B2D55A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:notice",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
+    "sourceIds": [
+      "global-tea-hut-2015-06-p3",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; sweetcorn note dropped",
+        "evidenceIds": [
+          "EVIDENCE-178874368FEFC10F9887B9E4",
+          "EVIDENCE-D07413605D26FFDEBE42011A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:origin",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "origin",
+    "label": "Which cliff it came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "蝙蝠洞",
+        "pinyin": "Biānfú Dòng",
+        "gloss": "bat cave"
+      },
+      {
+        "original": "隐屏峰",
+        "pinyin": "Yǐnpíng Fēng",
+        "gloss": "Yinping Peak"
+      },
+      {
+        "original": "外鬼洞",
+        "pinyin": "Wàiguǐ Dòng",
+        "gloss": "outer ghost cave"
+      },
+      {
+        "original": "白蛇洞",
+        "pinyin": "Báishé Dòng",
+        "gloss": "white snake cave"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional origin of the cultivar",
+    "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Traditional origin of the cultivar",
+        "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened for Bat Cave and spread; the other two caves given only as names in other accounts",
+        "evidenceIds": [
+          "EVIDENCE-37C1F5673F77F108B7FF4162",
+          "EVIDENCE-937152EBB778370D28717924"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bai-ji-guan:parentage",
     "pageId": "bai-ji-guan",
     "sectionKey": "parentage",
@@ -85,6 +607,178 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-D78E39A414129D84DBEE7EDE",
           "EVIDENCE-B522342E468BD857D1CA8958"
         ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:aroma-why",
+    "pageId": "bamboo-tube",
+    "sectionKey": "aroma-why",
+    "label": "Why it smells of wood",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma of one experimental bamboo tea",
+    "text": "A 2025 study took leaf from one village in Guangnan and made it four ways: white, red, green and bamboo tube tea. The tube version was packed in bamboo and roasted over charcoal for 18 hours, and its distinctive note to the tasting panel was woody. It carried less than a quarter of the total aroma of the white and red teas from the same leaf, and only a little more than the green. Among its compounds the authors pointed to anethole, which smells spicy and woody. The study did not separate what came from the bamboo from what came from the long fire, so how much of the scent is cane and how much is charcoal stays open.",
+    "sourceIds": [
+      "dixu-aroma-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma of one experimental bamboo tea",
+        "text": "A 2025 study took leaf from one village in Guangnan and made it four ways: white, red, green and bamboo tube tea. The tube version was packed in bamboo and roasted over charcoal for 18 hours, and its distinctive note to the tasting panel was woody. It carried less than a quarter of the total aroma of the white and red teas from the same leaf, and only a little more than the green. Among its compounds the authors pointed to anethole, which smells spicy and woody. The study did not separate what came from the bamboo from what came from the long fire, so how much of the scent is cane and how much is charcoal stays open.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-481F1146745FF76FE2C9CD50"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:definition",
+    "pageId": "bamboo-tube",
+    "sectionKey": "definition",
+    "label": "Tea moulded by bamboo",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The preparation and where it is made",
+    "text": "Bamboo tube tea is leaf packed hard into a section of bamboo and dried over fire inside it. When the cane is split away, a slim cylinder of tea remains. It belongs to southern Yunnan, where the Dai are known for it, and it is made around Menghai and in Guangnan. The leaf is usually the large Yunnan kind, fixed and rolled like the start of pu'er, and some of it is sold as pu'er.",
+    "sourceIds": [
+      "dixu-aroma-2025",
+      "global-tea-hut-2018-12-p19",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The preparation and where it is made",
+        "text": "Bamboo tube tea is leaf packed hard into a section of bamboo and dried over fire inside it. When the cane is split away, a slim cylinder of tea remains. It belongs to southern Yunnan, where the Dai are known for it, and it is made around Menghai and in Guangnan. The leaf is usually the large Yunnan kind, fixed and rolled like the start of pu'er, and some of it is sold as pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-EDC8B53AED7F7DE01E5F4D11",
+          "EVIDENCE-4165C58594DD8CFCE8B321BC",
+          "EVIDENCE-13513330381637B1F82F2D79"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:history",
+    "pageId": "bamboo-tube",
+    "sectionKey": "history",
+    "label": "An old use of a handy vessel",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Early bamboo teas of southwest Yunnan",
+    "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Early bamboo teas of southwest Yunnan",
+        "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4FCE0AC85CA02545963FFEA6",
+          "EVIDENCE-6827F8CEF5737184A0E690C6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:making",
+    "pageId": "bamboo-tube",
+    "sectionKey": "making",
+    "label": "Fill, roast, tamp, fill",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Household method and a laboratory version",
+    "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
+    "sourceIds": [
+      "dixu-aroma-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Household method and a laboratory version",
+        "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2E0349DE0CD5762F92BCC74B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:notice",
+    "pageId": "bamboo-tube",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory notes, young bamboo tea",
+    "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory notes, young bamboo tea",
+        "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
@@ -271,704 +965,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "banzhang:where-it-is",
-    "pageId": "banzhang",
-    "sectionKey": "where-it-is",
-    "label": "Where Banzhang is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班章",
-        "pinyin": "Bānzhāng",
-        "gloss": "Banzhang"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "Lǎo Bānzhāng",
-        "gloss": "Old Banzhang"
-      },
-      {
-        "original": "新班章",
-        "pinyin": "Xīn Bānzhāng",
-        "gloss": "New Banzhang"
-      }
-    ],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "banzhang",
-        "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beipu:in-hsinchu",
-    "pageId": "beipu",
-    "sectionKey": "in-hsinchu",
-    "label": "Beipu and the rest of Hsinchu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
-    "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
-        "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beipu:known-for",
-    "pageId": "beipu",
-    "sectionKey": "known-for",
-    "label": "Oriental Beauty, the tea Beipu is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "東方美人",
-        "pinyin": "Dōngfāng Měirén",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "膨風茶",
-        "pinyin": "Péngfēng chá",
-        "gloss": "bragging tea, a local name for Oriental Beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
-    "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
-        "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beipu:leafhopper",
-    "pageId": "beipu",
-    "sectionKey": "leafhopper",
-    "label": "Why a leafhopper makes the tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小綠葉蟬",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "small green leafhopper"
-      },
-      {
-        "original": "青心大冇",
-        "pinyin": "Qīngxīn Dàmǎo",
-        "gloss": "Qingxin Dapang, a tea cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
-    "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
-        "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beipu:where-it-is",
-    "pageId": "beipu",
-    "sectionKey": "where-it-is",
-    "label": "Where Beipu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北埔",
-        "pinyin": "Běibù",
-        "gloss": "Beipu, a Hakka township in Hsinchu County"
-      }
-    ],
-    "rev": 1,
-    "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
-    "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
-        "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:definition",
-    "pageId": "ben-shan",
-    "sectionKey": "definition",
-    "label": "Ben Shan, the close relative",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "本山",
-        "pinyin": "ben shan",
-        "gloss": "this mountain, or original mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019",
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, home, habit and standing",
-        "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Home, nickname and national listing each opened in a separate source",
-        "evidenceIds": [
-          "EVIDENCE-7D4B3785C60EC965852573C6",
-          "EVIDENCE-83221C69FF3A809D6A6650BC",
-          "EVIDENCE-E7A25F2A48FC2F8D80A30CFE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:making",
-    "pageId": "ben-shan",
-    "sectionKey": "making",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use and what is valued",
-    "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Use and what is valued",
-        "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Taste description and geraniol finding opened in two studies",
-        "evidenceIds": [
-          "EVIDENCE-ACCA7E5173368FE90588D966",
-          "EVIDENCE-1CC0C37B74851C6B11CDFD8D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:notice",
-    "pageId": "ben-shan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly noticed traits",
-        "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aroma and missing rhyme both quoted from studies",
-        "evidenceIds": [
-          "EVIDENCE-A81574382CC986403449FFBD",
-          "EVIDENCE-480F70CC486CFC385417F80B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:parentage",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage",
-    "label": "A child of Tie Guan Yin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA parentage and the dissent",
-    "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA parentage and the dissent",
-        "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Zero mismatches checked in the 2022 table; dissent quoted from the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-65D3BF2DD14623C1D39DD75C",
-          "EVIDENCE-4362F9ADA3E429776AB5C257"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:parentage-why",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage-why",
-    "label": "What 45 letters can and cannot say",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How the DNA test works and its limit",
-    "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
-    "sourceIds": [
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the DNA test works and its limit",
-        "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Marker choice and direction note opened in the paper",
-        "evidenceIds": [
-          "EVIDENCE-BAEF681BF14EA1F61E66F075",
-          "EVIDENCE-813376BBC6773C6E3A7849B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ben-shan:plant",
-    "pageId": "ben-shan",
-    "sectionKey": "plant",
-    "label": "How to tell the two bushes apart",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits against Tie Guan Yin",
-    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits against Tie Guan Yin",
-        "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Measured side by side in 2019; hardiness from the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-E0CD346146A6BAB58DE74333",
-          "EVIDENCE-DBBA87A5C71BEC94348E304F",
-          "EVIDENCE-63323EE014E8DA24343243CB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:five-villages",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages",
-    "label": "The five villages",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The administrative village of five hamlets and the old village",
-        "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The two meanings of the name, the five hamlets and their sides of the valley match agreed items 2 and 3, the river is left unnamed where sources differ, and Laozhai's price lead rests on item 7.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:five-villages-line",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages-line",
-    "label": "Five villages in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The administrative village of five hamlets and the old village",
-        "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Every name in the line is in the research note's agreed list (item 2, five or more places), and it reads as a clean single sentence.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:known-for",
-    "pageId": "bingdao",
-    "sectionKey": "known-for",
-    "label": "The tea Bingdao is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-        "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku large leaf raw pu’er, rock sugar sweetness, quick return, salivation and light bitterness are all in the agreed list (point 5), told as reputation.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:known-for-line",
-    "pageId": "bingdao",
-    "sectionKey": "known-for-line",
-    "label": "Bingdao in the cup",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-        "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Rock sugar sweetness and light bitterness are the reputation the research agrees on (5+ and 4 of 6), told as the village name, not a lot.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:old-trees",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees",
-    "label": "Old trees and the seed garden",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bingdao old tea gardens; the planting account is as usually told",
-        "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:old-trees-line",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees-line",
-    "label": "Old trees in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bingdao old tea gardens; the planting account is as usually told",
-        "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 6 names Bingdao's gardens as a seed source for Mengku large leaf, and the line says it as an often told account.",
         "evidenceIds": []
       }
     ],

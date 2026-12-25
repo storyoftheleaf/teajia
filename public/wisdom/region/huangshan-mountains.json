@@ -3,8 +3,9 @@
   "name": "Huangshan Mountains",
   "country": "China",
   "province": "Anhui",
-  "altitude": "600-1200m",
-  "climate": "Famous scenic mountains with granite peaks and pine forests, ideal for green tea",
+  "altitude": "peaks above 1800 m",
+  "climate": "The climate is moist, and cloud covers much of the high park on most days.",
+  "description": "A granite range in southern Anhui and the tea hills around it, home of Huangshan Maofeng and Taiping Houkui.",
   "holding": "regions",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"

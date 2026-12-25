@@ -2,7 +2,7 @@
 // Contract: docs/_notes/tea-wisdom-claims.md, "What a listing may match on".
 import type { ListingFacts } from './claims';
 import { namedTeaIdForLot } from './namedTeaLots';
-import { normalizedWords } from './catalogue';
+import { normalizedWords, placeAliases } from './catalogue';
 import { normalizeTeaForm, normalizeTeaType } from '../vocabulary';
 import { teaPlacement } from './teaPlacement';
 
@@ -37,9 +37,10 @@ export function listingFacts(product: ListingFactsSource): ListingFacts {
   const placement = teaPlacement([product.name, product.chineseName], normalizeTeaType(product.type) ?? undefined, { namedTeaId });
   const type = placement.type;
   const grade = product.grade?.trim() || undefined;
+  // "Qimen County" also answers to "Qimen", the name its page goes by.
   const originParts = (product.originRegion ?? '')
     .split(',')
-    .map(part => normalizedWords(part))
+    .flatMap(part => [...new Set([part, ...placeAliases(part)].map(normalizedWords))])
     .filter(Boolean);
   return {
     ...(namedTeaId ? { namedTeaId } : {}),

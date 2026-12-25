@@ -9,8 +9,8 @@ visibility: public
 source_ids:
   - global-tea-hut-2017-05-p17
   - global-tea-hut-2021-07-p27
-  - teaguardian-raw-cooked-puer
   - marshaln-young-puer-2013
+  - teaguardian-raw-cooked-puer
 ---
 
 ## What sheng means {#identity}
@@ -27,7 +27,7 @@ Sheng is not given shou’s rapid fermentation. Its character instead changes gr
 
 ## How raw pu’er is made {#making}
 
-Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.
+Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.
 
 ## Pressing {#pressing}
 
@@ -43,7 +43,7 @@ Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for
 
 ## Storage {#storage}
 
-Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own. At home, keep a cake wrapped in paper, away from smells and direct sun, at roughly 60 to 75 percent humidity.
+Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.
 
 ## Young raw pu’er {#age-young}
 

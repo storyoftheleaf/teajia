@@ -26,7 +26,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This cake of [raw pu'er](sheng:identity) was made in Yunnan in 1980. Raw means it skipped the fast fermentation that turns leaf into shou, so all of its change has come slowly, with time. The leaf was [fried in a wok and then dried in the sun](sheng:making), and since the wok heat does not stop all of the leaf's own activity, the tea can keep changing for years. The rough tea, maocha, was then [pressed into a cake](sheng:pressing), a shape that began so tea could travel on pack animals along the old trade routes."
+        "text": "This cake of [raw pu'er](sheng:identity) was made in Yunnan in 1980. Raw means it skipped the fast fermentation that turns leaf into shou, so all of its change has come slowly, with time. The leaf was [fried in a wok and then dried in the sun](sheng:making), and the wok heat does not stop all of the leaf's own activity, which helps the tea keep changing for years. The rough tea, maocha, was then [pressed into a cake](sheng:pressing), a shape that began so tea could travel on pack animals along the old trade routes."
       },
       {
         "layer": "age",
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",

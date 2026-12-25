@@ -117,7 +117,8 @@ export function validateLedger(ledger, sourcePages, provenance) {
       if (revision.origin === 'legacy_import') {
         if (typeof revision.legacy_ref !== 'string' || !revision.legacy_ref) fail(claimId, `rev ${revision.rev} legacy_import needs legacy_ref`);
         if (located && located.page.visibility !== 'draft') fail(claimId, 'legacy_import revisions are only allowed on draft pages');
-      } else if (revision.evidence_ids.length === 0 && basisOf(entry) === 'sourced') {
+      } else if (revision.rev === entry.current_rev && revision.evidence_ids.length === 0 && basisOf(entry) === 'sourced') {
+        // Only the wording now shown: an earlier wording may date from before the statement had a source.
         fail(claimId, `rev ${revision.rev} needs evidence_ids`);
       }
       for (const evidenceId of revision.evidence_ids) {

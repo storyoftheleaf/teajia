@@ -1,0 +1,14 @@
+{
+  "id": "tribute-tea",
+  "name": "Tribute tea",
+  "chineseName": "贡茶",
+  "altNames": [
+    "Gong Cha",
+    "貢茶"
+  ],
+  "appliesToTypes": [],
+  "description": "Tea a province once sent to the court as a form of tax; on a modern label, a grade word or a claim about the past.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

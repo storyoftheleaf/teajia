@@ -51,23 +51,29 @@
     "expressions": null,
     "sensory": null
   },
-  "ba-xian": {
-    "description": "'Eight Immortals'. A Phoenix Mountain plant grown for Dan Cong oolong. The story told of its name is that eight young plants raised from one older bush lived, and that in 1958 a visitor likened them to the Eight Immortals crossing the sea.",
+  "assam": {
+    "description": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
     "plantType": "",
     "environment": "",
     "processing": "",
     "oxidation": "",
     "roasting": "",
     "versatility": "",
-    "distribution": {
-      "china": [
-        "Guangdong Province (Chaozhou - Phoenix Mountains)"
-      ]
-    },
+    "distribution": null,
+    "expressions": null,
+    "sensory": null
+  },
+  "ba-xian": {
+    "description": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
     "expressions": {
-      "Dan Cong Oolong": {
-        "Ba Xian Dan Cong": "A Phoenix Mountain oolong."
-      }
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },
@@ -220,6 +226,18 @@
   },
   "da-hong-pao": {
     "description": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": null,
+    "sensory": null
+  },
+  "da-li-cha": {
+    "description": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
     "plantType": "",
     "environment": "",
     "processing": "",
@@ -749,25 +767,17 @@
     "sensory": null
   },
   "qi-lan": {
-    "description": "'Rare Orchid'. An oolong plant of southern Fujian, usually traced to Pinghe, that was later planted in the Wuyi Mountains too. In Wuyi it is made into rock oolong. Bai Ya Qi Lan, or White Bud Qi Lan, is a separate selection from Pinghe, approved in 1996.",
+    "description": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
     "plantType": "",
     "environment": "",
     "processing": "",
     "oxidation": "",
     "roasting": "",
     "versatility": "",
-    "distribution": {
-      "china": [
-        "Fujian Province (Wuyi Mountains, Anxi, Pinghe)"
-      ]
-    },
+    "distribution": null,
     "expressions": {
-      "Wuyi Rock Oolong (Yancha)": {
-        "Qi Lan Yancha": "A Wuyi rock oolong."
-      },
-      "Southern Fujian Oolong": {
-        "Qi Lan Oolong": "An oolong from its home region."
-      }
+      "Wuyi Rock Oolong (Yancha)": {},
+      "Southern Fujian Oolong": {}
     },
     "sensory": null
   },
@@ -1023,24 +1033,16 @@
     "sensory": null
   },
   "taiwanese-wild-tea": {
-    "description": "The wild tea tree native to Taiwan, a species of its own named Camellia formosensis. It grows in the mountains of the centre, south and east of the island, and its leaf is mostly made into black tea. It is a parent of Hong Yu.",
+    "description": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
     "plantType": "",
     "environment": "",
     "processing": "",
     "oxidation": "",
     "roasting": "",
     "versatility": "",
-    "distribution": {
-      "taiwan": [
-        "Central Taiwan",
-        "Southern Taiwan",
-        "Eastern Taiwan"
-      ]
-    },
+    "distribution": null,
     "expressions": {
-      "Black Tea": {
-        "Wild Black Tea": "The tea most often made from it."
-      }
+      "Black Tea": {}
     },
     "sensory": null
   },
@@ -1156,23 +1158,29 @@
     },
     "sensory": null
   },
-  "xing-ren-xiang": {
-    "description": "'Almond Fragrance'. A Phoenix Mountain Dan Cong named for an aroma like almond or apricot kernel. It is counted among the ten fragrance types, a modern way of sorting Dan Cong by scent, and more than one plant can carry the name. Ju Duo Zai is one of them.",
+  "xiao-ye-zhong": {
+    "description": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
     "plantType": "",
     "environment": "",
     "processing": "",
     "oxidation": "",
     "roasting": "",
     "versatility": "",
-    "distribution": {
-      "china": [
-        "Guangdong Province (Chaozhou - Phoenix Mountains)"
-      ]
-    },
+    "distribution": null,
+    "expressions": null,
+    "sensory": null
+  },
+  "xing-ren-xiang": {
+    "description": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
     "expressions": {
-      "Dan Cong Oolong": {
-        "Xing Ren Xiang Dan Cong": "A Phoenix Mountain oolong."
-      }
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },

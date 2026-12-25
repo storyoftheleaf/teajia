@@ -27,7 +27,7 @@
       {
         "layer": "lot",
         "label": "The making",
-        "text": "Purple King is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2007. Raw pu’er starts as leaf from Yunnan’s large-leaf tea trees that is withered, fried in a wok, rolled and then [dried in the sun](sheng:making) over a couple of days. The wok stops most of the leaf’s own enzymes but not all of them, and since the leaf is never hot-air dried, the activity that survives is what lets the cake keep changing long after it is pressed. [Pressing](sheng:pressing) shapes that change too, because a tight, large cake moves more slowly than a loose or small one."
+        "text": "Purple King is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2007. Raw pu’er starts as leaf from Yunnan’s large-leaf tea trees that is withered, fried in a wok, rolled and then [dried in the sun](sheng:making) over a couple of days. The wok stops most of the leaf’s own enzymes but not all of them, and since the leaf is never hot-air dried, the activity that survives is part of what lets the cake keep changing long after it is pressed. [Pressing](sheng:pressing) shapes that change too, because a tight, large cake moves more slowly than a loose or small one."
       },
       {
         "layer": "age",
@@ -55,7 +55,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:pressing",
@@ -67,7 +67,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing-tcm",

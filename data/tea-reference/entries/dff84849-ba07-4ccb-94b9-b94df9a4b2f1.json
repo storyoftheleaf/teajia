@@ -29,7 +29,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "A [tuo](sheng:pressing) is tea pressed into a small bowl shape, and a bullet tuo, 子弹沱 in Chinese, is a small one pressed like a bullet. The old tuo weighed 100 or 150 grams, and they were joined several in a row and [wrapped in straw](bullet-tuo:history) for the horse caravans. Little ones like this are a later idea. Inside is raw pu’er, which is [dried in the sun](sheng:making) and never with hot air, so some of the leaf’s own enzymes survive and keep working for years."
+        "text": "A [tuo](sheng:pressing) is tea pressed into a small bowl shape, and a bullet tuo, 子弹沱 in Chinese, is a small one pressed like a bullet. The old tuo weighed 100 or 150 grams, and they were joined several in a row and [wrapped in straw](bullet-tuo:history) for the horse caravans. Little ones like this are a later idea. Inside is raw pu’er, which is [dried in the sun](sheng:making) and never with hot air, so some of the leaf’s own enzymes survive and help it change over the years."
       },
       {
         "layer": "age",
@@ -72,7 +72,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

@@ -69,11 +69,12 @@ describe('composeInputs for any kit', () => {
     expect(young.fixed.claimIds).toContain('sheng:common-impressions');
   });
 
-  it('gives an aged Taiwan oolong its style kit first, the oolong family behind it, and the aged style line', () => {
+  it('gives an aged Taiwan oolong the page its name carries, then its style kit, the oolong family behind them, and the aged style line', () => {
     const dongDing = { id: 'dd', product_name: 'Dong Ding Aged', type: 'Oolong', form: 'Rolled', year: 1996, origin_region: 'Lugu, Nantou', origin_country: 'Taiwan' };
     const inputs = composeInputs(dongDing, claims, { thisYear: 2026, pages });
     const type = ids(inputs.layers.type);
-    expect(type[0]).toBe('taiwan-oolong:definition');
+    expect(type[0]).toBe('dong-ding:definition');
+    expect(type).toContain('taiwan-oolong:definition');
     expect(type).toContain('oolong:definition');
     expect(ids(inputs.layers.age)).toEqual(['taiwan-oolong:ageing']);
     expect(inputs.fixed.notice?.styleName).toBe('aged Taiwan oolong');
@@ -236,7 +237,7 @@ describe('composeInputs for any kit', () => {
   });
 
   it('gives a green tea the green kit, and the Anhui section only to one from Anhui', () => {
-    const green = { id: 'gr', product_name: 'Ruicaokui', type: 'Green', form: 'Loose', year: null, origin_region: 'Anhui', origin_country: 'China' };
+    const green = { id: 'gr', product_name: 'Spring Buds', type: 'Green', form: 'Loose', year: null, origin_region: 'Anhui', origin_country: 'China' };
     const anhui = composeInputs(green, claims, { thisYear: 2026, pages });
     expect(ids(anhui.layers.type)).toContain('green:definition');
     expect(ids(anhui.layers.type)).toContain('green:making');

@@ -25,7 +25,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Wisdom is a [raw pu’er](sheng:identity) from Yunnan, sold loose rather than pressed. It began as leaf from the province’s large-leaf tea trees: picked, withered, then fried in a wok to [kill the green](sheng:making), rolled and dried in the sun. The leaf is never hot-air dried afterwards, so some of its own enzyme activity survives the heat, and that is what lets the tea keep changing for years."
+        "text": "Wisdom is a [raw pu’er](sheng:identity) from Yunnan, sold loose rather than pressed. It began as leaf from the province’s large-leaf tea trees: picked, withered, then fried in a wok to [kill the green](sheng:making), rolled and dried in the sun. The leaf is never hot-air dried afterwards, so some of its own enzyme activity survives the heat, and that is part of what lets the tea keep changing for years."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

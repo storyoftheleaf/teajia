@@ -2,17 +2,17 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-12-24",
+    "generatedAt": "2026-12-25",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 81,
-      "regions": 198,
+      "cultivars": 84,
+      "regions": 201,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
-      "marks": 39,
+      "marks": 50,
       "namedTeas": 22,
       "vocabulary": 25,
       "researchSources": 1,
@@ -658,8 +658,9 @@
       "name": "Huangshan Mountains",
       "country": "China",
       "province": "Anhui",
-      "altitude": "600-1200m",
-      "climate": "Famous scenic mountains with granite peaks and pine forests, ideal for green tea"
+      "altitude": "peaks above 1800 m",
+      "climate": "The climate is moist, and cloud covers much of the high park on most days.",
+      "description": "A granite range in southern Anhui and the tea hills around it, home of Huangshan Maofeng and Taiping Houkui."
     },
     {
       "id": "hukou-township-anxi",
@@ -956,6 +957,15 @@
       "climate": "Village within the Yiwu tea region, Xishuangbanna; ancient tea forests, source of some of the most sought-after raw material in the pu-erh world."
     },
     {
+      "id": "mansong",
+      "name": "Mansong",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "A village area on Yibang mountain in Mengla County, named for the small leaf tea once sent to the Qing court."
+    },
+    {
       "id": "manzhuan",
       "name": "Manzhuan",
       "country": "China",
@@ -977,8 +987,9 @@
       "name": "Mengding Mountain, Ya'an",
       "country": "China",
       "province": "Sichuan",
-      "altitude": "800-1400m",
-      "climate": "Historic tea mountain, birthplace of tea cultivation in China"
+      "altitude": "highest peak 1456 m",
+      "climate": "Rainfall is above 2,000 millimetres in most years.",
+      "description": "A cluster of five peaks in Mingshan district, Ya'an, on the south western rim of the Sichuan Basin."
     },
     {
       "id": "menghai",
@@ -1004,6 +1015,15 @@
       "province": null,
       "altitude": null,
       "climate": null
+    },
+    {
+      "id": "mengsong",
+      "name": "Mengsong",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": "peak about 2430 m, Baotang about 1600 to 1800 m",
+      "climate": "Cloud and mist wrap the mountain for much of the year.",
+      "description": "A mountain township of Menghai County in Xishuangbanna, with old tea villages on three sides of its highest peak."
     },
     {
       "id": "miaoli-county",
@@ -1454,6 +1474,15 @@
       "climate": null
     },
     {
+      "id": "wangong-and-bohetang",
+      "name": "Wangong and Bohetang",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "Two forest tea grounds on the old Mansa mountain, in the Yiwu area of Mengla County."
+    },
+    {
       "id": "wawee-chiang-rai",
       "name": "Wawee, Chiang Rai",
       "country": "Thailand",
@@ -1490,8 +1519,9 @@
       "name": "West Lake, Hangzhou",
       "country": "China",
       "province": "Zhejiang",
-      "altitude": "100-300m",
-      "climate": "Lake microclimate with morning mist, perfect for Long Jing cultivation"
+      "altitude": null,
+      "climate": null,
+      "description": "Low hills and valleys beside West Lake in Hangzhou, Zhejiang, the protected home ground of West Lake Longjing."
     },
     {
       "id": "wudong-mountain-chaozhou",
@@ -1827,32 +1857,50 @@
       "authorshipRung": "drafted"
     },
     {
-      "id": "ba-xian",
-      "name": "Ba Xian",
-      "chineseName": "八仙",
+      "id": "assam",
+      "name": "Assam",
+      "chineseName": "阿萨姆",
       "altNames": [
-        "Eight Immortals Dan Cong"
+        "Camellia sinensis var. assamica"
       ],
-      "originCountry": "China",
-      "originRegion": "Phoenix Mountains (Guangdong)",
+      "originCountry": "India",
+      "originRegion": "Assam",
       "developedYear": null,
       "parentage": null,
-      "description": "'Eight Immortals'. A Phoenix Mountain plant grown for Dan Cong oolong. The story told of its name is that eight young plants raised from one older bush lived, and that in 1958 a visitor likened them to the Eight Immortals crossing the sea.",
+      "description": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "china": [
-          "Guangdong Province (Chaozhou - Phoenix Mountains)"
-        ]
-      },
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "ba-xian",
+      "name": "Ba Xian",
+      "chineseName": "八仙",
+      "altNames": [
+        "Eight Immortals Dan Cong",
+        "Ba Xian Guo Hai"
+      ],
+      "originCountry": "China",
+      "originRegion": "Phoenix Mountains (Guangdong)",
+      "developedYear": null,
+      "parentage": null,
+      "description": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
       "expressions": {
-        "Dan Cong Oolong": {
-          "Ba Xian Dan Cong": "A Phoenix Mountain oolong."
-        }
+        "Dan Cong Oolong": {}
       },
       "sensory": null,
       "authorshipRung": "drafted"
@@ -2112,6 +2160,30 @@
       "developedYear": null,
       "parentage": null,
       "description": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "da-li-cha",
+      "name": "Da Li Cha",
+      "chineseName": "大理茶",
+      "altNames": [
+        "Camellia taliensis",
+        "Ye Cha"
+      ],
+      "originCountry": "China",
+      "originRegion": "Western Yunnan",
+      "developedYear": null,
+      "parentage": "A wild species of its own, Camellia taliensis",
+      "description": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
       "plantType": null,
       "environment": null,
       "processing": null,
@@ -2981,31 +3053,24 @@
       "name": "Qi Lan",
       "chineseName": "奇兰",
       "altNames": [
+        "Qilan",
         "Rare Orchid"
       ],
       "originCountry": "China",
       "originRegion": "Southern Fujian",
       "developedYear": null,
       "parentage": null,
-      "description": "'Rare Orchid'. An oolong plant of southern Fujian, usually traced to Pinghe, that was later planted in the Wuyi Mountains too. In Wuyi it is made into rock oolong. Bai Ya Qi Lan, or White Bud Qi Lan, is a separate selection from Pinghe, approved in 1996.",
+      "description": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "china": [
-          "Fujian Province (Wuyi Mountains, Anxi, Pinghe)"
-        ]
-      },
+      "distribution": null,
       "expressions": {
-        "Wuyi Rock Oolong (Yancha)": {
-          "Qi Lan Yancha": "A Wuyi rock oolong."
-        },
-        "Southern Fujian Oolong": {
-          "Qi Lan Oolong": "An oolong from its home region."
-        }
+        "Wuyi Rock Oolong (Yancha)": {},
+        "Southern Fujian Oolong": {}
       },
       "sensory": null,
       "authorshipRung": "drafted"
@@ -3440,31 +3505,24 @@
       "name": "Taiwanese Wild Tea",
       "chineseName": "台灣山茶",
       "altNames": [
+        "Camellia formosensis",
         "Taiwan Mountain Tea",
         "Formosan Wild Tea"
       ],
       "originCountry": "Taiwan",
       "originRegion": "Central, southern and eastern Taiwan",
       "developedYear": null,
-      "parentage": "Native wild species, Camellia formosensis.",
-      "description": "The wild tea tree native to Taiwan, a species of its own named Camellia formosensis. It grows in the mountains of the centre, south and east of the island, and its leaf is mostly made into black tea. It is a parent of Hong Yu.",
+      "parentage": "Native wild species, usually named Camellia formosensis",
+      "description": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "taiwan": [
-          "Central Taiwan",
-          "Southern Taiwan",
-          "Eastern Taiwan"
-        ]
-      },
+      "distribution": null,
       "expressions": {
-        "Black Tea": {
-          "Wild Black Tea": "The tea most often made from it."
-        }
+        "Black Tea": {}
       },
       "sensory": null,
       "authorshipRung": "drafted"
@@ -3659,6 +3717,30 @@
       "authorshipRung": "drafted"
     },
     {
+      "id": "xiao-ye-zhong",
+      "name": "Xiao Ye Zhong",
+      "chineseName": "小叶种",
+      "altNames": [
+        "Yunnan Small Leaf",
+        "Zhong Xiao Ye Zhong"
+      ],
+      "originCountry": "China",
+      "originRegion": "Yunnan",
+      "developedYear": null,
+      "parentage": null,
+      "description": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
       "id": "xing-ren-xiang",
       "name": "Xing Ren Xiang",
       "chineseName": "杏仁香",
@@ -3669,22 +3751,16 @@
       "originRegion": "Phoenix Mountains (Guangdong)",
       "developedYear": null,
       "parentage": null,
-      "description": "'Almond Fragrance'. A Phoenix Mountain Dan Cong named for an aroma like almond or apricot kernel. It is counted among the ten fragrance types, a modern way of sorting Dan Cong by scent, and more than one plant can carry the name. Ju Duo Zai is one of them.",
+      "description": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
       "plantType": null,
       "environment": null,
       "processing": null,
       "oxidation": null,
       "roasting": null,
       "versatility": null,
-      "distribution": {
-        "china": [
-          "Guangdong Province (Chaozhou - Phoenix Mountains)"
-        ]
-      },
+      "distribution": null,
       "expressions": {
-        "Dan Cong Oolong": {
-          "Xing Ren Xiang Dan Cong": "A Phoenix Mountain oolong."
-        }
+        "Dan Cong Oolong": {}
       },
       "sensory": null,
       "authorshipRung": "drafted"
@@ -7079,19 +7155,20 @@
       ],
       "appliesToTypes": [],
       "region": "Xishuangbanna, Yunnan",
-      "description": "Tea packed into fresh-cut bamboo segments and roasted or dried, a traditional preparation among the Dai, Hani and other ethnic minorities of Xishuangbanna, Yunnan. The bamboo imparts its own fragrance into the tea, becoming part of its identity over time."
+      "description": "Tea packed into a section of fresh bamboo and dried over fire inside it, a preparation known from the Dai villages of Xishuangbanna, Yunnan. The bamboo lends its own scent to the tea."
     },
     {
       "id": "basket-tea",
       "name": "Basket Tea",
-      "chineseName": "篮茶",
+      "chineseName": "篓装茶",
       "altNames": [
-        "Basket-Aged"
+        "Basket-Aged",
+        "Lou Zhuang"
       ],
       "appliesToTypes": [
         "Dark"
       ],
-      "description": "Dark tea packed loose into bamboo baskets lined with bamboo leaves and sealed for long-term aging, historically used for Liu An (Anhui) and Liu Bao (Guangxi). The bamboo lining creates a micro-environment that slowly flavors the tea over decades, distinct from cedar or camphor storage."
+      "description": "Dark tea steamed and pressed into a woven bamboo basket and aged in it, as Liu An of Anhui and Liu Bao of Guangxi are."
     },
     {
       "id": "camphor-stored",
@@ -7146,7 +7223,7 @@
         "Shou"
       ],
       "region": "Yunnan",
-      "description": "The standard 357-gram pu-erh cake format pressed for over a century, named for the traditional practice of wrapping seven cakes together into one bamboo tong (basket) for trade and transport."
+      "description": "The round, flat pu-erh cake, usually 357 grams, named for the way seven cakes are stacked and wrapped together in one bamboo-leaf bundle, the tong."
     },
     {
       "id": "tie-bing",
@@ -7159,7 +7236,7 @@
         "Sheng",
         "Shou"
       ],
-      "description": "A pu-erh cake pressed hydraulically to extreme density rather than with a traditional stone mold. The heavier compression slows aging and concentrates flavor, and can create distinct flavor zones between a cake's interior and exterior."
+      "description": "Pu-erh pressed very hard into a flat disc in a metal mould, with no cloth bag. The tight pressing slows the ageing of the leaf inside."
     },
     {
       "id": "wet-stored",
@@ -7211,6 +7288,38 @@
       "description": "A letter-grade quality designation indicating premium leaf selection and processing, part of a broader letter-grading convention used across Chinese tea classification. In this collection it appears on the Liao Fu Wan Yan product line."
     },
     {
+      "id": "bamboo-tube",
+      "name": "Bamboo tube tea",
+      "chineseName": "竹筒茶",
+      "altNames": [
+        "Bamboo Tube",
+        "Zhu Tong Cha",
+        "Zhutong",
+        "Zhu Tong",
+        "竹筒香茶",
+        "竹筒普洱"
+      ],
+      "appliesToTypes": [],
+      "description": "Tea packed hard into a section of bamboo and dried over fire inside it."
+    },
+    {
+      "id": "basket-tea",
+      "name": "Basket tea",
+      "chineseName": "篓装茶",
+      "altNames": [
+        "Lou Zhuang",
+        "篓装",
+        "簍裝",
+        "篓茶",
+        "簍茶",
+        "簍裝茶"
+      ],
+      "appliesToTypes": [
+        "Dark"
+      ],
+      "description": "Dark tea steamed and pressed into a woven bamboo basket, and aged in it."
+    },
+    {
       "id": "blue-seal-green-label",
       "name": "Blue Seal Green Label",
       "chineseName": "蓝印绿标",
@@ -7250,6 +7359,21 @@
       ],
       "appliesToTypes": [],
       "description": "A cool, woody, camphor-like scent named in aged tea, above all in pu'er."
+    },
+    {
+      "id": "charcoal-roast",
+      "name": "Charcoal roast",
+      "chineseName": "炭焙",
+      "altNames": [
+        "Charcoal Roasted",
+        "Charcoal-Roasted",
+        "Charcoal-Roast",
+        "炭火焙",
+        "Tan Bei",
+        "Tanbei"
+      ],
+      "appliesToTypes": [],
+      "description": "Oolong given its finishing roast slowly over charcoal embers."
     },
     {
       "id": "tai-di-cha",
@@ -7375,6 +7499,21 @@
       "description": "A word for where tea grew: 1,000 metres and higher in Taiwan, with no fixed height elsewhere."
     },
     {
+      "id": "honey-fragrance",
+      "name": "Honey fragrance, mi xiang",
+      "chineseName": "蜜香",
+      "altNames": [
+        "Mi Xiang",
+        "Mixiang",
+        "Honey Fragrance",
+        "Honey Aroma",
+        "Bug Bitten",
+        "Bug-Bitten"
+      ],
+      "appliesToTypes": [],
+      "description": "Tea that smells of honey with nothing added, often because leafhoppers fed on the shoots."
+    },
+    {
       "id": "hua-juan",
       "name": "Hua juan, the Anhua rolled logs",
       "chineseName": "花卷茶",
@@ -7410,6 +7549,21 @@
       "description": "The larger, older leaves sorted out of a tea, or picked mature on purpose, and often pressed on their own."
     },
     {
+      "id": "tie-bing",
+      "name": "Iron cake",
+      "chineseName": "铁饼",
+      "altNames": [
+        "Tie Bing",
+        "Tiebing",
+        "鐵餅"
+      ],
+      "appliesToTypes": [
+        "Sheng",
+        "Shou"
+      ],
+      "description": "Pu'er pressed very hard into a flat disc in a metal mould, with no cloth bag."
+    },
+    {
       "id": "jia-ji",
       "name": "Jia Ji",
       "chineseName": "甲级",
@@ -7436,6 +7590,17 @@
       "description": "The leafier and more widely drunk of the pressed bricks of Ya'an Tibetan tea."
     },
     {
+      "id": "mao-jian",
+      "name": "Mao Jian, downy tips",
+      "chineseName": "毛尖",
+      "altNames": [
+        "Mao Jian",
+        "Maojian"
+      ],
+      "appliesToTypes": [],
+      "description": "Downy, pointed young shoots; a name for several green and yellow teas and a grade word on others."
+    },
+    {
       "id": "mother-tree",
       "name": "Mother tree",
       "chineseName": "母树",
@@ -7450,6 +7615,26 @@
       "description": "A word about the plant: leaf picked from the first tree a line of tea was grown from, not from its cuttings. Seen most on Phoenix Dancong."
     },
     {
+      "id": "mushroom-tuo",
+      "name": "Mushroom tuo (jincha)",
+      "chineseName": "紧茶",
+      "altNames": [
+        "Mushroom Tuo",
+        "Mushroom Tuocha",
+        "Jincha",
+        "緊茶",
+        "蘑菇沱",
+        "班禅沱",
+        "班禪沱",
+        "Jin Cha"
+      ],
+      "appliesToTypes": [
+        "Sheng",
+        "Shou"
+      ],
+      "description": "Pu'er pressed into a thick head on a short stem, made above all for Tibet."
+    },
+    {
       "id": "old-tea-stems",
       "name": "Old tea stems",
       "chineseName": "老茶梗",
@@ -7460,6 +7645,29 @@
       ],
       "appliesToTypes": [],
       "description": "Stalks sorted out of tea and kept for years, from any family of tea."
+    },
+    {
+      "id": "osmanthus-scented",
+      "name": "Osmanthus scented tea",
+      "chineseName": "桂花茶",
+      "altNames": [
+        "Osmanthus Scented",
+        "Osmanthus-Scented",
+        "Osmanthus Oolong",
+        "Osmanthus Black",
+        "Osmanthus Red",
+        "Osmanthus Green",
+        "Osmanthus Tea",
+        "Gui Hua Cha",
+        "桂花乌龙",
+        "桂花烏龍",
+        "桂花红茶",
+        "桂花紅茶",
+        "桂花龙井",
+        "桂花龍井"
+      ],
+      "appliesToTypes": [],
+      "description": "Finished tea rested with fresh osmanthus blossom until it takes up the scent."
     },
     {
       "id": "pre-qingming",
@@ -7500,6 +7708,25 @@
         "Sheng"
       ],
       "description": "One of the most revered designations in pu-erh history, originally referring to cakes marked with a red seal on the wrapper by the China National Tea Corporation. The name persisted for high-grade productions after the original Red Seal era passed."
+    },
+    {
+      "id": "qi-zi-bing",
+      "name": "Seven-son cake",
+      "chineseName": "七子饼",
+      "altNames": [
+        "Qi Zi Bing",
+        "Qizi Bing",
+        "Qizibing",
+        "Chi Tse Beeng",
+        "Seven Son",
+        "Seven Sons",
+        "七子餅"
+      ],
+      "appliesToTypes": [
+        "Sheng",
+        "Shou"
+      ],
+      "description": "The round, flat pu'er cake, usually 357 grams, stacked and wrapped in sevens."
     },
     {
       "id": "single-bush",
@@ -7599,6 +7826,17 @@
       "description": "The most recognized liu bao brand, produced by the Wuzhou Tea Factory in Guangxi since 1953. Known for a cleaner, more refined fermentation profile than village-produced liu bao."
     },
     {
+      "id": "tribute-tea",
+      "name": "Tribute tea",
+      "chineseName": "贡茶",
+      "altNames": [
+        "Gong Cha",
+        "貢茶"
+      ],
+      "appliesToTypes": [],
+      "description": "Tea a province once sent to the court as a form of tax; on a modern label, a grade word or a claim about the past."
+    },
+    {
       "id": "tuo-cha",
       "name": "Tuo cha",
       "chineseName": "沱茶",
@@ -7623,6 +7861,23 @@
         "Dark"
       ],
       "description": "A named premium product line ('Ten Thousand Words') within the Liao Fu dark tea lineage, produced at AAA grade."
+    },
+    {
+      "id": "wet-stored",
+      "name": "Wet storage",
+      "chineseName": "湿仓",
+      "altNames": [
+        "Wet Stored",
+        "Wet-Stored",
+        "Shi Cang",
+        "Shicang",
+        "濕倉",
+        "传统仓",
+        "傳統倉",
+        "Traditional Storage"
+      ],
+      "appliesToTypes": [],
+      "description": "Tea kept in a close, humid store so that it ages faster."
     },
     {
       "id": "white-needle-golden-lotus",

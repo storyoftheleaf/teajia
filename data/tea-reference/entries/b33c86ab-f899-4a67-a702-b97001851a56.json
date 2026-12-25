@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "This is [raw pu’er](sheng:identity) from Yunnan, made in 2005 and left loose rather than pressed. Raw pu’er is never hot-air dried after the wok, so some of the leaf’s own activity survives, and that is what lets the [rough tea, or maocha](sheng:making), keep changing for years."
+        "text": "This is [raw pu’er](sheng:identity) from Yunnan, made in 2005 and left loose rather than pressed. Raw pu’er is never hot-air dried after the wok, so some of the leaf’s own activity survives, and that is part of what lets the [rough tea, or maocha](sheng:making), keep changing for years."
       },
       {
         "layer": "age",
@@ -45,7 +45,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

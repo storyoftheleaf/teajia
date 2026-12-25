@@ -3,31 +3,24 @@
   "name": "Taiwanese Wild Tea",
   "chineseName": "台灣山茶",
   "altNames": [
+    "Camellia formosensis",
     "Taiwan Mountain Tea",
     "Formosan Wild Tea"
   ],
   "originCountry": "Taiwan",
   "originRegion": "Central, southern and eastern Taiwan",
   "developedYear": null,
-  "parentage": "Native wild species, Camellia formosensis.",
-  "description": "The wild tea tree native to Taiwan, a species of its own named Camellia formosensis. It grows in the mountains of the centre, south and east of the island, and its leaf is mostly made into black tea. It is a parent of Hong Yu.",
+  "parentage": "Native wild species, usually named Camellia formosensis",
+  "description": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "taiwan": [
-      "Central Taiwan",
-      "Southern Taiwan",
-      "Eastern Taiwan"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Black Tea": {
-      "Wild Black Tea": "The tea most often made from it."
-    }
+    "Black Tea": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

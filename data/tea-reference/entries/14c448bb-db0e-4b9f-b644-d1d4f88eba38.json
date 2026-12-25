@@ -29,7 +29,7 @@
       },
       {
         "layer": "type",
-        "text": "It is [raw pu’er](sheng:identity), the branch of pu’er never given shou’s rapid fermentation. The leaf is fried in a wok to [kill the green](sheng:making), which stops most of its enzymes but not all, then rolled and dried in the sun. The activity that survives that heat is what lets the tea keep [changing in storage](sheng:aging) for years. Where a tea is kept is part of its history, though not a promise of quality."
+        "text": "It is [raw pu’er](sheng:identity), the branch of pu’er never given shou’s rapid fermentation. The leaf is fried in a wok to [kill the green](sheng:making), which stops most of its enzymes but not all, then rolled and dried in the sun. The activity that survives that heat is part of what lets the tea keep [changing in storage](sheng:aging) for years. Where a tea is kept is part of its history, though not a promise of quality."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:aging",
