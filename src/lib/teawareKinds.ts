@@ -1,0 +1,26 @@
+/**
+ * The kinds of teaware, one list for the public shop and Stock, in the order
+ * the shop shows them. A piece's `teaware_category` holds the id; Curate and
+ * imports may write it with a capital, or a kind of their own ("Gaiwan").
+ */
+export const TEAWARE_KINDS = [
+  { id: 'pot', label: 'Pots & Kettles', one: 'Pot' },
+  { id: 'cup', label: 'Cups & Bowls', one: 'Cup' },
+  { id: 'tray', label: 'Trays & Mats', one: 'Tray' },
+  { id: 'accessory', label: 'Accessories', one: 'Accessory' },
+  { id: 'decorative', label: 'Decorative', one: 'Decorative' },
+  { id: 'storage', label: 'Storage', one: 'Storage' },
+] as const;
+
+const known = (category: string | null | undefined) => TEAWARE_KINDS.find(kind => kind.id === category?.trim().toLowerCase());
+const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
+/** What a group of these pieces is called ("Pots & Kettles"); '' when no kind is written. */
+export function teawareGroupLabel(category: string | null | undefined): string {
+  return known(category)?.label ?? capital(category?.trim() ?? '');
+}
+
+/** What one piece is ("Pot"); '' when no kind is written. */
+export function teawareKindLabel(category: string | null | undefined): string {
+  return known(category)?.one ?? capital(category?.trim() ?? '');
+}

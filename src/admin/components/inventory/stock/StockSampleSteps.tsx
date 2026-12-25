@@ -13,7 +13,10 @@ import type { SampleHolding } from '../phone/PhoneSamplesList';
  *  walks through, each with its count, in place of the Show menu. The step is
  *  a refinement in the address (?step=); Archived also brings back the teas he
  *  passed on, which the list otherwise leaves out. */
-export function useSampleSteps(products: readonly Product[], entries: readonly TeaCompassEntry[], holdings: readonly SampleHolding[] | undefined, on: boolean): { step: SampleStep | null; shown: Product[]; bar: ReactNode } {
+/** Nobody tastes a cup; the steps are the same. */
+const WARE_WORDS: Partial<Record<SampleStep, string>> = { to_taste: 'To try', tasted: 'Tried' };
+
+export function useSampleSteps(products: readonly Product[], entries: readonly TeaCompassEntry[], holdings: readonly SampleHolding[] | undefined, on: boolean, wares = false): { step: SampleStep | null; shown: Product[]; bar: ReactNode } {
   const [params, setParams] = useSearchParams();
   const raw = params.get('step');
   const step = on && isSampleStep(raw) ? raw : null;
@@ -37,7 +40,7 @@ export function useSampleSteps(products: readonly Product[], entries: readonly T
   const choose = (next: SampleStep | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
   const bar = <CapsTabs<SampleStep | 'all'> ariaLabel="Sample steps" active={step ?? 'all'}
     onChange={id => choose(id === 'all' || id === step ? null : id)}
-    tabs={[{ id: 'all', label: 'All' }, ...SAMPLE_STEPS.map(option => ({ id: option.value, label: option.label,
+    tabs={[{ id: 'all', label: 'All' }, ...SAMPLE_STEPS.map(option => ({ id: option.value, label: wares ? WARE_WORDS[option.value] ?? option.label : option.label,
       count: option.value === 'archived' ? undefined : counts.get(option.value) ?? 0 }))]} />;
   return { step, shown, bar };
 }

@@ -1,10 +1,8 @@
 import '../../../../styles/manage-rooms.css';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, type SetURLSearchParams } from 'react-router-dom';
-import { INVENTORY_FOLD_PARAM, readInventoryFold, withInventoryFold } from '../helpers';
+import { INVENTORY_FOLD_ALL_OPEN, INVENTORY_FOLD_PARAM, readInventoryFold, withInventoryFold } from '../helpers';
 
-/** The address word for "every group open", where folded is the default. */
-const ALL_OPEN = '-';
 import { glideTeas, measureTeas } from './stockGlide';
 import { effectivePurpose, type InventoryStage } from '../domain';
 import type { Product } from '../../../types';
@@ -22,10 +20,10 @@ export function useStockLayout() {
 }
 
 /** The one next step a working tea has, or null when it has none worth a button. */
-export function stockNextStepLabel(product: Product, stage: InventoryStage): 'Review listing' | 'Develop tea' | null {
+export function stockNextStepLabel(product: Product, stage: InventoryStage): 'Review listing' | 'Develop tea' | 'Develop piece' | null {
   if (effectivePurpose(product) !== 'working') return null;
   if (stage === 'published' || stage === 'ready_private') return 'Review listing';
-  if (stage === 'needs_preparation') return 'Develop tea';
+  if (stage === 'needs_preparation') return product.type === 'Teaware' ? 'Develop piece' : 'Develop tea';
   return null;
 }
 
@@ -68,9 +66,9 @@ export function useStockGroupFolds(searchParams: URLSearchParams, setSearchParam
     [foldsByDefault, foldUnset, searching, groups, searchParams],
   );
   const setFolds = useCallback((next: ReadonlySet<string>) => setSearchParams(params => {
-    const folded = new Set([...next].filter(key => key !== ALL_OPEN));
+    const folded = new Set([...next].filter(key => key !== INVENTORY_FOLD_ALL_OPEN));
     const written = withInventoryFold(params, folded);
-    if (folded.size === 0 && foldsByDefault) written.set(INVENTORY_FOLD_PARAM, ALL_OPEN);
+    if (folded.size === 0 && foldsByDefault) written.set(INVENTORY_FOLD_PARAM, INVENTORY_FOLD_ALL_OPEN);
     return written;
   }, { replace: true }), [foldsByDefault, setSearchParams]); // history: refine
   const toggleCollapsedGroup = useCallback((groupKey: string) => {

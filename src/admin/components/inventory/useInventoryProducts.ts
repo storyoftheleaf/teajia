@@ -13,6 +13,7 @@ import { effectivePurpose, getTeaReadiness, isInventoryDraftReady, groupInventor
 import type { IncomingInventorySummary, InventoryFacetFilter, InventorySummaryStatus, InventoryWritingSummary, PersonalTastingSummary } from './domain';
 import type { InventoryCategory, InventoryProductGroup, InventorySortDirection } from './types';
 import type { SupplierOrder } from './supplierOrder';
+import { kindGroup, onSide } from './stockSides';
 import { isLowStock } from '../../../../shared/lowStock';
 
 type UseInventoryProductsArgs = {
@@ -77,7 +78,7 @@ export function useInventoryProducts({
   // effect leaves the previous holdings in the memoized results after refresh.
   const searching = Boolean(searchQuery);
   const searchIndex = useMemo(() => searching ? new Fuse(localProducts, {
-    keys: ['givenName', 'productName', 'chineseName', 'originRegion', 'vendor'],
+    keys: ['givenName', 'productName', 'chineseName', 'originRegion', 'vendor', 'material', 'teawareCategory'],
     threshold: 0.3,
     ignoreLocation: true,
   }) : null, [localProducts, searching]);
@@ -95,16 +96,10 @@ export function useInventoryProducts({
   const processedProducts = useMemo(() => {
     let result = localProducts;
 
-    if (inventoryCategory === 'teaware') {
-      result = result.filter(p => p.type === 'Teaware');
-    } else {
-      result = result.filter(p => p.type !== 'Teaware');
-    }
+    result = result.filter(p => onSide(p, inventoryCategory));
 
     if (searchIndex) {
-      result = searchIndex.search(searchQuery).map(r => r.item).filter(p =>
-        inventoryCategory === 'teaware' ? p.type === 'Teaware' : p.type !== 'Teaware'
-      );
+      result = searchIndex.search(searchQuery).map(r => r.item).filter(p => onSide(p, inventoryCategory));
     }
 
     if (teaTypeFilter) result = result.filter(product => inventoryTeaType(product.type) === inventoryTeaType(teaTypeFilter));
@@ -249,7 +244,7 @@ export function useInventoryProducts({
       // Stock spine step 2: a null owner means the row is owned by the location
       // itself (house stock), not an individual seller, label it as such rather
       // than the generic "Unknown" bucket.
-      const key = inventoryGroupBy === 'type' ? inventoryTeaType(p.type) || 'Unknown' : inventoryGroupBy === 'ownerUserId'
+      const key = inventoryGroupBy === 'type' ? kindGroup(p) || 'Unknown' : inventoryGroupBy === 'ownerUserId'
         ? (p.ownerUserId ? `Seller · ${p.ownerUserId.slice(0, 8)}` : 'House stock')
         : String((p as unknown as Record<string, unknown>)[inventoryGroupBy] ?? '').trim() || 'Unknown';
       // Suppliers typed with different capitals are one supplier (as on the
@@ -275,9 +270,7 @@ export function useInventoryProducts({
   }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType, boxOrder]);
 
   const verificationStats = useMemo(() => {
-    const categoryProducts = inventoryCategory === 'teaware'
-      ? localProducts.filter(p => p.type === 'Teaware')
-      : localProducts.filter(p => p.type !== 'Teaware');
+    const categoryProducts = localProducts.filter(p => onSide(p, inventoryCategory));
     const countable = categoryProducts.filter(p => p.status !== 'Archived');
     const verified = countable.filter(p => !!p.stockVerifiedAt).length;
     return { total: countable.length, verified, remaining: countable.length - verified };
