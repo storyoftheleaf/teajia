@@ -62,7 +62,7 @@ browser specs a pull request changed.
 
 `.github/workflows/browser-suite.yml` runs every browser spec on main, on the
 Desktop Chrome and Mobile Chrome projects (the two `tests/inventory-scroll.spec.ts`
-names), four shards, at most once every two hours. A red run names the commits
+names), six shards, at most once every two hours. A red run names the commits
 since the one before it: `git log <previous sha>..<this sha>`. To test main
 now, use Run workflow on it.
 

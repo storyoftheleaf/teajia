@@ -1,5 +1,20 @@
 import { useCallback, useState, useTransition } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+
+/**
+ * Reads the address as it is now, not as it was last drawn. BrowserRouter
+ * writes the address at once but draws it in a transition, so on a busy phone a
+ * second tap can land in between. Working from the drawn address then ignored
+ * that tap, or put back what the first one had just taken away.
+ */
+function useLiveParams(params: URLSearchParams) {
+  const { pathname } = useLocation();
+  return useCallback(() => {
+    // Already on the way to another page: its keys are not this screen's.
+    const live = window.location.pathname === pathname;
+    return new URLSearchParams(live ? window.location.search : params);
+  }, [pathname, params]);
+}
 
 /**
  * The one way an admin screen records where the person is.
@@ -19,7 +34,7 @@ import { useSearchParams } from 'react-router-dom';
  *   setQ(text);                           // a refinement: no new history entry
  *
  * `drop` removes other keys in the same move. Two setters called one after the
- * other do not add up (the second starts from the old address).
+ * other both hold, but each is its own step, so use `drop` for one move.
  *
  * `null` or '' removes the key. Other keys in the address are kept
  * unless `only` is set, which writes this key alone (a tab change that should
@@ -27,22 +42,21 @@ import { useSearchParams } from 'react-router-dom';
  */
 export function useStepParam(key: string, fallback = '') {
   const [params, setParams] = useSearchParams();
-  const raw = params.get(key);
-  const value = raw ?? fallback;
+  const value = params.get(key) ?? fallback;
+  const liveParams = useLiveParams(params);
   const set = useCallback(
     (next: string | null, options: { refine?: boolean; only?: boolean; state?: unknown; drop?: string[] } = {}) => {
+      const current = liveParams();
       // Choosing what is already showing is not a step.
-      const same = (next || fallback) === (raw ?? fallback);
-      if (same && !options.drop?.some(other => params.has(other))) return;
-      setParams(current => {
-        const out = options.only ? new URLSearchParams() : new URLSearchParams(current);
-        if (next === null || next === '') out.delete(key);
-        else out.set(key, next);
-        options.drop?.forEach(other => out.delete(other));
-        return out;
-      }, { replace: options.refine || same, state: options.state });
+      const same = (next || fallback) === (current.get(key) ?? fallback);
+      if (same && !options.drop?.some(other => current.has(other))) return;
+      const out = options.only ? new URLSearchParams() : current;
+      if (next === null || next === '') out.delete(key);
+      else out.set(key, next);
+      options.drop?.forEach(other => out.delete(other));
+      setParams(out, { replace: options.refine || same, state: options.state });
     },
-    [key, fallback, raw, params, setParams],
+    [key, fallback, liveParams, setParams],
   );
   return [value, set] as const;
 }
