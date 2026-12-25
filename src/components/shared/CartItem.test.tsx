@@ -34,6 +34,21 @@ describe('cart controls inside checkout', () => {
   });
 });
 
+describe('a tea with little left', () => {
+  const line = (stockGrams?: number) => renderToStaticMarkup(
+    <MemoryRouter><CartItemRow item={item} stockGrams={stockGrams} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,
+  );
+  it('offers no more than the shop has, and says so when the line asks for more', () => {
+    expect(line(60)).toContain('60 g left. Choose a smaller amount.');
+    expect(line(60)).not.toContain('aria-label="100g pack');
+    expect(line(100)).not.toContain(' g left');
+  });
+  it('says nothing before the catalogue is read', () => {
+    expect(line()).not.toContain(' g left');
+    expect(line()).toContain('aria-label="100g pack');
+  });
+});
+
 describe('a line whose price moved', () => {
   const line = (priceChanged: boolean) => renderToStaticMarkup(
     <MemoryRouter><CartItemRow item={item} priceChanged={priceChanged} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,

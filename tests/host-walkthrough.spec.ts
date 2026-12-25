@@ -493,7 +493,7 @@ test('a temporary interruption can be retried, and a withdrawn reservation clear
   const reservation = '**/api/rsvp/tok-rui';
   await page.route(reservation, route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Could not load your reservation' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Could not open your seat' })).toBeVisible();
   await expect(page.getByText('Jalan Raya Ubud 12')).toHaveCount(0);
   expect((await keptOnPhone(page)).photos).toBe(3);
   await page.unroute(reservation);
@@ -502,7 +502,7 @@ test('a temporary interruption can be retried, and a withdrawn reservation clear
 
   await page.route(reservation, route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Seat not found' })).toBeVisible();
   await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   await page.unroute(reservation);
   signal.on = false;
@@ -565,7 +565,7 @@ test('a confirmed cancellation retires the directions even when the next refresh
   });
   await page.getByRole('button', { name: 'Cancel my reservation' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel reservation' }).click();
-  await expect(page.getByRole('heading', { name: 'Reservation cancelled' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your seat is given back' })).toBeVisible();
   await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   await page.reload();
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
@@ -596,7 +596,7 @@ test('a withdrawal while the photo store is blocked is cleaned up when storage r
   });
   await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Seat not found' })).toBeVisible();
   await expect.poll(async () => (await keptOnPhone(page)).records).toEqual([]);
   await page.goto('/');
   await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });

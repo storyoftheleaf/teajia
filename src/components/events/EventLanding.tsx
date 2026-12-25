@@ -495,7 +495,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6" role="status">
         <div className="text-center max-w-xs">
-          <span className="sr-only">Loading event</span>
+          <span className="sr-only">Loading the table</span>
           <div className="animate-pulse">
             <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
             <div className="h-3 w-32 bg-tea-text-sec/10 rounded-md mx-auto" />
@@ -511,12 +511,13 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   }
 
   if (isError || !event) {
+    const missing = !isError || (error as { status?: number } | null)?.status === 404;
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <h1 className="h2 mb-3">Event not found</h1>
+          <h1 className="h2 mb-3">Table not found</h1>
           <p className="text-ui-12 text-tea-text-dim leading-relaxed mb-6">
-            {(error as Error)?.message || 'This event may have been removed or the link is incorrect.'}
+            {missing ? 'The host may have taken it down, or the link is not complete.' : 'It could not be opened just now. Try again in a moment.'}
           </p>
           <button
             onClick={() => navigate('/')}
@@ -1102,16 +1103,16 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {showWaitlist && !myAttendee && !seatNotice && (
             <div className="space-y-4">
               <p className="subtitle">
-                This session is fully gathered.
+                The table is full.
               </p>
               <button
                 onClick={() => setShowRSVP(true)}
                 className="btn-secondary w-full"
               >
-                Join the waitlist
+                Join the waiting list
               </button>
               <div className="pt-2">
-                <p className="text-ui-12 text-tea-text-sec mb-3">Or notify me of the next session:</p>
+                <p className="text-ui-12 text-tea-text-sec mb-3">Or tell me about the next table:</p>
                 <Suspense fallback={null}>
                   <InterestCapture slug={slug!} />
                 </Suspense>

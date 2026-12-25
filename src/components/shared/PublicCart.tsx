@@ -25,6 +25,7 @@ import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
 import { receiptItems } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, matchesPendingGuestBuyer, validateStoreCart } from '../../lib/publicCartDomain';
+import { usStateCode } from '../../lib/usShippingAddress';
 import { checkoutDetailsStorageKey, checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
 import { PhoneNumberInput } from './PhoneNumberInput';
@@ -462,7 +463,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         customer_location: location,
         delivery_address: deliveryAddress || undefined,
         delivery_city: isBaliStore && isUsDelivery(details) ? details.location.trim() : undefined,
-        delivery_state: isBaliStore && isUsDelivery(details) ? details.state.trim().toUpperCase() : undefined,
+        delivery_state: isBaliStore && isUsDelivery(details) ? usStateCode(details.state) ?? undefined : undefined,
         pickup: details.delivery === 'bali-pickup' || undefined,
         us_shipping_postcode: usShippingPostcode,
         delivery_country: isUsDelivery(details) ? 'US' : undefined,
@@ -616,7 +617,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               {placedOrder.paymentDeadline ? 'Your order is reserved.' : placedOrder.storeName}
             </p>
             {placedOrder.invoiceNumber && <p className="min-w-0 break-words num text-ui-13 text-tea-text-sec">
-              {placedOrder.paymentDeadline || placedOrder.checkExistingOrder ? 'Invoice' : 'Draft invoice'} {placedOrder.invoiceNumber}
+              {placedOrder.paymentDeadline || placedOrder.checkExistingOrder ? 'Invoice' : 'Order'} {placedOrder.invoiceNumber}
             </p>}
           </div>
           <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{receiptNextStep(placedOrder)}</p>
@@ -701,7 +702,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
             <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow
-              key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)}
+              key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)} stockGrams={catalogue?.find(entry => entry.id === item.id)?.stock_g}
               onRemove={removeItem} onUpdatePacks={onUpdatePacks} onNavigate={onClose}
               onUpdateQuantity={(key, grams, focus) => {
                 onUpdateQuantity(key, grams);
@@ -735,7 +736,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 {field('address', 'Street address and apartment', { autoComplete: 'street-address', maxLength: 500 })}
                 {field('location', 'City', { autoComplete: 'address-level2' })}
                 <div className="grid grid-cols-2 gap-3">
-                  {field('state', 'State', { 'aria-label': 'State (two-letter code)', autoComplete: 'address-level1', maxLength: 2, placeholder: 'CA' })}
+                  {field('state', 'State', { autoComplete: 'address-level1', placeholder: 'California' })}
                   {field('postcode', 'ZIP code', { autoComplete: 'postal-code' })}
                 </div>
               </> : details.delivery !== 'bali-pickup' && <>

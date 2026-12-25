@@ -21,6 +21,8 @@ interface CartItemProps {
   onNavigate?: () => void;
   /** The shop's price for this tea moved after it was added; the line shows today's. */
   priceChanged?: boolean;
+  /** What the shop has of this tea now, once the catalogue is read; the order offers no more than that. */
+  stockGrams?: number;
 }
 
 /**
@@ -38,7 +40,7 @@ interface CartItemProps {
  * Every figure is set in the numeral face and every line that holds a figure
  * aligns on the baseline, so a price never sits lower than the name beside it.
  */
-export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged }) => {
+export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged, stockGrams }) => {
   const { total, plainTotal, symbol, perGramExact } = useShopPrice();
   const fixedPack = item.exactPackPriceUsd != null;
   const displayPrice = fixedPack ? (usd: number) => formatPersonalTeaMoney(usd, 'USD') : total;
@@ -62,7 +64,13 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const packGrams = item.packGrams ?? item.quantityGrams;
   const packs = item.packs ?? 1;
   const [customGrams, setCustomGrams] = useState(String(packGrams));
-  const maximumGrams = maximumCartPackGrams(isTea ? item.unitGrams : undefined);
+  const packLimit = maximumCartPackGrams(isTea ? item.unitGrams : undefined);
+  /* A tea with less than its smallest amount left keeps the plain limit: the
+     line under its name says so, and the shop answers the request. */
+  const inStock = isTea && !fixedPack && stockGrams != null && stockGrams >= minimumOrderGrams(item.unitGrams)
+    ? Math.floor(stockGrams / (item.unitGrams ?? 1)) * (item.unitGrams ?? 1) : null;
+  const maximumGrams = inStock == null ? packLimit : Math.min(packLimit, inStock);
+  const tooMuch = inStock != null && packGrams * packs > inStock;
   const lineKey = lineKeyOf(item);
   const photo = photoFailed ? undefined : mediaUrl(item.image);
   const productPath = buildPublicProductHref({ id: item.id }, item.storeSlug === DEFAULT_PUBLIC_STORE_SLUG ? null : item.storeSlug);
@@ -155,6 +163,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
           </p>
           {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
+          {tooMuch && <p role="status" className="font-body text-ui-13 text-tea-text">{inStock} g left. Choose a smaller amount.</p>}
         </div>
       </div>
 

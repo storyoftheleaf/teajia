@@ -6,7 +6,7 @@ import type { AttentionItem } from '../../../lib/attentionTypes';
 import { serverStampDate } from '../../../lib/serverStamp';
 import { formatUsd } from '../../shared/paymentClaimDomain';
 import { firstName as givenName } from '../../people/profileFormat';
-import { needsPrice, needsStock } from '../../../admin/components/today/todayWords';
+import { needsPrice, needsQuote, needsStock } from '../../../admin/components/today/todayWords';
 import { daysWord } from '../primitives';
 
 export type PileId = 'you' | 'money' | 'parcels' | 'replies' | 'tables' | 'settle';
@@ -61,6 +61,7 @@ export function orderLine(item: AttentionItem, now = Date.now()): string {
     if (teas.length === 0) return 'sent an order request';
     return teas.length === 1 ? `asks for ${teas[0]}` : `asks for ${teas[0]} and ${daysWord(teas.length - 1)} more`;
   }
+  if (needsQuote(item)) return 'needs a shipping price';
   return needsPrice(item) ? 'an order with a line unpriced' : 'a draft to accept as an order';
 }
 
@@ -74,6 +75,7 @@ export function orderMeaning(item: AttentionItem, now = Date.now()): string {
   if (needsStock(item)) return `${who} paid ${agoWords(waited)}, but the teas have not come out of your stock count. Take stock does that, then the parcel can be marked sent.`;
   if (item.kind === 'unsent') return `${who} paid ${agoWords(waited)} and the parcel has not gone. Mark sent once it is on its way.`;
   if (item.kind === 'request') return `${who} asked for these teas from the shop ${agoWords(waited)}. Make order turns the request into an order you can price and send.`;
+  if (needsQuote(item)) return `${who} ordered from the shop and waits for the shipping price. Set shipping opens the order: save the price there, then accept it, and they can pay.`;
   return needsPrice(item)
     ? 'One of the teas on this order has no price, so it cannot be paid. Set price opens the order to fill it in.'
     : 'This began as a request and is still a draft. Accept makes it an order they can pay.';

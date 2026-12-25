@@ -377,7 +377,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
         </label>
         {errorBox}
         <Button type="submit" size="lg" fullWidth loading={submitMutation.isPending} disabled={!isValid}>
-          {inline.waitlist ? 'Join the waitlist' : requiresApproval === false || byLink ? 'Reserve my seat' : 'Request my seat'}
+          {inline.waitlist ? 'Join the waiting list' : requiresApproval === false || byLink ? 'Reserve my seat' : 'Request my seat'}
         </Button>
         {!isAuthenticated && (
           <p className="text-center text-ui-14 text-tea-text-sec">

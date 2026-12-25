@@ -136,7 +136,7 @@ async function openCart(page: Page) {
 
 async function fillOrder(page: Page) {
   await page.getByLabel('City', { exact: true }).fill('Los Angeles');
-  await page.getByLabel('State (two-letter code)', { exact: true }).fill('CA');
+  await page.getByLabel('State', { exact: true }).fill('CA');
   await page.getByLabel('ZIP code', { exact: true }).fill('90012');
   await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
   await page.getByLabel('Your name', { exact: true }).fill('Rayi');

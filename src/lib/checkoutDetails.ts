@@ -1,4 +1,4 @@
-import { validateUsShippingAddress } from './usShippingAddress';
+import { usStateCode, validateUsShippingAddress } from './usShippingAddress';
 
 export type DeliveryChoice = 'bali-delivery' | 'bali-pickup' | 'indonesia' | 'international';
 export type ReplyChannel = 'whatsapp' | 'website' | 'whatsapp-chat';
@@ -48,7 +48,7 @@ export function isUsDelivery(details: CheckoutDetails): boolean {
 }
 
 export function checkoutLocation(details: CheckoutDetails): string {
-  const area = [details.location.trim(), ...(isUsDelivery(details) && details.state.trim() ? [details.state.trim().toUpperCase()] : [])].join(', ');
+  const area = [details.location.trim(), ...(isUsDelivery(details) && details.state.trim() ? [usStateCode(details.state) ?? details.state.trim()] : [])].join(', ');
   if (details.delivery === 'bali-pickup') return 'Pickup requested in Bali, Indonesia';
   if (details.delivery === 'bali-delivery') return `${area}, Bali, Indonesia`;
   const place = [area, details.postcode.trim()].filter(Boolean).join(' ');
