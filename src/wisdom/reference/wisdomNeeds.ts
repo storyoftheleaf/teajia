@@ -89,12 +89,12 @@ function need(kind: WisdomNeedKind, label: string, state: WisdomNeedState, pageI
 /** The place page for one origin part: a place page whose id, label or place claims name it. */
 function placePage(layer: WisdomLayer | undefined, part: string): WisdomPageRef | undefined {
   if (!layer) return undefined;
-  const words = normalizedWords(part);
-  return layer.pages.find(page => PLACE_KINDS.has(page.kind) && (
+  const written = [part, ...placeAliases(part)].map(normalizedWords);
+  return layer.pages.find(page => PLACE_KINDS.has(page.kind) && written.some(words => (
     page.id === words.replace(/ /g, '-')
     || placeAliases(page.label).some(alias => normalizedWords(alias) === words)
     || layer.claims.some(claim => claim.pageId === page.id && claim.appliesWhen.origin_includes?.includes(words))
-  ));
+  )));
 }
 
 function placeNeed(product: WisdomNeedsProduct, sources: WisdomNeedsSources): WisdomNeed {

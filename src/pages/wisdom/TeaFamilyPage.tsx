@@ -57,7 +57,7 @@ const TeaFamilyPage: React.FC = () => {
           <div className="mt-8">
             <Fact label="Holding"><Link to="/wisdom/types" className={`${QUIET_LINK} tap-target`}>Tea Types</Link></Fact>
           </div>
-          <section className={SPACE.section}>
+          {types.length > 0 && <section className={SPACE.section}>
             <SectionHead label="Types in this family" count={types.length || undefined} />
             <IndexList>
               {types.map(type => (
@@ -65,11 +65,11 @@ const TeaFamilyPage: React.FC = () => {
                   key={type.id}
                   to={`/wisdom/type/${type.id}`}
                   name={type.name}
-                  cells={[`${type.productIds.length} ${type.productIds.length === 1 ? 'tea' : 'teas'}`]}
+                  cells={[type.productIds.length ? `${type.productIds.length} ${type.productIds.length === 1 ? 'tea' : 'teas'}` : undefined]}
                 />
               ))}
             </IndexList>
-          </section>
+          </section>}
           <WisdomCitedIn pageId={family.id} />
           <ReferenceFactSections
             facts={family.facts}

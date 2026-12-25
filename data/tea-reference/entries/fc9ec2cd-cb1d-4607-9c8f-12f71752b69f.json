@@ -31,7 +31,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "The leaf was made as [raw pu’er](sheng:identity), the branch that skips ripe pu’er’s fast fermentation. It was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun, and because that heat stops much of the leaf’s enzymes but not all, and the leaf is never hot air dried afterwards, what survives lets the tea keep changing for years. This lot was never pressed, so it has aged as loose rough tea rather than as a cake."
+        "text": "The leaf was made as [raw pu’er](sheng:identity), the branch that skips ripe pu’er’s fast fermentation. It was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun, and because that heat stops much of the leaf’s enzymes but not all, and the leaf is never hot air dried afterwards, what survives helps the tea keep changing for years. This lot was never pressed, so it has aged as loose rough tea rather than as a cake."
       },
       {
         "layer": "age",
@@ -72,11 +72,11 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

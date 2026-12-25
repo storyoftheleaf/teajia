@@ -29,7 +29,7 @@
       },
       {
         "layer": "type",
-        "text": "The wok heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives lets it keep [changing through storage](sheng:aging) for years. Where and how it is kept becomes part of its history."
+        "text": "The wok heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives helps it keep [changing through storage](sheng:aging) for years. Where and how it is kept becomes part of its history."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

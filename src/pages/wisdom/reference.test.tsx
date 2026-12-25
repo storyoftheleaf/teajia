@@ -851,13 +851,12 @@ describe('Tea Reference type preview', () => {
     expect(html.indexOf('>Exact lot source description<')).toBeLessThan(html.indexOf('A statement scoped only'));
   });
 
-  it('renders the family-to-type path in the Wisdom frame and omits an unmatched type', () => {
+  it('renders the family-to-type path in the Wisdom frame', () => {
     const index = renderPreview('/wisdom/types');
     expect(index).toContain('aria-label="The wisdom base"');
     expect(index).toContain('Tea families');
     expect(index).toContain('href="/wisdom/family/puer"');
     expect(index).toContain('href="/wisdom/type/sheng"');
-    expect(index).not.toContain('href="/wisdom/type/shou"');
     expect(index).toContain('href="/wisdom/types"');
     expect(index).toContain('>Types<');
     expect(index).toContain('9 sections');
@@ -921,9 +920,12 @@ describe('Tea Reference type preview', () => {
     expect(html).not.toContain('href="/shop/product/sheng-sold-out-cake"');
   });
 
-  it('explains a valid catalogue with no product-connected tea types', () => {
+  it('lists every written family and type when the shop has no tea of them', () => {
     const html = renderPreview('/wisdom/types', []);
-    expect(html).toContain('No tea family or type is connected to the public catalogue right now.');
+    expect(html).toContain('href="/wisdom/family/yellow"');
+    expect(html).toContain('href="/wisdom/type/longjing"');
+    expect(html).not.toContain('0 teas');
+    expect(renderPreview('/wisdom/family/yellow', [])).not.toContain('Tea family not found');
   });
 });
 

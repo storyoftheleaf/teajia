@@ -30,7 +30,7 @@
       },
       {
         "layer": "type",
-        "text": "Like all [raw pu’er](sheng:making), the leaf was fried to stop most of its own enzymes, then dried in the sun and never with hot air. The activity that survived is what has let it keep changing for years. It was never pressed and has stayed as [maocha](sheng:processing), the rough tea in its loose state."
+        "text": "Like all [raw pu’er](sheng:making), the leaf was fried to stop most of its own enzymes, then dried in the sun and never with hot air. The activity that survived is part of what has let it keep changing for years. It was never pressed and has stayed as [maocha](sheng:processing), the rough tea in its loose state."
       },
       {
         "layer": "age",
@@ -51,7 +51,7 @@
   "claimUses": [
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",
@@ -63,7 +63,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",

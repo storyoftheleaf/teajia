@@ -21,7 +21,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "You are looking at loose raw pu’er from the 1980s. Tea like this begins with [leaf from Yunnan’s large leaf trees](sheng:making), which is withered, fried in a wok, rolled and laid out in the sun to dry. The wok stops most of the enzymes in the leaf, but a few come through, and because no hot air is used afterwards they stay active. That small remainder is what lets a raw pu’er keep changing for years. Leaf at this point is called [maocha](sheng:processing), or rough tea, and it can be left loose or steamed and pressed."
+        "text": "You are looking at loose raw pu’er from the 1980s. Tea like this begins with [leaf from Yunnan’s large leaf trees](sheng:making), which is withered, fried in a wok, rolled and laid out in the sun to dry. The wok stops most of the enzymes in the leaf, but a few come through, and because no hot air is used afterwards they stay active. That small remainder is part of what lets a raw pu’er keep changing for years. Leaf at this point is called [maocha](sheng:processing), or rough tea, and it can be left loose or steamed and pressed."
       },
       {
         "layer": "age",
@@ -45,7 +45,7 @@
   "claimUses": [
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

@@ -73,6 +73,22 @@
       "parent": "fujian"
     },
     {
+      "id": "assam",
+      "label": "Assam",
+      "kind": "cultivar",
+      "cn": "阿萨姆",
+      "leaf": "red-dark",
+      "growsIn": "yuchi"
+    },
+    {
+      "id": "ba-xian",
+      "label": "Ba Xian (Eight Immortals Dancong)",
+      "kind": "cultivar",
+      "cn": "八仙",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "bai-ji-guan",
       "label": "Bai Ji Guan",
       "kind": "cultivar",
@@ -81,12 +97,28 @@
       "growsIn": "wuyi-mountains"
     },
     {
+      "id": "bamboo-tube",
+      "label": "Bamboo tube tea",
+      "kind": "leaf_grade",
+      "cn": "竹筒茶",
+      "leaf": "sheng",
+      "open": "any"
+    },
+    {
       "id": "banzhang",
       "label": "Banzhang",
       "kind": "tea_area",
       "cn": "班章",
       "leaf": "sheng",
       "parent": "menghai-county"
+    },
+    {
+      "id": "basket-tea",
+      "label": "Basket tea",
+      "kind": "leaf_grade",
+      "cn": "篓装茶",
+      "leaf": "dark",
+      "kindOf": "dark"
     },
     {
       "id": "beipu",
@@ -103,6 +135,14 @@
       "cn": "本山",
       "leaf": "oolong-rolled",
       "growsIn": "anxi"
+    },
+    {
+      "id": "bi-luo-chun",
+      "label": "Bi Luo Chun",
+      "kind": "tea_type",
+      "cn": "碧螺春",
+      "leaf": "green",
+      "parent": "green"
     },
     {
       "id": "bingdao",
@@ -159,6 +199,14 @@
       ]
     },
     {
+      "id": "charcoal-roast",
+      "label": "Charcoal roast",
+      "kind": "leaf_grade",
+      "cn": "炭焙",
+      "leaf": "oolong-dark",
+      "open": "any"
+    },
+    {
       "id": "cui-yu",
       "label": "Cui Yu (TTES 13)",
       "kind": "cultivar",
@@ -173,6 +221,14 @@
       "cn": "大红袍",
       "leaf": "oolong-dark",
       "growsIn": "wuyi-mountains"
+    },
+    {
+      "id": "da-li-cha",
+      "label": "Dali tea (Camellia taliensis)",
+      "kind": "cultivar",
+      "cn": "大理茶",
+      "leaf": "sheng",
+      "growsIn": "yunnan"
     },
     {
       "id": "da-xue-shan",
@@ -223,6 +279,17 @@
       "parent": "red",
       "madeIn": [
         "lincang"
+      ]
+    },
+    {
+      "id": "dong-ding",
+      "label": "Dong Ding",
+      "kind": "tea_type",
+      "cn": "冻顶",
+      "leaf": "oolong-rolled",
+      "parent": "oolong",
+      "madeIn": [
+        "lugu"
       ]
     },
     {
@@ -390,6 +457,14 @@
       "open": "any"
     },
     {
+      "id": "honey-fragrance",
+      "label": "Honey fragrance, mi xiang",
+      "kind": "leaf_grade",
+      "cn": "蜜香",
+      "leaf": "oolong-tippy",
+      "open": "any"
+    },
+    {
       "id": "hong-yu",
       "label": "Hong Yu (Ruby, TTES 18)",
       "kind": "cultivar",
@@ -442,6 +517,14 @@
       "open": "any"
     },
     {
+      "id": "huangshan",
+      "label": "Huangshan",
+      "kind": "tea_area",
+      "cn": "黄山",
+      "leaf": "green",
+      "parent": "anhui"
+    },
+    {
       "id": "jiangcheng",
       "label": "Jiangcheng",
       "kind": "tea_area",
@@ -456,6 +539,17 @@
       "cn": "鸡笼刊",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "jin-jun-mei",
+      "label": "Jin Jun Mei",
+      "kind": "tea_type",
+      "cn": "金骏眉",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "tongmu-village-wuyi"
+      ]
     },
     {
       "id": "jin-xuan",
@@ -488,6 +582,17 @@
       "cn": "康砖",
       "parent": "sichuan-dark",
       "kindOf": "sichuan-dark"
+    },
+    {
+      "id": "keemun",
+      "label": "Keemun (Qimen red tea)",
+      "kind": "tea_type",
+      "cn": "祁门红茶",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "qimen"
+      ]
     },
     {
       "id": "kunlu-mountain",
@@ -561,6 +666,17 @@
       "parent": "cangwu"
     },
     {
+      "id": "longjing",
+      "label": "Longjing (Dragon Well)",
+      "kind": "tea_type",
+      "cn": "龙井",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "west-lake-hangzhou"
+      ]
+    },
+    {
       "id": "lugu",
       "label": "Lugu",
       "kind": "tea_area",
@@ -599,12 +715,28 @@
       "kindOf": "liu-bao"
     },
     {
+      "id": "mansong",
+      "label": "Mansong",
+      "kind": "tea_area",
+      "cn": "曼松",
+      "leaf": "sheng",
+      "parent": "yi-bang-village-yunnan"
+    },
+    {
       "id": "manzhuan",
       "label": "Manzhuan",
       "kind": "tea_area",
       "cn": "蛮砖",
       "leaf": "sheng",
       "parent": "yunnan"
+    },
+    {
+      "id": "mao-jian",
+      "label": "Mao Jian, downy tips",
+      "kind": "leaf_grade",
+      "cn": "毛尖",
+      "leaf": "green",
+      "open": "any"
     },
     {
       "id": "mao-xie",
@@ -621,6 +753,14 @@
       "cn": "梅占",
       "leaf": "oolong-dark",
       "growsIn": "anxi"
+    },
+    {
+      "id": "mengding-mountain-ya-an",
+      "label": "Mengding Mountain",
+      "kind": "tea_area",
+      "cn": "蒙顶山",
+      "leaf": "green",
+      "parent": "ya-an"
     },
     {
       "id": "menghai-county",
@@ -647,6 +787,14 @@
       "parent": "lincang"
     },
     {
+      "id": "mengsong",
+      "label": "Mengsong",
+      "kind": "tea_area",
+      "cn": "勐宋",
+      "leaf": "sheng",
+      "parent": "menghai-county"
+    },
+    {
       "id": "mi-lan-xiang",
       "label": "Mi Lan Xiang",
       "kind": "cultivar",
@@ -661,6 +809,14 @@
       "cn": "母树",
       "leaf": "oolong-dark",
       "open": "any"
+    },
+    {
+      "id": "mushroom-tuo",
+      "label": "Mushroom tuo (jincha)",
+      "kind": "leaf_grade",
+      "cn": "紧茶",
+      "leaf": "sheng",
+      "kindOf": "puer"
     },
     {
       "id": "muzha",
@@ -738,6 +894,14 @@
       ]
     },
     {
+      "id": "osmanthus-scented",
+      "label": "Osmanthus scented tea",
+      "kind": "leaf_grade",
+      "cn": "桂花茶",
+      "leaf": "oolong",
+      "open": "any"
+    },
+    {
       "id": "pasha",
       "label": "Pasha",
       "kind": "tea_area",
@@ -790,12 +954,28 @@
       ]
     },
     {
+      "id": "qi-lan",
+      "label": "Qi Lan",
+      "kind": "cultivar",
+      "cn": "奇兰",
+      "leaf": "oolong-rolled",
+      "growsIn": "fujian"
+    },
+    {
       "id": "qi-men-zhong",
       "label": "Qimen Zhong",
       "kind": "cultivar",
       "cn": "祁门种",
       "leaf": "red-dark",
       "growsIn": "qimen"
+    },
+    {
+      "id": "qi-zi-bing",
+      "label": "Seven-son cake",
+      "kind": "leaf_grade",
+      "cn": "七子饼",
+      "leaf": "sheng",
+      "kindOf": "puer"
     },
     {
       "id": "qimen",
@@ -834,6 +1014,17 @@
       "cn": "肉桂",
       "leaf": "oolong-dark",
       "growsIn": "wuyi-mountains"
+    },
+    {
+      "id": "ruicaokui",
+      "label": "Ruicaokui",
+      "kind": "tea_type",
+      "cn": "瑞草魁",
+      "leaf": "green-needle",
+      "parent": "green",
+      "madeIn": [
+        "anhui"
+      ]
     },
     {
       "id": "san-he-liu-bao",
@@ -987,6 +1178,14 @@
       ]
     },
     {
+      "id": "taiwanese-wild-tea",
+      "label": "Taiwanese wild tea",
+      "kind": "cultivar",
+      "cn": "台湾山茶",
+      "leaf": "red-dark",
+      "growsIn": "taiwan"
+    },
+    {
       "id": "tea-heads",
       "label": "Tea heads",
       "kind": "tea_type",
@@ -1011,6 +1210,14 @@
       "cn": "三鹤",
       "parent": "liu-bao",
       "kindOf": "liu-bao"
+    },
+    {
+      "id": "tie-bing",
+      "label": "Iron cake",
+      "kind": "leaf_grade",
+      "cn": "铁饼",
+      "leaf": "sheng",
+      "kindOf": "puer"
     },
     {
       "id": "tie-guan-yin",
@@ -1048,11 +1255,54 @@
       "parent": "wuyi-mountains"
     },
     {
+      "id": "tribute-tea",
+      "label": "Tribute tea",
+      "kind": "leaf_grade",
+      "cn": "贡茶",
+      "leaf": "sheng",
+      "open": "any"
+    },
+    {
       "id": "tuo-cha",
       "label": "Tuo cha",
       "kind": "leaf_grade",
       "cn": "沱茶",
       "leaf": "sheng",
+      "open": "any"
+    },
+    {
+      "id": "wangong-and-bohetang",
+      "label": "Wangong and Bohetang",
+      "kind": "tea_area",
+      "cn": "弯弓与薄荷塘",
+      "leaf": "sheng",
+      "parent": "greater-yiwu"
+    },
+    {
+      "id": "wenshan-baozhong",
+      "label": "Wenshan Baozhong",
+      "kind": "tea_type",
+      "cn": "文山包种",
+      "leaf": "oolong-twisted",
+      "parent": "oolong",
+      "madeIn": [
+        "pinglin-district-new-taipei"
+      ]
+    },
+    {
+      "id": "west-lake-hangzhou",
+      "label": "West Lake",
+      "kind": "tea_area",
+      "cn": "西湖",
+      "leaf": "green",
+      "parent": "zhejiang"
+    },
+    {
+      "id": "wet-stored",
+      "label": "Wet storage",
+      "kind": "leaf_grade",
+      "cn": "湿仓",
+      "leaf": "dark",
       "open": "any"
     },
     {
@@ -1133,12 +1383,28 @@
       "kindOf": "shou"
     },
     {
+      "id": "xiao-ye-zhong",
+      "label": "Yunnan small leaf (Xiao Ye Zhong)",
+      "kind": "cultivar",
+      "cn": "小叶种",
+      "leaf": "sheng",
+      "growsIn": "yunnan"
+    },
+    {
       "id": "xigui",
       "label": "Xigui",
       "kind": "tea_area",
       "cn": "昔归",
       "leaf": "sheng",
       "parent": "lincang"
+    },
+    {
+      "id": "xing-ren-xiang",
+      "label": "Xing Ren Xiang (almond aroma Dancong)",
+      "kind": "cultivar",
+      "cn": "杏仁香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "y562",
@@ -1191,6 +1457,13 @@
       ]
     },
     {
+      "id": "yellow",
+      "label": "Yellow tea (huang cha)",
+      "kind": "tea_family",
+      "cn": "黄茶",
+      "leaf": "yellow"
+    },
+    {
       "id": "yellow-label",
       "label": "Yellow Label",
       "kind": "leaf_grade",
@@ -1236,6 +1509,14 @@
       "kind": "tea_type",
       "cn": "云南白茶",
       "parent": "white"
+    },
+    {
+      "id": "zhejiang",
+      "label": "Zhejiang",
+      "kind": "major_region",
+      "cn": "浙江",
+      "leaf": "green",
+      "country": "china"
     },
     {
       "id": "zhenghe",

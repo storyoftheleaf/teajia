@@ -48,7 +48,7 @@ const TeaTypePage: React.FC = () => {
 
   // A type with a written page reads in full from its claims when the shop has no tea of it (in
   // preview, a draft page too).
-  if (catalogue && !type && writtenTypePage) return <ClaimPage kind="tea_type" />;
+  if (catalogue && !type?.productIds.length && writtenTypePage) return <ClaimPage kind="tea_type" />;
 
   if (catalogue && !type) {
     return (

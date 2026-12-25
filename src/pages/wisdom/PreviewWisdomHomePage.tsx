@@ -58,7 +58,7 @@ export function previewWisdomHomeHoldings(catalogue: TeaReferenceCatalogue | nul
         label: 'Tea Types',
         to: '/wisdom/types',
         count: catalogue.families.length + catalogue.types.length,
-        description: 'Tea families and the sellable identities they contain, connected to teas in the public shop.',
+        description: 'Tea families and the types they hold, connected to teas in the shop.',
       },
     ];
   });

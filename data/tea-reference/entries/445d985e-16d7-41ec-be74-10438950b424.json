@@ -25,7 +25,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A loose [raw pu’er](sheng:identity) from Yunnan. Raw is the undarkened branch of pu’er, the one never given shou’s fast fermentation. Its leaf comes from the province’s large leaf tea trees. It is withered, then fried in a wok to [kill the green](sheng:making), rolled, and dried in the sun. The heat stops most of the leaf’s own enzymes but not all. Because the leaf is never hot air dried afterwards, the activity that survives is what lets the tea keep changing for years. This one was never pressed. It is sold loose, as the rough tea called [maocha](sheng:processing)."
+        "text": "A loose [raw pu’er](sheng:identity) from Yunnan. Raw is the undarkened branch of pu’er, the one never given shou’s fast fermentation. Its leaf comes from the province’s large leaf tea trees. It is withered, then fried in a wok to [kill the green](sheng:making), rolled, and dried in the sun. The heat stops most of the leaf’s own enzymes but not all. Because the leaf is never hot air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. This one was never pressed. It is sold loose, as the rough tea called [maocha](sheng:processing)."
       },
       {
         "layer": "type",
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",
@@ -63,7 +63,7 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:common-impressions",

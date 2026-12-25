@@ -3,28 +3,23 @@
   "name": "Ba Xian",
   "chineseName": "八仙",
   "altNames": [
-    "Eight Immortals Dan Cong"
+    "Eight Immortals Dan Cong",
+    "Ba Xian Guo Hai"
   ],
   "originCountry": "China",
   "originRegion": "Phoenix Mountains (Guangdong)",
   "developedYear": null,
   "parentage": null,
-  "description": "'Eight Immortals'. A Phoenix Mountain plant grown for Dan Cong oolong. The story told of its name is that eight young plants raised from one older bush lived, and that in 1958 a visitor likened them to the Eight Immortals crossing the sea.",
+  "description": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Ba Xian Dan Cong": "A Phoenix Mountain oolong."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

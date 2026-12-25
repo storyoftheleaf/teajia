@@ -64,7 +64,7 @@ hsinchu,Hsinchu,Taiwan,,,,
 hsinchu-county,Hsinchu County,Taiwan,Hsinchu,200-1200m,Mountainous region known for Oriental Beauty oolong,
 hualien-county,Hualien County,Taiwan,Hualien,300-1500m,Eastern Taiwan with mountainous terrain,
 huangshan,Huangshan,China,,,,
-huangshan-mountains,Huangshan Mountains,China,Anhui,600-1200m,"Famous scenic mountains with granite peaks and pine forests, ideal for green tea",
+huangshan-mountains,Huangshan Mountains,China,Anhui,peaks above 1800 m,"The climate is moist, and cloud covers much of the high park on most days.","A granite range in southern Anhui and the tea hills around it, home of Huangshan Maofeng and Taiping Houkui."
 hukou-township-anxi,"Hukou Township, Anxi",China,Fujian,300-700m,Traditional area for Huang Jin Gui cultivation,
 hunan,Hunan,China,,,,
 huoshan,Huoshan,China,,,,
@@ -101,12 +101,14 @@ lushan,Lushan,China,,,,
 luxi,Luxi,China,Anhui,,,"Low, wooded river country in the southwest of Qimen County, where the basket tea An Cha is made."
 mae-salong-chiang-rai,"Mae Salong, Chiang Rai",Thailand,Chiang Rai,800-1300m,Chinese-settled area with traditional tea cultivation,
 mahei,Mahei,China,Yunnan,1300m (approx.),"Village within the Yiwu tea region, Xishuangbanna; ancient tea forests, source of some of the most sought-after raw material in the pu-erh world.",
+mansong,Mansong,China,Yunnan,,,"A village area on Yibang mountain in Mengla County, named for the small leaf tea once sent to the Qing court."
 manzhuan,Manzhuan,China,Yunnan,,,"One of the old Six Great Tea Mountains, in Xiangming township of Mengla County, known for strong tea."
 meghalaya,Meghalaya,India,,,,
-mengding-mountain-ya-an,"Mengding Mountain, Ya'an",China,Sichuan,800-1400m,"Historic tea mountain, birthplace of tea cultivation in China",
+mengding-mountain-ya-an,"Mengding Mountain, Ya'an",China,Sichuan,highest peak 1456 m,"Rainfall is above 2,000 millimetres in most years.","A cluster of five peaks in Mingshan district, Ya'an, on the south western rim of the Sichuan Basin."
 menghai,Menghai,China,,,,
 mengku-township-lincang,"Mengku Township, Lincang",China,Yunnan,,"The yearly average is 18 degrees Celsius with 1,700 to 1,900 millimetres of rain.","Mengku is a township of Shuangjiang County, Lincang, with tea villages on both sides of the Nanmeng River valley."
 mengla,Mengla,China,,,,
+mengsong,Mengsong,China,Yunnan,"peak about 2430 m, Baotang about 1600 to 1800 m",Cloud and mist wrap the mountain for much of the year.,"A mountain township of Menghai County in Xishuangbanna, with old tea villages on three sides of its highest peak."
 miaoli-county,Miaoli County,Taiwan,Miaoli,300-1000m,Central Taiwan hills suitable for various tea types,
 mie-prefecture,Mie Prefecture,Japan,Mie,100-500m,Central Japan with mountain regions for quality tea,
 mingjian-township-nantou,"Mingjian Township, Nantou",Taiwan,Nantou,200-800m,Lower altitude area for commercial tea production,
@@ -162,11 +164,12 @@ uji-city-kyoto,"Uji City, Kyoto",Japan,Kyoto,50-300m,Famous for high-grade Match
 uva,Uva,Sri Lanka,,,,
 valle-del-cauca,Valle del Cauca,Colombia,Valle del Cauca,1200-1800m,High altitude valley suitable for tea cultivation,
 vietnam,Vietnam,Vietnam,,,,
+wangong-and-bohetang,Wangong and Bohetang,China,Yunnan,,,"Two forest tea grounds on the old Mansa mountain, in the Yiwu area of Mengla County."
 wawee-chiang-rai,"Wawee, Chiang Rai",Thailand,Chiang Rai,1000-1400m,High altitude area for premium tea production,
 wazuka,Wazuka,Japan,,,,
 wazuka-town-kyoto,"Wazuka Town, Kyoto",Japan,Kyoto,200-500m,Mountain area known for traditional tea cultivation,
 wenshan,Wenshan,Taiwan,,,,
-west-lake-hangzhou,"West Lake, Hangzhou",China,Zhejiang,100-300m,"Lake microclimate with morning mist, perfect for Long Jing cultivation",
+west-lake-hangzhou,"West Lake, Hangzhou",China,Zhejiang,,,"Low hills and valleys beside West Lake in Hangzhou, Zhejiang, the protected home ground of West Lake Longjing."
 wudong-mountain-chaozhou,"Wudong Mountain, Chaozhou",China,Guangdong,summit about 1391 m,"Cool, wet and often in cloud, with about eight overcast and rainy days in ten during April and a few short frosts in winter.","The second highest peak of Phoenix Mountain in Chaozhou, known for its height and for the oldest Dancong trees."
 wuliang-mountain,Wuliang Mountain,China,Yunnan,,"Monsoon climate with a wet summer and a dry misty winter; much of the range is forest, part of it a national nature reserve.","Long mountain range in west-central Yunnan, running from Nanjian through Jingdong, Zhenyuan and Jinggu toward Ning'er, known for old wild and planted tea trees."
 wuyi,Wuyi,China,,,,

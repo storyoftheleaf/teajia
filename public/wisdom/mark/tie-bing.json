@@ -1,0 +1,18 @@
+{
+  "id": "tie-bing",
+  "name": "Iron cake",
+  "chineseName": "铁饼",
+  "altNames": [
+    "Tie Bing",
+    "Tiebing",
+    "鐵餅"
+  ],
+  "appliesToTypes": [
+    "Sheng",
+    "Shou"
+  ],
+  "description": "Pu'er pressed very hard into a flat disc in a metal mould, with no cloth bag.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

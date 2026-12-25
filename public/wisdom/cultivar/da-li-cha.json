@@ -1,0 +1,27 @@
+{
+  "id": "da-li-cha",
+  "name": "Da Li Cha",
+  "chineseName": "大理茶",
+  "altNames": [
+    "Camellia taliensis",
+    "Ye Cha"
+  ],
+  "originCountry": "China",
+  "originRegion": "Western Yunnan",
+  "developedYear": null,
+  "parentage": "A wild species of its own, Camellia taliensis",
+  "description": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": null,
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

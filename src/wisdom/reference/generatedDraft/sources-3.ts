@@ -5,6 +5,474 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "jingmai-ancient-teagardens-jee-2023",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+    "author": "",
+    "publishedDate": "2023-07-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
+  },
+  {
+    "sourceId": "jingmai-bulang-dai-jee-2023",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+    "author": "",
+    "publishedDate": "2023-07-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
+  },
+  {
+    "sourceId": "jino-people-zhwiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jino people (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E8%AF%BA%E6%97%8F"
+  },
+  {
+    "sourceId": "kangzhuan-theabrownins-2022",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Green extraction, chemical composition, and in vitro antioxidant activity of theabrownins from Kangzhuan dark tea",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9589173/"
+  },
+  {
+    "sourceId": "keemun-drying-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Time-dependent changes of aroma and volatile compounds during drying of Keemun black tea",
+    "author": "Otgonbat Erdenechimeg",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13671055/"
+  },
+  {
+    "sourceId": "keemun-process-2023",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
+    "author": "Xu Yujie",
+    "publishedDate": "2023-09",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37780253/"
+  },
+  {
+    "sourceId": "kong-jinguanyin-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Impact of tea green leafhopper puncturing on the aroma profile of high-aroma oolong tea cultivars Jinguanyin and Jinmudan",
+    "author": "Kong and others",
+    "publishedDate": "2025-10",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550191/"
+  },
+  {
+    "sourceId": "lapsang-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Lapsang souchong",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Lapsang_souchong"
+  },
+  {
+    "sourceId": "lapsang-longan-2026",
+    "publisher": "Food Chemistry: X (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Key aroma contributors and perceptual interactions of dried longan-like aroma in Lapsang Souchong black tea with different natural aging times",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587905/"
+  },
+  {
+    "sourceId": "leaf-size-gwas-2020",
+    "publisher": "PeerJ",
+    "publisherRoleLabel": "Original research",
+    "title": "Development of core-collections for Guizhou tea genetic resources and GWAS of leaf size using SNP developed by genotyping-by-sequencing",
+    "author": "Niu Suzhen and others",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075365/"
+  },
+  {
+    "sourceId": "lei-biluochun-gwas-2023",
+    "publisher": "Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Genome-Wide Association Studies of Biluochun Tea Plant Populations in Dongting Mountain",
+    "author": "Lei Xiaogang et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650078/"
+  },
+  {
+    "sourceId": "li-2016",
+    "publisher": "Plant Physiology and Biochemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Developmental changes in carbon and nitrogen metabolism affect tea quality in different leaf position",
+    "author": "Li Zhi-Xin",
+    "publishedDate": "2016-09",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27380366/"
+  },
+  {
+    "sourceId": "li-2024-two-camellia",
+    "publisher": "Biomolecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Insights into the metabolite profiles of two Camellia species in Yunnan Province through metabolomic and transcriptomic analysis",
+    "author": "",
+    "publishedDate": "2024-09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430766/"
+  },
+  {
+    "sourceId": "li-anthracnose-2026",
+    "publisher": "BMC Plant Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Multi-omics profiling of defense enzymes and phenylpropanoid regulation in Camellia sinensis post-Colletotrichum camelliae inoculation",
+    "author": "Min Li et al.",
+    "publishedDate": "2026-09",
+    "url": "https://doaj.org/article/71543c8dd74947f09437fa2ddd05dd4f"
+  },
+  {
+    "sourceId": "li-beauty-2023",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Chemical and Quality Analysis of Beauty Tea Processed from Fresh Leaves of Tieguanyin Variety with Different Puncturing Degrees",
+    "author": "Li M and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10178084/"
+  },
+  {
+    "sourceId": "li-cp-2021",
+    "publisher": "BMC Genomics",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative chloroplast genomes: insights into the evolution of the chloroplast genome of Camellia sinensis and the phylogeny of Camellia",
+    "author": "Li Li, Yunfei Hu et al.",
+    "publishedDate": "2021-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7912895/"
+  },
+  {
+    "sourceId": "li-pile-aroma-2024",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Exploring microbial and moist-heat effects on Pu-erh tea volatiles and understanding the methoxybenzene formation mechanism using molecular sensory science",
+    "author": "Li Tiehan and colleagues",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231526/"
+  },
+  {
+    "sourceId": "li-water-2024",
+    "publisher": "MDPI Water",
+    "publisherRoleLabel": "Original research",
+    "title": "Estimation of Pollution Export Coefficients of Tea Farms and Its Application in Watershed Management",
+    "author": "Chia-Chun Ho and others",
+    "publishedDate": "2024",
+    "url": "https://www.mdpi.com/2073-4441/16/11/1603"
+  },
+  {
+    "sourceId": "lin-compression-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Impact of compression methods on flavor profile of white tea: Integrated analysis of appearance, aroma, and taste",
+    "author": "Lin Hongzheng and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12139221/"
+  },
+  {
+    "sourceId": "lin-elements-2026",
+    "publisher": "MDPI Horticulturae",
+    "publisherRoleLabel": "Original research",
+    "title": "Multi-Element Absorption, Enrichment and Translocation of Tea Trees in Different Rock Zones of Wuyishan and Their Effects on Tea Quality",
+    "author": "Lin Shaoxiong et al.",
+    "publishedDate": "2026-07",
+    "url": "https://www.mdpi.com/2311-7524/12/8/939"
+  },
+  {
+    "sourceId": "lin-meizhan-2022",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Original research",
+    "title": "Quality Difference Analysis of Meizhan Black Tea and Meizhan White Tea",
+    "author": "Lin Yanping, Huang Yibiao",
+    "publishedDate": "2022-02",
+    "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
+  },
+  {
+    "sourceId": "lincang-genomes-2022",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
+    "author": "Yahui Lei, Ling Yang and colleagues",
+    "publishedDate": "2022",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.984422/full"
+  },
+  {
+    "sourceId": "lincang-resequencing-frontiers-2022",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
+    "author": "Yahui Lei et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
+  },
+  {
+    "sourceId": "liu-2012-taliensis",
+    "publisher": "BMC Evolutionary Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Phylogeography of Camellia taliensis inferred from chloroplast and nuclear DNA",
+    "author": "Liu Yang et al.",
+    "publishedDate": "2012-06",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3495649/"
+  },
+  {
+    "sourceId": "liu-2019",
+    "publisher": "Biomolecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Raw bowl tea (tuocha) polyphenol prevention of nonalcoholic fatty liver disease in mice",
+    "author": "Liu B",
+    "publishedDate": "2019-09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6770140/"
+  },
+  {
+    "sourceId": "liu-2022-oolong-chloroplast",
+    "publisher": "Heliyon",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative phylogenetic analysis of oolong tea (Phoenix Dancong tea) using complete chloroplast genome sequences",
+    "author": "Yaqun Liu et al.",
+    "publishedDate": "2022-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9834756/"
+  },
+  {
+    "sourceId": "liu-2022-wuyi-snp",
+    "publisher": "Horticulturae (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic diversity and population structure of tea germplasm from Wuyi Mountain and adjacent areas based on SNP markers",
+    "author": "Liu Caiguo and colleagues",
+    "publishedDate": "2022",
+    "url": "https://www.mdpi.com/2311-7524/8/10/932"
+  },
+  {
+    "sourceId": "liu-isotope-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
+    "author": "Wenwen Liu et al.",
+    "publishedDate": "2025-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
+  },
+  {
+    "sourceId": "liu-theanine-2017",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
+    "author": "Liu Zhi-Wei and colleagues",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+  },
+  {
+    "sourceId": "liubao-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Liupao tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+  },
+  {
+    "sourceId": "liupao-aspergillus-cristatus-wang-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
+    "author": "",
+    "publishedDate": "2022-07",
+    "url": "https://www.mdpi.com/2304-8158/11/15/2217"
+  },
+  {
+    "sourceId": "liupao-golden-flower-wu-2023",
+    "publisher": "Shipin Kexue (Food Science)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
+    "author": "",
+    "publishedDate": "2023-11",
+    "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf"
+  },
+  {
+    "sourceId": "liupao-piling-du-2022",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
+    "author": "",
+    "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
+    "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
+  },
+  {
+    "sourceId": "longjing-flat-aroma-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Research of Processing Technology of Longjing Tea with Baiye 1 Based on Non-Targeted Aroma Metabolomics",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11083364/"
+  },
+  {
+    "sourceId": "longjing-isotopes-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Seasonal and spatial variation of stable isotopes in Longjing tea",
+    "author": "Xia Wei and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853340/"
+  },
+  {
+    "sourceId": "luo-2025",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of sun drying combined with baking on the flavor quality of Chongqing Tuocha raw tea",
+    "author": "Luo Hongyu",
+    "publishedDate": "2025-12",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41285060/"
+  },
+  {
+    "sourceId": "lushan-altitude-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Altitude and picking period affect the quality of Lushan Yunwu tea",
+    "author": "Chen Gui-Zhen and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807841/"
+  },
+  {
+    "sourceId": "ma-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of the flowering process on the metabolite profiles and bioactivities of Shaanxi Fu brick tea",
+    "author": "Ma W",
+    "publishedDate": "2026-04",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12993218/"
+  },
+  {
+    "sourceId": "ma-rootstock-2026",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Rootstock genotype drives a metabolic trade-off between phenylpropanoids and terpenoids in Camellia sinensis",
+    "author": "Cheng Ma et al.",
+    "publishedDate": "2026-04",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1781298/full"
+  },
+  {
+    "sourceId": "ma-storage-2026",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Dual regulation of raw Pu-erh tea aging by storage time and water activity: evidence from a three-year controlled storage study",
+    "author": "Ma B and others",
+    "publishedDate": "2026-11",
+    "url": "https://europepmc.org/article/MED/43033715"
+  },
+  {
+    "sourceId": "ma-zhefeng-mahei-road",
+    "publisher": "Aipu Tea",
+    "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
+    "title": "Walking the Tea Horse Road through Yiwu",
+    "author": "",
+    "publishedDate": "2024-12-21",
+    "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
+  },
+  {
+    "sourceId": "marshaln-young-puer-2013",
+    "publisher": "A Tea Addict's Journal",
+    "publisherRoleLabel": "Community",
+    "title": "Really young puerh is not really puerh",
+    "author": "MarshalN",
+    "publishedDate": "2013-09-18",
+    "url": "https://marshaln.com/2013/09/really-young-puerh-is-not-really-puerh/"
+  },
+  {
+    "sourceId": "mei-2017",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Formation and emission of linalool in tea leaves infested by tea green leafhopper",
+    "author": "Mei Xin",
+    "publishedDate": "2017-12",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28764007/"
+  },
+  {
+    "sourceId": "meng-forest-tea-arthropods-2021",
+    "publisher": "Ecosphere",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of different tea plantation management systems on arthropod assemblages and network structure",
+    "author": "Yuanyuan Meng and colleagues",
+    "publishedDate": "2021-07",
+    "url": "https://doaj.org/article/40e91919b41141eabc7725c220272d9a"
+  },
+  {
+    "sourceId": "mengding-bud-yellow-taste-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Comprehensive multi-omics analysis of Mengding bud yellow tea: insights into taste formation",
+    "author": "Xu Jingyi and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13619563/"
+  },
+  {
+    "sourceId": "menghai-factory-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
+  },
+  {
+    "sourceId": "menghai-factory-zhwiki-wetpile",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
+  },
+  {
+    "sourceId": "mengku-daye-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mengku large-leaf tea",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E5%BA%93%E5%A4%A7%E5%8F%B6%E8%8C%B6"
+  },
+  {
+    "sourceId": "mengla-mahei-spring",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Local harvest report carried by The Paper",
+    "title": "Spring tea picking in Yiwu, Mengla County",
+    "author": "",
+    "publishedDate": "2024-04-18",
+    "url": "https://www.thepaper.cn/newsDetail_forward_27087177"
+  },
+  {
+    "sourceId": "minnan-varieties-2026",
+    "publisher": "Beverage Plant Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Variety-driven flavor differentiation in Minnan oolong teas",
+    "author": "Han Xie and others",
+    "publishedDate": "2026",
+    "url": "https://doaj.org/article/0156039430744bbc800697e40a96dc66"
+  },
+  {
+    "sourceId": "mofcom-menghai-dayi-history",
+    "publisher": "Menghai Tea Factory, published by the Ministry of Commerce",
+    "publisherRoleLabel": "Factory history",
+    "title": "Menghai’s factory timeline",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e95f006b56c0415abda6be7945679c23"
+  },
+  {
+    "sourceId": "mofcom-three-cranes",
+    "publisher": "Ministry of Commerce, China",
+    "publisherRoleLabel": "Brand archive",
+    "title": "Three Cranes in the Time-Honored Brands Museum",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
+  },
+  {
     "sourceId": "morimoto-nannuo-volatiles-2019",
     "publisher": "Molecules (MDPI)",
     "publisherRoleLabel": "Original research",
@@ -12,6 +480,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Joshua Morimoto and others",
     "publishedDate": "2019-10",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
+  },
+  {
+    "sourceId": "niu-three-black-teas-2022",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of the Key Aroma Compounds of Three Kinds of Chinese Representative Black Tea",
+    "author": "Niu Yunwei et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8911931/"
+  },
+  {
+    "sourceId": "oolong-multispectral-2023",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Oolong tea cultivars categorization and germination period classification based on multispectral information",
+    "author": "Cao Q and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10495989/"
   },
   {
     "sourceId": "oolong-shaking-2016",
@@ -32,6 +518,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
   },
   {
+    "sourceId": "oolong-wounding-2021",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Architecture and Dynamics of the Wounding-Induced Gene Regulatory Network During the Oolong Tea Manufacturing Process",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8829136/"
+  },
+  {
     "sourceId": "oolong-yunnan-fujian-2016",
     "publisher": "SpringerPlus",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -39,6 +534,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-05-10",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/"
+  },
+  {
+    "sourceId": "osmanthus-black-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Optimization of processing technology and analysis of aroma components of osmanthus black tea using summer and autumn tea leaves",
+    "author": "Liao H and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12853048/"
+  },
+  {
+    "sourceId": "osmanthus-longjing-2024",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of Isolated Scenting Process on the Aroma Quality of Osmanthus Longjing Tea",
+    "author": "Zhang J and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11431753/"
+  },
+  {
+    "sourceId": "osmanthus-moisture-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "A novel tea nurturing flowers perspective: tea dhool moisture-controlled preservation of Osmanthus vitality for superior scented tea aroma",
+    "author": "Pan Y and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269822/"
   },
   {
     "sourceId": "ou-meizhan-2025",
@@ -140,6 +662,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11673521/"
   },
   {
+    "sourceId": "puerh-containers-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "A novel perspective on the aging of raw Pu-erh tea: the impact of different storage containers on flavor quality",
+    "author": "Tian D and others",
+    "publishedDate": "2026-06",
+    "url": "https://europepmc.org/article/MED/42562509"
+  },
+  {
     "sourceId": "puerh-origin-isotopes-foods-2024",
     "publisher": "Foods (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -176,6 +707,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.mdpi.com/2223-7747/14/16/2485"
   },
   {
+    "sourceId": "qidan-kinetics-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Formation Mechanisms and Kinetic Modeling of Key Aroma Compounds During Qidan Tea Roasting",
+    "author": "Gao X and others",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191808/"
+  },
+  {
     "sourceId": "qidan-roast-aroma-2024",
     "publisher": "Foods (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -183,6 +723,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-05-22",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/"
+  },
+  {
+    "sourceId": "qilan-wuyi-hainan-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Untargeted Metabolomics and GC-IMS Reveal Quality-Related Differences in Qilan Fresh Tea Leaves Grown in Wuyi and Baisha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664276/"
   },
   {
     "sourceId": "qin-2015",
@@ -221,6 +770,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
   },
   {
+    "sourceId": "roast-volatiles-2023",
+    "publisher": "Current Research in Food Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative study of the volatile fingerprints of roasted and unroasted oolong tea by sensory profiling and HS-SPME-GC-MS",
+    "author": "Wang and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852928/"
+  },
+  {
     "sourceId": "rougui-cinnamon-sensomics-2026",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -230,6 +788,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/"
   },
   {
+    "sourceId": "rougui-origin-2023",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics integrated with machine learning to discriminate the geographic origin of Rougui Wuyi rock tea",
+    "author": "Peng Y et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
+  },
+  {
     "sourceId": "scott-2020",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -237,6 +804,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Scott ER",
     "publishedDate": "2020",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272924/"
+  },
+  {
+    "sourceId": "shoot-metabolism-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Spatial metabolic heterogeneity in tea shoots underpins tea flavor and sensory quality (review)",
+    "author": "Qiu F et al.",
+    "publishedDate": "2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42859013/"
   },
   {
     "sourceId": "six-tea-mountains-enwiki",
@@ -284,6 +860,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
   },
   {
+    "sourceId": "super-barcodes-thea-2024",
+    "publisher": "Peer-reviewed article",
+    "publisherRoleLabel": "Original research",
+    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
+  },
+  {
+    "sourceId": "taiping-houkui-regions-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
+    "author": "Huang Songyan and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
+  },
+  {
+    "sourceId": "tang-shaping-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
+    "author": "Tang Junjie et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
+  },
+  {
     "sourceId": "tea-catechin-oxidation-2022",
     "publisher": "Molecules (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -300,608 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Meegahakumbura et al.",
     "publishedDate": "2018-01",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
-  },
-  {
-    "sourceId": "tea-self-incompatibility-2016",
-    "publisher": "Scientific Reports (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptome analysis reveals self-incompatibility in the tea plant might be under gametophytic control",
-    "author": "",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869358/"
-  },
-  {
-    "sourceId": "tea-shading-2022",
-    "publisher": "International Journal of Molecular Sciences",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
-  },
-  {
-    "sourceId": "tea-shoot-angle-2021",
-    "publisher": "BMC Plant Biology (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "CsLAZY1 mediates shoot gravitropism and branch angle in tea plants",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
-  },
-  {
-    "sourceId": "teadb-greater-yiwu",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Eastern Xishuangbanna, Mengla County, Yiwu and Youle",
-    "author": "James",
-    "publishedDate": "2014-09-13",
-    "url": "https://teadb.org/mengla-county-yiwu/"
-  },
-  {
-    "sourceId": "teadb-lincang",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Lincang",
-    "author": "James",
-    "publishedDate": "2015-02-07",
-    "url": "https://teadb.org/lincang/"
-  },
-  {
-    "sourceId": "teadb-menghai-county",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
-    "author": "James",
-    "publishedDate": "2014-10-11",
-    "url": "https://teadb.org/menghai-county/"
-  },
-  {
-    "sourceId": "teadb-yunnan-overview",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Yunnan Overview",
-    "author": "James",
-    "publishedDate": "2014-12-27",
-    "url": "https://teadb.org/yunnan/"
-  },
-  {
-    "sourceId": "teaguardian-raw-cooked-puer",
-    "publisher": "Tea Guardian",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Raw Puer or Cooked Puer?",
-    "author": "Leo Kwan",
-    "publishedDate": "",
-    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
-  },
-  {
-    "sourceId": "teajia-mahei-red",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Mahei Gushu Red",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
-  },
-  {
-    "sourceId": "teajia-malaysian-returned",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Malaysian Returned Liu Bao",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
-  },
-  {
-    "sourceId": "three-domestications-plos-2016",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
-  },
-  {
-    "sourceId": "trichome-white-tea-2025",
-    "publisher": "Food Chemistry: X (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
-  },
-  {
-    "sourceId": "triploid-leaf-2023",
-    "publisher": "PLOS ONE (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Peer-reviewed review",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "",
-    "publishedDate": "2017",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
-  },
-  {
-    "sourceId": "unpruned-tea-trees-yunnan-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
-  },
-  {
-    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
-    "author": "",
-    "publishedDate": "2023-04-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
-  },
-  {
-    "sourceId": "wang-2021-huangdan-genome",
-    "publisher": "Horticulture Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
-    "author": "Pengjie Wang et al.",
-    "publishedDate": "2021-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
-  },
-  {
-    "sourceId": "wang-altitude-2024",
-    "publisher": "MDPI Agronomy",
-    "publisherRoleLabel": "Original research",
-    "title": "Widely Targeted Metabolomics Analysis Reveals the Effect of Cultivation Altitude on Tea Metabolites",
-    "author": "",
-    "publishedDate": "2024-04",
-    "url": "https://www.mdpi.com/2073-4395/14/4/812"
-  },
-  {
-    "sourceId": "wang-anxi-six-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Systematic Comparison of Aroma Profiles and Tea Polysaccharide In Vitro Antioxidant Activities Among Six Anxi Oolong Tea Cultivars",
-    "author": "Wang and others",
-    "publishedDate": "2026-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664580/"
-  },
-  {
-    "sourceId": "wang-guangdong-black-2023",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of the Aroma Profiles of Guangdong Black Teas Using Non-Targeted Metabolomics",
-    "author": "Qiushuang Wang, Dandan Qin, Xiaohui Jiang",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10094627/"
-  },
-  {
-    "sourceId": "wang-jingmai-epiphytes-2017",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Tree size predicts vascular epiphytic richness of traditional cultivated tea plantations in Southwestern China",
-    "author": "Qing Wang and colleagues",
-    "publishedDate": "2017-04",
-    "url": "https://doaj.org/article/569625ebbd574e059c80c3542bd7f145"
-  },
-  {
-    "sourceId": "wang-lingtou-2022",
-    "publisher": "Metabolites",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of Key Odorants in Lingtou Dancong Oolong Tea and Their Differences Induced by Environmental Conditions from Different Altitudes",
-    "author": "Miao Wang et al.",
-    "publishedDate": "2022-11",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9695488/"
-  },
-  {
-    "sourceId": "wang-qianjiazhai-genes-2023",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity of the wild ancient tea tree (Camellia taliensis) populations at different altitudes in Qianjiazhai",
-    "author": "F. Wang, X. Cheng and colleagues",
-    "publishedDate": "2023",
-    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283189"
-  },
-  {
-    "sourceId": "wang-snp-pedigree-2022",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Development of SNP Markers for Original Analysis and Germplasm Identification in Camellia sinensis",
-    "author": "Wang and others",
-    "publishedDate": "2022-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9824298/"
-  },
-  {
-    "sourceId": "wang-ssr-2016",
-    "publisher": "SpringerPlus",
-    "publisherRoleLabel": "Original research",
-    "title": "An efficient identification strategy of clonal tea cultivars using long-core motif SSR markers",
-    "author": "Wang Rang Jian et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958088/"
-  },
-  {
-    "sourceId": "wang-tree-age-2026",
-    "publisher": "Journal of Food Quality",
-    "publisherRoleLabel": "Original research",
-    "title": "The Fragrance of Time and Terroir: How Tree Age and Cultivar Shape the Aroma Profile of Phoenix Dancong Tea",
-    "author": "Yanjun Wang et al.",
-    "publishedDate": "2026",
-    "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
-  },
-  {
-    "sourceId": "wang-xishuangbanna-metabolomics-2026",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomic Characterization of Sun-Dried Green Tea from Different Regions of Xishuangbanna",
-    "author": "Longhao Wang and others",
-    "publishedDate": "2026-07",
-    "url": "https://www.mdpi.com/2304-8158/15/14/2503"
-  },
-  {
-    "sourceId": "white2tea-ripe-puer",
-    "publisher": "white2tea",
-    "publisherRoleLabel": "Tea producer",
-    "title": "Ripe Puer Tea: A Beginner's Guide to Appreciating Shou",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
-  },
-  {
-    "sourceId": "wiki-liubao-town-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liubao town",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-pinglin-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinglin District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9D%AA%E6%9E%97%E5%8D%80"
-  },
-  {
-    "sourceId": "wiki-shuixian-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Xian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E4%BB%99%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-slx-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sun Link Sea Forest and Nature Resort",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%9D%89%E6%9E%97%E6%BA%AA"
-  },
-  {
-    "sourceId": "wiki-taiwan-tea-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
-  },
-  {
-    "sourceId": "wiki-wuyi-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wuyi Mountains",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
-  },
-  {
-    "sourceId": "wiki-xiaozhong-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhengshan Xiaozhong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
-  },
-  {
-    "sourceId": "wikipedia-bai-jiguan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bai Jiguan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
-  },
-  {
-    "sourceId": "wikipedia-camphor-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Camphor",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Camphor"
-  },
-  {
-    "sourceId": "wikipedia-compressed-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Compressed tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Compressed_tea"
-  },
-  {
-    "sourceId": "wikipedia-dark-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dark tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dark_tea"
-  },
-  {
-    "sourceId": "wikipedia-dongfang-meiren-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dongfang meiren",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
-  },
-  {
-    "sourceId": "wikipedia-en-huangjin-gui-2023",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangjin Gui",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
-  },
-  {
-    "sourceId": "wikipedia-fuding-dabai-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fuding Dabaicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-ionone-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ionone",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ionone"
-  },
-  {
-    "sourceId": "wikipedia-jin-xuan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Xuan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
-  },
-  {
-    "sourceId": "wikipedia-kukicha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kukicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kukicha"
-  },
-  {
-    "sourceId": "wikipedia-puer",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Pu%27er_tea"
-  },
-  {
-    "sourceId": "wikipedia-qing-xin",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qing Xin oolong (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%BF%83%E7%83%8F%E9%BE%8D"
-  },
-  {
-    "sourceId": "wikipedia-tieluohan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tieluohan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Tieluohan_tea"
-  },
-  {
-    "sourceId": "wikipedia-ttes-18",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "TTES No. 18",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E8%8C%B618%E8%99%9F"
-  },
-  {
-    "sourceId": "wikipedia-wu-zhenduo",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wu Zhenduo (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E6%8C%AF%E9%93%8E"
-  },
-  {
-    "sourceId": "wikipedia-zh-gaoshan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwan high mountain tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E9%AB%98%E5%B1%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-maoxie-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie (tea)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-oriental-beauty-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Oriental Beauty tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-shuijingui",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Jin Gui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E9%87%91%E9%BE%9F"
-  },
-  {
-    "sourceId": "wikipedia-zh-tibetan-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tibetan tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%97%8F%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-tieguanyin-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tieguanyin",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%93%81%E8%A7%82%E9%9F%B3"
-  },
-  {
-    "sourceId": "wikipedia-zh-tuocha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tuocha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-xiaguan-tuocha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xiaguan Tuocha (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-ya-shi-xiang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yin Hua Xiang Dancong (Ya Shi Xiang)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%B8%AD%E5%B1%8E%E9%A6%99"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhuangyuanhong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhuangyuan Hong (disambiguation)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%8A%B6%E5%85%83%E7%BA%A2"
-  },
-  {
-    "sourceId": "wikipedia-zhenghe-dabai-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhenghe white tea (Zhenghe Dabaicha)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
-  },
-  {
-    "sourceId": "wodui-menghai-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (ripe pu'er)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "wu-2016-baijiguan-light",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "De novo Sequencing of the Leaf Transcriptome Reveals Complex Light-Responsive Regulatory Networks in Camellia sinensis cv. Baijiguan",
-    "author": "Quanjin Wu et al.",
-    "publishedDate": "2016-03",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801010/"
-  },
-  {
-    "sourceId": "wu-altitude-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Identification and quality evaluation of Fuyun 6 and Zhongcha 108 tea fresh leaves at different altitudes",
-    "author": "Wu Liangji and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648093/"
-  },
-  {
-    "sourceId": "wu-rougui-2024",
-    "publisher": "Journal of Tea Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Study on the Glycosidically Bound Volatiles and Aroma Constituents in the Processing of Wuyi Rougui",
-    "author": "Wu Zongjie et al.",
-    "publishedDate": "2024-02",
-    "url": "https://doaj.org/article/e834277c667d4e439e9df7b8e64ffcd5"
-  },
-  {
-    "sourceId": "wu-tea-garden-orchids-2024",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Ancient tea gardens play important role on in situ conservation of epiphytic orchids in southwest Yunnan, China",
-    "author": "Shi-Mao Wu and colleagues",
-    "publishedDate": "2024-01",
-    "url": "https://doaj.org/article/15045bcf06104c0394181c04c47974b6"
-  },
-  {
-    "sourceId": "wuyi-roast-levels-2021",
-    "publisher": "RSC Advances",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
-    "author": "",
-    "publishedDate": "2021-03-25",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
   }
 ];

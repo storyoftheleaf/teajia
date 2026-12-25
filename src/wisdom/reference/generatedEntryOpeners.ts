@@ -63,7 +63,7 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "47e229d2-4a48-4f42-88bc-a31f20be85ae": "This oolong was grown in Beipu, a township in the south-west of Hsinchu County, in the low hill country of north-western Taiwan between the central mountains and the coastal plain.",
   "497f48ae-7ba0-4dc0-a051-36823ba40a9d": "荒野 is read huang ye, and the two characters together mean open, untended land.",
   "4a1ad382-61ed-41da-91dc-57f86e29bf25": "Elephant Village is a cake of raw pu’er from Yunnan, made in 2010.",
-  "4a40b179-01b4-48f5-8c4a-33ae5163bb32": "This leaf comes from Wuzhou, a city in the east of Guangxi where the Xi and Gui rivers meet, right on the border with Guangdong.",
+  "4a40b179-01b4-48f5-8c4a-33ae5163bb32": "This leaf comes from Wuzhou, a city in the east of Guangxi where the Gui and Xun rivers meet to form the Xi, right on the border with Guangdong.",
   "4b25399d-e6a7-437e-a7ee-034017ea1614": "A loose leaf Liu Bao from Guangxi, made in the 1990s.",
   "4c952d51-c94d-4a8d-8638-394e24330a8c": "Universe is a loose oolong from China, the partly oxidised tea that stands between green tea and red tea, also called qing cha, blue-green tea.",
   "4d01f123-ef1a-4607-a270-551b8e5b8d1c": "The leaf for this cake comes from Banzhang, a group of tea villages on Bulang Mountain in the south of Menghai County, Xishuangbanna.",

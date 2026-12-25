@@ -1,0 +1,20 @@
+{
+  "id": "basket-tea",
+  "name": "Basket tea",
+  "chineseName": "篓装茶",
+  "altNames": [
+    "Lou Zhuang",
+    "篓装",
+    "簍裝",
+    "篓茶",
+    "簍茶",
+    "簍裝茶"
+  ],
+  "appliesToTypes": [
+    "Dark"
+  ],
+  "description": "Dark tea steamed and pressed into a woven bamboo basket, and aged in it.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}
