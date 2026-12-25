@@ -1,7 +1,7 @@
 /**
  * The small copies of the site's own photos, made by scripts/shop-photo-small.py
- * in a folder named for their longest side. A photo kept anywhere else is
- * returned as it is.
+ * in a folder named for their longest side (a tea space's for their width, as
+ * its `srcSet` names them). A photo kept anywhere else is returned as it is.
  *
  * 640 px is for a shop row, a square or the little photos on a tea's page, so
  * it stays sharp on a 2x screen at up to 320 CSS px.

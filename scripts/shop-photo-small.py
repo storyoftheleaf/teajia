@@ -3,8 +3,9 @@
 
 A row, a square or a disc shows a photo at a few hundred pixels or fewer, and
 the full one is 100 to 400 KB. Each folder below gets copies of the same name in
-a folder named for their longest side, which src/lib/smallShopPhoto.ts points
-to. The large photo stays full size.
+a folder named for their longest side (for a tea space, their width, which is
+what a srcSet names), which src/lib/smallShopPhoto.ts points to. The large photo
+stays full size.
 
     python3 scripts/shop-photo-small.py          # only the missing ones
     python3 scripts/shop-photo-small.py --all    # every one again
@@ -20,6 +21,7 @@ COPIES = {
     "pour-leaves": (240,),
     "tea-spaces": (1000, 640),
 }
+BY_WIDTH = {"tea-spaces"}
 
 
 def write_copy(photo: Path, size: int) -> None:
@@ -28,9 +30,10 @@ def write_copy(photo: Path, size: int) -> None:
         return
     copy.parent.mkdir(exist_ok=True)
     with Image.open(photo) as image:
-        small = max(image.size) > size
+        by_width = photo.parent.name in BY_WIDTH
+        small = (image.width if by_width else max(image.size)) > size
         if small:
-            image.thumbnail((size, size), Image.Resampling.LANCZOS)
+            image.thumbnail((size, image.height if by_width else size), Image.Resampling.LANCZOS)
             image.save(copy, quality=80, icc_profile=image.info.get("icc_profile"), **({"method": 6} if copy.suffix == ".webp" else {}))
     if not small or copy.stat().st_size > photo.stat().st_size:
         copy.write_bytes(photo.read_bytes())
