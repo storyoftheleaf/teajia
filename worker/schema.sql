@@ -4880,3 +4880,7 @@ CREATE INDEX IF NOT EXISTS idx_buyer_words_unseen ON buyer_words(account_id) WHE
 
 -- 0206_table_posts.sql: the host put the evening on the Tea table.
 ALTER TABLE events ADD COLUMN recap_posted_at TEXT;
+
+-- 0207_first_name_shown.sql: whether a shop sees this person's first name; NULL reads as no.
+ALTER TABLE users ADD COLUMN first_name_shown INTEGER CHECK (first_name_shown IN (0, 1));
+ALTER TABLE users ADD COLUMN first_name_shown_at TEXT;

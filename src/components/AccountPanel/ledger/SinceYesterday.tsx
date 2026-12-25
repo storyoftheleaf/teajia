@@ -1,7 +1,7 @@
 // What happened since yesterday and needs no answer (Adrian, 2026-12-24:
 // "notifications" apart from "actionables"): an invoice or a link someone
-// opened, a parcel its buyer says arrived, a tea someone kept (the tea, never
-// who: their page says only they see it), someone's first order. Each line opens what it is about. Clear puts
+// opened, a parcel its buyer says arrived, a tea someone kept (their first
+// name only when they chose to show it, worker/src/shownName.ts), someone's first order. Each line opens what it is about. Clear puts
 // them away on this device until something new happens. PLACEHOLDER name.
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -11,6 +11,7 @@ import { api, getTokenClaims } from '../../../lib/api';
 import { sendsApi } from '../../../lib/sendsApi';
 import { sentInvoicePath, salesPathFromSent } from '../../../lib/sentPaths';
 import { sharedStockRecordHref } from '../../../lib/sharedTeaRecord';
+import { listWords } from '../../../lib/listWords';
 import { serverStampDate } from '../../../lib/serverStamp';
 import type { SendSummary } from '../../../admin/types';
 import { useAppStore } from '../../../lib/store';
@@ -19,7 +20,7 @@ import { capital } from './piles';
 import { daysWord } from '../primitives';
 
 export interface NewsLine { id: string; words: string; to: string; at: number }
-interface KeptTea { product_id: string; name: string; kept_at: string }
+interface KeptTea { product_id: string; name: string; kept_at: string; by?: string[] }
 interface FirstOrder { id: string; name: string; first_order_at?: string | null }
 
 /** Every link the shop sent and what happened to it; the piles read the same list for "opened". */
@@ -52,7 +53,7 @@ export function newsLines(sends: SendSummary[], first: FirstOrder[], kept: KeptT
   }
   for (const tea of kept) {
     const at = serverStampDate(tea.kept_at)?.getTime();
-    if (at && at >= from) lines.push({ id: `kept-${tea.product_id}`, at, words: `Someone kept ${tea.name}`, to: sharedStockRecordHref(tea.product_id) });
+    if (at && at >= from) lines.push({ id: `kept-${tea.product_id}`, at, words: `${tea.by?.length ? listWords(tea.by) : 'Someone'} kept ${tea.name}`, to: sharedStockRecordHref(tea.product_id) });
   }
   for (const person of first) {
     const at = serverStampDate(person.first_order_at)?.getTime();
