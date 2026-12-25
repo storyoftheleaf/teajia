@@ -3204,11 +3204,16 @@ const handleGetPublicProducts: Handler = async (request, env) => {
     cachedJson(await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID), 60));
 };
 
+/** An old readable address can hold a "#" ("jade-square-antique-style-#15"), which arrives percent-encoded. */
+function productKeyFromPath(segment: string): string {
+  try { return decodeURIComponent(segment); } catch { return segment; }
+}
+
 // GET /api/products/public/:id — a single public product (PUBLIC_FIELDS only).
 // Used by the Pages crawler middleware to inject og:* meta + Product JSON-LD
 // on /shop/product/:id without pulling the whole catalog.
 const handleGetPublicProduct: Handler = async (_request, env, params) => {
-  const products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, params.id);
+  const products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, productKeyFromPath(params.id));
   if (products.length === 0) return json({ error: 'Product not found' }, 404);
   return cachedJson(products[0], 60);
 };
@@ -26713,7 +26718,7 @@ const handleGetPublicAccountProducts: Handler = async (request, env, params) => 
 const handleGetPublicAccountProduct: Handler = async (_request, env, params) => {
   const account = await getPublicStoreIdentity(env, params.slug);
   if (!account) return json({ error: 'Store not found' }, 404);
-  const [product] = await fetchPublicProductsForAccount(env, account.id, params.id);
+  const [product] = await fetchPublicProductsForAccount(env, account.id, productKeyFromPath(params.id));
   if (!product) return json({ error: 'Product not found' }, 404);
   return account.personal_inventory_user_id
     ? Response.json(product, { headers: { 'Cache-Control': 'no-store' } })
@@ -30108,7 +30113,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
 // no cost, no vendor, no exact stock -- same posture as every other public
 // product/contributor read in this file.
 const handleGetProductSelectedBy: Handler = async (_request, env, params) => {
-  const idOrSlug = params.id;
+  const idOrSlug = productKeyFromPath(params.id);
   if (!idOrSlug) return json({ error: 'Missing product' }, 400);
   const rows = await env.DB.prepare(
     `SELECT DISTINCT c.id, c.display_name, c.business_name, pf.note AS why, pf.position

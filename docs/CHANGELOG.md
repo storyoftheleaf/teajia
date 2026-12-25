@@ -1,3 +1,7 @@
+## 2026-12-25: A shop address with a "#" in it opens
+
+Three jade squares have addresses such as `jade-square-antique-style-#15` from before addresses were cleaned, and opening one said Not Found. The public product readers now decode the address before looking it up (`productKeyFromPath`).
+
 ## 2026-12-25: The shop's teaware shelf is the tea shelf with pieces on it
 
 Adrian: teaware "should be matching almost perfectly" the tea section. The public teaware list is now drawn by the tea list itself (`TeaLedger` with `ware`): the row of kinds to jump between, List or Squares, search, sort by price, the same headings, row tint and Add box, "In your order", and a closing line back to the teas. The choice of List or Squares and the sort hold when a person changes shelf. `TeawareCartControl` is the tea row's own control stepping through pieces. The count line, the separate grid and the staff-only stock dot and pencil are gone, as the tea list has none. Prices are unchanged. A row's description no longer stops at a decimal ("holds 1.5 L"). Checks: `teawareShelf.test.tsx`, `shop-unpublished.spec.ts`.
