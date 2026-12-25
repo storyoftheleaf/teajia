@@ -24,6 +24,7 @@ import { fewHostsOpen } from '../../../src/lib/fewHosts';
 import { hostArticlesOpen } from '../../../src/lib/hostArticles';
 import { teaTableOpen } from '../../../src/lib/teaTable';
 import { yourTablePlaceOpen } from '../../../src/lib/yourTablePlace';
+import { listArg } from './events';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -446,8 +447,9 @@ const setMyTeaSpacePage = writeTool({
     if (!current.ok) return refusalOf(current, 'tea_space_place');
     const body: Body = {};
     for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'letter', 'shown']) if (args[field] !== undefined) body[field] = args[field];
-    // A client holding an older copy of this tool's schema sends the links as one string: read it as the list it means.
+    // A client holding an older copy of this tool's schema sends the links or the letter as one string: read it as the list it means.
     if (typeof body.keeper_links === 'string') body.keeper_links = linksOf(body.keeper_links);
+    if (body.letter !== undefined) body.letter = listArg(body.letter);
     if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
     return {
       step: { method: 'PUT', path: `/api/me/your-table/${seg(placeId)}/page`, body },
