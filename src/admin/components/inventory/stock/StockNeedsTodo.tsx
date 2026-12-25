@@ -77,7 +77,7 @@ export default function StockNeedsTodo({ folded, onFold, onOpenTea, columns }: {
       </div>
       {!folded && <><table className="inv-tight w-full table-fixed border-collapse" aria-label={TITLE}>
         <colgroup>{columns.group}</colgroup>
-        <tbody>{rows.map(row => <tr key={row.key} data-product-id={row.key}>{columns.keys.map(key => <td key={key} className="px-3 py-1 align-middle text-ui-13 text-tea-text-sec">
+        <tbody>{rows.map(row => <tr key={row.key} data-needs-todo>{columns.keys.map(key => <td key={key} className="px-3 py-1 align-middle text-ui-13 text-tea-text-sec">
           {key === 'productName' ? name(row) : key === 'vendor' ? row.seller : key === 'needsAct' ? <span className="needs-act">{row.actions}</span> : null}
         </td>)}</tr>)}</tbody>
       </table>{foot}</>}

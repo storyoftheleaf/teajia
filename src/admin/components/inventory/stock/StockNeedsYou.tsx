@@ -72,18 +72,23 @@ function NeedsDecide({ entryId, name, before, onAnswered, onReason }: {
   </span>;
 }
 
+/** To do's own key among Stock's folds. */
+export const NEEDS_TODO = 'needs-todo';
+
 export interface StockNeedsYou {
   on: boolean;
   /** How many wait; null until arrivals have been read. */
   count: number | null;
   products: NeedsProduct[];
+  /** How many of `count` are under To do. */
+  todoCount: number;
   /** The rows under what each waits for. */
   group: (products: readonly Product[]) => InventoryProductGroup[];
   cell: (colKey: string, product: Product) => { content: ReactNode; number?: boolean } | undefined;
   /** Said in place of the list while there is nothing to show. */
   empty: ReactNode;
-  /** `folded` and `onFold` are Stock's own folds, kept in the address. */
-  phoneList: (products: readonly Product[], folded: ReadonlySet<string>, onFold: (key: string) => void) => ReactNode;
+  /** `folded` and `onFold` are Stock's own folds, kept in the address. `withTodo`: To do is drawn under this list. */
+  phoneList: (products: readonly Product[], folded: ReadonlySet<string>, onFold: (key: string) => void, withTodo: boolean) => ReactNode;
   /** The last group, what is not a tea on a shelf: finds, unfinished lists, shared teas and reminders. Not while a search or one supplier narrows the list. */
   todo: (folded: ReadonlySet<string>, onFold: (key: string) => void, columns?: { keys: readonly string[]; group: ReactNode }) => ReactNode;
   /** The arrival, the tasting and the reason, each over the list. */
@@ -170,10 +175,10 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
   };
   const empty = !on || rows.length || todoCount ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : 'Nothing needs you.';
   return {
-    on, empty, count: purchases.isLoading ? null : count + todoCount, products: rows, group, cell,
-    phoneList: (list, folded, onFold) => {
+    on, empty, count: purchases.isLoading ? null : count + todoCount, products: rows, todoCount, group, cell,
+    phoneList: (list, folded, onFold, withTodo) => {
       const groups = group(list);
-      if (!groups.length) return todoCount && !list.length && !rows.length ? null : <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
+      if (!groups.length) return withTodo && todoCount && !rows.length ? null : <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
       return <div data-testid="needs-phone-list">{groups.map(({ key, label, items }) => <section key={key} aria-label={label}>
         <div className="px-2"><SupplierLine plain name={label} meta={items.length} expanded={!folded.has(key)}
           onToggle={() => onFold(key)} /></div>
@@ -187,7 +192,7 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
       </section>)}</div>;
     },
     todo: (folded, onFold, columns) => on && !wares ? <Suspense fallback={null}>
-      <StockNeedsTodo folded={folded.has('needs-todo')} onFold={() => onFold('needs-todo')} onOpenTea={openEntry} columns={columns} />
+      <StockNeedsTodo folded={folded.has(NEEDS_TODO)} onFold={() => onFold(NEEDS_TODO)} onOpenTea={openEntry} columns={columns} />
     </Suspense> : null,
     over: on ? <>
       <ArrivalReview accepts="tea" />
