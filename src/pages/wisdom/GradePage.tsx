@@ -1,5 +1,5 @@
 /**
- * /wisdom/grade/:id. One leaf grade (Tea Wisdom pilot, plan Phase 3).
+ * /wisdom/grade/:id. One name word: a leaf grade, a kind of tea or a mark (Tea Wisdom pilot, plan Phase 3).
  *
  * Built from claims, not from a hand-written entry: every statement is one
  * claim shown with its scope and, where it has them, its Chinese terms
@@ -37,6 +37,7 @@ import { wisdomDestinations } from './articleClaimUses';
 import { useWisdomPilotData } from './wisdomPilotData';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { normalizeTeaType } from '../../wisdom/vocabulary';
+import { nameWordKind } from '../../wisdom/reference/nameWordKind';
 import { isPlantPage, plantPageId } from '../../lib/plantFacts';
 
 /** A tea_type page id and the recorded type its teas carry. */
@@ -46,7 +47,7 @@ import WisdomCitedIn from './WisdomCitedIn';
 
 type ClaimPageKind = 'leaf_grade' | 'tea_type';
 const KIND_COPY: Record<ClaimPageKind, { label: string; plural: string; nav: 'marks' | 'types'; back: string; backLabel: string }> = {
-  leaf_grade: { label: 'Leaf grade', plural: 'Leaf grades', nav: 'marks', back: '/wisdom/marks', backLabel: 'All marks' },
+  leaf_grade: { label: 'Mark', plural: 'Marks', nav: 'marks', back: '/wisdom/marks', backLabel: 'All marks' },
   tea_type: { label: 'Tea type', plural: 'Tea types', nav: 'types', back: '/wisdom/types', backLabel: 'All tea types' },
 };
 
@@ -58,6 +59,7 @@ const KIND_COPY: Record<ClaimPageKind, { label: string; plural: string; nav: 'ma
 export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_grade' }) => {
   const copy = KIND_COPY[kind];
   const { id = '' } = useParams<{ id: string }>();
+  const kindWord = kind === 'leaf_grade' ? nameWordKind(id) : copy.label;
   const location = useLocation();
   const data = useWisdomPilotData();
   const plantPage = kind === 'leaf_grade' && isPlantPage(id);
@@ -106,7 +108,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
       </Helmet>
       <WisdomSubNav active={copy.nav} />
       <div className="mt-7">
-        <PageHead kind={copy.label} title={page?.label ?? copy.label} chineseName={page?.nativeName} at={page?.id} />
+        <PageHead kind={kindWord} title={page?.label ?? copy.label} chineseName={page?.nativeName} at={page?.id} />
         {page?.visibility === 'draft' && (
           <p className={`${FOOTNOTE} mt-3 ${MEASURE}`} data-wisdom-draft-notice>
             Draft. Shown in preview only{data?.usesFixtures ? ', from pilot fixtures' : ''}.
@@ -132,7 +134,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             facts={statements}
             sources={data.sources}
             products={teas}
-            reportIdentity={`${copy.label}: ${page.label}`}
+            reportIdentity={`${kindWord}: ${page.label}`}
             factDetail={factDetail}
           />
 

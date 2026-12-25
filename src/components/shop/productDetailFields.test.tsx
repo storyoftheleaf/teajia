@@ -115,6 +115,7 @@ describe('product fields on the page and quick view', () => {
   it('picks the second figure from the ladder: plant, aroma, strain, grade, pressed piece, never loose leaf', () => {
     const tea = { variant: '', name: 'Qishi Niandai Gong Ting Pu\'er', chineseName: '七十年代宮廷普洱', form: 'Loose Leaf' };
     expect(definingFigure(tea)).toMatchObject({ value: 'Gong Ting', label: 'grade', rung: 'grade' });
+    expect(definingFigure({ variant: '', name: 'Jasmine Tea', chineseName: '茉莉花茶', form: 'Loose Leaf' })).toMatchObject({ value: 'Jasmine tea', label: 'kind of tea' });
     expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type' })).toMatchObject({ label: 'aroma', rung: 'aroma' });
     expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type', plantKind: 'wild' })).toMatchObject({ rung: 'old trees' });
     expect(definingFigure({ variant: '', name: 'Plain', form: 'Loose Leaf' })).toBeUndefined();

@@ -16,6 +16,7 @@ import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '..
 import { matchCultivar } from '../../wisdom/cultivars';
 import { ladderOfNeed } from '../../wisdom/reference/ladders';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/wisdomData';
+import { nameWordKind } from '../../wisdom/reference/nameWordKind';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
 import { recordFacts } from '../wisdom/TeaReference';
@@ -413,10 +414,12 @@ function strainFigure(item: Pick<InventoryItem, 'cultivar'>): TeaFigure | undefi
     to: `/wisdom/cultivar/${encodeURIComponent(word.cultivar.id)}`, rung: 'strain' };
 }
 
-/** "Gong Ting / grade": a grade or picking word in the name with its own Wisdom page. */
+/** "Gong Ting / grade", "Jasmine tea / kind of tea": a grade, tea or picking word in the name with its own Wisdom page. */
 function gradeFigure(item: Pick<InventoryItem, 'name' | 'variant' | 'chineseName'>): TeaFigure | undefined {
   const page = namePages(item).find(entry => !isScentPage(entry) && ladderOfNeed({ kind: 'grade', pageId: entry.id }) !== 'plant');
-  return page ? { value: page.label, label: 'grade', to: `/wisdom/grade/${encodeURIComponent(page.id)}`, rung: 'grade' } : undefined;
+  if (!page) return undefined;
+  const kind = nameWordKind(page.id);
+  return { value: page.label, label: kind === 'Leaf grade' ? 'grade' : kind.toLowerCase(), to: `/wisdom/grade/${encodeURIComponent(page.id)}`, rung: 'grade' };
 }
 
 /** "357 g / cake": a pressed piece. Loose leaf is never the figure (Adrian, 2026-12-16: "No one cares that it's loose leaf"). */
