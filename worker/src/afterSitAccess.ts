@@ -7,8 +7,8 @@ import {
 import { afterSitCredentialFormat, createAfterSitCredential, hashAfterSitCredential } from './afterSitCredential';
 import { getKeptSetup, namedSetupTeas, saveKeptSetup } from './privateKeptSetups';
 import { eraseKeptSetup } from './privateKeptSetupPhotos';
-import { findPartyLink, findPartyRecap, issuePartyLink, revokePartyLinks, servePartyGuestBook } from './afterSitPartyLinks';
-import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
+import { eventJoins, findPartyLink, findPartyRecap, guestSeat, issuePartyLink, revokePartyLinks, servePartyGuestBook } from './afterSitPartyLinks';
+import { attendeeIdentitySql } from './seatRequest';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
 import { shownReadingFor } from './eventDomain';
@@ -52,13 +52,6 @@ export async function thanksRefFor(db: D1Database, eventId: string, accountId: s
 }
 
 const LINK_LIFETIME_SECONDS = 14 * 24 * 60 * 60;
-const guestSeat = `
-  a.status = 'confirmed' AND a.attended = 1
-  AND ${approvedSeatSourceSql('e', 'a')}
-  AND e.lifecycle_status IN ('completed', 'archived') AND shop.status = 'active'`;
-const eventJoins = `
-  JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
-  JOIN accounts shop ON shop.id = a.account_id`;
 
 export function privateResponse(response: Response) {
   response.headers.set('Cache-Control', 'private, no-store');

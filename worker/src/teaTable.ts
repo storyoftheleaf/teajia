@@ -58,6 +58,8 @@ import {
   type TeaTableItem, type TeaTableKind, type TeaTableManageItem, type TeaTableMine, type TeaTablePage,
   type TeaTableRecap, type TeaTableRecapState, type TeaTableShow, type TeaTableStreamItem, type TeaTableTasting,
 } from '../../src/lib/teaTableContract';
+import { privateJson } from './privateJson';
+import { isPlatformOwner } from './platformOwner';
 
 export type TeaTableEnv = { DB: D1Database; TEA_TABLE_OPEN?: string; KNOW_THIS_TEA_OPEN?: string };
 type Person = { userId: string };
@@ -75,7 +77,6 @@ const MEDIA_PREFIX = 'https://media.teajia.co/';
 const KINDS: readonly TeaTableKind[] = ['recap', 'tasting'];
 
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
-const privateJson = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
 const refuse = (status: number, error: string, code: string) => privateJson({ error, code }, status);
 const notFound = () => refuse(404, 'Not found', 'not_found');
 export const isTeaTableKind = (value: unknown): value is TeaTableKind => typeof value === 'string' && (KINDS as readonly string[]).includes(value);
@@ -404,12 +405,6 @@ export async function teaTablePiece(db: D1Database, kind: TeaTableKind, id: stri
   return (await readByIds(db, [{ kind, id }]))[0];
 }
 
-/** Whether this person is the platform owner, read from the database, never from the token. */
-export async function isTeaTablePlatformOwner(db: D1Database, userId: string): Promise<boolean> {
-  const row = await db.prepare('SELECT platform_role FROM users WHERE id = ?').bind(userId).first<{ platform_role: string | null }>();
-  return row?.platform_role === 'platform_owner';
-}
-
 /**
  * Whether this person hosted this session: credited as its lead host, co-host
  * or guest host through their page, or named as its host directly where the
@@ -579,7 +574,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
   const platformOwner = async (request: Request, env: E): Promise<Person | { error: Response }> => {
     const person = await signedIn(request, env);
     if ('error' in person) return person;
-    if (!(await isTeaTablePlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
+    if (!(await isPlatformOwner(env.DB, person.userId))) return { error: refuse(403, 'Platform owner access required', 'platform_owner_only') };
     return person;
   };
 
@@ -593,7 +588,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     if ('error' in person) return person;
     const event = await env.DB.prepare('SELECT id, account_id FROM events WHERE id = ?').bind(eventId).first<{ id: string; account_id: string }>();
     if (!event) return { error: notFound() };
-    if (await isTeaTablePlatformOwner(env.DB, person.userId)) return { userId: person.userId, accountId: event.account_id };
+    if (await isPlatformOwner(env.DB, person.userId)) return { userId: person.userId, accountId: event.account_id };
     const shop = await deps.requireBundle(request, env, 'gather');
     if ('error' in shop) return shop;
     // A host acts only for sessions of their own shop.

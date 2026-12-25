@@ -223,8 +223,8 @@ describe('long lists and long words', () => {
     for (let n = 0; n < 130; n++) invoice(`inv${n}`, [[`l${n}`, 'tea', 1, 1]], n ? {} : { customer_name: '云南大叶种古树普洱茶收藏家协会的朋友们' });
     const all = await call('/api/invoices');
     expect(all.status, JSON.stringify(all.body).slice(0, 300)).toBe(200);
-    const found = await agent('list_invoices', { customer: '云南大叶种古树普洱茶收藏家协会的朋友们' });
-    expect(JSON.stringify(found)).toContain('INV0');
+    const found = await agent('list_invoices', { query: '云南大叶种古树普洱茶收藏家协会的朋友们' });
+    expect(found.invoices.map((row: any) => row.invoice_number)).toEqual(['INV0']);
   });
 });
 

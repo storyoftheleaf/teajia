@@ -46,7 +46,8 @@ function stockFacts(row: Record<string, any>, prices: ReadonlyMap<string, number
   };
 }
 
-function purchaseStatus(status: string | null): TeaPurchaseStatus {
+/** What Stock's own status says about buying: in stock is received, incoming is ordered. */
+export function purchaseStatusOf(status: string | null): TeaPurchaseStatus {
   if (status === 'in_stock') return 'received';
   if (status === 'incoming') return 'ordered';
   return 'none';
@@ -112,7 +113,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
       item: { id: entry.id, name: entry.name || 'Unnamed tea' },
       entry: { category: entry.category, status: entry.status, decision: entry.decision, sampleState: entry.sample_state, tasting: parse(entry.tasting) as object | null },
       stock: stock ? stockFacts(stock, prices) : null,
-      purchaseStatus: purchaseStatus(entry.status),
+      purchaseStatus: purchaseStatusOf(entry.status),
       arrivalWaiting: arrivals.has(entry.id),
       wisdomEntry: stock ? hasWisdomEntry(stock.id) : undefined,
     });

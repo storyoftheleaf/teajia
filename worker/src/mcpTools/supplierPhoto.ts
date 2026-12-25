@@ -35,6 +35,7 @@ import { readAgentPhoto } from './curatePhotos';
 import { isVendorRow, vendorById } from './curateIntake';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
+import { digestOf } from '../secretText';
 
 const SLOTS = {
   face: 'face_photo',
@@ -89,11 +90,6 @@ export function looksLikeImage(bytes: Uint8Array, type: string): boolean {
     return ascii.startsWith('RIFF') && ascii.slice(8, 12) === 'WEBP';
   }
   return false;
-}
-
-async function digestOf(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
 }
 
 async function readPicture(args: any): Promise<{ bytes: Uint8Array; type: string }> {

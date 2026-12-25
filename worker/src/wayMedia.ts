@@ -19,6 +19,7 @@
 
 import { sessionHasEnded, sitWayOpen } from '../../shared/sessionEnd';
 import { approvedSeatSourceSql } from './seatRequest';
+import { toHex } from './secretText';
 
 export const WAY_MEDIA_ORIGIN = 'https://media.teajia.co/';
 export const WAY_SIGNED_SECONDS = 60 * 60;
@@ -30,11 +31,9 @@ export const sitWayHolder = (code: string, seatId?: string | null) => `${SIT_HOL
 const STEP_KEY = /^accounts\/[^/]+\/venue-guide\//;
 const FLYER_KEY = /^accounts\/([^/]+)\/flyers\/[^/]+$/;
 
-const hex = (bytes: ArrayBuffer) => Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, '0')).join('');
-
 async function mac(secret: string, key: string, exp: number, holder: string): Promise<string> {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`way-media:${key}:${exp}:${holder}`)));
+  return toHex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(`way-media:${key}:${exp}:${holder}`)));
 }
 
 /** The media key a stored step photograph names, or null for any other address. */

@@ -15,6 +15,7 @@ import { attendeeIdentitySql, hasApprovedSeatSourceSql } from './seatRequest';
 import { publicLeadHostSql } from './sessionHost';
 import { keptTables } from './tableThanksGuests';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
+import { privateJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
@@ -24,12 +25,6 @@ const LIMIT = 12;
 // at from that moment, the same day included: the thank-you arrives that
 // evening, and Your sits must already hold it.
 const FINISHED = `COALESCE(e.lifecycle_status, '') IN ('completed', 'archived')`;
-
-const privateJson = (value: unknown, status = 200) => {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-};
 
 interface SeatRow {
   id: string;

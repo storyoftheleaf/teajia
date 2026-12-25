@@ -11,6 +11,7 @@
 // has sat at one of that host's tables.
 
 import { EMAIL_CONSENT_WORDING_VERSION, emailConsentTickedFor } from '../../src/lib/emailConsent';
+import { privateJson } from './privateJson';
 
 type EmailConsentEnv = { DB: D1Database };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -18,12 +19,6 @@ type Deps<E> = {
   requireUser: (request: Request, env: E) => Promise<{ userId: string } | { error: Response }>;
 };
 export type EmailConsentSource = 'signup' | 'signup-google' | 'signup-code' | 'account';
-
-function privateJson(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-}
 
 function logStatement(db: D1Database, userId: string, hostUserId: string | null, consent: boolean, source: EmailConsentSource, at: string) {
   return db.prepare(

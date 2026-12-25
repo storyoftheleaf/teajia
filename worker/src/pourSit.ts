@@ -28,6 +28,7 @@ import { sessionHasEnded, sessionInstant, sessionEndsAt, sitWayEndsAt, sitWayOpe
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
 import { mayShowWalkthrough } from './sessionWalkthrough';
 import { insertServing, pourConflict, pourStockGuard, preparePourStock, readPourStock, runPourAction } from './pourWrites';
+import { toHex } from './secretText';
 
 type PourEnv = { DB: D1Database; JWT_SECRET?: string };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -92,8 +93,7 @@ export const SIT_NOTE_MAX = 4000;
 export const POUR_NAME_MAX = 240;
 export const POUR_GRAMS_MAX = 2000;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const hex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-const newSitCode = () => hex(crypto.getRandomValues(new Uint8Array(12)));
+const newSitCode = () => toHex(crypto.getRandomValues(new Uint8Array(12)));
 
 function reply(value: unknown, status = 200) {
   const response = Response.json(value, { status });
@@ -606,7 +606,7 @@ export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string
        WHERE EXISTS (SELECT 1 FROM events WHERE id = ? AND account_id = ? AND sit_link_code = ? AND casual_sit = 1)
          AND NOT EXISTS (SELECT 1 FROM event_attendees WHERE event_id = ? AND account_id = ? AND user_id = ?)`,
     ).bind(crypto.randomUUID(), sit.id, sit.account_id, guest.userId, fullName, person?.email ?? guest.email ?? null,
-      hex(crypto.getRandomValues(new Uint8Array(24))), sit.id, sit.account_id, code, sit.id, sit.account_id, guest.userId).run();
+      toHex(crypto.getRandomValues(new Uint8Array(24))), sit.id, sit.account_id, code, sit.id, sit.account_id, guest.userId).run();
     // A seat the host has since marked as not there stays that way: the link is for those who came.
     const seat = await env.DB.prepare(
       `SELECT id FROM event_attendees WHERE event_id = ? AND account_id = ? AND user_id = ? AND status = 'confirmed' AND attended = 1

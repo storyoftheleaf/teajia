@@ -1479,8 +1479,8 @@ const toolTodo: ToolHandler = async (env, auth, args) => {
 
 // ── Definitions ───────────────────────────────────────────────────────────────
 
-const AGENT_PROP = { type: 'string', description: 'Who is calling, in one word: GrokBot, Hermes, ChatGPT, Claude. Shown to Adrian beside what you wrote.' };
-const CONFIRM_PROP = { type: 'string', description: 'The confirmation_token from the preview. Send it only after Adrian said yes to the read-back.' };
+export const AGENT_PROP = { type: 'string', description: 'Who is calling, in one word: GrokBot, Hermes, ChatGPT, Claude. Shown to Adrian beside what you wrote.' };
+export const CONFIRM_PROP = { type: 'string', description: 'The confirmation_token from the preview. Send it only after Adrian said yes to the read-back.' };
 const PRICE_PROP = {
   type: 'object',
   description: 'The price exactly as the vendor quoted it. Omit entirely if no price was given; never guess a currency.',

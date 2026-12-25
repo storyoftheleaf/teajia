@@ -3,11 +3,12 @@ import { teaTableOpen } from '../../../src/lib/teaTable';
 import { TEA_TABLE_HOLD_DAYS, type TeaTableKind } from '../../../src/lib/teaTableContract';
 import { FAVOURITE_KINDS, favouriteTarget, listFavourites, setFavourite, type FavouriteKind } from '../favourites';
 import {
-  holdTeaTablePiece, hostedTeaTableSession, isTeaTableHoldDays, isTeaTableKind, isTeaTablePlatformOwner,
+  holdTeaTablePiece, hostedTeaTableSession, isTeaTableHoldDays, isTeaTableKind,
   setTeaTableHidden, setTeaTableKeep, setTeaTableRecap, takeTastingOffTeaTable, teaTablePiece, teaTableRecapTarget,
 } from '../teaTable';
 import type { ToolAuth, ToolDefinition, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
+import { isPlatformOwner } from '../platformOwner';
 
 type Piece = { kind: TeaTableKind; id: string };
 type Actions = {
@@ -42,7 +43,7 @@ function write<K extends Action>(
   action: K, preview: PreviewAction<K>, apply: ApplyAction<K>, ownerOnlyAction = false,
 ): ToolHandler {
   return async (env, auth, args: Args) => {
-    if (ownerOnlyAction && !await isTeaTablePlatformOwner(env.DB, auth.userId)) return ownerOnly;
+    if (ownerOnlyAction && !await isPlatformOwner(env.DB, auth.userId)) return ownerOnly;
     if (args?.confirm !== undefined) {
       if (typeof args.confirm !== 'string' || !args.confirm) return INVALID_TICKET;
       const pending = await consumeTicket<Mutation<K>, K>(env, args.confirm, action, auth);
@@ -105,7 +106,7 @@ const notHost = { error: 'not_host', message: 'Only a host of this session can d
  * (A11-6). Read in the preview and again in the apply.
  */
 async function mayPlaceRecap(db: D1Database, auth: ToolAuth, id: string) {
-  return await isTeaTablePlatformOwner(db, auth.userId)
+  return await isPlatformOwner(db, auth.userId)
     || await hostedTeaTableSession(db, id, auth.accountId, auth.userId);
 }
 
@@ -151,7 +152,7 @@ const takeMyTastingOff = write('take_my_tasting_off_tea_table', async (db, auth,
  * recap. Read in the preview and again in the apply.
  */
 async function mayHold(db: D1Database, auth: ToolAuth, kind: TeaTableKind, id: string) {
-  if (await isTeaTablePlatformOwner(db, auth.userId)) return true;
+  if (await isPlatformOwner(db, auth.userId)) return true;
   if (kind !== 'recap') return false;
   const event = await db.prepare('SELECT account_id FROM events WHERE id = ?').bind(id).first<{ account_id: string }>();
   return Boolean(event && event.account_id === auth.accountId

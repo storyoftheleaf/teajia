@@ -1,13 +1,13 @@
+import { toHex } from './secretText';
+
 export const afterSitCredentialFormat = /^[a-f0-9]{64}$/;
 
-const hex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-
 export function createAfterSitCredential() {
-  return hex(crypto.getRandomValues(new Uint8Array(32)));
+  return toHex(crypto.getRandomValues(new Uint8Array(32)));
 }
 
 export async function hashAfterSitCredential(credential: string) {
-  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(credential))));
+  return toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(credential))));
 }
 
 // Recheck this in each durable operation. Possession of this credential alone

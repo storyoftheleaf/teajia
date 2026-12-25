@@ -57,8 +57,6 @@ export type SeatNoticeKind = 'cancelled' | 'released' | 'offered' | 'offer_lapse
 /** What the host reads: a stored 'offered' with no seat is a guest gone back to asking. */
 export type SeatNoticeShown = SeatNoticeKind | 'returned';
 
-export const LIVE_OFFER_SQL = (alias: string) =>
-  `${alias}.claim_expires_at IS NOT NULL AND datetime(${alias}.claim_expires_at) > datetime('now')`;
 const EXPIRED_OFFER_SQL = (now?: number) => `claim_expires_at IS NOT NULL AND datetime(claim_expires_at) <= ${sqlNow(now)}`;
 
 /**
