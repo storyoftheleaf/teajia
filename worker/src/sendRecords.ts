@@ -26,6 +26,8 @@
  * Read by Manage (the order panel and the collection's links) and by the
  * Teajia connector (list_sends, get_send).
  */
+import { holdsText } from './textSearch';
+import { ID_LIST, idList } from './idList';
 import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
 import { orderTeaKey } from '../../shared/orderAgain';
 import { readBuyerWords } from './buyerWords';
@@ -46,7 +48,6 @@ const num = (value: unknown): number | null => {
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 };
-const placeholders = (n: number) => Array.from({ length: n }, () => '?').join(',');
 
 /** How long the same visitor opening the same thing counts once. */
 const SAME_VISIT_MINUTES = 30;
@@ -231,14 +232,14 @@ async function savesAndTastings(env: Db, userIds: string[], productIds: string[]
     env.DB.prepare(
       `SELECT f.item_id, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
          FROM user_favorites f LEFT JOIN users u ON u.id = f.user_id
-        WHERE f.user_id IN (${placeholders(userIds.length)}) AND f.item_id IN (${placeholders(productIds.length)})`,
-    ).bind(...userIds, ...productIds).all<Row>(),
+        WHERE f.user_id IN ${ID_LIST} AND f.item_id IN ${ID_LIST}`,
+    ).bind(idList(userIds), idList(productIds)).all<Row>(),
     env.DB.prepare(
       `SELECT j.product_id, j.created_at, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
          FROM customer_tasting_journal j LEFT JOIN users u ON u.id = j.user_id
-        WHERE j.user_id IN (${placeholders(userIds.length)}) AND j.product_id IN (${placeholders(productIds.length)})
+        WHERE j.user_id IN ${ID_LIST} AND j.product_id IN ${ID_LIST}
           AND COALESCE(j.archived, 0) = 0`,
-    ).bind(...userIds, ...productIds).all<Row>(),
+    ).bind(idList(userIds), idList(productIds)).all<Row>(),
   ]);
   for (const row of favs.results ?? []) {
     const list = saved.get(String(row.item_id)) ?? [];
@@ -420,14 +421,14 @@ export async function collectionSendRecord(env: Db & { APP_URL?: string }, accou
   const orderedIds = new Set<string>();
   if (orders.length) {
     const { results } = await env.DB.prepare(
-      `SELECT DISTINCT product_id FROM invoice_line_items WHERE invoice_id IN (${placeholders(orders.length)}) AND product_id IS NOT NULL`,
-    ).bind(...orders.map(o => o.id)).all<Row>();
+      `SELECT DISTINCT product_id FROM invoice_line_items WHERE invoice_id IN ${ID_LIST} AND product_id IS NOT NULL`,
+    ).bind(idList(orders.map(o => o.id))).all<Row>();
     for (const row of results ?? []) orderedIds.add(String(row.product_id));
   }
   const customerUsers = orders.length
     ? ((await env.DB.prepare(
-      `SELECT DISTINCT user_id FROM customers WHERE account_id = ? AND user_id IS NOT NULL AND id IN (${placeholders(orders.length)})`,
-    ).bind(accountId, ...orders.map(o => o.customer_id ?? '')).all<Row>()).results ?? []).map(r => String(r.user_id))
+      `SELECT DISTINCT user_id FROM customers WHERE account_id = ? AND user_id IS NOT NULL AND id IN ${ID_LIST}`,
+    ).bind(accountId, idList(orders.map(o => o.customer_id ?? ''))).all<Row>()).results ?? []).map(r => String(r.user_id))
     : [];
   const people = viewerIds(signals, [...kept.map(k => k.user_id), ...customerUsers]).filter(id => id !== pub.created_by_user_id);
   const { saved, tasted } = await savesAndTastings(env, people, productIds);
@@ -502,7 +503,7 @@ export interface SendSummary {
 /** Every send, newest first: invoices and the collection links sent to people. */
 export async function listSends(env: Db & { APP_URL?: string }, accountId: string, opts: { kind?: 'invoice' | 'collection'; limit?: number; customer?: string | null } = {}): Promise<SendSummary[]> {
   const limit = Math.min(Math.max(Math.floor(opts.limit ?? 30), 1), 200);
-  const customer = opts.customer?.trim() ? `%${opts.customer.trim().toLowerCase()}%` : null;
+  const customer = opts.customer?.trim() || null;
   const out: SendSummary[] = [];
   if (opts.kind !== 'collection') {
     const { results } = await env.DB.prepare(
@@ -517,7 +518,7 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
               (SELECT MAX(created_at) FROM link_signals s WHERE s.invoice_id = i.id AND s.by_sender = 0) AS last_opened_at,
               (SELECT COUNT(DISTINCT product_id) FROM link_signals s WHERE s.invoice_id = i.id AND s.signal = 'tea_opened' AND s.by_sender = 0) AS teas_opened
          FROM invoices i
-        WHERE i.account_id = ? AND i.deleted_at IS NULL AND (? IS NULL OR LOWER(COALESCE(i.customer_name, '')) LIKE ?)
+        WHERE i.account_id = ? AND i.deleted_at IS NULL AND (? IS NULL OR ${holdsText('i.customer_name')})
         ORDER BY i.created_at DESC LIMIT ?`,
     ).bind(accountId, customer, customer, limit).all<Row>();
     for (const r of results ?? []) out.push({
@@ -540,7 +541,7 @@ export async function listSends(env: Db & { APP_URL?: string }, accountId: strin
               (SELECT COUNT(*) FROM invoices i WHERE i.account_id = c.account_id AND i.deleted_at IS NULL AND i.source_publication_id = cp.id) AS orders
          FROM collection_publications cp JOIN collections c ON c.id = cp.collection_id
         WHERE c.account_id = ? AND cp.target_type NOT IN ('shop', 'store')
-          AND (? IS NULL OR LOWER(COALESCE(cp.recipients_json, '')) LIKE ? OR LOWER(c.title) LIKE ?)
+          AND (? IS NULL OR ${holdsText('cp.recipients_json')} OR ${holdsText('c.title')})
         ORDER BY cp.published_at DESC LIMIT ?`,
     ).bind(accountId, customer, customer, customer, limit).all<Row>();
     for (const r of results ?? []) {

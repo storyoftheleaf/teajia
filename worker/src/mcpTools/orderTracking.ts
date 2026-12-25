@@ -10,6 +10,7 @@
  * puts tea on the shelf with its cost, and that stays a reviewed step
  * (record_arrival, compatible Curate approval, or Receive in the app).
  */
+import { holdsText } from '../textSearch';
 import { agentName, str } from './curateIntake';
 import type { ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
@@ -54,9 +55,9 @@ const list: ToolHandler = async (env, auth, args) => {
   const rows = await env.DB.prepare(
     `SELECT id, receipt_id, vendor_name, ship_mode, status, tracking_number, items_json, created_at FROM purchase_orders
       WHERE account_id = ? AND status IN (${IN_PROCESS.map(() => '?').join(', ')})
-        ${supplier ? 'AND vendor_name LIKE ?' : ''}
+        ${supplier ? `AND ${holdsText('vendor_name')}` : ''}
       ORDER BY created_at DESC LIMIT 50`,
-  ).bind(auth.accountId, ...IN_PROCESS, ...(supplier ? [`%${supplier}%`] : [])).all<Row>();
+  ).bind(auth.accountId, ...IN_PROCESS, ...(supplier ? [supplier] : [])).all<Row>();
   const orders = rows.results.map(reading);
   return { count: orders.length, orders };
 };

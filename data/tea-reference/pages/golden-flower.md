@@ -6,6 +6,7 @@ label: Golden flowers
 native_name: 金花
 parent: none
 class: any
+leaf: dark
 visibility: public
 source_ids:
   - chen-2017

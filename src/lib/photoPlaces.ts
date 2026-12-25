@@ -25,3 +25,6 @@ export function shopLeafPhoto(image: string | null | undefined, more?: readonly 
   const photos = [image, ...(more ?? [])].filter((url): url is string => Boolean(url));
   return photos.find(url => /(^|[-_/.])leaf([-_.]|$)/i.test(url.split('?')[0].split('/').pop() ?? '')) ?? null;
 }
+
+/** The one dry-leaf picture each tea type has (public/photos/pour-leaves): the pour pad's tiles and the Wisdom web. */
+export const typeLeafPhoto = (type: string): string => `/photos/pour-leaves/${type.toLowerCase()}.jpg`;

@@ -6,6 +6,7 @@ label: Suan Gan Cha
 native_name: 酸柑茶
 parent: none
 class: own
+leaf: oolong-dark
 visibility: public
 ---
 

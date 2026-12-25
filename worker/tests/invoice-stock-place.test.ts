@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 import { placeHoldingMost, takeForSale } from '../../shared/stockSplit';
-import { voidStockReturnStatements } from '../src/voidStockReturn';
 
 /*
  * Adrian, 2026-12-04, on invoices taking stock: each tea line quietly says
@@ -122,15 +121,12 @@ describe('an invoice line takes its tea from a place', () => {
     expect((db.sqlite.prepare("SELECT stock_place_id FROM invoice_line_items WHERE id = 'line-1'").get() as any).stock_place_id).toBe('shop');
   });
 
-  it('puts a voided line back at the place it was taken from', async () => {
+  it('puts a cancelled line back at the place it was taken from', async () => {
     const db = seed();
     await admin(db, `/api/invoices/${INVOICE}/items/line-1/stock-place`, 'PUT', { place_id: 'house' });
     await admin(db, `/api/invoices/${INVOICE}/mark-paid`, 'POST', { request_id: 'mark-paid-request-1' });
-    const product = db.sqlite.prepare("SELECT id, type, stock_grams, quantity_units FROM products WHERE id = 'san-he'").get() as any;
-    const back = voidStockReturnStatements<any>(db as any, {
-      accountId: ACCOUNT, product, quantity: 100, invoiceId: INVOICE, invoiceNumber: 'TJ-00009', userEmail: null, note: null, placeId: 'house',
-    });
-    await (db as any).batch(back.statements);
+    const cancelled = await admin(db, '/api/rpc/cancel-invoice', 'POST', { invoice_id: INVOICE });
+    expect(cancelled.status, JSON.stringify(cancelled.body)).toBe(200);
     expect([grams(db), at(db, 'shop'), at(db, 'house')]).toEqual([629, 489, 140]);
   });
 });

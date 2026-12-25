@@ -5,6 +5,8 @@ kind: cultivar
 label: Huang Jin Gui (Huang Dan)
 native_name: 黄金桂
 parent: none
+grows_in: anxi
+leaf: oolong-rolled
 visibility: public
 source_ids:
   - global-tea-hut-2018-08-p4

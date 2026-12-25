@@ -45,6 +45,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "哀牢山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "enwiki-ailao-mountains-2026",
       "global-tea-hut-2018-09-p81",
@@ -104,6 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "阿里山",
     "parentId": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -140,6 +142,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Anhua",
     "visibility": "public",
     "nativeName": "安化",
+    "leaf": "dark",
     "sourceIds": [],
     "sections": [
       {
@@ -236,6 +239,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Anhui",
     "visibility": "public",
     "nativeName": "安徽",
+    "leaf": "red-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -278,6 +282,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安溪",
     "parentId": "fujian",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -324,6 +329,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Bai Ji Guan",
     "visibility": "public",
     "nativeName": "白鸡冠",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "chen-2022-baijiguan-halfsibs",
@@ -399,6 +406,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "班章",
     "parentId": "menghai-county",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -441,6 +449,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "北埔",
     "parentId": "hsinchu",
+    "leaf": "oolong-tippy",
     "sourceIds": [],
     "sections": [
       {
@@ -472,6 +481,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Ben Shan",
     "visibility": "public",
     "nativeName": "本山",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4",
@@ -539,6 +550,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "冰岛",
     "parentId": "lincang",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -634,6 +646,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "布朗山",
     "parentId": "menghai-county",
+    "leaf": "sheng",
     "sourceIds": [
       "bulang-sun-dried-puer-jzus-2019",
       "global-tea-hut-2021-07-p23"
@@ -693,6 +706,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "子弹沱",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2014-09-p49",
@@ -743,6 +757,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "樟香",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-12-p3",
       "raw-puer-ageing-markers-2025",
@@ -799,6 +814,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "苍梧",
     "parentId": "guangxi",
+    "leaf": "dark",
     "sourceIds": [],
     "sections": [
       {
@@ -841,6 +857,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "茶王树",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -918,6 +935,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Cui Yu (TTES 13)",
     "visibility": "public",
     "nativeName": "翠玉",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2014-08-p3",
       "global-tea-hut-2016-09-p29",

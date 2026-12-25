@@ -1,5 +1,5 @@
 // Launch 1, slice S2: an account or tea master invite at /invite/<token> is
-// accepted by choosing a password; a session plus-guest invite at the same
+// accepted by choosing a password and a code emailed to the invited address; a session plus-guest invite at the same
 // address still opens its claim form. Proven against the sandbox too (run sheet).
 import { expect, test } from './fixtures';
 
@@ -11,12 +11,20 @@ test.describe('the invite address', () => {
 
   test('an account invite sets a password and joins', async ({ page }) => {
     const resets: unknown[] = [];
+    const codesAsked: string[] = [];
     await page.route('**/api/**', async route => {
       const url = new URL(route.request().url());
       if (url.pathname === `/api/guest-invite/${accountToken}`) return route.fulfill({ status: 404, json: { error: 'Invite not found' } });
       if (url.pathname === '/api/auth/reset-password') {
-        resets.push(route.request().postDataJSON());
-        return route.fulfill({ json: { ok: true } });
+        const sent = route.request().postDataJSON();
+        resets.push(sent);
+        return sent.email_code
+          ? route.fulfill({ json: { ok: true } })
+          : route.fulfill({ status: 403, json: { error: 'Enter the code sent to your email to accept.', code: 'email_code_required', details: { email: 'friend@example.test' } } });
+      }
+      if (url.pathname === '/api/verify/request') {
+        codesAsked.push(route.request().postDataJSON().contact);
+        return route.fulfill({ status: 202, json: { success: true } });
       }
       return route.fulfill({ json: {} });
     });
@@ -30,8 +38,14 @@ test.describe('the invite address', () => {
     await page.getByLabel('Password', { exact: true }).fill('a good password');
     await page.getByLabel('Confirm password').fill('a good password');
     await page.getByRole('button', { name: 'Accept invite' }).click();
+    await page.getByLabel('Code sent to friend@example.test').fill('123456');
+    expect(codesAsked).toEqual(['friend@example.test']);
+    await page.getByRole('button', { name: 'Accept invite' }).click();
     await expect(page.getByTestId('invite-accepted')).toBeVisible();
-    expect(resets).toEqual([{ token: accountToken, newPassword: 'a good password' }]);
+    expect(resets).toEqual([
+      { token: accountToken, newPassword: 'a good password' },
+      { token: accountToken, newPassword: 'a good password', email_code: '123456' },
+    ]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 

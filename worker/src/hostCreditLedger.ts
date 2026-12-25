@@ -46,6 +46,7 @@
 // nothing new and reads no source: it only records the order's own Void and
 // first Fill, in one batch.
 
+import { ID_LIST, idList } from './idList';
 import { US_CHECKOUT_HOLD_EXPIRED_SQL, US_WEBSITE_ORDER_SQL } from './usCheckoutShipping';
 import { TEA_TYPES } from '../../src/wisdom/vocabulary';
 import {
@@ -777,10 +778,10 @@ async function ownOrdersForCredit(
        FROM invoices i
        JOIN invoice_buyer_identity c ON c.invoice_id = i.id AND c.account_id = i.account_id AND c.user_id = ?
        LEFT JOIN accounts a ON a.id = i.account_id
-      WHERE i.account_id IN (${shops.map(() => '?').join(', ')})
+      WHERE i.account_id IN ${ID_LIST}
         AND i.status IN ('Draft','Pending') AND i.deleted_at IS NULL AND NOT (${US_CREDIT_BLOCKED_SQL})
       ORDER BY i.created_at DESC, i.id DESC LIMIT 50`,
-  ).bind(userId, ...shops).all<Record<string, any>>();
+  ).bind(userId, idList(shops)).all<Record<string, any>>();
   const available = new Map(balances.map(balance => [balance.account_id, balance.available]));
   return results
     .map(row => {

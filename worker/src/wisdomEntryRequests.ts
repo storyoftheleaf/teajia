@@ -1,3 +1,4 @@
+import { ID_LIST } from './idList';
 import { hasWisdomEntry, publishWithoutEntryRefusal } from './wisdomEntryPrompt';
 
 // List in Shop waits for a tea's About this tea (its Tea Wisdom entry), but the
@@ -74,7 +75,7 @@ export async function requestRewrite(env: Env, accountId: string, productId: str
 export async function closeWisdomEntryRequests(env: Env, accountId: string, productIds: readonly string[]): Promise<void> {
   if (!productIds.length) return;
   await env.DB.prepare(`UPDATE wisdom_entry_requests SET done_at = datetime('now')
-    WHERE account_id = ? AND done_at IS NULL AND product_id IN (SELECT value FROM json_each(?))`)
+    WHERE account_id = ? AND done_at IS NULL AND product_id IN ${ID_LIST}`)
     .bind(accountId, JSON.stringify(productIds)).run();
 }
 

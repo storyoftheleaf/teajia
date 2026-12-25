@@ -7,6 +7,7 @@ native_name: 凤凰单丛
 parent: oolong
 made_in:
   - phoenix-mountain
+leaf: oolong-dark
 visibility: public
 source_ids:
   - global-tea-hut-2022-06-p11

@@ -14,6 +14,8 @@
  *    2026-12-16: "everything consistent"). A blank quote follows the shop's price.
  */
 
+import { ID_LIST, idList } from './idList';
+
 /** The amount a collection's suggested quantity is counted in. Mirrors the link page. */
 export function collectionQuantityUnit(row: { product_type?: string | null; form?: string | null; recommended_quantity?: unknown }): 'g' | 'piece' | 'unit' {
   const type = String(row.product_type ?? '').toLowerCase();
@@ -91,8 +93,8 @@ export async function collectionCartTeas(
         WHERE pub.slug = ? AND pub.unpublished_at IS NULL
           AND c.account_id = ? AND c.status <> 'archived'
           AND p.account_id = ? AND p.status = 'Active'
-          AND ci.product_id IN (${productIds.map(() => '?').join(',')})`
-    ).bind(slug, accountId, accountId, ...productIds).all<Record<string, unknown>>();
+          AND ci.product_id IN ${ID_LIST}`
+    ).bind(slug, accountId, accountId, idList(productIds)).all<Record<string, unknown>>();
     for (const row of results ?? []) {
       found.set(String(row.product_id), { productId: String(row.product_id), pricePerGram: collectionPricePerGram(row) });
     }

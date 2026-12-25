@@ -5,6 +5,99 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "luxi",
+    "slug": "luxi",
+    "kind": "tea_area",
+    "label": "Luxi",
+    "visibility": "public",
+    "nativeName": "芦溪乡",
+    "parentId": "qimen",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3",
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41",
+      "yao-2022",
+      "zh-wikipedia-luxi-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Luxi is",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15",
+          "global-tea-hut-2017-03-p35",
+          "yao-2022",
+          "zh-wikipedia-luxi-2026"
+        ]
+      },
+      {
+        "key": "land-and-river",
+        "label": "River, forest and tea ground",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15"
+        ]
+      },
+      {
+        "key": "tea-and-bushes",
+        "label": "One bush, several teas",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "global-tea-hut-2017-03-p3"
+        ]
+      },
+      {
+        "key": "river-history",
+        "label": "A port on the way south",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15"
+        ]
+      },
+      {
+        "key": "lost-and-revived",
+        "label": "The lost decades and the return",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35",
+          "global-tea-hut-2017-03-p41"
+        ]
+      },
+      {
+        "key": "river-why",
+        "label": "Why a village tea was known far away",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15",
+          "global-tea-hut-2017-03-p35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahei",
+    "slug": "mahei",
+    "kind": "tea_area",
+    "label": "Mahei",
+    "visibility": "public",
+    "nativeName": "麻黑",
+    "parentId": "greater-yiwu",
+    "leaf": "sheng",
+    "sourceIds": [
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring"
+    ],
+    "sections": [
+      {
+        "key": "village-road-and-harvest",
+        "label": "The road through Mahei",
+        "sourceIds": [
+          "ma-zhefeng-mahei-road",
+          "mengla-mahei-spring"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mahei-gushu-red",
     "slug": "mahei-gushu-red",
     "kind": "named_tea",
@@ -71,6 +164,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "蛮砖",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p25",
@@ -129,6 +223,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Mao Xie, Hairy Crab",
     "visibility": "public",
     "nativeName": "毛蟹",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "cao-trichomes-2020",
       "global-tea-hut-2018-08-p23",
@@ -191,6 +287,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Mei Zhan",
     "visibility": "public",
     "nativeName": "梅占",
+    "growsIn": "anxi",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4",
@@ -254,6 +352,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "勐海县",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "menghai-factory-zhwiki",
       "menghai-factory-zhwiki-wetpile",
@@ -366,6 +465,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Mengku large leaf",
     "visibility": "public",
     "nativeName": "勐库大叶种",
+    "growsIn": "mengku-township-lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "lincang-resequencing-frontiers-2022",
       "mengku-daye-zhwiki"
@@ -419,6 +520,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "勐库",
     "parentId": "lincang",
+    "leaf": "sheng",
     "sourceIds": [
       "ancient-tea-plantations-2022",
       "mengku-daye-zhwiki"
@@ -466,6 +568,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Mi Lan Xiang",
     "visibility": "public",
     "nativeName": "蜜兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p23",
@@ -530,6 +634,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "母树",
     "classOf": "any",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -557,6 +662,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "木柵",
     "parentId": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -594,6 +700,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "那卡",
     "parentId": "menghai-county",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-03-p04",
@@ -661,6 +768,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南糯山",
     "parentId": "menghai-county",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-03-p15",
       "global-tea-hut-2018-03-p45",
@@ -751,6 +859,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南投",
     "parentId": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -796,6 +905,7 @@ export const PART: readonly DraftReferencePage[] = [
     "kind": "major_region",
     "label": "Northern Vietnam highlands",
     "visibility": "public",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -821,130 +931,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "The pu'er name on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "old-tea-stems",
-    "slug": "old-tea-stems",
-    "kind": "leaf_grade",
-    "label": "Old tea stems",
-    "visibility": "public",
-    "nativeName": "老茶梗",
-    "classOf": "any",
-    "sourceIds": [
-      "fan-white-storage-2024",
-      "huang-stems-2024",
-      "liu-theanine-2017",
-      "wikipedia-kukicha",
-      "zhang-stems-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Stems as a tea of their own",
-        "sourceIds": [
-          "wikipedia-kukicha"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where they come from",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "stems-why",
-        "label": "The sweet part of the shoot",
-        "sourceIds": [
-          "fan-white-storage-2024",
-          "huang-stems-2024",
-          "liu-theanine-2017",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oolong",
-    "slug": "oolong",
-    "kind": "tea_family",
-    "label": "Oolong (wulong)",
-    "visibility": "public",
-    "nativeName": "乌龙茶",
-    "sourceIds": [
-      "oolong-shaking-2016",
-      "oolong-yunnan-fujian-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What shaking does",
-        "sourceIds": [
-          "oolong-shaking-2016"
-        ]
-      },
-      {
-        "key": "oxidation-and-roast",
-        "label": "Oxidation and roast",
-        "sourceIds": []
-      },
-      {
-        "key": "families",
-        "label": "The four families",
-        "sourceIds": []
-      },
-      {
-        "key": "families-why",
-        "label": "Same making, different leaf",
-        "sourceIds": [
-          "oolong-yunnan-fujian-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged oolong",
         "sourceIds": []
       }
     ]

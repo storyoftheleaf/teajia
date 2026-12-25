@@ -6,6 +6,7 @@ label: Huang pian, yellow leaf
 native_name: 黄片
 parent: none
 class: any
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2015-05-p21

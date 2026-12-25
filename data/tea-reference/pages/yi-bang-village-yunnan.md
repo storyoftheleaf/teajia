@@ -5,6 +5,7 @@ kind: tea_area
 label: Yibang
 native_name: 倚邦
 parent: yunnan
+leaf: sheng
 visibility: public
 source_ids:
   - assamica-ancient-trees-plant-diversity-2024

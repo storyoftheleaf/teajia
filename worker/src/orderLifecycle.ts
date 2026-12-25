@@ -1,3 +1,4 @@
+import { LISTING_OF_PRODUCT } from './listingOfProduct';
 import { authorizeInvoiceLines, buildSettlementStatements, resolvePaymentRecipientUserId,
   type InvoiceSaleLineInput } from './teaMasterSales';
 import { loadInvoiceLedgerTotals, loadLedgerInvoice, PAYMENT_EPSILON, settledUsd } from './invoiceDomain';
@@ -147,8 +148,8 @@ export async function deductStockForPaidInvoice(
       ).bind(accountId, productId, invoiceId, quantity, quantity, productId, accountId, invoiceId, accountId, token));
       if (column === 'stock_grams') stmts.push(env.DB.prepare(
         `UPDATE product_listings SET stock_grams=MAX(0,COALESCE(stock_grams,0)-?),updated_at=datetime('now')
-         WHERE id=? AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)`
-      ).bind(quantity, `list_${productId}`, invoiceId, accountId, token));
+         WHERE ${LISTING_OF_PRODUCT} AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)`
+      ).bind(quantity, productId, invoiceId, accountId, token));
       const ledgerId = crypto.randomUUID();
       stmts.push(env.DB.prepare(
         `INSERT INTO stock_ledger (id,product_id,delta,balance_after,movement_unit,reason,source_invoice_id,source_invoice_number,user_email,note,account_id)
@@ -164,8 +165,8 @@ export async function deductStockForPaidInvoice(
       if (Number(product[column]) - quantity <= 0 && product.status !== 'Sold Out') {
         stmts.push(env.DB.prepare("UPDATE products SET status='Sold Out',sold_out_at=datetime('now') WHERE id=? AND account_id=?")
           .bind(productId, accountId));
-        stmts.push(env.DB.prepare("UPDATE product_listings SET status='Sold Out',updated_at=datetime('now') WHERE id=?")
-          .bind(`list_${productId}`));
+        stmts.push(env.DB.prepare(`UPDATE product_listings SET status='Sold Out',updated_at=datetime('now') WHERE ${LISTING_OF_PRODUCT}`)
+          .bind(productId));
         if (product.source_compass_entry_id) stmts.push(env.DB.prepare(
           "UPDATE tea_compass_entries SET status='depleted',updated_at=datetime('now') WHERE id=? AND status='in_stock'"
         ).bind(product.source_compass_entry_id));
@@ -197,4 +198,25 @@ export async function deductStockForPaidInvoice(
     return { state: 'blocked', reason: /stock_grams cannot be negative/i.test(String(error))
       ? 'insufficient_stock' : (error instanceof Error ? error.message : 'stock_deduction_failed') };
   }
+}
+
+/**
+ * Money on an order was just confirmed: take its stock if that settled it, and
+ * leave the reason on the order when the shelf could not give it. Every door
+ * that confirms money (the Payments panel, Mark paid, PayPal, the agent tools)
+ * runs this one step.
+ */
+export async function takeStockForConfirmedPayment(
+  env: { DB: D1Database }, invoiceId: string,
+  by: { accountId: string; userId: string; role: string; email?: string | null },
+): Promise<PaidStockResult> {
+  const stock = await deductStockForPaidInvoice(env, {
+    accountId: by.accountId, invoiceId, actorUserId: by.userId,
+    actorRole: by.role, actorEmail: by.email ?? null,
+  });
+  if (stock.state === 'blocked') {
+    await env.DB.prepare('UPDATE invoices SET stock_exception=? WHERE id=? AND account_id=? AND inventory_deducted=0')
+      .bind(stock.reason || 'stock_deduction_failed', invoiceId, by.accountId).run();
+  }
+  return stock;
 }

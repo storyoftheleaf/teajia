@@ -4,6 +4,7 @@
 // accepted request becomes an ordinary event_tea_menu row; the request keeps
 // who asked and the answer. Nothing is sent to anyone: the host sees the
 // requests on the session, the guest sees the answer on their own pass.
+import { holdsText } from './textSearch';
 import { crossShopTeaSql, teaName } from './hostTableTeas';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -76,13 +77,12 @@ export function teaRequestRoutes<E extends TeaRequestEnv>(deps: Deps<E>): [strin
     if (!seat) return privateJson({ error: 'This seat cannot ask for a tea.' }, 404);
     const words = (new URL(request.url).searchParams.get('q') ?? '').trim().slice(0, 80);
     if (words.length < 2) return privateJson({ teas: [] });
-    const like = `%${words.replace(/[\\%_]/g, char => `\\${char}`)}%`;
     const { results } = await env.DB.prepare(
       `SELECT p.id, ${teaName('p')} AS name, p.type, p.year FROM products p
         WHERE ${askableTeaSql('p')} AND ${teaName('p')} IS NOT NULL
-          AND (${teaName('p')} LIKE ? ESCAPE '\\' OR p.chinese_name LIKE ? ESCAPE '\\')
+          AND (${holdsText(teaName('p'))} OR ${holdsText('p.chinese_name')})
         ORDER BY (p.account_id = ?) DESC, ${teaName('p')} COLLATE NOCASE, p.id LIMIT ${SEARCH_LIMIT}`,
-    ).bind(seat.account_id, like, like, seat.account_id).all<{ id: string; name: string; type: string | null; year: string | number | null }>();
+    ).bind(seat.account_id, words, words, seat.account_id).all<{ id: string; name: string; type: string | null; year: string | number | null }>();
     return privateJson({
       teas: results.map(row => ({ id: row.id, name: row.name, type: row.type || null, year: row.year == null || row.year === '' ? null : String(row.year) })),
     });

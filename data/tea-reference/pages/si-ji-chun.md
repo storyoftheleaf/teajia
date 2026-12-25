@@ -5,6 +5,8 @@ kind: cultivar
 label: Si Ji Chun (Four Seasons Spring)
 native_name: 四季春
 parent: none
+grows_in: muzha
+leaf: oolong-rolled
 visibility: public
 source_ids:
   - global-tea-hut-2013-06-p2

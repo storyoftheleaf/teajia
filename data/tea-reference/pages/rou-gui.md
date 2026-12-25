@@ -5,6 +5,8 @@ kind: cultivar
 label: Rou Gui
 native_name: 肉桂
 parent: none
+grows_in: wuyi-mountains
+leaf: oolong-dark
 visibility: public
 source_ids:
   - deng-rougui-2026

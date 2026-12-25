@@ -5,6 +5,7 @@ kind: tea_area
 label: Manzhuan
 native_name: 蛮砖
 parent: yunnan
+leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2018-12-p19

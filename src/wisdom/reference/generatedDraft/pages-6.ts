@@ -5,6 +5,131 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "old-tea-stems",
+    "slug": "old-tea-stems",
+    "kind": "leaf_grade",
+    "label": "Old tea stems",
+    "visibility": "public",
+    "nativeName": "老茶梗",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "wikipedia-kukicha",
+      "zhang-stems-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Stems as a tea of their own",
+        "sourceIds": [
+          "wikipedia-kukicha"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where they come from",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "stems-why",
+        "label": "The sweet part of the shoot",
+        "sourceIds": [
+          "fan-white-storage-2024",
+          "huang-stems-2024",
+          "liu-theanine-2017",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oolong",
+    "slug": "oolong",
+    "kind": "tea_family",
+    "label": "Oolong (wulong)",
+    "visibility": "public",
+    "nativeName": "乌龙茶",
+    "sourceIds": [
+      "oolong-shaking-2016",
+      "oolong-yunnan-fujian-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How oolong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What shaking does",
+        "sourceIds": [
+          "oolong-shaking-2016"
+        ]
+      },
+      {
+        "key": "oxidation-and-roast",
+        "label": "Oxidation and roast",
+        "sourceIds": []
+      },
+      {
+        "key": "families",
+        "label": "The four families",
+        "sourceIds": []
+      },
+      {
+        "key": "families-why",
+        "label": "Same making, different leaf",
+        "sourceIds": [
+          "oolong-yunnan-fujian-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How oolong began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "oriental-beauty",
     "slug": "oriental-beauty",
     "kind": "tea_type",
@@ -15,6 +140,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "hsinchu"
     ],
+    "leaf": "oolong-tippy",
     "sourceIds": [
       "cho-2007",
       "global-tea-hut-2012-06-p1",
@@ -84,6 +210,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "帕沙",
     "parentId": "menghai-county",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p41",
@@ -134,6 +261,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰山",
     "parentId": "guangdong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "tea-shading-2022"
     ],
@@ -180,6 +308,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "坪林",
     "parentId": "taiwan",
+    "leaf": "oolong-twisted",
     "sourceIds": [
       "gth-north-2016",
       "gth-tw-history-2016",
@@ -239,6 +368,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "明前",
     "classOf": "any",
+    "leaf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -310,6 +440,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "紫芽",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [
       "csan1-zijuan-scirep-2016",
       "global-tea-hut-2017-08-p15",
@@ -373,6 +504,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Qimen Zhong",
     "visibility": "public",
     "nativeName": "祁门种",
+    "growsIn": "qimen",
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p21",
       "global-tea-hut-2017-06-p3",
@@ -448,6 +581,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "祁门",
     "parentId": "anhui",
+    "leaf": "red-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -479,6 +613,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Qing Xin",
     "visibility": "public",
     "nativeName": "青心乌龙",
+    "growsIn": "fujian",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "chen-tea-ppo-2022",
       "global-tea-hut-2016-09-p29",
@@ -549,6 +685,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Qing Xin Da Mao",
     "visibility": "public",
     "nativeName": "青心大冇",
+    "growsIn": "hsinchu",
+    "leaf": "oolong-tippy",
     "sourceIds": [
       "cho-2007",
       "hu-tea-germplasm-2014",
@@ -715,6 +853,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Rou Gui",
     "visibility": "public",
     "nativeName": "肉桂",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "deng-rougui-2026",
       "fan-wuyi-cp-2022",
@@ -835,93 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A warehouse built for aging",
         "sourceIds": [
           "cns-wuzhou-aging-warehouse"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shai-hong",
-    "slug": "shai-hong",
-    "kind": "tea_type",
-    "label": "Shai Hong (sun-dried red)",
-    "visibility": "public",
-    "nativeName": "晒红",
-    "parentId": "red",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Shai Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Shai Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Shai Hong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shan-lin-xi-nantou",
-    "slug": "shan-lin-xi-nantou",
-    "kind": "tea_area",
-    "label": "Shan Lin Xi",
-    "visibility": "public",
-    "nativeName": "杉林溪",
-    "parentId": "nantou",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "gth-mountain-pass-2019",
-      "gth-tw-history-2016",
-      "plants-altitude-2025",
-      "wang-altitude-2024",
-      "wiki-slx-zh",
-      "wiki-taiwan-tea-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The fir forest stream",
-        "sourceIds": [
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Afternoon fog",
-        "sourceIds": [
-          "wiki-slx-zh",
-          "wiki-taiwan-tea-en"
-        ]
-      },
-      {
-        "key": "tea",
-        "label": "Qingxin at height",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "gth-mountain-pass-2019",
-          "gth-tw-history-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Loggers first",
-        "sourceIds": [
-          "gth-mountain-pass-2019",
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "What height does to the leaf",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "wang-altitude-2024"
         ]
       }
     ]

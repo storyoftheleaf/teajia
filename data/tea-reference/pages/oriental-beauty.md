@@ -7,6 +7,7 @@ native_name: 东方美人
 parent: oolong
 made_in:
   - hsinchu
+leaf: oolong-tippy
 visibility: public
 source_ids:
   - cho-2007

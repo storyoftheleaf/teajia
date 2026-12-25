@@ -116,18 +116,20 @@ function runStatement(state: FakeState, statement: FakeStatement) {
   }
 
   if (sql.startsWith('insert into stock_ledger')) {
-    // Column order: id, product_id, delta, balance_after, reason, user_email, note, batch_id, account_id
+    // The balance and the reason are written by the statement itself, so it
+    // binds: id, delta, user_email, note, batch_id, product_id, account_id
+    const productId = String(values[5]);
     state.ledger.push({
-      product_id: String(values[1]),
-      delta: Number(values[2]),
-      balance_after: Number(values[3]),
-      reason: String(values[4]),
-      batch_id: values[7] == null ? null : String(values[7]),
+      product_id: productId,
+      delta: Number(values[1]),
+      balance_after: state.products.get(productId)?.stock_grams ?? 0,
+      reason: sql.includes("'purchase_receipt'") ? 'PURCHASE_RECEIPT' : '',
+      batch_id: values[4] == null ? null : String(values[4]),
     });
     return { success: true, meta: { changes: 1 } };
   }
 
-  if (sql.startsWith('update products set stock_grams = stock_grams + ?')) {
+  if (sql.startsWith('update products set stock_grams = coalesce(stock_grams, 0) + ?')) {
     const grams = Number(values[0]);
     const p = state.products.get(String(values[1]));
     if (p) p.stock_grams += grams;

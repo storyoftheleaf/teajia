@@ -10,6 +10,7 @@
 // an open, in-stock personal offer made from the holding. A tea not for sale
 // carries no price field at all, and a name-only tea carries its name only.
 
+import { ID_LIST, idList } from './idList';
 import type { PublicSessionTea, SessionTeaOffer } from '../../shared/sessionTea';
 import { crossShopTeaSql } from './hostTableTeas';
 import { namedTeaPath } from './mcpTools/wisdomRecords';
@@ -80,10 +81,10 @@ export async function resolveSessionTeas(
             AND o.personal_offer_withdrawn_at IS NULL ORDER BY o.id LIMIT 1) AS open_offer_id,
          (p.personal_offer_source_id IS NOT NULL AND p.personal_offer_withdrawn_at IS NULL) AS is_offer
        FROM products p JOIN accounts a ON a.id = p.account_id
-       WHERE p.id IN (${ids.map(() => '?').join(',')}) AND COALESCE(p.type, '') NOT IN ('Teaware', 'Misc')
-         AND (p.account_id = ? OR a.personal_inventory_user_id IN (${owners.map(() => '?').join(',')})
+       WHERE p.id IN ${ID_LIST} AND COALESCE(p.type, '') NOT IN ('Teaware', 'Misc')
+         AND (p.account_id = ? OR a.personal_inventory_user_id IN ${ID_LIST}
            OR ${crossShopTeaSql('p')})`,
-    ).bind(...ids, accountId ?? '', ...owners).all<TeaRow>();
+    ).bind(idList(ids), accountId ?? '', idList(owners)).all<TeaRow>();
     for (const row of results) rows.set(row.id, row);
   }
 
@@ -94,9 +95,9 @@ export async function resolveSessionTeas(
   if (ids.length) {
     const { results } = await db.prepare(
       `SELECT p.id, p.product_name, p.given_name, a.whatsapp_number FROM products p JOIN accounts a ON a.id = p.account_id
-       WHERE p.id IN (${ids.map(() => '?').join(',')}) AND a.is_platform_owner = 1
+       WHERE p.id IN ${ID_LIST} AND a.is_platform_owner = 1
          AND COALESCE(p.type, '') NOT IN ('Teaware', 'Misc')`,
-    ).bind(...ids).all<{ id: string; product_name: string | null; given_name: string | null; whatsapp_number: string | null }>();
+    ).bind(idList(ids)).all<{ id: string; product_name: string | null; given_name: string | null; whatsapp_number: string | null }>();
     for (const shop of results) shops.set(shop.id, { names: [shop.given_name, shop.product_name], whatsapp: shop.whatsapp_number });
   }
   // Looked up only for a tea shown without an offer. A tea not released is
@@ -116,8 +117,8 @@ export async function resolveSessionTeas(
   if (chestIds.length && ownerUserIds.length) {
     const { results } = await db.prepare(
       `SELECT id, year, type, origin FROM personal_cellar_items
-       WHERE id IN (${chestIds.map(() => '?').join(',')}) AND owner_user_id IN (${ownerUserIds.map(() => '?').join(',')})`,
-    ).bind(...chestIds, ...ownerUserIds).all<{ id: string; year: number | null; type: string | null; origin: string | null }>();
+       WHERE id IN ${ID_LIST} AND owner_user_id IN ${ID_LIST}`,
+    ).bind(idList(chestIds), idList(ownerUserIds)).all<{ id: string; year: number | null; type: string | null; origin: string | null }>();
     for (const row of results) chest.set(row.id, { year: row.year, type: row.type, origin_country: null, origin_region: row.origin });
   }
 
