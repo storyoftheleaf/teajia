@@ -44,7 +44,7 @@ test('a new contact commits once with its relationships even if a separate relat
   await page.setViewportSize({ width: 320, height: 640 });
   await expect(page.getByRole('button', { name: 'Customers', exact: true, pressed: true })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  for (const name of ['Customers', 'Suppliers', 'Tags']) {
+  for (const name of ['Customers', 'Suppliers', 'Hosts']) {
     await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
   await page.setViewportSize(initialSize);
