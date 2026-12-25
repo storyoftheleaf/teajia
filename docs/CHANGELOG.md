@@ -1,6 +1,6 @@
 ## 2026-12-25: Your words can hold a subject, not only teas
 
-Adrian wants what he has said about tea kept privately on Your words, by subject. A note can now carry a subject and the short point it supports. The subject stands in the list by its name. Its points come first, marked as Claude's wording, and each leads to the words it came from, with their dates. The points are never given to Ask your words as his. Two empty columns on `notes`; no existing note changes. Check: `worker/tests/your-words.test.ts`.
+Adrian wants what he has said about tea kept privately on Your words, by subject. A note can now carry a subject and the short point it supports. The subject stands in the list by its name. Its points come first, marked as Claude's wording, and each leads to the words it came from, with their dates. The points are never given to Ask your words as his. Two empty columns on `notes`; no existing note changes. Check: `worker/tests/your-words.test.ts`. The first version hid the day under every name in the list; `newestAt` brings it back (`yourWords.test.ts`).
 
 ## 2026-12-25: The shop's 75 teaware pieces get their piece count
 

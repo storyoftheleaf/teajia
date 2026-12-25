@@ -27,5 +27,9 @@ export interface WordsAnswer { say: string; lines: Array<{ tea: string; name: st
 /** A subject such as tasting language, rather than one tea. */
 export const isSubject = (tea: Pick<TeaWords, 'id'>) => tea.id.startsWith('subject:');
 
+/** When the newest words were said. A subject is not kept in date order. */
+export const newestAt = (tea: Pick<TeaWords, 'pieces'>): string | null => tea.pieces.reduce<string | null>(
+  (newest, { at }) => at && (!newest || Date.parse(at) > Date.parse(newest)) ? at : newest, null);
+
 /** Words about the tea that are not on its page or in its writing yet. */
 export const isUnused = (piece: WordPiece) => !piece.practical && !piece.onPage && !piece.usedAt;
