@@ -43,6 +43,13 @@ describe('where the person is standing', () => {
     expect(isManagePathActive('/admin/network?tab=catalog', '/admin/network', '')).toBe(false);
   });
 
+  it('lights Sales for an open collection, which keeps its own address', () => {
+    const tab = '/admin/activity?tab=collections';
+    expect(isManagePathActive(tab, '/admin/collections/c1')).toBe(true);
+    expect(isManagePathActive(tab, '/admin/activity', '?tab=collections')).toBe(true);
+    expect(isManagePathActive(tab, '/admin/activity', '?tab=orders')).toBe(false);
+  });
+
   it('counts a detail page as its room, and not a sibling that shares a prefix', () => {
     expect(isManagePathActive('/admin/events', '/admin/events/42')).toBe(true);
     expect(isManagePathActive('/admin/compass', '/admin/compass-playbook')).toBe(false);

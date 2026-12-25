@@ -77,11 +77,15 @@ test('Collections: All, in the one row of filters, leads back out of Inbound', a
   await page.goto('/admin/collections');
   const inbound = page.getByRole('button', { name: /^inbound/i });
   const all = page.getByRole('button', { name: /^all/i });
+  // Collections is a tab of Sales; its old address opens there.
+  await expect(page).toHaveURL(/\/admin\/activity\?tab=collections$/);
   await inbound.click();
   await expect(inbound).toHaveAttribute('aria-pressed', 'true');
   await all.click();
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(inbound).toHaveAttribute('aria-pressed', 'false');
+  await page.goBack();
+  await expect(inbound).toHaveAttribute('aria-pressed', 'true');
 });
 
 test.describe('Manage search history', () => {

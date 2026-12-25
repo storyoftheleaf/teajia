@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { salesPathFromSent, sentInvoicePath } from './sentPaths';
+import { collectionShow, salesPathFromCollections, salesPathFromSent, sentInvoicePath } from './sentPaths';
 
 describe('salesPathFromSent', () => {
   it('opens an old invoice link on the same invoice, its delete question still asked', () => {
@@ -14,5 +14,18 @@ describe('salesPathFromSent', () => {
     expect(salesPathFromSent('?owed=1&q=tiya')).toBe('/admin/activity?tab=orders&show=unpaid&search=tiya');
     expect(salesPathFromSent('?paid=1')).toBe('/admin/activity?tab=orders&show=paid');
     expect(salesPathFromSent('')).toBe('/admin/activity?tab=orders');
+  });
+});
+
+describe('salesPathFromCollections', () => {
+  it('opens the old Collections page, its lists and its new form as a tab of Sales', () => {
+    expect(salesPathFromCollections('')).toBe('/admin/activity?tab=collections');
+    expect(salesPathFromCollections('?tab=draft')).toBe('/admin/activity?tab=collections&show=draft');
+    expect(salesPathFromCollections('?list=inbound')).toBe('/admin/activity?tab=collections&show=inbound');
+    expect(salesPathFromCollections('?new=1')).toBe('/admin/activity?tab=collections&new=1');
+  });
+  it('reads the choice from the address, and never takes the Sales tab for one', () => {
+    expect(collectionShow(new URLSearchParams('tab=collections&show=active'))).toBe('active');
+    expect(collectionShow(new URLSearchParams('tab=collections&show=unpaid'))).toBe('all');
   });
 });

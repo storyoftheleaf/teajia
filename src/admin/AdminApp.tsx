@@ -27,7 +27,7 @@ import { adminListDemand } from './adminListDemand';
 import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
-import { salesPathFromSent } from '../lib/sentPaths';
+import { salesPathFromCollections, salesPathFromSent } from '../lib/sentPaths';
 import { carryQuery } from './carryQuery';
 import { curateV2Target } from './curateV2Address';
 import { useAdminBack } from './hooks/useAdminBack';
@@ -270,7 +270,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const hasSellBundle = isAdmin || selectHasBundle(bundleState, 'sell');
   const hasMembersBundle = isAdmin || selectHasBundle(bundleState, 'members');
   const isOwnerTier = isAdmin || selectIsOwnerTier(bundleState);
-  const canOpenActivity = hasSellBundle || (hasStockBundle && new URLSearchParams(location.search).get('tab') === 'wholesale');
+  const salesTab = new URLSearchParams(location.search).get('tab');
+  const canOpenActivity = hasSellBundle || (hasStockBundle && salesTab === 'wholesale');
   const canManageInventory = hasCatalogBundle || hasStockBundle;
   const canUseNetwork = hasCatalogBundle || hasSellBundle || !!platformRole;
   const canUsePeople = hasSellBundle || hasGatherBundle || hasMembersBundle || hasStockBundle || hasPublishBundle;
@@ -579,7 +580,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
               {/* Operations: staff, admin, owner */}
               <Route path="sent" element={<Navigate to={salesPathFromSent(location.search)} replace />} />
-              <Route path="activity" element={<ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
+              <Route path="activity" element={!hasSellBundle && hasPublishBundle && salesTab === 'collections' ? <Navigate to="/admin/collections" replace /> : <ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} canUseCollections={hasPublishBundle} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
               <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />
@@ -673,7 +674,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><MovementStockView /></AdminPage></ProtectedRoute>} />
               <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><MagazineView /></AdminPage></ProtectedRoute>} />
               <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Navigate to={carryQuery("/admin/people?tab=hosts", location.search)} replace /></ProtectedRoute>} />
-              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionsView /></AdminPage></ProtectedRoute>} />
+              {/* A tab of Sales for whoever sells as well; someone who only publishes keeps the page (Adrian, 2026-12-25). */}
+              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}>{hasSellBundle ? <Navigate to={salesPathFromCollections(location.search)} replace /> : <AdminPage><CollectionsView /></AdminPage>}</ProtectedRoute>} />
               <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><InboundCollectionView /></AdminPage></ProtectedRoute>} />
               <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionEditView /></AdminPage></ProtectedRoute>} />
 

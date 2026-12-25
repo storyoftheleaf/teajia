@@ -1,18 +1,19 @@
 import { PageTop } from '../../components/shared/PageTop';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, Plus, Loader2, RefreshCw, Package, Inbox, Building2 } from 'lucide-react';
+import { BookOpen, Plus, Loader2, Package, Inbox, Building2 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useToast } from '../components/Toast';
+import { useIsWide } from '../components/IndexRow';
+import { BoxAction } from '../components/Sheet';
+import { collectionShow, type CollectionShow } from '../../lib/sentPaths';
 import { STATUS_PILL_VARIANTS, STATUS_PILL_BASE, type StatusPillVariant } from '../constants';
 import type { CollectionListRow, CollectionStatus, InboundCollectionRow } from '../../types';
 import { useStepParam } from '../../hooks/useStepParam';
 import { stampDay } from '../../lib/serverStamp';
-
-type ListMode = 'mine' | 'inbound';
-type TabFilter = 'all' | 'draft' | 'active' | 'archived';
 
 const STATUS_LABEL: Record<CollectionStatus, string> = {
   draft: 'Draft',
@@ -26,24 +27,29 @@ function statusVariant(s: CollectionStatus): StatusPillVariant {
   return 'draft';
 }
 
-export const CollectionsView: React.FC = () => {
+interface CollectionsViewProps {
+  /** Drawn as a tab of Sales, whose own title and tabs stand above it. */
+  inSales?: boolean;
+  /** The room beside the Sales title, where a phone puts the open tab's action. */
+  headSlot?: HTMLElement | null;
+}
+
+export const CollectionsView: React.FC<CollectionsViewProps> = ({ inSales = false, headSlot }) => {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
+  const isWide = useIsWide();
   const [searchParams] = useSearchParams();
   // A step in history, in the address (CLAUDE.md, "Back and forward").
-  const [modeParam, stepMode] = useStepParam('list', 'mine');
-  const mode: ListMode = (['mine', 'inbound'] as const).includes(modeParam as ListMode) ? modeParam as ListMode : 'mine';
-  // A step in history, in the address (CLAUDE.md, "Back and forward").
-  const [tabParam, stepTab] = useStepParam('tab', 'all');
-  const tab: TabFilter = (['all', 'draft', 'active', 'archived'] as const).includes(tabParam as TabFilter) ? tabParam as TabFilter : 'all';
+  const [, stepShow] = useStepParam('show', 'all');
+  const show = collectionShow(searchParams);
   // Auto-open the create form when arriving via "Send a Collection" (?new=1),
   // so the profile-panel entry lands straight in the build flow, not the list.
   const [creating, setCreating] = useState(() => searchParams.get('new') === '1');
   const [newTitle, setNewTitle] = useState('');
   const [creatingSubmitting, setCreatingSubmitting] = useState(false);
 
-  const { data, isLoading, isError, refetch, isRefetching } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['admin-collections'],
     queryFn: () => api.collections.list(),
     select: (d) => d.collections,
@@ -55,16 +61,9 @@ export const CollectionsView: React.FC = () => {
   });
 
   const collections: CollectionListRow[] = data ?? [];
-  const filtered = tab === 'all' ? collections : collections.filter(c => c.status === tab);
+  const filtered = show === 'all' ? collections : collections.filter(c => c.status === show);
   const inbound: InboundCollectionRow[] = inboundQuery.data?.inbound ?? [];
   const unreadCount = inboundQuery.data?.unread_count ?? 0;
-
-  const TABS: { id: TabFilter; label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'draft', label: 'Drafts' },
-    { id: 'active', label: 'Active' },
-    { id: 'archived', label: 'Archived' },
-  ];
 
   const handleCreateDraft = async () => {
     if (!newTitle.trim() || creatingSubmitting) return;
@@ -82,58 +81,48 @@ export const CollectionsView: React.FC = () => {
     }
   };
 
-  const handleRefresh = () => {
-    if (mode === 'mine') refetch();
-    else inboundQuery.refetch();
-  };
-  const refreshSpinning = isRefetching || inboundQuery.isRefetching;
+  // One row of words: this shop's own by where they stand, then what other shops sent.
+  const words = (
+    <CapsTabs
+      ariaLabel="Collections"
+      tabs={[
+        ...([['all', 'All'], ['draft', 'Drafts'], ['active', 'Active'], ['archived', 'Archived']] as const).map(([id, label]) => ({
+          id: id as CollectionShow, label, count: (id === 'all' ? collections.length : collections.filter(c => c.status === id).length) || undefined,
+        })),
+        { id: 'inbound', label: 'Inbound', count: unreadCount > 0 ? <>{inbound.length} <span className="text-tea-gold">{unreadCount} new</span></> : inbound.length || undefined },
+      ]}
+      active={show}
+      // An older link kept its choice under `list` or `tab`. In Sales, `tab` names this tab and stays.
+      onChange={id => stepShow(id === 'all' ? null : id, { drop: inSales ? ['list', 'new'] : ['list', 'tab', 'new'] })}
+    />
+  );
+  const add = (
+    <BoxAction className="tap-target max-sm:!px-2" onClick={() => setCreating(true)}>
+      <Plus size={11} className="hidden sm:block" /> Collection
+    </BoxAction>
+  );
+  const width = inSales ? 'max-w-6xl' : 'max-w-3xl';
 
   return (
     <div className="fit-sheet h-full flex flex-col overflow-y-auto bg-tea-bg">
-      <div className="mx-auto w-full max-w-3xl flex-shrink-0 px-4 md:px-6">
-        {/* One row of tabs: this shop's own by where they stand, then what other shops sent. */}
-        <PageTop
-          room
-          className="!mb-0"
-          title="Collections"
-          aside={<div className="flex items-center gap-2">
-            <button
-              onClick={handleRefresh}
-              disabled={refreshSpinning}
-              className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50 max-md:order-last"
-              title="Refresh"
-            >
-              <RefreshCw size={14} className={refreshSpinning ? 'animate-spin' : ''} />
-            </button>
-            {mode === 'mine' && (
-              <button
-                onClick={() => setCreating(true)}
-                className="btn-primary"
-              >
-                <Plus size={13} /> New Collection
-              </button>
-            )}
-          </div>}
-          tabs={<CapsTabs
-            ariaLabel="Collections"
-            tabs={[
-              ...TABS.map(t => ({ ...t, count: (t.id === 'all' ? collections.length : collections.filter(c => c.status === t.id).length) || undefined })),
-              { id: 'inbound' as const, label: 'Inbound', count: unreadCount > 0 ? <>{inbound.length} <span className="text-tea-gold">{unreadCount} new</span></> : inbound.length || undefined },
-            ]}
-            active={mode === 'inbound' ? 'inbound' : tab}
-            onChange={id => {
-              if (id === 'inbound') stepMode('inbound', { only: true });
-              // From Inbound the address holds no tab, so All has to step the list back, not the tab.
-              else if (id === 'all' && mode === 'inbound') stepMode(null, { only: true });
-              else stepTab(id === 'all' ? null : id, { only: true });
-            }}
-          />}
-        />
+      <div className={`mx-auto w-full ${width} flex-shrink-0 px-4 md:px-6`}>
+        {inSales ? (
+          <>
+            {!isWide && headSlot && createPortal(add, headSlot)}
+            <div className="flex flex-wrap items-center gap-x-5 border-b border-tea-border">
+              {words}
+              {(isWide || !headSlot) && <span className="ml-auto">{add}</span>}
+            </div>
+          </>
+        ) : (
+          <PageTop room className="!mb-0" title="Collections" tabs={words}
+            aside={<button type="button" onClick={() => setCreating(true)} className="btn-primary"><Plus size={13} /> New Collection</button>} />
+        )}
       </div>
 
       <div className="fit-sheet-body flex-1 pb-8">
-        <div className="max-w-3xl mx-auto w-full px-4 md:px-6 py-6">
-          {mode === 'inbound' ? (
+        <div className={`${width} mx-auto w-full px-4 md:px-6 py-6`}>
+          {show === 'inbound' ? (
             inboundQuery.isLoading ? (
               <div className="flex items-center justify-center h-40 text-tea-text-dim text-ui-13 gap-2">
                 <Loader2 size={16} className="animate-spin" /> Loading inbound…
@@ -216,15 +205,15 @@ export const CollectionsView: React.FC = () => {
                 <BookOpen size={32} strokeWidth={1.25} className="text-tea-text-dim" />
                 <div>
                   <p className="font-display text-ui-16 text-tea-text">
-                    {tab === 'all' ? 'No collections yet' : `No ${STATUS_LABEL[tab as CollectionStatus].toLowerCase()} collections`}
+                    {show === 'all' ? 'No collections yet' : `No ${STATUS_LABEL[show].toLowerCase()} collections`}
                   </p>
                   <p className="text-ui-12 text-tea-text-dim mt-1">
-                    {tab === 'all'
+                    {show === 'all'
                       ? 'A collection is a set of teas you put together for someone, sent as one link. Start here, or pick the teas in Stock first.'
                       : 'Switch to "All" to see your other collections.'}
                   </p>
                 </div>
-                {tab === 'all' && (
+                {show === 'all' && (
                   <button
                     onClick={() => setCreating(true)}
                     className="btn-primary"
