@@ -28934,66 +28934,6 @@ const handleSubmitTableVerdict: Handler = async (request, env, params) => {
   return json({ success: true });
 };
 
-// ── Gift Sample (admin creates $0 gift order → populates recipient's queue) ──
-
-const handleGiftSample: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
-  const { accountId, userId } = ctx;
-
-  const body = await request.json() as {
-    customer_user_id: string;
-    entry_ids: string[];
-    note?: string;
-  };
-  if (!body.customer_user_id || !body.entry_ids?.length) {
-    return json({ error: 'customer_user_id and entry_ids required' }, 400);
-  }
-
-  const now = new Date().toISOString();
-
-  // Create compass entries in recipient's account with status = available_to_taste
-  const created: string[] = [];
-  for (const entryId of body.entry_ids) {
-    const entry = await env.DB.prepare(
-      'SELECT * FROM tea_compass_entries WHERE id = ? AND account_id = ?'
-    ).bind(entryId, accountId).first() as Record<string, any> | null;
-    if (!entry) continue;
-
-    const newId = crypto.randomUUID();
-    // Find recipient's account membership
-    const recipientMembership = await env.DB.prepare(
-      'SELECT account_id FROM account_members WHERE user_id = ? LIMIT 1'
-    ).bind(body.customer_user_id).first() as any;
-    const targetAccountId = recipientMembership?.account_id || accountId;
-
-    await env.DB.prepare(
-      `INSERT INTO tea_compass_entries
-         (id, user_id, account_id, name, chinese_name, type, form, year, season, origin_region,
-          category, photos, tea_key, status, notes, quantity, price_currency,
-          source_entry_id, is_sample, sample_grams, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'available_to_taste', ?, 1, 'NT', ?, 1, ?, ?, ?)`
-    ).bind(
-      newId, body.customer_user_id, targetAccountId,
-      entry.name, entry.chinese_name, entry.type, entry.form,
-      entry.year, entry.season, entry.origin_region, entry.category || 'tea',
-      '[]', entry.tea_key,
-      body.note || `Gifted sample from Teajia`, entry.id,
-      entry.sample_grams || null, now, now
-    ).run();
-    created.push(newId);
-
-    // Auto-create member connection (gift source)
-    const [ua, ub] = [userId, body.customer_user_id].sort();
-    await env.DB.prepare(
-      `INSERT OR IGNORE INTO member_connections (id, user_id_a, user_id_b, source, source_ref, created_at)
-       VALUES (?, ?, ?, 'gift', ?, ?)`
-    ).bind(crypto.randomUUID(), ua, ub, entryId, now).run();
-  }
-
-  return json({ created_entry_ids: created }, 201);
-};
-
 // ── Helper: upsert taste profile silently ──
 async function _upsertTasteProfile(
   env: Env, userId: string, accountId: string,
@@ -36728,7 +36668,6 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/t/:token/verdict', handleSubmitTableVerdict],
 
   // Gift Sample RPC
-  ['POST', '/api/rpc/gift-sample', handleGiftSample],
 
   // Articles — Public
   ['GET', '/api/read/editorial-issue', handleGetReadIssue],
