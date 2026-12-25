@@ -14,7 +14,7 @@ import { syncNotes } from '../../../lib/notesSync';
 import { useAppStore } from '../../../lib/store';
 import { noteDay, showNotesPractical } from '../../../lib/teaNotes';
 import { marksOn, type WordMark } from '../../../lib/wordMarks';
-import { isUnused, type TeaWords, type WordPiece } from '../../../lib/yourWords';
+import { isSubject, isUnused, type TeaWords, type WordPiece } from '../../../lib/yourWords';
 import { yourWordsApi } from '../../../lib/yourWordsApi';
 import { useAdminBack } from '../../hooks/useAdminBack';
 import { withParam } from '../inventory/helpers';
@@ -29,6 +29,12 @@ const TABS: ReadonlyArray<{ id: Show; label: string; empty: string; has: (piece:
   { id: 'practical', label: 'Practical', empty: 'Nothing practical is waiting.', has: piece => piece.practical === true },
 ];
 const HOW = { voice: 'Spoken', typed: 'Typed', tasting: 'Tasting', page: 'Written' } as const;
+
+/** The day of the newest words. A subject is not kept in date order. */
+const lastDay = (tea: TeaWords) => {
+  const at = tea.pieces.flatMap(piece => piece.at ?? []).reduce((a, b) => Date.parse(b) > Date.parse(a) ? b : a, '');
+  return at && noteDay(at);
+};
 
 /** Your words: everything you said or wrote about teas, to read, highlight and
  *  ask (Adrian, 2026-12-22 and 23). Opened from Stock's Notes button. */
@@ -114,13 +120,14 @@ export function YourWordsView() {
   const points = [...new Set(pieces.flatMap(piece => piece.point ?? []))];
   const practicalCount = tea?.pieces.filter(piece => piece.practical).length ?? 0;
   const onlyPractical = practicalCount > 0 && practicalCount === tea?.pieces.length;
+  const kind = tea && isSubject(tea) ? 'subject' : 'tea';
   const emptyTea = tab.id === 'all' && onlyPractical
     ? (practicalCount === 1 ? '1 note in Practical.' : `${practicalCount} notes in Practical.`)
-    : search.trim() ? 'No matching entries for this tea.' : {
-      all: 'No entries for this tea.',
-      highlighted: 'No highlights for this tea yet.',
-      unused: 'No unused entries for this tea.',
-      practical: 'No practical notes for this tea.',
+    : search.trim() ? `No matching entries for this ${kind}.` : {
+      all: `No entries for this ${kind}.`,
+      highlighted: `No highlights for this ${kind} yet.`,
+      unused: `No unused entries for this ${kind}.`,
+      practical: `No practical notes for this ${kind}.`,
     }[tab.id];
   const unavailable = read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : null;
   const retry = read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>;
@@ -169,7 +176,7 @@ export function YourWordsView() {
       <ul>{listed.map(item => <li key={item.id}>
         <button type="button" aria-current={item.id === tea?.id || undefined} onClick={() => setTea(item.id)}>
           <span className="your-words__photo">{item.image && <ThumbImage src={item.image} size={46} alt="" className="h-full w-full" />}</span>
-          <span className="your-words__name"><b>{item.name}</b><span>{item.pieces[0].at ? noteDay(item.pieces[0].at) : ''}</span></span>
+          <span className="your-words__name"><b>{item.name}</b><span>{lastDay(item)}</span></span>
           {item.pieces.some(isUnused) && <span className="your-words__dot" role="img" aria-label="Words not used yet" title="Words not used yet" />}
         </button>
       </li>)}</ul>

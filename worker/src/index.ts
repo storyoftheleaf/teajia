@@ -21065,7 +21065,7 @@ const handleSyncNotes: Handler = async (request, env) => {
         used_at = CASE WHEN notes.text = excluded.text THEN notes.used_at END,
         practical = CASE WHEN notes.text = excluded.text THEN notes.practical END,
         subject = COALESCE(excluded.subject, notes.subject),
-        subject_point = COALESCE(excluded.subject_point, notes.subject_point),
+        subject_point = COALESCE(excluded.subject_point, CASE WHEN notes.text = excluded.text THEN notes.subject_point END),
         text = excluded.text,
         tea_key = excluded.tea_key,
         visibility = excluded.visibility

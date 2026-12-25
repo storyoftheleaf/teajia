@@ -203,6 +203,14 @@ describe('your words', () => {
     expect([subject.name, subject.productId, subject.pieces.map(piece => [piece.text, piece.point, piece.at])]).toEqual(['Weather words', null, [
       ['It rained on the roof all night.', 'Rain comes first', '2026-10-01T08:00:00Z'], ['Then the sun came through.', 'Sun comes second', '2026-11-01T08:00:00Z'],
     ]]);
+    // Words added later join their point; words without one never read as under it.
+    await sync([said('w3', 'The gutter sang.', 'Rain comes first', '2026-12-01T08:00:00Z'), { ...said('w4', 'Only grey.', '', '2026-12-02T08:00:00Z') }, { ...said('w5', 'Fog in this cup.', 'Fog', '2026-12-03T08:00:00Z'), tea_key: 'oolong' }]);
+    const place = async () => (await words()).find(tea => tea.id === 'subject:Weather words')!.pieces.map(piece => [piece.noteId, piece.point]);
+    expect(await place()).toEqual([['w4', undefined], ['w1', 'Rain comes first'], ['w3', 'Rain comes first'], ['w2', 'Sun comes second']]);
+    expect((await words()).find(tea => tea.id === 'oolong')!.pieces.find(piece => piece.noteId === 'w5')!.point).toBeUndefined();
+    // Changed words lose the point that was made from the old ones.
+    await sync([{ ...old, id: 'w3', text: 'The gutter was silent.' }]);
+    expect(await place()).toContainEqual(['w3', undefined]);
     expect(db.sqlite.prepare("SELECT DISTINCT visibility FROM notes WHERE subject IS NOT NULL").all()).toEqual([{ visibility: 'private' }]);
     expect(JSON.stringify(await words('colleague'))).not.toContain('rained');
     const asked = reader({ say: 'Rain.', lines: [] });
