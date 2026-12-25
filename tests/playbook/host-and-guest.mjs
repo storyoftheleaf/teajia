@@ -10,7 +10,7 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seed } from './buy-from-invoice.seed.mjs';
-import { API, SITE, q, sql, startWalk } from './walk.mjs';
+import { API, SITE, q, signInAs, sql, startWalk } from './walk.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = process.env.PLAYBOOK_OUT ?? join(root, 'test-results/playbook');
@@ -25,12 +25,12 @@ sql(`INSERT INTO users (id, email, name, password_hash, role, username, email_ve
   UPDATE users SET email = id || '@earlier.sandbox.test' WHERE email = '${GUEST.email}';
   DELETE FROM verification_challenges WHERE contact_normalized = '${GUEST.email}';`);
 
-const session = await (await fetch(`${API}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifier: HOST, password: 'jun' }) })).json();
+const session = await signInAs(HOST, 'jun');
 process.env.PLAYBOOK_OUT = join(OUT, 'host-a-table');
 const hosting = await startWalk('host-a-table');
 process.env.PLAYBOOK_OUT = join(OUT, 'sit-at-a-table');
 const sitting = await startWalk('sit-at-a-table');
-const host = await hosting.person({ token: session.token, account: session.active_account_id ?? '' });
+const host = await hosting.person(session);
 const guest = await sitting.person();
 await host.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: SITE });
 // The practice shop is called "bali"; the site asks for it by its live name.

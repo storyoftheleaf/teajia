@@ -79,7 +79,7 @@ function GuestRow({ guest, table, open, byLink, busy, onAnswer, onRelease }: {
   guest: HostedTableGuest; table: HostTablePartProps['detail']['table']; open: boolean; byLink: boolean; busy: boolean; onAnswer: (yes: boolean) => void; onRelease?: () => void;
 }) {
   const [asking, setAsking] = useState(false);
-  const whatsapp = guest.status === 'confirmed' ? seatWhatsApp(guest, table) : guestWhatsApp(guest);
+  const whatsapp = open && guest.status === 'confirmed' ? seatWhatsApp(guest, table) : guestWhatsApp(guest);
   // A guest with a live offer is answered by the offer, not by the host.
   const waiting = open && (guest.status === 'requested' || (guest.status === 'waitlist' && !guest.offer_until));
   const releasable = Boolean(onRelease) && open && guest.status === 'confirmed';
