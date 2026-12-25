@@ -161,4 +161,24 @@ describe('the tea spaces page', () => {
     expect((await write({ letter: null })).status).toBe(200);
     expect((await (await send('/api/tea-spaces/garden')).json()).space).not.toHaveProperty('letter');
   });
+
+  it('keeps a letter an assistant sent as one string, and refuses words that are not a list', async () => {
+    db.exec("UPDATE users SET platform_role = 'platform_owner' WHERE id = 'mei'");
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tjmcp_letter')))]
+      .map(value => value.toString(16).padStart(2, '0')).join('');
+    db.sqlite.prepare(`INSERT INTO mcp_tokens (id, account_id, user_id, user_email, label, token_hash, token_prefix, scopes, creator_tier)
+      VALUES ('tok', 'mei-home', 'mei', 'mei@test.dev', 'letter', ?, 'tjmcp_le', '["catalog:write"]', 'account_owner')`).run(hash);
+    const tool = async (args: object) => {
+      const response = await worker.fetch(new Request('https://worker.test/mcp', {
+        method: 'POST', headers: { Authorization: 'Bearer tjmcp_letter', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'set_my_tea_space_page', arguments: args } }),
+      }), { DB: db, JWT_SECRET: SECRET } as never, { waitUntil() {} } as never);
+      return JSON.parse((await response.json() as any).result.content[0].text);
+    };
+    const write = async (letter: string) => tool({ confirm: (await tool({ place_id: 'garden', letter })).confirmation_token });
+    const kept = [{ kind: 'words', kicker: null, lead: 'By the sea.', text: null }];
+    expect((await write(JSON.stringify([{ kind: 'words', lead: 'By the sea.' }]))).page.letter).toEqual(kept);
+    for (const wrong of ['a letter', 'null']) expect(await write(wrong)).toMatchObject({ error: 'tea_space_letter' });
+    expect((await (await send('/api/me/your-table/garden/page', { user: 'mei' })).json()).page.letter).toEqual(kept);
+  });
 });
