@@ -1,4 +1,9 @@
 import { resolveVerdict, type CurateJourney, type CurateVisit, type LibraryFilters, type TeaCompassEntry } from './types';
+import { serverStampDate } from '../../lib/serverStamp';
+
+/** The words for the two choices both screens offer. */
+export const VERDICT_OPTIONS: Array<[NonNullable<LibraryFilters['verdict']>, string]> = [['love', 'Love'], ['like', 'Like'], ['neutral', 'Neutral'], ['pass', 'Dislike']];
+export const DATE_OPTIONS: Array<[NonNullable<LibraryFilters['date']>, string]> = [['today', 'Today'], ['7_days', 'Past 7 days'], ['30_days', 'Past 30 days'], ['this_year', 'This year']];
 
 /** One reading of "does this tea match", used by Curate's Library and Stock's Samples.
  *  `pair` reads "no answer" as neither wanted nor rejected. What a tea is kept as
@@ -10,7 +15,8 @@ export function entryMatchesLibraryFilters(e: TeaCompassEntry, f: LibraryFilters
   if (f.vendor && !`${e.vendorName ?? ''} ${e.vendorId ?? ''}`.toLowerCase().includes(f.vendor.toLowerCase())) return false;
   if (f.place && e.visitId !== f.place) return false;
   if (f.date) {
-    const created = new Date(e.createdAt);
+    const created = serverStampDate(e.createdAt);
+    if (!created) return false;
     const now = new Date();
     const days = (now.getTime() - created.getTime()) / 86_400_000;
     if (f.date === 'today' && created.toDateString() !== now.toDateString()) return false;

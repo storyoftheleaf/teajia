@@ -2001,12 +2001,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     needsCount: needs.count, view: way.on ? 'stock-way' : stockStep ? `stock-${stockStep}` : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'stock-way', label: 'On the way', filter: 'Way' },
       ...stockSteps.map(step => ({ value: `stock-${step}`, label: VIEW_FILTER_LABELS[STOCK_VIEW_STEPS[step]], filter: STOCK_VIEW_STEPS[step] }))],
     onView: id => { if (id === 'stock-way') return openIncoming(); const step = stockSteps.find(name => `stock-${name}` === id); if (step) return setSearchParams(params => withParam(withParam(step === 'needs' ? withParam(params, 'place', null) : params, 'view', step), 'triage', null)); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
-    also: sampleSteps.active, about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
+    also: phoneList && sampleSteps.stepChoice ? [sampleSteps.stepChoice, ...sampleSteps.active] : sampleSteps.active, about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
     onTasting: value => setSearchParams(params => withParam(params, 'tasting', value || null), { replace: true }),
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');
-      if (everything && (phoneList || filterType !== 'Samples')) selectStockView(everything); // a laptop's Samples is a tab of its own
-      setSearchParams(params => ['view', 'teaType', 'vendor', 'tasting', ...SAMPLE_PARAMS].reduce((next, key) => withParam(next, key, null), params), { replace: true }); // history: refine
+      const stays = !phoneList && filterType === 'Samples'; // a laptop's Samples is a tab of its own
+      if (everything && !stays) selectStockView(everything);
+      setSearchParams(params => [...(stays ? [] : ['view']), 'teaType', 'vendor', 'tasting', ...SAMPLE_PARAMS].reduce((next, key) => withParam(next, key, null), params), { replace: true }); // history: refine
     } };
   // The tools that stay with Stock (Adrian, 2026-12-23): Pending AI, Enrich Wisdom,
   // the glossary and tasting library left; Import and Bulk intake live in + (Bring in);
@@ -2421,7 +2422,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               allProducts={localProducts}
               found={product => !!sampleSteps.alsoFound?.(product, searchQuery)}
               showRejected={sampleSteps.step === 'archived'}
-              matchesHolding={(product, holding) => sampleSteps.matches(product) && (!teaTypeFilter || inventoryTeaType(product.type) === teaTypeFilter)
+              narrowed={!!sampleSteps.step || sampleSteps.active.length > 0}
+              matchesHolding={(product, holding) => onSide(product, inventoryCategory) && sampleSteps.matches(product) && (!teaTypeFilter || inventoryTeaType(product.type) === teaTypeFilter)
                 && (!vendorFilter || product.vendor?.trim().toLowerCase() === vendorFilter.trim().toLowerCase())
                 && (!tastingFilter || inventoryMatchesFacetFilter(product, tastingFilter,
                   effectivePersonalTastingByProductId[product.id] ?? { count: tastingJournal.filter(entry => !entry.archived && entry.compassEntryId === holding.entry.id && (!entry.accountId || entry.accountId === tastingAccountId)).reduce((count, entry) => count + Math.max(1, entry.tastings?.length ?? 0), 0) },

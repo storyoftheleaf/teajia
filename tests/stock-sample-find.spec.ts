@@ -31,7 +31,7 @@ const options = async (page: Page) => {
   return page.getByRole('dialog', { name: 'View options' });
 };
 
-test('the words in View options narrow Samples, and Clear all brings every sample back', async ({ page }) => {
+test('the words in View options narrow Samples, and Clear all brings every sample back', async ({ page }, info) => {
   await openSamples(page);
   await expect(named(page, 'Mountain Oolong').first()).toBeVisible();
   await expect(named(page, 'River Red').first()).toBeVisible();
@@ -46,6 +46,7 @@ test('the words in View options narrow Samples, and Clear all brings every sampl
   await expect(page.getByTestId('stock-active-filters').filter({ visible: true })).toContainText('Missing: Price');
   await page.getByRole('button', { name: 'Clear all' }).filter({ visible: true }).click();
   await expect(page).not.toHaveURL(/missing=/);
+  if (!info.project.name.startsWith('Mobile')) await expect(named(page, 'Mountain Oolong').first()).toBeVisible();
 });
 
 for (const [address, kept, left] of [['&verdict=love', 'Mountain Oolong', 'River Red'], ['&trip=trip', 'Mountain Oolong', 'River Red'], ['&visit=visit', 'Mountain Oolong', 'River Red'], ['&step=archived', 'Harbour Dark', 'River Red']]) {

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { CapsTabs } from '../../../../components/shared/CapsTabs';
 import { SAMPLE_STEPS, isSampleStep, sampleStepOf, type SampleStep } from '../../../../components/curate/sampleSteps';
 import type { LibraryFilters, TeaCompassEntry } from '../../../../components/curate/types';
-import { entryMatchesLibraryFilters, tripWords } from '../../../../components/curate/libraryFilterMatch';
+import { DATE_OPTIONS, VERDICT_OPTIONS, entryMatchesLibraryFilters, tripWords } from '../../../../components/curate/libraryFilterMatch';
 import { api } from '../../../../lib/api';
 import { matchesShortCode, parseShortCode } from '../../../../lib/shortCodes';
 import { toCamelCase } from '../../../../lib/teaCompassSync';
@@ -26,8 +26,8 @@ const WARE_WORDS: Partial<Record<SampleStep, string>> = { to_taste: 'To try', ta
  *  in the address (Curate's Library filters, brought over 2026-12-25). */
 const FINDERS = [
   { key: 'missing', label: 'Missing', options: [['price', 'Price'], ['type', 'Type'], ['origin', 'Origin'], ['photo', 'Photo'], ['notes', 'Notes']] },
-  { key: 'verdict', label: 'Verdict', options: [['love', 'Love'], ['like', 'Like'], ['neutral', 'Neutral'], ['pass', 'Dislike']] },
-  { key: 'added', label: 'Added', options: [['today', 'Today'], ['7_days', 'Past 7 days'], ['30_days', 'Past 30 days'], ['this_year', 'This year']] },
+  { key: 'verdict', label: 'Verdict', options: VERDICT_OPTIONS },
+  { key: 'added', label: 'Added', options: DATE_OPTIONS },
 ] as const;
 /** Every key Samples keeps in the address, for Clear all. */
 export const SAMPLE_PARAMS = ['step', ...FINDERS.map(finder => finder.key), 'trip', 'visit'];
@@ -71,6 +71,7 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
     const record = recordOf(product);
     if (!record) return !verdict && !added && !trip && !visit && (missing === 'price' ? product.costAmount == null
       : missing === 'type' ? !product.type : missing === 'origin' ? !product.originRegion?.trim() : missing === 'photo' ? !product.imageUrl?.trim() : !product.description?.trim());
+    if (missing === 'photo' && product.imageUrl?.trim()) return false; // the shelf has one
     return entryMatchesLibraryFilters(record, {
       ...(missing === 'photo' ? { photos: 'without' } : missing ? { missing } : {}), verdict, date: added, journey: trip, place: visit,
     } as LibraryFilters);
@@ -90,7 +91,11 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
   const { counts, met } = useMemo(() => {
     const counts = new Map<SampleStep, number>();
     // The phone's list adds the Curate rows itself, so what they were met on is read from what was sent.
-    const met = { trips: new Set((holdings ?? []).map(({ entry }) => String(entry.journey_id ?? '')).filter(Boolean)), visits: new Set((holdings ?? []).map(({ entry }) => String(entry.visit_id ?? '')).filter(Boolean)) };
+    const side = (holdings ?? []).filter(({ entry }) => (entry.category === 'teaware') === wares);
+    const met = { trips: new Set(side.map(({ entry }) => String(entry.journey_id ?? '')).filter(Boolean)), visits: new Set(side.map(({ entry }) => String(entry.visit_id ?? '')).filter(Boolean)) };
+    // A chosen one stays listed, so it can be seen and tapped off on either side.
+    if (trip) met.trips.add(trip);
+    if (visit) met.visits.add(visit);
     if (on) for (const product of products) if (isSampleRow(product)) {
       const record = recordOf(product);
       if (record?.journeyId) met.trips.add(record.journeyId);
@@ -98,8 +103,8 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
       if (fits(product)) counts.set(sampleStepOf(record), (counts.get(sampleStepOf(record)) ?? 0) + 1);
     }
     return { counts, met };
-  }, [on, products, holdings, recordOf, fits]);
-  if (!on) return { step: null, shown, matches, alsoFound: undefined, active: NONE, bar: null, words: null };
+  }, [on, products, holdings, wares, trip, visit, recordOf, fits]);
+  if (!on) return { step: null, shown, matches, alsoFound: undefined, active: NONE, stepChoice: null, bar: null, words: null };
   const choose = (key: string, next: string | null) => setParams(current => withParam(current, key, next), { replace: true }); // history: refine
   const steps = SAMPLE_STEPS.map(option => ({ id: option.value, label: wares ? WARE_WORDS[option.value] ?? option.label : option.label }));
   const bar = <CapsTabs<SampleStep | 'all'> ariaLabel="Sample steps" active={step ?? 'all'}
@@ -116,6 +121,8 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
         onChange={value => choose(finder.key, value === params.get(finder.key) ? null : value)} />)}
   </>;
   const active = finders.flatMap(finder => finder.options.filter(([value]) => value === params.get(finder.key)).map(([, label]) => `${finder.label}: ${label}`));
-  return { step, shown, matches, alsoFound, active, bar, words };
+  /** The phone has no step row, so a chosen step is said with the rest. */
+  const stepChoice = step ? `Step: ${steps.find(option => option.id === step)!.label}` : null;
+  return { step, shown, matches, alsoFound, active, stepChoice, bar, words };
 }
 const NONE: string[] = [];
