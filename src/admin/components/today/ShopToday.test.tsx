@@ -45,13 +45,18 @@ describe("The owner's Today on Your Table", () => {
     const curate = [
       { id: 'arrival', title: 'Arrivals to approve', names: ['A'], more: true, count: 12 },
       { id: 'taste', title: 'Samples to taste', names: ['B'], more: true, count: 14 },
+      { id: 'reach', title: 'Suppliers to reach', names: ['C'], more: false, count: 1 },
+      { id: 'photo', title: 'Needs photos', names: ['E'], more: true, count: 22 },
       { id: 'cost', title: 'No cost', names: ['D'], more: true, count: 9 },
     ] as never[];
     const html = draw(<ShelfWords curate={curate} ownsStock setPart={() => {}} />);
     expect(html).toContain('2 to count');
     expect(html).toContain('3 no cost yet');
     expect(html).toContain('14 to taste');
-    expect(html).toContain('group=arrival');
+    expect(html).toContain('href="/admin/stock?view=needs"');
+    expect(html).not.toContain('group=arrival');
+    expect(html).toContain('/admin/people?tab=sources&amp;reach=none');
+    expect(html).toContain('group=photo');
     expect(html).not.toContain('9 '); // the cost asks are said once, by the shop itself
     const seller = draw(<ShelfWords curate={[]} ownsStock={false} setPart={() => {}} />);
     expect(seller).not.toContain('to count');

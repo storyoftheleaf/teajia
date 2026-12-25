@@ -242,12 +242,12 @@ test('action views include tasting, reorder, and missing location', async ({ pag
   await expect(page).toHaveURL(/view=way/);
 });
 
-test('development handoff opens the exact linked Curate entry', async ({ page }) => {
+test('development handoff opens the exact linked record in Stock', async ({ page }) => {
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="needs"]').dispatchEvent('click', { metaKey: true });
   await editDetails(page);
   await page.getByTestId('inventory-open-tea-record').click();
-  await expect(page).toHaveURL(/\/admin\/compass\?tab=library&entry=entry-needs/);
+  await expect(page).toHaveURL(/\/admin\/stock\?view=samples&panel=curate%3Aentry-needs/);
   await expect(page.getByText('Needs Four Things Encounter').filter({ visible: true }).first()).toBeVisible();
 });
 

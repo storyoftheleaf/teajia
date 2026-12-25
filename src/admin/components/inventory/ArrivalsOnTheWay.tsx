@@ -2,6 +2,7 @@ import '../../../styles/manage-rooms.css';
 import { Link } from 'react-router-dom';
 import type { PurchaseTrackingRow } from '../../../lib/api';
 import { TYPOGRAPHY_CLASSES as T } from '../../../designTokens';
+import { sharedTeaRecordHref } from '../../../lib/sharedTeaRecord';
 
 /**
  * Teas ordered in Curate that have not reached the studio yet (Adrian,
@@ -41,7 +42,7 @@ export function ArrivalsOnTheWay({ rows }: { rows: PurchaseTrackingRow[] }) {
         const details = [amount(proposal.quantity, proposal.unit), STATE[proposal.acquisition_state || ''] || 'Ordered'].filter(Boolean).join(' · ');
         return <li key={row.id}>
           {proposal.compass_entry_id
-            ? <Link className="tap-target arrivals-tea text-tea-text hover:text-tea-gold-lt" to={`/admin/compass?entry=${encodeURIComponent(proposal.compass_entry_id)}`}>{name}</Link>
+            ? <Link className="tap-target arrivals-tea text-tea-text hover:text-tea-gold-lt" to={sharedTeaRecordHref(proposal.compass_entry_id)}>{name}</Link>
             : <span className="arrivals-tea text-tea-text">{name}</span>}
           <span className="text-tea-text-sec tabular-nums">{details}</span>
         </li>;

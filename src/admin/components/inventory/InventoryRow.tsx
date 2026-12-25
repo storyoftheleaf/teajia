@@ -84,7 +84,6 @@ export interface InventoryRowProps {
   onToggleDropdown: (productId: string | null) => void;
   onStockHistory: (id: string, name: string) => void;
   onStockMovement: (product: Product, trigger: HTMLElement) => void;
-  onRestock: (product: Product) => void;
   onDeleteRequest: (product: Product) => void;
   showToast: (msg: string, type: string, opts?: any) => void;
   onOpenSource: (product: Product) => void;
@@ -104,7 +103,7 @@ function InventoryRowBase(props: InventoryRowProps) {
     product, globalIdx, isSelected, focusedCol, isEditMode, visibleCols, splitViewCols,
     splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto, inSupplier,
     onRowClick, onLongPressSelect, onLongPressQuickEdit, onProductUpdate, onSelectionAwareUpdate,
-    onOpenPanel, onToggleDropdown, onStockHistory, onStockMovement, onRestock, onDeleteRequest, showToast, onOpenSource, sampleOpen,
+    onOpenPanel, onToggleDropdown, onStockHistory, onStockMovement, onDeleteRequest, showToast, onOpenSource, sampleOpen,
   } = props;
   const saveField = props.onSaveField || onProductUpdate;
   void onLongPressSelect; // retained in the prop type; long-press now routes to quick-edit

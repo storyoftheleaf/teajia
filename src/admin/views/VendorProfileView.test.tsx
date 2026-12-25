@@ -78,7 +78,7 @@ describe('vendor profile route', () => {
     expect(html).toContain('href="/admin/stock?receipt=receipt-1"');
     expect(html).toContain('href="/admin/activity?tab=orders&amp;search=INV-9"');
     expect(html).toContain('href="/admin/activity?tab=orders&amp;search=OWN-3"');
-    expect(html).toContain('href="/admin/compass?entry=entry-1"');
+    expect(html).toContain('href="/admin/stock?view=samples&amp;panel=curate%3Aentry-1"');
     expect(html).not.toContain('Stocked twin');
     expect(html).toContain('href="/wisdom/region/yunnan"');
   });

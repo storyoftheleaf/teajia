@@ -128,7 +128,7 @@ export function ShelfWalkView() {
               <ul className="pt-2" data-testid="walk-found">
                 {found.map(product => <WalkRow key={product.id} product={product} code={codeOf(product)} photo={saves.photos.get(product.id)} says={counted.get(product.id)?.says} onOpen={() => setTea(product.id)} />)}
                 {!isLoading && found.length === 0 && <li className="flex flex-wrap items-center justify-between gap-2 py-4 text-ui-14 text-tea-text-sec">
-                  Not in Stock yet. <Link to="/admin/compass?tab=library&bring=1" className="btn-secondary btn-sm">Bring it in</Link></li>}
+                  Not in Stock yet. <Link to="/admin/stock?bring=1" className="btn-secondary btn-sm">Bring it in</Link></li>}
               </ul>
             ) : !isLoading && !isError && (
               <>

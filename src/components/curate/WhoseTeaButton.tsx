@@ -14,7 +14,7 @@ import { Figures } from './TeaSheetCard';
  * you bring that up ... give me the pop-up"). Opens every vendor's face,
  * Chinese name and V code. `?whose=1` opens it straight away, so an agent can
  * send a link that lands on the faces:
- * `/admin/compass?tab=library&entry=<id>&whose=1`.
+ * `/admin/stock?view=samples&panel=curate:<id>&whose=1`.
  *
  * `look="field"` is the vendor box at the top of Tea details: the vendor's
  * face, name and code once chosen, and one tap opens the faces to choose or

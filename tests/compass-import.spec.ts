@@ -1275,7 +1275,7 @@ test.describe('analyzed inventory import review', () => {
     await expect(linLedger.getByTestId('completion-ledger-row')).toHaveCount(5);
     await expect(linLedger.getByRole('link', { name: 'Open receipt' })).toHaveAttribute('href', '/admin/stock?receipt=receipt-lin');
     await expect(completion.getByRole('link', { name: /Open Inventory holding/ })).toHaveCount(10);
-    await expect(completion.getByRole('link', { name: /Open Library identity/ }).first()).toHaveAttribute('href', /\/admin\/compass\?tab=library&entry=/);
+    await expect(completion.getByRole('link', { name: /Open its record/ }).first()).toHaveAttribute('href', /\/admin\/stock\?view=samples&panel=curate%3A/);
     const completionActions = completion.getByRole('button');
     await expect(completionActions).toHaveText(['Close summary', 'Start another import']);
     await expect(page).toHaveURL(/\/admin\/compass/);

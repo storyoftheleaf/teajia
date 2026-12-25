@@ -472,6 +472,8 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       'GET /api/curate/visits': { visits: scopedContext?.visits ?? (options?.contextEmpty ? [] : [{ id: 'visit-chen', account_id: 'acct-bali', journey_id: 'journey-taiwan', vendor_id: 'vendor-chen', vendor_name: 'Chen Family', place: 'Taipei' }]) },
       'GET /api/curate/imports': { imports: options?.imports ?? [] },
       'GET /api/curate/receipt-proposals': [],
+      // Stock's Samples and On the way read what is coming.
+      'GET /api/purchase-orders/tracking': { rows: [] }, 'GET /api/on-the-way/arrived': { arrived: [] },
       // Curate v2's Today preserves its agent, to-do and Drive fixtures.
       'GET /api/curate/suggestions': { waiting: options?.agentSuggestions ?? [] },
       'GET /api/curate/todos': { todos: options?.todos ?? [] },

@@ -133,7 +133,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
             <div className="flex flex-wrap items-center justify-between gap-x-2">
               <h3 className="text-ui-13 font-medium text-tea-text">Shop photo</h3>
               {entryId && <Link to={sharedTeaRecordHref(entryId)} className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text">
-                <Camera size={14} aria-hidden="true" />Review photos in Library
+                <Camera size={14} aria-hidden="true" />Review its photos
               </Link>}
             </div>
             {product.imageUrl

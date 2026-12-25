@@ -5,6 +5,7 @@ import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { SampleDecideBar } from './phone/SampleDecide';
 import { linkProductToCurate } from './phone/sampleDecisions';
 import { linkedEntryId, productSampleHolding } from './sampleRows';
+import { sharedTeaRecordHref } from '../../../lib/sharedTeaRecord';
 
 /**
  * The sampling a Stock row folds out while its tea is a sample: how much he
@@ -21,11 +22,11 @@ export const SampleFoldRow: React.FC<{ product: Product; colSpan: number }> = ({
   // figures; once it has one, the live record answers.
   const holding = productSampleHolding(product, entryId);
   const resolveId = async () => entryId ?? linkProductToCurate(product);
-  const openCurate = async () => navigate(`/admin/compass?entry=${encodeURIComponent(await resolveId())}`);
+  const openRecord = async () => navigate(sharedTeaRecordHref(await resolveId()));
   return (
     <tr data-testid="sample-fold" className="border-b border-tea-border bg-tea-surface">
       <td colSpan={colSpan} className="px-3 pb-2 pt-0">
-        <div className="max-w-[520px]"><SampleDecideBar holding={holding} onTaste={() => void openCurate()} compact resolveId={resolveId} /></div>
+        <div className="max-w-[520px]"><SampleDecideBar holding={holding} onTaste={() => void openRecord()} compact resolveId={resolveId} /></div>
       </td>
     </tr>
   );

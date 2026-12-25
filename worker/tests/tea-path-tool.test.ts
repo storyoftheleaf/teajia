@@ -25,7 +25,7 @@ describe('tea_path', () => {
     expect(result.stock).toBeNull();
     expect(result.next).toMatchObject({ step: 'taste', stop: 2, stop_name: 'Taste and pick' });
     expect(result.stops[0]).toMatchObject({ stop: 1, name: 'Bring it in', done: true });
-    expect(result.next.open).toContain('/admin/compass?tab=library&entry=tea');
+    expect(result.next.open).toContain('/admin/stock?view=samples&panel=curate:tea');
   });
 
   it('follows the tea into Stock: amount, cost, price, photo and the shop', async () => {

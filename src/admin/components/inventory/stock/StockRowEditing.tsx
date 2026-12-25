@@ -98,11 +98,11 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
     <Button variant="plain" type="button" aria-pressed={!value && !samples?.on && !way?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
     {samples
       ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={openSamples}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button>
-      : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}
+      : <Link to="/admin/stock?view=samples" className="stock-tab">Samples</Link>}
     {way ? <Button variant="plain" type="button" aria-pressed={way.on} className="stock-tab" onClick={() => { if (!way.on) openView('way'); }}>On the way{way.on && way.count != null ? <span className="stock-tab-count">{way.count}</span> : null}</Button> : null}{words}
   </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
-    <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
+    <Link to="/admin/stock?view=samples" className="stock-path-word">Samples</Link>{words}
   </nav>;
   return <div role="group" aria-label="Show teas in" className="stock-group-switch stock-group-switch-line" data-testid="stock-place-switch-line">{words}</div>;
 }

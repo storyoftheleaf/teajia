@@ -23,10 +23,10 @@ const ACTIVE = 'deleted_at IS NULL AND archived_at IS NULL AND merged_into_id IS
 
 /** What does each step, for an agent and on the site. `{tea}` is the Curate id, `{product}` the Stock id. */
 const HOW: Record<TeaPathStepId, { tools: string[]; screen: string; say: string }> = {
-  arrival: { tools: ['curate_list_arrivals', 'curate_approve_arrival'], screen: '/admin/compass?tab=library&entry={tea}', say: 'Approve what arrived, line by line.' },
-  taste: { tools: ['set_tasting'], screen: '/admin/compass?tab=library&entry={tea}', say: 'Taste it: score, words, a note.' },
-  decide: { tools: ['curate_update_tea'], screen: '/admin/compass?tab=library&entry={tea}', say: 'Want it or reject it.' },
-  stock: { tools: ['curate_update_tea (bought: received)', 'curate_promote_tea'], screen: '/admin/compass?tab=library&entry={tea}', say: 'Bring it into Stock: bought and here, or a private draft first.' },
+  arrival: { tools: ['curate_list_arrivals', 'curate_approve_arrival'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Approve what arrived, line by line.' },
+  taste: { tools: ['set_tasting'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Taste it: score, words, a note.' },
+  decide: { tools: ['curate_update_tea'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Want it or reject it.' },
+  stock: { tools: ['curate_update_tea (bought: received)', 'curate_promote_tea'], screen: '/admin/stock?view=samples&panel=curate:{tea}', say: 'Bring it into Stock: bought and here, or a private draft first.' },
   amount: { tools: ['count_stock', 'add_stock'], screen: '/admin/stock?panel={product}', say: 'Say how much is there and where it is kept.' },
   cost: { tools: ['update_tea_pricing'], screen: '/admin/stock?panel={product}', say: 'What it cost, in its currency, and how much that bought.' },
   writeup: { tools: ['update_tea_catalog', 'tea-story skill'], screen: '/admin/stock?panel={product}&part=story', say: 'Write it up: the lot facts and his words.' },
@@ -159,7 +159,7 @@ const handler: ToolHandler = async (env, auth, args) => {
   const code = entry ? teaShortCode(entry.vendor_code, entry.vendor_tea_number == null ? null : Number(entry.vendor_tea_number), entry.category) : null;
   const before: string[] = [];
   if (!vendor) before.push(teaId
-    ? `Whose tea is it: send the faces, https://www.teajia.com/admin/compass?tab=library&entry=${encodeURIComponent(teaId)}&whose=1`
+    ? `Whose tea is it: send the faces, https://www.teajia.com/admin/stock?view=samples&panel=curate:${encodeURIComponent(teaId)}&whose=1`
     : 'Whose tea is it: set the vendor with curate_set_product_vendor.');
 
   return {

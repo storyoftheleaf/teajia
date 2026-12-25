@@ -2,6 +2,7 @@ import { GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from '../../wisdom/refer
 import { findRegion } from '../../wisdom/regions';
 import { wisdomPageHref } from '../../wisdom/reference/pageHref';
 import { normalizeTeaType } from '../../wisdom/vocabulary';
+import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 
 /**
  * Where each thing on a vendor's page leads, so the page joins up with the
@@ -11,8 +12,8 @@ import { normalizeTeaType } from '../../wisdom/vocabulary';
 export const vendorLinks = {
   /** A tea opens in Stock, on its own panel. */
   product: (id: string) => `/admin/stock?panel=${encodeURIComponent(id)}`,
-  /** A Curate record (sample, quote line, tea not yet stocked). */
-  curateTea: (id: string) => `/admin/compass?entry=${encodeURIComponent(id)}`,
+  /** A tea's own record (sample, quote line, tea not yet stocked), in Stock. */
+  curateTea: sharedTeaRecordHref,
   receipt: (id: string) => `/admin/stock?receipt=${encodeURIComponent(id)}`,
   purchaseOrder: (id: string) => `/admin/purchase-orders?purchaseId=${encodeURIComponent(id)}`,
   /** An invoice opens in Activity's orders list, the one place that already reaches a single order. */
