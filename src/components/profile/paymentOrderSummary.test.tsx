@@ -460,6 +460,14 @@ describe('mitigation: the pay link stays on the origin the handoff was written o
     expect(html).not.toContain('www.teajia.com');
   });
 
+  it('quotes the reference the payment page prints, never the order number beside it', () => {
+    const html = renderToStaticMarkup(
+      <PayOrderAction payment={{ pay_url: PAY_URL, recipient_name: 'Adrian Rasmussen', has_methods: true } as never} reference={ORDER_REF} />,
+    );
+    expect(html).toContain(INVOICE_REF);
+    expect(html).not.toContain(ORDER_REF);
+  });
+
   it('still renders nothing at all when the order has not been priced', () => {
     expect(renderToStaticMarkup(<PayOrderAction payment={null} reference={ORDER_REF} trackingToken={TOKEN} />)).toBe('');
   });
