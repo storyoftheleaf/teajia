@@ -12,7 +12,7 @@
 @font-face {
   font-family: 'Cormorant Garamond Fallback';
   src: local('Georgia'), local('Times New Roman');
-  size-adjust: 94%;
+  size-adjust: 86%;
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
