@@ -610,10 +610,6 @@ export const Shop: React.FC<ShopProps> = ({
             externalInventory={browseTeaware}
             onAddToCart={showUnpublished ? undefined : onAddToCart}
             openPreview={openPreview}
-            hideHeader
-            isAdmin={!showUnpublished && isAdmin}
-            adminProductMap={productMap}
-            onAdminEdit={handleAdminEdit}
             modalLocation={modalLocation}
           />
         )}
