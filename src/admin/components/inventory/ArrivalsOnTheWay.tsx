@@ -32,7 +32,7 @@ export function ArrivalsOnTheWay({ rows }: { rows: PurchaseTrackingRow[] }) {
   return <section className="purchase-review-queue arrivals-on-the-way" aria-label="Teas on the way" data-testid="arrivals-on-the-way">
     <header>
       <h2 className={T.label}>On the way, not yet in stock <span>{rows.length}</span></h2>
-      <p className="text-tea-text-dim">Teas ordered in Curate. When one reaches you, open it and approve the arrival into stock, or take it off if it is not coming.</p>
+      <p className="text-tea-text-dim">Teas you ordered. When one reaches you, open it and approve the arrival into stock, or take it off if it is not coming.</p>
     </header>
     {groupArrivals(rows).map(([supplier, teas]) => <div key={supplier} className="arrivals-supplier">
       <h3 className="text-tea-text">{supplier}</h3>

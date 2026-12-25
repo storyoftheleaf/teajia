@@ -6,6 +6,7 @@ import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
 import { preparationHeadings, preparationHeadingText, stockQuantityLabel, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { SAMPLE_PARAMS, useSampleSteps } from './inventory/stock/StockSampleSteps';
+import { ManagePageLink } from '../../components/ManagePageLink';
 import { useOnTheWay, WAY_COLUMNS } from './inventory/stock/OnTheWay';
 import { useStockNeedsYou, NEEDS_COLUMNS, NEEDS_TODO } from './inventory/stock/StockNeedsYou';
 import { StockTeaYours } from './inventory/stock/StockTeaYours';
@@ -2004,7 +2005,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         (stored.length ? stored : [key]).forEach(toggleInventoryColumn);
       }} onEdit={phoneList || isEditMode || way.on || needs.on ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
       fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key), ...(todoListed ? [NEEDS_TODO] : [])])) } : undefined}
-      filters={<>{sampleSteps.words?.(isMobile)}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
+      filters={<>{sampleSteps.words?.(isMobile)}{way.on && isMobile && <ManagePageLink id="purchases" />}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
   const adjustMenu = <>

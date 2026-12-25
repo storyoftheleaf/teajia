@@ -26,6 +26,7 @@ import type { SupplierOrder } from '../supplierOrder';
 import { WayPhoneList } from './OnTheWayLists';
 import { WayAdd, wayChoices } from './WayAdd';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
+import { ManagePageLink } from '../../../../components/ManagePageLink';
 
 // Stock's On the way tab (Adrian, 2026-12-23: "yes" to the pictures in
 // on-the-way/same-table.png). It is Stock's own table: each tea on its way
@@ -227,7 +228,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const choose = (next: Step | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
   const bar = on ? <div className="way-bar"><CapsTabs<Step | 'all'> ariaLabel="On the way steps" active={step ?? 'all'} onChange={id => choose(id === 'all' || id === step ? null : id)}
     tabs={[{ id: 'all', label: 'All' }, ...WAY_STEPS.map(option => ({ id: option.value, label: option.label, count: option.value === 'arrived' ? undefined : counts(option.value) }))]} />
-    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button></div> : null;
+    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button><span className="max-md:hidden"><ManagePageLink id="purchases" /></span></div> : null;
 
   const move = async (row: WayRow, to: 'ordered' | 'shipped') => {
     try { await setWayStep(arrivable(row.parts), to); await refreshOnTheWay(client, accountId); }

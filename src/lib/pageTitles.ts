@@ -40,6 +40,8 @@ function routeWords(): Array<[string, string]> {
     ['/signup', 'Join'],
     // Every Manage word below comes from the rooms; this one's row there is a tab of Sales.
     ['/admin/collections', 'Collections'],
+    // Its rows are in Stock now; the page itself still opens from older links.
+    ['/admin/compass', 'Curate'],
   ];
   for (const shelf of READ_SHELVES) if (shelf.path !== '/read') words.push([shelf.path, shelf.label]);
   const rooms = buildManageItems({

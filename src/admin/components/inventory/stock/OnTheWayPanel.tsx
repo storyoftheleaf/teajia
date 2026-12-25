@@ -19,7 +19,7 @@ const failure = (error: unknown) => (error instanceof Error ? error.message : 'I
 export const costWords = (parts: readonly WayPart[]) => wayCosts(parts).totals.map(total => money(total.amount, total.currency)).join(' + ');
 
 /** Said about one part when its tea has more than one: which purchase it is. */
-const whichPart = (part: WayPart) => part.orderedAt ? `ordered ${noteDay(part.orderedAt)}` : part.kind === 'arrival' ? 'noted in Curate' : '';
+const whichPart = (part: WayPart) => part.orderedAt ? `ordered ${noteDay(part.orderedAt)}` : part.kind === 'arrival' ? 'noted by hand' : '';
 
 /**
  * It arrived (Adrian, 2026-12-23): every tea ticked with what was ordered. Fix
@@ -105,7 +105,7 @@ function parcelsOf(rows: readonly WayRow[]): Parcel[] {
   const parcels = new Map<string, Parcel>();
   for (const row of rows) for (const part of arrivable(row.parts)) {
     const key = part.kind === 'line' ? part.orderId ?? part.receiptId! : 'noted';
-    const parcel = parcels.get(key) ?? { key, label: part.kind === 'line' && part.orderedAt ? `Ordered ${noteDay(part.orderedAt)}` : 'Noted in Curate', tracking: null, parts: [] };
+    const parcel = parcels.get(key) ?? { key, label: part.kind === 'line' && part.orderedAt ? `Ordered ${noteDay(part.orderedAt)}` : 'Noted by hand', tracking: null, parts: [] };
     parcel.tracking ??= part.tracking; parcel.parts.push(part); parcels.set(key, parcel);
   }
   return [...parcels.values()];

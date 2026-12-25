@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { Loader2, ArrowRight, Compass, FileStack } from 'lucide-react';
+import { Loader2, ArrowRight, Plus, FileStack } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../components/shared/Button';
@@ -70,13 +70,13 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
     return draftProducts;
   }, [filter, toReview, readyToApprove, draftProducts]);
 
-  const goToCompass = useCallback(() => navigate('/admin/compass'), [navigate]);
+  const bringIn = useCallback(() => navigate('/admin/stock?bring=1'), [navigate]);
 
   const { busy: approving, problem: approveError, activate: bulkApprove } = useActivateDrafts(readyToApprove, onDraftCreated);
 
   return (
     <div className="h-full flex flex-col overflow-hidden relative">
-      {/* ── Slim shelf: just the triage segments + Compass handoff ──────── */}
+      {/* ── Slim shelf: just the triage segments + Bring in ──────── */}
       <div className="flex items-center gap-3 px-4 md:px-6 h-9 bg-tea-bg flex-shrink-0 relative z-10">
         {draftProducts.length > 0 && (
           <div className="inline-flex items-center gap-3">
@@ -133,15 +133,15 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
           <span>Bulk intake</span>
         </button>
 
-        {/* Compass handoff, quiet text link on the right */}
+        {/* Bring in, quiet text link on the right */}
         <button
           type="button"
-          onClick={goToCompass}
+          onClick={bringIn}
           className="tap-target inline-flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-gold transition-colors"
-          title="Capture new items in Curate"
+          title="Bring in a tea"
         >
-          <Compass size={12} />
-          <span>Capture in Curate</span>
+          <Plus size={12} />
+          <span>Bring in</span>
         </button>
       </div>
 
@@ -159,7 +159,7 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
         {isLoading ? (
           <PageOutline title="Drafts" />
         ) : isError || draftProducts.length === 0 ? (
-          <QueueStatus onRetry={isError ? onDraftCreated : undefined} onCompass={goToCompass} />
+          <QueueStatus onRetry={isError ? onDraftCreated : undefined} onBringIn={bringIn} />
         ) : (
           <InventoryView
             products={filteredDrafts}
@@ -196,7 +196,7 @@ const SegmentChip: React.FC<{
   </button>
 );
 
-const QueueStatus: React.FC<{ onRetry?: () => void; onCompass: () => void }> = ({ onRetry, onCompass }) => (
+const QueueStatus: React.FC<{ onRetry?: () => void; onBringIn: () => void }> = ({ onRetry, onBringIn }) => (
   <div className="h-full flex flex-col items-center justify-center gap-3 px-6 text-center">
     <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Drafts</h1>
     {onRetry ? (
@@ -206,8 +206,8 @@ const QueueStatus: React.FC<{ onRetry?: () => void; onCompass: () => void }> = (
         className="!py-0"
         title="No drafts in the queue"
         action={
-          <Button type="button" variant="secondary" size="sm" className="tap-target" onClick={onCompass} icon={<Compass />}>
-            Open Curate
+          <Button type="button" variant="secondary" size="sm" className="tap-target" onClick={onBringIn} icon={<Plus />}>
+            Bring in
           </Button>
         }
       />

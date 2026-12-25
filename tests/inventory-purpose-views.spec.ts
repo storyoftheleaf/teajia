@@ -187,7 +187,7 @@ test('readiness names omissions and publication remains an independent dual gate
   }
 
   // A tea already linked to its Curate record opens that shared record rather than
-  // starting a new development (Develop in Curate is for unlinked teas only).
+  // starting a new development (Develop this tea is for unlinked teas only).
   await expect(page.getByTestId('inventory-open-tea-record')).toHaveAttribute('data-compass-entry-id', 'entry-needs');
   await expect(page.getByRole('region', { name: 'Shop publication' }).getByText('Private · listing off', { exact: true })).toBeVisible();
   await expect(page.getByText(/\d+%/)).toHaveCount(0);
@@ -255,7 +255,7 @@ test('unlinked development waits for consent then creates exactly one linked dra
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="unlinked-needs"]').dispatchEvent('click', { metaKey: true });
   await editDetails(page);
-  await page.getByRole('button', { name: 'Develop in Curate' }).click();
+  await page.getByRole('button', { name: 'Develop this tea' }).click();
   await expect(page).toHaveURL(/developProduct=unlinked-needs/);
   await expect(page.getByText('Develop Unlinked Development Tea in Curate').filter({ visible: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => {

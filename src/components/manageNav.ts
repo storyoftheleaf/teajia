@@ -5,15 +5,14 @@ import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
 import { AddressBook } from '@phosphor-icons/react/dist/csr/AddressBook';
 import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
 import { Package } from '@phosphor-icons/react/dist/csr/Package';
-import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
 import { GearSix } from '@phosphor-icons/react/dist/csr/GearSix';
 import { useAuth } from '../hooks/useAuth';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { COLLECTIONS_TAB_PATH } from '../lib/sentPaths';
 import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationConnections';
 
-// The Manage rooms, in one place. Seven since 2026-09-29, each named for the
-// job being done (bringing tea in, the shelf, selling, who you know, hosting,
+// The Manage rooms, in one place. Six since 2026-12-25, when Curate became
+// part of the others, each named for the job being done (the shelf, selling, who you know, hosting,
 // what the shop puts out, running the shop), with the screens that job uses
 // under it. The plan and the reasoning: todo/plans/archive/manage-regroup.md.
 //
@@ -93,28 +92,16 @@ export const TODAY_PATH = '/account';
 export function buildManageItems(f: ManageListFlags): ManageItem[] {
   const owner = f.isOwnerTier || f.isAdmin;
   return [
-    // Bringing tea in. Curate is the phone bar's first word for every role, and
-    // until now sat third under Stock on a laptop.
-    {
-      id: 'curate', label: 'Curate', Icon: Compass, path: '/admin/compass',
-      children: [
-        // The samples workspace, which Curate opens over its own screen.
-        { id: 'samples', path: '/admin/compass?sampleOrder=manage', label: 'Samples' },
-        // What the shop buys from its suppliers (a People tab until 2026-09-29).
-        ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases' }] : []),
-        // The network catalog: carrying other houses' teas into this shop.
-        { id: 'network', path: '/admin/network?tab=catalog', label: 'Network' },
-        // Teajia Bali's teas at wholesale prices, for a partner shop to source.
-        // It sat under Stock as "Tea Glossary", a name the Wisdom Base already
-        // uses; sourcing is Curate's work (site map, 2026-12-02).
-        ...(f.hasCatalog ? [{ id: 'catalog', path: '/admin/catalog', label: 'Teajia Catalog' }] : []),
-      ],
-    },
     // The shelf.
     {
       id: 'inventory', label: 'Stock', Icon: Package, path: '/admin/stock',
       children: [
         // Drafts is a chip on Stock's filter row and a choice in its Stock menu (Adrian, 2026-12-20), not a tab.
+        // Each of these opens from the part of Stock it belongs beside (ManagePageLink).
+        // Portions sent out and received together: a word on Samples.
+        ...(f.hasCatalog ? [{ id: 'samples', path: '/admin/compass?sampleOrder=manage', label: 'Sample batches', inPage: true as const }] : []),
+        // What the shop buys from its suppliers (a People tab until 2026-09-29): a word on On the way.
+        ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases', inPage: true as const }] : []),
         ...(!f.hasSell && !f.isAdmin && f.hasStock
           ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
           : []),
@@ -136,7 +123,11 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     {
       id: 'people', label: 'People', Icon: AddressBook, path: '/admin/people',
       // A tab of the People page (Adrian, 2026-12-25; it sat under Publish).
-      children: owner ? [{ id: 'contributors', path: ADMIN_CONNECTION_ROUTES.teaMasters, label: 'Hosts' }] : [],
+      children: [
+        ...(owner ? [{ id: 'contributors', path: ADMIN_CONNECTION_ROUTES.teaMasters, label: 'Hosts' }] : []),
+        // Carrying other houses' teas into this shop, and Teajia Bali's teas at wholesale prices: words in Suppliers' View.
+        ...(f.hasCatalog ? [{ id: 'network', path: '/admin/network?tab=catalog', label: 'Network', inPage: true as const }, { id: 'catalog', path: '/admin/catalog', label: 'Teajia Catalog', inPage: true as const }] : []),
+      ],
     },
     // Hosting: tables and tastings are one list, and Places is a word at its top (Adrian, 2026-12-24).
     {

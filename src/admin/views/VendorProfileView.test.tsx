@@ -87,8 +87,8 @@ describe('vendor profile route', () => {
     const html = renderToString(<VendorProfileView />);
     const at = (text: string) => html.indexOf(text);
     expect(at('At a glance')).toBeLessThan(at('Products supplied'));
-    expect(at('Products supplied')).toBeLessThan(at('In Curate'));
-    expect(at('In Curate')).toBeLessThan(at('Bought from them'));
+    expect(at('Products supplied')).toBeLessThan(at('Not in stock'));
+    expect(at('Not in stock')).toBeLessThan(at('Bought from them'));
     expect(at('Bought from them')).toBeLessThan(at('Their teas, sold'));
   });
 

@@ -10,7 +10,7 @@ import { historyIndex } from '../components/adminHistory';
  * so the button either does nothing or leaves the site. When there is an
  * earlier entry it steps back to it; otherwise it goes to `fallback`.
  */
-export function useAdminBack(fallback = '/admin/compass') {
+export function useAdminBack(fallback = '/admin/stock') {
   const navigate = useNavigate();
   return useCallback(() => {
     if (historyIndex() > 0) navigate(-1);

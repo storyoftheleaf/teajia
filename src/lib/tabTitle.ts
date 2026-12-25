@@ -50,7 +50,8 @@ export function tabTitle(pathname: string, search: string, section: Section): st
   const page = named(PAGES, pathname);
   if (page) return `${page} · Teajia`;
   if (pathname.startsWith('/admin')) {
-    const room = named(MANAGE_PAGES, pathname) ?? EVERY_ROOM.find(tab => isManagePathActive(tab.path, pathname, search))?.label;
+    const room = named(MANAGE_PAGES, pathname) ?? EVERY_ROOM.find(tab => isManagePathActive(tab.path, pathname, search))?.label
+      ?? (pathname.startsWith('/admin/compass') ? 'Curate' : undefined);
     return room ? `${room} · Manage · Teajia` : 'Manage · Teajia';
   }
   return sectionTitle(section);
