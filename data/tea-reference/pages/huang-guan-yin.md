@@ -9,7 +9,7 @@ grows_in: fujian
 bred_from:
   - tie-guan-yin
   - huang-jin-gui
-leaf: oolong
+leaf: oolong-dark
 visibility: public
 source_ids:
   - wang-2021-huangdan-genome

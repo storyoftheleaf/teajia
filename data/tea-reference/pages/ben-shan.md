@@ -6,7 +6,7 @@ label: Ben Shan
 native_name: 本山
 parent: none
 grows_in: anxi
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 source_ids:
   - global-tea-hut-2018-08-p23

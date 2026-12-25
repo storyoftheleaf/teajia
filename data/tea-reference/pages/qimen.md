@@ -5,7 +5,7 @@ kind: major_region
 label: Qimen
 native_name: 祁门
 parent: anhui
-leaf: red
+leaf: red-dark
 visibility: public
 ---
 

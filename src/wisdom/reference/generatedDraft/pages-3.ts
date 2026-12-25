@@ -360,7 +360,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Guangdong",
     "visibility": "public",
     "nativeName": "广东",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -593,7 +593,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "高山",
     "classOf": "any",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "chen-altitude-2014",
       "global-tea-hut-2016-09-p17",
@@ -657,7 +657,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "红玉",
     "growsIn": "yuchi",
-    "leaf": "red",
+    "leaf": "red-dark",
     "sourceIds": [
       "chen-tea-colour-2025",
       "global-tea-hut-2016-03-p3",
@@ -723,7 +723,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "新竹",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-tippy",
     "sourceIds": [],
     "sections": [
       {
@@ -833,7 +833,7 @@ export const PART: readonly DraftReferencePage[] = [
       "tie-guan-yin",
       "huang-jin-gui"
     ],
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "wang-2021-huangdan-genome",
       "yue-2023-wuyi-aroma",
@@ -889,7 +889,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "黄金桂",
     "growsIn": "anxi",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2018-08-p4",
       "hu-oolong-spectra-2022",

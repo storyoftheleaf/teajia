@@ -39,7 +39,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "杉林溪",
     "parentId": "nantou",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2016-09-p29",
       "gth-mountain-pass-2019",
@@ -391,7 +391,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "水金龟",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -447,7 +447,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "水仙",
     "growsIn": "fujian",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2019-09-p55",
       "li-cp-2021",
@@ -526,7 +526,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "四季春",
     "growsIn": "muzha",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2013-06-p2",
       "global-tea-hut-2016-09-p29",
@@ -653,7 +653,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "单株",
     "classOf": "any",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -731,7 +731,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "宋种",
     "growsIn": "phoenix-mountain",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p2",
@@ -815,7 +815,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "酸柑茶",
     "classOf": "own",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -870,7 +870,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Taiwan",
     "visibility": "public",
     "nativeName": "台湾",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -911,6 +911,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "taiwan"
     ],
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {

@@ -108,7 +108,7 @@ export function buildWeb(shop: ShopTeaInput[], ownPhotos: Record<string, string>
   }
   // A family (and Sheng, Shou) is shown by its own dry leaf; a type, grade or named tea under it only borrows that leaf.
   for (const node of N.values()) {
-    if (node.photo || node.kind === 'place' || node.kind === 'plant') continue;
+    if (node.photo || node.leaf || node.kind === 'place' || node.kind === 'plant') continue;
     const leaf = [node.id, ...chainOf({ N }, node.id)].map(id => LEAF[id]).find(Boolean);
     if (leaf) node[LEAF[node.id] ? 'photo' : 'leaf'] = typeLeafPhoto(leaf);
   }

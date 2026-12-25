@@ -5,7 +5,7 @@ kind: tea_area
 label: Alishan
 native_name: 阿里山
 parent: taiwan
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 ---
 

@@ -6,7 +6,7 @@ label: Zhi Lan Xiang
 native_name: 芝兰香
 parent: none
 grows_in: phoenix-mountain
-leaf: oolong
+leaf: oolong-dark
 visibility: public
 source_ids:
   - dancong-aroma-2020

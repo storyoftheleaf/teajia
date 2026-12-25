@@ -111,7 +111,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Alishan",
       "nativeName": "阿里山",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -261,7 +261,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Anhui",
       "nativeName": "安徽",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -309,7 +309,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Anxi",
       "nativeName": "安溪",
       "parentId": "fujian",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -363,7 +363,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Bai Ji Guan",
       "nativeName": "白鸡冠",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "chen-2018-wuyi-metabolites",
         "chen-2022-baijiguan-halfsibs",
@@ -493,7 +493,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Beipu",
       "nativeName": "北埔",
       "parentId": "hsinchu",
-      "leaf": "oolong",
+      "leaf": "oolong-tippy",
       "sourceIds": [],
       "sections": [
         {
@@ -529,7 +529,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Ben Shan",
       "nativeName": "本山",
       "growsIn": "anxi",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2018-08-p23",
         "global-tea-hut-2018-08-p4",
@@ -958,7 +958,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Cui Yu (TTES 13)",
       "nativeName": "翠玉",
       "growsIn": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2014-08-p3",
         "global-tea-hut-2016-09-p29",
@@ -1018,7 +1018,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Da Hong Pao",
       "nativeName": "大红袍",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "chen-2018-wuyi-metabolites",
         "dahongpao-zhwiki",
@@ -1249,6 +1249,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "phoenix-mountain"
       ],
+      "leaf": "oolong-dark",
       "sourceIds": [
         "dancong-aroma-2020",
         "global-tea-hut-2022-06-p11",
@@ -1599,7 +1600,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Fo Shou, Buddha's Hand",
       "nativeName": "佛手",
       "growsIn": "fujian",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "doaj-foshou-fruit-2026",
         "global-tea-hut-2015-01-p3",
@@ -1931,6 +1932,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "GABA oolong",
       "nativeName": "佳葉龍茶",
       "parentId": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -2384,7 +2386,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Guangdong",
       "nativeName": "广东",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -2613,7 +2615,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "High mountain (gao shan)",
       "nativeName": "高山",
       "classOf": "any",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "chen-altitude-2014",
         "global-tea-hut-2016-09-p17",
@@ -2682,7 +2684,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Hong Yu (Ruby, TTES 18)",
       "nativeName": "红玉",
       "growsIn": "yuchi",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [
         "chen-tea-colour-2025",
         "global-tea-hut-2016-03-p3",
@@ -2753,7 +2755,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Hsinchu",
       "nativeName": "新竹",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-tippy",
       "sourceIds": [],
       "sections": [
         {
@@ -2873,7 +2875,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "tie-guan-yin",
         "huang-jin-gui"
       ],
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "wang-2021-huangdan-genome",
         "yue-2023-wuyi-aroma",
@@ -2934,7 +2936,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Huang Jin Gui (Huang Dan)",
       "nativeName": "黄金桂",
       "growsIn": "anxi",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2018-08-p4",
         "hu-oolong-spectra-2022",
@@ -3105,7 +3107,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Jilong Kan",
       "nativeName": "鸡笼刊",
       "growsIn": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2022-06-p23",
         "liu-2022-oolong-chloroplast",
@@ -3146,7 +3148,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Jin Xuan (TTES 12)",
       "nativeName": "金萱",
       "growsIn": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2015-03-p3",
         "hu-taiwan-ssr-2023",
@@ -3518,6 +3520,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "wuyi-mountains"
       ],
+      "leaf": "red-dark",
       "sourceIds": [
         "global-tea-hut-2017-06-p33",
         "souchong-smoking-stages-2024"
@@ -3596,7 +3599,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Li Shan",
       "nativeName": "梨山",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -3990,7 +3993,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Lugu",
       "nativeName": "鹿谷",
       "parentId": "nantou",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -4255,7 +4258,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Mao Xie, Hairy Crab",
       "nativeName": "毛蟹",
       "growsIn": "anxi",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "cao-trichomes-2020",
         "global-tea-hut-2018-08-p23",
@@ -4324,7 +4327,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Mei Zhan",
       "nativeName": "梅占",
       "growsIn": "anxi",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-08-p23",
         "global-tea-hut-2018-08-p4",
@@ -4594,7 +4597,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Mi Lan Xiang",
       "nativeName": "蜜兰香",
       "growsIn": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-07-p4",
         "global-tea-hut-2022-06-p23",
@@ -4664,7 +4667,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Mother tree",
       "nativeName": "母树",
       "classOf": "any",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -4694,7 +4697,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Muzha",
       "nativeName": "木柵",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -4906,7 +4909,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Nantou",
       "nativeName": "南投",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -5141,6 +5144,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "hsinchu"
       ],
+      "leaf": "oolong-tippy",
       "sourceIds": [
         "cho-2007",
         "global-tea-hut-2012-06-p1",
@@ -5270,7 +5274,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Phoenix Mountain",
       "nativeName": "凤凰山",
       "parentId": "guangdong",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "tea-shading-2022"
       ],
@@ -5322,7 +5326,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Pinglin",
       "nativeName": "坪林",
       "parentId": "taiwan",
-      "leaf": "oolong",
+      "leaf": "oolong-twisted",
       "sourceIds": [
         "gth-north-2016",
         "gth-tw-history-2016",
@@ -5534,7 +5538,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Qimen Zhong",
       "nativeName": "祁门种",
       "growsIn": "qimen",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [
         "global-tea-hut-2017-06-p21",
         "global-tea-hut-2017-06-p3",
@@ -5617,7 +5621,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Qimen",
       "nativeName": "祁门",
       "parentId": "anhui",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -5653,7 +5657,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Qing Xin",
       "nativeName": "青心乌龙",
       "growsIn": "fujian",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "chen-tea-ppo-2022",
         "global-tea-hut-2016-09-p29",
@@ -5731,7 +5735,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Qing Xin Da Mao",
       "nativeName": "青心大冇",
       "growsIn": "hsinchu",
-      "leaf": "oolong",
+      "leaf": "oolong-tippy",
       "sourceIds": [
         "cho-2007",
         "hu-tea-germplasm-2014",
@@ -5870,7 +5874,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Rou Gui",
       "nativeName": "肉桂",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "deng-rougui-2026",
         "fan-wuyi-cp-2022",
@@ -6043,7 +6047,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Shan Lin Xi",
       "nativeName": "杉林溪",
       "parentId": "nantou",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2016-09-p29",
         "gth-mountain-pass-2019",
@@ -6436,7 +6440,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Shui Jin Gui",
       "nativeName": "水金龟",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "chen-2018-wuyi-metabolites",
         "global-tea-hut-2019-09-p45",
@@ -6496,7 +6500,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Shui Xian",
       "nativeName": "水仙",
       "growsIn": "fujian",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2019-09-p55",
         "li-cp-2021",
@@ -6582,7 +6586,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Si Ji Chun (Four Seasons Spring)",
       "nativeName": "四季春",
       "growsIn": "muzha",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2013-06-p2",
         "global-tea-hut-2016-09-p29",
@@ -6723,7 +6727,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Single bush",
       "nativeName": "单株",
       "classOf": "any",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -6806,7 +6810,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Song Zhong",
       "nativeName": "宋种",
       "growsIn": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-07-p4",
         "global-tea-hut-2022-06-p2",
@@ -6896,7 +6900,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Suan Gan Cha",
       "nativeName": "酸柑茶",
       "classOf": "own",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -6955,7 +6959,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Taiwan",
       "nativeName": "台湾",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -7000,6 +7004,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "taiwan"
       ],
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -7178,7 +7183,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Tie Guan Yin, the plant",
       "nativeName": "铁观音",
       "growsIn": "anxi",
-      "leaf": "oolong",
+      "leaf": "oolong-rolled",
       "sourceIds": [
         "global-tea-hut-2016-09-p49",
         "global-tea-hut-2018-08-p23",
@@ -7269,7 +7274,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Tie Luo Han",
       "nativeName": "铁罗汉",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "chen-2018-wuyi-metabolites",
         "global-tea-hut-2019-09-p45",
@@ -7349,6 +7354,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "anxi"
       ],
+      "leaf": "oolong-rolled",
       "sourceIds": [],
       "sections": [
         {
@@ -7426,7 +7432,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Tongmu",
       "nativeName": "桐木",
       "parentId": "wuyi-mountains",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [
         "global-tea-hut-2017-06-p33",
         "lapsang-enwiki",
@@ -7697,7 +7703,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wudong",
       "nativeName": "乌岽山",
       "parentId": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "dancong-gardens-2025",
         "global-tea-hut-2022-06-p11",
@@ -7815,7 +7821,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuyi Cai Cha",
       "nativeName": "武夷菜茶",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2019-09-p29",
         "global-tea-hut-2019-09-p45",
@@ -8234,7 +8240,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Ya Shi Xiang",
       "nativeName": "鸭屎香",
       "growsIn": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "he-shaking-2026",
         "liu-2022-oolong-chloroplast",
@@ -8318,7 +8324,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "cultivar",
       "label": "Yabukita",
       "nativeName": "薮北",
-      "leaf": "green",
+      "leaf": "green-needle",
       "sourceIds": [
         "global-tea-hut-2016-05-p33",
         "global-tea-hut-2020-07-p13",
@@ -8400,6 +8406,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "wuyi-mountains"
       ],
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-10-p35",
         "qidan-roast-aroma-2024"
@@ -8669,7 +8676,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Yuchi",
       "nativeName": "魚池",
       "parentId": "nantou",
-      "leaf": "red",
+      "leaf": "red-dark",
       "sourceIds": [],
       "sections": [
         {
@@ -8930,7 +8937,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Zhengyan, the rock core",
       "nativeName": "正岩",
       "parentId": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2019-09-p19",
         "global-tea-hut-2019-09-p37",
@@ -9003,7 +9010,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Zhi Lan Xiang",
       "nativeName": "芝兰香",
       "growsIn": "phoenix-mountain",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "dancong-aroma-2020",
         "global-tea-hut-2022-06-p23",
@@ -9096,7 +9103,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Zhuangyuan Hong",
       "nativeName": "状元红",
       "growsIn": "wuyi-mountains",
-      "leaf": "oolong",
+      "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2019-09-p45",
         "global-tea-hut-2021-12-p20",

@@ -105,7 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鸡笼刊",
     "growsIn": "phoenix-mountain",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2022-06-p23",
       "liu-2022-oolong-chloroplast",
@@ -144,7 +144,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "金萱",
     "growsIn": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2015-03-p3",
       "hu-taiwan-ssr-2023",
@@ -489,6 +489,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "wuyi-mountains"
     ],
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "souchong-smoking-stages-2024"
@@ -558,7 +559,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梨山",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -913,7 +914,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鹿谷",
     "parentId": "nantou",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {

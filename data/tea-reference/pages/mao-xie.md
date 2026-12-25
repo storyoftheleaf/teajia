@@ -6,7 +6,7 @@ label: Mao Xie, Hairy Crab
 native_name: 毛蟹
 parent: none
 grows_in: anxi
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 source_ids:
   - cao-trichomes-2020

@@ -224,7 +224,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "毛蟹",
     "growsIn": "anxi",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "cao-trichomes-2020",
       "global-tea-hut-2018-08-p23",
@@ -288,7 +288,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梅占",
     "growsIn": "anxi",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4",
@@ -569,7 +569,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "蜜兰香",
     "growsIn": "phoenix-mountain",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p23",
@@ -634,7 +634,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "母树",
     "classOf": "any",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -662,7 +662,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "木柵",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -859,7 +859,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南投",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {

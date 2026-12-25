@@ -6,7 +6,7 @@ label: Qing Xin Da Mao
 native_name: 青心大冇
 parent: none
 grows_in: hsinchu
-leaf: oolong
+leaf: oolong-tippy
 visibility: public
 source_ids:
   - cho-2007

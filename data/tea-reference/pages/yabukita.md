@@ -5,7 +5,7 @@ kind: cultivar
 label: Yabukita
 native_name: 薮北
 parent: none
-leaf: green
+leaf: green-needle
 visibility: public
 source_ids:
   - global-tea-hut-2016-05-p33

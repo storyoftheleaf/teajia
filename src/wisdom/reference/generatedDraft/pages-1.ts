@@ -105,7 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "阿里山",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -239,7 +239,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Anhui",
     "visibility": "public",
     "nativeName": "安徽",
-    "leaf": "red",
+    "leaf": "red-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -282,7 +282,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安溪",
     "parentId": "fujian",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -330,7 +330,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "白鸡冠",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "chen-2022-baijiguan-halfsibs",
@@ -449,7 +449,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "北埔",
     "parentId": "hsinchu",
-    "leaf": "oolong",
+    "leaf": "oolong-tippy",
     "sourceIds": [],
     "sections": [
       {
@@ -482,7 +482,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "本山",
     "growsIn": "anxi",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4",
@@ -936,7 +936,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "翠玉",
     "growsIn": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2014-08-p3",
       "global-tea-hut-2016-09-p29",

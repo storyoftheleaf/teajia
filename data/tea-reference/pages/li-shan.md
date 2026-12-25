@@ -5,7 +5,7 @@ kind: tea_area
 label: Li Shan
 native_name: 梨山
 parent: taiwan
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 ---
 

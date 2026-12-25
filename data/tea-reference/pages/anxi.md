@@ -5,7 +5,7 @@ kind: major_region
 label: Anxi
 native_name: 安溪
 parent: fujian
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 ---
 

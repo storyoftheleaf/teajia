@@ -5,7 +5,7 @@ kind: tea_area
 label: Muzha
 native_name: 木柵
 parent: taiwan
-leaf: oolong
+leaf: oolong-rolled
 visibility: public
 ---
 

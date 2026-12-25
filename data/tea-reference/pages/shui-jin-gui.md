@@ -6,7 +6,7 @@ label: Shui Jin Gui
 native_name: 水金龟
 parent: none
 grows_in: wuyi-mountains
-leaf: oolong
+leaf: oolong-dark
 visibility: public
 source_ids:
   - chen-2018-wuyi-metabolites

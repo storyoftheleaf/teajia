@@ -6,7 +6,7 @@ label: Qimen Zhong
 native_name: 祁门种
 parent: none
 grows_in: qimen
-leaf: red
+leaf: red-dark
 visibility: public
 source_ids:
   - global-tea-hut-2017-06-p21

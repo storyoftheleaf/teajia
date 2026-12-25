@@ -6,7 +6,7 @@ label: Single bush
 native_name: 单株
 parent: none
 class: any
-leaf: oolong
+leaf: oolong-dark
 visibility: public
 source_ids:
 ---

@@ -140,6 +140,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "hsinchu"
     ],
+    "leaf": "oolong-tippy",
     "sourceIds": [
       "cho-2007",
       "global-tea-hut-2012-06-p1",
@@ -260,7 +261,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰山",
     "parentId": "guangdong",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "tea-shading-2022"
     ],
@@ -307,7 +308,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "坪林",
     "parentId": "taiwan",
-    "leaf": "oolong",
+    "leaf": "oolong-twisted",
     "sourceIds": [
       "gth-north-2016",
       "gth-tw-history-2016",
@@ -504,7 +505,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "祁门种",
     "growsIn": "qimen",
-    "leaf": "red",
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p21",
       "global-tea-hut-2017-06-p3",
@@ -580,7 +581,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "祁门",
     "parentId": "anhui",
-    "leaf": "red",
+    "leaf": "red-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -613,7 +614,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "青心乌龙",
     "growsIn": "fujian",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "chen-tea-ppo-2022",
       "global-tea-hut-2016-09-p29",
@@ -685,7 +686,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "青心大冇",
     "growsIn": "hsinchu",
-    "leaf": "oolong",
+    "leaf": "oolong-tippy",
     "sourceIds": [
       "cho-2007",
       "hu-tea-germplasm-2014",
@@ -853,7 +854,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "肉桂",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "deng-rougui-2026",
       "fan-wuyi-cp-2022",

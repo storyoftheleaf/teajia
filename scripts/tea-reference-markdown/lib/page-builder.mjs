@@ -21,8 +21,8 @@ const PAGE_KINDS = new Set([
   'reference_topic',
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
-/** The tea types that have a dry-leaf picture. */
-const LEAF_TYPES = new Set(['green', 'white', 'yellow', 'oolong', 'red', 'dark', 'sheng', 'shou']);
+/** The dry-leaf pictures: one per tea type, and one per look where a type has several (rolled Anxi oolong is not dark Wuyi strip). */
+const LEAF_TYPES = new Set(['green', 'green-needle', 'white', 'yellow', 'oolong', 'oolong-rolled', 'oolong-dark', 'oolong-twisted', 'oolong-tippy', 'red', 'red-dark', 'dark', 'sheng', 'shou']);
 const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
 const MADE_KINDS = new Set(['tea_type', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);

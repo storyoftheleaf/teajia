@@ -12,7 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大红袍",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "dahongpao-zhwiki",
@@ -225,6 +225,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "phoenix-mountain"
     ],
+    "leaf": "oolong-dark",
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
@@ -535,7 +536,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "佛手",
     "growsIn": "fujian",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "doaj-foshou-fruit-2026",
       "global-tea-hut-2015-01-p3",
@@ -834,6 +835,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "佳葉龍茶",
     "parentId": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {

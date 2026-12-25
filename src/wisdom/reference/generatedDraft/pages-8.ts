@@ -105,7 +105,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "铁观音",
     "growsIn": "anxi",
-    "leaf": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2016-09-p49",
       "global-tea-hut-2018-08-p23",
@@ -189,7 +189,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "铁罗汉",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -263,6 +263,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "anxi"
     ],
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -330,7 +331,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "桐木",
     "parentId": "wuyi-mountains",
-    "leaf": "red",
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "lapsang-enwiki",
@@ -610,7 +611,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "乌岽山",
     "parentId": "phoenix-mountain",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "dancong-gardens-2025",
       "global-tea-hut-2022-06-p11",
@@ -718,7 +719,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "武夷菜茶",
     "growsIn": "wuyi-mountains",
-    "leaf": "oolong",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2019-09-p29",
       "global-tea-hut-2019-09-p45",
