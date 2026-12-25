@@ -129,7 +129,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
             JOIN accounts o ON o.id = s.space_account_id
             JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
            WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
-             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
+             AND s.status = 'asked' AND datetime(se.event_date) >= datetime('now', '-1 day')) AS space_asks`,
     ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
     // Ended within the last month: an older table no longer asks.
     db.prepare(

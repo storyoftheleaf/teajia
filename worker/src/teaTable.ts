@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
  * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
@@ -143,7 +144,7 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
         AND (poured.reveal_date IS NULL OR datetime(poured.reveal_date) <= datetime('now')))`);
     binds.push(filter.tea);
   }
-  if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
+  if (filter.ids) { parts.push(`${id} IN ${ID_LIST}`); binds.push(idList(filter.ids)); }
   return parts.map(part => ` AND ${part}`).join('');
 }
 

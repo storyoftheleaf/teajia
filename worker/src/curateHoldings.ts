@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { compassEntryForViewer } from './compassScores';
 /**
  * One reading for the Samples-only inventory view and agent stock answers.
@@ -174,7 +175,7 @@ export async function readCurateHoldingsPage(
   // needed: `family` walks down from those roots, and both reads below share
   // this head, so the stock and the portions describe exactly the teas on this
   // page and no others.
-  const rootFilter = ids ? ` AND id IN (${ids.map(() => '?').join(',')})` : '';
+  const rootFilter = ids ? ` AND id IN ${ID_LIST}` : '';
   const cursorFilter = cursor ? ` AND (COALESCE(vendor_name,''),COALESCE(name,''),id) > (?,?,?)` : '';
   const familyCte = `WITH RECURSIVE roots(id,sort_vendor,sort_name) AS (
     SELECT id,COALESCE(vendor_name,''),COALESCE(name,'') FROM tea_compass_entries
@@ -188,7 +189,7 @@ export async function readCurateHoldingsPage(
   )`;
   const rootBinds: unknown[] = [
     accountId,
-    ...(ids ?? []),
+    ...(ids ? [idList(ids)] : []),
     ...(cursor ? [cursor.v, cursor.n, cursor.i] : []),
     pageSize,
   ];

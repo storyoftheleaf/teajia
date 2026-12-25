@@ -23,6 +23,7 @@
  * than being appended beside it, because a mirror undo cannot reach is a
  * second copy of the name, free to drift from the one the shelf reads.
  */
+import { ID_LIST, idList } from '../idList';
 import { prepareCurateRecordedWrite, requireCurateManager, type CurateRecordedChange } from '../curateMutations';
 import { sha256Hex } from '../inquiryDomain';
 import { agentName, str } from './curateIntake';
@@ -100,13 +101,12 @@ interface ProductVendorPlan {
 async function planProductVendor(
   env: ToolEnv, accountId: string, productIds: string[], vendorText: string, vendorId: string | null,
 ): Promise<ProductVendorPlan> {
-  const placeholders = productIds.map(() => '?').join(',');
   const products = (await env.DB.prepare(
-    `SELECT * FROM products WHERE account_id = ? AND id IN (${placeholders})`
-  ).bind(accountId, ...productIds).all<Row>()).results ?? [];
+    `SELECT * FROM products WHERE account_id = ? AND id IN ${ID_LIST}`
+  ).bind(accountId, idList(productIds)).all<Row>()).results ?? [];
   const listings = (await env.DB.prepare(
-    `SELECT * FROM product_listings WHERE account_id = ? AND legacy_product_id IN (${placeholders})`
-  ).bind(accountId, ...productIds).all<Row>()).results ?? [];
+    `SELECT * FROM product_listings WHERE account_id = ? AND legacy_product_id IN ${ID_LIST}`
+  ).bind(accountId, idList(productIds)).all<Row>()).results ?? [];
 
   const now = sqliteNow();
   const items: ProductVendorPlan['items'] = [];

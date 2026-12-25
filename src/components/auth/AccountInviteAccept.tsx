@@ -6,7 +6,8 @@
  * serves session plus-guest invites, so when the guest invite lookup does not
  * know the token, the page offers this instead: choose a password, and the
  * existing reset route sets it, verifies the email and turns the invited
- * membership active. Invites already sent start working; nothing new is stored.
+ * membership active. The person who sent the invite passes the link on, so the
+ * route asks once for a code emailed to the invited address before it does.
  */
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -24,6 +25,20 @@ export const AccountInviteAccept: React.FC<{ token: string }> = ({ token }) => {
   const [confirm, setConfirm] = useState('');
   const [state, setState] = useState<'form' | 'saving' | 'done' | 'unknown'>('form');
   const [error, setError] = useState('');
+  const [codeEmail, setCodeEmail] = useState('');
+  const [code, setCode] = useState('');
+
+  const sendCode = async (email: string) => {
+    setError('');
+    try {
+      await api.verify.requestCode(email, 'signin');
+      setCode('');
+    } catch (err) {
+      setError((err as Error)?.message || 'We could not send the code. Try again.');
+    }
+    setCodeEmail(email);
+    setState('form');
+  };
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -33,10 +48,14 @@ export const AccountInviteAccept: React.FC<{ token: string }> = ({ token }) => {
     if (password !== confirm) { setError('Passwords do not match.'); return; }
     setState('saving');
     try {
-      await api.auth.resetPassword(token, password);
+      await api.auth.resetPassword(token, password, codeEmail ? code.trim() : undefined);
       setState('done');
     } catch (err) {
-      if (err instanceof ApiError && err.data?.code === 'weak_password') { setError(err.message); setState('form'); return; }
+      const reason = err instanceof ApiError ? err.data?.code : null;
+      if (reason === 'email_code_required' && !codeEmail) { await sendCode(String(((err as ApiError).data?.details as { email?: string } | undefined)?.email ?? '')); return; }
+      if (reason === 'weak_password' || (codeEmail && (err as ApiError).message !== 'Invalid or expired reset token')) {
+        setError((err as Error).message); setState('form'); return;
+      }
       // The reset route cannot tell an unknown token from a used or expired one, and neither can we.
       setState('unknown');
     }
@@ -87,6 +106,14 @@ export const AccountInviteAccept: React.FC<{ token: string }> = ({ token }) => {
           <input id="invite-confirm" type="password" value={confirm} onChange={e => setConfirm(e.target.value)}
             className={inputClass} autoComplete="new-password" required />
         </div>
+        {codeEmail && (
+          <div>
+            <label className={labelClass} htmlFor="invite-code">Code sent to {codeEmail}</label>
+            <input id="invite-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className={inputClass} inputMode="numeric" autoComplete="one-time-code" required autoFocus />
+            <button type="button" onClick={() => void sendCode(codeEmail)} className="tap-target mt-2 text-ui-13 text-tea-text-sec underline underline-offset-4">Send a new code</button>
+          </div>
+        )}
         {error && (
           <div className="flex items-start gap-2 p-3 rounded-md bg-tea-error/5 border border-tea-error/20">
             <Icons.AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-tea-error" />

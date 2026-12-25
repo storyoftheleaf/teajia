@@ -12,6 +12,7 @@
  * every line is written again in place and the old rows are removed in one
  * batch, guarded on the invoice still being where the preview saw it.
  */
+import { ID_LIST, idList } from '../idList';
 import { agentName, str } from './curateIntake';
 import type { ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
@@ -119,8 +120,8 @@ const splitInvoiceLine: ToolHandler = async (env, auth, args) => {
   }
   const oldIds = lines.map(l => l.id);
   statements.push(env.DB.prepare(
-    `DELETE FROM invoice_line_items WHERE id IN (${oldIds.map(() => '?').join(', ')}) AND ${guard}`,
-  ).bind(...oldIds, ...guardValues));
+    `DELETE FROM invoice_line_items WHERE id IN ${ID_LIST} AND ${guard}`,
+  ).bind(idList(oldIds), ...guardValues));
   const results = await env.DB.batch(statements);
   const removed = Number(results[results.length - 1]?.meta?.changes ?? 0);
   if (removed !== oldIds.length) {

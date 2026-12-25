@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { canonicalCurrency, isUnrecordedCurrency } from '../../src/lib/currency';
 import { SHOP_MARKUP_MULTIPLIER } from './markup';
 import { roundPriceUp } from '../../src/lib/markup';
@@ -42,21 +43,20 @@ export async function freightDefaultsByAccount(env: { DB: D1Database }, accountI
   const ids = [...new Set(accountIds.filter(Boolean))];
   const out = new Map<string, FreightDefaults>();
   if (!ids.length) return out;
-  const marks = ids.map(() => '?').join(', ');
   const accounts = await env.DB.prepare(
-    `SELECT id, default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id IN (${marks})`,
-  ).bind(...ids).all<{ id: string; default_shipping_rate_per_kg?: number | null; default_shipping_rate_currency?: string | null; default_freight_service_id?: string | null }>();
+    `SELECT id, default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id IN ${ID_LIST}`,
+  ).bind(idList(ids)).all<{ id: string; default_shipping_rate_per_kg?: number | null; default_shipping_rate_currency?: string | null; default_freight_service_id?: string | null }>();
   const services = await env.DB.prepare(
-    `SELECT id, account_id, basis, rate, currency, active, name, logistics_company_name FROM logistics_services WHERE account_id IN (${marks})`,
-  ).bind(...ids).all<ServiceRow & { account_id: string }>();
+    `SELECT id, account_id, basis, rate, currency, active, name, logistics_company_name FROM logistics_services WHERE account_id IN ${ID_LIST}`,
+  ).bind(idList(ids)).all<ServiceRow & { account_id: string }>();
   const lines = await env.DB.prepare(
     `SELECT s.id AS shipment_id, s.account_id, s.service_id, COALESCE(s.dispatched_at, s.created_at) AS dated, s.freight_json,
             l.id AS line_id, r.product_id, r.unit, l.quantity, l.weight_kg, l.volume_m3, l.weight_estimated, l.volume_estimated
        FROM logistics_shipments s
        JOIN logistics_shipment_lines l ON l.shipment_id = s.id AND l.account_id = s.account_id
        JOIN inventory_receipt_lines r ON r.id = l.receipt_line_id AND r.account_id = l.account_id
-      WHERE s.account_id IN (${marks}) AND s.state <> 'cancelled' AND s.service_id IS NOT NULL AND s.freight_json IS NOT NULL`,
-  ).bind(...ids).all<Record<string, any>>();
+      WHERE s.account_id IN ${ID_LIST} AND s.state <> 'cancelled' AND s.service_id IS NOT NULL AND s.freight_json IS NOT NULL`,
+  ).bind(idList(ids)).all<Record<string, any>>();
   const lookup = (c: string) => lookupRateToUsd(rates, c);
   const parse = (json: unknown) => { try { return typeof json === 'string' ? JSON.parse(json) : null; } catch { return null; } };
   const lineRows: Array<ShipmentLineRow & { account_id: string }> = (lines.results ?? []).map(r => ({
@@ -159,14 +159,10 @@ export async function shelfPricesFor(env: { DB: D1Database }, accountId: string,
   const ids = [...new Set(productIds.filter(Boolean))];
   const out = new Map<string, number | null>();
   if (!ids.length) return out;
-  // D1 binds at most 100 values a statement, so the ids go in slices.
-  const slices: string[][] = [];
-  for (let i = 0; i < ids.length; i += 90) slices.push(ids.slice(i, i + 90));
-  const [productSlices, rateRows] = await Promise.all([
-    Promise.all(slices.map(slice => env.DB.prepare(`SELECT * FROM products WHERE account_id = ? AND id IN (${slice.map(() => '?').join(',')})`).bind(accountId, ...slice).all())),
+  const [productRows, rateRows] = await Promise.all([
+    env.DB.prepare(`SELECT * FROM products WHERE account_id = ? AND id IN ${ID_LIST}`).bind(accountId, idList(ids)).all(),
     env.DB.prepare('SELECT currency, rate_to_usd FROM exchange_rates').all(),
   ]);
-  const productRows = { results: productSlices.flatMap(slice => slice.results ?? []) };
   const rates = new Map<string, number>(((rateRows.results ?? []) as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   for (const row of (productRows.results ?? []) as any[]) {

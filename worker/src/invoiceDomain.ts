@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { US_QUOTE_DRAFT_SQL } from './usCheckoutShipping';
 import { isDiscountLine } from './invoiceDiscount';
 import { canonicalCurrency } from './teaMasterSales';
@@ -192,8 +193,7 @@ export interface LedgerRecompute extends InvoiceMoney {
  * What the payment ledger holds for a set of invoices: money actually confirmed,
  * and how many customer reports are still waiting.
  *
- * One query per chunk, never one per invoice. D1 caps bound parameters at 100,
- * so a page of 200 orders is read in three queries rather than 200.
+ * One query for the whole set, never one per invoice.
  */
 export async function loadInvoiceLedgerTotals(
   env: { DB: D1Database },
@@ -201,33 +201,31 @@ export async function loadInvoiceLedgerTotals(
 ): Promise<Map<string, InvoiceLedgerTotals>> {
   const totals = new Map<string, InvoiceLedgerTotals>();
   const unique = [...new Set(invoiceIds.filter(Boolean))];
-  for (let start = 0; start < unique.length; start += 90) {
-    const chunk = unique.slice(start, start + 90);
-    const marks = chunk.map(() => '?').join(', ');
-    // One query still: approved tea credit rides along as its own column.
-    const result = await env.DB.prepare(
-      `SELECT invoice_id, SUM(paid_usd) AS paid_usd, SUM(claims_pending) AS claims_pending, SUM(credit_usd) AS credit_usd
-         FROM (
-           SELECT invoice_id,
-                  CASE WHEN status = 'confirmed' THEN amount_usd ELSE 0 END AS paid_usd,
-                  CASE WHEN status = 'claimed' THEN 1 ELSE 0 END AS claims_pending,
-                  0 AS credit_usd
-             FROM invoice_payments
-            WHERE invoice_id IN (${marks})
-           UNION ALL
-           SELECT invoice_id, 0, 0, amount
-             FROM host_credit_entries
-            WHERE kind = 'spent' AND currency = 'USD' AND invoice_id IN (${marks})
-         )
-        GROUP BY invoice_id`
-    ).bind(...chunk, ...chunk).all();
-    for (const row of (result.results ?? []) as Array<Record<string, any>>) {
-      totals.set(row.invoice_id as string, {
-        paid_usd: roundUsd(Number(row.paid_usd || 0)),
-        claims_pending: Number(row.claims_pending || 0),
-        credit_usd: roundUsd(Number(row.credit_usd || 0)),
-      });
-    }
+  if (unique.length === 0) return totals;
+  const ids = idList(unique);
+  // Approved tea credit rides along as its own column.
+  const result = await env.DB.prepare(
+    `SELECT invoice_id, SUM(paid_usd) AS paid_usd, SUM(claims_pending) AS claims_pending, SUM(credit_usd) AS credit_usd
+       FROM (
+         SELECT invoice_id,
+                CASE WHEN status = 'confirmed' THEN amount_usd ELSE 0 END AS paid_usd,
+                CASE WHEN status = 'claimed' THEN 1 ELSE 0 END AS claims_pending,
+                0 AS credit_usd
+           FROM invoice_payments
+          WHERE invoice_id IN ${ID_LIST}
+         UNION ALL
+         SELECT invoice_id, 0, 0, amount
+           FROM host_credit_entries
+          WHERE kind = 'spent' AND currency = 'USD' AND invoice_id IN ${ID_LIST}
+       )
+      GROUP BY invoice_id`
+  ).bind(ids, ids).all();
+  for (const row of (result.results ?? []) as Array<Record<string, any>>) {
+    totals.set(row.invoice_id as string, {
+      paid_usd: roundUsd(Number(row.paid_usd || 0)),
+      claims_pending: Number(row.claims_pending || 0),
+      credit_usd: roundUsd(Number(row.credit_usd || 0)),
+    });
   }
   return totals;
 }

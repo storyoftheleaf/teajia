@@ -50,7 +50,7 @@ export const PEOPLE_LIST_POURS_COLUMN =
     WHERE pec.contributor_id = c.id AND pec.is_public = 1
       AND pec.role IN ('lead_host', 'co_host', 'guest_host')
       AND pe.lifecycle_status IN ('completed', 'archived')
-      AND pe.event_date <= datetime('now'))`;
+      AND datetime(pe.event_date) <= datetime('now'))`;
 
 /**
  * The columns the order needs. Needs the contributors row aliased `c`.
