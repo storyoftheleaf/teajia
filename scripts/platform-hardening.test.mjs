@@ -118,11 +118,15 @@ test('every worker and browser shard is on the list its command divides by', () 
 test('main skips the checks only when both marks for its tree are there', () => {
   const workflow = read('.github/workflows/playwright.yml');
   assert.match(workflow, /if bash scripts\/tree-mark\.sh worker-tests-passed "\$tree" >\/dev\/null &&\s+bash scripts\/tree-mark\.sh mobile-passed "\$tree" >\/dev\/null; then\s+run=false/);
-  // The mobile mark is left only after both of its suites passed.
-  const mobile = workflow.slice(workflow.indexOf('\n  mobile:\n'), workflow.indexOf('\n  e2e-changed-select:\n'));
+  // Each mark is left only after its suites passed: the phone pages for
+  // `mobile`, and the admin journeys in `build`, which `checks` requires.
+  const lane = (name, next) => workflow.slice(workflow.indexOf(`\n  ${name}:\n`), workflow.indexOf(`\n  ${next}:\n`));
+  const mobile = lane('mobile', 'e2e-changed-select');
   assert.ok(mobile.indexOf('npm run test:mobile') > 0);
-  assert.ok(mobile.indexOf('npm run test:admin-behavior') > mobile.indexOf('npm run test:mobile'));
-  assert.ok(mobile.indexOf('name: mobile-passed-${{ needs.gate.outputs.tree }}') > mobile.indexOf('npm run test:admin-behavior'));
+  assert.ok(mobile.indexOf('name: mobile-passed-${{ needs.gate.outputs.tree }}') > mobile.indexOf('npm run test:mobile'));
+  const build = lane('build', 'worker-tests');
+  assert.match(build, /npm run build[\s\S]*npm run test:admin-behavior/);
+  assert.doesNotMatch(build, /continue-on-error|if: always/);
   assert.doesNotMatch(mobile, /continue-on-error|if: always/);
 });
 
