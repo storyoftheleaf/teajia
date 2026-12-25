@@ -80,13 +80,24 @@ describe('collection confirmation invoice lines', () => {
     const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `test-${fixture.type}` },
-      body: JSON.stringify({ picks: [{ item_id: 'item-1', quantity: fixture.pickedQuantity }] }),
+      body: JSON.stringify({ contact_phone: '+12015550123', picks: [{ item_id: 'item-1', quantity: fixture.pickedQuantity }] }),
     }), { DB: db } as any);
 
     expect(response.status).toBe(201);
     const { total, ...expectedLine } = expected;
     expect(db.insertedLine).toMatchObject(expectedLine);
     expect(db.insertedLine!.quantity * db.insertedLine!.price_at_sale).toBe(total);
+  });
+
+  it('refuses picks from someone the shop could not answer', async () => {
+    const db = new ConfirmCollectionDb({ type: 'Oolong', recommendedQuantity: 50, recommendedPriceUsd: 12, pickedQuantity: 50 });
+    const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'test-no-contact' },
+      body: JSON.stringify({ contact_name: 'Guest', picks: [{ item_id: 'item-1', quantity: 50 }] }),
+    }), { DB: db } as any);
+    expect(response.status).toBe(400);
+    expect(db.insertedLine).toBeNull();
   });
 
   it('rejects a Draft product without creating an invoice line', async () => {
@@ -96,7 +107,7 @@ describe('collection confirmation invoice lines', () => {
     const response = await worker.fetch(new Request('https://worker.test/api/public/c/test-slug/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'test-draft' },
-      body: JSON.stringify({ picks: [{ item_id: 'item-1', quantity: 50 }] }),
+      body: JSON.stringify({ contact_phone: '+12015550123', picks: [{ item_id: 'item-1', quantity: 50 }] }),
     }), { DB: db } as any);
 
     expect(response.status).toBe(400);

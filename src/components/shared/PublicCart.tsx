@@ -63,7 +63,6 @@ type SavedOrder = {
   shippingQuoteRequested?: boolean;
   quoteBeforePayment: boolean;
   checkExistingOrder: boolean;
-  handoff: boolean;
   /** Collected in Bali: nothing is shipped, so the receipt must not talk about shipping. */
   pickup: boolean;
   /** The customer chose WhatsApp (with or without a number), not email. */
@@ -240,7 +239,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     'Can it be sent here?',
   ].join('\n');
   const replyMode: 'whatsapp' | 'website' = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
-  const channel: ReplyChannel = replyMode === 'website' ? 'website' : details.contact.trim() ? 'whatsapp' : 'whatsapp-chat';
+  const channel: ReplyChannel = replyMode;
   const subtotal = useMemo(() => cart.reduce((total, item) => total + item.totalPrice, 0), [cart]);
   const paymentUnavailable = isFixedPackOrder && canBePaid === false;
   const unavailable = checkoutState !== 'ready' || paymentUnavailable;
@@ -258,7 +257,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const [creditChoice, setCreditChoice] = useState<CreditChoice | null>(null);
   const [addressedPayload, setAddressedPayload] = useState<{ cartKey: string; address: string; key: string } | null>(null);
   const location = checkoutLocation(details);
-  const contact = channel === 'whatsapp-chat' ? '' : details.contact.trim();
+  const contact = details.contact.trim();
   const deliveryAddress = details.delivery === 'bali-pickup' ? '' : details.address.trim();
   const cartKey = useMemo(() => createInquiryPayloadKey({
     storeSlug, name: details.name, contact, location, notes: details.notes, cart, totalUsd: subtotal, currency: orderCurrency,
@@ -394,8 +393,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     if (unavailable) { setCheckoutError(paymentUnavailable ? 'This seller cannot accept payment right now.' : 'We could not check the shop. Please retry.'); return; }
     const nextErrors = validateCheckoutDetails(details, channel, isBaliStore);
     const requestWhatsApp = channel === 'whatsapp' && whatsappConsent;
-    if (requestWhatsApp && !internationalWhatsAppNumber(details.contact)) nextErrors.contact = 'Include + and your country code, for example +62…';
-    if (requestWhatsApp && internationalWhatsAppNumber(details.contact)?.slice(1) === whatsappNumber?.replace(/\D/g, '')) nextErrors.contact = 'Enter your own WhatsApp number, rather than the store’s number.';
+    if (channel === 'whatsapp' && internationalWhatsAppNumber(details.contact)?.slice(1) === whatsappNumber?.replace(/\D/g, '')) nextErrors.contact = 'Enter your own WhatsApp number, rather than the store’s number.';
     const emailError = channel === 'whatsapp' ? updateEmailError(whatsappConsent, updateEmail) : null;
     if (emailError) nextErrors.updateEmail = emailError;
     const hasErrors = Object.keys(nextErrors).length > 0;
@@ -457,7 +455,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         store_slug: storeSlug,
         customer_name: details.name.trim(),
         customer_contact: contact,
-        whatsapp_handoff: channel === 'whatsapp-chat',
         whatsapp_confirmation_consent: requestWhatsApp,
         update_email: updateEmailAddress,
         customer_location: location,
@@ -514,7 +511,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         items: savedItems, total: receiptTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number,
         paymentDeadline, checkExistingOrder, quoteBeforePayment: quoteBeforePayment && !checkExistingOrder && !paymentDeadline && !shipping,
         shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? receiptTotal(shipping.shipping_usd) : undefined,
-        handoff: channel === 'whatsapp-chat', pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit,
+        pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit,
       });
       setPendingAttempt({ key: pendingKey, value: null });
       setCreditChoice(null);
@@ -654,8 +651,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : placedOrder.pickup ? 'Pickup is free. No payment has been taken.' : 'Shipping is arranged personally. No payment has been taken.'}</p>}
         </div>
         {receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
-          <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>
-          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.handoff ? 'Open WhatsApp with the button below and tap Send, so we can reply to you.' : 'We’ll write to your number. To start sooner, open WhatsApp with the button below and tap Send.'} The message carries your order and its link; nothing is sent until you tap Send.</p>
+          <h3 className={`${T.h3} text-tea-text`}>On WhatsApp</h3>
+          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We’ll write to your number. To start sooner, open WhatsApp with the button below and tap Send. The message carries your order and its link; nothing is sent until you tap Send.</p>
           <button type="button" className="checkout-text-action text-ui-13 [@media(pointer:coarse)]:!hidden" onClick={() => setShowQr(true)} aria-haspopup="dialog">Scan with your phone</button>
           <div onKeyDown={event => {
             // Escape belongs to the code dialog, leaving the receipt open.
@@ -760,7 +757,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                   <span className="font-body text-ui-15 leading-tight">{main}</span>
                 </label>)}
               </div>
-              <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{channel === 'whatsapp-chat' ? 'Save your order here, then send it to us from WhatsApp. No number needed; leave one below if you would rather we write first.' : channel === 'whatsapp' ? 'We’ll write to you at this number on WhatsApp.' : 'We’ll reply by email. No message app opens.'}</p>
+              <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{channel === 'whatsapp' ? 'We’ll write to you at this number on WhatsApp.' : 'We’ll reply by email. No message app opens.'}</p>
             </fieldset>}
             {quoteBeforePayment && creditApplies && creditAvailable > 0 && <p className={`${T.bodyLight} text-tea-text-sec`}>
               You have {formatCredit(creditAvailable)} in tea credit. After we accept, request it in Your Table under Tea credit before paying.
@@ -781,7 +778,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                     invalid={!!errors.contact} describedBy={errors.contact ? 'checkout-contact-error' : undefined} />
                   {errors.contact && <p id="checkout-contact-error" role="alert" className="font-body text-ui-14 text-tea-error">{errors.contact}</p>}
                 </div>}
-            {channel === 'whatsapp' && <WhatsAppUpdatesConsent storeName={storeName} quoteBeforePayment={quoteBeforePayment} consent={whatsappConsent} onConsent={whatsappConsent => editUpdates({ whatsappConsent })} email={updateEmail} onEmail={updateEmail => { editUpdates({ updateEmail }); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
+            {channel === 'whatsapp' && contact && <WhatsAppUpdatesConsent storeName={storeName} quoteBeforePayment={quoteBeforePayment} consent={whatsappConsent} onConsent={whatsappConsent => editUpdates({ whatsappConsent })} email={updateEmail} onEmail={updateEmail => { editUpdates({ updateEmail }); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
             <div className="space-y-1">
               <label htmlFor="checkout-notes" className="block font-body text-ui-13 text-tea-text-sec">Add a note (optional)</label>
               <textarea id="checkout-notes" aria-label="Order note" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input block" rows={2} />

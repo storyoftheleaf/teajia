@@ -20,7 +20,7 @@ async function fillUsAddress(page: Page) {
 
 type SubmittedRequest = {
   tracking_token: string; ref_number: string; source: string; customer_location: string;
-  customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; whatsapp_handoff?: boolean; update_email?: string;
+  customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; update_email?: string;
   total_estimate_usd: number; currency: string; pickup?: boolean; us_shipping_postcode?: string;
 };
 async function json(route: Route, body: unknown, status = 200) {
@@ -491,7 +491,7 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0].customer_location).toBe('Pickup requested in Bali, Indonesia');
     expect(requests[0]).toMatchObject({
-      source: 'website', customer_contact: 'guest@example.com', whatsapp_handoff: false, whatsapp_confirmation_consent: false,
+      source: 'website', customer_contact: 'guest@example.com', whatsapp_confirmation_consent: false,
     });
     expect(requests[0]).not.toHaveProperty('update_email');
   });
@@ -735,7 +735,6 @@ test.describe('guest public checkout', () => {
     expect(requests[0].customer_contact).toBe('+6281234567891');
     // WhatsApp updates are agreed by default (WHATSAPP_UPDATES_DEFAULT); no app is opened either way.
     expect(requests[0].whatsapp_confirmation_consent).toBe(true);
-    expect(requests[0].whatsapp_handoff).toBe(false);
     await expect(page.getByRole('region', { name: 'Order request confirmation' }).getByText('Teajia Bali', { exact: true })).toBeInViewport({ ratio: 1 });
     await expect(page.getByText('Order TJB-0001', { exact: true })).toBeVisible();
     await expect(page.getByText('Nothing is due now. You’ll pay once, including shipping.', { exact: true })).toBeVisible();
@@ -918,7 +917,7 @@ test.describe('guest public checkout', () => {
   });
 });
 
-test('saves an invoice without a phone number before offering the connected WhatsApp chat', async ({ page }, testInfo) => {
+test('asks for a WhatsApp number before saving, then offers the connected WhatsApp chat', async ({ page }, testInfo) => {
   const requests = await prepare(page, { failFirst: true });
   await page.goto('/shop');
   await openCart(page);
@@ -927,13 +926,19 @@ test('saves an invoice without a phone number before offering the connected What
   await page.getByLabel('Your name', { exact: true }).fill('Chat Customer');
   await fillUsAddress(page);
   await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+  await expect(page.locator('#checkout-contact-error')).toHaveText('Enter your WhatsApp number so we can reply, or choose Email above.');
+  await expect(page.locator('#checkout-contact-error')).toBeInViewport();
+  expect(requests).toHaveLength(0);
+  expect(await savedCart(page)).toHaveLength(1);
+  await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+12015550123');
+  await page.getByRole('button', { name: 'Place order request', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Could not save');
   await expect(page.getByRole('link', { name: 'Discuss this order on WhatsApp', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Place order request', exact: true }).click();
   const handoff = page.getByRole('link', { name: 'Discuss this order on WhatsApp', exact: true });
   await expect(handoff).toBeVisible();
   expect(requests).toHaveLength(2);
-  expect(requests[1]).toMatchObject({ customer_contact: '', whatsapp_handoff: true, whatsapp_confirmation_consent: false });
+  expect(requests[1]).toMatchObject({ customer_contact: '+12015550123', whatsapp_confirmation_consent: true });
   expect(requests[1].tracking_token).toBe(requests[0].tracking_token);
   const url = new URL((await handoff.getAttribute('href'))!);
   expect(url.origin + url.pathname).toBe('https://wa.me/6281234567890');
@@ -962,7 +967,7 @@ test('saves an invoice without a phone number before offering the connected What
     await qr.getByRole('button', { name: 'Close' }).click();
     await expect(qr).toHaveCount(0);
   }
-  await expect(page.getByRole('heading', { name: 'One more step', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'On WhatsApp', exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('invoice-whatsapp-handoff.png'), fullPage: true });
   expect(await page.getByRole('region', { name: 'Order request confirmation' }).evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   await expect.poll(() => savedCart(page)).toEqual([]);

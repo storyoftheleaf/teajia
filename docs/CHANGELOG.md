@@ -1,3 +1,7 @@
+## 2026-12-25: No order is saved without a way to answer it
+
+An order (TJB-00017) arrived with a home address and no phone or email, because the WhatsApp choice let a buyer leave the number empty. Adrian: "if it doesn't require it, then I'm screwed." Checkout now needs a WhatsApp number with its country, or an email, and the server refuses any order request without one, including from pages opened before the change. See [WhatsApp orders](WHATSAPP_ORDER_SETUP.md#every-order-carries-a-contact).
+
 ## 2026-12-25: The shop's 75 teaware pieces get their piece count
 
 Their amounts sat in the tea grams column, so Stock showed "?" and an order for a piece could not be confirmed. Adrian said yes to copying them across (migration 0210). Each still reads as not yet counted. The wholesale catalogue, order builder, drafts and launch check now read a piece's stock from its piece count, so one that sells out stops showing as in stock. Check: `teaware-amounts-in-pieces-migration.test.ts`.

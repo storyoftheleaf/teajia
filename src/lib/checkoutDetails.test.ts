@@ -22,9 +22,13 @@ describe('guest delivery and reply details', () => {
     expect(validateCheckoutDetails(customer, 'whatsapp').contact).toBeTruthy();
     expect(validateCheckoutDetails({ ...customer, contact: '+62 812 3456 7890' }, 'whatsapp')).toEqual({});
   });
-  it('needs no contact for an explicit WhatsApp chat handoff but still needs a destination', () => {
-    expect(validateCheckoutDetails({ ...customer, contact: '' }, 'whatsapp-chat', true)).toEqual({});
-    expect(validateCheckoutDetails({ ...customer, contact: '', location: '' }, 'whatsapp-chat', true).location).toBeTruthy();
+  it('never lets an order through without a contact, or with a number that has no country', () => {
+    for (const channel of ['whatsapp', 'website'] as const) {
+      expect(validateCheckoutDetails({ ...customer, contact: '' }, channel, true).contact).toBeTruthy();
+      expect(validateCheckoutDetails({ ...customer, contact: '   ' }, channel, true).contact).toBeTruthy();
+    }
+    expect(validateCheckoutDetails({ ...customer, contact: '08123456789' }, 'whatsapp', true).contact).toContain('country');
+    expect(validateCheckoutDetails({ ...customer, contact: '+1201' }, 'whatsapp', true).contact).toBeTruthy();
   });
   it('preserves other stores’ destination choices', () => {
     const overseas = { ...customer, country: 'Australia', state: '', location: 'Perth', postcode: '6000' };
