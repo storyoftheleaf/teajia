@@ -1,3 +1,12 @@
+---
+title: "Rules for deploying, migrations and secrets"
+kg:
+  id: teajia:deploy-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # Deploy, migrations and secrets
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

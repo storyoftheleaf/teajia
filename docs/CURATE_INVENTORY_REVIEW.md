@@ -1,3 +1,14 @@
+---
+title: "The read-only check of older Curate records"
+kg:
+  id: teajia:curate-review
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:curate"]
+---
+
 # Curate inventory review
 
 The local bridge build includes a read-only report for reviewing legacy data.

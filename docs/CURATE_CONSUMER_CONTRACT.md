@@ -1,3 +1,12 @@
+---
+title: "What Curate promises the things that read it"
+kg:
+  id: teajia:curate-contract
+  type: document
+  status: active
+  audience: private
+---
+
 # Curate consumer contract
 
 Curate, inventory, agents and editorial consumers share identities and domain operations. This describes existing behavior; release and integration evidence belongs in [Launch validation](LAUNCH_VALIDATION.md#curate-release-and-integration-evidence-2026-10-09). Field and workflow details remain in [Curate workspace](CURATE_WORKSPACE.md).

@@ -1,3 +1,14 @@
+---
+title: "How a new tea gets its Tea Wisdom entry"
+kg:
+  id: teajia:wisdom-steps
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:tea-ladders", "teajia:wisdom-base", "teajia:wisdom-style", "teajia:tea-writing-style"]
+---
+
 # Tea Wisdom for agents: from a new tea to its entry on the shop
 
 > Before you start: read [the handoff](TEA-WISDOM-HANDOFF.md) for what is open right now. This chain is step 7 of [the tea system map](TEA-SYSTEM-MAP.md).

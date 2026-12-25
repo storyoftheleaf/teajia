@@ -1,3 +1,14 @@
+---
+title: "Turning a shipping company message into an update"
+kg:
+  id: teajia:logistics-updates
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:purchases"]
+---
+
 # Logistics updates from company messages
 
 Logistics companies do not need an API. Paste their Chinese or English message into the agent. The agent identifies the purchase or combined shipment, previews a dated update, then saves it through `record_logistics_tracking_update` after confirmation.

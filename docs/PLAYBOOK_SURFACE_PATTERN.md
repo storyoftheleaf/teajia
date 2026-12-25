@@ -1,3 +1,12 @@
+---
+title: "How a calm, guided page is laid out"
+kg:
+  id: teajia:guided-page-pattern
+  type: document
+  status: active
+  audience: private
+---
+
 # Playbook Surface Pattern
 
 This captures the visual and UX direction established by `/store-launch-playbook`. Use it when a Teajia surface should feel calm, guided, concrete, and easy for a smart nontechnical person to move through.

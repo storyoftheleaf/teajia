@@ -1,3 +1,14 @@
+---
+title: "The shared parts every screen is built from"
+kg:
+  id: teajia:components
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:design-system", "teajia:color-rules"]
+---
+
 # The shared parts: look here before building anything
 Teajia is one connected system. Every screen is built from the same shared
 parts, so when Adrian tunes one of them (the photo editor, the shop's tea

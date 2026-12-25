@@ -1,3 +1,14 @@
+---
+title: "How the network of tea houses is built"
+kg:
+  id: teajia:architecture
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:pillar"]
+---
+
 # Teajia Architecture
 
 > Last reviewed: 2026-07-12 for documentation routing. Technical content originated 2026-04-27 and must be verified against current code before implementation. For the current product and selected repairs, see [the Pillar](PILLAR.md) and [Direction](CONSOLIDATED_DIRECTION.md).
