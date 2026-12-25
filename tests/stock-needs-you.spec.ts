@@ -74,3 +74,56 @@ test('a tea with no cost is one word away, and Back returns', async ({ page, isM
   await page.goBack();
   await expect(button(page, 'Taste Peony')).toBeVisible();
 });
+
+// The last group, "To do" (his picture to-do-today-and-after.png): what an
+// agent found, a list not finished, a tea another shop shared, a reminder.
+async function openTodo(page: Page) {
+  const calls: string[] = [];
+  let finds = [{ batch_id: 'b1', found_by: 'Hermes', url: null, vendor: 'Hazel Wen', contact: null, note: null, found_at: '2026-12-20', teas: [
+    { id: 't1', name: 'Snow Bud', category: 'tea', type: 'White', year: 2024, price: null, note: null },
+  ] }];
+  let shares = ['Mountain Orchid', 'Winter Sprout'].map((name, index) => ({ id: `s${index + 1}`, tea_key: name, shared_metadata: { name, type: 'Oolong' }, source_account_name: 'North Tea Room' }));
+  const list = {
+    batch: { id: 'l1', title: 'Spring list', review_state: 'pending', journey_id: null, visit_id: null },
+    sources: [{ id: 'source-l1', batch_id: 'l1', kind: 'paste', pasted_text: 'Spring list', r2_object_key: null, metadata: {} }], items: [],
+  };
+  const todos = [{ id: 'd1', text: 'Ask for more', done: 0, compass_entry_id: null, created_at: '2026-12-20T00:00:00Z' }];
+  await openNeeds(page);
+  await page.route('**/api/curate/suggestions', route => route.fulfill({ json: { waiting: finds } }));
+  await page.route('**/api/curate/suggestions/pick', route => { calls.push('pick'); finds = []; return route.fulfill({ json: { ok: true } }); });
+  await page.route('**/api/compass/incoming', route => route.fulfill({ json: { shares } }));
+  await page.route('**/api/compass/shares/*/*', route => {
+    const [, id, verb] = route.request().url().match(/shares\/(\w+)\/(\w+)/)!;
+    calls.push(`${verb} ${id}`);
+    shares = shares.filter(share => share.id !== id);
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.route('**/api/curate/imports?state=incomplete', route => route.fulfill({ json: { imports: [list] } }));
+  await page.route('**/api/curate/imports/l1', route => route.fulfill({ json: list }));
+  await page.route('**/api/curate/todos*', route => route.fulfill({ json: { todos } }));
+  await page.reload();
+  await expect(button(page, 'Pick from Snow Bud')).toBeVisible({ timeout: 20_000 });
+  return calls;
+}
+
+test('To do holds the find, the list, the shared teas and the reminder, each with its button', async ({ page }) => {
+  const calls = await openTodo(page);
+  for (const name of ['Pick from Snow Bud', 'Continue Spring list', 'Take Mountain Orchid', 'Not now, Winter Sprout', 'Done: Ask for more', '+ A to-do']) await expect(button(page, name)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await button(page, 'Take Mountain Orchid').click();
+  await expect(button(page, 'Take Mountain Orchid')).toHaveCount(0);
+  await button(page, 'Not now, Winter Sprout').click();
+  await expect(button(page, 'Not now, Winter Sprout')).toHaveCount(0);
+  expect(calls).toEqual(['accept s1', 'decline s2']);
+});
+
+test('a find opens to pick from, Back closes it, and a list continues over the page', async ({ page }) => {
+  await openTodo(page);
+  await button(page, 'Pick from Snow Bud').click();
+  await expect(page.getByTestId('agent-finds-sheet')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('agent-finds-sheet')).toHaveCount(0);
+  await button(page, 'Continue Spring list').click();
+  await button(page, 'Close Import').click();
+  await expect(button(page, 'Continue Spring list')).toBeVisible();
+});

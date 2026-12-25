@@ -1,14 +1,15 @@
 import '../../styles/manage-rooms.css';
 import { Children, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
 import { DRIVE_KEY } from './DriveLine';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaCard, TeaCardMeta, TeaCardTitle } from '../tea/TeaCard';
 import { Button } from '../shared/Button';
 import { LoadFailed } from '../shared/LoadFailed';
-import { AGENT_KEYS, AgentFindsSheet, errorText } from './AgentInbox';
+import { AgentFindsSheet } from './AgentInbox';
+import { useTodoList } from './useTodoList';
 import { listName } from './curateV2Model';
 import { OTHER_GROUP_TITLES, type OtherGroupId } from '../../../shared/needsYou/kinds';
 import { useCurateRedesign } from './curateRedesign';
@@ -137,50 +138,16 @@ export function WaitingFinds({ groups }: { groups: readonly CurateSuggestionGrou
   );
 }
 
-/** Open to-dos, yours and your agent's. Done keeps the row where it is with
- *  Undo, so a mistaken tap is one more tap away from right. */
+/** Open to-dos, yours and your agent's (`useTodoList`). */
 export function WaitingTodos({ todos, onOpenTea, faces }: { todos: readonly CurateTodo[]; onOpenTea?: (entryId: string) => void; faces?: WaitingFaces }) {
-  const queryClient = useQueryClient();
-  const [ticked, setTicked] = useState<Map<string, CurateTodo>>(new Map());
-  const [text, setText] = useState('');
-  const [adding, setAdding] = useState(false);
-  const refresh = () => queryClient.invalidateQueries({ queryKey: AGENT_KEYS.todos });
-  const done = useMutation({
-    mutationFn: (todo: CurateTodo) => api.compass.todoDone(todo.id),
-    onMutate: (todo) => setTicked(prev => new Map(prev).set(todo.id, todo)),
-    onError: (_e, todo) => setTicked(prev => { const next = new Map(prev); next.delete(todo.id); return next; }),
-    onSettled: refresh,
-  });
-  const undo = useMutation({
-    mutationFn: (todo: CurateTodo) => api.compass.todoUndo(todo.id),
-    onSuccess: (_r, todo) => setTicked(prev => { const next = new Map(prev); next.delete(todo.id); return next; }),
-    onSettled: refresh,
-  });
-  const add = useMutation({
-    mutationFn: (value: string) => api.compass.addTodo({ text: value }),
-    onSuccess: () => { setText(''); setAdding(false); void refresh(); },
-  });
-  const rows = [...todos.filter(todo => !ticked.has(todo.id)), ...ticked.values()]
-    .sort((a, b) => a.created_at.localeCompare(b.created_at));
-  const failure = done.error ?? undo.error ?? add.error;
-
-  const addLine = adding ? (
-    <form className="flex flex-wrap items-center gap-2 py-2" onSubmit={(event) => { event.preventDefault(); const value = text.trim(); if (value) add.mutate(value); }}>
-      <input autoFocus value={text} onChange={(event) => setText(event.target.value)} onBlur={() => { if (!text.trim()) setAdding(false); }}
-        placeholder="Ask Wang about the 2018…" aria-label="Add a to-do" enterKeyHint="done"
-        className="min-h-tap min-w-0 flex-1 border-0 border-b border-tea-border bg-transparent text-ui-14 text-tea-text outline-none focus:border-tea-gold placeholder:text-tea-text-dim" />
-      <Button variant="secondary" size="sm" type="submit" className="tap-target" disabled={add.isPending}>Add</Button>
-    </form>
-  ) : (
-    <button type="button" onClick={() => setAdding(true)} className="tap-target min-h-tap text-left text-ui-13 text-tea-text-sec" data-testid="library-waiting-add-todo">+ A to-do</button>
-  );
+  const { rows, isDone: ticked, done, undo, undoing, addLine } = useTodoList(todos);
 
   // With nothing to do, only the way to add one shows, without a heading.
-  if (rows.length === 0) return <div className="px-1">{addLine}{failure ? <p className="text-ui-12 text-tea-error">{errorText(failure)}</p> : null}</div>;
+  if (rows.length === 0) return <div className="px-1">{addLine}</div>;
   return (
     <WaitingSection id="todo">
       <WaitingRows>{rows.map(todo => {
-        const isDone = ticked.has(todo.id);
+        const isDone = ticked(todo);
         const subject = listName(todo.tea_name ?? '') || todo.vendor_name || '';
         const title = subject || todo.text;
         const tea = todo.compass_entry_id ? faces?.tea?.(todo.compass_entry_id) : undefined;
@@ -195,12 +162,11 @@ export function WaitingTodos({ todos, onOpenTea, faces }: { todos: readonly Cura
             </TeaCardTitle></>}
             meta={(subject || todo.from_agent) ? <TeaCardMeta primary={subject ? todo.text : `from ${todo.from_agent}`} /> : undefined}
             actions={isDone
-              ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => undo.mutate(todo)} disabled={undo.isPending}>Undo</Button>
-              : <Button variant="secondary" size="sm" type="button" className="tap-target" aria-label={`Done: ${todo.text}`} onClick={() => done.mutate(todo)}>Done</Button>} />
+              ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => undo(todo)} disabled={undoing}>Undo</Button>
+              : <Button variant="secondary" size="sm" type="button" className="tap-target" aria-label={`Done: ${todo.text}`} onClick={() => done(todo)}>Done</Button>} />
         );
       })}</WaitingRows>
       {addLine}
-      {failure ? <p className="text-ui-12 text-tea-error">{errorText(failure)}</p> : null}
     </WaitingSection>
   );
 }

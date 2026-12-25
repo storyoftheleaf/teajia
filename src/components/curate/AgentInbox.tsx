@@ -24,8 +24,8 @@ const hostOf = (url: string | null) => {
 export const errorText = (e: unknown) => plainFailure(e, 'That');
 
 /** What agents left: their finds, the to-dos, the orders on the way. One read each. */
-export function useAgentLists() {
-  const signedIn = hasToken();
+export function useAgentLists(on = true) {
+  const signedIn = on && hasToken();
   const suggestions = useQuery({ queryKey: AGENT_KEYS.suggestions, queryFn: () => api.compass.agentSuggestions(), enabled: signedIn, staleTime: 30_000 });
   const todos = useQuery({ queryKey: AGENT_KEYS.todos, queryFn: () => api.compass.todos(), enabled: signedIn, staleTime: 30_000 });
   const arriving = useQuery({ queryKey: AGENT_KEYS.arriving, queryFn: () => api.compass.pendingReceipts(), enabled: signedIn, staleTime: 30_000 });

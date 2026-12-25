@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrivalReview, useArrivalStep } from '../../../../components/curate/ArrivalReview';
 import { NEW_CURATE } from '../../../../components/curate/curateRedesign';
@@ -14,11 +14,15 @@ import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import { useLibraryPurchases } from '../../../../lib/libraryPurchaseState';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import type { Product } from '../../../types';
-import { NEEDS_GROUPS, needsTitle, needsYouRows, type NeedsProduct } from '../needsYouRows';
+import { cardAsProduct, NEEDS_GROUPS, needsTitle, needsYouRows, type NeedsProduct } from '../needsYouRows';
 import { refreshOnTheWay } from '../onTheWayActions';
 import { refreshSamples } from '../sampleHoldings';
 import { splitItemCode } from '../sampleRows';
 import type { InventoryProductGroup } from '../types';
+import { useNeedsTodoCount } from './useNeedsTodoCount';
+
+// Reading a list is a large part of Curate, so it loads with the group.
+const StockNeedsTodo = lazy(() => import('./StockNeedsTodo'));
 
 // "Needs you", a word over All teas (Adrian, 2026-12-25). Stock's own table,
 // under what each tea waits for, with its one action in the row. The rule is
@@ -80,6 +84,8 @@ export interface StockNeedsYou {
   empty: ReactNode;
   /** `folded` and `onFold` are Stock's own folds, kept in the address. */
   phoneList: (products: readonly Product[], folded: ReadonlySet<string>, onFold: (key: string) => void) => ReactNode;
+  /** The last group, what is not a tea on a shelf: finds, unfinished lists, shared teas and reminders. Not while a search or one supplier narrows the list. */
+  todo: (folded: ReadonlySet<string>, onFold: (key: string) => void, columns?: { keys: readonly string[]; group: ReactNode }) => ReactNode;
   /** The arrival, the tasting and the reason, each over the list. */
   over: ReactNode;
 }
@@ -156,12 +162,18 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
       .then(() => setReasonFor(null)).catch(error => setReasonFailed(plainFailure(error, 'Add a reason')));
   };
 
-  const empty = !on || rows.length ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : 'Nothing needs you.';
+  // Reminders are not of one side, so they stand with the teas.
+  const todoCount = useNeedsTodoCount(allowed && !wares, accountId);
+  const openEntry = (id: string) => {
+    const entry = entries.find(found => found.id === id);
+    if (entry) onOpenTea(rows.find(row => row.needsEntryId === id) ?? cardAsProduct(entry));
+  };
+  const empty = !on || rows.length || todoCount ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : 'Nothing needs you.';
   return {
-    on, empty, count: purchases.isLoading ? null : count, products: rows, group, cell,
+    on, empty, count: purchases.isLoading ? null : count + todoCount, products: rows, group, cell,
     phoneList: (list, folded, onFold) => {
       const groups = group(list);
-      if (!groups.length) return <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
+      if (!groups.length) return todoCount && !list.length && !rows.length ? null : <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
       return <div data-testid="needs-phone-list">{groups.map(({ key, label, items }) => <section key={key} aria-label={label}>
         <div className="px-2"><SupplierLine plain name={label} meta={items.length} expanded={!folded.has(key)}
           onToggle={() => onFold(key)} /></div>
@@ -174,6 +186,9 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
         </li>)}</ul>}
       </section>)}</div>;
     },
+    todo: (folded, onFold, columns) => on && !wares ? <Suspense fallback={null}>
+      <StockNeedsTodo folded={folded.has('needs-todo')} onFold={() => onFold('needs-todo')} onOpenTea={openEntry} columns={columns} />
+    </Suspense> : null,
     over: on ? <>
       <ArrivalReview accepts="tea" />
       {tasting && <EntryTasting key={tasting.id} entry={tasting} onClose={() => { openTaste(null); refreshSamples(client); }} closeRequest={taste.closeRequest} pairLook={NEW_CURATE.pairLook}

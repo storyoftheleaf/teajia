@@ -2369,7 +2369,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {/* On a phone this data-heavy table goes edge-to-edge: no side gutter, no
             card border, no rounding (those only chrome a narrow column on a small
             screen and steal width). Desktop keeps the bordered card. */}
-        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup) : phoneList ? (<>
+        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? <>{needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup)}{!searchQuery?.trim() && needs.todo(collapsedGroups, toggleCollapsedGroup)}</> : phoneList ? (<>
           <PhoneStockList
             emptyText={filterType === 'Samples' ? null : undefined}
             // Samples are drawn below as sample rows, bought ones included.
@@ -2588,6 +2588,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 );
               })}
               {filterType === 'Samples' && rejectedToggle}
+              {!phoneList && !searchQuery?.trim() && !rooms.active && needs.todo(collapsedGroups, toggleCollapsedGroup, { keys: (splitView ? renderSplitCols : renderCols).map(col => col.key), group: splitView ? renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />) : renderCols.map(renderColEl) })}
             </div>
           ) : (
             /* --- FLAT TABLE (with virtualization) --- */
@@ -2705,7 +2706,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               instead of being trapped underneath it. Resets to 0 on desktop. */}
           </div>
 
-          {processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && (
+          {processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && !(needs.on && needs.count && !searchQuery?.trim()) && (
             <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
               <Leaf size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
               <div className="font-display text-ui-17 text-tea-text">{way.empty ?? needs.empty ?? 'Nothing here yet'}</div>
