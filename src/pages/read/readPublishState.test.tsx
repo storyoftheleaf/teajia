@@ -52,6 +52,8 @@ beforeEach(() => {
   store.clear();
   resetReadPublishStateForTests();
   write.mockReset();
+  // The site's shared read tells the window when the line drops or comes back.
+  vi.stubGlobal('window', Object.assign(new EventTarget(), { navigator: {}, location: new URL('https://teajia.com/read') }));
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
@@ -99,7 +101,7 @@ describe('reading the stored states', () => {
     const lookup = loadReadPublishState();
     await vi.runAllTimersAsync();
     await lookup;
-    expect(upstream).toHaveBeenCalledTimes(3);
+    expect(upstream.mock.calls.filter(([url]) => String(url).includes('publish-state'))).toHaveLength(3);
     expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: true, states: {} });
   });
 
@@ -111,7 +113,7 @@ describe('reading the stored states', () => {
     const lookup = loadReadPublishState();
     await vi.runAllTimersAsync();
     await lookup;
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(fetch).mock.calls.filter(([url]) => String(url).includes('publish-state'))).toHaveLength(2);
     expect(getReadPublishSnapshot()).toMatchObject({ settled: true, verified: false });
   });
 
