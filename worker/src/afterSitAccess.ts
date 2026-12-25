@@ -7,8 +7,8 @@ import {
 import { afterSitCredentialFormat, createAfterSitCredential, hashAfterSitCredential } from './afterSitCredential';
 import { getKeptSetup, namedSetupTeas, saveKeptSetup } from './privateKeptSetups';
 import { eraseKeptSetup } from './privateKeptSetupPhotos';
-import { findPartyLink, findPartyRecap, issuePartyLink, revokePartyLinks, servePartyGuestBook } from './afterSitPartyLinks';
-import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
+import { eventJoins, findPartyLink, findPartyRecap, guestSeat, issuePartyLink, revokePartyLinks, servePartyGuestBook } from './afterSitPartyLinks';
+import { attendeeIdentitySql } from './seatRequest';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
 import { shownReadingFor } from './eventDomain';
@@ -18,6 +18,7 @@ import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
 import { journalTeasOf } from './sessionTasting';
 import { broughtTeasFor } from './gatheringPourers';
 import { sitDoors } from './sitDoors';
+import { toHex } from './secretText';
 
 type AfterSitEnv = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; FIRST_TABLE_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 type LinkInput = GuestBookPhotoInput & { credential?: unknown; note?: unknown; photo?: unknown; teaId?: unknown; publicRecap?: unknown };
@@ -40,7 +41,7 @@ type RecapTea = { id: string; name: string; path?: string | null; kept?: boolean
 /** A short random reference for a session's thank-you links. Never a guest's secret. */
 function newThanksRef() {
   const bytes = crypto.getRandomValues(new Uint8Array(9));
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return toHex(bytes);
 }
 
 export async function thanksRefFor(db: D1Database, eventId: string, accountId: string) {
@@ -52,13 +53,6 @@ export async function thanksRefFor(db: D1Database, eventId: string, accountId: s
 }
 
 const LINK_LIFETIME_SECONDS = 14 * 24 * 60 * 60;
-const guestSeat = `
-  a.status = 'confirmed' AND a.attended = 1
-  AND ${approvedSeatSourceSql('e', 'a')}
-  AND e.lifecycle_status IN ('completed', 'archived') AND shop.status = 'active'`;
-const eventJoins = `
-  JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
-  JOIN accounts shop ON shop.id = a.account_id`;
 
 export function privateResponse(response: Response) {
   response.headers.set('Cache-Control', 'private, no-store');

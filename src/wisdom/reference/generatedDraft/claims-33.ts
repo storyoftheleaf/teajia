@@ -5,929 +5,572 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "tea-heads:common-impressions",
-    "pageId": "tea-heads",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
+    "claimId": "red:history",
+    "pageId": "red",
+    "sectionKey": "history",
+    "label": "How red tea spread",
+    "axis": "process",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
+      "type": "Red"
     },
     "terms": [],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
+    "rev": 2,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "By the trade’s own telling, red tea began in the Wuyi mountains of northern Fujian, around Tongmu, in the seventeenth century, though no record says exactly how or when it was first made. Dutch traders and then the British East India Company carried it to Europe under the names Bohea and Souchong. In the nineteenth century the craft spread to other Chinese provinces, among them Anhui, where Keemun began late in the Qing dynasty, and the British carried it to India, where Assam grew on its own native tea bush and Darjeeling mostly on plants from China. Taiwan’s red tea dates from the Japanese period, at Yuchi near Sun Moon Lake, and Yunnan’s Dian Hong from the late 1930s.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "By the trade’s own telling, red tea began in the Wuyi mountains of northern Fujian, around Tongmu, in the seventeenth century, though no record says exactly how or when it was first made. Dutch traders and then the British East India Company carried it to Europe under the names Bohea and Souchong. In the nineteenth century the craft spread to other Chinese provinces, among them Anhui, where Keemun began late in the Qing dynasty, and the British, having taken Chinese plants and tea makers to India, planted red tea in Assam and later Darjeeling. Taiwan’s red tea dates from the Japanese period, at Yuchi near Sun Moon Lake, and Yunnan’s Dian Hong from the late 1930s.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "By the trade’s own telling, red tea began in the Wuyi mountains of northern Fujian, around Tongmu, in the seventeenth century, though no record says exactly how or when it was first made. Dutch traders and then the British East India Company carried it to Europe under the names Bohea and Souchong. In the nineteenth century the craft spread to other Chinese provinces, among them Anhui, where Keemun began late in the Qing dynasty, and the British carried it to India, where Assam grew on its own native tea bush and Darjeeling mostly on plants from China. Taiwan’s red tea dates from the Japanese period, at Yuchi near Sun Moon Lake, and Yunnan’s Dian Hong from the late 1930s.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tea-heads:definition",
-    "pageId": "tea-heads",
-    "sectionKey": "definition",
-    "label": "What tea heads are",
-    "axis": "type",
+    "claimId": "red:making",
+    "pageId": "red",
+    "sectionKey": "making",
+    "label": "How red tea is made",
+    "axis": "process",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
+      "type": "Red"
     },
     "terms": [
       {
-        "original": "老茶头",
-        "pinyin": "lǎo chátóu",
-        "gloss": "old tea heads"
+        "original": "萎凋",
+        "pinyin": "wěi diāo",
+        "gloss": "withering"
       },
       {
-        "original": "茶头",
-        "pinyin": "chátóu",
-        "gloss": "tea heads"
-      },
-      {
-        "original": "自然沱",
-        "pinyin": "zìrán tuó",
-        "gloss": "natural tuo, a trade name"
+        "original": "揉捻",
+        "pinyin": "róu niǎn",
+        "gloss": "rolling"
       }
     ],
     "rev": 1,
-    "scope": "tea-heads",
-    "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tea-heads:formation",
-    "pageId": "tea-heads",
-    "sectionKey": "formation",
-    "label": "How they form",
+    "claimId": "red:old-method",
+    "pageId": "red",
+    "sectionKey": "old-method",
+    "label": "What old-method means on a red tea",
     "axis": "process",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou",
+      "type": "Red",
       "process_in_name": [
-        "heads",
-        "head"
+        "method",
+        "gufa"
       ]
     },
     "terms": [
       {
-        "original": "果胶",
-        "pinyin": "guǒjiāo",
-        "gloss": "pectin"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea-heads",
-        "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tea-heads:old",
-    "pageId": "tea-heads",
-    "sectionKey": "old",
-    "label": "Why \"old\"",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆味",
-        "pinyin": "duī wèi",
-        "gloss": "pile taste"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tea-heads",
-        "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:common-impressions",
-    "pageId": "tender-bud",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
-    "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
-        "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim in the sentence appears in the research note's commonly agreed list. Item 6 says bud-rich ripe lots show golden down and are described as sweet and smooth, item 5 covers down as a visible mark of bud material, and all five sellers read describe the cup as sweet, smooth and soft. The sentence also keeps the grade apart from the type: it says these things of bud-heavy ripe pu'er only, not of tender bud in general.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:definition",
-    "pageId": "tender-bud",
-    "sectionKey": "definition",
-    "label": "What tender bud means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
-    "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
-        "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (what means, the ladder from single bud to one bud two leaves to coarser bulk picking, fewer leaves meaning a more tender pick and usually a higher grade) is backed by points 1 and 2 of the research note's commonly agreed list. It keeps the trade terms, uses no em dashes and no hype, and says nothing about place, maker or type.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:on-pu-er",
-    "pageId": "tender-bud",
-    "sectionKey": "on-pu-er",
-    "label": "What it means on pu'er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
-    "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
-        "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: bud-rich ripe leaf is sorted out as the finest grades and sold as Gong Ting, golden bud and golden down (point 6), the golden tips (points 5 and 6), these being market names rather than picking standards, and sellers drawing the lines differently (point 7). It keeps grade apart from type and maker and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:what-it-tells-you",
-    "pageId": "tender-bud",
-    "sectionKey": "what-it-tells-you",
-    "label": "What the word does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-    "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-        "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by point 8 of the research note: the word tells you how tender the leaf was, not where it grew, how old it is or how well it was made, and grade is not quality. The line that well made tea from older leaf can beat a careless bud tea is general trade knowledge, not an invented specific. The section has no em dashes, no superlatives and no tasting notes, and it says only what is true of the grade, not of any place or maker.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:why-bud-is-valued",
-    "pageId": "tender-bud",
-    "sectionKey": "why-bud-is-valued",
-    "label": "Why the trade values bud",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-    "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-        "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's commonly agreed list: the amino acid and astringency link and the sweeter, smoother cup (point 4), the white or golden down that shows in the dry leaf but does not make the cup sweet (point 5), and bud-heavy leaf being scarcer and dearer (point 3). It is written about tea in general with no type, place or maker mixed in, gives the reader the reason people care, and follows the house voice with no hype and no em-dashes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:definition",
-    "pageId": "three-cranes",
-    "sectionKey": "definition",
-    "label": "A factory's mark, not a style or a place",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "sānhè",
-        "gloss": "three cranes; the Wuzhou Tea Factory trademark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-    "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-        "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:reading-the-label",
-    "pageId": "three-cranes",
-    "sectionKey": "reading-the-label",
-    "label": "What the mark tells a buyer, and what it does not",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:clone-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "clone-why",
-    "label": "Why every bush is a cutting",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genome structure and clonal propagation",
-    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-    "sourceIds": [
-      "zhang-tieguanyin-genome-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genome structure and clonal propagation",
-        "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the 2021 genome paper",
-        "evidenceIds": [
-          "EVIDENCE-8DA9497B5D876813D2D37924",
-          "EVIDENCE-DEE4FB03FACF4DE0895D1664",
-          "EVIDENCE-C2D4F2EFEAF05E1B35EC2FDB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:definition",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "definition",
-    "label": "The bush behind the name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "iron Guanyin, the bodhisattva of mercy"
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
       },
       {
-        "original": "红心歪尾桃",
-        "pinyin": "hong xin wai wei tao",
-        "gloss": "red heart, crooked tail peach, a growers' nickname"
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
       }
     ],
     "rev": 1,
-    "scope": "The cultivar, its home and its habit",
-    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
+    "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
+    "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The cultivar, its home and its habit",
-        "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: BMC Genomics 2019 gives habit and home; nickname quoted from encyclopedia; both opened",
-        "evidenceIds": [
-          "EVIDENCE-76EFFC1A9036BA0F8E608B01",
-          "EVIDENCE-B26EF303CBCCAAC8A53E388C"
-        ]
+        "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
+        "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: It says gu fa is a seller’s word with no agreed steps, used on pu’er and red, and that on Yunnan red it usually points to sun drying, all in the agreed list (points 1 to 4), and it promises nothing about a lot.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:lookalikes",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "lookalikes",
-    "label": "Its stand-ins",
+    "claimId": "red:old-method-line",
+    "pageId": "red",
+    "sectionKey": "old-method-line",
+    "label": "Old-method in one line",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+    "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+        "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A seller's word with no agreed steps that on Yunnan red usually points to sun drying is agreed points 1 and 3, in one whole sentence of 23 words kept to the Yunnan sense.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:old-method-why",
+    "pageId": "red",
+    "sectionKey": "old-method-why",
+    "label": "What sun drying changes",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, old method usually means this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, old method usually means this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
+    "previousRevisions": [],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:whole-and-broken",
+    "pageId": "red",
+    "sectionKey": "whole-and-broken",
+    "label": "Whole leaf and broken leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [
+      {
+        "original": "工夫红茶",
+        "pinyin": "gōng fu hóng chá",
+        "gloss": "gongfu red tea"
+      },
+      {
+        "original": "红碎茶",
+        "pinyin": "hóng suì chá",
+        "gloss": "broken red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:wild",
+    "pageId": "red",
+    "sectionKey": "wild",
+    "label": "What wild means on a tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "wild"
+      ]
+    },
+    "terms": [
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      },
+      {
+        "original": "荒野",
+        "pinyin": "huāngyě",
+        "gloss": "wild-grown; a planted garden left untended"
+      }
+    ],
+    "rev": 1,
+    "scope": "Red tea with wild in its name",
+    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea with wild in its name",
+        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "withdrawn": {
+      "at": "2026-12-03",
+      "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
+    },
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:aroma-why",
+    "pageId": "rou-gui",
+    "sectionKey": "aroma-why",
+    "label": "Where the cinnamon comes from",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "cultivar": "rou-gui"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Substitution among Anxi cultivars",
-    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+    "scope": "Aroma chemistry of the cultivar",
+    "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
     "sourceIds": [
-      "hu-oolong-spectra-2022"
+      "deng-rougui-2026",
+      "wu-rougui-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Substitution among Anxi cultivars",
-        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+        "scope": "Aroma chemistry of the cultivar",
+        "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both abstracts opened; numbers match",
         "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-41B8E32BD223D28BAF56396B"
+          "EVIDENCE-7BB54942EC3278C56464016D",
+          "EVIDENCE-29ECB88649BE0D1520DA3E01"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:notice",
-    "pageId": "tie-guan-yin",
+    "claimId": "rou-gui:definition",
+    "pageId": "rou-gui",
+    "sectionKey": "definition",
+    "label": "A Wuyi bush named for a spice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and place among Wuyi teas",
+    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+    "sourceIds": [
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and place among Wuyi teas",
+        "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: the two most representative cultivars",
+        "evidenceIds": [
+          "EVIDENCE-82097825E3DD31C77BBC2C69"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:history",
+    "pageId": "rou-gui",
+    "sectionKey": "history",
+    "label": "From one rock to the whole mountain",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "慧苑",
+        "pinyin": "Huìyuàn",
+        "gloss": "Huiyuan, a rock and temple site"
+      },
+      {
+        "original": "马枕峰",
+        "pinyin": "Mǎzhěn Fēng",
+        "gloss": "Mazhen Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin and spread",
+    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+    "sourceIds": [
+      "global-tea-hut-2013-09-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin and spread",
+        "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Qing date opened at Global Tea Hut; rocks and 1960s spread agreed by four Chinese places; poem and 1985 registration cut as unproven",
+        "evidenceIds": [
+          "EVIDENCE-50AA611BB19D275452155775"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:lookalikes",
+    "pageId": "rou-gui",
+    "sectionKey": "lookalikes",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂香",
+        "pinyin": "ròu guì xiāng",
+        "gloss": "cinnamon fragrance, a Dancong"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Confusable names",
+        "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Rou Gui Xiang in the Dancong sample list; fruit and wood scores opened",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-C0CBBEAE56794A9D1F52C260",
+          "EVIDENCE-ABBC85F4BF090C0AF1A06ED8",
+          "EVIDENCE-B4645811B94FC3F49AF0BAA7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:notice",
+    "pageId": "rou-gui",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits of the cultivar and its tea",
-    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly noticed traits of the cultivar and its tea",
-        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
-        "evidenceIds": [
-          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:origin",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "origin",
-    "label": "Two first bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "魏说",
-        "pinyin": "Wei shuo",
-        "gloss": "the Wei account"
-      },
-      {
-        "original": "王说",
-        "pinyin": "Wang shuo",
-        "gloss": "the Wang account"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two claimed mother bushes",
-        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends read in the 2018 article; the two original plants are described in the 2019 study",
-        "evidenceIds": [
-          "EVIDENCE-68C24A0341B44B34BEFC643B",
-          "EVIDENCE-1F3D8228976EFB41837F95E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:parentage-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "parentage-why",
-    "label": "Known children, unknown parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "cultivar": "rou-gui"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Recorded and DNA supported offspring",
-    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
     "sourceIds": [
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022"
+      "xu-rougui-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Recorded and DNA supported offspring",
-        "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+        "scope": "General impressions across teas of the cultivar",
+        "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: DNA study and breeding statement both opened; matches and cross checked",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed by five of six places and by an opened study",
         "evidenceIds": [
-          "EVIDENCE-FF9CB77A47677C476DDC2181",
-          "EVIDENCE-4B235B22F0C034261BA6FB96",
-          "EVIDENCE-78A0B56C72955FA71FFFA8EE"
+          "EVIDENCE-1716670BC32CEFD80C521A89"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-guan-yin:plant",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "plant",
-    "label": "Leaf and shoot",
+    "claimId": "rou-gui:parentage",
+    "pageId": "rou-gui",
+    "sectionKey": "parentage",
+    "label": "Parents unknown",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits",
-    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits",
-        "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Pigment comparison opened; thick leaf and cloth rolling read in the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-0E66BA631CBBC9FABF2F3B05",
-          "EVIDENCE-8A8D56CA5333C7E76909EF5B",
-          "EVIDENCE-56658D68AF614790F5279142"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:taiwan",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "taiwan",
-    "label": "The bush and the name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
+      "cultivar": "rou-gui"
     },
     "terms": [
-      {
-        "original": "张迺妙",
-        "pinyin": "Zhang Naimiao",
-        "gloss": "the tea master credited with bringing the bush to Muzha"
-      },
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard stem red heart, a separate cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha arrival and the Taiwanese use of the name",
-    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Muzha arrival and the Taiwanese use of the name",
-        "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Arrival and Shimen use opened in two sources and match the live Muzha page",
-        "evidenceIds": [
-          "EVIDENCE-59E92A0A171289348E2344AC",
-          "EVIDENCE-FF96219E6086EEF71E13E4A1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:aroma",
-    "pageId": "tie-luo-han",
-    "sectionKey": "aroma",
-    "label": "Roast ahead of perfume",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of finished teas",
-        "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: odour grouping and low total aroma checked",
-        "evidenceIds": [
-          "EVIDENCE-999BEF89EC0CF56F3267B7E1",
-          "EVIDENCE-A4E145D2284900EA73632B7A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:definition",
-    "pageId": "tie-luo-han",
-    "sectionKey": "definition",
-    "label": "The Iron Arhat",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
       {
         "original": "大红袍",
         "pinyin": "dà hóng páo",
         "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "四大名丛",
-        "pinyin": "sì dà míng cóng",
-        "gloss": "four great named bushes"
       }
     ],
     "rev": 1,
-    "scope": "The Wuyi cultivar and the oolong made from it",
-    "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+    "scope": "Parentage",
+    "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-tieluohan"
+      "fan-wuyi-cp-2022",
+      "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Wuyi cultivar and the oolong made from it",
-        "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+        "scope": "Parentage",
+        "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; legend called legend once",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two chloroplast studies opened; talk about searching removed",
         "evidenceIds": [
-          "EVIDENCE-4F3B258D76F7724EE1A0DA63",
-          "EVIDENCE-F32880B546C094587F61D1FF"
+          "EVIDENCE-339B12CE22770552E72EF2AC",
+          "EVIDENCE-664F97632841D87F321DCB06"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tie-luo-han:leaf-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "leaf-why",
-    "label": "What the leaf carries",
+    "claimId": "rou-gui:place-why",
+    "pageId": "rou-gui",
+    "sectionKey": "place-why",
+    "label": "The same bush on different ground",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tie-luo-han"
+      "cultivar": "rou-gui"
     },
     "terms": [
       {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
       {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf of the cultivar as measured in one study",
-        "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read: 6.01 against 21.07 mg/g, methylated EGCG 6.48",
-        "evidenceIds": [
-          "EVIDENCE-0861A432ED0A551A8D7424F6",
-          "EVIDENCE-D6F43BCA117BF38B855E1226"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:notice",
-    "pageId": "tie-luo-han",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; medicine-like note dropped",
-        "evidenceIds": [
-          "EVIDENCE-C5C70472F19A463CE08D444A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:origin",
-    "pageId": "tie-luo-han",
-    "sectionKey": "origin",
-    "label": "Where the first bush stood",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "内鬼洞",
-        "pinyin": "Nèiguǐ Dòng",
-        "gloss": "inner ghost cave"
+        "original": "马头岩",
+        "pinyin": "Mǎtóu Yán",
+        "gloss": "Matou Rock, horse head rock"
       },
       {
         "original": "慧苑坑",
@@ -936,22 +579,375 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
+    "scope": "Effect of growing place on the cultivar",
+    "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p45"
+      "xu-rougui-2022",
+      "zhang-wuyi-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Traditional origin of the cultivar",
-        "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
+        "scope": "Effect of growing place on the cultivar",
+        "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; valley spelling corrected to Huiyuan; Song date told as lore",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Serious correction: the cinnamon tea came from the peak and the ravine tea was floral and fruity; both studies opened",
         "evidenceIds": [
-          "EVIDENCE-92C622F44E29C89D857BA8F1"
+          "EVIDENCE-4084273355AE3BB3279C2DD0",
+          "EVIDENCE-9363C8012942229F486468F4",
+          "EVIDENCE-343BD7C56DB183EA38EA1990"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:plant",
+    "pageId": "rou-gui",
+    "sectionKey": "plant",
+    "label": "A late shrub",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit and season",
+    "text": "Rou Gui is a shrub with medium-sized leaves that buds late, so its spring picking comes after that of the early bushes. Shui Xian, its usual neighbour, is late too but grows as a small tree with large leaves. Rou Gui is planted widely because its character is distinct and stable.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growth habit and season",
+        "text": "Rou Gui is a shrub with medium-sized leaves that buds late, so its spring picking comes after that of the early bushes. Shui Xian, its usual neighbour, is late too but grows as a small tree with large leaves. Rou Gui is planted widely because its character is distinct and stable.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed by four places; reason for planting quoted from an opened study; interpretation cut",
+        "evidenceIds": [
+          "EVIDENCE-D52E42222DCFBDDC19C487BE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:definition",
+    "pageId": "ruicaokui",
+    "sectionKey": "definition",
+    "label": "What Ruicaokui is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瑞草魁",
+        "pinyin": "rui cao kui",
+        "gloss": "chief of auspicious plants"
+      },
+      {
+        "original": "鸦山",
+        "pinyin": "Ya shan",
+        "gloss": "Crow Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea and its county",
+    "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
+    "sourceIds": [
+      "wiki-langxi-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named tea and its county",
+        "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County cited; mountain, look and name in four of five places",
+        "evidenceIds": [
+          "EVIDENCE-BBE79A71CBB6E2E5424E0004"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:making",
+    "pageId": "ruicaokui",
+    "sectionKey": "making",
+    "label": "The tea today",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "地理标志",
+        "pinyin": "dili biaozhi",
+        "gloss": "geographical indication"
+      }
+    ],
+    "rev": 1,
+    "scope": "Present day tea and its protected status",
+    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Present day tea and its protected status",
+        "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on three independent places in the note, none opened by the researcher; plain facts only",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:name-history",
+    "pageId": "ruicaokui",
+    "sectionKey": "name-history",
+    "label": "A name borrowed from a poem",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "横纹茶",
+        "pinyin": "heng wen cha",
+        "gloss": "cross marked tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the name; the link to the poem is unproven",
+    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
+    "sourceIds": [
+      "wiki-langxi-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of the name; the link to the poem is unproven",
+        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
+        "evidenceIds": [
+          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:old-record",
+    "pageId": "ruicaokui",
+    "sectionKey": "old-record",
+    "label": "Ya Mountain in the old books",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅山",
+        "pinyin": "Ya shan",
+        "gloss": "the older writing of the mountain name"
+      },
+      {
+        "original": "建平",
+        "pinyin": "Jianping",
+        "gloss": "old name of Langxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Historical mention of Yashan tea",
+    "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p24"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Historical mention of Yashan tea",
+        "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Passage and note 78 read in the source text; author of the essay added",
+        "evidenceIds": [
+          "EVIDENCE-8A534D1F81CAE68B048F2DDA",
+          "EVIDENCE-81EADB295673592CDE3041FC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:shape-why",
+    "pageId": "ruicaokui",
+    "sectionKey": "shape-why",
+    "label": "What straightening does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A shaping trial on Zhejiang leaf, not this tea",
+    "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+    "sourceIds": [
+      "tang-shaping-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A shaping trial on Zhejiang leaf, not this tea",
+        "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; limits stated",
+        "evidenceIds": [
+          "EVIDENCE-8497F1E81608BA0ADF377F93"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:aging-warehouse",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "aging-warehouse",
+    "label": "A warehouse built for aging",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+    "sourceIds": [
+      "cns-wuzhou-aging-warehouse"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+        "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-AC2A67D3B1B5B15ED4E41970"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:basket-weavers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "basket-weavers",
+    "label": "The basket makers",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baskets used by Wuzhou Tea Factory.",
+    "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+    "sourceIds": [
+      "china-coop-san-he-baskets"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baskets used by Wuzhou Tea Factory.",
+        "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-01935FA9B3ED16A899C96AE0",
+          "EVIDENCE-3C9F563CB37502F0AAAE5274"
         ]
       }
     ],

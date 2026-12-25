@@ -10,7 +10,9 @@
 // Only the person changes their own answers. A host is offered once the person
 // has sat at one of that host's tables.
 
+import { signupShownNameStatement } from './shownName';
 import { EMAIL_CONSENT_WORDING_VERSION, emailConsentTickedFor } from '../../src/lib/emailConsent';
+import { privateJson } from './privateJson';
 
 type EmailConsentEnv = { DB: D1Database };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -18,12 +20,6 @@ type Deps<E> = {
   requireUser: (request: Request, env: E) => Promise<{ userId: string } | { error: Response }>;
 };
 export type EmailConsentSource = 'signup' | 'signup-google' | 'signup-code' | 'account';
-
-function privateJson(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-}
 
 function logStatement(db: D1Database, userId: string, hostUserId: string | null, consent: boolean, source: EmailConsentSource, at: string) {
   return db.prepare(
@@ -154,6 +150,8 @@ export function emailConsentRoutes<E extends EmailConsentEnv>(deps: Deps<E>): [s
     const kept = await env.DB.prepare('UPDATE users SET email_updates_consent = ?, email_updates_consent_at = ? WHERE id = ? AND email_updates_consent_at IS NULL')
       .bind(consent ? 1 : 0, at, user.userId).run();
     if ((kept.meta?.changes ?? 0) > 0) await logStatement(env.DB, user.userId, null, consent, source, at).run();
+    // The box beside it: whether shops see their first name.
+    if (typeof body?.first_name_shown === 'boolean') await signupShownNameStatement(env.DB, user.userId, body.first_name_shown).run();
     return privateJson(await readEmailConsent(env.DB, user.userId));
   };
 

@@ -5,6 +5,8 @@ kind: cultivar
 label: Hong Yu (Ruby, TTES 18)
 native_name: 红玉
 parent: none
+grows_in: yuchi
+leaf: red-dark
 visibility: public
 source_ids:
   - chen-tea-colour-2025
@@ -20,7 +22,7 @@ Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred fo
 
 ## A wild father {#parents}
 
-The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. [cite:wikipedia-ttes-18] Botanists count Taiwan's wild tea as a species of its own, Camellia formosensis. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens. [cite:hu-tea-germplasm-2014]
+The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. [cite:wikipedia-ttes-18] Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens. [cite:hu-tea-germplasm-2014]
 
 ## Half a century to a name {#history}
 

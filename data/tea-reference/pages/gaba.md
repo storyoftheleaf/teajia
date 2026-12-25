@@ -5,6 +5,7 @@ kind: tea_type
 label: GABA oolong
 native_name: 佳葉龍茶
 parent: oolong
+leaf: oolong-rolled
 visibility: public
 source_ids:
 ---

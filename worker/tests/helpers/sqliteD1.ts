@@ -7,9 +7,10 @@ import { seedFromMigrations } from './migratedSqlite';
 class SqliteStatement {
   private values: unknown[] = [];
 
-  constructor(private readonly statement: StatementSync) {}
+  constructor(private readonly statement: StatementSync, private readonly sql: string) {}
 
   bind(...values: unknown[]) {
+    assertD1BindLimits(this.sql, values);
     this.values = values;
     return this;
   }
@@ -78,7 +79,7 @@ export class SqliteD1 {
 
   prepare(sql: string) {
     assertD1CompoundLimit(sql);
-    return new SqliteStatement(this.sqlite.prepare(sql));
+    return new SqliteStatement(this.sqlite.prepare(sql), sql);
   }
 
   batch(statements: SqliteStatement[]) {
@@ -99,6 +100,22 @@ export class SqliteD1 {
 
   close() {
     this.sqlite.close();
+  }
+}
+
+/** D1 binds at most 100 values in one statement and takes a LIKE pattern of at
+ *  most 50 bytes, where stock SQLite allows far more of both. A list with one
+ *  mark per id passes here and fails live once the list grows, so the test
+ *  database refuses it the way D1 does (use `idList` in worker/src/idList.ts). */
+export const D1_MAX_BINDS = 100;
+export const D1_MAX_LIKE_BYTES = 50;
+export function assertD1BindLimits(sql: string, values: unknown[]) {
+  if (values.length > D1_MAX_BINDS) throw new Error(`too many SQL variables (D1 allows ${D1_MAX_BINDS}, this binds ${values.length})`);
+  if (!/\bLIKE\s*(\(|\?)/i.test(sql)) return;
+  for (const value of values) {
+    if (typeof value === 'string' && /^%|%$/.test(value) && new TextEncoder().encode(value).length > D1_MAX_LIKE_BYTES) {
+      throw new Error('LIKE or GLOB pattern too complex (D1 allows 50 bytes)');
+    }
   }
 }
 

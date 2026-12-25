@@ -1,4 +1,5 @@
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
+import { privateJson } from './privateJson';
 
 type Scope = { accountId: string; userId: string };
 type ArchiveScope = { accountId: string | null; userId: string };
@@ -35,17 +36,16 @@ async function updateArchivedSessionReflection(db: D1Database, scope: ArchiveSco
 }
 
 export async function privateSessionReflectionArchive(db: D1Database, request: Request, scope: ArchiveScope, attendeeId?: string) {
-  const headers = { 'Cache-Control': 'private, no-store' };
   if (!attendeeId) {
-    return Response.json({ reflections: await listPrivateSessionReflections(db, scope) }, { headers });
+    return privateJson({ reflections: await listPrivateSessionReflections(db, scope) });
   }
   const body = await request.json().catch(() => null) as { reflection?: unknown } | null;
   if (typeof body?.reflection !== 'string' || body.reflection.length > 12000) {
-    return Response.json({ error: 'Enter a reflection of up to 12,000 characters' }, { status: 400, headers });
+    return privateJson({ error: 'Enter a reflection of up to 12,000 characters' }, 400);
   }
   const updated = await updateArchivedSessionReflection(db, scope, attendeeId, body.reflection);
-  return updated ? Response.json({ success: true }, { headers })
-    : Response.json({ error: 'Private reflection not found' }, { status: 404, headers });
+  return updated ? privateJson({ success: true })
+    : privateJson({ error: 'Private reflection not found' }, 404);
 }
 
 export async function readPrivateSessionReflection(db: D1Database, scope: Scope, token: string) {

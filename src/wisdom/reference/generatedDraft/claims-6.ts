@@ -5,691 +5,443 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "da-hong-pao:definition",
-    "pageId": "da-hong-pao",
+    "claimId": "bullet-tuo:definition",
+    "pageId": "bullet-tuo",
     "sectionKey": "definition",
-    "label": "One name, three meanings",
-    "axis": "plant",
+    "label": "Two small shapes",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "da-hong-pao"
+      "grade": "bullet-tuo"
     },
     "terms": [
       {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
+        "original": "子弹沱",
+        "pinyin": "zi dan tuo",
+        "gloss": "bullet tuo"
       },
       {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped tea"
       },
       {
-        "original": "母树",
-        "pinyin": "mǔ shù",
-        "gloss": "mother tree"
+        "original": "龙珠",
+        "pinyin": "long zhu",
+        "gloss": "dragon pearl"
       }
     ],
     "rev": 1,
-    "scope": "Senses of the name",
-    "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+    "scope": "Meaning of both shape names",
+    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
+      "wikipedia-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Senses of the name",
-        "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+        "scope": "Meaning of both shape names",
+        "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; six bushes and Jiulongke match the live pages",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Weights and range of teas opened; nickname explained plainly",
         "evidenceIds": [
-          "EVIDENCE-38C80112EF7EF2A3C009301C",
-          "EVIDENCE-593FE9647F5948C50C445FE1",
-          "EVIDENCE-F0BD2813971DE29078BEA6F6"
+          "EVIDENCE-F6BEA8556512761C30088B47"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "da-hong-pao:dna-why",
-    "pageId": "da-hong-pao",
-    "sectionKey": "dna-why",
-    "label": "Why DNA has not tidied this up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the name",
-    "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "liu-2022-oolong-chloroplast",
-      "wang-ssr-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the name",
-        "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and quotes matched; muddled last sentence rewritten",
-        "evidenceIds": [
-          "EVIDENCE-2E08F36973D8A0A4C33CE086",
-          "EVIDENCE-339B12CE22770552E72EF2AC",
-          "EVIDENCE-62B2AC37D813CAC1CA2573ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:history",
-    "pageId": "da-hong-pao",
+    "claimId": "bullet-tuo:history",
+    "pageId": "bullet-tuo",
     "sectionKey": "history",
-    "label": "From cliff to gardens",
-    "axis": "plant",
+    "label": "Why tea was made small",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "Propagation and protection",
-    "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-    "sourceIds": [
-      "dahongpao-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Propagation and protection",
-        "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened for 1982, 1988 and 2006; the 1985 Fuan account cut, seen only in search",
-        "evidenceIds": [
-          "EVIDENCE-1272E92B895712B01FB220A6",
-          "EVIDENCE-7358E2BC008DD56E6EA8FE41"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:legend",
-    "pageId": "da-hong-pao",
-    "sectionKey": "legend",
-    "label": "The red robe",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legend and name",
-    "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2015-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legend and name",
-        "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tellings and the bud explanation opened and matched",
-        "evidenceIds": [
-          "EVIDENCE-E541D08D60CD09286D59E6C7",
-          "EVIDENCE-9147BB9E4958E90A2905FD0C",
-          "EVIDENCE-B99176E2880D98FD60B0E238"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:notice",
-    "pageId": "da-hong-pao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions, not one lot",
-    "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General impressions, not one lot",
-        "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid from the Chinese encyclopedia, osmanthus and citrus from Global Tea Hut, both opened",
-        "evidenceIds": [
-          "EVIDENCE-FBE640C08F6AE1B6BF99E2DA",
-          "EVIDENCE-9BF6064ABAB31FEE32E54E00",
-          "EVIDENCE-1031C85395FBF9CEB0D6CD41"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:strains",
-    "pageId": "da-hong-pao",
-    "sectionKey": "strains",
-    "label": "Qi Dan and Bei Dou",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "Qi Dan"
-      },
-      {
-        "original": "北斗",
-        "pinyin": "běi dǒu",
-        "gloss": "the Northern Dipper"
-      }
-    ],
-    "rev": 1,
-    "scope": "Strains sold as Da Hong Pao",
-    "text": "Two strain names matter. Qi Dan is the one usually meant by purebred Da Hong Pao, a plant grown from cuttings of the mother bushes. Bei Dou, the Northern Dipper, is named for a place in the park where a farmer planted cuttings in the 1970s, taken from the same mother bushes by Global Tea Hut's account. Others count it as a variety of its own, and the leaf gives them some support: a 2018 study listed Da Hong Pao and Bei Dou as separate cultivars and measured about three times as much theanine in the first.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Strains sold as Da Hong Pao",
-        "text": "Two strain names matter. Qi Dan is the one usually meant by purebred Da Hong Pao, a plant grown from cuttings of the mother bushes. Bei Dou, the Northern Dipper, is named for a place in the park where a farmer planted cuttings in the 1970s, taken from the same mother bushes by Global Tea Hut's account. Others count it as a variety of its own, and the leaf gives them some support: a 2018 study listed Da Hong Pao and Bei Dou as separate cultivars and measured about three times as much theanine in the first.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2018 study opened; theanine 2.61 against 0.80 mg/g; dispute told once",
-        "evidenceIds": [
-          "EVIDENCE-DD95EF5BEF042D928E44BC47",
-          "EVIDENCE-ED1CD239EC8DBA40E975D613",
-          "EVIDENCE-EF4F56F76EED33B1126ADCC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:on-a-label",
-    "pageId": "da-xue-shan",
-    "sectionKey": "on-a-label",
-    "label": "Da Xue Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Da Xue Shan on a label",
-    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reading Da Xue Shan on a label",
-        "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:where-it-is",
-    "pageId": "da-xue-shan",
-    "sectionKey": "where-it-is",
-    "label": "One name, several mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
+      "grade": "bullet-tuo"
     },
     "terms": [
       {
-        "original": "大雪山",
-        "pinyin": "dàxuěshān",
-        "gloss": "Big Snow Mountain"
+        "original": "马帮",
+        "pinyin": "ma bang",
+        "gloss": "horse caravan"
       }
     ],
     "rev": 1,
-    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-    "sourceIds": [],
+    "scope": "History of the shapes",
+    "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-zh-tuocha"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-        "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "History of the shapes",
+        "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Caravan, retail and old weights opened",
+        "evidenceIds": [
+          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
+          "EVIDENCE-5AAE9A2EDCDB2EFDDAB406F6"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "da-xue-shan:which-one",
-    "pageId": "da-xue-shan",
-    "sectionKey": "which-one",
-    "label": "The one the trade usually means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-        "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-and-old",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-and-old",
-    "label": "Wild tea is not the same as old garden tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-        "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-trees",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-trees",
-    "label": "Wild trees in the forest",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "bullet-tuo:making",
+    "pageId": "bullet-tuo",
+    "sectionKey": "making",
+    "label": "How they are shaped",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
+      "grade": "bullet-tuo"
     },
     "terms": [],
     "rev": 1,
-    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-    "sourceIds": [],
+    "scope": "Steaming, shaping and drying",
+    "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-        "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "Steaming, shaping and drying",
+        "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Steps opened; three places agree",
+        "evidenceIds": [
+          "EVIDENCE-577877E6EDE4C335FD6C2282"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "da-ye-zhong:definition",
-    "pageId": "da-ye-zhong",
+    "claimId": "bullet-tuo:shape-why",
+    "pageId": "bullet-tuo",
+    "sectionKey": "shape-why",
+    "label": "Pressure, surface and time",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Effect of compression and size on ageing",
+    "text": "Two things pull against each other. A small piece has more surface for its weight, and more surface lets tea age faster. Pressure works the other way. Tuo are usually pressed tighter than cakes and so age more slowly, and one long account of storing pu'er calls the pace of hard pressed tuo unbearably slow. Size alone therefore does not tell you how far a little tuo has come. Pressing leaves its own mark too. A 2025 study by Lin and colleagues pressed one white tea in several ways and found that taste and aroma differed with the method.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p49",
+      "lin-compression-2025",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Effect of compression and size on ageing",
+        "text": "Two things pull against each other. A small piece has more surface for its weight, and more surface lets tea age faster. Pressure works the other way. Tuo are usually pressed tighter than cakes and so age more slowly, and one long account of storing pu'er calls the pace of hard pressed tuo unbearably slow. Size alone therefore does not tell you how far a little tuo has come. Pressing leaves its own mark too. A 2025 study by Lin and colleagues pressed one white tea in several ways and found that taste and aroma differed with the method.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Surface and tightness both opened; white tea study opened",
+        "evidenceIds": [
+          "EVIDENCE-3B5A32A052645DDABB53CE3D",
+          "EVIDENCE-4A39D5BC5384A421A931EFED",
+          "EVIDENCE-A7D3B963543C7AA9D4183502",
+          "EVIDENCE-AA0B4A4E9509C2A35C12D28D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:aroma-why",
+    "pageId": "camphor-aroma",
+    "sectionKey": "aroma-why",
+    "label": "Why it can grow with age",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two aroma studies of aged raw pu'er.",
+    "text": "In raw pu'er the taste settles before the smell does. A 2026 study compared teas aged from 1 to 22 years and found that differences in the taste compounds narrowed after about 14 years while the aroma went on rearranging itself. In the older samples a group of resinous, camphor-like compounds counted for more: camphene, cedrol and borneol. A 2025 study of raw pu'er from Wenshan, aged 1 to 10 years, points to other molecules. Naphthalene, described as camphor and tar, was among the key aromas at every age, and one form of linalool oxide, woody and floral with a camphor edge, appeared only from the fifth year and peaked at the eighth. So the camphor in an old tea is likely several molecules read by the nose as one, and their balance differs from tea to tea.",
+    "sourceIds": [
+      "raw-puer-ageing-markers-2025",
+      "zhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two aroma studies of aged raw pu'er.",
+        "text": "In raw pu'er the taste settles before the smell does. A 2026 study compared teas aged from 1 to 22 years and found that differences in the taste compounds narrowed after about 14 years while the aroma went on rearranging itself. In the older samples a group of resinous, camphor-like compounds counted for more: camphene, cedrol and borneol. A 2025 study of raw pu'er from Wenshan, aged 1 to 10 years, points to other molecules. Naphthalene, described as camphor and tar, was among the key aromas at every age, and one form of linalool oxide, woody and floral with a camphor edge, appeared only from the fifth year and peaked at the eighth. So the camphor in an old tea is likely several molecules read by the nose as one, and their balance differs from tea to tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both open studies read; ages, compounds and descriptors match the text",
+        "evidenceIds": [
+          "EVIDENCE-A39DD5180B30DCF41BC68C6A",
+          "EVIDENCE-D2590387F8078D39BCBB546E",
+          "EVIDENCE-F91D5CC62626938893882894",
+          "EVIDENCE-3C53FA9B7E9FA92720065CE7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:camphor-substance",
+    "pageId": "camphor-aroma",
+    "sectionKey": "camphor-substance",
+    "label": "The smell it borrows",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The substance the term is named after.",
+    "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
+    "sourceIds": [
+      "wikipedia-camphor-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The substance the term is named after.",
+        "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry opened; each fact is in it",
+        "evidenceIds": [
+          "EVIDENCE-26C78F7E7AA86D792CB56253",
+          "EVIDENCE-F8C539E1BDB72A22E5779DC6",
+          "EVIDENCE-088AEB69587BB2613586940B",
+          "EVIDENCE-72F47EE902266D81608A6D88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:definition",
+    "pageId": "camphor-aroma",
     "sectionKey": "definition",
-    "label": "What Yunnan large leaf is",
-    "axis": "plant",
+    "label": "What camphor aroma means",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "da-ye-zhong"
+      "grade": "camphor-aroma"
     },
     "terms": [
       {
-        "original": "云南大叶种",
-        "pinyin": "yunnan da ye zhong",
-        "gloss": "Yunnan large-leaf kind"
-      },
-      {
-        "original": "普洱茶树",
-        "pinyin": "pu er cha shu",
-        "gloss": "pu'er tea tree, another name for the variety"
+        "original": "樟香",
+        "pinyin": "zhang xiang",
+        "gloss": "camphor aroma"
       }
     ],
     "rev": 1,
-    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
-    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+    "scope": "The meaning of the tasting term.",
+    "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
     "sourceIds": [
-      "dayecha-zhwiki"
+      "wikipedia-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
-        "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+        "scope": "The meaning of the tasting term.",
+        "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia list of pu'er aromas opened; Global Tea Hut and live Liu Bao page use the word the same way",
         "evidenceIds": [
-          "EVIDENCE-3500A99AE014F871721AC569",
-          "EVIDENCE-77A3671654D6F1660A720C74"
+          "EVIDENCE-24D87C80C0D160B4115CC6DE"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "da-ye-zhong:notice",
-    "pageId": "da-ye-zhong",
+    "claimId": "camphor-aroma:notice",
+    "pageId": "camphor-aroma",
     "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
+    "axis": "sensory_observation",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "da-ye-zhong"
+      "grade": "camphor-aroma"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions of teas from Yunnan large leaf.",
-    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Mint and young-tea hint are in the opened entry; unsupported lid and empty cup claim removed",
+        "evidenceIds": [
+          "EVIDENCE-62FE8F826375C111D357D521",
+          "EVIDENCE-E933FEA047E194EF91DE89F5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:trees-and-leaf",
+    "pageId": "camphor-aroma",
+    "sectionKey": "trees-and-leaf",
+    "label": "Trees, leaf or time",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Competing explanations and what supports each.",
+    "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
+    "sourceIds": [
+      "global-tea-hut-2014-12-p3",
+      "wikipedia-puer",
+      "zhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Competing explanations and what supports each.",
+        "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three sources opened; the tree story is told as a belief",
+        "evidenceIds": [
+          "EVIDENCE-58C5D6F017D9E1498663C482",
+          "EVIDENCE-BBA3E3F464F2C0F73372A05F",
+          "EVIDENCE-D0E97264C705885125E907A8",
+          "EVIDENCE-C7A3B8E39A05E844BC8CBFA3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cangwu:decline-and-return",
+    "pageId": "cangwu",
+    "sectionKey": "decline-and-return",
+    "label": "Decline and return",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "The broad shape of Cangwu's tea industry from the war years to its revival after 2000",
+    "text": "The river trade broke down in the war years, and demand from Southeast Asia fell again later. By the early 1990s very few tea gardens were still worked in the county, and some were cut down for other crops. Interest returned in the 2000s, helped by the wider rise of aged dark tea, and Liu Bao was registered as a protected origin in 2011. Today Cangwu is one part of a larger industry centred on Wuzhou, not the whole of it.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions of teas from Yunnan large leaf.",
-        "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions agreed in the note.",
+        "scope": "The broad shape of Cangwu's tea industry from the war years to its revival after 2000",
+        "text": "The river trade broke down in the war years, and demand from Southeast Asia fell again later. By the early 1990s very few tea gardens were still worked in the county, and some were cut down for other crops. Interest returned in the 2000s, helped by the wider rise of aged dark tea, and Liu Bao gained protected-origin status in 2011. Today Cangwu is one part of a larger industry centred on Wuzhou, not the whole of it.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The broad shape of Cangwu's tea industry from the war years to its revival after 2000",
+        "text": "The river trade broke down in the war years, and demand from Southeast Asia fell again later. By the early 1990s very few tea gardens were still worked in the county, and some were cut down for other crops. Interest returned in the 2000s, helped by the wider rise of aged dark tea, and Liu Bao was registered as a protected origin in 2011. Today Cangwu is one part of a larger industry centred on Wuzhou, not the whole of it.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude for Adrian, who asked Claude to decide (2026-11-27); wording change only",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "da-ye-zhong:origin-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "origin-why",
-    "label": "More than one birth",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
-    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
-    "sourceIds": [
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
-        "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Markers, lineages, maternal groups and date checked in both open papers.",
-        "evidenceIds": [
-          "EVIDENCE-61B1717DD954E96105422670",
-          "EVIDENCE-750AF99CAE1C5E764DE2DF39"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:parentage-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "Pools and wild cousins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Gene pools and hybridisation in old Yunnan trees",
-    "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gene pools and hybridisation in old Yunnan trees",
-        "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the abstract; agrees with the live Yunnan page.",
-        "evidenceIds": [
-          "EVIDENCE-ED7FDD1D8FEDAFBD3BC02D65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:plant",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "plant",
-    "label": "The plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit, leaf size and what it does and does not indicate",
-    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit, leaf size and what it does and does not indicate",
-        "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf and trunk points checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-58E15C0EFC001E5F9A273EDC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:relatives",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "relatives",
-    "label": "Look-alikes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
-    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
-        "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected to the article that has the Yibang quote.",
-        "evidenceIds": [
-          "EVIDENCE-F6B6F316389D0846A032770C",
-          "EVIDENCE-570360239E9CE39818947181",
-          "EVIDENCE-A342B14A37B3376860ED1BB3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dali:grown-in-dali",
-    "pageId": "dali",
-    "sectionKey": "grown-in-dali",
-    "label": "Tea grown in Dali",
+    "claimId": "cangwu:known-for",
+    "pageId": "cangwu",
+    "sectionKey": "known-for",
+    "label": "The home of Liu Bao",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "dali"
+        "cangwu"
       ]
     },
     "terms": [
       {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "黑石",
+        "pinyin": "Hēishí",
+        "gloss": "Heishi village"
       }
     ],
     "rev": 1,
-    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+    "scope": "What Cangwu is known for: Liu Bao, its birthplace and its best-named villages",
+    "text": "Cangwu is known for one tea, Liu Bao, and for being where it began. The town's own villages are the ones the trade names for prized leaf, and Heishi is the village most often mentioned beside Liubao itself. The county gazetteer of 1697 is the earliest record usually cited for the tea, and many accounts give the style a very long history, although that older date is not settled. What the style is, how it is made and how it ages are on the Liu Bao page, so this page does not repeat them.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-        "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+        "scope": "What Cangwu is known for: Liu Bao, its birthplace and its best-named villages",
+        "text": "Cangwu is known for one tea, Liu Bao, and for being where it began. The town's own villages are the ones the trade names for prized leaf, and Heishi is the village most often mentioned beside Liubao itself. The county gazetteer of 1697 is the earliest record usually cited for the tea, and many accounts give the style a very long history, although that older date is not settled. What the style is, how it is made and how it ages are on the Liu Bao page, so this page does not repeat them.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
@@ -698,41 +450,79 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "dali:on-a-label",
-    "pageId": "dali",
+    "claimId": "cangwu:land-and-climate",
+    "pageId": "cangwu",
+    "sectionKey": "land-and-climate",
+    "label": "Why the mountains matter to the tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "Liubao"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain setting and climate of Liubao town in northern Cangwu",
+    "text": "Liubao town sits among forested mountains, north of the Tropic of Cancer, in a warm, wet, subtropical monsoon climate. Mist and cloud are frequent, so the tea bushes grow in a good deal of shade, and the soils are acidic red earth. People in the trade point to this soft, damp, shaded setting as the reason the local leaf suits Liu Bao. It is the reason buyers who care about origin look to Cangwu first and to the rest of Wuzhou second.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mountain setting and climate of Liubao town in northern Cangwu",
+        "text": "Liubao town sits among forested mountains, north of the Tropic of Cancer, in a warm, wet, subtropical monsoon climate. Mist and cloud are frequent, so the tea bushes grow in a good deal of shade, and the soils are acidic red earth. People in the trade point to this soft, damp, shaded setting as the reason the local leaf suits Liu Bao. It is the reason buyers who care about origin look to Cangwu first and to the rest of Wuzhou second.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cangwu:on-a-label",
+    "pageId": "cangwu",
     "sectionKey": "on-a-label",
-    "label": "Pressed in Dali, grown elsewhere",
+    "label": "Cangwu on a label",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "dali"
+        "cangwu"
       ]
     },
     "terms": [
       {
-        "original": "沱茶",
-        "pinyin": "tuóchá",
-        "gloss": "bowl tea, a bowl shaped compressed tea"
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
       },
       {
-        "original": "下关",
-        "pinyin": "Xiàguān",
-        "gloss": "Xiaguan, the tea town of Dali"
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
       }
     ],
     "rev": 1,
-    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
-    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+    "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
+    "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
-        "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+        "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
+        "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
@@ -741,41 +531,41 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "dali:tuocha-trade",
-    "pageId": "dali",
-    "sectionKey": "tuocha-trade",
-    "label": "The tuocha trade at Xiaguan",
+    "claimId": "cangwu:tea-boat-road",
+    "pageId": "cangwu",
+    "sectionKey": "tea-boat-road",
+    "label": "The tea boat road",
     "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "dali"
+        "cangwu"
       ]
     },
     "terms": [
       {
-        "original": "沱茶",
-        "pinyin": "tuóchá",
-        "gloss": "bowl tea, a bowl shaped compressed tea"
+        "original": "茶船古道",
+        "pinyin": "chá chuán gǔdào",
+        "gloss": "tea boat ancient road"
       },
       {
-        "original": "下关",
-        "pinyin": "Xiàguān",
-        "gloss": "Xiaguan, the tea town of Dali"
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "Hekou, river landing"
       }
     ],
     "rev": 1,
-    "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
-    "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+    "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
+    "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
-        "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+        "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
+        "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
@@ -784,36 +574,41 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "dali:where-it-is",
-    "pageId": "dali",
+    "claimId": "cangwu:where-it-is",
+    "pageId": "cangwu",
     "sectionKey": "where-it-is",
-    "label": "Where Dali is",
+    "label": "Where Cangwu is",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "dali"
+        "cangwu"
       ]
     },
     "terms": [
       {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "六堡镇",
+        "pinyin": "Liùbǎo zhèn",
+        "gloss": "Liubao town"
       }
     ],
     "rev": 1,
-    "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
-    "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+    "scope": "Where Cangwu County lies and its link to the town of Liubao",
+    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
-        "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+        "scope": "Where Cangwu County lies and its link to the town of Liubao",
+        "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
@@ -822,132 +617,335 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "dancong:aged",
-    "pageId": "dancong",
-    "sectionKey": "aged",
-    "label": "Aged Dancong",
-    "axis": "type",
+    "claimId": "cha-wang-shu:definition",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "definition",
+    "label": "What tea king tree means",
+    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
+      "grade": "cha-wang-shu"
     },
     "terms": [
       {
-        "original": "陈年",
-        "pinyin": "chénnián",
-        "gloss": "aged, kept for years"
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
+    "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
+        "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Every claim (a village's title for one old, large tree, not a grade or variety, used in pu'er and green tea places, and sometimes naming ground rather than a tree) is in the research note's agreed points 1, 3, 6 and 8, and the page says plainly that the word sits across types.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:definition-line",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "definition-line",
+    "label": "What it is, in one line",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Line: what the words name",
+    "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Line: what the words name",
+        "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The line says only what agreed point 1 gives, the one old tree a village or tea mountain holds above its others, in one whole sentence under 25 words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:definition-why",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "definition-why",
+    "label": "How a tree gets the title, and loses it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
+    "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
+        "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: No shared standard, told or estimated ages that differ widely, the Nannuo tree of about 800 years that died in the 1990s with Banpo taking the name, and fenced, sparingly picked trees are all in the research (points 2 and 7 and the disagreements).",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:harvest",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "harvest",
+    "label": "One tree, very little tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "How little one king tree yields and how its picking right is sold",
+    "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How little one king tree yields and how its picking right is sold",
+        "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A small harvest from one tree, leaf made on its own and picking rights sold by auction or contract are agreed (points 4 and 6), with no single-tree figure claimed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:harvest-why",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "harvest-why",
+    "label": "Why the finished weight is so small",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh to dry weight and reported single-tree harvests",
+    "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh to dry weight and reported single-tree harvests",
+        "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Four to five kilos of fresh leaf to one of finished tea is agreed (point 5) and common trade knowledge, and the text rightly gives no single harvest figure since reports differ.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:on-a-label",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "on-a-label",
+    "label": "Tree or garden",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "A label may mean the single tree or the garden named for it",
+    "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A label may mean the single tree or the garden named for it",
+        "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed point 8 supports Guafengzhai's Cha Wang Shu being a forest garden and tea under the name coming from its trees, and the section claims nothing more about any lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:charcoal",
+    "pageId": "charcoal-roast",
+    "sectionKey": "charcoal",
+    "label": "Embers under ash",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "traditional charcoal roasting in Taiwan",
+    "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2013-11-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "traditional charcoal roasting in Taiwan",
+        "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-001C2EAC83CE613B51296F8B",
+          "EVIDENCE-F1900DD4646EAF396FEC8242"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:definition",
+    "pageId": "charcoal-roast",
+    "sectionKey": "definition",
+    "label": "A second craft after making",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "bei huo",
+        "gloss": "roasting tea"
       },
       {
-        "original": "陈香",
-        "pinyin": "chénxiāng",
-        "gloss": "aged aroma"
+        "original": "炭焙",
+        "pinyin": "tan bei",
+        "gloss": "charcoal roasting"
       }
     ],
     "rev": 1,
-    "scope": "Chen nian, aged Dancong",
-    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chen nian, aged Dancong",
-        "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft, trimmed: no keeping practice, no unsourced storage figures.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:aged-tcm",
-    "pageId": "dancong",
-    "sectionKey": "aged-tcm",
-    "label": "Warmer with age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What Chinese medicine says of aged oolong",
-    "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Chinese medicine says of aged oolong",
-        "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Told as the tradition of Chinese medicine (nature judged by long use, not measured), never as a finding.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:aged-why",
-    "pageId": "dancong",
-    "sectionKey": "aged-why",
-    "label": "What the years change in the leaf",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the years change in oolong leaf: the 2021 storage study.",
-    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+    "scope": "roasting of finished oolong",
+    "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
     "sourceIds": [
-      "oolong-storage-2021"
+      "global-tea-hut-2015-01-p19"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the years change in oolong leaf: the 2021 storage study.",
-        "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Molecules 2021 (Hong et al., PMC8658923) abstract: with storage time nongalloylated catechins, tannins, flavonols, amino acids declined; fatty and organic acids rose; galloylated catechins and caffeine stable.",
+        "scope": "roasting of finished oolong",
+        "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-8DF569B6E0A9823E2510894D"
+          "EVIDENCE-D406F874433135A32053FC55"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:electric",
+    "pageId": "charcoal-roast",
+    "sectionKey": "electric",
+    "label": "Charcoal and electric",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the two heat sources",
+    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the two heat sources",
+        "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E8EA4520FA1B8EF823D179BB",
+          "EVIDENCE-04B280ED09FCCA3AE118FB79",
+          "EVIDENCE-80D62352F9DAAEFEE3BC2687"
         ]
       }
     ],

@@ -5,6 +5,8 @@ kind: cultivar
 label: Zi Juan
 native_name: 紫娟
 parent: none
+grows_in: yunnan
+leaf: sheng
 visibility: public
 source_ids:
   - csan1-zijuan-scirep-2016

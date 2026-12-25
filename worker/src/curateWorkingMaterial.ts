@@ -1,5 +1,6 @@
 import { readTeaArExcerpt, type ArBridgeScope, type TeaArExcerptProof } from './curateArBridge';
 import { installedTeaJson, type InstalledTeaAiEnvironment } from './curateInstalledAi';
+import { sha256Hex } from './inquiryDomain';
 
 export interface WorkingMaterialEnvironment extends InstalledTeaAiEnvironment {
   DB: D1Database;
@@ -168,7 +169,6 @@ export async function workingMaterialForTeaRecord(env: WorkingMaterialEnvironmen
   if (Date.now() >= deadline) throw new WorkingMaterialError('The full transcript review took too long. Nothing was saved; review again to complete all sources.', 'working_material_timeout', 504);
   if (completedChunks !== jobs.length) throw invalidResponse();
   const notes = [...new Map(result.flat().map(note => [note.id, note])).values()];
-  const signatureBytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(sources.map(source => [source.sourceId, source.hash, source.mode, source.start, source.end, source.text]))));
-  const sourceSignature = [...new Uint8Array(signatureBytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const sourceSignature = await sha256Hex(JSON.stringify(sources.map(source => [source.sourceId, source.hash, source.mode, source.start, source.end, source.text])));
   return { notes, coverage: { sources: sources.length, characters, chunks: jobs.length, completedChunks }, sourceSignature };
 }

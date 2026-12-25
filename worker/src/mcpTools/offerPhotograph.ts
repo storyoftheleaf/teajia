@@ -33,6 +33,7 @@ import { arRef, recordArHandoff } from '../keptInbox';
 import { readAgentPhoto } from './curatePhotos';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
+import { digestOf } from '../secretText';
 
 interface ImagesLike {
   input(stream: ReadableStream<Uint8Array>): {
@@ -61,11 +62,6 @@ type ProductRow = {
 };
 
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
-
-async function digestOf(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-}
 
 /** A tea the caller may photograph: in the shop, or any tea of the token's own account. */
 export async function photographableTea(env: ToolEnv, auth: ToolAuth, productId: string): Promise<ProductRow | null> {

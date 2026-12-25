@@ -3,6 +3,7 @@ import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import { personalSellerApprovedSql } from './personalSellerApproval';
 import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
+import { privateJson } from './privateJson';
 
 // Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 //
@@ -17,12 +18,6 @@ type Handler<E> = (request: Request, env: E, params: Record<string, string>) => 
 type Deps<E> = {
   requireUser: (request: Request, env: E) => Promise<{ userId: string } | { error: Response }>;
 };
-
-function privateJson(value: unknown, status = 200) {
-  const response = Response.json(value, { status });
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-}
 
 const notFound = () => privateJson({ error: 'Not found' }, 404);
 

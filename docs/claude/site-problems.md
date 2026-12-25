@@ -1,3 +1,12 @@
+---
+title: "Where site errors are shown"
+kg:
+  id: teajia:site-problems
+  type: document
+  status: active
+  audience: private
+---
+
 # Site problems go to the builder, not onto the page
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

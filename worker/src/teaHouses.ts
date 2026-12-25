@@ -26,6 +26,8 @@ import {
   type TeaHouseBuild, type TeaHouseContribution, type TeaHouseManage, type TeaHouseManageItem,
   type TeaHousePage, type TeaHousePart, type TeaHouseSummary, type TeaHouseWork,
 } from '../../src/lib/teaHousesContract';
+import { privateJson } from './privateJson';
+import { isPlatformOwner } from './platformOwner';
 
 export type TeaHousesEnv = { DB: D1Database; TEA_HOUSES_OPEN?: string };
 type Person = { userId: string };
@@ -38,7 +40,6 @@ const MEDIA_PREFIX = 'https://media.teajia.co/';
 const MOST_HOUSES = 200;
 
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
-const privateJson = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
 const refuse = (status: number, error: string, code: string) => privateJson({ error, code }, status);
 const notFound = () => refuse(404, 'Not found', 'not_found');
 
@@ -120,12 +121,6 @@ async function readShown(db: D1Database, slug?: string): Promise<Array<{ house: 
   return [...houses.values()]
     .map(({ house, rows: parts }) => ({ house, parts: contributionsOf(parts) }))
     .filter(entry => entry.parts.length > 0);
-}
-
-/** Whether this person is the platform owner, read from the database, never from the token. */
-async function isPlatformOwner(db: D1Database, userId: string): Promise<boolean> {
-  const row = await db.prepare('SELECT platform_role FROM users WHERE id = ?').bind(userId).first<{ platform_role: string | null }>();
-  return row?.platform_role === 'platform_owner';
 }
 
 async function ownerAccount(db: D1Database): Promise<string | null> {

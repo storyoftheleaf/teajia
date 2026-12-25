@@ -81,7 +81,8 @@ class IssueDb {
       },
       all: async () => {
         if (normalized.includes('select id from tea_reference_issues')) {
-          const [accountId, ...ids] = values;
+          const [accountId, idJson] = values;
+          const ids: unknown[] = JSON.parse(String(idJson));
           return { results: this.rows.filter(row => row.account_id === accountId && row.status === 'open' && ids.includes(row.id)).map(row => ({ id: row.id })) };
         }
         if (normalized.includes('from tea_reference_issues') && !normalized.includes('normalized_note = ?')) {
@@ -105,9 +106,8 @@ class IssueDb {
           return { success: true, meta: { changes: 1 } };
         }
         if (normalized.startsWith('update tea_reference_issues')) {
-          const [resolvedBy, accountId, ...remaining] = values as string[];
-          const secondAccountIndex = remaining.indexOf(accountId);
-          const ids = remaining.slice(0, secondAccountIndex);
+          const [resolvedBy, accountId, idJson] = values as string[];
+          const ids: string[] = JSON.parse(idJson);
           if (this.resolveBeforeNextUpdate) {
             const raced = this.rows.find(row => row.id === this.resolveBeforeNextUpdate);
             if (raced) raced.status = 'resolved';

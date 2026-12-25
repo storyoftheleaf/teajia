@@ -1,3 +1,5 @@
+import { sameSecret, toHex } from './secretText';
+
 /**
  * A sample tasting saved again with the same id.
  *
@@ -63,15 +65,7 @@ async function hmacBytes(keyBytes: Uint8Array, text: string): Promise<Uint8Array
 export async function sampleTastingEditKey(secret: string, tastingId: string): Promise<string> {
   const derived = await hmacBytes(new TextEncoder().encode(secret), 'teajia/sample-tasting-edit-key/v1');
   const signature = await hmacBytes(derived, tastingId);
-  return Array.from(signature).map(n => n.toString(16).padStart(2, '0')).join('');
-}
-
-/** Compares two keys without stopping at the first difference. */
-function sameKey(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
+  return toHex(signature);
 }
 
 function sameContent(stored: StoredSampleTasting, write: SampleTastingWrite): boolean {
@@ -99,7 +93,7 @@ export async function decideSampleTastingRepeat(
   const signedInAuthor = stored.taster_id.includes('@');
   const provenBySignIn = signedInAuthor && !!input.requesterEmail && input.requesterEmail === stored.taster_id;
   const provenByKey = !signedInAuthor && typeof input.editKey === 'string' && input.editKey.length > 0
-    && sameKey(input.editKey, await sampleTastingEditKey(input.secret, stored.id));
+    && sameSecret(input.editKey, await sampleTastingEditKey(input.secret, stored.id));
   if (provenBySignIn || provenByKey) return { kind: 'update' };
   if (sameContent(stored, input.write)) return { kind: 'unchanged' };
   return { kind: 'refuse', error: 'Tasting id belongs to another taster' };

@@ -5,13 +5,16 @@ kind: major_region
 label: Northern Vietnam highlands
 native_name:
 parent: none
+leaf: sheng
 visibility: public
 source_ids:
+  - wikipedia-ha-giang-2026
+  - wikipedia-lao-cai-2026
 ---
 
 ## Where the northern highlands are {#where-it-is}
 
-The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Within Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.
+The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Since the mergers of 2025, Ha Giang is part of Tuyen Quang province and Yen Bai part of Lao Cai. [cite:wikipedia-ha-giang-2026] [cite:wikipedia-lao-cai-2026] Within old Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.
 
 ## Shan Tuyet old trees {#old-trees}
 

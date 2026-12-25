@@ -89,7 +89,7 @@ async function requestSample(db: SampleRequestDb): Promise<Response> {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ product_id: 'product-1', quantity_grams: 8 }),
-  }), { DB: db, JWT_SECRET } as never, {} as never);
+  }), { DB: db, JWT_SECRET, AFTER_SIT_LIMITER: { limit: async () => ({ success: true }) } } as never, {} as never);
 }
 
 class AdminSampleDb {
@@ -180,7 +180,7 @@ async function adminRequest(db: AdminSampleDb, path: string, method: string, bod
     method,
     headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': ACCOUNT_ID, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-  }), { DB: db, JWT_SECRET } as never, {} as never);
+  }), { DB: db, JWT_SECRET, AFTER_SIT_LIMITER: { limit: async () => ({ success: true }) } } as never, {} as never);
 }
 
 describe('customer sample requests', () => {

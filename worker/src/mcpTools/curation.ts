@@ -45,6 +45,7 @@
  *      at commit, so nothing is lost, but the uniform MCP_TOOL_CALL trail skips
  *      them until the names are added.
  */
+import { ID_LIST, idList } from '../idList';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET as BAD_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
 import { readAgentPhoto } from './curatePhotos';
@@ -578,11 +579,10 @@ const removeTeaFromCollection: ToolHandler = async (env, auth, args) => {
     return { committed: true, action: 'remove_tea_from_collection', collection_id: collectionId, removed: [], removed_count: 0 };
   }
 
-  const placeholders = ticket.productIds.map(() => '?').join(',');
   await env.DB.batch([
     env.DB.prepare(
-      `DELETE FROM collection_items WHERE collection_id = ? AND product_id IN (${placeholders})`
-    ).bind(collectionId, ...ticket.productIds),
+      `DELETE FROM collection_items WHERE collection_id = ? AND product_id IN ${ID_LIST}`
+    ).bind(collectionId, idList(ticket.productIds)),
     env.DB.prepare('UPDATE collections SET updated_at = ? WHERE id = ? AND account_id = ?')
       .bind(new Date().toISOString(), collectionId, ticket.accountId),
     auditStmt(env, 'COLLECTION_ITEMS_REMOVE_MCP', { products: ticket.productIds }, ticket, 'collection', collectionId, ticket.accountId),

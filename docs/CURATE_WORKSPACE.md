@@ -1,3 +1,12 @@
+---
+title: "The fields, files and samples in Curate"
+kg:
+  id: teajia:curate
+  type: document
+  status: active
+  audience: private
+---
+
 # Curate: fields, files and samples
 
 Curate is the onboarding record for a tea. Supplier facts belong in structured fields; new agent writes cannot use tea or vendor notes as a fallback. Existing notes can be explicitly cleared or deleted. Exact `said` transcripts retain their authorship and can be corrected or deleted separately.

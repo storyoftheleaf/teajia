@@ -37,15 +37,10 @@ import { markBuyerWordsSeen, readMyBuyerWords } from './buyerWords';
 import { shopOwners } from './shopOwners';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
+import { privateJson } from './privateJson';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
-
-const privateJson = (value: unknown) => {
-  const response = Response.json(value);
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
-};
 
 /** A table the person hosts, that has not been called off. */
 const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
@@ -129,7 +124,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
             JOIN accounts o ON o.id = s.space_account_id
             JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
            WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
-             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
+             AND s.status = 'asked' AND datetime(se.event_date) >= datetime('now', '-1 day')) AS space_asks`,
     ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
     // Ended within the last month: an older table no longer asks.
     db.prepare(

@@ -2,19 +2,19 @@ import { createAfterSitCredential, hashAfterSitCredential } from './afterSitCred
 import { GUEST_BOOK_NOTE_LIMIT, guestBookEntryKeys, guestBookPlacement, guestSignature, prepareGuestBookNote, type GuestBookPlacement } from './sessionGuestBook';
 import { namedSetupTeas } from './privateKeptSetups';
 import { approvedSeatSourceSql } from './seatRequest';
+import { privateJson } from './privateJson';
 
 const LINK_LIFETIME_SECONDS = 14 * 24 * 60 * 60;
 const MAX_LINKS_PER_BOOKING = 12;
 const FIRST_NAME_LIMIT = 40;
-const reply = (body: object, status = 200) =>
-  Response.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } });
-const unavailable = () => reply({ error: 'This after-sit link is unavailable.' }, 404);
+const unavailable = () => privateJson({ error: 'This after-sit link is unavailable.' }, 404);
 
-const guestSeat = `
+/** A guest who came to a table that is over, at a shop still open. Needs a, e and shop (`eventJoins`). */
+export const guestSeat = `
   a.status = 'confirmed' AND a.attended = 1
   AND ${approvedSeatSourceSql('e', 'a')}
   AND e.lifecycle_status IN ('completed', 'archived') AND shop.status = 'active'`;
-const eventJoins = `
+export const eventJoins = `
   JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
   JOIN accounts shop ON shop.id = a.account_id`;
 
@@ -28,7 +28,7 @@ export function cleanFirstName(value: unknown) {
 /** Host only: a personal link for one named person under one booking. */
 export async function issuePartyLink(db: D1Database, accountId: string, eventId: string, attendeeId: string, input: unknown) {
   const firstName = cleanFirstName((input as { first_name?: unknown } | null)?.first_name);
-  if (!firstName) return reply({ error: `Give a first name of up to ${FIRST_NAME_LIMIT} characters.` }, 400);
+  if (!firstName) return privateJson({ error: `Give a first name of up to ${FIRST_NAME_LIMIT} characters.` }, 400);
   const credential = createAfterSitCredential();
   const hash = await hashAfterSitCredential(credential);
   const expiresAt = Math.floor(Date.now() / 1000) + LINK_LIFETIME_SECONDS;
@@ -40,7 +40,7 @@ export async function issuePartyLink(db: D1Database, accountId: string, eventId:
          AND p.account_id = a.account_id) < ${MAX_LINKS_PER_BOOKING}`,
   ).bind(crypto.randomUUID(), hash, firstName, expiresAt, new Date().toISOString(), attendeeId, eventId, accountId).run();
   if (!result.meta?.changes) return unavailable();
-  return reply({ credential, first_name: firstName, expires_at: new Date(expiresAt * 1000).toISOString() });
+  return privateJson({ credential, first_name: firstName, expires_at: new Date(expiresAt * 1000).toISOString() });
 }
 
 export type PartyLink = { first_name: string; attendee_id: string; event_id: string; account_id: string };
@@ -98,7 +98,7 @@ export async function servePartyGuestBook(db: D1Database, link: PartyLink, crede
         'SELECT id, status, note, tea_id, public_recap FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ?',
       ).bind(...where, userId).first(),
     ]);
-    return reply({ entries: await guestBookEntryKeys(included.results, link.account_id, link.event_id), own });
+    return privateJson({ entries: await guestBookEntryKeys(included.results, link.account_id, link.event_id), own });
   }
 
   if (body.action === 'withdraw' || body.action === 'entry-withdraw') {
@@ -106,12 +106,12 @@ export async function servePartyGuestBook(db: D1Database, link: PartyLink, crede
       `DELETE FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ? AND attendee_id = ?
        AND EXISTS (SELECT 1 FROM event_attendees a WHERE ${seatCheck})`,
     ).bind(...where, userId, link.attendee_id, ...binds).run();
-    return reply({ success: true });
+    return privateJson({ success: true });
   }
 
-  if (body.action !== 'send' && body.action !== 'entry-save') return reply({ error: 'Choose a Guest Book action.' }, 400);
+  if (body.action !== 'send' && body.action !== 'entry-save') return privateJson({ error: 'Choose a Guest Book action.' }, 400);
   const note = typeof body.note === 'string' ? body.note.trim() : '';
-  if (!note || note.length > GUEST_BOOK_NOTE_LIMIT) return reply({ error: 'Write a note of up to 280 characters.' }, 400);
+  if (!note || note.length > GUEST_BOOK_NOTE_LIMIT) return privateJson({ error: 'Write a note of up to 280 characters.' }, 400);
   const written = await prepareGuestBookNote(
     db, userId, note, new Date().toISOString(), seatCheck, binds, body, link.first_name,
   ).run();
@@ -120,9 +120,9 @@ export async function servePartyGuestBook(db: D1Database, link: PartyLink, crede
       `SELECT 1 FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ? AND note = ?
        AND public_recap = ? AND signed_name IS ?`,
     ).bind(...where, userId, note, guestBookPlacement(body).publicRecap, link.first_name).first();
-    if (!identical) return reply({ error: 'This link cannot add a note.' }, 403);
+    if (!identical) return privateJson({ error: 'This link cannot add a note.' }, 403);
   }
-  return reply({ success: true });
+  return privateJson({ success: true });
 }
 
 /** Revoke every personal link under one booking (used when the booking's links are withdrawn). */

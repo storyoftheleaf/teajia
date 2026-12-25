@@ -5,13 +5,15 @@ kind: major_region
 label: Wuzhou
 native_name: 梧州
 parent: guangxi
+leaf: dark
 visibility: public
 source_ids:
+  - wikipedia-wuzhou-2026
 ---
 
 ## Where Wuzhou is {#where-it-is}
 
-Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.
+Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. [cite:wikipedia-wuzhou-2026] The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.
 
 ## The river port {#river-port}
 

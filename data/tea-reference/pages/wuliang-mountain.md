@@ -5,6 +5,7 @@ kind: tea_area
 label: Wuliang Mountain
 native_name: 无量山
 parent: yunnan
+leaf: sheng
 visibility: public
 ---
 

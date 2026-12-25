@@ -9,22 +9,16 @@
   "originRegion": "Phoenix Mountains (Guangdong)",
   "developedYear": null,
   "parentage": null,
-  "description": "'Almond Fragrance'. A Phoenix Mountain Dan Cong named for an aroma like almond or apricot kernel. It is counted among the ten fragrance types, a modern way of sorting Dan Cong by scent, and more than one plant can carry the name. Ju Duo Zai is one of them.",
+  "description": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Guangdong Province (Chaozhou - Phoenix Mountains)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Dan Cong Oolong": {
-      "Xing Ren Xiang Dan Cong": "A Phoenix Mountain oolong."
-    }
+    "Dan Cong Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

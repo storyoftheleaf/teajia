@@ -21,7 +21,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "This Liu Bao comes from [Wuzhou](wuzhou:on-a-label), the city in eastern Guangxi whose tea area takes in Cangwu County, where the town of Liubao gave the tea its name. The city stands [where the Xi and Gui rivers meet](wuzhou:where-it-is), right on the border with Guangdong, and it was the port where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and then by sea to the Chinese communities of Southeast Asia. The country around it sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that steady damp warmth to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it."
+        "text": "This Liu Bao comes from [Wuzhou](wuzhou:on-a-label), the city in eastern Guangxi whose tea area takes in Cangwu County, where the town of Liubao gave the tea its name. The city stands [where the Gui and Xun rivers meet to form the Xi](wuzhou:where-it-is), right on the border with Guangdong, and it was the port where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and then by sea to the Chinese communities of Southeast Asia. The country around it sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that steady damp warmth to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it."
       },
       {
         "layer": "type",
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "wuzhou:where-it-is",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "wuzhou:liu-bao-trade",

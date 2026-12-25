@@ -1,3 +1,12 @@
+---
+title: "How changes are tested safely"
+kg:
+  id: teajia:testing-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # Testing, CI and the local sandbox
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

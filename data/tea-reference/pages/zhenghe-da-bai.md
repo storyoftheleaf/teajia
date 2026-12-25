@@ -5,6 +5,8 @@ kind: cultivar
 label: Zhenghe Da Bai
 native_name: 政和大白茶
 parent: none
+grows_in: zhenghe
+leaf: white
 visibility: public
 source_ids:
   - fddh-genome-2026

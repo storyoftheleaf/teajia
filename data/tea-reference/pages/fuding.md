@@ -5,7 +5,10 @@ kind: major_region
 label: Fuding
 native_name: 福鼎
 parent: fujian
+leaf: white
 visibility: public
+source_ids:
+  - baimudan-origin-2024
 ---
 
 ## Where Fuding is {#where-it-is}
@@ -18,7 +21,7 @@ Fuding is where mountain and sea meet, and that is the reason most often given f
 
 ## What Fuding is known for {#known-for}
 
-Fuding is known as the home of white tea. Fuding, Zhenghe and Jianyang are the three places in Fujian that make it, and Fuding is the one most often named as its origin. Its way of making white tea, a long natural wither without any frying or rolling, is listed as national cultural heritage in China. The leaf comes mostly from two local bushes, Fuding Da Bai and Fuding Da Hao, which together make up nearly all the tea grown there. What the types and grades of white tea are, and how Fuding and Zhenghe compare, is covered on the white tea pages.
+Fuding is known as the home of white tea. Zhenghe, Jianyang and Songxi make it too, among others in Fujian, and Fuding is the one most often named as its origin. [cite:baimudan-origin-2024] Its way of making white tea, a long natural wither without any frying or rolling, is listed as national cultural heritage in China. The leaf comes mostly from two local bushes, Fuding Da Bai and Fuding Da Hao, which together make up nearly all the tea grown there. What the types and grades of white tea are, and how Fuding and Zhenghe compare, is covered on the white tea pages.
 
 ## Taimu, Bailin and the other districts {#inside-fuding}
 

@@ -21,9 +21,12 @@ const PAGE_KINDS = new Set([
   'reference_topic',
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
+/** The dry-leaf pictures: one per tea type, and one per look where a type has several (rolled Anxi oolong is not dark Wuyi strip). */
+const LEAF_TYPES = new Set(['green', 'green-needle', 'white', 'yellow', 'oolong', 'oolong-rolled', 'oolong-dark', 'oolong-twisted', 'oolong-tippy', 'red', 'red-dark', 'dark', 'sheng', 'shou']);
 const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
 const MADE_KINDS = new Set(['tea_type', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);
+const PLANT_KIND = 'cultivar';
 const PHOTO_PATTERN = /^\/photos\/wisdom\/[a-z0-9-]+\.webp$/;
 const NON_PLACE_SOURCE_SHAPES = new Set(['route', 'list', 'grouping']);
 const FRONT_MATTER_KEYS = new Set([
@@ -36,6 +39,9 @@ const FRONT_MATTER_KEYS = new Set([
   'class',
   'made_in',
   'photo',
+  'grows_in',
+  'bred_from',
+  'leaf',
   'source_ids',
   'visibility',
 ]);
@@ -80,7 +86,7 @@ function parseFrontMatter(lines, fileName) {
     const [, key, rawValue = ''] = scalar;
     if (!FRONT_MATTER_KEYS.has(key)) fail(fileName, `unknown front matter key ${key}`);
     if (Object.hasOwn(frontMatter, key)) fail(fileName, `duplicate front matter key ${key}`);
-    if (key === 'source_ids' || key === 'made_in') {
+    if (key === 'source_ids' || key === 'made_in' || key === 'bred_from') {
       if (rawValue) fail(fileName, `${key} must use an indented list`);
       frontMatter[key] = [];
       activeList = key;
@@ -136,6 +142,12 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   // A place's own photograph, one of Adrian's from the trip, shown on its page and in the
   // Wisdom web (Adrian, 2026-12-23: "the direction with the photos in the mountains").
   const photo = typeof frontMatter.photo === 'string' && frontMatter.photo.trim() ? frontMatter.photo.trim() : undefined;
+  // The home of a tea plant (a place page) and the plants it was bred from, for the Wisdom web.
+  const growsIn = typeof frontMatter.grows_in === 'string' && frontMatter.grows_in.trim() ? frontMatter.grows_in.trim() : undefined;
+  const bredFrom = Array.isArray(frontMatter.bred_from) ? frontMatter.bred_from : undefined;
+  // The stand-in picture of the tea this page is about, faded behind its name until it has a
+  // photo of its own: public/photos/pour-leaves/<leaf>.jpg (Adrian, 2026-12-24).
+  const leaf = typeof frontMatter.leaf === 'string' && frontMatter.leaf.trim() ? frontMatter.leaf.trim() : undefined;
 
   if (!ID_PATTERN.test(id)) fail(fileName, `invalid page id ${id}`);
   if (!ID_PATTERN.test(slug)) fail(fileName, `invalid page slug ${slug}`);
@@ -155,6 +167,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   if ((madeIn ?? []).some(placeId => !ID_PATTERN.test(placeId))) fail(fileName, 'made_in contains an invalid page id');
   if (photo && !GEOGRAPHIC_KINDS.has(kind)) fail(fileName, `photo is only for ${[...GEOGRAPHIC_KINDS].join(' and ')} pages`);
   if (photo && !PHOTO_PATTERN.test(photo)) fail(fileName, 'photo must be /photos/wisdom/<name>.webp');
+  if ((growsIn || bredFrom) && kind !== PLANT_KIND) fail(fileName, `grows_in and bred_from are only for ${PLANT_KIND} pages`);
+  if ([growsIn, ...(bredFrom ?? [])].some(value => value && !ID_PATTERN.test(value))) fail(fileName, 'grows_in or bred_from contains an invalid page id');
+  if (leaf && !LEAF_TYPES.has(leaf)) fail(fileName, `invalid leaf ${leaf}: use ${[...LEAF_TYPES].join(', ')}`);
   if (classOf !== undefined && classOf !== 'any' && classOf !== 'own' && !ID_PATTERN.test(classOf)) fail(fileName, `invalid class ${classOf}`);
 
   const bodyLines = match[2].trim().split('\n');
@@ -200,6 +215,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
     ...(classOf ? { classOf } : {}),
     ...(madeIn?.length ? { madeIn } : {}),
     ...(photo ? { photo } : {}),
+    ...(growsIn ? { growsIn } : {}),
+    ...(bredFrom?.length ? { bredFrom } : {}),
+    ...(leaf ? { leaf } : {}),
     sourceIds: declaredSourceIds,
     sections,
   };

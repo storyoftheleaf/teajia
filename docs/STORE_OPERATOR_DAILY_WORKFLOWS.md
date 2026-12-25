@@ -1,3 +1,12 @@
+---
+title: "What a store operator does each day"
+kg:
+  id: teajia:daily-workflows
+  type: document
+  status: active
+  audience: private
+---
+
 # Store Operator Daily Workflows
 
 This is the short operating guide for a non-Adrian store owner or staff member.

@@ -12,6 +12,7 @@ import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { useAppStore } from '../../lib/store';
+import { useIsWide } from '../../hooks/useIsWide';
 import type { InventoryItem } from '../../types';
 import { QUIET_LINK } from '../../pages/wisdom/frame';
 import { useShopPrice } from './shopPrice';
@@ -58,12 +59,15 @@ export function TeawareProductContent({
 
   const card = layout === 'card';
   const noPrice = unitPrice == null;
+  // Below the laptop width the order bar is the tea page's own (Adrian, 2026-12-25). With no price or
+  // ordering paused there is no order to make, so the page keeps its Keep and its plain line.
+  const ledge = !useIsWide(1024) && !card && !noPrice && !item.ordersPaused;
+  const allOrderedNote = unitPrice != null && units > 0 && remaining === 0
+    ? units === 1 ? 'This piece is in your order.' : 'All available pieces are in your order.' : undefined;
   const order = card || !noPrice || availabilityContact && units === 0 ? (
-    <section aria-label="Teaware order" className="shrink-0 bg-tea-bg">
-      {unitPrice != null && units > 0 && remaining === 0 && (
-        <p role="status" className="p-3 text-center text-tea-text-sec">{units === 1 ? 'This piece is in your order.' : 'All available pieces are in your order.'}</p>
-      )}
-      {(card || !noPrice) && (noPrice || remaining > 0 || !units) && <AlcoveCommerceFooter item={item} alcoveBg="var(--tea-bg)"
+    <section aria-label="Teaware order" className={`shrink-0 ${ledge ? '' : 'bg-tea-bg'}`}>
+      {allOrderedNote && !ledge && <p role="status" className="p-3 text-center text-tea-text-sec">{allOrderedNote}</p>}
+      {(card || !noPrice) && (ledge || !allOrderedNote) && <AlcoveCommerceFooter item={item} alcoveBg="var(--tea-bg)"
         stockStatus={{label: units ? 'In Stock' : 'Sold Out', color: 'var(--tea-text-sec)', level: units ? 'ok' : 'out'}}
         isSoldOut={noPrice || !units} grams={count} setGrams={setChosenUnits} customMode={false}
         setCustomMode={keepPieceMode} sliderMax={remaining} presets={!noPrice && remaining > 1 ? teawareOrderSizes(remaining) : []}
@@ -71,8 +75,9 @@ export function TeawareProductContent({
         formatPrice={(price, count) => shopPrice.total(price * count)} formatTotal={shopPrice.total}
         added={false} shareCopied={shareCopied} favorited={favoriteTeas.includes(item.id)} inSampleCart={false}
         variant={card ? 'pinned' : 'docked'} toggleFavoriteTea={toggleFavoriteTea} toggleSampleCart={() => {}}
-        handleShare={handleShare} handleAdd={handleAdd} />}
-      {!units && availabilityContact && (
+        handleShare={handleShare} handleAdd={handleAdd}
+        {...(ledge && { onChooseAmount: setChosenUnits, onAdd: handleAdd, allOrderedNote, availabilityContact, formatPlainTotal: shopPrice.plainTotal })} />}
+      {!units && availabilityContact && !ledge && (
         <div className="px-4 pb-3 text-center">
           <a className={QUIET_LINK} href={availabilityContact.href} target={availabilityContact.opensNewTab ? '_blank' : undefined}
             rel={availabilityContact.opensNewTab ? 'noreferrer' : undefined}>Ask about availability</a>
@@ -98,6 +103,7 @@ export function TeawareProductContent({
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
       reading={teawareReading(item, store)}
+      teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}
       modals={shareSheet}
     />

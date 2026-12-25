@@ -1,6 +1,9 @@
 ## 2026-12-25: A quick second tap in Manage is no longer ignored
 
 Tapping two things in quick succession on a busy phone (All, then Waiting in the Library; closing Samples, then To taste) could ignore the second tap or bring back the panel just closed. `useStepParam` worked from the address as last drawn, and the router draws it a moment after writing it. It now reads the address as it is. Found through three browser tests that passed only on a second try. The full browser suite also runs in six parts instead of four, clear of its time limit. Checks: `tests/compass-library.spec.ts`, `tests/compass-samples-parity.spec.ts`.
+## 2026-12-25: People choose whether a shop sees their first name
+
+Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales, Since yesterday and unshared notes in Guest notes follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
 
 ## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
 

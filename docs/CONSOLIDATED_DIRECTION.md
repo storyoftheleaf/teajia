@@ -1,3 +1,14 @@
+---
+title: "What Teajia is building next, in order"
+kg:
+  id: teajia:direction
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:pillar"]
+---
+
 # What Teajia is building next
 
 This page owns the sequence of work: the goal, who it serves now, and every build still left, as one tree. The [Pillar](PILLAR.md) describes the product. Dated real-world results go in [Launch Validation](LAUNCH_VALIDATION.md). New observations go in [intake](../TODO.md) and come here only when they serve a branch below.

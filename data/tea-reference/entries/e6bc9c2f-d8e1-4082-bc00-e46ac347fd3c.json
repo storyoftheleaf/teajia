@@ -24,7 +24,7 @@
       },
       {
         "layer": "type",
-        "text": "The leaf was fried in a wok to [kill the green](sheng:making) but never dried with hot air afterwards. That leaves some of the leaf’s own activity alive, and that activity is what lets the tea keep changing in the cake for years."
+        "text": "The leaf was fried in a wok to [kill the green](sheng:making) but never dried with hot air afterwards. That leaves some of the leaf’s own activity alive, and that activity is part of what lets the tea keep changing in the cake for years."
       },
       {
         "layer": "age",
@@ -52,7 +52,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:ageing",

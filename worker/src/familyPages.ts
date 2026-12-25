@@ -48,12 +48,6 @@ export function pageWord(tier: unknown): string | null {
   return known ? FAMILY_PAGE_WORDS[known] : null;
 }
 
-/** A row with the word from its tier laid over its free-text role. */
-export function withPageWord<T extends { role?: unknown; page_tier?: unknown }>(row: T): T {
-  const word = pageWord(row.page_tier);
-  return word ? { ...row, role: word } : row;
-}
-
 /** "Mei Lin" becomes "mei-lin". The page address is made once and never changes. */
 export function familySlug(name: string): string {
   const slug = name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()

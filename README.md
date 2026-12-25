@@ -1,5 +1,26 @@
 # Teajia
 
+Teajia is a home for fine tea and the people who source it, study it and share it: [teajia.com](https://teajia.com).
+
+## In plain words
+
+**What a visitor can do**
+
+- **Read:** stories, lessons, and Wisdom, the reference for teas, regions and makers.
+- **Tea table:** see what people chose to share after drinking tea together.
+- **Offerings:** find a way in, such as hosting a table or opening a tea space.
+- **Shop:** look at teas and teaware, and order.
+
+**What a member can do.** Your Table is the private side: teas you have kept, notes, orders and the tables you host.
+
+**What a shop can do.** Manage is the working side: what is in stock, what was bought, invoices and guests. Each person sees only the rooms they were given.
+
+**How to open it.** Go to [teajia.com](https://teajia.com). Once signed in, open [Your Table](https://teajia.com/account) or [Manage](https://teajia.com/admin).
+
+**How it connects.** AR Create is where talks and recordings become stories; Teajia is where they are published. New tea knowledge belongs in Wisdom, so there is one place to look it up.
+
+## For whoever works on the code
+
 Read the [Pillar](docs/PILLAR.md) for the product, [Direction](docs/CONSOLIDATED_DIRECTION.md) for current work and the [document guide](docs/INDEX.md) for technical references.
 
 ## Structure

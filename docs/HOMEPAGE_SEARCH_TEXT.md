@@ -1,3 +1,12 @@
+---
+title: "The locked words the homepage gives Google"
+kg:
+  id: teajia:homepage-search-text
+  type: document
+  status: active
+  audience: private
+---
+
 # Teajia Homepage: Search Text, Link Preview and Homepage Shifts
 
 Last updated: 2026-11-28

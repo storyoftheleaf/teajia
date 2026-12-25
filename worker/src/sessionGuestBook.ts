@@ -1,9 +1,9 @@
 import { sessionServedTeas } from './sessionServedTeas';
 import { hashAfterSitCredential } from './afterSitCredential';
 import { privateAttendeeMatch } from './privateSessionReflections';
+import { privateJson } from './privateJson';
 
 type Scope = { accountId: string; userId: string };
-const reply = (body: object, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } });
 export const GUEST_BOOK_NOTE_LIMIT = 280;
 
 /** Which served tea a guest's note names, and whether they agreed to the public recap. */
@@ -71,7 +71,7 @@ export async function serveGuestBook(request: Request, db: D1Database, scope: Sc
     `SELECT a.event_id FROM event_attendees a WHERE ${seatCheck}`
   ).bind(...binds).first<{ event_id: string }>();
   const seat = await findSeat();
-  if (!seat) return reply({ error: 'Confirm your own attendance to open the guest book.' }, 403);
+  if (!seat) return privateJson({ error: 'Confirm your own attendance to open the guest book.' }, 403);
   const where = [scope.accountId, seat.event_id];
   if (request.method === 'GET') {
     const [included, own] = await Promise.all([
@@ -84,8 +84,8 @@ export async function serveGuestBook(request: Request, db: D1Database, scope: Sc
       ).bind(...where, scope.userId).first(),
     ]);
     const entries = await guestBookEntryKeys(included.results, scope.accountId, seat.event_id);
-    if (!await findSeat()) return reply({ error: 'Confirm your own attendance to open the guest book.' }, 403);
-    return reply({ entries, own });
+    if (!await findSeat()) return privateJson({ error: 'Confirm your own attendance to open the guest book.' }, 403);
+    return privateJson({ entries, own });
   }
 
   if (request.method === 'DELETE') {
@@ -93,12 +93,12 @@ export async function serveGuestBook(request: Request, db: D1Database, scope: Sc
       `DELETE FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ?
        AND EXISTS (SELECT 1 FROM event_attendees a WHERE ${seatCheck})`
     ).bind(...where, scope.userId, ...binds).run();
-    return reply({ success: true });
+    return privateJson({ success: true });
   }
 
   const body = await request.json().catch(() => null) as ({ note?: unknown } & GuestBookPlacement) | null;
   const note = typeof body?.note === 'string' ? body.note.trim() : '';
-  if (!note || note.length > GUEST_BOOK_NOTE_LIMIT) return reply({ error: 'Write a note of up to 280 characters.' }, 400);
+  if (!note || note.length > GUEST_BOOK_NOTE_LIMIT) return privateJson({ error: 'Write a note of up to 280 characters.' }, 400);
   const [, written] = await db.batch([
     db.prepare(`UPDATE event_attendees AS a SET user_id = ? WHERE a.user_id IS NULL AND ${seatCheck}`)
       .bind(scope.userId, ...binds),
@@ -109,31 +109,31 @@ export async function serveGuestBook(request: Request, db: D1Database, scope: Sc
       `SELECT 1 FROM session_guest_book WHERE account_id = ? AND event_id = ? AND user_id = ? AND note = ?
        AND public_recap = ?`
     ).bind(...where, scope.userId, note, guestBookPlacement(body).publicRecap).first();
-    if (!identical) return reply({ error: 'Confirm your attendance before sharing.' }, 403);
+    if (!identical) return privateJson({ error: 'Confirm your attendance before sharing.' }, 403);
   }
-  return reply({ success: true });
+  return privateJson({ success: true });
 }
 
 export async function serveGuestBookReview(request: Request, db: D1Database, accountId: string, eventId: string, id?: string) {
   const event = await db.prepare(
     `SELECT 1 FROM events WHERE account_id = ? AND id = ? AND lifecycle_status IN ('completed', 'archived')`
   ).bind(accountId, eventId).first();
-  if (!event) return reply({ error: 'Completed session not found.' }, 404);
+  if (!event) return privateJson({ error: 'Completed session not found.' }, 404);
   if (!id) {
     const { results } = await db.prepare(
       `SELECT b.id, COALESCE(b.signed_name, a.full_name) AS display_name, b.note, b.status, b.revision, b.user_id ${roster}
        ORDER BY CASE b.status WHEN 'pending' THEN 0 WHEN 'included' THEN 1 ELSE 2 END, b.updated_at DESC`
     ).bind(accountId, eventId).all<{ user_id: string }>();
-    return reply({ entries: await guestBookEntryKeys(results, accountId, eventId) });
+    return privateJson({ entries: await guestBookEntryKeys(results, accountId, eventId) });
   }
   const body = await request.json().catch(() => null) as { action?: unknown; revision?: unknown } | null;
   if ((body?.action !== 'include' && body?.action !== 'pass') ||
       typeof body.revision !== 'number' || !Number.isSafeInteger(body.revision) || body.revision < 1) {
-    return reply({ error: 'Choose an action for the current revision.' }, 400);
+    return privateJson({ error: 'Choose an action for the current revision.' }, 400);
   }
   const updated = await db.prepare(
     `UPDATE session_guest_book SET status = ?
      WHERE id = ? AND revision = ? AND id IN (SELECT b.id ${roster})`
   ).bind(body.action === 'include' ? 'included' : 'passed', id, body.revision, accountId, eventId).run();
-  return updated.meta?.changes ? reply({ success: true }) : reply({ error: 'This note changed. Read it again before reviewing.' }, 409);
+  return updated.meta?.changes ? privateJson({ success: true }) : privateJson({ error: 'This note changed. Read it again before reviewing.' }, 409);
 }

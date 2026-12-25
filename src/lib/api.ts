@@ -1781,11 +1781,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean): Promise<PendingSignup> => {
+    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean, firstNameShown?: boolean): Promise<PendingSignup> => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates }),
+        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates, first_name_shown: firstNameShown }),
       });
       const result = await handleResponse(res) as { verification_required?: boolean; signup_token?: string };
       if (!result.verification_required || !result.signup_token) {
@@ -1859,11 +1859,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    resetPassword: async (token: string, newPassword: string) => {
+    resetPassword: async (token: string, newPassword: string, emailCode?: string) => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, newPassword }),
+        body: JSON.stringify({ token, newPassword, ...(emailCode ? { email_code: emailCode } : {}) }),
       });
       return handleResponse(res);
     },
@@ -2244,12 +2244,6 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId, line_item_ids: lineItemIds }),
       });
     },
-    incrementStock: async (productId: string, amount: number, batchId?: string) => {
-      return authedFetch(`${API_URL}/api/rpc/increment-stock`, {
-        method: 'POST',
-        body: JSON.stringify({ product_id: productId, amount, batch_id: batchId }),
-      });
-    },
     truncateAll: async () => {
       if (!window.confirm('DANGER: This will permanently delete ALL data. This action cannot be undone. Are you sure?')) {
         throw new Error('Operation cancelled by user');
@@ -2289,12 +2283,6 @@ export const api = {
       return authedFetch(`${API_URL}/api/rpc/release-stock`, {
         method: 'POST',
         body: JSON.stringify({ invoice_id: invoiceId }),
-      });
-    },
-    giftSample: async (data: { customer_user_id: string; entry_ids: string[]; note?: string }) => {
-      return authedFetch(`${API_URL}/api/rpc/gift-sample`, {
-        method: 'POST',
-        body: JSON.stringify(data),
       });
     },
   },

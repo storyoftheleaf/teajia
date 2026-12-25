@@ -1,3 +1,14 @@
+---
+title: "How AR Create talks reach a tea record"
+kg:
+  id: teajia:ar-create-connection
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["teajia:ar-create-link"]
+---
+
 # AR Create talks in the tea record
 
 A local connector reads AR Create through its existing loopback library API. It

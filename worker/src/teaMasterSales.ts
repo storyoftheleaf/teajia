@@ -320,22 +320,6 @@ export function buildInvoiceReservationStatements(env: { DB: D1Database }, input
   return statements;
 }
 
-export async function replaceInvoiceReservations(env: { DB: D1Database }, input: {
-  accountId: string;
-  invoiceId: string;
-  lines: AuthorizedInvoiceLine[];
-  expiresAt: string;
-}): Promise<void> {
-  try {
-    await env.DB.batch(buildInvoiceReservationStatements(env, input));
-  } catch (error) {
-    if (/insufficient available stock/i.test(String((error as Error)?.message || error))) {
-      throw new SalesInvariantError(409, 'insufficient_available_stock');
-    }
-    throw new SalesInvariantError(503, 'stock_reservation_unavailable');
-  }
-}
-
 export function buildSettlementStatements(env: { DB: D1Database }, input: {
   accountId: string;
   invoice: Record<string, unknown>;

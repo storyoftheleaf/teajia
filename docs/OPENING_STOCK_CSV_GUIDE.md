@@ -1,3 +1,12 @@
+---
+title: "Loading a first stock list"
+kg:
+  id: teajia:opening-stock
+  type: document
+  status: active
+  audience: private
+---
+
 # Opening Stock CSV Guide
 
 Use the CSV importer in `/admin/inventory` for the first Australia stock load. Importing is faster and less error-prone than creating every tea manually.

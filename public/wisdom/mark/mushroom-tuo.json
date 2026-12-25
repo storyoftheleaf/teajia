@@ -1,0 +1,23 @@
+{
+  "id": "mushroom-tuo",
+  "name": "Mushroom tuo (jincha)",
+  "chineseName": "紧茶",
+  "altNames": [
+    "Mushroom Tuo",
+    "Mushroom Tuocha",
+    "Jincha",
+    "緊茶",
+    "蘑菇沱",
+    "班禅沱",
+    "班禪沱",
+    "Jin Cha"
+  ],
+  "appliesToTypes": [
+    "Sheng",
+    "Shou"
+  ],
+  "description": "Pu'er pressed into a thick head on a short stem, made above all for Tibet.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

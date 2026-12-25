@@ -29,7 +29,7 @@
       },
       {
         "layer": "type",
-        "text": "Raw pu’er starts as leaf from Yunnan’s large-leaf trees. The leaf is fried in a wok to [kill the green](sheng:making), then dried in the sun rather than by hot air, so some of its own activity survives. Kept loose, this tea stays close to [maocha](sheng:processing), the rough tea that other makers press into cakes. That surviving activity is why raw pu’er [keeps changing in storage](sheng:aging) over the years, and why where a tea has been kept becomes part of its history."
+        "text": "Raw pu’er starts as leaf from Yunnan’s large-leaf trees. The leaf is fried in a wok to [kill the green](sheng:making), then dried in the sun rather than by hot air, so some of its own activity survives. Kept loose, this tea stays close to [maocha](sheng:processing), the rough tea that other makers press into cakes. That surviving activity is part of why raw pu’er [keeps changing in storage](sheng:aging) over the years, and why where a tea has been kept becomes part of its history."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
     },
     {
       "claimId": "sheng:making",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:processing",

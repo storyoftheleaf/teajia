@@ -1,3 +1,12 @@
+---
+title: "Opening the Australian store"
+kg:
+  id: teajia:australia-launch
+  type: document
+  status: active
+  audience: private
+---
+
 # Australia Launch Playbook
 
 Use this when bringing Teajia Australia live for the first time. The in-app Launch Center at `/admin/account-settings` is the source of truth during launch. This document explains what each step means and what "ready" looks like.

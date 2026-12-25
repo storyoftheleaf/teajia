@@ -1,3 +1,12 @@
+---
+title: "Which colours may be used, and how"
+kg:
+  id: teajia:color-rules
+  type: document
+  status: active
+  audience: private
+---
+
 # COLOR_RULES.md: Teajia Structural Color & Styling Rules
 
 **Purpose:** Prevent theme-flip bugs, invisible text, hardcoded-rgba drift, and white-border-on-dark issues. These rules are mandatory for all component work.

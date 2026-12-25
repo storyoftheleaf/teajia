@@ -12,7 +12,6 @@ import {
   AXIS_INDENT,
   FACT,
   FACT_CLASS,
-  GROUND,
   HoldingRow,
   IndexList,
   Invitation,
@@ -26,6 +25,9 @@ import {
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../../wisdom/reference/wisdomDataEager';
+
+/** The heading beside its text on a laptop, above it on a phone (Adrian's pick, 2026-12-24). */
+const SPLIT_SECTION = 'mt-2 py-4 lg:mt-0 lg:py-6 lg:grid lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-x-4 lg:border-t lg:border-tea-border';
 
 interface FactGroup {
   label: string;
@@ -83,7 +85,7 @@ const FactStatement: React.FC<{
     if (anchor && hash === '#' + anchor) row.current?.scrollIntoView?.({ block: 'center' });
   }, [anchor, hash]);
   return (
-    <li ref={row} id={anchor} className={`${RULE_FULL} first:border-t-0 py-4 min-w-0`}>
+    <li ref={row} id={anchor} className={`${RULE_FULL} first:border-t-0 first:pt-0 py-3 min-w-0`}>
       <p className={`${FACT} ${MEASURE} min-w-0 break-words`}>{fact.text}</p>
       {detail}
       {!detail && cited.length > 0 && (
@@ -163,9 +165,9 @@ export const ReferenceFacts: React.FC<{
     {groupedFacts(facts.filter(isUsefulFact)).map(group => {
       const sectionId = `reference-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
       return (
-        <section key={group.label} aria-labelledby={sectionId} className={`${SPACE.section} ${GROUND} py-6`}>
-          <SectionHead id={sectionId} label={group.label} count={group.facts.length} />
-          <ul className={`list-none m-0 p-0 ${AXIS_INDENT}`}>
+        <section key={group.label} aria-labelledby={sectionId} className={SPLIT_SECTION}>
+          <SectionHead id={sectionId} label={group.label} />
+          <ul className={`list-none m-0 p-0 min-w-0 ${AXIS_INDENT} lg:pl-0 lg:ml-0`}>
             {group.facts.map(fact => <FactStatement key={fact.id} fact={fact} detail={factDetail?.(fact)} />)}
           </ul>
         </section>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
 import web from './generated/wisdomGraph.json';
 import { buildWeb, chainOf, teasUnder, webGaps, type ShopTeaInput } from './web';
 import { groupsFor, sayTies } from '../pages/wisdom/webDraw';
@@ -27,6 +28,21 @@ describe('the Wisdom web, read', () => {
     expect(teasUnder(built, 'fujian')).toContain('t:yancha-test');
     expect(built.N.has('n:apricot')).toBe(true);
     expect(groups('t:yancha-test')['tastes of']).toContain('n:apricot');
+  });
+
+  it('ties a plant to the place it grows in, its parents, and the shop teas made from it', () => {
+    expect(chainOf(built, 'rou-gui')).toEqual(['wuyi-mountains', 'fujian', 'c:china']);
+    expect(groups('rou-gui')['grows in']).toEqual(['wuyi-mountains']);
+    expect(groups('wuyi-mountains')['plants from here']).toContain('rou-gui');
+    expect(groups('huang-guan-yin')['comes from']).toEqual(['tie-guan-yin', 'huang-jin-gui']);
+    expect(groups('tie-guan-yin')['parent of']).toEqual(['huang-guan-yin']);
+    const withPlant = buildWeb([{ id: 'x', name: 'X', href: '/x', type: 'Oolong', notes: [], plants: ['rou-gui'] }]);
+    expect(teasUnder(withPlant, 'rou-gui')).toEqual(['t:x']);
+  });
+
+  it('names only stand-in pictures that exist', () => {
+    const missing = [...built.N.values()].map(node => node.leaf).filter(leaf => leaf && !existsSync(`public${leaf}`));
+    expect(missing).toEqual([]);
   });
 
   it('walks a place up to its country, nearest first', () => {

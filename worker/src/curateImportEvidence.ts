@@ -1,3 +1,5 @@
+import { digestOf } from './secretText';
+
 export const LEGACY_DOC_MAX_SCAN_BYTES = 128 * 1024;
 export const LEGACY_DOC_MAX_OUTPUT_CHARS = 64 * 1024;
 export const IMPORT_SOURCE_MAX_BYTES = 5 * 1024 * 1024;
@@ -181,11 +183,6 @@ function converterFor(mediaType: string): string | null {
 
 function bytesFromText(value: string): Uint8Array {
   return new TextEncoder().encode(value);
-}
-
-async function sha256(bytes: Uint8Array): Promise<string> {
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
 async function blobBytes(blob: Blob): Promise<Uint8Array> {
@@ -463,7 +460,7 @@ async function normalizeOne(source: StoredImportSource, converters: EvidenceConv
     } else {
       throw new EvidenceNormalizationError('source_unavailable', 'Source bytes are unavailable');
     }
-    originalHash = await sha256(originalBytes);
+    originalHash = await digestOf(originalBytes);
   } catch (error) {
     return failed(error instanceof EvidenceNormalizationError ? error.code : 'source_read_failed', error);
   }
@@ -496,7 +493,7 @@ async function normalizeOne(source: StoredImportSource, converters: EvidenceConv
     if (cached && cached.sourceHash === originalHash && cached.converter === converter
       && cached.version === IMPORT_EVIDENCE_CONVERTER_VERSION
       && cached.text.length <= IMPORT_DERIVED_TEXT_MAX_CHARS && cached.text.trim()) {
-      const cachedContentHash = await sha256(bytesFromText(cached.text));
+      const cachedContentHash = await digestOf(bytesFromText(cached.text));
       if (cachedContentHash === cached.contentHash) {
         text = cached.text;
         reused = true;
@@ -521,7 +518,7 @@ async function normalizeOne(source: StoredImportSource, converters: EvidenceConv
         throw new EvidenceNormalizationError('heic_conversion_failed', errorMessage(error));
       }
       if (!jpeg.byteLength || jpeg.byteLength > IMPORT_SOURCE_MAX_BYTES) throw new EvidenceNormalizationError('heic_conversion_invalid');
-      const jpegHash = await sha256(jpeg);
+      const jpegHash = await digestOf(jpeg);
       const jpegName = source.name.replace(/\.(?:heic|heif)$/i, '') + '.jpg';
       vision = { mediaType: 'image/jpeg', bytes: jpeg, contentHash: jpegHash };
       if (!reused) {
@@ -549,7 +546,7 @@ async function normalizeOne(source: StoredImportSource, converters: EvidenceConv
 
     if (text == null) throw new EvidenceNormalizationError('source_normalization_failed');
     text = assertDerivedText(text);
-    const contentHash = await sha256(bytesFromText(text));
+    const contentHash = await digestOf(bytesFromText(text));
     return {
       sourceId: source.id,
       kind,

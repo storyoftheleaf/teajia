@@ -1,3 +1,12 @@
+---
+title: "What an agent may do in Teajia"
+kg:
+  id: teajia:agent-tools
+  type: document
+  status: active
+  audience: private
+---
+
 # Voice and agent control (MCP)
 
 > Moved verbatim from CLAUDE.md on 2026-11-03 so it loads only when needed. The short rules stay in [CLAUDE.md](../../CLAUDE.md).

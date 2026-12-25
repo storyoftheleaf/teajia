@@ -27,6 +27,8 @@
 // followed by a write is not enough: both requests can read "one left" before
 // either writes.
 
+import { toHex } from './secretText';
+
 export type SeatDoor = 'request' | 'link' | 'open' | null;
 
 /** A historic self-attested row is evidence only for a casual Pour sit. */
@@ -134,7 +136,7 @@ export function seatKey(value: unknown): string | null {
  */
 export async function seatIdFromKey(eventId: string, key: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`teajia-seat:${eventId}:${key}`));
-  return `seat-${[...new Uint8Array(digest)].slice(0, 16).map(byte => byte.toString(16).padStart(2, '0')).join('')}`;
+  return `seat-${toHex(digest.slice(0, 16))}`;
 }
 
 /** Whether a repeat is used at all: only at a by-link door, where a name may be all there is. */

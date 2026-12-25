@@ -77,23 +77,6 @@ export async function readStockSplit(db: D1Database, accountId: string, productI
   return fitSplit(total, list, stored);
 }
 
-/** Split by place for many teas at once (Manage's shelf), each fitted to its own total. */
-export async function readStockSplits(db: D1Database, accountId: string, totals: Map<string, number>): Promise<Map<string, StockSplit>> {
-  const out = new Map<string, StockSplit>();
-  const places = await listStockPlaces(db, accountId);
-  if (!places.length) return out;
-  const rows = await db.prepare(`SELECT product_id, place_id, amount FROM product_stock_places WHERE account_id = ?`).bind(accountId).all();
-  const stored = new Map<string, Map<string, number>>();
-  for (const row of (rows.results ?? []) as any[]) {
-    const id = String(row.product_id);
-    if (!totals.has(id)) continue;
-    if (!stored.has(id)) stored.set(id, new Map());
-    stored.get(id)!.set(String(row.place_id), Number(row.amount));
-  }
-  for (const [id, map] of stored) out.set(id, fitSplit(totals.get(id) ?? 0, places, map));
-  return out;
-}
-
 /** A condition every split write carries, so it lands only beside the movement it belongs to. */
 export interface SplitGuard { sql: string; binds: unknown[] }
 

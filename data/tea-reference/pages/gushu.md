@@ -6,6 +6,7 @@ label: Gushu
 native_name: 古树
 parent: none
 class: any
+leaf: sheng
 visibility: public
 source_ids:
   - ancient-tea-plantations-2022

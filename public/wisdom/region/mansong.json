@@ -1,0 +1,12 @@
+{
+  "id": "mansong",
+  "name": "Mansong",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": null,
+  "description": "A village area on Yibang mountain in Mengla County, named for the small leaf tea once sent to the Qing court.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

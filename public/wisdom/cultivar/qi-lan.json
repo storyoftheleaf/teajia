@@ -3,31 +3,24 @@
   "name": "Qi Lan",
   "chineseName": "奇兰",
   "altNames": [
+    "Qilan",
     "Rare Orchid"
   ],
   "originCountry": "China",
   "originRegion": "Southern Fujian",
   "developedYear": null,
   "parentage": null,
-  "description": "'Rare Orchid'. An oolong plant of southern Fujian, usually traced to Pinghe, that was later planted in the Wuyi Mountains too. In Wuyi it is made into rock oolong. Bai Ya Qi Lan, or White Bud Qi Lan, is a separate selection from Pinghe, approved in 1996.",
+  "description": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
   "plantType": null,
   "environment": null,
   "processing": null,
   "oxidation": null,
   "roasting": null,
   "versatility": null,
-  "distribution": {
-    "china": [
-      "Fujian Province (Wuyi Mountains, Anxi, Pinghe)"
-    ]
-  },
+  "distribution": null,
   "expressions": {
-    "Wuyi Rock Oolong (Yancha)": {
-      "Qi Lan Yancha": "A Wuyi rock oolong."
-    },
-    "Southern Fujian Oolong": {
-      "Qi Lan Oolong": "An oolong from its home region."
-    }
+    "Wuyi Rock Oolong (Yancha)": {},
+    "Southern Fujian Oolong": {}
   },
   "sensory": null,
   "authorshipRung": "drafted",

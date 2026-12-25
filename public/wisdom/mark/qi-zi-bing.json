@@ -1,0 +1,22 @@
+{
+  "id": "qi-zi-bing",
+  "name": "Seven-son cake",
+  "chineseName": "七子饼",
+  "altNames": [
+    "Qi Zi Bing",
+    "Qizi Bing",
+    "Qizibing",
+    "Chi Tse Beeng",
+    "Seven Son",
+    "Seven Sons",
+    "七子餅"
+  ],
+  "appliesToTypes": [
+    "Sheng",
+    "Shou"
+  ],
+  "description": "The round, flat pu'er cake, usually 357 grams, stacked and wrapped in sevens.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

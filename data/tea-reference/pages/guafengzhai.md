@@ -5,6 +5,7 @@ kind: tea_area
 label: Guafengzhai
 native_name: 刮风寨
 parent: greater-yiwu
+leaf: sheng
 visibility: public
 source_ids:
   - chestnut-tea-intercrop-2021

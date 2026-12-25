@@ -7,6 +7,7 @@ native_name: 铁观音
 parent: oolong
 made_in:
   - anxi
+leaf: oolong-rolled
 visibility: public
 source_ids:
 ---

@@ -51,7 +51,7 @@ describe('no shared admin password', () => {
     const db = new SqliteD1();
     seedIdentity(db, { userId: 'owner', accountId: 'acc-shop' });
     db.sqlite.prepare(`UPDATE users SET email = 'owner@teajia.test', username = 'technicianofthesacred' WHERE id = 'owner'`).run();
-    db.sqlite.prepare(`INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES ('r1', 'owner', 'tok', datetime('now', '+1 hour'))`).run();
+    db.sqlite.prepare(`INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES ('proven-r1', 'owner', 'tok', datetime('now', '+1 hour'))`).run();
     const weak = await post(db, '/api/auth/reset-password', { token: 'tok', newPassword: 'technicianofthesacred' });
     expect(weak.status).toBe(400);
     expect(weak.body.code).toBe('weak_password');

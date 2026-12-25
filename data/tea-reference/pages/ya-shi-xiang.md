@@ -5,6 +5,8 @@ kind: cultivar
 label: Ya Shi Xiang
 native_name: 鸭屎香
 parent: none
+grows_in: phoenix-mountain
+leaf: oolong-dark
 visibility: public
 source_ids:
   - he-shaking-2026
