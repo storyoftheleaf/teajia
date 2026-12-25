@@ -22,7 +22,7 @@ import { api } from '../../lib/api';
 import { hostArticlesOpen } from '../../lib/hostArticles';
 import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
-  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH, ProgressTrack,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH,
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';

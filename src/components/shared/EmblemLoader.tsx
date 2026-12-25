@@ -49,5 +49,3 @@ export const EmblemLoader: React.FC<{ size?: number; className?: string }> = ({
     </div>
   );
 };
-
-export default EmblemLoader;

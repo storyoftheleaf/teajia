@@ -146,5 +146,3 @@ export const WalkthroughDock: React.FC = () => {
     </div>
   );
 };
-
-export default WalkthroughDock;

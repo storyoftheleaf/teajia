@@ -278,5 +278,3 @@ export const PricingRow: React.FC<PricingRowProps> = ({
     </div>
   );
 };
-
-export default PricingRow;

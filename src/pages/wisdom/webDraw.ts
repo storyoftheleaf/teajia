@@ -11,6 +11,7 @@
  * is a kind of a double line, found on a dotted line, tastes of a dashed line
  * (wisdomWeb.css).
  */
+import { tinyPhoto } from '../../lib/smallShopPhoto';
 import { brushName, noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
 
 /** How tall a name's tap area is in the columns. */
@@ -294,7 +295,7 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       let fill = '';
       const face = node.photo ?? node.leaf;
       if (face) {
-        fill = photoFill(defs, `night-p${patterns += 1}`, face);
+        fill = photoFill(defs, `night-p${patterns += 1}`, tinyPhoto(face));
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
       const family = node.kind === 'family';

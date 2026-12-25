@@ -10,7 +10,6 @@
  *
  * Run with: npx vitest run src/pages/advise/AdviseIndex.test.tsx
  */
-import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

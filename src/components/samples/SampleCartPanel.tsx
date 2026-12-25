@@ -398,5 +398,3 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
     </div>
   );
 };
-
-export default SampleCartPanel;

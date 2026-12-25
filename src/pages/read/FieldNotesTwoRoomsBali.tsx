@@ -13,6 +13,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { pBody, plateLabel, cap } from './articleParts';
 
 const moreLinks = [
   { to: '/read/essay',   kicker: 'First Person', title: 'Just Leaf and Water', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
@@ -21,34 +22,6 @@ const moreLinks = [
 ];
 
 // ─── Shared sub-styles ───────────────────────────────────────────────────────
-const pBody: React.CSSProperties = {
-  fontFamily: F.body,
-  fontSize: S.body,
-  lineHeight: 1.8,
-  color: C.taupe,
-  margin: '0 0 18px',
-};
-
-const plateLabel: React.CSSProperties = {
-  position: 'absolute',
-  left: 14,
-  bottom: 12,
-  fontFamily: F.mono,
-  fontSize: 9,
-  letterSpacing: '0.18em',
-  textTransform: 'uppercase',
-  color: C.gold,
-};
-
-const cap: React.CSSProperties = {
-  fontFamily: F.body,
-  fontStyle: 'italic',
-  fontSize: 13,
-  lineHeight: 1.5,
-  color: C.dim,
-  marginTop: 12,
-};
-
 // ─── Component ───────────────────────────────────────────────────────────────
 const FieldNotesTwoRoomsBali: React.FC = () => {
   const [accent, setAccent] = useState<string>(ACCENTS[0]);

@@ -14,8 +14,8 @@ import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
 import { GoogleDoor } from '../components/auth/GoogleDoor';
+import { inputClass } from '../components/auth/inputClass';
 
-const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
 const labelClass = "block label-caps text-tea-text-sec mb-1";
 
 export default function SignUpPage() {
@@ -41,6 +41,7 @@ export default function SignUpPage() {
   const [verificationCode, setVerificationCode] = useState('');
   const [isEditingSignup, setIsEditingSignup] = useState(false);
   const [verificationExpired, setVerificationExpired] = useState(() => Boolean(pendingSignup && pendingSignup.expiresAt <= Date.now()));
+  const [codeResent, setCodeResent] = useState(false);
   const [verificationFailures, setVerificationFailures] = useState(0);
   const { checked: emailUpdates, choose: chooseEmailUpdates } = useSignupEmailConsent();
 
@@ -107,6 +108,7 @@ export default function SignUpPage() {
   const handleResendSignup = async () => {
     if (!pendingSignup) return;
     setError('');
+    setCodeResent(false);
     setLoading(true);
     try {
       const rotated = await auth.resendSignup(pendingSignup);
@@ -114,6 +116,7 @@ export default function SignUpPage() {
       setVerificationCode('');
       setVerificationFailures(0);
       setVerificationExpired(false);
+      setCodeResent(true);
     } catch (err: unknown) {
       setError((err as Error)?.message || 'A new code could not be sent. Please try again.');
     } finally {
@@ -170,6 +173,7 @@ export default function SignUpPage() {
           >
             Resend code
           </button>
+          {codeResent && <p role="status" className="text-center text-ui-13 text-tea-text">A new code is on its way. The last one no longer works.</p>}
           <button
             type="button"
             onClick={() => { setEmail(pendingSignup.email); setIsEditingSignup(true); setError(''); }}

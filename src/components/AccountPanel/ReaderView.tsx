@@ -26,10 +26,9 @@ const LinkCluster: React.FC<{
       <span>{hint}</span>
     </div>
     <div className="w-8 h-px bg-tea-gold/40 mt-2 mb-3.5 ml-[22px]" aria-hidden="true" />
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
       {links.map((link, i) => (
-        <React.Fragment key={link.label}>
-          {i > 0 && <span className="text-tea-text-dim" aria-hidden="true">·</span>}
+        <span key={link.label} className="inline-flex items-center gap-x-2.5">
           <Button variant="plain" type="button"
             onClick={link.onClick}
             className="tap-target font-display text-ui-15 text-tea-text-sec hover:text-tea-text transition-colors"
@@ -37,7 +36,9 @@ const LinkCluster: React.FC<{
           >
             {link.label}
           </Button>
-        </React.Fragment>
+          {/* The dot stays with the word before it, so no line opens or stands on a dot alone. */}
+          {i < links.length - 1 && <span className="text-tea-text-dim" aria-hidden="true">·</span>}
+        </span>
       ))}
     </div>
   </div>
@@ -113,7 +114,6 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         ]}
       />
 
-      <div className="pb-nav lg:pb-8" />
     </div>
   );
 };

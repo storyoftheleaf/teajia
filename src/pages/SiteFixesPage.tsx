@@ -81,7 +81,7 @@ const SiteFixesPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-dvh bg-tea-bg pb-nav-gap-lg">
+    <div className="page-bleed min-h-dvh bg-tea-bg pb-nav-gap-lg">
       <div className="max-w-[720px] mx-auto px-6 lg:px-8 pt-8">
         <button onClick={() => navigate('/account')} className="flex items-center gap-1.5 text-tea-text-sec hover:text-tea-text mb-6 tap-target">
           <ArrowLeft className="w-4 h-4" weight="bold" />

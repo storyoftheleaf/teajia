@@ -1,4 +1,5 @@
 import { stampDay } from './serverStamp';
+import { romanShort } from './roman';
 
 export interface WhatsAppOrderItem {
   name: string;
@@ -224,51 +225,6 @@ export interface CollectionBasketItem {
   priceUsd?: number | null;   // total quoted price for this line, when the curator set one
 }
 
-export function buildCollectionBasketMessage(opts: {
-  collectionTitle: string;
-  collectionUrl: string;
-  curatorDisplayName?: string | null;
-  items: CollectionBasketItem[];
-  /** Optional free-text note for the whole basket. */
-  note?: string | null;
-}): string {
-  const lines: string[] = [];
-  lines.push(`Hi, I've been looking through your collection "${opts.collectionTitle}" and I'd like to request a few things:`);
-  lines.push('');
-  if (opts.curatorDisplayName) {
-    lines.push(`Curated by ${opts.curatorDisplayName}`);
-    lines.push('');
-  }
-  let total = 0;
-  let haveAnyPrice = false;
-  for (const item of opts.items) {
-    const noteStr = item.note ? ` (${item.note})` : '';
-    const priceStr = (item.priceUsd !== null && item.priceUsd !== undefined)
-      ? ` ($${item.priceUsd})`
-      : '';
-    if (item.priceUsd !== null && item.priceUsd !== undefined) {
-      total += Number(item.priceUsd);
-      haveAnyPrice = true;
-    }
-    if (item.outOfStock) {
-      lines.push(`• ${item.name}: asking about availability${noteStr}`);
-    } else {
-      lines.push(`• ${item.name}: ${item.quantity}${item.quantityUnit}${priceStr}${noteStr}`);
-    }
-  }
-  if (haveAnyPrice) {
-    lines.push('');
-    lines.push(`Total: $${Math.round(total * 100) / 100}`);
-  }
-  if (opts.note && opts.note.trim()) {
-    lines.push('');
-    lines.push(`Note: ${opts.note.trim()}`);
-  }
-  lines.push('');
-  lines.push(opts.collectionUrl);
-  return lines.join('\n');
-}
-
 /** Open WhatsApp with a pre-filled status update message */
 export function openWhatsAppStatus(phone: string, opts: Parameters<typeof buildStatusMessage>[0]): void {
   const message = buildStatusMessage(opts);
@@ -276,11 +232,6 @@ export function openWhatsAppStatus(phone: string, opts: Parameters<typeof buildS
 }
 
 // ── Tasting Event: Send my picks ───────────────────────────────────────────
-
-const ROMAN_NUMERALS = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function roman(n: number): string {
-  return ROMAN_NUMERALS[n] ?? String(n + 1);
-}
 
 export interface TastingPick {
   teaName: string;
@@ -308,8 +259,8 @@ export function buildTastingPicksMessage(opts: {
     const buyTag = p.wouldBuy ? ' · would order' : '';
     const tail = verdictLabel ? `${verdictLabel}${buyTag}` : (p.wouldBuy ? 'would order' : '');
     lines.push(tail
-      ? `${roman(i)}. ${p.teaName} · ${tail}`
-      : `${roman(i)}. ${p.teaName}`
+      ? `${romanShort(i)}. ${p.teaName} · ${tail}`
+      : `${romanShort(i)}. ${p.teaName}`
     );
   });
 

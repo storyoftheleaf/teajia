@@ -55,24 +55,9 @@ export function normalizeNotes(tasting: TastingData | undefined | null): NoteEnt
   });
 }
 
-/** Replaces the notes array on a tasting object with a normalized version. */
-export function withNotes(tasting: TastingData, notes: NoteEntry[]): TastingData {
-  return { ...tasting, notes };
-}
-
 /** Returns only the starred (published) notes, preserving order. */
 export function starredNotes(tasting: TastingData | undefined | null): NoteEntry[] {
   return normalizeNotes(tasting).filter(n => n.starred);
-}
-
-/** Create a fresh captured note, optionally tagged with a section. */
-export function makeNote(text: string, section?: NoteEntry['section']): NoteEntry {
-  return {
-    id: generateId(),
-    text,
-    section,
-    capturedAt: new Date().toISOString(),
-  };
 }
 
 /**

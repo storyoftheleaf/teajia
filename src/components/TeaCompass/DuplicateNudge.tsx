@@ -86,5 +86,3 @@ export const DuplicateNudge: React.FC<DuplicateNudgeProps> = ({
     </motion.div>
   );
 };
-
-export default DuplicateNudge;

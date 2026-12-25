@@ -344,5 +344,3 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
     </div>
   );
 };
-
-export default ReportPaymentAction;

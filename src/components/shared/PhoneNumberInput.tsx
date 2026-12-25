@@ -78,7 +78,7 @@ export function PhoneNumberInput({
   };
 
   return (
-    <div className={`flex border border-tea-border rounded-md overflow-hidden bg-tea-bg focus-within:border-tea-gold transition-colors ${className}`}>
+    <div className={`flex border border-tea-border rounded-[var(--radius-control)] overflow-hidden bg-tea-bg focus-within:border-tea-gold transition-colors ${className}`}>
       {/* The country as a short button, "ID +62", so the number keeps the width on a phone.
           The picker itself lies over it unseen and opens with the whole names. */}
       <div className="relative flex shrink-0 items-center gap-1.5 border-r border-tea-border pl-3 pr-2 text-ui-14 text-tea-text" data-phone-country>

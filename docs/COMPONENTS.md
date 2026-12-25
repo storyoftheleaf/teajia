@@ -57,7 +57,12 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The amounts a tea or piece is sold in, with each total | `productOffers(source)` | `src/lib/productOffers.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 | A date the worker stamped ("2026-12-16 06:18:46", UTC with no zone written) | `serverStampDate(stamp)`: the UTC moment, or null; never `new Date(stamp)` or a hand-made `replace(' ', 'T') + 'Z'` | `src/lib/serverStamp.ts` |
-| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
+| A day or a moment written for a person ("Dec 23, 2026", "Dec 23, 2026, 10:16 AM") | `stampDay(value)` (`{ year: false }` leaves the year out), `stampMoment(value)`; a day in a short list ("December 23") `stampDayMonth(value)`; never a bare `toLocaleDateString()`, which writes 12/23/2026 | `src/lib/serverStamp.ts` |
+| Two letters for a person or supplier with no photo; a tea's place on a tasting table (I to XII) | `initialsOf(name)`; `romanShort(index)` | `src/lib/initials.ts`, `src/lib/roman.ts` |
+| A status word in Manage's lists and records | `StatusPill` | `src/admin/components/StatusPill.tsx` |
+| A Read article's small parts: paragraph, plate label and caption, fact rows, a conversation's numbered questions | `pBody`, `pAnswer`, `plateLabel`, `cap`, `FactRow`, `Movement`, `hexA` | `src/pages/read/articleParts.tsx` |
+| Two written names of one tea thing compared without cutting a number in half (7572 never inside 75720) | `matchKey`, `containsWholeToken` | `src/wisdom/matchKey.ts` |
+| What an order or a capture comes to, in each money, and a tea's worked-out shelf price in Curate | `orderMoney`, `ledgerLinePrice`, `purchaseSpendInUsd`, `curateShelfPreview` | `src/components/curate/curatePricing.ts` |
 ## A tea, as the shop shows it
 | Need | Use | Lives in |
 |---|---|---|
@@ -65,7 +70,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The same card over the current page | `AlcoveModal` | `src/components/shop/AlcoveModal.tsx` |
 | **The shop's own tea page with an add-on on top** (the pattern for any other page that shows a tea) | `LinkTeaPage` with `top`, `footer`, `yoursLine`; it renders `ProductPage` itself | `src/components/shop/LinkTeaPage.tsx`, used by `PublicCollectionPage`, `PayInvoiceTeas` and the Tea Chest (`CellarView`, a tea the shop shows, by `publicProductId`) |
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
-| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
+| A tea on a private link (collection, invoice), opened on the shop's own page | `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item is built in `linkTeaItem.ts`), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
 | A tea's code (V1T12, V13O2 for teaware) that opens the tea when tapped, on Curate's Library cards, Stock's rows (laptop and phone) and the count bar | `TeaCodeButton`; the code itself from `useTeaShortCode(product)` (pure `teaShortCodeOf`) | `src/components/shared/TeaCodeButton.tsx`, `src/admin/hooks/useTeaShortCode.ts` |
 | The Wisdom page for each plant kind (mother tree, single bush, gushu, wild, garden bushes): `PLANT_KIND_PAGE`, `plantPageHref()`, `isPlantPage()`. The tea box's plant figure and line words link there, and the plant's grade page lists the teas picked from it | `PLANT_KIND_PAGE` | `src/lib/plantFacts.ts` |
@@ -102,6 +107,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 ## Prices, amounts, the cart
 | Need | Use | Lives in |
 |---|---|---|
+| An amount from a shop's records beside its currency's code ("USD 1,250.00"), empty when there is none (wholesale orders) | `fmtCodeAmount(amount, currency)` | `src/utils/formatNumber.ts` |
 | A price in the viewer's currency | `useShopPrice()` | `src/components/shop/shopPrice.ts` |
 | Currency names and aliases (CNY is `Yuan`, TWD is `NT`) | `canonicalCurrency`, `knownCurrency`, `rateToUsd` | `src/lib/currency.ts` |
 | Freight, markup, cost guard (server) | `shippingRate.ts`, `markup.ts`, `costCurrency.ts` | `worker/src/`; read `docs/claude/money.md` |
@@ -194,7 +200,6 @@ There is one cart. A collection's or invoice's Add goes into it.
 |---|---|---|
 | A tasting, or a longer continuation | `TastingSession` | `src/components/tasting/TastingSession.tsx` |
 | The impression fields | `YourImpression` | `src/components/tasting/YourImpression.tsx` |
-| The tasting a tea shows (owner, community, source) | `useProductTasting` | `src/hooks/useProductTasting.ts` |
 | Tasting photographs | `TastingPhotographRow` | `src/components/tasting/TastingPhotographRow.tsx` |
 | A table's hours and its plan (Adrian, 2026-12-15, "From and until"): the hour line opens "It begins at" (six warm hours) and "and ends at" (1, 1½, 2 or 3 hours, or another time); the line reads as a range (`rangeWords`). The plan is optional, on a quiet "A plan, if you like" line: a few moments, each a time and a few words (ready made: arrive and settle, first tea, a last cup), or "Guests may come and go", with when those pouring arrive by. A table with an end and no plan simply ends (`kind` null). Shown on the guest page and, to someone asked to pour, on the pour invite (`pourer`, `pourersBy`) | `PlanTray`, `GatheringTimingShown`, `timingPayload`, `readyMoments`, `planWords`; words `rangeWords`, `clockPlus`, `TABLE_LENGTHS`, `flowWords`, `flowMoments` | `src/components/host/tableCard/GatheringTiming.tsx`, `src/lib/tableWords.ts`; server `worker/src/gatheringTiming.ts` (`PUT /api/me/tables/:id/timing`) |
 | Asking someone to share their teas at a gathering (Adrian, 2026-12-13): the host makes a link per person, sees each answer and the hours they locked in, takes one back; the person opens it, says yes with their hours and an email code, or not this time; the invite links the host's page when it is published and the gathering's own page only for a table people can find without its link | `PourInvites`, `pourerWords`; the invite page `PourInvitePage` (`firstWindow`, `windowProblem`) | `src/components/host/PourInvites.tsx` (Guests part of `/account/host/:id`), `src/pages/PourInvitePage.tsx` at `/pour/:token`; server `worker/src/gatheringPourers.ts`; a yes joins the guest page's "Pouring:" line |
@@ -222,6 +227,7 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 |---|---|---|
 | A link to sign in or sign up that brings the person back | `authPagePath('signin' \| 'signup', returnTo)` | `src/lib/authNavigation.ts` |
 | Coming back to the tasting after joining | `tastingReturnPath` | same file |
+| The text field on the pages that make or claim an account (sign up, a guest's invite, accepting an account invite) | `inputClass` | `src/components/auth/inputClass.ts` |
 | Continue with Google | `googleSignInHref(`${API_URL}/api/auth/google?return=<path>`)` adds this tab's nonce; `App.tsx` accepts the returned token only through `googleSignInWasStartedHere` | `SignInPage.tsx`, `SignUpPage.tsx`, `src/lib/googleSignInNonce.ts` |
 | Request another reset link from sign-in or an unusable reset link | `PasswordRecovery` | `src/components/auth/PasswordRecovery.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
@@ -330,7 +336,7 @@ Never write `/signin?returnTo=...` by hand.
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A page's code asked for with the page itself, on a cold open of its address (written into `index.html` by the build; a new section or Manage room is added to the list) | `ROUTE_MODULES` in `routeFilesPlugin` | `scripts/route-files-plugin.mjs` |
-| The small copy of a shop photo for a row, a square or a little photo (made by `scripts/shop-photo-small.py`) | `smallShopPhoto` | `src/lib/smallShopPhoto.ts` |
+| The small copy of a site photo (made by `scripts/shop-photo-small.py`): a shop photo in a row or square, a thumbnail or map disc, a tea space's plate | `smallShopPhoto`, `tinyPhoto`, `spacePhotoSet` | `src/lib/smallShopPhoto.ts` |
 | A read `index.html` sends before the scripts arrive (an invoice, the shop, a tea), handed to the page once, only for the same person and address | `takeEarlyRead` | `src/lib/earlyRead.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |

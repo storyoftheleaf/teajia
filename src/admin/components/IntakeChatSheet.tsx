@@ -263,5 +263,3 @@ export const IntakeChatSheet: React.FC<Props> = ({ importId, itemId, itemLabel, 
     </AnimatePresence>
   );
 };
-
-export default IntakeChatSheet;

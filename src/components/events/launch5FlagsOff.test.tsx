@@ -1,7 +1,6 @@
 // The launch-5 flags-off audit (todo/reviews/launch-5-flags-off-audit.md on
 // build/l5-flags-off-audit): the site's part. With every switch off, a guest
 // and the shop read what main (13143c89) showed them.
-import React from 'react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';

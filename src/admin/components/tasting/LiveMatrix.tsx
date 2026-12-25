@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Heart, ThumbsUp, Minus, ThumbsDown, Bookmark } from 'lucide-react';
 import { LoadFailed } from '../../../components/shared/LoadFailed';
 import type { HostLiveProps } from './TastingControlRoom';
+import { romanShort } from '../../../lib/roman';
 
 function VerdictDot({ v, wouldBuy, quality }: { v?: string; wouldBuy?: boolean; quality?: number | null }) {
   let icon: React.ReactNode = null;
@@ -141,5 +142,3 @@ export function LiveMatrix({ liveQuery, completed }: HostLiveProps) {
   );
 }
 
-const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-function romanShort(i: number): string { return ROMAN[i] ?? String(i + 1); }

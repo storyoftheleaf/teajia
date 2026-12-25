@@ -386,7 +386,7 @@ for (const size of SIZES) {
           await late.page.goto(made.path);
           await expect(late.page.getByTestId('table-full')).toHaveText('This table is full.');
           await expect(late.page.getByRole('button', { name: 'Reserve my seat' })).toHaveCount(0);
-          await expect(late.page.getByRole('button', { name: 'Join the waitlist' })).toHaveCount(0);
+          await expect(late.page.getByRole('button', { name: 'Join the waiting list' })).toHaveCount(0);
           await assertClean(late);
           await shoot(late, `5-${tag}`);
         } finally { await late.context.close(); }
@@ -437,7 +437,7 @@ for (const size of SIZES) {
         try {
           await visitor.page.goto(`/m/${guest!.token}`);
           const menu = visitor.page.getByRole('heading', { name: 'Tea menu' }).locator('xpath=..');
-          await expect(menu).toContainText('3 selections curated for this session');
+          await expect(menu).toContainText('3 teas, in pouring order');
           await assertClean(visitor);
           await shoot(visitor, `6-${tag}`);
         } finally { await visitor.context.close(); }

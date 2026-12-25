@@ -25,5 +25,3 @@ export const LogoWordmark: React.FC<LogoWordmarkProps> = ({
     />
   );
 };
-
-export default LogoWordmark;

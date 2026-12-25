@@ -242,7 +242,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
                 key={article.id}
                 onClick={event => void openArticle(article.id, event.currentTarget)}
                 disabled={loadingArticleId === article.id}
-                className="w-full text-left px-4 md:px-6 py-4 hover:bg-tea-surface/60 transition-colors group"
+                className="w-full text-left px-4 md:px-6 lg:px-10 py-4 hover:bg-tea-surface/60 transition-colors group"
               >
                 <div className="flex items-start gap-3">
                   <div className="flex-1 min-w-0">

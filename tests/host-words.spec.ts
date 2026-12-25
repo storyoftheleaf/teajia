@@ -70,7 +70,7 @@ test('joining a full table explains the wait and moves focus to the guest’s ow
   const ask = page.getByTestId('pass-ask');
   await ask.getByLabel('Your name').fill('Mei');
   await ask.getByLabel('WhatsApp number').fill('811222444');
-  await ask.getByRole('button', { name: 'Join the waitlist', exact: true }).click();
+  await ask.getByRole('button', { name: 'Join the waiting list', exact: true }).click();
   const pass = page.getByTestId('your-pass');
   await expect(pass.getByRole('heading', { name: 'On the waiting list' })).toBeFocused();
   await expect(pass).toContainText('If a seat opens, the host will answer you.');
@@ -200,7 +200,7 @@ test('at a full by-link table, says so and offers no waiting list', async ({ pag
   await mock(page, session({ door: 'link', requires_approval: 0, seats_remaining: 0, confirmed_count: 6 }));
   await page.goto('/event/ana-table');
   await expect(page.getByTestId('table-full')).toHaveText('This table is full.');
-  await expect(page.getByRole('button', { name: 'Join the waitlist' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Join the waiting list' })).toHaveCount(0);
   await noSideScroll(page);
 });
 

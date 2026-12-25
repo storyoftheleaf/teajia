@@ -220,5 +220,3 @@ export const WisdomVerificationControl: React.FC<WisdomVerificationInput> = inpu
   if (platformRole !== 'platform_owner' || !activeAccountId) return null;
   return <OwnerWisdomVerificationControl {...input} accountId={activeAccountId} />;
 };
-
-export default WisdomVerificationControl;

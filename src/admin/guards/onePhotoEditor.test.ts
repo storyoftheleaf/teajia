@@ -16,7 +16,6 @@ const CROPPER_HOME = 'src/components/shared/SquareCropModal.tsx';
 
 const KEEPS_THE_WHOLE_PHOTO: Record<string, string> = {
   'src/components/curate/CurateRecordTools.tsx': 'private attachments (receipts, business cards, PDFs)',
-  'src/components/curate/RecordTools.tsx': 'private attachments (receipts, business cards, PDFs)',
   'src/components/TeaCompass/import/ImportInput.tsx': 'import: the analysis reads the whole photo',
   'src/components/TeaCompass/import/ImportEvidencePreview.tsx': 'import evidence',
   'src/components/TeaCompass/LedgerView.tsx': 'a receipt on a ledger line',

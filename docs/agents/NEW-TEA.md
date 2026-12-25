@@ -172,7 +172,7 @@ he has now, where they are kept, and how the tea travelled.
   leaf, then the cup, then anything else. The package or label photo stays in
   Curate as evidence, not in the shop gallery. Until the connector can upload,
   commit the files to `public/photos/shop-teas/<tea-slug>-<bowl|leaf|cup>.webp`, run
-  `python3 scripts/shop-photo-small.py` (it makes the small copies the shop's list shows) and
+  `python3 scripts/shop-photo-small.py` (it makes the small copies the shop's list and the Wisdom map show) and
   set them with `set_tea_image` and `add_tea_images` as root-relative paths.
 - Repeat back T code, total and place for every number he gives.
 

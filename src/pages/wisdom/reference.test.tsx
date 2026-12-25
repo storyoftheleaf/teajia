@@ -1470,13 +1470,11 @@ describe('guide words at the top of a long list', () => {
     expect((html.match(/class="sticky /g) ?? []).length).toBe(1);
   });
 
-  it('marks each break with a guide mark that half-hangs into the label margin', () => {
+  it('starts each guide mark on the same left edge as the rows it heads', () => {
     const html = render('/wisdom/regions');
-    // Half of the 7.5rem label column, so the mark sits on neither axis and
-    // cannot be read as a label or as a value.
-    expect(html).toContain('sm:pl-[3.75rem]');
-    // A province inside a country hangs a step further in, at body size.
-    expect(html).toContain('sm:pl-[5.25rem]');
+    const heads = html.match(/class="scroll-mt-12 [^"]*"/g) ?? [];
+    expect(heads.length).toBeGreaterThan(10);
+    expect(heads.filter(head => /\bpl-/.test(head))).toEqual([]);
   });
 });
 

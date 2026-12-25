@@ -26,7 +26,7 @@ import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from '
 import { createServiceAvailabilityGuard, shouldReportServiceIncident } from './serviceAvailability';
 import type { ShippingRoute } from '../components/shared/routeFreight';
 import type { SupplierFreightBill, SupplierRenamePreview } from '../components/shared/supplierSheetTypes';
-import type { Account, AccountApplication, AccountKind, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, DbArticle, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
+import type { Account, AccountApplication, AccountMember, AccountMembership, AccountRole, AdminContributor, Bundle, ContributorOption, ContributorWrite, CurateReceiptProposal, PlatformRole, ReviewedDbArticle, TastingData } from '../types';
 import type {
   FavoriteWrite,
   PaymentMethod,
@@ -3602,8 +3602,6 @@ export const api = {
       authedFetch(`${API_URL}/api/admin/tasting-impressions/${encodeURIComponent(impressionId)}/words`, {
         method: 'PUT', body: JSON.stringify(data),
       }),
-    update: (id: string, data: { edited_text?: string; attribution_name?: string; attribution_detail?: string }) =>
-      authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     promote: (id: string, data: { edited_text: string; attribution_name: string; attribution_detail?: string }) =>
       authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/promote`, { method: 'POST', body: JSON.stringify(data) }),
     dismiss: (id: string) => authedFetch(`${API_URL}/api/admin/tasting-note-candidates/${id}/dismiss`, { method: 'POST' }),

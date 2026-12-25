@@ -8,7 +8,6 @@ import { CapsTabs } from '../../../../components/shared/CapsTabs';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { CartPanel } from '../../../../components/shared/CartPanel';
 import { PointerMenu } from '../../../../components/shared/PointerMenu';
-import { money } from '../../../../components/shared/BuyingBasket';
 import type { TeaCompassEntry } from '../../../../components/curate/types';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { api } from '../../../../lib/api';

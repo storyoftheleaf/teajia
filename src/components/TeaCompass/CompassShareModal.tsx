@@ -353,5 +353,3 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
     </motion.div>
   );
 };
-
-export default CompassShareModal;

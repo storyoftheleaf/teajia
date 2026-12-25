@@ -14,6 +14,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, ACCENTS,
 } from './immersive';
+import { pBody, plateLabel, cap } from './articleParts';
 
 const moreLinks = [
   { to: '/read/legend', kicker: 'Legend', title: "The Immortals' Cliff", blurb: 'The Da Hong Pao mother trees of Wuyi.' },
@@ -22,34 +23,6 @@ const moreLinks = [
 ];
 
 // ─── Shared sub-styles ────────────────────────────────────────────────────────
-const pBody: React.CSSProperties = {
-  fontFamily: F.body,
-  fontSize: S.body,
-  lineHeight: 1.8,
-  color: C.taupe,
-  margin: '0 0 18px',
-};
-
-const plateLabel: React.CSSProperties = {
-  position: 'absolute',
-  left: 14,
-  bottom: 12,
-  fontFamily: F.mono,
-  fontSize: 9,
-  letterSpacing: '0.18em',
-  textTransform: 'uppercase',
-  color: C.gold,
-};
-
-const cap: React.CSSProperties = {
-  fontFamily: F.body,
-  fontStyle: 'italic',
-  fontSize: 13,
-  lineHeight: 1.5,
-  color: C.dim,
-  marginTop: 12,
-};
-
 // ─── Boil-stage card ──────────────────────────────────────────────────────────
 const BoilStage: React.FC<{
   cn: string;

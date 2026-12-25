@@ -3,7 +3,6 @@
  *
  * Run with: npx vitest run src/pages/wisdom/lineage.test.tsx
  */
-import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';

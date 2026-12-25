@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Shield, ShieldCheck, Store, Users, Check, Loader2,
   ChevronDown, ChevronUp, Plus, Copy,
-  AlertTriangle, RefreshCw, ClipboardList, X, Boxes, 
+  AlertTriangle, RefreshCw, ClipboardList, X, Boxes,
 } from 'lucide-react';
 import { TeaCup } from '../../components/TeaCupIcon';
 import { api } from '../../lib/api';
@@ -1018,5 +1018,3 @@ export const PlatformAdminView: React.FC<PlatformAdminViewProps> = ({ embedded =
     </div>
   );
 };
-
-export default PlatformAdminView;

@@ -1,9 +1,9 @@
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
-import { faceVendorLine, fileNameWords, filterFaceVendors, orderFaceVendors, suggestVendorForFile, toFaceVendor, vendorFacePhoto, vendorInitials } from './vendorFaces';
+import { faceVendorLine, fileNameWords, filterFaceVendors, orderFaceVendors, suggestVendorForFile, toFaceVendor, vendorFacePhoto } from './vendorFaces';
+import { initialsOf } from '../../lib/initials';
 import { VendorFace } from './VendorFace';
 import { VendorFaceGallery } from './VendorFaceGallery';
 
@@ -54,9 +54,9 @@ describe('vendor faces', () => {
   });
 
   it('falls back to initials when there is no photo', () => {
-    expect(vendorInitials('Maple Bay')).toBe('MB');
-    expect(vendorInitials('Lin')).toBe('LI');
-    expect(vendorInitials('')).toBe('·');
+    expect(initialsOf('Maple Bay')).toBe('MB');
+    expect(initialsOf('Lin')).toBe('LI');
+    expect(initialsOf('')).toBe('·');
     const html = renderToStaticMarkup(<VendorFace name="Maple Bay" />);
     expect(html).toContain('MB');
     expect(html).not.toContain('<img');

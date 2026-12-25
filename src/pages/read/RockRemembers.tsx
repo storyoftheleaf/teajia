@@ -14,6 +14,7 @@ import {
   S, C, F, ImmersiveRoot, ImmersiveNav, AccentSwatches, MoreFooter,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { pAnswer, qa, Movement, cap, plateLabel, briefK, briefV } from './articleParts';
 
 const moreLinks = [
   { to: '/read/earth-water-fire', kicker: 'Conversation', title: 'Earth, Water, Fire', blurb: 'A Jingdezhen potter on the vessels that hold the tea.' },
@@ -21,68 +22,47 @@ const moreLinks = [
   { to: '/read/leaf-to-liquor', kicker: 'The Art of Tea', title: 'From Leaf to Liquor', blurb: 'How a single leaf becomes the six colours of tea.' },
 ];
 
-const qa = (q: string, body: React.ReactNode) => ({ q, body });
-
-const pBody: React.CSSProperties = { fontFamily: F.body, fontSize: S.body, lineHeight: 1.8, color: C.taupe, margin: '0 0 16px' };
-const qStyle: React.CSSProperties = { fontFamily: F.display, fontStyle: 'italic', fontWeight: 500, fontSize: 'clamp(21px,2.6vw,26px)', lineHeight: 1.34, color: C.warm, margin: '0 0 18px', paddingLeft: 20, borderLeft: `2px solid ${C.gold}` };
-
 const movementI = [
   qa('People speak of “rock rhyme”, yán yùn, as if it were something mystical. What is it, really?', (
     <>
-      <p style={pBody}>It is not mystical. It is the mountain, tasted. The bushes here grow from cracks in the cliff, in soil that is more stone than earth. The root works for everything it gets, and you drink that work. A coolness at the back of the throat, like wet rock after rain.</p>
-      <p style={{ ...pBody, margin: 0 }}>If a tea has it, you do not need to be told. Your body knows before your mind does.</p>
+      <p style={pAnswer}>It is not mystical. It is the mountain, tasted. The bushes here grow from cracks in the cliff, in soil that is more stone than earth. The root works for everything it gets, and you drink that work. A coolness at the back of the throat, like wet rock after rain.</p>
+      <p style={{ ...pAnswer, margin: 0 }}>If a tea has it, you do not need to be told. Your body knows before your mind does.</p>
     </>
   )),
   qa('For someone who has never climbed Wuyi, describe it.', (
-    <p style={{ ...pBody, margin: 0 }}>Narrow gorges. Red cliffs. Mist that does not lift until midday. Tea bushes growing where no sensible plant would dare. It is beautiful, but it is not gentle, and the best teas never come from gentle places.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Narrow gorges. Red cliffs. Mist that does not lift until midday. Tea bushes growing where no sensible plant would dare. It is beautiful, but it is not gentle, and the best teas never come from gentle places.</p>
   )),
   qa('Does the place make the tea, or the maker?', (
-    <p style={{ ...pBody, margin: 0 }}><span style={{ color: C.dim, fontStyle: 'italic' }}>(he laughs)</span> That is like asking whether the river or the bank makes the water move. The mountain gives. My work is only to not waste what it gives.</p>
+    <p style={{ ...pAnswer, margin: 0 }}><span style={{ color: C.dim, fontStyle: 'italic' }}>(he laughs)</span> That is like asking whether the river or the bank makes the water move. The mountain gives. My work is only to not waste what it gives.</p>
   )),
 ];
 
 const movementII = [
   qa('Your roasting is famous, and slow. Why charcoal, when machines are easier?', (
     <>
-      <p style={pBody}>Because the fire must breathe. Charcoal gives a living heat; it rises and falls, and I rise and fall with it. A machine holds one temperature, and the tea learns nothing.</p>
-      <p style={{ ...pBody, margin: 0 }}>Over charcoal, the leaf is persuaded. Some of my roasts take three passes across many weeks.</p>
+      <p style={pAnswer}>Because the fire must breathe. Charcoal gives a living heat; it rises and falls, and I rise and fall with it. A machine holds one temperature, and the tea learns nothing.</p>
+      <p style={{ ...pAnswer, margin: 0 }}>Over charcoal, the leaf is persuaded. Some of my roasts take three passes across many weeks.</p>
     </>
   )),
   qa('Weeks?', (
-    <p style={{ ...pBody, margin: 0 }}>Tea is in no hurry. Why should I be? I roast, then I let the tea rest and remember. Then I taste, and roast again only if it asks. The hardest skill is knowing when to stop, and then stopping.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Tea is in no hurry. Why should I be? I roast, then I let the tea rest and remember. Then I taste, and roast again only if it asks. The hardest skill is knowing when to stop, and then stopping.</p>
   )),
   qa('How do you know when it is right?', (
-    <p style={{ ...pBody, margin: 0 }}>When the smoke and the flower meet, and neither one is louder. You cannot measure it. You can only sit with enough tea, for enough years, until the leaf will tell you itself.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>When the smoke and the flower meet, and neither one is louder. You cannot measure it. You can only sit with enough tea, for enough years, until the leaf will tell you itself.</p>
   )),
   qa('Does anything still surprise you about the fire?', (
-    <p style={{ ...pBody, margin: 0 }}>Every year. The same charcoal, the same leaf, and still the tea finds a way to teach me something. The day it stops surprising me is the day I should put down the basket.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>Every year. The same charcoal, the same leaf, and still the tea finds a way to teach me something. The day it stops surprising me is the day I should put down the basket.</p>
   )),
 ];
 
 const movementIII = [
   qa('Who taught you?', (
-    <p style={{ ...pBody, margin: 0 }}>My father, and his silence. He rarely explained. He would hand me a cup and watch my face. If I frowned, he would only say, “Again.” I hated it. Now I teach my daughter the same way.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>My father, and his silence. He rarely explained. He would hand me a cup and watch my face. If I frowned, he would only say, “Again.” I hated it. Now I teach my daughter the same way.</p>
   )),
   qa('Will she stay?', (
-    <p style={{ ...pBody, margin: 0 }}>That is not for me to decide. I can only give her the mountain and the fire, and hope they keep her the way they kept me. The rock remembers longer than we do. Whatever I get wrong, the mountain will correct in the next generation.</p>
+    <p style={{ ...pAnswer, margin: 0 }}>That is not for me to decide. I can only give her the mountain and the fire, and hope they keep her the way they kept me. The rock remembers longer than we do. Whatever I get wrong, the mountain will correct in the next generation.</p>
   )),
 ];
-
-const Movement: React.FC<{ numeral: string; label: string; items: { q: string; body: React.ReactNode }[] }> = ({ numeral, label, items }) => (
-  <section style={{ maxWidth: 680, margin: '0 auto', padding: '0 24px' }}>
-    <div data-reveal style={{ display: 'flex', alignItems: 'center', gap: 18, margin: 'clamp(34px,5vw,56px) 0 clamp(30px,4vw,44px)' }}>
-      <span style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 30, color: C.gold, lineHeight: 1 }}>{numeral}</span>
-      <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.22)' }} />
-      <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.dim }}>{label}</span>
-    </div>
-    {items.map((it, i) => (
-      <div key={i} data-reveal style={{ marginBottom: 'clamp(32px,5vw,50px)' }}>
-        <p style={qStyle}>{it.q}</p>
-        {it.body}
-      </div>
-    ))}
-  </section>
-);
 
 const RockRemembers: React.FC = () => {
   const [accent, setAccent] = useState<string>(ACCENTS[0]);
@@ -245,11 +225,6 @@ const RockRemembers: React.FC = () => {
 };
 
 // shared sub-styles
-const plateLabel: React.CSSProperties = { position: 'absolute', left: 14, bottom: 12, fontFamily: F.mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.gold };
-const cap: React.CSSProperties = { fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 1.5, color: C.dim, marginTop: 12 };
-const briefK: React.CSSProperties = { fontFamily: F.ui, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.dim };
-const briefV: React.CSSProperties = { fontFamily: F.body, fontSize: 15, color: C.ink, textAlign: 'right' };
-
 const Meter: React.FC<{ label: string; value: string; pct: number }> = ({ label, value, pct }) => (
   <div>
     <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.taupe, marginBottom: 7 }}>

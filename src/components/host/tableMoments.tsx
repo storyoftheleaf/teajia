@@ -98,7 +98,9 @@ export function useTableMoments(props: HostTablePartProps): { ended: boolean; mo
     words: teas.length ? countWords(teas.length, 'tea', 'teas') : '',
     body: <div className="space-y-6"><HostTeaPicker {...props} /><HostTableReading tableId={tableId} /></div>,
   };
-  const wayMoment: TableMoment = { key: 'way', title: 'The way in', ask: '', words: 'The way in', glyph: GLYPH.way, body: <WalkthroughEditor {...props} /> };
+  const wayMoment: TableMoment = { key: 'way', title: 'The way in', ask: 'Add the address',
+    // Someone has a seat and their pass cannot say where: the line asks for it.
+    words: coming.length > 0 && !ended && detail.table.has_address === 0 ? '' : 'The way in', glyph: GLYPH.way, body: <WalkthroughEditor {...props} /> };
   const askedMoment: TableMoment = {
     key: 'asked', title: 'Asked for a seat', ask: '', glyph: GLYPH.asked,
     words: asked.length ? `${firstNames(asked.map(guest => guest.full_name))} ${asked.length === 1 ? 'asks' : 'ask'} for a seat` : '',

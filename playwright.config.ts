@@ -22,7 +22,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Two on GitHub's four core machines, measured 2026-12-25 on three eighths of
+  // the suite: two passed 905 tests with none flaky, in about three quarters of the
+  // time of one; four starved the dev server and 18 tests failed.
+  workers: process.env.CI ? 2 : undefined,
   reporter: 'html',
   use: {
     baseURL: externalBaseURL ?? 'http://localhost:7777',

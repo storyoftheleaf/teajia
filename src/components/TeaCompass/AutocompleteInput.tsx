@@ -264,5 +264,3 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
     </div>
   );
 };
-
-export default AutocompleteInput;

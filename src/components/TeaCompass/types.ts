@@ -6,7 +6,6 @@ import {
   TEA_TYPES as WISDOM_TEA_TYPES,
   TEA_FORMS as WISDOM_TEA_FORMS,
   SEASONS as WISDOM_SEASONS,
-  STORAGE_STYLES as WISDOM_STORAGE_STYLES,
 } from '../../wisdom/vocabulary';
 import { REGION_NAMES } from '../../wisdom/regions';
 
@@ -267,8 +266,6 @@ export const TEA_FORMS: TeaForm[] = [...WISDOM_TEA_FORMS];
 
 export const SEASONS: Season[] = [...WISDOM_SEASONS];
 
-export const STORAGE_OPTIONS: Storage[] = [...WISDOM_STORAGE_STYLES];
-
 // Teaware categories
 export const TEAWARE_CATEGORIES: TeawareCategory[] = ['Pot', 'Cup', 'Gaiwan', 'Fair Cup', 'Tray', 'Storage', 'Tool', 'Other'];
 
@@ -333,28 +330,6 @@ export function generateTeaKey(entry: Pick<TeaCompassEntry, 'name' | 'type' | 'y
     .replace(/[^a-z0-9-]/g, '')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
-}
-
-/**
- * Returns the public-safe metadata to include in a compass share.
- * Strips vendor costs, private notes, and buying details.
- */
-export function compassShareMetadata(entry: TeaCompassEntry): Record<string, unknown> {
-  return {
-    name: entry.name,
-    chineseName: entry.chineseName,
-    type: entry.type,
-    form: entry.form,
-    year: entry.year,
-    season: entry.season,
-    originRegion: entry.originRegion,
-    category: entry.category,
-    teaKey: entry.teaKey,
-    photo: null,
-    teawareCategory: entry.teawareCategory,
-    material: entry.material,
-    capacityMl: entry.capacityMl,
-  };
 }
 
 /**

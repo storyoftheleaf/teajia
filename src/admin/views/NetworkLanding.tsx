@@ -91,5 +91,3 @@ export const NetworkLanding: React.FC = () => {
     </div>
   );
 };
-
-export default NetworkLanding;

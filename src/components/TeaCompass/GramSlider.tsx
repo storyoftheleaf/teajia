@@ -241,5 +241,3 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
     </div>
   );
 };
-
-export default GramSlider;

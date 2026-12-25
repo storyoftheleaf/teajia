@@ -263,8 +263,6 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
   );
 };
 
-export default CaptureContextChips;
-
 /** Share, one control: in the chip row ('classic'), or wherever the 'flow' form places it. */
 export const CaptureShareButton: React.FC<{ onShare?: () => void }> = ({ onShare }) => (
     <>

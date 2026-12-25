@@ -1,3 +1,4 @@
+import { fmtCodeAmount } from '../../utils/formatNumber';
 import React, { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,6 +14,7 @@ import type {
   WholesaleOrderStatus,
   WholesaleTransitionBody,
 } from '../../types';
+import { stampDayMonth } from '../../lib/serverStamp';
 
 // ── WholesaleOrderTimeline: Surface 9 per docs/NETWORK_UI_BRIEF.md ──────────
 //
@@ -26,13 +28,6 @@ import type {
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-}
-
 function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -40,11 +35,6 @@ function formatDateTime(iso: string | null | undefined): string {
   const date = d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
   const time = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   return `${date} · ${time}`;
-}
-
-function formatAmount(amount: number | null | undefined, currency: string): string {
-  if (amount == null) return '';
-  return `${currency} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function transitionError(error: unknown, refreshOrder: () => void): string | null {
@@ -105,29 +95,29 @@ function currentStateSentence(
 
     case 'submitted':
       return role === 'buyer' ? (
-        <>You sent this to {supplierName} on {formatDate(order.submitted_at)}. Awaiting his confirmation.</>
+        <>You sent this to {supplierName} on {stampDayMonth(order.submitted_at)}. Awaiting his confirmation.</>
       ) : (
-        <>{buyerName} sent this on {formatDate(order.submitted_at)}. Confirm or reply with adjustments.</>
+        <>{buyerName} sent this on {stampDayMonth(order.submitted_at)}. Confirm or reply with adjustments.</>
       );
 
     case 'replied':
       return role === 'buyer' ? (
-        <>{supplierName} replied with adjustments on {formatDate(order.replied_at)}. Review the note and resubmit.</>
+        <>{supplierName} replied with adjustments on {stampDayMonth(order.replied_at)}. Review the note and resubmit.</>
       ) : (
-        <>You replied with adjustments on {formatDate(order.replied_at)}. Awaiting {buyerName}'s response.</>
+        <>You replied with adjustments on {stampDayMonth(order.replied_at)}. Awaiting {buyerName}'s response.</>
       );
 
     case 'confirmed':
       return role === 'buyer' ? (
-        <>{supplierName} confirmed your order on {formatDate(order.confirmed_at)}. They'll ship within the week and update with tracking when it goes out.</>
+        <>{supplierName} confirmed your order on {stampDayMonth(order.confirmed_at)}. They'll ship within the week and update with tracking when it goes out.</>
       ) : (
-        <>You confirmed {buyerName}'s order on {formatDate(order.confirmed_at)}. Ship when ready and add tracking.</>
+        <>You confirmed {buyerName}'s order on {stampDayMonth(order.confirmed_at)}. Ship when ready and add tracking.</>
       );
 
     case 'shipped':
       return role === 'buyer' ? (
         <>
-          {supplierName} shipped your order on {formatDate(order.shipped_at)}
+          {supplierName} shipped your order on {stampDayMonth(order.shipped_at)}
           {order.carrier ? ` with ${order.carrier}` : ''}.{' '}
           {order.tracking_number ? (
             <>
@@ -149,18 +139,18 @@ function currentStateSentence(
           ) : null}
         </>
       ) : (
-        <>You marked this shipped on {formatDate(order.shipped_at)}. {buyerName} will record receipt when it arrives.</>
+        <>You marked this shipped on {stampDayMonth(order.shipped_at)}. {buyerName} will record receipt when it arrives.</>
       );
 
     case 'received':
       return role === 'buyer' ? (
-        <>Receipt was recorded on {formatDate(order.received_at)}. Stock is in your inventory.</>
+        <>Receipt was recorded on {stampDayMonth(order.received_at)}. Stock is in your inventory.</>
       ) : (
-        <>{buyerName} marked this received on {formatDate(order.received_at)}.</>
+        <>{buyerName} marked this received on {stampDayMonth(order.received_at)}.</>
       );
 
     case 'cancelled': {
-      const cancelDate = formatDate(order.cancelled_at);
+      const cancelDate = stampDayMonth(order.cancelled_at);
       const cancelledBy =
         supplier && order.cancelled_by_account_id === supplier.id ? supplierName
         : order.cancelled_by_account_id === buyer.id ? buyerName
@@ -856,7 +846,7 @@ function buildTimeline(
 
   if (order.confirmed_at) {
     const shippingPart = showPrices && order.shipping_amount != null
-      ? ` Shipping estimated ${order.currency} ${order.shipping_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`
+      ? ` Shipping estimated ${fmtCodeAmount(order.shipping_amount, order.currency)}.`
       : '';
     events.push({
       iso: order.confirmed_at,
@@ -875,7 +865,7 @@ function buildTimeline(
 
   if (order.submitted_at) {
     const subtotalPart = showPrices && order.subtotal_amount != null
-      ? ` ${order.currency} ${order.subtotal_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} + shipping.`
+      ? ` ${fmtCodeAmount(order.subtotal_amount, order.currency)} + shipping.`
       : '';
     events.push({
       iso: order.submitted_at,
@@ -917,7 +907,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
               </span>
             </div>
             {showPrices && <span className="font-mono text-ui-13 text-tea-text shrink-0">
-              {formatAmount(item.line_total, item.unit_price_currency || currency)}
+              {fmtCodeAmount(item.line_total, item.unit_price_currency || currency)}
             </span>}
           </div>
         ))}
@@ -933,7 +923,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
         {!hasMixedCurrency && subtotal_amount != null && (
           <div className="flex items-baseline justify-between gap-4">
             <span className="font-sans text-ui-11 uppercase tracking-[0.1em] text-tea-text-sec">Subtotal</span>
-            <span className="font-mono text-ui-13 text-tea-text">{formatAmount(subtotal_amount, currency)}</span>
+            <span className="font-mono text-ui-13 text-tea-text">{fmtCodeAmount(subtotal_amount, currency)}</span>
           </div>
         )}
         <div className="flex items-baseline justify-between gap-4">
@@ -941,13 +931,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices })
             {shipping_amount != null ? 'Shipping (added on confirm)' : 'Shipping'}
           </span>
           <span className="font-mono text-ui-13 text-tea-text">
-            {shipping_amount != null ? formatAmount(shipping_amount, currency) : 'Quote pending'}
+            {shipping_amount != null ? fmtCodeAmount(shipping_amount, currency) : 'Quote pending'}
           </span>
         </div>
         {!hasMixedCurrency && total_amount != null && (
           <div className="flex items-baseline justify-between gap-4 pt-1">
             <span className="font-sans text-ui-11 uppercase tracking-[0.1em] text-tea-text">Total</span>
-            <span className="font-mono text-ui-13 text-tea-text font-medium">{formatAmount(total_amount, currency)}{shipping_amount == null && ' + shipping'}</span>
+            <span className="font-mono text-ui-13 text-tea-text font-medium">{fmtCodeAmount(total_amount, currency)}{shipping_amount == null && ' + shipping'}</span>
           </div>
         )}
       </div>
@@ -1054,12 +1044,12 @@ function ScopedTimeline({ accountId, orderId }: { accountId: string; orderId?: s
 
   // Build timestamps for header
   const timestampParts: string[] = [];
-  if (order.submitted_at) timestampParts.push(`Submitted ${formatDate(order.submitted_at)}`);
-  if (order.replied_at) timestampParts.push(`Replied ${formatDate(order.replied_at)}`);
-  if (order.confirmed_at) timestampParts.push(`Confirmed ${formatDate(order.confirmed_at)}`);
-  if (order.shipped_at) timestampParts.push(`Shipped ${formatDate(order.shipped_at)}`);
-  if (order.received_at) timestampParts.push(`Received ${formatDate(order.received_at)}`);
-  if (order.cancelled_at) timestampParts.push(`Cancelled ${formatDate(order.cancelled_at)}`);
+  if (order.submitted_at) timestampParts.push(`Submitted ${stampDayMonth(order.submitted_at)}`);
+  if (order.replied_at) timestampParts.push(`Replied ${stampDayMonth(order.replied_at)}`);
+  if (order.confirmed_at) timestampParts.push(`Confirmed ${stampDayMonth(order.confirmed_at)}`);
+  if (order.shipped_at) timestampParts.push(`Shipped ${stampDayMonth(order.shipped_at)}`);
+  if (order.received_at) timestampParts.push(`Received ${stampDayMonth(order.received_at)}`);
+  if (order.cancelled_at) timestampParts.push(`Cancelled ${stampDayMonth(order.cancelled_at)}`);
 
   const timelineEvents = buildTimeline(order, supplier, buyer, hasSell);
 

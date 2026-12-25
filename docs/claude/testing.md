@@ -40,34 +40,35 @@ Cloudflare Pages build for two days (six production deploys failed in a row),
 because the dev server transpiles a file only when a visited route imports it,
 and neither mobile spec opens the admin route that does. Fixed in `2f1b7ea3`.
 
-`.github/workflows/playwright.yml` is now the gate, on every push and pull
-request to main. Its `checks` job runs `npm run lint` (tsc), `npm run
-lint:worker-types`, `npm run test:src`, `npm run
-lint:colors`, `npm run build` and `npm run test:worker`, which is the class of
-check that would have caught the outage (since 2026-11-27 the worker suite runs
-as four `worker-tests` shards beside `checks-static`, and `checks` passes only
-when all of them did): none of them depend on a route being
-visited. `npm run lint` covers `src` only, not `worker/tsconfig.json`, and
-`wrangler deploy --dry-run` in the deploy workflow builds with esbuild, which
-strips types rather than checking them; worker type errors are ratcheted by
-`npm run lint:worker-types` in CI. `mobile` and `e2e` cover browser behavior; `e2e` builds first (two
-specs read `dist/` directly) and runs the full suite on the Desktop Chrome and
-Mobile Chrome projects, the two `tests/inventory-scroll.spec.ts` names
-explicitly, sharded six ways (`--shard=N/6`, `fail-fast: false`) because the
-unsharded suite measured 35 minutes of playwright time alone on faster
-hardware than this private repo's 2 vCPU runner tier gets, past the 30-minute
-cap the job used to carry. Pull-request changed-spec runs use the same six-shard
-selection and keep `e2e-changed` as their blocking combined result.
-`china-scan`, `platform-hardening` and `recovery` wire in the three suites
-(`test:china-scan`, `test:platform-hardening`, `test:recovery`) that
-previously had no CI lane at all; `recovery` runs `npm run build` once before
-Playwright starts so `playwright.recovery.config.ts`'s own
-`npm run build && npm run preview` webServer warms into its 120-second budget
-instead of racing it cold on a bare checkout. `tea-reference-preview.spec.ts`
-and `tea-reference-revision-workflow.spec.ts` stay out of CI:
-`playwright.config.ts` already excludes them, because they need a server
-started under `--mode tea-reference-preview` and a private
-`TEA_REFERENCE_HANDOFF_PATH` file that does not exist in the CI environment.
+`.github/workflows/playwright.yml` is the gate, on every pull request and on
+every push to main whose exact tree no pull request already passed. Its
+`checks` job joins `checks-static` (`npm run lint`, `lint:worker-types`,
+`test:src`, `lint:colors`, `test:china-scan`, `test:platform-hardening`),
+`build` and the two `worker-tests` shards. Apart from the admin journeys in
+`build` (below), none of them depend on a route being visited. `npm run lint` covers `src` only, not `worker/tsconfig.json`, and
+`wrangler deploy --dry-run` builds with esbuild, which strips types rather than
+checking them; worker type errors are ratcheted by `lint:worker-types`.
+`build` also runs `test:admin-behavior`; `mobile` runs `test:mobile`. `e2e-changed` runs the
+browser specs a pull request changed.
+
+`.github/workflows/browser-suite.yml` runs every browser spec on main, on the
+Desktop Chrome and Mobile Chrome projects (the two `tests/inventory-scroll.spec.ts`
+names), four shards, at most once every two hours. A red run names the commits
+since the one before it: `git log <previous sha>..<this sha>`. To test main
+now, use Run workflow on it.
+
+`recovery` runs nightly: it builds once before Playwright starts so
+`playwright.recovery.config.ts`'s own `npm run build && npm run preview` warms
+into its 120-second budget. `tea-reference-preview.spec.ts` and
+`tea-reference-revision-workflow.spec.ts` stay out of CI:
+`playwright.config.ts` excludes them, because they need a server started under
+`--mode tea-reference-preview` and a private `TEA_REFERENCE_HANDOFF_PATH` file.
+
+**Worker tests and databases.** `new SqliteD1('migrations')`, `new SqliteD1()`
+and `seedFromMigrations()` each hand back a private copy of a database built
+once per run (`worker/tests/helpers/databaseTemplate.ts`). Use them. A test
+that builds its own from `schema.sql` or the ledger costs up to half a second
+of a machine every time it runs.
 
 The final quarantined browser scenario, tasting-note promotion, now checks the
 product page's actual figure caption and runs in the blocking browser lanes.

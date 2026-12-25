@@ -1,5 +1,5 @@
 import '../../../styles/manage-rooms.css';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { LogisticsMutation } from './LogisticsControls';
 
 /** Keep recovery beside the action without discarding its form or retry intent. */

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { ManualCopyLink } from './ManualCopyLink';
 import { Check, Copy } from 'lucide-react';

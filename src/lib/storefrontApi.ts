@@ -3,7 +3,7 @@
 // by slug. Kept separate from `src/lib/api.ts` (owned by another workstream)
 // so the two can evolve in parallel without contract collisions.
 
-import type { Account, PublicProduct, InventoryItem } from '../types';
+import type { Account, InventoryItem } from '../types';
 import type { TeaEvent } from '../types/events';
 import { normalizeProduct, publicProductToInventoryItem } from './adapters';
 import { takeEarlyRead } from './earlyRead';

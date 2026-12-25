@@ -1,5 +1,5 @@
 import { photographShape } from '../../../lib/photographShape';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { familyApi } from '../../../lib/familyApi';
 import type { FamilyOfferedPhotograph } from '../../../lib/familyContract';

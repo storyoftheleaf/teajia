@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { spacePhotoSet } from '../../lib/smallShopPhoto';
 import { recapPath } from '../../lib/publicSitConnections';
 import { sessionPhotoSrc, usePublicSitRecap } from '../../lib/publicSitRecap';
 import { teaTableMoment, type TeaTableRecap, type TeaTableTasting } from '../../lib/teaTableContract';
@@ -179,11 +180,11 @@ export function SpacePiece({ space }: { space: PublicTeaSpace }) {
       <Link to={path} className="group block overflow-hidden border border-tea-border bg-tea-surface"
         aria-label={`${space.name}: see the space`}>
         {lead && (
-          <img src={mediaUrl(lead)} alt="" loading="lazy" className="block aspect-[3/2] w-full object-cover" />
+          <img src={mediaUrl(lead)} srcSet={spacePhotoSet(lead)} sizes="(min-width: 768px) 672px, 100vw" alt="" loading="lazy" className="block aspect-[3/2] w-full object-cover" />
         )}
         {row.length > 0 && (
           <span className={`mt-0.5 grid gap-0.5 ${ROW_COLUMNS[row.length]}`} aria-hidden="true">
-            {row.map(src => <img key={src} src={mediaUrl(src)} alt="" loading="lazy" className={`block w-full object-cover ${ROW_SHAPE[row.length]}`} />)}
+            {row.map(src => <img key={src} src={mediaUrl(src)} srcSet={spacePhotoSet(src)} sizes={ROW_SIZES[row.length]} alt="" loading="lazy" className={`block w-full object-cover ${ROW_SHAPE[row.length]}`} />)}
           </span>
         )}
         <span className="block px-4 pb-4 pt-4">
@@ -206,6 +207,8 @@ const ROW_COLUMNS = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'];
 // One photograph under the lead runs as a wide strip, so a plate with one
 // keeps the height of a plate with three instead of doubling it.
 const ROW_SHAPE = ['', 'aspect-[3/1]', 'aspect-square', 'aspect-square'];
+// Wider than the square on screen, because a landscape photograph fills it by its height.
+const ROW_SIZES = ['', '100vw', '(min-width: 768px) 500px, 75vw', '(min-width: 768px) 340px, 50vw'];
 
 /** The people who pour, side by side: portrait, name, their own line. */
 export function PeoplePiece({ people }: { people: ContributorListItem[] }) {

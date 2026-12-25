@@ -281,7 +281,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const heading = access.contributor.business_name
     ? <>For tea bought <span className="italic text-tea-readgold">at {access.contributor.business_name}</span></>
     : <>Pay <span className="italic text-tea-readgold">{access.contributor.display_name}</span></>;
-  const accountLinks = associationRows.length > 0 && (
+  // An invoice is owed to one account, so its link offers no other while that
+  // account has a way to pay: the other ones can be empty, a dead end.
+  const settledAccount = Boolean(access.invoice) && visibleCount > 0;
+  const accountLinks = !settledAccount && associationRows.length > 0 && (
     <nav aria-label="Payment account" className="mt-4 flex flex-wrap gap-2">
       <a href={(() => { const url = new URL(buildPaymentPageUrl(slug, null, 'https://teajia.com', context)); return `${url.pathname}${withToken(url.search, shareToken)}`; })()} className={`btn-chip tap-target${!accountSlug ? ' is-active' : ''}`}>Personal default</a>
       {associationRows.map(association => {
@@ -404,7 +407,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} retryKeep={retryKeep} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
-            <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
+            <div className={accountLinks ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
                 amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}

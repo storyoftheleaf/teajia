@@ -61,5 +61,3 @@ export function PaymentOrderSummary({ summary }: { summary: PaymentOrderSummaryD
     </div>
   );
 }
-
-export default PaymentOrderSummary;
