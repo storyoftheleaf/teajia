@@ -184,7 +184,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Returning a voided or cancelled invoice's stock to the shelf (grams for tea, pieces for teaware), each line with its own ledger balance and the place it left | `invoiceStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors and cancel use it |
 | Taking an order's stock once its money is confirmed, and leaving the reason on the order when the shelf cannot give it | `takeStockForConfirmedPayment` | `worker/src/orderLifecycle.ts`; Payments, Mark paid, PayPal and the agent's payment tools use it |
 | The shop listing that mirrors a product, carried listings too (one bound value, the product's id) | `LISTING_OF_PRODUCT` | `worker/src/listingOfProduct.ts` |
-| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen uses it |
+| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen and `convert_order_request` use it |
 | JSON about one person that no browser or edge may keep; `privateLinkJson` for a page opened by a secret link, whose address is never passed on | `privateJson`, `privateLinkJson` | `worker/src/privateJson.ts` |
 | Bytes as hex text, a file's fingerprint, comparing two secrets | `toHex`, `digestOf`, `sameSecret` (a string's fingerprint: `sha256Hex` in `inquiryDomain.ts`) | `worker/src/secretText.ts` |
 | Is this person the platform owner, read from the database (server) | `isPlatformOwner` | `worker/src/platformOwner.ts` |
