@@ -22,7 +22,7 @@ export type OrderPayment = InvoicePayment;
 export interface PayOrderActionProps {
   /** The `payment` object off the order. Null before an inquiry has been priced. */
   payment?: OrderPayment | null;
-  /** Order or invoice reference, shown beside the button so it can be quoted on a transfer. */
+  /** Quoted beside the button when the pay link carries no reference of its own. */
   reference?: string | null;
   /** A confirmed reservation still has a deadline when the shop only offers PayPal. */
   reservationDeadline?: string | null;
@@ -71,6 +71,9 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
   // number, and they are different strings. Keying on the wrong one would hand
   // a token to a page that then decides it belongs to a different order.
   const handoffReference = referenceFromPayUrl(payment?.pay_url);
+  // What the buyer types on a transfer is what the payment page prints, so
+  // the two screens never hand them two different references.
+  const transferReference = handoffReference || reference;
 
   const action = (
     <div
@@ -99,10 +102,10 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
           }).format(deadlineMs)}</time>.
         </p>
       )}
-      {payUrl && reference && (
+      {payUrl && transferReference && (
         <p className="text-ui-12 text-tea-text-sec min-w-0">
           Transfer reference{' '}
-          <span className="inline-block max-w-full font-mono text-tea-text break-words">{reference}</span>
+          <span className="inline-block max-w-full font-mono text-tea-text break-words">{transferReference}</span>
         </p>
       )}
     </div>
