@@ -846,7 +846,7 @@ export const PART: readonly PublicClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "Jian ware glaze",
-    "text": "The streaks are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
+    "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
     "sourceIds": [
       "wikipedia-en-jian-ware-2026"
     ],
@@ -884,7 +884,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "Jian ware kilns at Shuiji",
-    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes streaked like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
+    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
     "sourceIds": [
       "global-tea-hut-2018-05-p25",
       "wikipedia-en-jian-ware-2026"
@@ -913,7 +913,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "Shui Xian origin and Shui Xian white",
-    "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. How the first Shui Xian was found is told on the bush's own page.",
+    "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
     "sourceIds": [
       "wikipedia-zh-jianyang-2026"
     ],

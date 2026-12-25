@@ -22,7 +22,7 @@ Silver Needle is white tea made only from the unopened leaf bud. The Chinese nam
 
 ## A short window {#picking}
 
-The bud has to be taken before it unfolds into a leaf, and the most sought after picking is the first flush, roughly late March to early April. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them. [cite:wikipedia-en-baihao-yinzhen-2026]
+The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them. [cite:wikipedia-en-baihao-yinzhen-2026]
 
 ## Older than its big buds {#history}
 

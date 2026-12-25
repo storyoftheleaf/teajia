@@ -924,7 +924,7 @@ export const PART: readonly PublicClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "Plucking time, weather and withering",
-    "text": "The bud has to be taken before it unfolds into a leaf, and the most sought after picking is the first flush, roughly late March to early April. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
+    "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
     "sourceIds": [
       "wikipedia-en-baihao-yinzhen-2026"
     ],

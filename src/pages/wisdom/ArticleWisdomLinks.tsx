@@ -37,6 +37,7 @@ const DESTINATION_KIND: Array<[string, string]> = [
   ['/wisdom/type/', 'Tea type'],
   ['/wisdom/family/', 'Tea family'],
   ['/wisdom/region/', 'Growing place'],
+  ['/wisdom/producer/', 'Producer'],
 ];
 
 /**

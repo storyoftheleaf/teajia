@@ -561,7 +561,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "the style",
-    "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink for people who live on rich, heavy food in Mongolia, Xinjiang, Qinghai and Gansu.",
+    "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu.",
     "sourceIds": [
       "feng-2020"
     ],

@@ -15,7 +15,7 @@ source_ids:
 
 ## What Qing zhuan is {#definition}
 
-Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink for people who live on rich, heavy food in Mongolia, Xinjiang, Qinghai and Gansu. [cite:feng-2020]
+Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu. [cite:feng-2020]
 
 ## How the brick is made {#making}
 
