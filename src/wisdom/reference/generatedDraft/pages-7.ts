@@ -5,6 +5,94 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shai-hong",
+    "slug": "shai-hong",
+    "kind": "tea_type",
+    "label": "Shai Hong (sun-dried red)",
+    "visibility": "public",
+    "nativeName": "晒红",
+    "parentId": "red",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shai Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Shai Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Shai Hong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shan-lin-xi-nantou",
+    "slug": "shan-lin-xi-nantou",
+    "kind": "tea_area",
+    "label": "Shan Lin Xi",
+    "visibility": "public",
+    "nativeName": "杉林溪",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016",
+      "plants-altitude-2025",
+      "wang-altitude-2024",
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fir forest stream",
+        "sourceIds": [
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Afternoon fog",
+        "sourceIds": [
+          "wiki-slx-zh",
+          "wiki-taiwan-tea-en"
+        ]
+      },
+      {
+        "key": "tea",
+        "label": "Qingxin at height",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "gth-mountain-pass-2019",
+          "gth-tw-history-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Loggers first",
+        "sourceIds": [
+          "gth-mountain-pass-2019",
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "What height does to the leaf",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "wang-altitude-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shen-xiang",
     "slug": "shen-xiang",
     "kind": "leaf_grade",
@@ -12,6 +100,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "参香",
     "classOf": "any",
+    "leaf": "shou",
     "sourceIds": [
       "global-tea-hut-2017-03-p41",
       "global-tea-hut-2017-05-p17",
@@ -301,6 +390,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Shui Jin Gui",
     "visibility": "public",
     "nativeName": "水金龟",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -355,6 +446,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Shui Xian",
     "visibility": "public",
     "nativeName": "水仙",
+    "growsIn": "fujian",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2019-09-p55",
       "li-cp-2021",
@@ -432,6 +525,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Si Ji Chun (Four Seasons Spring)",
     "visibility": "public",
     "nativeName": "四季春",
+    "growsIn": "muzha",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2013-06-p2",
       "global-tea-hut-2016-09-p29",
@@ -558,6 +653,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "单株",
     "classOf": "any",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -634,6 +730,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Song Zhong",
     "visibility": "public",
     "nativeName": "宋种",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-07-p4",
       "global-tea-hut-2022-06-p2",
@@ -689,6 +787,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "糯米香",
     "classOf": "any",
+    "leaf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -716,6 +815,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "酸柑茶",
     "classOf": "own",
+    "leaf": "oolong-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -748,6 +848,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "台地茶",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -769,6 +870,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Taiwan",
     "visibility": "public",
     "nativeName": "台湾",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -809,6 +911,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "taiwan"
     ],
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -864,98 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Taiwan oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tea-heads",
-    "slug": "tea-heads",
-    "kind": "tea_type",
-    "label": "Tea heads",
-    "visibility": "public",
-    "nativeName": "老茶头",
-    "parentId": "puer",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tea heads are",
-        "sourceIds": []
-      },
-      {
-        "key": "formation",
-        "label": "How they form",
-        "sourceIds": []
-      },
-      {
-        "key": "old",
-        "label": "Why \"old\"",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tender-bud",
-    "slug": "tender-bud",
-    "kind": "leaf_grade",
-    "label": "Tender bud",
-    "visibility": "public",
-    "nativeName": "嫩芽",
-    "classOf": "any",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tender bud means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-bud-is-valued",
-        "label": "Why the trade values bud",
-        "sourceIds": []
-      },
-      {
-        "key": "on-pu-er",
-        "label": "What it means on pu'er",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells-you",
-        "label": "What the word does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "three-cranes",
-    "slug": "three-cranes",
-    "kind": "leaf_grade",
-    "label": "Three Cranes",
-    "visibility": "public",
-    "nativeName": "三鹤",
-    "parentId": "liu-bao",
-    "classOf": "liu-bao",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A factory's mark, not a style or a place",
-        "sourceIds": []
-      },
-      {
-        "key": "reading-the-label",
-        "label": "What the mark tells a buyer, and what it does not",
         "sourceIds": []
       }
     ]

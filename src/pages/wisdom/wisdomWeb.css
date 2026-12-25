@@ -36,6 +36,11 @@
 .wisdom-plate .plate-hero { position: relative; min-height: var(--wisdom-plate-hero-h); border-radius: var(--radius-lg, 10px); overflow: hidden; background: var(--tea-sunken); box-shadow: var(--wisdom-shadow-hero); }
 .wisdom-plate .plate-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .wisdom-plate .plate-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tea-bg-rgb) / 0) 25%, rgb(var(--tea-bg-rgb) / 0.8) 62%, var(--tea-bg) 96%); }
+.wisdom-plate .plate-photo.is-stand-in { opacity: 0.62; filter: saturate(0.55) blur(2.5px); }
+.wisdom-plate .plate-shade.is-stand-in { background: radial-gradient(120% 78% at 72% 8%, rgb(var(--tea-bg-rgb) / 0) 0%, rgb(var(--tea-bg-rgb) / 0.55) 45%, var(--tea-bg) 88%); }
+.wisdom-plate .plate-owner { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.wisdom-plate .plate-owner button { background: rgb(var(--tea-bg-rgb) / 0.72); }
+.wisdom-plate .plate-owner-said { flex-basis: 100%; margin: 0; text-align: right; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text); }
 .wisdom-plate .plate-words { position: absolute; left: 34px; right: 34px; bottom: 30px; }
 .wisdom-plate .plate-brush { font-family: var(--font-brush); font-size: var(--fs-wisdom-brush); line-height: 1; color: var(--tea-text); opacity: 0.92; text-shadow: var(--wisdom-shadow-brush); margin-bottom: 8px; }
 .wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long); }
@@ -165,3 +170,5 @@
   .wisdom-plate .plate-threads path { animation: none; stroke-dashoffset: 0; }
   .wisdom-full .full-panel { animation: none; }
 }
+.wisdom-full .night-plant { stroke-opacity: 1; }
+.wisdom-full .night-node.k-plant { opacity: 1; }

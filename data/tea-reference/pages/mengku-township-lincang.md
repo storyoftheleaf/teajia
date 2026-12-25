@@ -5,6 +5,7 @@ kind: tea_area
 label: Mengku
 native_name: 勐库
 parent: lincang
+leaf: sheng
 visibility: public
 source_ids:
   - ancient-tea-plantations-2022

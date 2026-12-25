@@ -5,6 +5,7 @@ kind: major_region
 label: Anhua
 native_name: 安化
 parent: none
+leaf: dark
 visibility: public
 source_ids:
 ---

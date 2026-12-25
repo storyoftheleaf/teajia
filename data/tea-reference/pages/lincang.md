@@ -5,6 +5,7 @@ kind: major_region
 label: Lincang
 native_name: 临沧
 parent: yunnan
+leaf: sheng
 visibility: public
 source_ids:
   - teadb-lincang

@@ -5,6 +5,7 @@ kind: tea_area
 label: Luxi
 native_name: 芦溪乡
 parent: qimen
+leaf: dark
 visibility: public
 source_ids:
   - global-tea-hut-2017-03-p15

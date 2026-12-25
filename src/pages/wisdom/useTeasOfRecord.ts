@@ -15,10 +15,16 @@ export type TeaRecordKind = 'cultivar' | 'mark' | 'style';
 export function teaIsOfRecord(product: PublicProduct, kind: TeaRecordKind, id: string): boolean {
   const item = publicProductToInventoryItem(product);
   if (item.category !== 'tea') return false;
-  if (kind === 'cultivar') {
-    return resolveLineage(item).cultivar?.id === id || nameWords(item).some(word => word.cultivar?.id === id);
-  }
+  if (kind === 'cultivar') return plantsOfTea(product).includes(id);
   return resolveRecord(item)[kind]?.id === id;
+}
+
+/** The plants a shop tea is made from, as its own page reads them. */
+export function plantsOfTea(product: PublicProduct): string[] {
+  const item = publicProductToInventoryItem(product);
+  if (item.category !== 'tea') return [];
+  const ids = [resolveLineage(item).cultivar?.id, ...nameWords(item).map(word => word.cultivar?.id)];
+  return [...new Set(ids.filter((value): value is string => Boolean(value)))];
 }
 
 /** The public shop's teas made from a plant, under a mark or in a style, for `ReferenceTeas`. */

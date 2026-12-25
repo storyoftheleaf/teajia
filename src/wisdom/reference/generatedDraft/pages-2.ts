@@ -11,6 +11,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Da Hong Pao",
     "visibility": "public",
     "nativeName": "大红袍",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "dahongpao-zhwiki",
@@ -86,6 +88,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大雪山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -122,6 +125,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Yunnan large leaf (Da Ye Zhong)",
     "visibility": "public",
     "nativeName": "云南大叶种",
+    "growsIn": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "dayecha-zhwiki",
@@ -184,6 +189,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "大理",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -219,6 +225,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "phoenix-mountain"
     ],
+    "leaf": "oolong-dark",
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
@@ -477,6 +484,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤庆",
     "parentId": "lincang",
+    "leaf": "red",
     "sourceIds": [
       "lincang-genomes-2022",
       "zhwiki-fengqing-county-2026",
@@ -527,6 +535,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Fo Shou, Buddha's Hand",
     "visibility": "public",
     "nativeName": "佛手",
+    "growsIn": "fujian",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "doaj-foshou-fruit-2026",
       "global-tea-hut-2015-01-p3",
@@ -591,6 +601,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "福鼎",
     "parentId": "fujian",
+    "leaf": "white",
     "sourceIds": [],
     "sections": [
       {
@@ -627,6 +638,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Fuding Da Bai",
     "visibility": "public",
     "nativeName": "福鼎大白茶",
+    "growsIn": "fuding",
+    "leaf": "white",
     "sourceIds": [
       "fddb-genome-2026",
       "fddh-genome-2026",
@@ -703,6 +716,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Fujian",
     "visibility": "public",
     "nativeName": "福建",
+    "leaf": "oolong",
     "sourceIds": [],
     "sections": [
       {
@@ -821,6 +835,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "佳葉龍茶",
     "parentId": "oolong",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -863,6 +878,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "革登 莽枝",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-06-p37",
       "global-tea-hut-2018-06-p43",

@@ -7,6 +7,7 @@ native_name: 台灣烏龍茶
 parent: oolong
 made_in:
   - taiwan
+leaf: oolong-rolled
 visibility: public
 source_ids:
 ---

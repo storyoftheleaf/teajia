@@ -5,12 +5,107 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tea-heads",
+    "slug": "tea-heads",
+    "kind": "tea_type",
+    "label": "Tea heads",
+    "visibility": "public",
+    "nativeName": "老茶头",
+    "parentId": "puer",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tea heads are",
+        "sourceIds": []
+      },
+      {
+        "key": "formation",
+        "label": "How they form",
+        "sourceIds": []
+      },
+      {
+        "key": "old",
+        "label": "Why \"old\"",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tender-bud",
+    "slug": "tender-bud",
+    "kind": "leaf_grade",
+    "label": "Tender bud",
+    "visibility": "public",
+    "nativeName": "嫩芽",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tender bud means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-bud-is-valued",
+        "label": "Why the trade values bud",
+        "sourceIds": []
+      },
+      {
+        "key": "on-pu-er",
+        "label": "What it means on pu'er",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells-you",
+        "label": "What the word does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "three-cranes",
+    "slug": "three-cranes",
+    "kind": "leaf_grade",
+    "label": "Three Cranes",
+    "visibility": "public",
+    "nativeName": "三鹤",
+    "parentId": "liu-bao",
+    "classOf": "liu-bao",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A factory's mark, not a style or a place",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "What the mark tells a buyer, and what it does not",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tie-guan-yin",
     "slug": "tie-guan-yin",
     "kind": "cultivar",
     "label": "Tie Guan Yin, the plant",
     "visibility": "public",
     "nativeName": "铁观音",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2016-09-p49",
       "global-tea-hut-2018-08-p23",
@@ -93,6 +188,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Tie Luo Han",
     "visibility": "public",
     "nativeName": "铁罗汉",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "chen-2018-wuyi-metabolites",
       "global-tea-hut-2019-09-p45",
@@ -166,6 +263,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "anxi"
     ],
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -233,6 +331,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "桐木",
     "parentId": "wuyi-mountains",
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "lapsang-enwiki",
@@ -319,6 +418,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "沱茶",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "liu-2019",
@@ -488,6 +588,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "野生",
     "classOf": "any",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -510,6 +611,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "乌岽山",
     "parentId": "phoenix-mountain",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "dancong-gardens-2025",
       "global-tea-hut-2022-06-p11",
@@ -574,6 +676,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "无量山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -615,6 +718,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Wuyi Cai Cha",
     "visibility": "public",
     "nativeName": "武夷菜茶",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2019-09-p29",
       "global-tea-hut-2019-09-p45",
@@ -714,6 +819,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梧州",
     "parentId": "guangxi",
+    "leaf": "dark",
     "sourceIds": [],
     "sections": [
       {
@@ -853,124 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xigui",
-    "slug": "xigui",
-    "kind": "tea_area",
-    "label": "Xigui",
-    "visibility": "public",
-    "nativeName": "昔归",
-    "parentId": "lincang",
-    "sourceIds": [
-      "lincang-genomes-2022",
-      "puerh-aroma-regions-2025"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Xigui is",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Low by the river",
-        "sourceIds": []
-      },
-      {
-        "key": "vine-pruning",
-        "label": "Vine pruning",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "An old name on the river",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Orchid aroma",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why a floral note might show",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "origins-why",
-        "label": "What the genomes suggest",
-        "sourceIds": [
-          "lincang-genomes-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xinghai-tea-factory",
-    "slug": "xinghai-tea-factory",
-    "kind": "reference_topic",
-    "label": "Xinghai Tea Factory",
-    "visibility": "draft",
-    "nativeName": "兴海茶厂",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A Menghai maker with a thin record",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-tea-mountains",
-    "slug": "xishuangbanna-tea-mountains",
-    "kind": "reference_topic",
-    "label": "Xishuangbanna Tea Mountains",
-    "visibility": "draft",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025",
-      "jingmai-ancient-teagardens-jee-2023",
-      "jingmai-bulang-dai-jee-2023"
-    ],
-    "sections": [
-      {
-        "key": "regional-grouping",
-        "label": "A regional grouping",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "mountain-names",
-        "label": "Mountain names",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture",
-        "label": "Living tea culture",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture-why",
-        "label": "What old tea gardens shelter",
-        "sourceIds": [
-          "jingmai-ancient-teagardens-jee-2023",
-          "jingmai-bulang-dai-jee-2023"
-        ]
       }
     ]
   }

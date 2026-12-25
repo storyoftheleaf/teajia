@@ -8,13 +8,16 @@ import { usePublicProducts } from '../../hooks/usePublicProducts';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { NON_TEA_TYPES } from '../../types';
+import { plantsOfTea } from './useTeasOfRecord';
 import { buildWeb, type TieKind, type Web } from '../../wisdom/web';
+import { useWisdomPhotos } from './wisdomPhotos';
 import { drawSample } from './webDraw';
 import './wisdomWeb.css';
 
 /** The web built from the checked graph and the public shop's teas. */
 export function useWebData(): Web {
   const { data: products } = usePublicProducts();
+  const { data: own } = useWisdomPhotos();
   return useMemo(() => buildWeb((products ?? [])
     .filter(product => !(NON_TEA_TYPES as readonly string[]).includes(product.type))
     .map(product => ({
@@ -26,7 +29,18 @@ export function useWebData(): Web {
       notes: product.tastingNotes ?? [],
       chineseName: product.chineseName,
       image: mediaUrl(product.imageUrl),
-    }))), [products]);
+      plants: plantsOfTea(product),
+    })), Object.fromEntries(Object.entries(own?.photos ?? {}).flatMap(([id, photo]) => {
+      const url = mediaUrl(photo.url);
+      return url ? [[id, url]] : [];
+    }))), [products, own]);
+}
+
+/** True once the shop's and Adrian's own photos have answered, so no placeholder flashes before a real one. */
+export function usePicturesSettled(): boolean {
+  const { isPending: shop } = usePublicProducts();
+  const { isPending: own } = useWisdomPhotos();
+  return !shop && !own;
 }
 
 /** The width of a box, kept current as it changes. */

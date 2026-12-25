@@ -7,6 +7,7 @@ native_name: 武夷岩茶
 parent: oolong
 made_in:
   - wuyi-mountains
+leaf: oolong-dark
 visibility: public
 source_ids:
   - global-tea-hut-2018-10-p35

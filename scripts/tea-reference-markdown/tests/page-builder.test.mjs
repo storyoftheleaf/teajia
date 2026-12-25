@@ -349,3 +349,11 @@ test('a page for a word in a tea name must say where the tea sits (Adrian, 2026-
   assert.equal(parsePageMarkdown(grade('class: own\n'), 'word.md').classOf, 'own');
   assert.throws(() => parsePageMarkdown(grade('class: Not An Id\n'), 'word.md'), /invalid class/);
 });
+
+test('a plant names its home, its parents and its stand-in leaf', () => {
+  const plant = (lines, kind = 'cultivar') => `---\nid: plant\nslug: plant\nkind: ${kind}\nlabel: Plant\nparent: none\n${lines}visibility: public\n---\n\n## What it is {#definition}\n\nA plant.\n`;
+  const page = parsePageMarkdown(plant('grows_in: anxi\nbred_from:\n  - tie-guan-yin\n  - huang-jin-gui\nleaf: oolong\n'), 'plant.md');
+  assert.deepEqual([page.growsIn, page.bredFrom, page.leaf], ['anxi', ['tie-guan-yin', 'huang-jin-gui'], 'oolong']);
+  assert.throws(() => parsePageMarkdown(plant('grows_in: anxi\n', 'major_region'), 'plant.md'), /only for cultivar pages/);
+  assert.throws(() => parsePageMarkdown(plant('leaf: ../secret\n'), 'plant.md'), /invalid leaf/);
+});

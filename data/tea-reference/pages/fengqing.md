@@ -5,6 +5,7 @@ kind: tea_area
 label: Fengqing
 native_name: 凤庆
 parent: lincang
+leaf: red
 visibility: public
 source_ids:
   - lincang-genomes-2022

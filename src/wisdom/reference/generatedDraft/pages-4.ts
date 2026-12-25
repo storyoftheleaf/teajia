@@ -5,6 +5,50 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-pian",
+    "slug": "huang-pian",
+    "kind": "leaf_grade",
+    "label": "Huang pian, yellow leaf",
+    "visibility": "public",
+    "nativeName": "黄片",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p4",
+      "li-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What huang pian is",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where it comes from",
+        "sourceIds": [
+          "global-tea-hut-2015-05-p21",
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "leaf-age-why",
+        "label": "What changes as a leaf grows old",
+        "sourceIds": [
+          "li-2016"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "jiangcheng",
     "slug": "jiangcheng",
     "kind": "tea_area",
@@ -12,6 +56,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "江城",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "cao-jiangcheng-plants-2020",
       "global-tea-hut-2018-06-p25",
@@ -59,6 +104,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Jilong Kan",
     "visibility": "public",
     "nativeName": "鸡笼刊",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2022-06-p23",
       "liu-2022-oolong-chloroplast",
@@ -96,6 +143,8 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Jin Xuan (TTES 12)",
     "visibility": "public",
     "nativeName": "金萱",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [
       "global-tea-hut-2015-03-p3",
       "hu-taiwan-ssr-2023",
@@ -159,6 +208,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "景迈山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "jingmai-ancient-teagardens-jee-2023",
       "meng-forest-tea-arthropods-2021",
@@ -236,6 +286,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "基诺山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2018-06-p43",
       "global-tea-hut-2018-12-p19",
@@ -338,6 +389,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "困鹿山",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -370,6 +422,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "老曼峨",
     "parentId": "bulang-mountain",
+    "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p27",
@@ -436,6 +489,7 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "wuyi-mountains"
     ],
+    "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "souchong-smoking-stages-2024"
@@ -505,6 +559,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梨山",
     "parentId": "taiwan",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -542,6 +597,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "临沧",
     "parentId": "yunnan",
+    "leaf": "sheng",
     "sourceIds": [
       "puerh-origin-isotopes-foods-2024",
       "puerh-origin-isotopes-sites-2024",
@@ -792,6 +848,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "六堡镇",
     "parentId": "cangwu",
+    "leaf": "dark",
     "sourceIds": [
       "global-tea-hut-2016-12-p17",
       "global-tea-hut-2016-12-p43",
@@ -857,6 +914,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "鹿谷",
     "parentId": "nantou",
+    "leaf": "oolong-rolled",
     "sourceIds": [],
     "sections": [
       {
@@ -883,97 +941,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Lugu on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "luxi",
-    "slug": "luxi",
-    "kind": "tea_area",
-    "label": "Luxi",
-    "visibility": "public",
-    "nativeName": "芦溪乡",
-    "parentId": "qimen",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Luxi is",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35",
-          "yao-2022",
-          "zh-wikipedia-luxi-2026"
-        ]
-      },
-      {
-        "key": "land-and-river",
-        "label": "River, forest and tea ground",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "tea-and-bushes",
-        "label": "One bush, several teas",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-03-p3"
-        ]
-      },
-      {
-        "key": "river-history",
-        "label": "A port on the way south",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "lost-and-revived",
-        "label": "The lost decades and the return",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2017-03-p41"
-        ]
-      },
-      {
-        "key": "river-why",
-        "label": "Why a village tea was known far away",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "sections": [
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
-        ]
       }
     ]
   }

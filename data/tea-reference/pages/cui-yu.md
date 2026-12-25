@@ -5,6 +5,8 @@ kind: cultivar
 label: Cui Yu (TTES 13)
 native_name: 翠玉
 parent: none
+grows_in: taiwan
+leaf: oolong-rolled
 visibility: public
 source_ids:
   - global-tea-hut-2014-08-p3

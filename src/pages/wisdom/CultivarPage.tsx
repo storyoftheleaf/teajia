@@ -41,6 +41,7 @@ import { EntryResearchSection } from './EntryResearchSection';
 import { ReferenceFacts, ReferenceTeas } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { publicWisdomData } from './wisdomPilotData';
+import { useWebData } from './WisdomWeb';
 import { useTeasOfRecord } from './useTeasOfRecord';
 
 const titleCase = (value: string) =>
@@ -213,6 +214,7 @@ const CultivarPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const cultivar = findCultivarById(id);
   const teas = useTeasOfRecord('cultivar', cultivar?.id);
+  const web = useWebData();
   const { story, loading } = useCultivarStory(cultivar ? id : undefined);
 
   // A plant with a researched page (data/tea-reference/pages, kind `cultivar`) reads from its sourced
@@ -328,16 +330,15 @@ const CultivarPage: React.FC = () => {
           chineseName={cultivar.chineseName}
           aka={cultivar.altNames.length > 0 ? `Also written ${cultivar.altNames.join(', ')}` : undefined}
           rungFor={cultivar.id}
+          at={cultivar.id}
         />
-        {/* The country and the year, and not the region. The region is a place
-            with a page of its own, an altitude and a climate, and it is said
-            once further down where all of that is attached to it. Printed here
-            as well it was the first of three Nantous on one page. */}
-        <p className={`${CELL_CLASS} text-tea-text-dim figures-tab ${AXIS_INDENT} mt-4`}>
-          {[cultivar.originCountry, cultivar.developedYear ? `recorded ${cultivar.developedYear}` : null]
-            .filter(Boolean)
-            .join(' · ')}
-        </p>
+        {!sourced && (
+          <p className={`${CELL_CLASS} text-tea-text-dim figures-tab ${AXIS_INDENT} mt-4`}>
+            {[cultivar.originCountry, cultivar.developedYear ? `recorded ${cultivar.developedYear}` : null]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
       </div>
 
       {/* The rail is the largest block on a plant's page, so leaving it on the
@@ -352,14 +353,9 @@ const CultivarPage: React.FC = () => {
 
       {sourced ? (
         <>
-          {(place || cultivar.originRegion) && (
-            <div className="mt-8">
-              <Fact label="Place">
-                {place
-                  ? <Link to={`/wisdom/region/${place.id}`} className={`${QUIET_LINK} tap-target`}>{place.name}</Link>
-                  : cultivar.originRegion}
-              </Fact>
-            </div>
+          {/* The plate says where a plant grows; one whose home has no page of its own says it here. */}
+          {!web.N.get(cultivar.id)?.parent && cultivar.originRegion && (
+            <div className="mt-8"><Fact label="Place">{[cultivar.originRegion, cultivar.originCountry].filter(Boolean).join(', ')}</Fact></div>
           )}
           <ReferenceFacts facts={statements} factDetail={factDetail} />
         </>
