@@ -220,7 +220,7 @@ export const CollectionsView: React.FC = () => {
                   </p>
                   <p className="text-ui-12 text-tea-text-dim mt-1">
                     {tab === 'all'
-                      ? 'Collections are curated sets of products. Start one from the inventory list or create an empty draft.'
+                      ? 'A collection is a set of teas you put together for someone, sent as one link. Start here, or pick the teas in Stock first.'
                       : 'Switch to "All" to see your other collections.'}
                   </p>
                 </div>

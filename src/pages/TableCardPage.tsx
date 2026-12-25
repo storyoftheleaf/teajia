@@ -1,4 +1,6 @@
 import { authPagePath } from '../lib/authNavigation';
+import { couldNotLoad } from '../lib/keepTrying';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -57,10 +59,13 @@ const TableCardPage: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [notesSaved, setNotesSaved] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
-  const { data, isLoading, isError } = useQuery<TableCardData>({
+  const { data, isLoading, isError, error, refetch } = useQuery<TableCardData>({
     queryKey: ['table-card', token],
     queryFn: () => api.tableCard.get(token!),
+    // Offline is a failed read with Try again, never a paused one that reads as not found.
+    networkMode: 'always',
     enabled: !!token,
     retry: false,
     refetchInterval: 30_000,
@@ -70,6 +75,7 @@ const TableCardPage: React.FC = () => {
     async (verdict: Verdict, noteText?: string) => {
       if (!token) return;
       setSubmitting(true);
+      setSendFailed(false);
       try {
         await api.tableCard.submitVerdict(token, {
           browser_token: browserToken,
@@ -80,7 +86,8 @@ const TableCardPage: React.FC = () => {
         setSelectedVerdict(verdict);
         queryClient.invalidateQueries({ queryKey: ['table-card', token] });
       } catch {
-        // silent: the choice stays on this device and can be sent again
+        setSendFailed(true);
+        setNotesSaved(false);
       } finally {
         setSubmitting(false);
       }
@@ -115,7 +122,16 @@ const TableCardPage: React.FC = () => {
     );
   }
 
-  if (isError || !data) {
+  if (!data && isError && couldNotLoad(error)) {
+    return (
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
+        <LoadFailed sentence="Could not open the table card just now." onRetry={() => void refetch()} />
+      </div>
+    );
+  }
+
+  // A missed check on a weak connection keeps the card already on screen.
+  if (!data || (isError && !couldNotLoad(error))) {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-sm">
@@ -234,6 +250,8 @@ const TableCardPage: React.FC = () => {
               })}
             </div>
           </div>
+
+          {sendFailed && <p role="alert" className="text-ui-13 text-tea-text-sec">That did not send. Tap your choice to try again.</p>}
 
           {/* Notes, shown only after voting */}
           {selectedVerdict && (

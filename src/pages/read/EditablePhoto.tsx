@@ -79,12 +79,14 @@ interface Props {
   readOnly?: boolean;
   /** Extra classes on the picture itself, such as a hover zoom. */
   imgClassName?: string;
+  /** On the first screen: fetched at once, not when scrolled near. */
+  eager?: boolean;
 }
 
 const EditablePhoto: React.FC<Props> = ({
   slot, alt, label, caption, captionField, aspect = '4/5', fill = false,
   placeholderBg = 'linear-gradient(160deg,var(--tj-read-empty-from),var(--tj-read-plate-to))', placeholder,
-  defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName,
+  defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName, eager = false,
 }) => {
   const { isOwner, editing, previewVisitor, restoring, photos, setPhoto, text, setText, registerFrame, usedImages, setPhotoOpen } = useStoryEditOptional() ?? SHOW_ONLY;
   const liveEdit = !readOnly && isOwner && editing && !previewVisitor && !restoring;
@@ -204,7 +206,7 @@ const EditablePhoto: React.FC<Props> = ({
           <img
             src={photo.url}
             alt={alt}
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
             draggable={false}
             className={imgClassName}
             style={{

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
@@ -68,6 +69,14 @@ const EventRecapPage: React.FC = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-tea-bg">
         <div className="h-3 w-32 animate-pulse rounded-xl bg-tea-surface" role="status" aria-label="Opening the recap" />
+      </div>
+    );
+  }
+
+  if (recap.isError && !recap.data) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-tea-bg px-6">
+        <LoadFailed sentence="Could not open the recap just now." onRetry={() => void recap.refetch()} />
       </div>
     );
   }

@@ -65,7 +65,7 @@ export function YourPage() {
         <header className="max-w-3xl">
           <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>{isFamily ? 'Your page' : 'Host identity'}</p>
           <h2 id="your-page-heading" className={`${TYPOGRAPHY_CLASSES.h2} mt-3 text-tea-text`}>How others see you</h2>
-          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-4 max-w-[62ch] text-tea-text-sec`}>{isFamily ? 'The tastings you share, a face if you want one, and where people can find you.' : 'One identity for your tea selections, writing, favorites, and payment destinations across every associated store.'}</p>
+          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-4 max-w-[62ch] text-tea-text-sec`}>{isFamily ? 'The tastings you share, a face if you want one, and where people can find you.' : 'One page about you, with your teas, your writing, your favourites and how to pay you.'}</p>
         </header>
       )}
 
@@ -84,8 +84,8 @@ export function YourPage() {
               {/* A tea master does not need a store, so the store sentence only
                   appears to someone who has one. */}
               <p className="mt-2 max-w-[64ch] text-ui-13 text-tea-text-sec">{profile.associations.length > 0
-                ? 'Your profile is the global identity. Your primary host account is the operational home for its own stock and public tea selection; guest associations remain collaborations.'
-                : 'Your profile is the global identity. It stands on its own: you can be found and paid here without selling anything. A store can be attached later.'}</p>
+                ? 'Your page is yours wherever you host. Your main shop keeps its own stock and chooses the teas shown here.'
+                : 'Your page stands on its own: people can find you and pay you here without a shop. You can add a shop later.'}</p>
             </div>}
             {/* A tea master with no store sees three items, not five, so the
                 wide layout follows the list rather than leaving two gaps. */}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from './api';
-import { isPassingFailure, untilItLoads } from './keepTrying';
+import { couldNotLoad, isPassingFailure, untilItLoads } from './keepTrying';
 
 const failed = (error: unknown, errorUpdateCount = 1) =>
   untilItLoads({ state: { status: 'error', error, errorUpdateCount } });
@@ -24,5 +24,12 @@ describe('a load that did not get through', () => {
     const drop = new TypeError('Failed to fetch');
     expect([1, 2, 3, 4, 5, 50].map(n => failed(drop, n))).toEqual([1_000, 2_000, 4_000, 8_000, 15_000, 15_000]);
     expect(untilItLoads({ state: { status: 'success', error: null, errorUpdateCount: 3 } })).toBe(false);
+  });
+});
+
+describe('couldNotLoad', () => {
+  it('never reads a server fault as gone, even one not worth retrying', () => {
+    expect(couldNotLoad(new ApiError('spent', 503, { retryable: false }))).toBe(true);
+    expect(couldNotLoad(new ApiError('gone', 404))).toBe(false);
   });
 });

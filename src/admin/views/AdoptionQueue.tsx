@@ -104,7 +104,7 @@ export const AdoptionQueue: React.FC<AdoptionQueueProps> = ({ embedded = false }
             ? 'Nothing is waiting. Hosts will appear here when they offer a profile up for the network.'
             : filter === 'adopted'
             ? 'No profiles have been adopted yet. Adopted teas appear in every partner\'s catalog.'
-            : 'No profiles have been declined. Declined originators can revise and re-suggest.'}
+            : 'No profiles have been declined. A host whose profile was declined can change it and offer it again.'}
         </p>
       )}
 

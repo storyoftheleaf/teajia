@@ -67,7 +67,7 @@ export const HomeDay: React.FC = () => {
         <div className="home-day__picture" data-editing={editing ? '' : undefined}>
           {HOURS.map(({ hour, picture }, index) => (index === 0 || loaded) && (
             <div key={hour} className="home-day__frame">
-              <EditablePhoto slot={`day-${hour}`} alt="" fill placeholderBg="var(--tea-bg)" defaultPhoto={picture} />
+              <EditablePhoto slot={`day-${hour}`} alt="" fill eager={index === 0} placeholderBg="var(--tea-bg)" defaultPhoto={picture} />
             </div>
           ))}
         </div>

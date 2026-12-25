@@ -1,4 +1,5 @@
 import { useWisdomData } from '../wisdom/reference/wisdomData';
+import { LoadFailed } from '../components/shared/LoadFailed';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -78,6 +79,8 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   const [data, setData] = useState<PublicCollectionResponse | null>(null);
   const [status, setStatus] = useState<'loading' | 'ok' | 'notfound' | 'gone' | 'error'>('loading');
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let cancelled = false;
     setStatus('loading');
@@ -95,7 +98,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
         else setStatus('error');
       });
     return () => { cancelled = true; };
-  }, [slug]);
+  }, [slug, attempt]);
 
   // View-count: one ping per session per slug.
   useEffect(() => {
@@ -146,7 +149,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   if (status === 'error' || !data) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-6">
-        <p className="text-sm text-tea-error">Something went wrong loading this page.</p>
+        <LoadFailed sentence="Could not open this collection just now." onRetry={() => setAttempt(n => n + 1)} />
       </div>
     );
   }

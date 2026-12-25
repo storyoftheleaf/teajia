@@ -553,7 +553,7 @@ export const AccessView: React.FC = () => {
 
       {/* Add member */}
       {isOwnerTier && (
-        <div className="mt-12">
+        <div className="mt-8">
           {!adding ? (
             <button
               type="button"

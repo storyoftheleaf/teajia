@@ -69,6 +69,7 @@ export function TeaChestStockLinks({ account, loading, error, keepsStock = true 
   }
   return (
     <section aria-label="Tea Chest Stock and Sales" className="space-y-2">
+      <p className="text-ui-14 text-tea-text-sec">The teas you own, apart from the shop's. Open Stock to add one or change what is left.</p>
       {(error || open.error) && <p role="alert" className="text-ui-13 text-tea-text-sec">{(open.error ?? error)?.message}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" disabled={loading || open.isPending}

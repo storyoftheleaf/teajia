@@ -210,7 +210,7 @@ const LeadCover: React.FC = () => {
         <img
           src="/read/porcelain-and-tea/gold-mended-bowl.jpg"
           alt="A dark tea bowl mended with gold, alone on a pale ground"
-          loading="lazy"
+          loading="eager"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 88%', transform: hovered ? 'scale(1.02)' : 'none', transition: 'transform 600ms cubic-bezier(0.22,0.61,0.36,1)' }}
         />
       </div>
