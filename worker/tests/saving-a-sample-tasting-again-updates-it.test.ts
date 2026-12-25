@@ -38,7 +38,7 @@ async function save(db: SqliteD1, sampleId: string, body: Record<string, unknown
   if (user) headers.Authorization = `Bearer ${await signedToken(SECRET, { sub: user, email: `${user}@test.dev`, name: user })}`;
   const response = await worker.fetch(new Request(`https://app.test/api/samples/${sampleId}/tastings`, {
     method: 'POST', headers, body: JSON.stringify(body),
-  }), { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+  }), { DB: db, JWT_SECRET: SECRET, AFTER_SIT_LIMITER: { limit: async () => ({ success: true }) } } as never, {} as never);
   return { status: response.status, body: await response.json() as any };
 }
 

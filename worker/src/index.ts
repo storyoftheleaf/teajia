@@ -22179,7 +22179,43 @@ const handleGetGuestInvite: Handler = async (_request, env, params) => {
 };
 
 // POST /api/events/:slug/interest
+// Forms anyone can send without signing in. Guests at one table share a network,
+// so they use the after-sit limit (90 a minute), not the tighter RSVP one.
+const OPEN_TASTING_MAX_BYTES = 64 * 1024;
+const OPEN_INTEREST_MAX_BYTES = 8 * 1024;
+
+async function limitOpenForm(request: Request, env: Env, form: string): Promise<Response | null> {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  return enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', `${form}:${ip}`);
+}
+
+/** Reads an open form's JSON, stopping as soon as it passes maxBytes. */
+async function readOpenForm(request: Request, maxBytes: number): Promise<{ body: Record<string, any> } | { error: Response }> {
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = '';
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > maxBytes) {
+      await reader.cancel();
+      return { error: restError(413, 'That is too long to save', 'payload_too_large') };
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  text += decoder.decode();
+  try {
+    const body = JSON.parse(text);
+    if (body && typeof body === 'object' && !Array.isArray(body)) return { body };
+  } catch { /* answered below */ }
+  return { error: restError(400, 'Invalid JSON', 'invalid_json') };
+}
+
 const handleEventInterest: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'event-interest');
+  if (limited) return limited;
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id FROM events e JOIN accounts a ON a.id = e.account_id
      WHERE e.slug = ? AND ${privateHostDoorSql(env)}`
@@ -22188,7 +22224,9 @@ const handleEventInterest: Handler = async (request, env, params) => {
   if (!event) return json({ error: 'Event not found' }, 404);
   const accountId = event.account_id as string;
 
-  const body = await request.json() as { name?: string; phone?: string; email?: string };
+  const form = await readOpenForm(request, OPEN_INTEREST_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body as { name?: string; phone?: string; email?: string };
   const name = body.name?.trim() || '';
   const phone = body.phone?.trim() || '';
   const email = body.email?.trim() || '';
@@ -22812,13 +22850,17 @@ const handleGetSamplesBySet: Handler = async (request, env, params) => {
 // Public/Guest: POST /api/samples/:id/tastings
 // Resolve account from the sample row so tastings carry the same account_id.
 const handleAddSampleTasting: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'sample-tasting');
+  if (limited) return limited;
   const sample = await env.DB.prepare(
     'SELECT id, account_id FROM tea_samples WHERE id = ? AND archived_at IS NULL'
   ).bind(params.id).first();
   if (!sample) return json({ error: 'Sample not found' }, 404);
   const accountId = (sample.account_id as string) || BALI_ACCOUNT_ID;
 
-  const body = await request.json() as Record<string, any>;
+  const form = await readOpenForm(request, OPEN_TASTING_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body;
   const requestedId = typeof body.id === 'string' && body.id ? body.id : null;
   const id = requestedId || crypto.randomUUID();
 
@@ -28936,12 +28978,16 @@ const handleGetTableCard: Handler = async (request, env, params) => {
 };
 
 const handleSubmitTableVerdict: Handler = async (request, env, params) => {
+  const limited = await limitOpenForm(request, env, 'table-verdict');
+  if (limited) return limited;
   const tokenRow = await env.DB.prepare(
     'SELECT * FROM table_share_tokens WHERE token = ? AND expires_at > ?'
   ).bind(params.token, new Date().toISOString()).first() as Record<string, any> | null;
   if (!tokenRow) return json({ error: 'Card not found or expired' }, 404);
 
-  const body = await request.json() as {
+  const form = await readOpenForm(request, OPEN_TASTING_MAX_BYTES);
+  if ('error' in form) return form.error;
+  const body = form.body as {
     browser_token: string;
     verdict: string;
     notes?: string;
