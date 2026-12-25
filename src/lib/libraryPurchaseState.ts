@@ -152,9 +152,9 @@ export function purchaseStateLabel(state: LibraryPurchaseState): string {
 }
 
 export const LIBRARY_RECEIPTS_KEY = ['library-purchase-receipts'] as const;
-function usePurchaseProposals(scope: ReturnType<typeof usePrivateQueryScope>) {
+function usePurchaseProposals(scope: ReturnType<typeof usePrivateQueryScope>, on = true) {
   return useQuery({
-    queryKey: ['library-purchase-history', ...scope.key], enabled: scope.ready,
+    queryKey: ['library-purchase-history', ...scope.key], enabled: on && scope.ready,
     queryFn: async () => (await api.compass.receiptHistory()).pending, staleTime: 30_000,
   });
 }
@@ -182,16 +182,17 @@ export function useReconcileReceivedSampleDrafts() {
   }, [scope.ready, scope.key[0], ledgerAccount, transactions, proposals.data]);
 }
 
-export function useLibraryPurchases() {
+/** `on` false asks the shop for nothing, for a person who may not see arrivals. */
+export function useLibraryPurchases(on = true) {
   const scope = usePrivateQueryScope();
   const transactions = useLedgerStore(s => s.transactions);
   const ledgerAccount = useLedgerStore(s => s.accountScopeId);
-  const shop = useShopOrders();
+  const shop = useShopOrders(on);
   const receipts = useQuery<InventoryReceipt[]>({
-    queryKey: [...LIBRARY_RECEIPTS_KEY, ...scope.key], enabled: scope.ready,
+    queryKey: [...LIBRARY_RECEIPTS_KEY, ...scope.key], enabled: on && scope.ready,
     queryFn: () => api.inventoryReceipts.list(true), staleTime: 30_000,
   });
-  const proposals = usePurchaseProposals(scope);
+  const proposals = usePurchaseProposals(scope, on);
   const stateFor = useCallback((identity: LibraryPurchaseIdentity) => libraryPurchaseStateOf(
     identity,
     scope.ready && ledgerAccount === scope.key[0] ? transactions : [],

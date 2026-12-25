@@ -3308,7 +3308,14 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .phone-tea-side > button[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }
 /* The Show words under the tabs (Adrian, 2026-12-23): no drop-down, each view a word to tap. */
 .stock-show-words { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
-.stock-show-words>.stock-drafts-chip { margin-left:0; }
+.stock-show-words>.stock-drafts-chip { margin-left:0; padding-inline:var(--space-2); }
+/* A 1280 laptop keeps the words on one line. */
+@media (min-width:1280px) and (max-width:1439px) {
+  .stock-show-words { gap:var(--space-1); }
+  .stock-show-words>.stock-drafts-chip { padding-inline:var(--space-1); }
+}
+/* Two rows of words on a narrower screen keep clear of the tabs above. */
+@media (max-width:1279px) { .stock-view .stock-browse-show:has(>.stock-show-words) { padding-block:var(--space-1); } }
 /* Who sees the Tea chest, said once where its teas are (Adrian, 2026-12-23). */
 .stock-about { margin-left:auto; color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
 .list-controls + .stock-about { margin:0; padding:var(--space-2) var(--space-3); }
@@ -3341,6 +3348,14 @@ td .way-amount input { width:7ch; text-align:right; }
 .way-off { flex-shrink:0; color:var(--tea-text-sec); }
 .way-act { --btn-weight:var(--fw-normal); flex-shrink:0; white-space:nowrap; }
 .way-act, .stock-view .stock-group-actions .way-act { color:var(--tea-text); }
+/* Needs you: a tea's one action at the row's right edge, and what was answered. */
+.needs-act { display:flex; align-items:center; justify-content:flex-end; gap:var(--space-2); min-width:0; }
+.needs-said { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-ui-13); color:var(--tea-text-sec); }
+.needs-word { white-space:nowrap; font-size:var(--fs-ui-13); color:var(--tea-text-sec); }
+.needs-word:hover { color:var(--tea-text); }
+.needs-phone-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-3); padding:var(--space-1) var(--space-3); border-bottom:var(--border-w) solid var(--tea-border); }
+.needs-phone-row>button { flex-basis:50%; }
+.needs-phone-row>.needs-act { margin-inline-start:auto; }
 .way-bar { display:flex; flex:1; align-items:center; gap:var(--space-2); }
 .way-bar > :first-child { flex:1; min-width:0; }
 .stock-group-actions .way-act { margin-inline-start:var(--space-2); }

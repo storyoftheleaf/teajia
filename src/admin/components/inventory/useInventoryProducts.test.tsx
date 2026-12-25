@@ -51,6 +51,17 @@ describe('independent Stock filters', () => {
     expect(read({ searchQuery: 'Mountain tea', teaTypeFilter: 'Red', filterType: 'Samples', tastingFilter: 'Untasted' }).processedProducts.map(product => product.id)).toEqual(['red-untasted']);
   });
 
+  it('finds what is only missing, taking a typed zero as an answer', () => {
+    const localProducts = [
+      tea('bare', { inventoryPurpose: 'working', costAmount: null, pricePerGramUSD: null as unknown as number }),
+      tea('zero', { inventoryPurpose: 'working', costAmount: 0, pricePerGramUSD: 0, imageUrl: 'leaf.jpg' }),
+      tea('kept', { inventoryPurpose: 'personal', pricePerGramUSD: null as unknown as number, imageUrl: 'leaf.jpg' }),
+    ];
+    for (const filterType of ['NoCost', 'NoPrice', 'NoPhoto']) {
+      expect(read({ localProducts, filterType }).processedProducts.map(product => product.id)).toEqual(['bare']);
+    }
+  });
+
   it('drops the old holdings immediately when the rows change during a search', () => {
     const original = [tea('previous', { stockGrams: 80.125 })];
     const refreshed = [tea('current', { stockGrams: 75 })];

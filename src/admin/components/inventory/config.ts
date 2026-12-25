@@ -49,7 +49,18 @@ export const VIEW_FILTER_LABELS: Record<string, string> = {
   Reorder: 'Reorder',
   LowStock: 'Low stock',
   MissingLocation: 'Missing location',
+  Needs: 'Needs you',
+  NoCost: 'No cost',
+  NoPrice: 'No price',
+  NoPhoto: 'No photo',
 };
+
+/** The Stock lists kept in the address (?view=), each a step of its own. */
+export const STOCK_VIEW_STEPS: Readonly<Record<string, string>> = {
+  way: 'Way', samples: 'Samples', needs: 'Needs', 'no-cost': 'NoCost', 'no-price': 'NoPrice', 'no-photo': 'NoPhoto',
+};
+/** What a tea is only missing, as words to filter by (Adrian, 2026-12-25). */
+export const MISSING_VIEWS = ['no-cost', 'no-price', 'no-photo'] as const;
 
 export const TEA_COLUMN_DEFS = [
   { key: 'productName', label: 'Product', defaultWidth: 'w-[28%]', alwaysVisible: true },

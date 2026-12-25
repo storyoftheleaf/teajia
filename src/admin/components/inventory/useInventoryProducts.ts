@@ -124,6 +124,14 @@ export function useInventoryProducts({
       result = result.filter(p => isLowStock(p));
     } else if (filterType === 'MissingLocation') {
       result = result.filter(p => !p.inventoryLocation?.trim());
+    } else if (filterType === 'NoCost') {
+      // A typed 0 is a cost, and a price.
+      result = result.filter(p => p.costAmount == null);
+    } else if (filterType === 'NoPrice') {
+      // Only what is for sale is asked a price.
+      result = result.filter(p => effectivePurpose(p) === 'working' && p.fixedRetailPriceUSD == null && p.pricePerGramUSD == null);
+    } else if (filterType === 'NoPhoto') {
+      result = result.filter(p => !p.imageUrl?.trim());
     } else if (filterType === 'Drafts') {
       result = result.filter(p => p.status === 'Draft' && (!draftTriage
         || isInventoryDraftReady(p, incomingByProductId[p.id]) === (draftTriage === 'ready')));
