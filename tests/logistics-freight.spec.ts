@@ -91,7 +91,7 @@ test('"shop default" on a tea opens Shipping rates with the shop default form re
   await page.goto('/admin/purchase-orders');
   const arrivals = page.getByTestId('arrivals-on-the-way');
   await expect(arrivals).toContainText('On the way, not yet in stock', { timeout: 20_000 });
-  await expect(arrivals.getByRole('link', { name: '30-Year Aged Fenghuang Shui Xian' })).toHaveAttribute('href', '/admin/compass?entry=entry-a');
+  await expect(arrivals.getByRole('link', { name: '30-Year Aged Fenghuang Shui Xian' })).toHaveAttribute('href', '/admin/stock?view=samples&panel=curate%3Aentry-a');
   await expect(page.getByText('agent review')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Shipping rates' })).toContainText('85 Yuan/kg');
   await page.waitForTimeout(300);

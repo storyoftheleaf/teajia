@@ -25,6 +25,7 @@ import { StockLedgerPanel } from './StockLedgerPanel';
 import { ConfirmModal } from './ConfirmModal';
 import { enteredNumber } from '../productUpdatePayload';
 import { usePhotoEditor } from '../../components/shared/usePhotoEditor';
+import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -1600,22 +1601,22 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                 )}
                 <div className="pt-1">
                   <a
-                    href={`/admin/compass?entry=${initialData.sourceCompassEntryId}`}
+                    href={sharedTeaRecordHref(initialData.sourceCompassEntryId!)}
                     className="inline-flex items-center gap-1 text-tea-gold text-ui-11 hover:underline"
                   >
                     <ExternalLink size={10} />
-                    View full Curate entry
+                    The whole record
                   </a>
                 </div>
               </div>
             ) : (
               <div className="text-xs text-tea-text-dim">
-                Curate entry not found.{' '}
+                Its record was not found.{' '}
                 <a
-                  href={`/admin/compass?entry=${initialData.sourceCompassEntryId}`}
+                  href="/admin/stock?view=samples"
                   className="text-tea-gold hover:underline"
                 >
-                  Open Curate
+                  Open Samples
                 </a>
               </div>
             )}

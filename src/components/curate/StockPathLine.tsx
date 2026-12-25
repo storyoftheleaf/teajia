@@ -13,12 +13,12 @@ export function StockPathLine({ product, entryId }: { product: Product; entryId:
   const result = useTeaPath(entry, product);
   if (!entry || !result || result.purchases.isLoading) return null;
   const { path } = result;
-  const library = { label: 'Open in Library', to: sharedTeaRecordHref(entry.id) };
+  const record = { label: 'Open its record', to: sharedTeaRecordHref(entry.id) };
   const here = { label: '', hint: 'Fill it in here' };
   const actions: TeaPathActions = {
-    arrival: library, taste: library, decide: library, stock: library,
+    arrival: record, taste: record, decide: record, stock: record,
     amount: here, cost: here, writeup: { label: 'Write it up', to: sharedStockRecordHref(product.id, 'story') },
-    priced: here, photo: here, public: here, entry: library,
+    priced: here, photo: here, public: here, entry: record,
   };
   return <div data-testid="stock-path-line">
     <TeaPathLine path={path} actions={actions} />

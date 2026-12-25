@@ -60,8 +60,8 @@ export function CapturePurchaseResult({ entryId, teaName, teaType, supplierName,
     {recordedSample ? <div className="flex flex-wrap items-center justify-between gap-x-3" role="status">
       <strong className="text-tea-text">Private sample received · {receiptAmount(recordedSample)}</strong>
       <span className="flex flex-wrap items-center gap-x-3">
-        <Link className="tap-target min-h-tap inline-flex items-center underline underline-offset-4" to="/admin/compass?tab=library&show=waiting&group=taste">Waiting, under Samples to taste</Link>
-        <Link className={`${primary} inline-flex items-center`} to={sharedTeaRecordHref(entryId)}>Open tea in Library</Link>
+        <Link className="tap-target min-h-tap inline-flex items-center underline underline-offset-4" to="/admin/stock?view=needs">Samples to taste</Link>
+        <Link className={`${primary} inline-flex items-center`} to={sharedTeaRecordHref(entryId)}>Open tea</Link>
       </span>
     </div> : receipt ? <>
       <p><strong className="text-tea-text">{receiptAmount(receipt)}</strong> · {sample ? 'Private sample' : receipt.purpose === 'working' ? 'Shop stock' : 'Personal stock'} · {receipt.acquisition_kind === 'free_sample' ? 'Free sample' : receipt.acquisition_kind}</p>

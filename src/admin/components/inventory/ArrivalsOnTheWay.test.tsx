@@ -20,7 +20,7 @@ describe('teas on the way from Curate (Adrian, 2026-11-27: eighteen cards looked
     expect(groupArrivals(rows).map(([supplier, teas]) => [supplier, teas.length])).toEqual([['Jianyetang', 2], ['Luo Shan Puer', 1]]);
     const html = renderToStaticMarkup(<MemoryRouter><ArrivalsOnTheWay rows={rows}/></MemoryRouter>);
     expect(html).toContain('On the way, not yet in stock');
-    expect(html).toContain('href="/admin/compass?entry=entry-b"');
+    expect(html).toContain('href="/admin/stock?view=samples&amp;panel=curate%3Aentry-b"');
     expect(html).toContain('250 g · Ordered');
     expect(html).toContain('1.4 kg · On the way');
     expect(html).not.toContain('agent review');

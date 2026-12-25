@@ -38,6 +38,7 @@ import { CollectionPill } from './collections/CollectionPill';
 import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
+import { OPENED_HERE } from './inventory/usePanelInAddress';
 import { sharedTeaRecordId, sharedTeaRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
@@ -1120,7 +1121,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
       useLedgerStore.getState().switchAccount(accountId);
       const orderId = addTeaToDraftOrder(recordId, productId);
       if (!orderId) throw new Error('The tea could not be added to a draft. Try again.');
-      navigate('/admin/compass?tab=ledger');
+      navigate(`/admin/stock?view=way${inventoryCategory === 'teaware' ? '&shelf=wares' : ''}`);
     } catch (error) { showToast(error instanceof Error ? error.message : 'Could not open a reorder.', 'error'); }
     finally { setOpeningOrder(false); }
   };
@@ -1481,14 +1482,12 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                   ? <button type="button" className="tap-target text-tea-gold" onClick={() => onCorrectSupplierName(product)}>Correct the supplier name everywhere</button>
                   : <button type="button" className="tap-target text-tea-gold" onClick={() => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(product.vendor || '')}`)}>Supplier profile</button>)}
                 {sharedRecordId && <button type="button" data-testid="inventory-open-tea-record" data-compass-entry-id={sharedRecordId}
-                  onClick={() => navigate(sharedTeaRecordHref(sharedRecordId))} className="tap-target text-tea-gold">View in Library</button>}
+                  onClick={() => navigate(sharedTeaRecordHref(sharedRecordId), OPENED_HERE)} className="tap-target text-tea-gold">The whole record</button>}
                 {sharedRecordId && <button type="button" data-testid="inventory-reorder-ledger" disabled={openingOrder}
-                  onClick={() => void openReorder()} className="tap-target text-tea-gold disabled:opacity-50">{openingOrder ? 'Opening draft…' : 'Reorder in Ledger'}</button>}
+                  onClick={() => void openReorder()} className="tap-target text-tea-gold disabled:opacity-50">{openingOrder ? 'Opening draft…' : 'Put on the next order'}</button>}
                 {readiness?.state === 'not_ready' && !sharedRecordId && (
-                  <button type="button" data-compass-entry-id={product.sourceCompassEntryId || undefined} className="btn-secondary"
-                    onClick={() => navigate(product.sourceCompassEntryId
-                      ? `/admin/compass?tab=sourcing&entry=${encodeURIComponent(product.sourceCompassEntryId)}`
-                      : `/admin/compass?tab=sourcing&developProduct=${encodeURIComponent(product.id)}&developName=${encodeURIComponent(product.givenName || product.productName)}&developType=${encodeURIComponent(product.type)}`)}
+                  <button type="button" className="btn-secondary"
+                    onClick={() => navigate(`/admin/compass?tab=sourcing&developProduct=${encodeURIComponent(product.id)}&developName=${encodeURIComponent(product.givenName || product.productName)}&developType=${encodeURIComponent(product.type)}`)}
                   >Develop in Curate <ArrowRight size={15} aria-hidden="true" /></button>
                 )}
               </div>
@@ -1729,7 +1728,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                   if (!compassEntry && !compassEntryId) return null;
                   const linkId = compassEntry?.id || compassEntryId!;
                   return (
-                    <button onClick={() => navigate(`/admin/compass?tab=buying&entry=${encodeURIComponent(linkId)}`)} className="w-full flex items-center justify-between gap-3 py-3 text-ui-13 text-admin-text-sec hover:text-admin-text transition-colors">
+                    <button onClick={() => navigate(sharedTeaRecordHref(linkId), OPENED_HERE)} className="w-full flex items-center justify-between gap-3 py-3 text-ui-13 text-admin-text-sec hover:text-admin-text transition-colors">
                       <span className="truncate">
                         Encounter <span className="text-admin-text-dim">·</span> {compassEntry?.vendorName || 'Entry'}
                         {compassEntry && <span className="text-admin-text-dim"> · {stampDay(compassEntry.createdAt)}</span>}

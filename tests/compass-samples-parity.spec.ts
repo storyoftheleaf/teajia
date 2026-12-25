@@ -615,8 +615,8 @@ test.describe('Sample workflows remain reachable outside the capture method row'
       name: '1998 Dong Ding', chineseName: '凍頂', type: 'Oolong', compassEntryId: 'compass-tea-1', tastings: [],
     });
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /Sample list —/ }).click();
-    await page.getByRole('button', { name: 'Open in Curate to taste' }).click();
-    await expect(page).toHaveURL(/\/admin\/compass\?entry=compass-tea-1/);
+    await page.getByRole('button', { name: 'Open to taste' }).click();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples&panel=curate%3Acompass-tea-1/);
   });
 
   test('makes historical sets, labels, tasting management, and purpose semantics reachable', async ({ page }) => {
@@ -656,7 +656,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('button', { name: /Print labels/i })).toBeVisible();
     const filters = page.getByRole('group', { name: 'Filter samples by status' });
     await expect(filters.getByRole('button', { name: 'Requested' })).toHaveAccessibleDescription('1 sample');
-    await expect(page.getByRole('button', { name: 'Open in Curate to taste' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open to taste' })).toBeVisible();
     const visibleStatusControl = page.locator('button[title="Click to change status"]').filter({ visible: true });
     await expect(visibleStatusControl).toHaveCount(1);
     for (const stage of ['Requested', 'Received', 'Untasted', 'Tasted']) {

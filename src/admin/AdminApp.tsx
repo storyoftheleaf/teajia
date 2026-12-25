@@ -560,7 +560,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       isLoading={loading}
                       isError={productsError}
                       onDraftCreated={refetchProducts}
-                      onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
+                      onAddClick={() => navigate('/admin/stock?bring=1')}
                       rates={rates}
                     />
                   </AdminPage>

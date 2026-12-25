@@ -25,6 +25,7 @@ import { SampleOrderModal } from '../components/samples/SampleOrderModal';
 import { QuickInvoiceModal } from '../admin/components/QuickInvoiceModal';
 import { hydrateCompassEntries } from '../lib/teaCompassSync';
 import { sampleFromApi } from '../samples/sampleRepository';
+import { sharedTeaRecordHref } from '../lib/sharedTeaRecord';
 
 /* ─── Verdict icons ─── */
 const VERDICT_ICONS: Record<TastingVerdict, React.ComponentType<{ size?: number }>> = {
@@ -39,8 +40,8 @@ const STATUS_FLOW: SampleStatus[] = ['untasted', 'tasted', 'favorite', 'ordering
 
 export function sampleCurateHref(sample: Pick<TeaSample, 'compassEntryId'>): string {
   return sample.compassEntryId
-    ? `/admin/compass?tab=sourcing&entry=${encodeURIComponent(sample.compassEntryId)}`
-    : '/admin/compass?tab=sourcing';
+    ? sharedTeaRecordHref(sample.compassEntryId)
+    : '/admin/stock?bring=1';
 }
 
 const SamplePage: React.FC = () => {

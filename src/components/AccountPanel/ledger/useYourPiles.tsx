@@ -263,8 +263,8 @@ export function useYourPiles(input: YourPilesInput): { piles: Pile[]; tidy: () =
     ...(needs?.questions ?? []).map(asked => ({ key: `question-${asked.id}`, count: asked.answer ? 0 : 1, node: <RecordQuestionAsk asked={asked} /> })),
     ...(decide && (decide.count ?? decide.names.length) > 0 ? [{
       key: 'decide', testId: 'ledger-ask-decide', title: (decide.count ?? decide.names.length) === 1 && decide.names[0] ? decide.names[0] : `${count(decide.count ?? decide.names.length)} teas you tasted`,
-      line: 'Do you want it for the shop?', actions: [{ label: 'Choose', to: '/admin/compass?tab=library&show=waiting&group=decide', primary: true }],
-      more: `You tasted ${decide.names.slice(0, 3).join(', ') || 'these'}${decide.more ? ' and more' : ''} and have not said yes or no. Choose opens them in Curate.`,
+      line: 'Do you want it for the shop?', actions: [{ label: 'Choose', to: '/admin/stock?view=needs', primary: true }],
+      more: `You tasted ${decide.names.slice(0, 3).join(', ') || 'these'}${decide.more ? ' and more' : ''} and have not said yes or no. Choose opens them in Stock.`,
     }] : []),
     ...(siteProblems > 0 ? [{
       key: 'site', testId: 'ledger-ask-site', title: siteProblems === 1 ? 'One site problem' : `${count(siteProblems)} site problems`, line: 'Seen in the last two weeks',

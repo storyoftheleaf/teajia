@@ -215,7 +215,7 @@ test('The Stock panel shows the same next step as the tea in the Library', async
   const stockNext = (await stockLine.getByText(/^Next:/).first().innerText()).split(' · ')[0];
   expect(stockNext).toMatch(/^Next: /);
   await page.getByTestId('inventory-open-tea-record').filter({ visible: true }).click();
-  await expect(page).toHaveURL(new RegExp(`tab=library&entry=${entryId}`));
+  await expect(page).toHaveURL(new RegExp(`view=samples&panel=curate%3A${entryId}`));
   const libraryLine = page.getByTestId('tea-path').filter({ visible: true }).first();
   await expect(libraryLine).toContainText(stockNext);
 });
@@ -235,12 +235,15 @@ test('Inventory opens the same source record through the Library route', async (
   await expect(sourceAction).toBeVisible({ timeout: 15_000 });
   await expect(sourceAction).toHaveAttribute('data-compass-entry-id', entryId);
   await sourceAction.click();
-  await expect(page).toHaveURL(new RegExp(`tab=library&entry=${entryId}`));
+  await expect(page).toHaveURL(new RegExp(`view=samples&panel=curate%3A${entryId}`));
   await expect(record(page)).toBeVisible();
   await openRecordSection(page, 'Source material');
   await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
   await openRecordSection(page, 'Story & description');
   await expect(descriptionText(page)).toHaveText(sourceEntry.description);
   await noOverflow(page);
+  // Closing the record returns to the tea it was opened from.
+  await page.getByRole('button', { name: 'Close', exact: true }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(new RegExp(`panel=${productId}`));
   await expectNoUnhandledCompassApi(page);
 });

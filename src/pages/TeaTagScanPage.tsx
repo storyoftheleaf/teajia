@@ -6,6 +6,7 @@ import { codeLetter, parseShortCode } from '../lib/shortCodes';
 import { selectHasBundle, useAppStore } from '../lib/store';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { EmblemLoader } from '../components/shared/EmblemLoader';
+import { sharedTeaRecordHref } from '../lib/sharedTeaRecord';
 
 interface CodedRow { id: string; vendor_id?: string | null; linked_customer_id?: string | null; vendor_tea_number?: number | null; category?: string | null }
 interface VendorRow { id: string; vendor_short_code?: string | null }
@@ -22,7 +23,7 @@ export function teaForTagCode(code: string, vendors: readonly VendorRow[], entri
   return match?.id ?? null;
 }
 
-/** Whoever is signed in may open Curate (the same rule as /admin/compass). */
+/** Whoever is signed in may open a tea's record (the same rule as Curate's). */
 function canOpenCurate(): boolean {
   const state = useAppStore.getState();
   const role = getTokenClaims()?.role;
@@ -31,8 +32,8 @@ function canOpenCurate(): boolean {
 
 /**
  * /q/<code>: where a printed tea tag's QR lands (Adrian, 2026-12-03: "These
- * are just personal, for scanning"). It opens the tea's panel in Curate's
- * Library with one replace, so Back leaves the tag. Signed out, it signs in
+ * are just personal, for scanning"). It opens the tea's own record in
+ * Stock with one replace, so Back leaves the tag. Signed out, it signs in
  * first and comes back here. No Curate, or a code that names no tea: the
  * site's own not-found page, the same for both. A scan writes nothing.
  */
@@ -49,7 +50,7 @@ const TeaTagScanPage: React.FC = () => {
       if (!current) return;
       const entries = Array.isArray(data) ? data : (data?.entries ?? []);
       const id = teaForTagCode(code, Array.isArray(vendors) ? vendors : [], entries);
-      if (id) navigate(`/admin/compass?tab=library&entry=${encodeURIComponent(id)}`, { replace: true });
+      if (id) navigate(sharedTeaRecordHref(id), { replace: true });
       else setMissing(true);
     }).catch(() => { if (current) setMissing(true); });
     return () => { current = false; };

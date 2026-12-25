@@ -93,7 +93,7 @@ test('a fractional supplier sample and its purchased stock arrive independently'
   const exactQuery = new URLSearchParams({ status: 'all', compass_entry_id: sample.compass_entry_id, idempotency_key: keys[0] });
   expect((await call(page, owner, '/api/curate/receipt-proposals?' + exactQuery)).body.pending)
     .toMatchObject([{ id: sample.id, status: 'accepted' }]);
-  await expect(page.getByRole('link', { name: 'Open tea in Library' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open tea' })).toBeVisible();
   const readHolding = async () => (await call(page, owner, '/api/curate/holdings?tea_id=' + sample.compass_entry_id)).body[0];
   const readSampleProduct = async () => (await call(page, owner, '/api/products/' + accepted.product_id)).body;
   await expect.poll(readHolding).toMatchObject({ stock_grams: 0, sample_grams: 8.25 });

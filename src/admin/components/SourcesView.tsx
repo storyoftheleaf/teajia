@@ -35,6 +35,7 @@ import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { StatusPill } from './StatusPill';
 import { initialsOf } from '../../lib/initials';
+import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 
 /**
  * Vendor avatar fallback: the initials disc shown when a source has no photo.
@@ -1493,7 +1494,7 @@ export const SourcesView = () => {
                           <button
                             key={entry.id}
                             type="button"
-                            onClick={() => navigate(`/admin/compass?tab=sourcing&entry=${encodeURIComponent(entry.id)}`)}
+                            onClick={() => navigate(sharedTeaRecordHref(entry.id))}
                             className="w-full flex items-center gap-2 py-1.5 text-xs hover:bg-tea-surface/50 transition-colors text-left -mx-1 px-1"
                           >
                             {entry.photos?.[0] && (

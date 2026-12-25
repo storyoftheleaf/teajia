@@ -59,8 +59,7 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
 /** Tea chest · Shop · Published, three words that narrow Stock to one place
  *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
  *  open one again shows every tea. The 'path' placement is the far left of
- *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
- *  until its teas sit in this grid. 'line' is the phone's own line;
+ *  Stock's top row (2026-12-19), with Samples first: it opens Stock's Samples view. 'line' is the phone's own line;
  *  'tabs' is the desktop list's folder tabs, each with its count. */
 /** Stock's Samples view, shown as its own tab: on when that view is open. The
  *  tab is a step in the address (?view=samples); `leave` drops a remembered
@@ -98,11 +97,11 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
     <Button variant="plain" type="button" aria-pressed={!value && !samples?.on && !way?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
     {samples
       ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={openSamples}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button>
-      : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}
+      : <Link to="/admin/stock?view=samples" className="stock-tab">Samples</Link>}
     {way ? <Button variant="plain" type="button" aria-pressed={way.on} className="stock-tab" onClick={() => { if (!way.on) openView('way'); }}>On the way{way.on && way.count != null ? <span className="stock-tab-count">{way.count}</span> : null}</Button> : null}{words}
   </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
-    <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
+    <Link to="/admin/stock?view=samples" className="stock-path-word">Samples</Link>{words}
   </nav>;
   return <div role="group" aria-label="Show teas in" className="stock-group-switch stock-group-switch-line" data-testid="stock-place-switch-line">{words}</div>;
 }

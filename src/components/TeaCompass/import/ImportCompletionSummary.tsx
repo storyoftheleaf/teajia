@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import type { CurateImportDetail, CurateImportFinalizeResult } from '../../../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { importDisposition, importItemNoun } from './importReviewDomain';
+import { sharedTeaRecordHref } from '../../../lib/sharedTeaRecord';
 
 interface Props {
   detail: CurateImportDetail;
@@ -132,7 +133,7 @@ export const ImportCompletionSummary: React.FC<Props> = ({ detail, result, onClo
                       <span>{importDisposition(item) === 'library_only' ? 'Library only · no Inventory holding' : importDisposition(item) === 'in_transit' ? `Inventory holding ${holdingDisposition} · awaiting receipt` : `Stock record ${holdingDisposition}`}</span>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                      {compassEntryId && <a href={`/admin/compass?tab=library&entry=${encodeURIComponent(compassEntryId)}`} className="tap-target inline-flex min-h-tap items-center gap-1 text-ui-11 text-tea-gold">Open Library identity <ArrowRight size={13} aria-hidden="true" /></a>}
+                      {compassEntryId && <a href={sharedTeaRecordHref(compassEntryId)} className="tap-target inline-flex min-h-tap items-center gap-1 text-ui-11 text-tea-gold">Open its record <ArrowRight size={13} aria-hidden="true" /></a>}
                       {productId && <a href={`/admin/stock?panel=${encodeURIComponent(productId)}`} className="tap-target inline-flex min-h-tap items-center gap-1 text-ui-11 text-tea-gold">Open Inventory holding <ArrowRight size={13} aria-hidden="true" /></a>}
                     </div>
                   </div>

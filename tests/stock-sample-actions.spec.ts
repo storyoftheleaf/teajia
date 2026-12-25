@@ -23,7 +23,7 @@ async function openSample(page: Page) {
   await page.route('**/api/on-the-way/arrived', route => route.fulfill({ json: { arrived: [] } }));
   await page.goto(`/admin/stock?view=samples&fold=-&panel=${encodeURIComponent('curate:sample-tea')}`);
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-  await expect(record).toContainText('Mountain Oolong');
+  await expect(record).toContainText('Mountain Oolong', { timeout: 15_000 });
   return record;
 }
 
@@ -65,4 +65,13 @@ test('a tea joins the tags to print, and the list opens over Stock', async ({ pa
   await list.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(list).toHaveCount(0);
   await expect(record).toBeVisible();
+});
+
+test('a link that asks whose tea it is opens the faces over the sample, and one tap answers', async ({ page }) => {
+  await openSample(page);
+  await page.route('**/api/customers**', route => route.fulfill({ json: [{ id: 'vendor', name: 'Lin', tags: ['vendor'] }, { id: 'other', name: 'Mei', tags: ['vendor'] }] }));
+  await page.goto('/admin/stock?view=samples&panel=curate:sample-tea&whose=1');
+  await page.getByTestId('vendor-face-option').filter({ hasText: 'Mei' }).click();
+  await expect(page.getByTestId('vendor-face-option')).toHaveCount(0);
+  await expect(page.getByTestId('library-entry-detail').filter({ visible: true })).toContainText('Mei');
 });

@@ -231,8 +231,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const navigate = useNavigate();
   const openTagList = useOpenTagList();
   const compassEntries = useTeaCompassStore((s) => s.entries); const supplierCodes = useSupplierCodes(); // codes for the phone rows
-  const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
-  const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
   const { tastingJournal, tastingAccountId } = useCustomerAppStore(useShallow((s) => ({
     tastingJournal: s.tastingJournal,
     tastingAccountId: s.activeAccountId,
@@ -1141,37 +1139,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [refreshChangedProducts, setLocalProducts]);
 
   // GENERIC UPDATE HANDLER (Optimistic + DB)
-  // Restock: create a pre-filled Tea Compass entry from a product and navigate
-  const handleRestock = useCallback((product: Product) => {
-    if (product.sourceCompassEntryId) {
-      navigate(`/admin/compass?tab=sourcing&entry=${encodeURIComponent(product.sourceCompassEntryId)}`);
-      setRowDropdownId(null);
-      return;
-    }
-    const category = product.type === 'Teaware' ? 'teaware' : 'tea';
-    const newId = startNewCapture(category);
-    const updates: Record<string, any> = {
-      name: product.givenName || product.productName,
-      chineseName: product.chineseName || undefined,
-      type: product.type,
-      status: 'want',
-      notes: `Restock from inventory: ${product.productName}`,
-      draftProductId: product.id,
-    };
-    if (product.vendor) updates.vendorName = product.vendor;
-    if (product.costCurrency) updates.priceCurrency = product.costCurrency;
-    if (product.costAmount != null && product.quantityPurchased > 0) {
-      updates.priceAmount = product.costAmount;
-      updates.pricePerUnitGrams = product.type === 'Teaware' ? undefined : product.quantityPurchased;
-    }
-    if (product.originRegion) updates.originRegion = product.originRegion;
-    if (product.form) updates.form = product.form;
-    if (product.year) updates.year = product.year;
-    updateCompassEntry(newId, updates);
-    setRowDropdownId(null);
-    navigate(`/admin/compass?tab=sourcing`);
-  }, [startNewCapture, updateCompassEntry, navigate]);
-
   // Piece/pack size and the purchase-cost basis are saved without stock writes.
   const handleFormPricingUpdate = async (id: string, changes: FormPricingChanges, options?: { noUndo?: boolean }) => {
     if (!options?.noUndo) stockUndo.pricing(localProducts.find(product => product.id === id), changes);
@@ -2567,7 +2534,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                                   onToggleDropdown={stableToggleDropdown}
                                   onStockHistory={stableStockHistory}
                                   onStockMovement={stableStockMovement}
-                                  onRestock={handleRestock}
                                   onDeleteRequest={(p) => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }}
                                   showToast={showInventoryToast}
                                   onOpenSource={stableOpenSupplier}
@@ -2666,7 +2632,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                               onToggleDropdown={stableToggleDropdown}
                               onStockHistory={stableStockHistory}
                               onStockMovement={stableStockMovement}
-                              onRestock={handleRestock}
                               onDeleteRequest={(p) => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }}
                               showToast={showInventoryToast}
                               onOpenSource={stableOpenSupplier}

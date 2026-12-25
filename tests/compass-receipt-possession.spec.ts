@@ -55,8 +55,8 @@ test('a measured free sample stays private and only confirmation changes Invento
   await review.click();
   await confirmation.getByRole('button', { name: 'Record 10 g', exact: true }).click();
   expect(accepted).toBe(true);
-  await expect(page.getByRole('link', { name: 'Open tea in Library' })).toHaveAttribute('href', '/admin/compass?tab=library&entry=sample-entry');
-  await expect(page.getByRole('link', { name: 'Waiting, under Samples to taste' })).toHaveAttribute('href', '/admin/compass?tab=library&show=waiting&group=taste');
+  await expect(page.getByRole('link', { name: 'Open tea' })).toHaveAttribute('href', '/admin/stock?view=samples&panel=curate%3Asample-entry');
+  await expect(page.getByRole('link', { name: 'Samples to taste' })).toHaveAttribute('href', '/admin/stock?view=needs');
 });
 
 test('Library possession filters use linked Inventory purpose, never legacy status', async ({ page }) => {
@@ -171,7 +171,7 @@ for (const width of [320, 390]) {
     await page.getByRole('button', { name: 'Review sample receipt', exact: true }).click();
     const confirmation = page.getByRole('dialog', { name: 'Confirm sample receipt' });
     await confirmation.getByRole('button', { name: 'Record 8.25 g', exact: true }).click();
-    await expect(page.getByRole('link', { name: 'Open tea in Library' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open tea' })).toBeVisible();
     expect(submitted).toMatchObject([{ quantity: 8.25, purpose: 'sample', acquisition_kind: 'free_sample' }]);
     expect(confirmations).toBe(1);
 

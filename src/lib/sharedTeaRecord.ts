@@ -6,9 +6,7 @@ export function sharedTeaRecordId(product: { id: string; sourceCompassEntryId?: 
   return product.sourceCompassEntryId || entries.find(entry => entry.draftProductId === product.id)?.id;
 }
 
-export function sharedTeaRecordHref(entryId: string): string {
-  return `/admin/compass?tab=library&entry=${encodeURIComponent(entryId)}`;
-}
+export { sharedTeaRecordHref } from '../../shared/teaRecordLink';
 
 /** Resolve only a verified product in this account, never a name match or stale ID. */
 type LinkedStockProduct = {

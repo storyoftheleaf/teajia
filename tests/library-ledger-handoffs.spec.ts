@@ -116,8 +116,8 @@ test('phone Inventory reorder opens a draft linked to the existing product and s
   const reorder = visible(page, 'inventory-reorder-ledger');
   await expect(reorder).toBeVisible({ timeout: 15_000 });
   await reorder.click();
-  await expect(page).toHaveURL(/\/admin\/compass\?tab=ledger/);
-  await expect(page.getByRole('tab', { name: 'Orders', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/\/admin\/stock\?view=way/);
+  await expect(page.getByText('Ledger Mountain Tea').filter({ visible: true }).first()).toBeVisible();
   await expect.poll(async () => (await ledgerState(page)).transactions.length).toBe(1);
   const draft = (await ledgerState(page)).transactions[0];
   expect(draft.status).toBe('draft');

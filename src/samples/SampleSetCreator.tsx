@@ -26,6 +26,7 @@ import type { VendorDetails } from '../components/TeaCompass/types';
 import { buildVarietyDataMap, getTeaVarietyNames, getTeaVarietySuggestions } from '../data/teaVarieties';
 import { useCustomers, useProducts } from '../admin/hooks/useAdminData';
 import { api } from '../lib/api';
+import { sharedTeaRecordHref } from '../lib/sharedTeaRecord';
 
 const PURPOSE_OPTIONS: { value: SampleSetPurpose; label: string }[] = [
   { value: 'sourcing', label: 'Sourcing' },
@@ -455,7 +456,7 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
         <button
           onClick={() => onTaste?.(sample.compassEntryId!)}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-gold transition-colors"
-          title="Open in Curate to taste"
+          title="Open to taste"
         >
           <Compass size={14} />
         </button>
@@ -1027,7 +1028,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   );
 
   const handleTaste = useCallback((compassEntryId: string) => {
-    navigate(`/admin/compass?entry=${compassEntryId}`);
+    navigate(sharedTeaRecordHref(compassEntryId));
   }, [navigate]);
 
   /**
@@ -1170,10 +1171,10 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             <span className="text-tea-text font-medium">{ledgerPromptName}</span> marked as ordered
           </span>
           <button
-            onClick={() => { navigate('/admin/compass?tab=buying'); setLedgerPromptName(null); }}
+            onClick={() => { navigate('/admin/stock?view=way'); setLedgerPromptName(null); }}
             className="pill pill-active text-ui-12 shrink-0"
           >
-            Open ledger
+            Open On the way
           </button>
           <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
             <X size={14} />
@@ -1314,10 +1315,10 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               <span className="text-tea-text font-medium">{ledgerPromptName}</span> marked as ordered
             </span>
             <button
-              onClick={() => { navigate('/admin/compass?tab=buying'); setLedgerPromptName(null); }}
+              onClick={() => { navigate('/admin/stock?view=way'); setLedgerPromptName(null); }}
               className="pill pill-active text-ui-12 shrink-0"
             >
-              Open ledger
+              Open On the way
             </button>
             <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
               <X size={14} />

@@ -6,6 +6,8 @@ import { INVENTORY_FOLD_ALL_OPEN, INVENTORY_FOLD_PARAM, readInventoryFold, withI
 import { glideTeas, measureTeas } from './stockGlide';
 import { effectivePurpose, type InventoryStage } from '../domain';
 import type { Product } from '../../../types';
+import { OPENED_HERE } from '../usePanelInAddress';
+import { sharedTeaRecordHref } from '../../../../lib/sharedTeaRecord';
 
 export function useStockLayout() {
   const [layout, setLayout] = useState<'cards' | 'table'>(() => localStorage.getItem('teajia-stock-layout') === 'cards' ? 'cards' : 'table');
@@ -27,7 +29,7 @@ export function stockNextStepLabel(product: Product, stage: InventoryStage): 'Re
   return null;
 }
 
-/** Runs a tea's next step: the focused shop review, the linked Curate work, or the record. */
+/** Runs a tea's next step: the focused shop review, its linked record, or the tea's own page. */
 export function useStockNextStep(onOpen: (product: Product) => void, onListingReview: (id: string) => void) {
   const navigate = useNavigate();
   return useCallback((product: Product, stage: InventoryStage) => {
@@ -38,9 +40,9 @@ export function useStockNextStep(onOpen: (product: Product) => void, onListingRe
       return;
     }
     if (stage === 'needs_preparation') {
-      navigate(product.sourceCompassEntryId
-        ? `/admin/compass?tab=sourcing&entry=${encodeURIComponent(product.sourceCompassEntryId)}`
-        : `/admin/compass?tab=sourcing&developProduct=${encodeURIComponent(product.id)}&developName=${encodeURIComponent(product.givenName || product.productName)}&developType=${encodeURIComponent(product.type)}`);
+      // Its record, or the tea itself, whose page says what is still missing.
+      if (product.sourceCompassEntryId) navigate(sharedTeaRecordHref(product.sourceCompassEntryId), OPENED_HERE);
+      else onOpen(product);
       return;
     }
     onOpen(product);
