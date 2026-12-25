@@ -1,9 +1,9 @@
 import { CULTIVARS } from './generated/cultivars';
 import type { Cultivar, CultivarStory } from './types';
+import { containsWholeToken, matchKey } from './matchKey';
 
 export { CULTIVARS };
 
-const matchKey = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9㐀-鿿]+/g, '');
 /** Latin names need real length before a containment match is trustworthy; Chinese does not. */
 const longEnough = (value: string) => (/[㐀-鿿]/.test(value) ? value.length >= 2 : value.length >= 5);
 
@@ -22,24 +22,6 @@ export const findCultivarById = (id: string | null | undefined): Cultivar | null
   (id ? BY_ID.get(id) ?? null : null);
 
 /**
- * Containment that will not cut a number in half. Breeding codes make this
- * real: "TRES-2022" contains the alias "TRES #20", so a plain `includes`
- * quietly resolved Cui Yu's parent to a different plant entirely.
- */
-function containsWithoutSplittingANumber(candidate: string, key: string): boolean {
-  const digit = /\d/;
-  for (let from = 0; ; from += 1) {
-    const at = candidate.indexOf(key, from);
-    if (at < 0) return false;
-    const before = at > 0 ? candidate[at - 1] : '';
-    const after = candidate[at + key.length] ?? '';
-    const cuts = (digit.test(key[0]) && digit.test(before)) || (digit.test(key[key.length - 1]) && digit.test(after));
-    if (!cuts) return true;
-    from = at;
-  }
-}
-
-/**
  * Resolves a written tea name to the plant it is made from. Prefers the longest
  * matching alias, and returns null rather than guessing, because a wrong
  * lineage is worse than a blank one.
@@ -48,7 +30,7 @@ export function matchCultivar(...names: Array<string | null | undefined>): Culti
   const keys = names.map(name => (name ? matchKey(name) : '')).filter(Boolean);
   if (!keys.length) return null;
   for (const { key, cultivar } of CULTIVAR_ALIASES) {
-    if (keys.some(candidate => containsWithoutSplittingANumber(candidate, key))) return cultivar;
+    if (keys.some(candidate => containsWholeToken(candidate, key))) return cultivar;
   }
   return null;
 }

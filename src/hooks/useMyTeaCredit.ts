@@ -4,13 +4,9 @@ import { AUTH_TOKEN_CHANGED_EVENT, currentSignInToken } from '../lib/api';
 import { hostCreditOpen } from '../lib/hostCredit';
 import { hostCreditApi, type MyTeaCredit } from '../lib/hostCreditApi';
 import { useAppStore } from '../lib/store';
+import { subscribeToToken } from './useMayHost';
 
 export const TEA_CREDIT_PATH = '/account/tea-credit';
-
-function subscribeToToken(listener: () => void): () => void {
-  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
-  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, listener);
-}
 
 /** Whether this read says the person is a host with credit to show: any row of their own. */
 export function hasTeaCredit(data: MyTeaCredit | undefined | null): boolean {

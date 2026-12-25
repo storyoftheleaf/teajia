@@ -36,3 +36,8 @@ export function stampDay(value: string | number | Date | null | undefined, { yea
 export function stampMoment(value: string | number | Date | null | undefined): string {
   return readDay(value)?.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) ?? '';
 }
+
+/** A day in this year's lists, in the reader's own language: "December 23". Empty when there is none. */
+export function stampDayMonth(value: string | number | Date | null | undefined): string {
+  return readDay(value)?.toLocaleDateString(undefined, { day: 'numeric', month: 'long' }) ?? '';
+}

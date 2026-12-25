@@ -1,6 +1,7 @@
 import { requiresNamedTeaLotLink } from './reference/namedTeaLots';
 import { NAMED_TEAS } from './generated/namedTeas';
 import type { NamedTea } from './types';
+import { matchKey } from './matchKey';
 
 export { NAMED_TEAS };
 
@@ -13,8 +14,6 @@ export { NAMED_TEAS };
  * genuinely what the tea is, and saying so plainly is better than reporting
  * nothing and calling it rigour.
  */
-
-const matchKey = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9㐀-鿿]+/g, '');
 
 const BY_ID = new Map(NAMED_TEAS.map(entry => [entry.id, entry]));
 
