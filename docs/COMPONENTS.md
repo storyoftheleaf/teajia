@@ -182,6 +182,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
 | Which shelf column a product's stock lives in (grams for tea, whole pieces for teaware), and its ledger unit; every fill, void and MCP fulfil asks here | `stockUnitOf`, `isNegativeStockError` | `worker/src/stockUnit.ts` |
 | Returning a voided or cancelled invoice's stock to the shelf (grams for tea, pieces for teaware), each line with its own ledger balance and the place it left | `invoiceStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors and cancel use it |
+| A record's written text with the import's empty placeholder comment ("No lore yet") read as nothing written; the public product, private-link and link-preview readers go through it | `writtenProse` | `shared/writtenProse.ts` |
 | Taking an order's stock once its money is confirmed, and leaving the reason on the order when the shelf cannot give it | `takeStockForConfirmedPayment` | `worker/src/orderLifecycle.ts`; Payments, Mark paid, PayPal and the agent's payment tools use it |
 | The shop listing that mirrors a product, carried listings too (one bound value, the product's id) | `LISTING_OF_PRODUCT` | `worker/src/listingOfProduct.ts` |
 | Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen uses it |

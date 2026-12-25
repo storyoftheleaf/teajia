@@ -1,4 +1,5 @@
 import type { InventoryItem } from '../../types';
+import { writtenProse } from '../../../shared/writtenProse';
 
 // The plain parts of a tea on a private link: what it is, and the shop card's
 // item built from it.
@@ -60,7 +61,7 @@ export function linkTeaInventoryItem(source: LinkTeaSource & LinkTeaDetailFields
     additionalImages: images.slice(1),
     chineseName: source.chineseName ?? undefined,
     cultivar: source.cultivar ?? null,
-    lore: source.lore ?? undefined,
+    lore: writtenProse(source.lore) || undefined,
     terroir: source.terroir ?? undefined,
     processingNotes: source.processing_notes ?? undefined,
     mood: source.mood ?? undefined,

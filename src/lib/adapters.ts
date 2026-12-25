@@ -1,6 +1,7 @@
 import type { PublicProduct, PublicProductType, InventoryItem } from '../types';
 import { warePieceUsd } from './teaPricing';
 import { splitNameYear } from './teaNameYear';
+import { writtenProse } from '../../shared/writtenProse';
 
 /**
  * Normalize raw product JSON from the public endpoints into PublicProduct.
@@ -60,7 +61,7 @@ export function normalizeProduct(p: any): PublicProduct {
     featuredPosition: p.featured_position == null ? undefined : Number(p.featured_position),
     isOneOfAKind: !p.can_reorder,
     isCurated: !!p.is_curated,
-    lore: p.lore || '',
+    lore: writtenProse(p.lore),
     showWisdom: p.show_wisdom == null ? true : !!p.show_wisdom,
     processingNotes: p.processing_notes || '',
     terroir: p.terroir || '',
