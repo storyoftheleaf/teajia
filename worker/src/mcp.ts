@@ -1,4 +1,8 @@
-import { voidStockReturnStatements } from './voidStockReturn';
+import { LISTING_OF_PRODUCT } from './listingOfProduct';
+import { holdsText } from './textSearch';
+import { ID_LIST, idList } from './idList';
+import { invoiceStockReturnStatements } from './voidStockReturn';
+import { priceOrderRequest } from './orderRequestPricing';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { personalInventoryAccessSql } from './personalShelf';
@@ -104,7 +108,7 @@ import { invoiceRequestTools } from './mcpTools/invoiceRequest';
 import { freightFor, shippingPerGramUsd } from './shippingRate';
 import { accountFreightDefaults, shelfPricesFor } from './productPricing';
 import { isShopOwner, tastingWithoutScores } from './publicScores';
-import { deductStockForPaidInvoice } from './orderLifecycle';
+import { deductStockForPaidInvoice, takeStockForConfirmedPayment, type PaidStockResult } from './orderLifecycle';
 import { costNeedsCurrency, createMissingCost, currencyStated, costCurrencySourceFor, CURRENCY_SOURCE_STATED, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
 import { REFRESHED_CURRENCIES, refreshedCurrencyName, isRefreshedCurrency } from './exchangeRateFeed';
 import {
@@ -129,7 +133,9 @@ import {
   reconcileLedgerWithColumn,
   recomputeInvoicePaymentStatus,
   settledUsdSql,
+  assertInvoiceCustomerBelongsToAccount,
 } from './invoiceDomain';
+import { inquiryEmail, inquiryPhone } from './inquiryDomain';
 import type {
   InvoiceLedgerTotals,
   InvoiceMoney,
@@ -152,7 +158,7 @@ import {
 } from './curateImports';
 // A leaf module shared with index.ts, so no cycle. convert_order_request needs
 // the same tea-versus-teaware rule the REST convert applies to its lines.
-import { isTeaType, normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
+import { normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
 import { reviewedDescription } from './wisdomWordingReview';
 import { mergeProductTasting, readStoredTasting, tastingHasTerms, tastingTermLabel } from './curateImportTasting';
 import { MCP_SERVER_ICONS, MCP_SERVER_WEBSITE } from './siteIcons';
@@ -765,8 +771,8 @@ type PendingMutation =
   | { kind: 'mark_invoice_paid'; accountId: string; userEmail: string; actorUserId: string; actorRole: string; invoiceId: string; invoiceNumber: string; paymentMethod: string; fulfillStock: boolean }
   // ── Round three: the order process ──
   | { kind: 'convert_order_request'; accountId: string; userEmail: string; inquiryId: string; reference: string | null; customerName: string }
-  | { kind: 'confirm_payment'; accountId: string; userEmail: string; actorUserId: string; paymentId: string; invoiceId: string; invoiceNumber: string | null; customerName: string | null; amountUsd: number }
-  | { kind: 'record_payment'; accountId: string; userEmail: string; actorUserId: string; invoiceId: string; invoiceNumber: string | null; customerName: string | null; amountUsd: number; method: string | null; reference: string | null; note: string | null }
+  | { kind: 'confirm_payment'; accountId: string; userEmail: string; actorUserId: string; actorRole: string; paymentId: string; invoiceId: string; invoiceNumber: string | null; customerName: string | null; amountUsd: number }
+  | { kind: 'record_payment'; accountId: string; userEmail: string; actorUserId: string; actorRole: string; invoiceId: string; invoiceNumber: string | null; customerName: string | null; amountUsd: number; method: string | null; reference: string | null; note: string | null }
   // ── Intake (Curate-import) ──
   | { kind: 'intake_add_items'; accountId: string; userEmail: string; userId: string; importId: string; body: Record<string, unknown> }
   | { kind: 'intake_finalize'; accountId: string; userEmail: string; userId: string; importId: string; idempotencyKey: string };
@@ -1516,7 +1522,6 @@ async function lowStockSuppliers(env: Env, accountId: string, rows: Array<Record
   const entries = rows.filter(r => r.source_compass_entry_id);
   if (!entries.length) return out;
   const ids = entries.map(r => String(r.source_compass_entry_id));
-  const marks = ids.map(() => '?').join(', ');
   const { results } = await env.DB.prepare(
     `SELECT e.id AS compass_entry_id, e.vendor_id, c.name AS vendor_name,
             (SELECT json_object('quote_id', q.id, 'price_amount', l.price_amount, 'price_currency', l.price_currency,
@@ -1526,8 +1531,8 @@ async function lowStockSuppliers(env: Env, accountId: string, rows: Array<Record
               ORDER BY q.updated_at DESC LIMIT 1) AS last_quote
        FROM tea_compass_entries e
        LEFT JOIN customers c ON c.id = e.vendor_id AND c.account_id = e.account_id
-      WHERE e.account_id = ? AND e.id IN (${marks})`,
-  ).bind(accountId, ...ids).all<Record<string, any>>().catch(() => ({ results: [] as Array<Record<string, any>> }));
+      WHERE e.account_id = ? AND e.id IN ${ID_LIST}`,
+  ).bind(accountId, idList(ids)).all<Record<string, any>>().catch(() => ({ results: [] as Array<Record<string, any>> }));
   const byEntry = new Map((results ?? []).map(r => [String(r.compass_entry_id), r]));
   for (const row of entries) {
     const hit = byEntry.get(String(row.source_compass_entry_id));
@@ -1563,10 +1568,9 @@ async function toolFindCustomer(env: Env, accountId: string, args: any) {
   const emails = scored.map(s => s.customer.email).filter(Boolean) as string[];
   const dispositionByEmail = new Map<string, { name: string | null; level: string | null }>();
   if (emails.length > 0) {
-    const placeholders = emails.map(() => '?').join(',');
     const { results: discRows } = await env.DB.prepare(
-      `SELECT user_id, disposition_name, level FROM customer_tea_discovery WHERE user_id IN (${placeholders})`
-    ).bind(...emails).all();
+      `SELECT user_id, disposition_name, level FROM customer_tea_discovery WHERE user_id IN ${ID_LIST}`
+    ).bind(idList(emails)).all();
     for (const d of discRows as any[]) {
       dispositionByEmail.set(d.user_id, { name: d.disposition_name ?? null, level: d.level ?? null });
     }
@@ -1727,8 +1731,8 @@ async function toolListInvoices(env: Env, accountId: string, args: any) {
   if (args?.customer_id) { wheres.push('i.customer_id = ?'); binds.push(String(args.customer_id)); }
   if (args?.unpaid_only) { wheres.push("COALESCE(i.payment_status, 'unpaid') != 'paid' AND i.status != 'Void'"); }
   if (args?.query) {
-    const q = `%${String(args.query).trim()}%`;
-    wheres.push('(i.invoice_number LIKE ? OR i.customer_name LIKE ?)');
+    const q = String(args.query).trim();
+    wheres.push(`(${holdsText('i.invoice_number')} OR ${holdsText('i.customer_name')})`);
     binds.push(q, q);
   }
 
@@ -1867,6 +1871,16 @@ async function toolSalesSummary(env: Env, accountId: string, args: any) {
 }
 
 // ── tool: add_stock (preview / confirm) ──
+/** add_stock and remove_stock speak grams; a teapot has none. */
+const TEAWARE_IS_COUNTED = {
+  error: 'teaware_counted_in_pieces',
+  message: 'This is teaware, counted in pieces. Use count_stock to say how many there are now.',
+} as const;
+
+const ledgerBalance = async (env: Env, ledgerId: string) => Number((await env.DB.prepare(
+  'SELECT balance_after FROM stock_ledger WHERE id = ?'
+).bind(ledgerId).first<{ balance_after: number }>())?.balance_after ?? 0);
+
 async function toolAddStock(env: Env, auth: McpAuth, args: any) {
   const productId = String(args?.id || '').trim();
   const grams = Number(args?.grams);
@@ -1878,9 +1892,10 @@ async function toolAddStock(env: Env, auth: McpAuth, args: any) {
 
   if (!confirm) {
     const product = await env.DB.prepare(
-      'SELECT id, given_name, product_name, stock_grams FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, given_name, product_name, stock_grams, type, quantity_units FROM products WHERE id = ? AND account_id = ?'
     ).bind(productId, auth.accountId).first() as ProductRow | null;
     if (!product) return { error: 'not_found' };
+    if (stockUnitOf(product).pieces) return TEAWARE_IS_COUNTED;
 
     const current = Number(product.stock_grams || 0);
     const next = current + grams;
@@ -1919,23 +1934,29 @@ async function commitAddStock(env: Env, m: Extract<PendingMutation, { kind: 'add
   ).bind(m.productId, m.accountId).first() as { id: string; stock_grams: number; given_name: string | null; product_name: string } | null;
   if (!product) return { error: 'not_found' };
 
-  const balanceAfter = Number(product.stock_grams || 0) + m.grams;
   const batchId = await resolveUnsortedBatchId(env, m.accountId);
   const placed = m.place
     ? await placeShiftStatements(env.DB, { accountId: m.accountId, email: m.userEmail, note: m.note }, m.productId, 'stock_grams', Number(product.stock_grams || 0), m.place, m.grams, 'g')
     : null;
   if (placed && isRefusal(placed)) return { error: placed.error, message: `${placed.message} Nothing was changed.` };
 
+  const ledgerId = crypto.randomUUID();
   await env.DB.batch([
-    env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
+    // Tea that ran out is on sale again once there is some, as after a count in Stock.
+    env.DB.prepare(`UPDATE products SET stock_grams = COALESCE(stock_grams, 0) + ?,
+        sold_out_at = CASE WHEN status = 'Sold Out' THEN NULL ELSE sold_out_at END,
+        status = CASE WHEN status = 'Sold Out' THEN 'Active' ELSE status END
+      WHERE id = ? AND account_id = ?`)
       .bind(m.grams, m.productId, m.accountId),
     env.DB.prepare(
-      'UPDATE product_listings SET stock_grams = stock_grams + ?, updated_at = datetime(\'now\') WHERE id = ?'
-    ).bind(m.grams, `list_${m.productId}`),
+      `UPDATE product_listings SET stock_grams = COALESCE(stock_grams, 0) + ?, sold_out_at = NULL,
+         status = CASE WHEN status = 'Sold Out' THEN 'active' ELSE status END, updated_at = datetime('now')
+       WHERE ${LISTING_OF_PRODUCT}`
+    ).bind(m.grams, m.productId),
     env.DB.prepare(
       `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, user_email, note, batch_id, account_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).bind(crypto.randomUUID(), m.productId, m.grams, balanceAfter, 'PURCHASE_RECEIPT', m.userEmail, m.note ?? `MCP add_stock`, batchId, m.accountId),
+       SELECT ?, id, ?, stock_grams, 'PURCHASE_RECEIPT', ?, ?, ?, account_id FROM products WHERE id = ? AND account_id = ?`
+    ).bind(ledgerId, m.grams, m.userEmail, m.note ?? `MCP add_stock`, batchId, m.productId, m.accountId),
     env.DB.prepare(
       `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
        VALUES (?, ?, ?, ?, ?, ?, ?)`
@@ -1946,6 +1967,7 @@ async function commitAddStock(env: Env, m: Extract<PendingMutation, { kind: 'add
     ),
     ...(placed ? placed.statements : []),
   ]);
+  const balanceAfter = await ledgerBalance(env, ledgerId);
 
   return {
     committed: true,
@@ -1972,9 +1994,10 @@ async function toolRemoveStock(env: Env, auth: McpAuth, args: any) {
 
   if (!confirm) {
     const product = await env.DB.prepare(
-      'SELECT id, given_name, product_name, stock_grams FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, given_name, product_name, stock_grams, type, quantity_units FROM products WHERE id = ? AND account_id = ?'
     ).bind(productId, auth.accountId).first() as ProductRow | null;
     if (!product) return { error: 'not_found' };
+    if (stockUnitOf(product).pieces) return TEAWARE_IS_COUNTED;
 
     const current = Number(product.stock_grams || 0);
     if (grams > current) {
@@ -2035,38 +2058,26 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
     : null;
   if (placed && isRefusal(placed)) return { error: placed.error, message: `${placed.message} Nothing was changed.`, available_at_place: placed.available ?? 0 };
 
-  // Atomic, conditional decrement. The earlier SELECT is advisory only — two
-  // concurrent removes could both pass it and oversell. The `stock_grams >= ?`
-  // guard makes the deduction safe under concurrency: if another writer got
-  // there first and stock is now insufficient, the UPDATE matches no row and
-  // we bail BEFORE writing the ledger/listing/sold-out rows. Run it standalone
-  // (not in the batch) so we can branch on the RETURNING result.
-  const decremented = await env.DB.prepare(
-    'UPDATE products SET stock_grams = stock_grams - ? WHERE id = ? AND account_id = ? AND stock_grams >= ? RETURNING stock_grams'
-  ).bind(m.grams, m.productId, m.accountId, m.grams).first() as { stock_grams: number } | null;
-  if (!decremented) {
-    // Re-read live stock for an accurate available figure in the error.
-    const live = await env.DB.prepare('SELECT stock_grams FROM products WHERE id = ? AND account_id = ?')
-      .bind(m.productId, m.accountId).first() as { stock_grams: number } | null;
-    return { error: 'insufficient_stock', requested_grams: m.grams, available_grams: Number(live?.stock_grams ?? 0) };
-  }
-  const balanceAfter = Number(decremented.stock_grams);
-
+  // One batch, so the shelf never moves without its ledger line. The read above
+  // is advisory: if another sale got there first, the count would go below zero,
+  // the database refuses that, and nothing in the batch is written.
+  const ledgerId = crypto.randomUUID();
   const stmts: D1PreparedStatement[] = [
     env.DB.prepare(
-      'UPDATE product_listings SET stock_grams = MAX(0, stock_grams - ?), updated_at = datetime(\'now\') WHERE id = ?'
-    ).bind(m.grams, `list_${m.productId}`),
+      `UPDATE products SET stock_grams = CASE WHEN stock_grams >= ? THEN stock_grams - ? ELSE -1 END WHERE id = ? AND account_id = ?`
+    ).bind(m.grams, m.grams, m.productId, m.accountId),
+    env.DB.prepare(
+      `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT}`
+    ).bind(m.grams, m.productId),
     env.DB.prepare(
       `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, user_email, note, account_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-    ).bind(crypto.randomUUID(), m.productId, -m.grams, balanceAfter, m.reason, m.userEmail, m.note ?? `MCP remove_stock`, m.accountId),
+       SELECT ?, id, ?, stock_grams, ?, ?, ?, account_id FROM products WHERE id = ? AND account_id = ?`
+    ).bind(ledgerId, -m.grams, m.reason, m.userEmail, m.note ?? `MCP remove_stock`, m.productId, m.accountId),
+    env.DB.prepare(
+      `UPDATE products SET status = 'Sold Out', sold_out_at = datetime('now')
+        WHERE id = ? AND account_id = ? AND stock_grams <= 0 AND status != 'Sold Out'`
+    ).bind(m.productId, m.accountId),
   ];
-
-  if (balanceAfter === 0 && product.status !== 'Sold Out') {
-    stmts.push(env.DB.prepare(
-      "UPDATE products SET status = 'Sold Out', sold_out_at = datetime('now') WHERE id = ? AND account_id = ?"
-    ).bind(m.productId, m.accountId));
-  }
 
   stmts.push(env.DB.prepare(
     `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
@@ -2078,7 +2089,15 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
   ));
   if (placed) stmts.push(...placed.statements);
 
-  await env.DB.batch(stmts);
+  try {
+    await env.DB.batch(stmts);
+  } catch (error) {
+    if (!/stock_grams cannot be negative/i.test(String(error))) throw error;
+    const live = await env.DB.prepare('SELECT stock_grams FROM products WHERE id = ? AND account_id = ?')
+      .bind(m.productId, m.accountId).first() as { stock_grams: number } | null;
+    return { error: 'insufficient_stock', requested_grams: m.grams, available_grams: Number(live?.stock_grams ?? 0) };
+  }
+  const balanceAfter = await ledgerBalance(env, ledgerId);
 
   return {
     committed: true,
@@ -2320,8 +2339,8 @@ async function commitRecordSale(
     const balanceAfter = balances.get(productId)!;
     const threshold = Number(p.low_stock_threshold || 0);
     stmts.push(env.DB.prepare(
-      'UPDATE product_listings SET stock_grams = MAX(0, stock_grams - ?), updated_at = datetime(\'now\') WHERE id = ?'
-    ).bind(grams, `list_${productId}`));
+      `UPDATE product_listings SET stock_grams = MAX(0, stock_grams - ?), updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT}`
+    ).bind(grams, productId));
 
     stmts.push(env.DB.prepare(
       `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
@@ -2545,9 +2564,11 @@ async function toolUpdateTeaPricing(env: Env, auth: McpAuth, args: any) {
 
   if (!productId) throw new Error('product_id is required');
 
-  const hasNewCost = 'cost_amount' in (args || {}) || 'cost_currency' in (args || {});
-  const hasNewRetail = 'retail_price_usd' in (args || {});
-  const hasNewQty = 'quantity_purchased' in (args || {});
+  // A null or blank number was not stated, and Number(null) is 0: a free tea.
+  const stated = (key: string) => args?.[key] != null && args[key] !== '';
+  const hasNewCost = stated('cost_amount') || stated('cost_currency');
+  const hasNewRetail = stated('retail_price_usd');
+  const hasNewQty = stated('quantity_purchased');
   const hasNewDesc = typeof args?.description === 'string';
   const hasNewStockVerify = 'stock_verified' in (args || {});
   /* Setting a tea's own freight rate is refused (rates live in Logistics);
@@ -2560,14 +2581,14 @@ async function toolUpdateTeaPricing(env: Env, auth: McpAuth, args: any) {
   const hasNewLore = typeof args?.lore === 'string';
   const hasNewTerroir = typeof args?.terroir === 'string';
   const hasNewProcessing = typeof args?.processing_notes === 'string';
-  const hasNewYear = 'year' in (args || {});
+  const hasNewYear = stated('year');
   const hasNewStatus = typeof args?.status === 'string';
   const status: string | null = hasNewStatus ? String(args.status).trim() : null;
   if (!hasNewCost && !hasNewRetail && !hasNewQty && !hasNewYear && !hasNewStatus && !hasNewDesc && !hasNewStockVerify && !hasNewShipping && !hasClearFields && !hasNewTasting && !hasNewOrigin && !hasNewLore && !hasNewTerroir && !hasNewProcessing) {
     throw new Error('At least one of cost_amount, cost_currency, retail_price_usd, quantity_purchased, year, status, description, lore, terroir, processing_notes, stock_verified, clear_fields, tasting_notes, or origin_country/origin_region is required');
   }
 
-  const costAmount: number | null = 'cost_amount' in (args || {}) ? Number(args.cost_amount) : null;
+  const costAmount: number | null = stated('cost_amount') ? Number(args.cost_amount) : null;
   /* Canonicalised, not uppercased. Uppercasing is what wrote 'CNY' and 'YUAN'
      onto 22 teas: it turns a valid answer into a label the exchange table has
      no row for, so the shelf priced them (the worker canonicalises on read)
@@ -2577,8 +2598,8 @@ async function toolUpdateTeaPricing(env: Env, auth: McpAuth, args: any) {
   const costCurrency: string | null = args?.cost_currency
     ? canonicalCurrency(String(args.cost_currency).trim())
     : null;
-  const retailPriceUsd: number | null = 'retail_price_usd' in (args || {}) ? Number(args.retail_price_usd) : null;
-  const quantityPurchased: number | null = 'quantity_purchased' in (args || {}) ? Math.round(Number(args.quantity_purchased)) : null;
+  const retailPriceUsd: number | null = hasNewRetail ? Number(args.retail_price_usd) : null;
+  const quantityPurchased: number | null = hasNewQty ? Math.round(Number(args.quantity_purchased)) : null;
   const year: number | null = hasNewYear ? Math.round(Number(args.year)) : null;
   const description: string | null = hasNewDesc ? String(args.description).slice(0, 2000) : null;
   const lore: string | null = hasNewLore ? String(args.lore).slice(0, 4000) : null;
@@ -2617,7 +2638,7 @@ async function toolUpdateTeaPricing(env: Env, auth: McpAuth, args: any) {
     : undefined;
 
   const product = await env.DB.prepare(
-    'SELECT id, type, given_name, product_name, cost_amount, cost_currency, fixed_retail_price_usd, quantity_purchased, shipping_rate_per_kg, freight_service_id, form, status FROM products WHERE id = ? AND account_id = ?'
+    'SELECT id, type, given_name, product_name, cost_amount, cost_currency, fixed_retail_price_usd, quantity_purchased, shipping_rate_per_kg, freight_service_id, form, status, year FROM products WHERE id = ? AND account_id = ?'
   ).bind(productId, auth.accountId).first() as Record<string, any> | null;
   if (!product) return { error: 'not_found' };
   /* An amount needs a unit. The row's own currency counts, since most calls
@@ -2947,6 +2968,11 @@ async function toolUpdateInvoice(env: Env, auth: McpAuth, args: any) {
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
   if (invoice.status === 'Void') return { error: 'void_invoice_cannot_be_modified' };
+  try {
+    await assertInvoiceCustomerBelongsToAccount(env, auth.accountId, fields.customer_id);
+  } catch {
+    return { error: 'customer_not_found', customer_id: fields.customer_id };
+  }
 
   if (!confirm) {
     const changes: Record<string, { old: any; new: any }> = {};
@@ -3062,14 +3088,13 @@ async function toolVoidInvoice(env: Env, auth: McpAuth, args: any) {
   if (!pending || pending.kind !== 'void_invoice' || pending.invoiceId !== invoiceId) {
     return { error: 'invalid_or_expired_confirmation_token' };
   }
-  return commitVoidInvoice(env, pending, invoice, items.results as any[]);
+  return commitVoidInvoice(env, pending, invoice);
 }
 
 async function commitVoidInvoice(
   env: Env,
   m: Extract<PendingMutation, { kind: 'void_invoice' }>,
   invoice: Record<string, any>,
-  lineItems: any[],
 ) {
   // Claim the invoice before restoring anything, exactly as the REST void does.
   // Reading the invoice and committing the restore are not one operation, so
@@ -3080,47 +3105,34 @@ async function commitVoidInvoice(
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
      WHERE id = ? AND account_id = ? AND status != 'Void'
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL OR fulfillment_claimed_at < datetime('now', '-5 minutes'))
-     RETURNING id`
-  ).bind(voidClaim, m.invoiceId, m.accountId).first();
+     RETURNING inventory_deducted, source_inquiry_id`
+  ).bind(voidClaim, m.invoiceId, m.accountId).first<{ inventory_deducted: number; source_inquiry_id: string | null }>();
   if (!voidClaimed) return { error: 'invoice_being_changed_elsewhere' };
 
+  const release = async () => {
+    try {
+      await env.DB.prepare(
+        'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
+      ).bind(m.invoiceId, m.accountId, voidClaim).run();
+    } catch { /* lease expires if cleanup fails */ }
+  };
+  // Asked of the claim, not of the read before it: a payment or a fulfilment
+  // that landed between the two changes what there is to give back.
+  const stockTaken = Number(voidClaimed.inventory_deducted) === 1;
   const stmts: D1PreparedStatement[] = [];
-
-  if (invoice.inventory_deducted) {
-    for (const item of lineItems) {
-      if (!item.product_id) continue;
-      const product = await env.DB.prepare(
-        'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
-      ).bind(item.product_id, m.accountId).first() as any;
-      if (!product) continue;
-
-      const qty = Number(item.quantity) || 0;
-      // Grams for tea, whole pieces for teaware, as the Orders screen's void does.
-      const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
-        accountId: m.accountId, product, quantity: qty,
-        invoiceId: m.invoiceId, invoiceNumber: invoice.invoice_number, userEmail: m.userEmail,
-        note: `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`, placeId: item.stock_place_id ?? null,
-      });
-      const newBalance = restored.balanceAfter;
-      stmts.push(...restored.statements);
-
-      if (product.status === 'Sold Out' && newBalance > 0) {
-        stmts.push(
-          env.DB.prepare("UPDATE products SET status = 'Active', sold_out_at = NULL WHERE id = ? AND account_id = ?")
-            .bind(item.product_id, m.accountId)
-        );
-        stmts.push(
-          env.DB.prepare("UPDATE product_listings SET status = 'Active', updated_at = datetime('now') WHERE id = ?")
-            .bind(`list_${item.product_id}`)
-        );
-        if (product.source_compass_entry_id) {
-          stmts.push(
-            env.DB.prepare("UPDATE tea_compass_entries SET status = 'in_stock', updated_at = datetime('now') WHERE id = ? AND status = 'depleted'")
-              .bind(product.source_compass_entry_id)
-          );
-        }
-      }
+  try {
+    const paid = (await loadInvoiceLedgerTotals(env, [m.invoiceId])).get(m.invoiceId)?.paid_usd ?? 0;
+    if (paid > 0 || (stockTaken && voidClaimed.source_inquiry_id)) {
+      await release();
+      return { error: 'refund_required_use_cancel_invoice', invoice_id: m.invoiceId };
     }
+    if (stockTaken) stmts.push(...await invoiceStockReturnStatements(env.DB, {
+      accountId: m.accountId, invoiceId: m.invoiceId, invoiceNumber: invoice.invoice_number, userEmail: m.userEmail,
+      note: `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`, reason: 'VOID', claimToken: voidClaim,
+    }));
+  } catch (error) {
+    await release();
+    throw error;
   }
 
   stmts.push(
@@ -3128,6 +3140,7 @@ async function commitVoidInvoice(
       .bind(m.invoiceId, m.accountId)
   );
   stmts.push(...buildSettlementReversalStatements(env, { accountId: m.accountId, invoiceId: m.invoiceId }));
+  const finalizeIndex = stmts.length;
   stmts.push(
     // Still holding the claim taken above; releasing it here means a successful
     // void never leaves the invoice leased.
@@ -3146,21 +3159,18 @@ async function commitVoidInvoice(
        VALUES (?, 'INVOICE_VOIDED_MCP', ?, ?, 'invoice', ?, ?)`
     ).bind(
       crypto.randomUUID(),
-      `Invoice ${invoice.invoice_number} voided via MCP.${invoice.inventory_deducted ? ' Stock restored.' : ''}${m.reason ? ' Reason: ' + m.reason : ''}`,
+      `Invoice ${invoice.invoice_number} voided via MCP.${stockTaken ? ' Stock restored.' : ''}${m.reason ? ' Reason: ' + m.reason : ''}`,
       m.userEmail, m.invoiceId, m.accountId,
     )
   );
 
   try {
-    await env.DB.batch(stmts);
+    const results = await env.DB.batch(stmts);
+    if (!Number(results[finalizeIndex]?.meta?.changes || 0)) return { error: 'invoice_being_changed_elsewhere' };
   } catch (error) {
     // The batch rolled back, so nothing changed — but the claim was taken
     // outside it and would otherwise pin the invoice for five minutes.
-    try {
-      await env.DB.prepare(
-        'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
-      ).bind(m.invoiceId, m.accountId, voidClaim).run();
-    } catch { /* lease expires if cleanup fails */ }
+    await release();
     if (/paid_invoice_requires_refund_flag/i.test(String(error))) {
       return { error: 'refund_required_use_cancel_invoice', invoice_id: m.invoiceId };
     }
@@ -3173,7 +3183,7 @@ async function commitVoidInvoice(
     action: 'void_invoice',
     invoice_id: m.invoiceId,
     invoice_number: invoice.invoice_number,
-    stock_restored: !!invoice.inventory_deducted,
+    stock_restored: stockTaken,
   };
 }
 
@@ -3662,11 +3672,10 @@ async function toolLinkVendorProducts(env: Env, auth: McpAuth, args: any) {
     .bind(customerId, auth.accountId).first() as { id: string; name: string } | null;
   if (!customer) return { error: 'customer_not_found' };
 
-  const placeholders = productIds.map(() => '?').join(', ');
   const products = await env.DB.prepare(
     `SELECT id, given_name, product_name, vendor_id FROM products
-     WHERE account_id = ? AND id IN (${placeholders})`
-  ).bind(auth.accountId, ...productIds).all() as any;
+     WHERE account_id = ? AND id IN ${ID_LIST}`
+  ).bind(auth.accountId, idList(productIds)).all() as any;
   const rows = (products.results || []) as { id: string; given_name: string | null; product_name: string; vendor_id: string | null }[];
   if (rows.length === 0) return { error: 'products_not_found' };
   const foundIds = new Set(rows.map(r => r.id));
@@ -4355,7 +4364,6 @@ async function commitFulfillInvoice(
   lineItems: any[],
   settlementLines: any[],
 ) {
-  if (!invoice.sold_by_user_id) return { error: 'invoice_seller_snapshot_missing' };
   const fulfillmentClaim = crypto.randomUUID();
   // Same status clause as the REST fulfil handler, and load-bearing for the
   // same reason: voiding resets inventory_deducted to 0, so without it a
@@ -4372,7 +4380,28 @@ async function commitFulfillInvoice(
   const releaseClaim = () => env.DB.prepare(
     'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
   ).bind(m.invoiceId, m.accountId, fulfillmentClaim).run();
+  // The lines were read before the claim. An edit that finished between the two
+  // would have the shelf give up amounts the invoice no longer shows.
+  const amounts = (rows: any[]) => JSON.stringify(rows.map(row => [row.id, row.product_id, Number(row.quantity), Number(row.price_at_sale)]).sort());
+  const now = await env.DB.prepare(
+    'SELECT id, product_id, quantity, price_at_sale FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
+  ).bind(m.invoiceId, m.accountId).all();
+  if (amounts(now.results) !== amounts(settlementLines)) {
+    await releaseClaim().catch(() => {});
+    return { error: 'invoice_changed_since_preview', message: 'The invoice changed just now. Preview it again.' };
+  }
   const stmts: D1PreparedStatement[] = [];
+  // A draft made from an order request has no seller yet: whoever fills it is one, as on the Orders screen.
+  if (!invoice.sold_by_user_id) {
+    if (!m.actorUserId) {
+      await releaseClaim().catch(() => {});
+      return { error: 'invoice_seller_snapshot_missing' };
+    }
+    invoice = { ...invoice, sold_by_user_id: m.actorUserId };
+    stmts.push(env.DB.prepare(
+      'UPDATE invoices SET sold_by_user_id=COALESCE(sold_by_user_id,?) WHERE id=? AND account_id=? AND fulfillment_claim_token=?'
+    ).bind(m.actorUserId, m.invoiceId, m.accountId, fulfillmentClaim));
+  }
 
   for (const item of lineItems) {
     if (!item.product_id) continue; // custom items have no stock
@@ -4417,8 +4446,8 @@ async function commitFulfillInvoice(
     // Listings mirror grams only; teaware pieces are not mirrored.
     if (!pieces) stmts.push(
       env.DB.prepare(
-        "UPDATE product_listings SET stock_grams = stock_grams - ?, updated_at = datetime('now') WHERE id = ? AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)"
-      ).bind(qty, `list_${item.product_id}`, m.invoiceId, m.accountId, fulfillmentClaim)
+        `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT} AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
+      ).bind(qty, item.product_id, m.invoiceId, m.accountId, fulfillmentClaim)
     );
     stmts.push(
       env.DB.prepare(
@@ -4440,8 +4469,8 @@ async function commitFulfillInvoice(
           .bind(item.product_id, m.accountId, m.invoiceId, m.accountId, fulfillmentClaim)
       );
       stmts.push(
-        env.DB.prepare("UPDATE product_listings SET status = 'Sold Out', updated_at = datetime('now') WHERE id = ? AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)")
-          .bind(`list_${item.product_id}`, m.invoiceId, m.accountId, fulfillmentClaim)
+        env.DB.prepare(`UPDATE product_listings SET status = 'Sold Out', updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT} AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
+          .bind(item.product_id, m.invoiceId, m.accountId, fulfillmentClaim)
       );
       if (product.source_compass_entry_id) {
         stmts.push(
@@ -4580,14 +4609,14 @@ async function findInvoiceForPayment(
     return env.DB.prepare(
       `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
-         FROM invoices i WHERE id = ? AND account_id = ?`
+         FROM invoices i WHERE id = ? AND account_id = ? AND deleted_at IS NULL`
     ).bind(invoiceId, accountId).first() as Promise<any | null>;
   }
   if (invoiceNumber) {
     const rows = await env.DB.prepare(
       `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
-         FROM invoices i WHERE invoice_number = ? AND account_id = ?`
+         FROM invoices i WHERE invoice_number = ? AND account_id = ? AND deleted_at IS NULL`
     ).bind(invoiceNumber, accountId).all();
     const matches = (rows.results ?? []) as any[];
     if (matches.length > 1) return { __duplicate_invoice_number: true, matches: matches.slice(0, 5) };
@@ -4597,7 +4626,7 @@ async function findInvoiceForPayment(
     `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
        FROM invoices i
-      WHERE account_id = ? AND COALESCE(payment_status, 'unpaid') != 'paid'
+      WHERE account_id = ? AND deleted_at IS NULL AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
       ORDER BY created_at DESC
       LIMIT 1`
   ).bind(accountId).first() as Promise<any | null>;
@@ -4610,7 +4639,7 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
         SET payment_status = 'paid',
             payment_date = ?,
             payment_method = ?
-      WHERE id = ? AND account_id = ? AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
+      WHERE id = ? AND account_id = ? AND deleted_at IS NULL AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
         AND NOT (${US_QUOTE_DRAFT_SQL})`
   ).bind(now, m.paymentMethod, m.invoiceId, m.accountId).run();
   const alreadyPaid = (paymentResult.meta?.changes ?? 0) === 0;
@@ -4628,13 +4657,8 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
   if (!alreadyPaid) {
     const ledgerInvoice = await loadLedgerInvoice(env, m.invoiceId, m.accountId);
     if (ledgerInvoice) await reconcileLedgerWithColumn(env, ledgerInvoice);
-    stock = await deductStockForPaidInvoice(env, {
-      accountId: m.accountId, invoiceId: m.invoiceId,
-      actorUserId: m.actorUserId, actorRole: m.actorRole, actorEmail: m.userEmail,
-    });
-    if (stock.state === 'blocked') await env.DB.prepare(
-      'UPDATE invoices SET stock_exception=? WHERE id=? AND account_id=? AND inventory_deducted=0'
-    ).bind(stock.reason || 'stock_deduction_failed', m.invoiceId, m.accountId).run();
+    stock = await takeStockForConfirmedPayment(env, m.invoiceId,
+      { accountId: m.accountId, userId: m.actorUserId, role: m.actorRole, email: m.userEmail });
   }
 
   if (!alreadyPaid) {
@@ -5302,77 +5326,11 @@ async function toolListPaymentClaims(env: Env, accountId: string, args: any) {
 
 // ── tool: convert_order_request (preview / confirm) ──
 //
-// Turns an order request into a real Draft order. Mirrors handleConvertInquiry
-// in index.ts line for line, including the 409 when the request is already an
+// Turns an order request into a real Draft order. Priced by the same code as
+// handleConvertInquiry in index.ts (orderRequestPricing.ts), never from the
+// amounts the shopper's browser sent. Mirrors the rest of it too, including the 409 when the request is already an
 // order and the concurrent-claim unwind, so a voice convert and a click convert
 // land in exactly the same place.
-
-interface ConvertedLine {
-  quantity_unit?:'g'|'unit';
-  product_id: string | null;
-  custom_name: string | null;
-  quantity: number;
-  price_at_sale: number;
-  name: string;
-}
-
-/** Mirrors the line resolution in handleConvertInquiry, index.ts. */
-async function resolveOrderRequestLines(
-  env: Env,
-  accountId: string,
-  rawItems: unknown,
-): Promise<ConvertedLine[] | null> {
-  let items: Array<Record<string, any>> = [];
-  try {
-    const parsed = JSON.parse(String(rawItems || '[]'));
-    if (Array.isArray(parsed)) items = parsed.filter(item => item && typeof item === 'object');
-  } catch {
-    items = [];
-  }
-  if (items.length === 0) return null;
-
-  const productIds = [...new Set(items.map(item => String(item.id || '')).filter(Boolean))];
-  const productRows = productIds.length
-    ? await env.DB.prepare(
-      `SELECT id, type, fixed_retail_price_usd,
-              COALESCE(given_name, product_name) AS product_name
-         FROM products
-        WHERE account_id = ? AND id IN (${productIds.map(() => '?').join(', ')})`
-    ).bind(accountId, ...productIds).all()
-    : { results: [] as unknown[] };
-  const products = new Map<string, Record<string, any>>();
-  for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    products.set(row.id as string, row);
-  }
-
-  return items.map(item => {
-    const product = products.get(String(item.id || ''));
-    const rawQuantity = Number(item.quantityGrams ?? item.qty ?? 1);
-    const quantity = Math.max(1, Math.round(Number.isFinite(rawQuantity) ? rawQuantity : 1));
-    const name = String(item.name || product?.product_name || 'Item');
-    // Anything the shop no longer carries becomes a named custom line at zero,
-    // so nothing is dropped and the price is set by hand.
-    if (!product) {
-      return { product_id: null, custom_name: name, quantity, price_at_sale: 0, name };
-    }
-    // Same linking rule as the collection-picks path: teas stay linked to the
-    // product row, teaware is carried as a named line.
-    const mayRemainLinked = isTeaType(String(product.type || ''))||product.type==='Teaware';
-    const catalogPrice = product.fixed_retail_price_usd == null ? null : Number(product.fixed_retail_price_usd);
-    const fallbackPrice = Number(item.pricePerGram);
-    const price = catalogPrice != null && Number.isFinite(catalogPrice)
-      ? catalogPrice
-      : (Number.isFinite(fallbackPrice) && fallbackPrice >= 0 ? fallbackPrice : 0);
-    return {
-      quantity_unit:product.type==='Teaware'?'unit':'g',
-      product_id: mayRemainLinked ? (product.id as string) : null,
-      custom_name: mayRemainLinked ? null : (product.product_name as string) || name,
-      quantity,
-      price_at_sale: price,
-      name: (product.product_name as string) || name,
-    };
-  });
-}
 
 async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
   const confirm = args?.confirm ? String(args.confirm) : null;
@@ -5431,14 +5389,11 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
     };
   }
 
-  const lines = await resolveOrderRequestLines(env, auth.accountId, inquiry.items);
-  if (!lines) {
-    return {
-      error: 'no_items_to_price',
-      status: 400,
-      spoken: 'That request has no items to price, so there is nothing to turn into an order.',
-    };
+  const order = await priceOrderRequest(env, auth.accountId, inquiry.items);
+  if ('error' in order) {
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
   }
+  const { lines } = order;
 
   const total = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
   const unpriced = lines.filter(line => !(line.price_at_sale > 0));
@@ -5454,7 +5409,7 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
 
   const spoken = [
     `Turning order request ${inquiry.ref_number || inquiry.id} from ${inquiry.name || 'a customer'} into a draft order.`,
-    startSentence(`${countWord(lines.length)} line${lines.length === 1 ? '' : 's'}: ${spokenList(lines.slice(0, 6).map(line => `${line.name} ${line.quantity} gram${line.quantity === 1 ? '' : 's'}`))}${lines.length > 6 ? `, and ${countWord(lines.length - 6)} more` : ''}.`),
+    startSentence(`${countWord(lines.length)} line${lines.length === 1 ? '' : 's'}: ${spokenList(lines.slice(0, 6).map(line => `${line.name} ${line.quantity} ${line.quantity_unit === 'unit' ? 'piece' : 'gram'}${line.quantity === 1 ? '' : 's'}`))}${lines.length > 6 ? `, and ${countWord(lines.length - 6)} more` : ''}.`),
     total > 0 ? `That prices at ${usdWords(total)} from the catalogue.` : 'Nothing on it has a catalogue price yet.',
     unpriced.length
       ? startSentence(`${countWord(unpriced.length)} line${unpriced.length === 1 ? '' : 's'} land${unpriced.length === 1 ? 's' : ''} at no price for you to set: ${spokenList(unpriced.slice(0, 6).map(line => line.name))}.`)
@@ -5474,8 +5429,9 @@ async function toolConvertOrderRequest(env: Env, auth: McpAuth, args: any) {
       line_count: lines.length,
       lines: lines.map(line => ({
         name: line.name,
-        grams: line.quantity,
-        price_per_gram_usd: line.price_at_sale,
+        ...(line.quantity_unit === 'unit'
+          ? { pieces: line.quantity, price_per_piece_usd: line.price_at_sale }
+          : { grams: line.quantity, price_per_gram_usd: line.price_at_sale }),
         line_total_usd: roundUsd(line.quantity * line.price_at_sale),
         linked_to_product: Boolean(line.product_id),
       })),
@@ -5509,16 +5465,18 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
     };
   }
 
-  const lines = await resolveOrderRequestLines(env, m.accountId, inquiry.items);
-  if (!lines) {
-    return { error: 'no_items_to_price', status: 400, spoken: 'That request has no items to price. Nothing was created.' };
+  const order = await priceOrderRequest(env, m.accountId, inquiry.items);
+  if ('error' in order) {
+    return { error: 'cannot_price_request', status: 400, spoken: `${order.error} Nothing was created.` };
   }
+  const { lines } = order;
 
   const customerName = String(inquiry.name || 'Customer');
   const contact = String(inquiry.email || '').trim();
   const phone = String(inquiry.phone || '').trim();
-  const contactIsEmail = contact.includes('@');
-  const customerWhatsapp = phone || (contactIsEmail ? null : contact) || null;
+  const contactIsEmail = inquiryEmail(contact);
+  // Older requests put the location in phone. Never use it as a contact.
+  const customerWhatsapp = inquiryPhone(phone) || inquiryPhone(contact);
   const customer = await env.DB.prepare(
     `SELECT id FROM customers
       WHERE account_id = ?
@@ -5538,7 +5496,7 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
 
   const lineStmts = lines.map(line => env.DB.prepare(
     'INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale,quantity_unit) VALUES (?, ?, ?, ?, ?, ?, ?,?)'
-  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale,line.quantity_unit??'g'));
+  ).bind(crypto.randomUUID(), m.accountId, invoiceId, line.product_id, line.custom_name, line.quantity, line.price_at_sale, line.quantity_unit));
 
   // Invoice number from the account's sequence, retried on the unique index
   // collision.
@@ -5645,6 +5603,20 @@ async function commitConvertOrderRequest(env: Env, m: Extract<PendingMutation, {
 // One payment id per call, always. There is deliberately no "confirm every
 // pending claim" argument: a sweep is how a misheard number becomes several
 // wrong ones.
+const VOID_ORDER_TAKES_NO_PAYMENT = {
+  error: 'invoice_void', spoken: 'That order is void, so it cannot take a payment. Nothing was recorded.',
+} as const;
+
+/** The database refuses confirmed money on a void order, even one voided a moment ago. */
+const refusedAsVoid = (error: unknown) => {
+  if (/confirmed_payment_on_void_invoice/i.test(String(error))) return VOID_ORDER_TAKES_NO_PAYMENT;
+  throw error;
+};
+
+/** What to say about the shelf once the money is in. */
+const spokenStock = (stock: PaidStockResult | null) => stock?.state === 'blocked'
+  ? ' The stock could not be taken for it, so check the order before sending it.' : '';
+
 async function toolConfirmPayment(env: Env, auth: McpAuth, args: any) {
   const confirm = args?.confirm ? String(args.confirm) : null;
   if (confirm) {
@@ -5691,6 +5663,7 @@ async function toolConfirmPayment(env: Env, auth: McpAuth, args: any) {
   if (!invoice) {
     return { error: 'invoice_not_found', payment_id: paymentId, spoken: 'The order behind that payment is gone. Nothing was recorded.' };
   }
+  if (String(invoice.status || '') === 'Void') return VOID_ORDER_TAKES_NO_PAYMENT;
 
   const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
   const money = invoiceMoney(invoice.total_usd, invoice.payment_status, ledger.get(invoice.id));
@@ -5703,7 +5676,7 @@ async function toolConfirmPayment(env: Env, auth: McpAuth, args: any) {
     kind: 'confirm_payment',
     accountId: auth.accountId,
     userEmail: auth.userEmail,
-    actorUserId: auth.userId,
+    actorUserId: auth.userId, actorRole: OWNER_TIERS.has(auth.creatorTier) ? 'owner' : 'staff',
     paymentId,
     invoiceId: invoice.id,
     invoiceNumber: invoice.invoice_number,
@@ -5775,6 +5748,7 @@ async function commitConfirmPayment(env: Env, m: Extract<PendingMutation, { kind
   if (!invoice) {
     return { error: 'invoice_not_found', spoken: 'The order behind that payment is gone. Nothing was recorded.' };
   }
+  if (String(invoice.status || '') === 'Void') return VOID_ORDER_TAKES_NO_PAYMENT;
 
   await reconcileLedgerWithColumn(env, invoice);
 
@@ -5783,11 +5757,15 @@ async function commitConfirmPayment(env: Env, m: Extract<PendingMutation, { kind
     `UPDATE invoice_payments
         SET status = 'confirmed', confirmed_by_user_id = ?, confirmed_at = ?
       WHERE id = ? AND account_id = ? AND status IN ('claimed', 'rejected')`
-  ).bind(m.actorUserId, now, m.paymentId, m.accountId).run();
+  ).bind(m.actorUserId, now, m.paymentId, m.accountId).run().catch(refusedAsVoid);
+  if ('error' in update) return update;
   const changed = Number(update.meta?.changes || 0) > 0;
 
   const result = await recomputeInvoicePaymentStatus(env, invoice);
   await settleHostCredit(env, invoice.id);
+  const stock = result.payment_status === 'paid'
+    ? await takeStockForConfirmedPayment(env, invoice.id, { accountId: m.accountId, userId: m.actorUserId, role: m.actorRole, email: m.userEmail })
+    : null;
   if (changed) {
     await logOrderProcessActivity(env, {
       accountId: m.accountId, userEmail: m.userEmail,
@@ -5807,12 +5785,13 @@ async function commitConfirmPayment(env: Env, m: Extract<PendingMutation, { kind
     invoice_number: invoice.invoice_number,
     status: 'confirmed',
     ...result,
+    stock,
     spoken: changed
       ? [
         `Recorded. ${usdWords(m.amountUsd)} confirmed on order ${orderName}.`,
         result.outstanding_usd > 0
           ? `${usdWords(result.outstanding_usd)} still owing, so the order is part paid.`
-          : `Nothing owing. The order is paid and now waiting to be sent.`,
+          : `Nothing owing. The order is paid and now waiting to be sent.${spokenStock(stock)}`,
       ].join(' ')
       : `That payment was already settled by something else. Order ${orderName} owes ${usdWords(result.outstanding_usd)}. Nothing was counted twice.`,
   };
@@ -5894,7 +5873,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
     };
   }
   if (String(invoice.status || '') === 'Void') {
-    return { error: 'invoice_void', spoken: 'That order is void, so it cannot take a payment.' };
+    return VOID_ORDER_TAKES_NO_PAYMENT;
   }
 
   const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
@@ -5911,7 +5890,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
     kind: 'record_payment',
     accountId: auth.accountId,
     userEmail: auth.userEmail,
-    actorUserId: auth.userId,
+    actorUserId: auth.userId, actorRole: OWNER_TIERS.has(auth.creatorTier) ? 'owner' : 'staff',
     invoiceId: invoice.id,
     invoiceNumber: invoice.invoice_number,
     customerName: invoice.customer_name,
@@ -5965,7 +5944,7 @@ async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind:
     return { error: 'invoice_not_found', spoken: 'That order is gone. Nothing was recorded.' };
   }
   if (String(invoice.status || '') === 'Void') {
-    return { error: 'invoice_void', spoken: 'That order is void, so it cannot take a payment. Nothing was recorded.' };
+    return VOID_ORDER_TAKES_NO_PAYMENT;
   }
 
   // The operator is trusted with the number. An overpayment is a real thing
@@ -5974,7 +5953,7 @@ async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind:
 
   const paymentId = crypto.randomUUID();
   const now = new Date().toISOString();
-  await env.DB.prepare(
+  const inserted = await env.DB.prepare(
     `INSERT INTO invoice_payments
        (id, invoice_id, account_id, amount_usd, amount_original, currency,
         method_label, reference, note, status, claimed_by, claimed_at,
@@ -5983,10 +5962,14 @@ async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind:
   ).bind(
     paymentId, invoice.id, invoice.account_id, roundUsd(m.amountUsd),
     m.method, m.reference, m.note, now, m.actorUserId, now,
-  ).run();
+  ).run().catch(refusedAsVoid);
+  if ('error' in inserted) return inserted;
 
   const result = await recomputeInvoicePaymentStatus(env, invoice);
   await settleHostCredit(env, invoice.id);
+  const stock = result.payment_status === 'paid'
+    ? await takeStockForConfirmedPayment(env, invoice.id, { accountId: m.accountId, userId: m.actorUserId, role: m.actorRole, email: m.userEmail })
+    : null;
   await logOrderProcessActivity(env, {
     accountId: m.accountId, userEmail: m.userEmail,
     action: 'INVOICE_PAYMENT_RECORDED',
@@ -6003,11 +5986,12 @@ async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind:
     invoice_number: invoice.invoice_number,
     amount_usd: roundUsd(m.amountUsd),
     ...result,
+    stock,
     spoken: [
       `Recorded. ${usdWords(m.amountUsd)} on order ${orderName}.`,
       result.outstanding_usd > 0
         ? `${usdWords(result.outstanding_usd)} still owing, so the order is part paid.`
-        : `Nothing owing. The order is paid and now waiting to be sent.`,
+        : `Nothing owing. The order is paid and now waiting to be sent.${spokenStock(stock)}`,
     ].join(' '),
   };
 }

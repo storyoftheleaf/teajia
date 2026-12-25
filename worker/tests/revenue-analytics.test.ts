@@ -17,14 +17,14 @@ afterEach(() => {
   while (databases.length) databases.pop()!.close();
 });
 
-async function getRevenue(db: SqliteD1, accountId = 'account-a', userId = 'owner-a') {
+async function getRevenue(db: SqliteD1, accountId = 'account-a', userId = 'owner-a', path = '/api/analytics/revenue') {
   const token = await signedToken(SECRET, {
     sub: userId,
     email: `${userId}@test.dev`,
     name: userId,
     active_account_id: accountId,
   });
-  return worker.fetch(new Request('https://worker.test/api/analytics/revenue', {
+  return worker.fetch(new Request(`https://worker.test${path}`, {
     headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': accountId },
   }), { DB: db as any, JWT_SECRET: SECRET } as any);
 }
@@ -61,5 +61,38 @@ describe('GET /api/analytics/revenue', () => {
     const response = await getRevenue(db);
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ weekly_revenue: [], inventory_age_alerts: [] });
+  });
+});
+
+describe('who reads the shop’s sales and its best customers', () => {
+  const BUYERS = '/api/customers/rfm';
+
+  it('is the owner and staff who sell, nobody else on the team', async () => {
+    const db = database();
+    seedIdentity(db, { userId: 'seller', accountId: 'account-a', role: 'staff', bundles: ['sell'] });
+    seedIdentity(db, { userId: 'packer', accountId: 'account-a', role: 'staff', bundles: ['stock'] });
+    for (const path of ['/api/analytics/revenue', BUYERS]) {
+      expect((await getRevenue(db, 'account-a', 'owner-a', path)).status).toBe(200);
+      expect((await getRevenue(db, 'account-a', 'seller', path)).status).toBe(200);
+      expect((await getRevenue(db, 'account-a', 'packer', path)).status).toBe(403);
+    }
+  });
+
+  it('keeps a personal contact to the owner', async () => {
+    const db = database();
+    seedIdentity(db, { userId: 'seller', accountId: 'account-a', role: 'staff', bundles: ['sell'] });
+    db.sqlite.exec(`
+      INSERT INTO customers (id, account_id, name) VALUES ('mei', 'account-a', 'Mei'), ('friend', 'account-a', 'Friend');
+      INSERT INTO contact_relationships (account_id, customer_id, kind) VALUES ('account-a', 'friend', 'personal_connection');
+    `);
+    invoice(db, 'one', 'account-a', 'Filled', '-2 days', [[1, 20]]);
+    invoice(db, 'two', 'account-a', 'Filled', '-2 days', [[1, 30]]);
+    db.sqlite.exec("UPDATE invoices SET customer_id = CASE id WHEN 'one' THEN 'mei' ELSE 'friend' END");
+    const names = async (userId: string) => {
+      const body = await (await getRevenue(db, 'account-a', userId, BUYERS)).json() as Record<string, Array<{ name: string }>>;
+      return body.new_this_month.map(person => person.name).sort();
+    };
+    expect(await names('owner-a')).toEqual(['Friend', 'Mei']);
+    expect(await names('seller')).toEqual(['Mei']);
   });
 });

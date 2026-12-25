@@ -9,6 +9,7 @@
  * count_stock) clears it. This tool only sets or clears the flag: no stock,
  * price or listing moves.
  */
+import { ID_LIST, idList } from '../idList';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 
@@ -31,11 +32,10 @@ function ids(raw: unknown): string[] {
 }
 
 async function readRows(env: ToolEnv, accountId: string, productIds: string[]): Promise<Row[]> {
-  const marks = productIds.map(() => '?').join(',');
   const result = await env.DB.prepare(
     `SELECT id, given_name, product_name, status, stock_grams, quantity_units, recheck_stock, stock_verified_at
-       FROM products WHERE account_id = ? AND id IN (${marks})`
-  ).bind(accountId, ...productIds).all<Row>();
+       FROM products WHERE account_id = ? AND id IN ${ID_LIST}`
+  ).bind(accountId, idList(productIds)).all<Row>();
   return result.results ?? [];
 }
 
@@ -44,10 +44,9 @@ async function toolFlagRecount(env: ToolEnv, auth: ToolAuth, args: any): Promise
   if (confirm) {
     const t = await consumeTicket<FlagRecountTicket, 'flag_recount'>(env, confirm, 'flag_recount', auth);
     if (!t) return INVALID_TICKET;
-    const marks = t.productIds.map(() => '?').join(',');
     const result = await env.DB.prepare(
-      `UPDATE products SET recheck_stock = ?, updated_at = datetime('now') WHERE account_id = ? AND id IN (${marks})`
-    ).bind(t.flag, auth.accountId, ...t.productIds).run();
+      `UPDATE products SET recheck_stock = ?, updated_at = datetime('now') WHERE account_id = ? AND id IN ${ID_LIST}`
+    ).bind(t.flag, auth.accountId, idList(t.productIds)).run();
     return { committed: true, action: 'flag_recount', needs_count: t.flag === 1, teas_changed: result.meta?.changes ?? t.productIds.length, product_ids: t.productIds };
   }
 

@@ -42,7 +42,12 @@ async function draft(env: ToolEnv, stockTaken: boolean) {
   const lines = [{ product_id: 'brick', grams: 15, price_per_gram_usd: 0.38 }];
   const p = await priceLinkTools.handlers.draft_invoice(env, auth, { customer_name: 'Ivan', lines }) as any;
   const done = await priceLinkTools.handlers.draft_invoice(env, auth, { customer_name: 'Ivan', lines, confirm: p.confirmation_token }) as any;
-  if (stockTaken) await env.DB.prepare('UPDATE invoices SET inventory_deducted = 1 WHERE id = ?').bind(done.invoice_id).run();
+  if (stockTaken) {
+    await env.DB.prepare('UPDATE invoices SET inventory_deducted = 1 WHERE id = ?').bind(done.invoice_id).run();
+    // As make_invoice leaves it: the sold grams are in the stock history under this invoice.
+    await env.DB.prepare(`INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, account_id)
+      VALUES ('sold', 'brick', -15, 590, 'gram', 'SALE', ?, ?)`).bind(done.invoice_id, A).run();
+  }
   return done.invoice_number as string;
 }
 const edit = (env: ToolEnv, args: Record<string, unknown>) =>
@@ -50,7 +55,7 @@ const edit = (env: ToolEnv, args: Record<string, unknown>) =>
 const lineRows = (db: SqliteD1) => db.sqlite.prepare('SELECT product_id, quantity, price_at_sale FROM invoice_line_items ORDER BY rowid').all();
 const stock = (db: SqliteD1, id: string) => (db.sqlite.prepare('SELECT stock_grams FROM products WHERE id = ?').get(id) as any).stock_grams;
 const movements = (db: SqliteD1) => db.sqlite.prepare(
-  'SELECT product_id AS productId, movement_type AS type, ABS(delta) AS quantity FROM stock_ledger ORDER BY rowid',
+  "SELECT product_id AS productId, movement_type AS type, ABS(delta) AS quantity FROM stock_ledger WHERE id != 'sold' ORDER BY rowid",
 ).all();
 
 describe('edit_invoice_lines', () => {

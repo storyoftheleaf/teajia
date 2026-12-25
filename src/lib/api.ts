@@ -1859,11 +1859,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    resetPassword: async (token: string, newPassword: string) => {
+    resetPassword: async (token: string, newPassword: string, emailCode?: string) => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, newPassword }),
+        body: JSON.stringify({ token, newPassword, ...(emailCode ? { email_code: emailCode } : {}) }),
       });
       return handleResponse(res);
     },
@@ -2242,12 +2242,6 @@ export const api = {
       return authedFetch(`${API_URL}/api/rpc/split-invoice`, {
         method: 'POST',
         body: JSON.stringify({ invoice_id: invoiceId, line_item_ids: lineItemIds }),
-      });
-    },
-    incrementStock: async (productId: string, amount: number, batchId?: string) => {
-      return authedFetch(`${API_URL}/api/rpc/increment-stock`, {
-        method: 'POST',
-        body: JSON.stringify({ product_id: productId, amount, batch_id: batchId }),
       });
     },
     truncateAll: async () => {

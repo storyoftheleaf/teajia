@@ -22,6 +22,7 @@
  * Only Draft: a Pending invoice holds stock per tea, which the app's editor
  * already handles.
  */
+import { ID_LIST, idList } from '../idList';
 import { describeLineChange } from '../invoiceEdit';
 import { roundUsd as money } from '../invoiceDomain';
 import { resolvePaymentRecipientUserId } from '../teaMasterSales';
@@ -171,9 +172,18 @@ async function productsFor(env: ToolEnv, accountId: string, ids: string[]): Prom
   if (!ids.length) return new Map();
   const rows = await env.DB.prepare(
     `SELECT id, type, stock_grams, quantity_units, COALESCE(NULLIF(given_name, ''), product_name) AS name
-       FROM products WHERE account_id = ? AND id IN (${ids.map(() => '?').join(', ')})`,
-  ).bind(accountId, ...ids).all<Row>();
+       FROM products WHERE account_id = ? AND id IN ${ID_LIST}`,
+  ).bind(accountId, idList(ids)).all<Row>();
   return new Map((rows.results ?? []).map(row => [String(row.id), row]));
+}
+
+/** Teas already on the invoice that never left counted stock (make_invoice with from_stock false): their stock stays as it is. */
+async function soldFromOutside(env: ToolEnv, invoiceId: string, before: DraftLine[]): Promise<string[]> {
+  const { results } = await env.DB.prepare(
+    'SELECT product_id FROM stock_ledger WHERE source_invoice_id = ? GROUP BY product_id HAVING SUM(delta) < 0',
+  ).bind(invoiceId).all<Row>();
+  const taken = new Set((results ?? []).map(row => String(row.product_id)));
+  return before.flatMap(line => line.productId && !taken.has(line.productId) ? [line.productId] : []);
 }
 
 const unitOf = (p: Row | undefined) => (p?.type === 'Teaware' ? 'unit' : 'g') as 'unit' | 'g';
@@ -206,6 +216,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   const discountPercent = discountRow ? discountLinePercent(discountRow) ?? 0 : 0;
   const stockTaken = Number(invoice.inventory_deducted) === 1;
   const differences = stockTaken ? stockDifferences(before, plan.lines) : new Map<string, number>();
+  for (const id of stockTaken ? await soldFromOutside(env, invoice.id, before) : []) differences.delete(id);
   const productIds = [...new Set([...before, ...plan.lines].map(line => line.productId).filter((id): id is string => !!id))];
   const products = await productsFor(env, auth.accountId, productIds);
   const lineVersions = rows.map(row => String(row.version));

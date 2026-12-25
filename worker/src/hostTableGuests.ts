@@ -9,6 +9,7 @@
 // and the guarded allocator reservePartySeats), so capacity is checked in the
 // same transaction as the seat is taken.
 
+import { ID_LIST, idList } from './idList';
 import { sessionMoment } from './sessionWalkthrough';
 import { approvedSeatSourceSql } from './seatRequest';
 import { serveGuestBookReview } from './sessionGuestBook';
@@ -328,10 +329,10 @@ export async function markWhoCame(db: D1Database, table: OwnHostedTable, attende
     return refuse(409, 'hosted_table_closed', 'This table can no longer be marked.');
   }
   const ids = [...new Set(attendeeIds.filter(id => typeof id === 'string' && id))];
-  const came = ids.length ? `id IN (${ids.map(() => '?').join(', ')})` : '0';
+  const came = ids.length ? `id IN ${ID_LIST}` : '0';
   await db.batch([
     db.prepare(`UPDATE event_attendees SET attended = CASE WHEN ${came} THEN 1 ELSE 0 END
-      WHERE event_id = ? AND account_id = ? AND status = 'confirmed'`).bind(...ids, table.id, table.account_id),
+      WHERE event_id = ? AND account_id = ? AND status = 'confirmed'`).bind(idList(ids), table.id, table.account_id),
     db.prepare(`UPDATE events SET lifecycle_status = 'registration_closed', status = 'closed', updated_at = datetime('now')
       WHERE id = ? AND account_id = ? AND lifecycle_status = 'published'`).bind(table.id, table.account_id),
     db.prepare(`UPDATE events SET lifecycle_status = 'completed', status = 'closed', updated_at = datetime('now')

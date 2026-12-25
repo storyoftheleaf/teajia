@@ -16,6 +16,8 @@
 // Every function takes the table that requireOwnHostedTable (index.ts)
 // already proved is the caller's own.
 
+import { holdsText } from './textSearch';
+import { ID_LIST, idList } from './idList';
 import { INWARD_ORDERS_PAUSED_SQL } from '../../shared/catalog/inwardOrders';
 
 export type TableTeaSource = 'shop' | 'chest' | 'name';
@@ -96,15 +98,14 @@ const SHOP_BROWSE_STOCK_SQL = `(${INWARD_ORDERS_PAUSED_SQL} OR COALESCE(p.stock_
 export async function searchTableTeas(db: D1Database, table: Table, query: string): Promise<TableTeaMatch[]> {
   const words = query.trim().slice(0, 80);
   if (words.length < 2) return [];
-  const like = `%${words.replace(/[\\%_]/g, char => `\\${char}`)}%`;
-  const matches = (product: string) => `(${teaName(product)} LIKE ?1 ESCAPE '\\' OR ${product}.chinese_name LIKE ?1 ESCAPE '\\')`;
+  const matches = (product: string) => `(${holdsText(teaName(product), '?1')} OR ${holdsText(`${product}.chinese_name`, '?1')})`;
   const [shop, chest] = await db.batch([
     db.prepare(`SELECT p.id, ${teaName('p')} AS name, p.type, p.year FROM products p
       WHERE p.account_id <> ?2 AND ${crossShopTeaSql('p')} AND ${SHOP_BROWSE_STOCK_SQL} AND ${teaName('p')} IS NOT NULL AND ${matches('p')}
-      ORDER BY ${teaName('p')} COLLATE NOCASE, p.id LIMIT ${TABLE_TEA_SEARCH_LIMIT}`).bind(like, table.account_id),
+      ORDER BY ${teaName('p')} COLLATE NOCASE, p.id LIMIT ${TABLE_TEA_SEARCH_LIMIT}`).bind(words, table.account_id),
     db.prepare(`SELECT p.id, ${teaName('p')} AS name, p.type, p.year FROM products p
       WHERE p.account_id = ?2 AND ${chestTeaSql('p')} AND ${teaName('p')} IS NOT NULL AND ${matches('p')}
-      ORDER BY ${teaName('p')} COLLATE NOCASE, p.id LIMIT ${TABLE_TEA_SEARCH_LIMIT}`).bind(like, table.account_id),
+      ORDER BY ${teaName('p')} COLLATE NOCASE, p.id LIMIT ${TABLE_TEA_SEARCH_LIMIT}`).bind(words, table.account_id),
   ]);
   type Row = { id: string; name: string; type: string | null; year: number | string | null };
   const read = (source: 'shop' | 'chest') => (row: Row): TableTeaMatch => ({
@@ -222,18 +223,17 @@ export function readTableTeas(table: Table, body: unknown): TableTeaInput[] | Re
 export async function saveTableTeas(db: D1Database, table: Table, teas: TableTeaInput[]) {
   const shopIds = [...new Set(teas.filter(tea => tea.source === 'shop').map(tea => tea.product_id!))];
   const chestIds = [...new Set(teas.filter(tea => tea.source === 'chest').map(tea => tea.product_id!))];
-  const marks = (ids: string[]) => ids.map(() => '?').join(',');
   const named = new Map<string, string>();
   if (shopIds.length) {
     const { results } = await db.prepare(`SELECT p.id, ${teaName('p')} AS name FROM products p
-      WHERE p.id IN (${marks(shopIds)}) AND p.account_id <> ? AND ${crossShopTeaSql('p')}`)
-      .bind(...shopIds, table.account_id).all<{ id: string; name: string | null }>();
+      WHERE p.id IN ${ID_LIST} AND p.account_id <> ? AND ${crossShopTeaSql('p')}`)
+      .bind(idList(shopIds), table.account_id).all<{ id: string; name: string | null }>();
     for (const row of results) named.set(`shop:${row.id}`, row.name ?? '');
   }
   if (chestIds.length) {
     const { results } = await db.prepare(`SELECT p.id, ${teaName('p')} AS name FROM products p
-      WHERE p.id IN (${marks(chestIds)}) AND p.account_id = ? AND ${chestTeaSql('p')}`)
-      .bind(...chestIds, table.account_id).all<{ id: string; name: string | null }>();
+      WHERE p.id IN ${ID_LIST} AND p.account_id = ? AND ${chestTeaSql('p')}`)
+      .bind(idList(chestIds), table.account_id).all<{ id: string; name: string | null }>();
     for (const row of results) named.set(`chest:${row.id}`, row.name ?? '');
   }
 
@@ -269,8 +269,8 @@ export async function saveTableTeas(db: D1Database, table: Table, teas: TableTea
   if (removed.length) {
     // A tea a guest has already written about stays on the table, so their
     // words keep the tea they were about.
-    const written = await db.prepare(`SELECT COUNT(*) AS n FROM event_tasting_notes WHERE tea_menu_id IN (${marks(removed)})`)
-      .bind(...removed).first<{ n: number }>();
+    const written = await db.prepare(`SELECT COUNT(*) AS n FROM event_tasting_notes WHERE tea_menu_id IN ${ID_LIST}`)
+      .bind(idList(removed)).first<{ n: number }>();
     if (Number(written?.n ?? 0) > 0) {
       return refuse('A guest has written about a tea you took off, so it stays on the table.', 'table_tea_written', 409);
     }

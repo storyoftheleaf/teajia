@@ -12,6 +12,7 @@
 //
 // Guard: worker/tests/gathering-pourers.test.ts.
 
+import { ID_LIST, idList } from './idList';
 import { ensureFamilyPage } from './familyPages';
 import { tableWallTime } from './hostTable';
 import { readShownSpace } from './teaSpacePages';
@@ -263,12 +264,12 @@ export async function readMyPourings(db: D1Database, userId: string): Promise<My
       LEFT JOIN users u ON u.id = p.invited_by_user_id
      WHERE p.user_id = ? AND p.status = 'yes'
        AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'completed') AND COALESCE(e.status, '') != 'cancelled'
-       AND COALESCE(e.event_end_date, e.event_date) >= datetime('now', '-1 day')
+       AND datetime(COALESCE(e.event_end_date, e.event_date)) >= datetime('now', '-1 day')
      ORDER BY e.event_date ASC LIMIT 5`).bind(userId).all<Omit<MyPouring, 'teas'>>()).results;
   if (rows.length === 0) return [];
   const teas = (await db.prepare(`SELECT id, pourer_id, name, cellar_item_id, offered, price_amount, price_currency, price_grams
-      FROM gathering_pourer_teas WHERE pourer_id IN (${rows.map(() => '?').join(',')}) ORDER BY created_at ASC`)
-    .bind(...rows.map(row => row.id)).all<Omit<BroughtTea, 'offered'> & { pourer_id: string; offered: number }>()).results;
+      FROM gathering_pourer_teas WHERE pourer_id IN ${ID_LIST} ORDER BY created_at ASC`)
+    .bind(idList(rows.map(row => row.id))).all<Omit<BroughtTea, 'offered'> & { pourer_id: string; offered: number }>()).results;
   return rows.map(row => ({
     ...row,
     teas: teas.filter(tea => tea.pourer_id === row.id).map(({ pourer_id: _p, ...tea }) => ({ ...tea, offered: Number(tea.offered) === 1 })),

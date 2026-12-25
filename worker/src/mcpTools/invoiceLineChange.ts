@@ -97,8 +97,9 @@ async function takenOut(env: ToolEnv, invoice: Row, productId: string | null): P
   return taken > 0 ? taken : 0;
 }
 
-function stockFollows(invoice: Row, line: Row, taken: number): boolean {
-  return Boolean(line.product_id) && (Number(invoice.inventory_deducted) === 1 || taken > 0);
+/** A line's stock follows only when this invoice took it off the shelf: a tea sold from outside counted stock never moved. */
+function stockFollows(line: Row, taken: number): boolean {
+  return Boolean(line.product_id) && taken > 0;
 }
 
 const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
@@ -117,7 +118,7 @@ const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
 
   const unit = line.quantity_unit === 'unit' ? 'unit' : 'g';
   const taken = await takenOut(env, invoice, line.product_id ?? null);
-  const follows = stockFollows(invoice, line, taken);
+  const follows = stockFollows(line, taken);
   const difference = plan.quantity - before.quantity;
   const totalBefore = cents(lines.reduce((sum, l) => sum + Number(l.quantity) * Number(l.price_at_sale), 0));
   const totalAfter = cents(totalBefore - before.quantity * before.price_at_sale + plan.quantity * plan.price);

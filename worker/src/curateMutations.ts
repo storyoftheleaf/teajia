@@ -1,3 +1,4 @@
+import { ID_LIST, idList } from './idList';
 import { readVendorDependencies, VENDOR_DEPENDENCIES } from './vendorDependencies';
 /** Allowlisted, account-scoped corrections. The history insert is the atomic gate
  * for every write; a stale row makes the whole batch a no-op. Physical holdings,
@@ -470,8 +471,8 @@ export async function readCurateHistory(env:ToolEnv,auth:ToolAuth,options:{entit
  // One read for the returned mutations: five recent changes must not add five
  // statements on top of MCP authentication and exhaust its 16-statement grant.
  const records=await env.DB.prepare(`SELECT mutation_id,entity_type,entity_id,before_json,after_json
-  FROM curate_mutation_records WHERE account_id=? AND mutation_id IN (${mutations.map(()=>'?').join(',')}) ORDER BY rowid`)
-  .bind(auth.accountId,...mutations.map(m=>m.id)).all<Row>();
+  FROM curate_mutation_records WHERE account_id=? AND mutation_id IN ${ID_LIST} ORDER BY rowid`)
+  .bind(auth.accountId,idList(mutations.map(m=>m.id))).all<Row>();
  const byMutation=new Map<string,Row[]>();
  // History keeps what was; a reader sees no one else's score in it.
  // Ownership is read only when a shop product's snapshot is in the answer.
@@ -544,8 +545,8 @@ export async function previewCurateUndo(env:ToolEnv,auth:ToolAuth,agent='an agen
   if(!after) {
    if(r.entity_type==='sample_set') {
     const createdIds=(records.results??[]).filter(x=>x.entity_type==='sample'&&JSON.parse(x.before_json)===null&&JSON.parse(x.after_json).set_id===r.entity_id).map(x=>x.entity_id);
-    const allowed=createdIds.length?` AND id NOT IN (${createdIds.map(()=>'?').join(',')})`:'';
-    const dependency:CurateGuard={sql:`NOT EXISTS(SELECT 1 FROM tea_samples WHERE account_id = ? AND set_id = ? AND archived_at IS NULL${allowed})`,values:[auth.accountId,r.entity_id,...createdIds]};
+    const allowed=createdIds.length?` AND id NOT IN ${ID_LIST}`:'';
+    const dependency:CurateGuard={sql:`NOT EXISTS(SELECT 1 FROM tea_samples WHERE account_id = ? AND set_id = ? AND archived_at IS NULL${allowed})`,values:[auth.accountId,r.entity_id,...(createdIds.length?[idList(createdIds)]:[])]};
     const present=await env.DB.prepare(`SELECT ${dependency.sql} AS safe`).bind(...dependency.values).first<{safe:number}>();
     if(!present?.safe) throw new Error('Other sample portions now use this set; undo would archive their batch');
     guards.push(dependency);

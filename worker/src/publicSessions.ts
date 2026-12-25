@@ -13,6 +13,7 @@
 //   `included` AND the guest agreed to the public recap (a note's own
 //   `public_recap` yes; a photograph's public-recap permission, the same one
 //   the lead recap photograph uses). Everything else stays with the guests.
+import { ID_LIST, idList } from './idList';
 import { publicSitProfile, publishedSitRecap } from './publicSitConnections';
 import { privateAttendeeSeatMatch } from './privateSessionReflections';
 import { readSitPhotoRendition, sitPhotoRenditionResponse } from './revocableSitPhotos';
@@ -64,20 +65,16 @@ export function guestFirstName(fullName: string | null | undefined): string {
   return (fullName ?? '').trim().split(/\s+/)[0] || 'A guest';
 }
 
-function placeholders(values: unknown[]) {
-  return values.map(() => '?').join(',');
-}
-
 async function peopleOf(db: D1Database, events: EventRow[]) {
   const map = new Map<string, SessionPerson[]>();
   if (!events.length) return map;
   const { results } = await db.prepare(
     `SELECT ec.event_id, c.id AS slug, c.display_name AS name, ec.role
      FROM event_contributors ec JOIN contributors c ON c.id = ec.contributor_id
-     WHERE ec.is_public = 1 AND ${publicSitProfile} AND ec.event_id IN (${placeholders(events)})
+     WHERE ec.is_public = 1 AND ${publicSitProfile} AND ec.event_id IN ${ID_LIST}
        AND ec.role IN ('lead_host', 'co_host', 'guest_host')
      ORDER BY ${roleOrder}, c.display_name, c.id`,
-  ).bind(...events.map(event => event.id)).all<SessionPerson & { event_id: string }>();
+  ).bind(idList(events.map(event => event.id))).all<SessionPerson & { event_id: string }>();
   for (const { event_id, ...person } of results) {
     const list = map.get(event_id) ?? [];
     if (!list.some(known => known.slug === person.slug)) list.push(person);

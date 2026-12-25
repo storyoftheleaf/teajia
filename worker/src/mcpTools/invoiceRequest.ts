@@ -457,15 +457,12 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
     done.push(`Took ${line.quantity} ${line.unit} of ${line.label} out of stock`);
   }
 
-  // When every stocked line has gone out, the invoice says so, so a later fulfil cannot take it twice
-  // and a void puts it back. A mixed invoice stays as written, its note naming what already went out.
-  const stocked = plan.lines.filter((_, i) => productIds[i]);
-  if (stocked.length && stocked.every(line => line.from_stock)) {
-    await env.DB.prepare('UPDATE invoices SET inventory_deducted = 1 WHERE id = ? AND account_id = ?').bind(invoice.invoice_id, auth.accountId).run();
-  } else if (stocked.some(line => line.from_stock)) {
-    const taken = plan.lines.filter((line, i) => productIds[i] && line.from_stock).map(line => `${line.quantity} ${line.unit} ${line.label}`).join(', ');
-    await env.DB.prepare("UPDATE invoices SET notes = trim(COALESCE(notes, '') || char(10) || ?) WHERE id = ? AND account_id = ?")
-      .bind(`Stock already taken out: ${taken}. Do not fulfil this invoice again.`, invoice.invoice_id, auth.accountId).run();
+  // Every tea on it has now left: out of stock above, or from outside counted stock as the seller said.
+  // The invoice says so, so neither a payment nor a fulfil takes any of it out again.
+  const outside = plan.lines.filter((line, i) => productIds[i] && !line.from_stock).map(line => `${line.quantity} ${line.unit} ${line.label}`).join(', ');
+  if (productIds.some(Boolean)) {
+    await env.DB.prepare(`UPDATE invoices SET inventory_deducted = 1${outside ? ", notes = trim(COALESCE(notes, '') || char(10) || ?)" : ''} WHERE id = ? AND account_id = ?`)
+      .bind(...(outside ? [`Left from outside counted stock: ${outside}.`] : []), invoice.invoice_id, auth.accountId).run();
   }
 
   return {

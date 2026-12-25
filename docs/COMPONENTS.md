@@ -162,7 +162,12 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Send saved teas as a collection, or make one from the Likes shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
 | Which shelf column a product's stock lives in (grams for tea, whole pieces for teaware), and its ledger unit; every fill, void and MCP fulfil asks here | `stockUnitOf`, `isNegativeStockError` | `worker/src/stockUnit.ts` |
-| Returning a voided invoice's stock to the shelf (grams for tea, pieces for teaware) | `voidStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors use it |
+| Returning a voided or cancelled invoice's stock to the shelf (grams for tea, pieces for teaware), each line with its own ledger balance and the place it left | `invoiceStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors and cancel use it |
+| Taking an order's stock once its money is confirmed, and leaving the reason on the order when the shelf cannot give it | `takeStockForConfirmedPayment` | `worker/src/orderLifecycle.ts`; Payments, Mark paid, PayPal and the agent's payment tools use it |
+| The shop listing that mirrors a product, carried listings too (one bound value, the product's id) | `LISTING_OF_PRODUCT` | `worker/src/listingOfProduct.ts` |
+| Pricing an order request from the catalogue when it becomes an invoice | `priceOrderRequest` | `worker/src/orderRequestPricing.ts`; the Orders screen and `convert_order_request` use it |
+| A list of ids in one query. The live database takes 100 bound values, so a list never gets one mark per id | `ID_LIST`, `idList(ids)` | `worker/src/idList.ts` |
+| Finding typed words in a column. The live database refuses a `LIKE` pattern over 50 bytes, about 16 Chinese characters | `holdsText(column)` | `worker/src/textSearch.ts` |
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage; `plain` inside a sheet), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |

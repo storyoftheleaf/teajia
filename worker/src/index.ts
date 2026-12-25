@@ -1,3 +1,6 @@
+import { LISTING_OF_PRODUCT } from './listingOfProduct';
+import { holdsText } from './textSearch';
+import { ID_LIST, idList } from './idList';
 import { keepRecordingOnProduct, setNotesUsed } from './teaNotes';
 import { askYourWords, readYourWords, setHighlights, setPractical, sortNotes } from './yourWords';
 import { parseMarks } from '../../src/lib/wordMarks';
@@ -5,11 +8,13 @@ import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequ
 import { withVisitorAddress } from './visitorAddress';
 import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
-import { voidStockReturnStatements } from './voidStockReturn';
+import { invoiceStockReturnStatements } from './voidStockReturn';
+import { priceOrderRequest } from './orderRequestPricing';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
 import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, keptLately, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
-import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
+import { discountAmount, discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
+import { discountLineName } from '../../shared/invoiceDiscountLine';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
 import { listMyBoughtTeas } from './myBoughtTeas';
 import { freightRateWriteRefusal } from './freightRateDoor';
@@ -159,7 +164,7 @@ import { resolveShopFreightDefault } from './shippingRate';
 import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, atLinkRate } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
-import { deductStockForPaidInvoice } from './orderLifecycle';
+import { deductStockForPaidInvoice, takeStockForConfirmedPayment } from './orderLifecycle';
 import { markInvoiceReceived, orderReceivedResponse } from './orderReceived';
 import { readBuyerWords, saveBuyerWords } from './buyerWords';
 import { sameOrderMessage } from '../../shared/orderAgain';
@@ -1441,22 +1446,12 @@ function buildProductMirrorStmts(
   if (listingCols.length > 0) {
     listingCols.push("updated_at = datetime('now')");
     stmts.push(
-      env.DB.prepare(`UPDATE product_listings SET ${listingCols.join(', ')} WHERE id = ?`)
-        .bind(...listingVals, `list_${productId}`)
+      env.DB.prepare(`UPDATE product_listings SET ${listingCols.join(', ')} WHERE ${LISTING_OF_PRODUCT}`)
+        .bind(...listingVals, productId)
     );
   }
 
   return stmts;
-}
-
-// Stock-only mirror for the dozens of stock adjustment sites (invoice deduct,
-// invoice restore, deletion restore, etc.). Cheaper than the full mirror.
-function buildListingStockDelta(
-  env: Env, productId: string, delta: number
-): D1PreparedStatement {
-  return env.DB.prepare(
-    `UPDATE product_listings SET stock_grams = stock_grams + ?, updated_at = datetime('now') WHERE id = ?`
-  ).bind(delta, `list_${productId}`);
 }
 
 // Mirror a product status change to the corresponding listing. Used by the
@@ -1471,8 +1466,8 @@ function buildListingStatusMirror(
     : productStatus === 'Draft' ? 'draft'
     : 'active';
   return env.DB.prepare(
-    `UPDATE product_listings SET status = ?, sold_out_at = ?, updated_at = datetime('now') WHERE id = ?`
-  ).bind(listingStatus, productStatus === 'Sold Out' ? new Date().toISOString() : null, `list_${productId}`);
+    `UPDATE product_listings SET status = ?, sold_out_at = ?, updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT}`
+  ).bind(listingStatus, productStatus === 'Sold Out' ? new Date().toISOString() : null, productId);
 }
 
 // The public web address for a product. Derived from the name the product page
@@ -2685,7 +2680,7 @@ const handleDeleteUser: Handler = async (request, env, params) => {
 
   // What they shared with the family goes first: those rows point at the user row.
   const familyPhotoKeys = await familyPhotoKeysForUser(env.DB, userId);
-  await env.DB.batch([
+  try { await env.DB.batch([
     queueKeptPhotoCleanupForUser(env.DB, userId),
     ...familyErasureStatements(env.DB, userId),
     ...thanksGuestErasureStatements(env.DB, userId),
@@ -2695,7 +2690,14 @@ const handleDeleteUser: Handler = async (request, env, params) => {
     env.DB.prepare("UPDATE mcp_tokens SET revoked_at = datetime('now') WHERE user_id = ? AND revoked_at IS NULL").bind(userId),
     ...emailConsentErasureStatements(env.DB, userId),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId),
-  ]);
+  ]); } catch (error) {
+    // One transaction, so nothing was removed: a table hosted, stock received
+    // or an invoice still names this person.
+    if (/FOREIGN KEY/i.test(error instanceof Error ? error.message : String(error))) {
+      return restError(409, 'Records on this site still name this person, so they cannot be deleted.', 'identity_still_referenced');
+    }
+    throw error;
+  }
   await eraseFamilyPhotoFiles(env.MEDIA_BUCKET, familyPhotoKeys);
   await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET);
   return json({ ok: true });
@@ -2713,6 +2715,23 @@ async function denyProtectedPlatformTarget(request: Request, env: Env, targetRol
   return null;
 }
 
+// A password link's id begins with this when the link itself settles whose
+// address it is: it was emailed there by us and shown to nobody else, or a
+// platform admin made it. Any other link was handed to whoever sent the invite.
+const PROVEN_LINK = 'proven-';
+
+/** A one-use link for choosing a password. Returns its token. */
+async function createPasswordLink(env: Env, userId: string, hours: number, proven: boolean): Promise<string> {
+  const token = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
+  const id = `${proven ? PROVEN_LINK : ''}${crypto.randomUUID().replace(/-/g, '')}`;
+  await env.DB.prepare(
+    "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', ?))"
+  ).bind(id, userId, token, `+${hours} hours`).run();
+  return token;
+}
+
+const INVITE_LINK_HOURS = 14 * 24;
+
 // ── Generate Password Reset Token (admin/owner) ──
 const handleCreateResetToken: Handler = async (request, env) => {
   const authErr = await requirePlatformAdmin(request, env);
@@ -2726,14 +2745,7 @@ const handleCreateResetToken: Handler = async (request, env) => {
   const targetError = await denyProtectedPlatformTarget(request, env, user.platform_role);
   if (targetError) return targetError;
 
-  // Generate a random reset token
-  const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-  const id = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-
-  // Expires in 24 hours
-  await env.DB.prepare(
-    "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+24 hours'))"
-  ).bind(id, userId, resetToken).run();
+  const resetToken = await createPasswordLink(env, userId, 24, true);
 
   return json({ token: resetToken, user: { id: user.id, email: user.email, name: user.name } });
 };
@@ -2783,13 +2795,7 @@ const handleForgotPassword: Handler = async (request, env) => {
   ).bind(user.id).first<{ n: number }>();
   if (Number(lately?.n || 0) >= 3) return genericResponse;
 
-  // Generate a random reset token (expires in 1 hour)
-  const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-  const id = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-
-  await env.DB.prepare(
-    "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+1 hour'))"
-  ).bind(id, user.id, resetToken).run();
+  const resetToken = await createPasswordLink(env, user.id as string, 1, true);
 
   // Build the link from the APP origin, never the request origin. Behind the
   // Pages proxy request.url resolves to the workers.dev host, so the emailed
@@ -2819,7 +2825,7 @@ const handleForgotPassword: Handler = async (request, env) => {
 
 // ── Reset Password with Token (public) ──
 const handleResetPassword: Handler = async (request, env) => {
-  const { token, newPassword } = await request.json() as { token?: string; newPassword?: string };
+  const { token, newPassword, email_code } = await request.json() as { token?: string; newPassword?: string; email_code?: string };
   if (!token || !newPassword) return json({ error: 'Token and new password required' }, 400);
 
   const resetRecord = await env.DB.prepare(
@@ -2827,9 +2833,19 @@ const handleResetPassword: Handler = async (request, env) => {
   ).bind(token).first();
 
   if (!resetRecord) return json({ error: 'Invalid or expired reset token' }, 400);
-  const resetUser = await env.DB.prepare('SELECT email, username, name FROM users WHERE id = ?').bind(resetRecord.user_id).first();
-  const weakReset = passwordProblem(newPassword, (resetUser ?? {}) as { email?: string; username?: string; name?: string });
+  const resetUser = await env.DB.prepare('SELECT email, username, name, email_verified_at FROM users WHERE id = ?').bind(resetRecord.user_id).first();
+  if (!resetUser) return json({ error: 'Invalid or expired reset token' }, 400);
+  const weakReset = passwordProblem(newPassword, resetUser as { email?: string; username?: string; name?: string });
   if (weakReset) return json({ error: weakReset, code: 'weak_password' }, 400);
+  // An invite is passed on by the person who sent it, so opening one does not
+  // show whose address it names. The first time, a code emailed there does.
+  if (!resetUser.email_verified_at && !String(resetRecord.id).startsWith(PROVEN_LINK)) {
+    const email = String(resetUser.email).trim().toLowerCase();
+    if (!email_code) return restError(403, 'Enter the code sent to your email to accept.', 'email_code_required', { email });
+    const redeemed = await redeemEmailedCode(env, email, 'signin', String(email_code).trim());
+    if (redeemed === 'locked') return restError(429, 'Too many attempts. Please request a new code.', 'email_code_locked');
+    if (redeemed !== 'ok') return restError(400, 'That code is not right, or it has expired.', 'email_code_invalid');
+  }
 
   const newHash = await hashPasswordPBKDF2(newPassword);
   await env.DB.batch([
@@ -4865,10 +4881,10 @@ async function loadCheckoutPaymentHolds(env: Env, invoiceIds: string[]) {
       `SELECT i.id, i.status,
           ${CHECKOUT_HOLD_DEADLINE_SQL} AS payment_deadline
         FROM invoices i
-        WHERE i.id IN (${ids.map(() => '?').join(', ')})
+        WHERE i.id IN ${ID_LIST}
           AND i.source_inquiry_id IS NOT NULL AND i.status IN ('Draft', 'Pending')
           AND i.inventory_deducted = 0 AND i.deleted_at IS NULL`
-    ).bind(...ids).all<CheckoutPaymentHold & { id: string }>();
+    ).bind(idList(ids)).all<CheckoutPaymentHold & { id: string }>();
     for (const { id, status, payment_deadline } of rows.results ?? []) {
       holds.set(id, { status, payment_deadline: toIsoTime(payment_deadline) });
     }
@@ -4984,9 +5000,9 @@ async function resolveInvoicePayments(
     const totalRows = await env.DB.prepare(
       `SELECT invoice_id, SUM(quantity * price_at_sale) AS line_total
          FROM invoice_line_items
-        WHERE invoice_id IN (${needTotals.map(() => '?').join(', ')})
+        WHERE invoice_id IN ${ID_LIST}
         GROUP BY invoice_id`
-    ).bind(...needTotals).all();
+    ).bind(idList(needTotals)).all();
     for (const row of (totalRows.results ?? []) as Array<Record<string, any>>) {
       lineTotals.set(row.invoice_id as string, Number(row.line_total || 0));
     }
@@ -5001,11 +5017,11 @@ async function resolveInvoicePayments(
       `SELECT li.invoice_id, COUNT(DISTINCT COALESCE(li.product_id, li.id)) AS tea_lines
          FROM invoice_line_items li
          LEFT JOIN products p ON p.id = li.product_id
-        WHERE li.invoice_id IN (${ids.map(() => '?').join(', ')})
+        WHERE li.invoice_id IN ${ID_LIST}
           AND (p.id IS NULL OR p.type IS NULL OR p.type != 'Teaware')
           AND NOT (li.product_id IS NULL AND li.custom_name LIKE 'Discount %' AND li.price_at_sale < 0)
         GROUP BY li.invoice_id`
-    ).bind(...ids).all();
+    ).bind(idList(ids)).all();
     for (const row of (teaRows.results ?? []) as Array<Record<string, any>>) {
       teaLines.set(row.invoice_id as string, Number(row.tea_lines || 0));
     }
@@ -5045,8 +5061,8 @@ async function resolveInvoicePayments(
   const accountIds = [...new Set(rows.map(invoice => invoice.account_id as string))];
   const accountResult = await env.DB.prepare(
     `SELECT id, slug, name, owner_user_id, public_enabled, status, personal_inventory_user_id
-       FROM accounts WHERE id IN (${accountIds.map(() => '?').join(', ')})`
-  ).bind(...accountIds).all();
+       FROM accounts WHERE id IN ${ID_LIST}`
+  ).bind(idList(accountIds)).all();
   const accounts = new Map<string, Record<string, any>>();
   for (const row of (accountResult.results ?? []) as Array<Record<string, any>>) {
     accounts.set(row.id as string, row);
@@ -5070,8 +5086,8 @@ async function resolveInvoicePayments(
     `SELECT c.id, c.user_id, c.display_name, c.account_id, c.face_of_account_id, c.page_tier,
             (${FAMILY_PAGE_NOT_HIDDEN_SQL}) AS pay_page_visible
        FROM contributors c
-      WHERE c.is_published = 1 AND c.user_id IN (${userIds.map(() => '?').join(', ')}) ORDER BY c.id`
-  ).bind(...userIds).all();
+      WHERE c.is_published = 1 AND c.user_id IN ${ID_LIST} ORDER BY c.id`
+  ).bind(idList(userIds)).all();
   const contributorsByUser = new Map<string, Array<Record<string, any>>>();
   for (const row of (contributorResult.results ?? []) as Array<Record<string, any>>) {
     const list = contributorsByUser.get(row.user_id as string) ?? [];
@@ -5090,16 +5106,16 @@ async function resolveInvoicePayments(
       `SELECT id, contributor_id, account_id, method_type, label, recipient_name,
               account_identifier, instructions, external_url, qr_image_url, position, is_published
          FROM payment_methods
-        WHERE is_published = 1 AND contributor_id IN (${contributorIds.map(() => '?').join(', ')})
+        WHERE is_published = 1 AND contributor_id IN ${ID_LIST}
         ORDER BY position, label`
-    ).bind(...contributorIds).all(),
+    ).bind(idList(contributorIds)).all(),
     env.DB.prepare(
       `SELECT ca.contributor_id, ca.account_id
          FROM contributor_accounts ca
          JOIN accounts a ON a.id = ca.account_id
         WHERE (a.public_enabled = 1 OR ? = 1) AND a.status = 'active'
-          AND ca.contributor_id IN (${contributorIds.map(() => '?').join(', ')})`
-    ).bind(checkOnly === 'any_method' ? 1 : 0, ...contributorIds).all(),
+          AND ca.contributor_id IN ${ID_LIST}`
+    ).bind(checkOnly === 'any_method' ? 1 : 0, idList(contributorIds)).all(),
   ]);
   const methodsByContributor = new Map<string, PaymentMethodRow[]>();
   for (const row of (methodResult.results ?? []) as unknown as PaymentMethodRow[]) {
@@ -5121,8 +5137,8 @@ async function resolveInvoicePayments(
   {
     const linkRows = await env.DB.prepare(
       `SELECT invoice_id, token FROM payment_share_links
-        WHERE invoice_id IN (${rows.map(() => '?').join(', ')})`
-    ).bind(...rows.map(invoice => invoice.id)).all();
+        WHERE invoice_id IN ${ID_LIST}`
+    ).bind(idList(rows.map(invoice => invoice.id))).all();
     for (const row of (linkRows.results ?? []) as Array<Record<string, any>>) {
       existingLinks.set(row.invoice_id as string, row.token as string);
     }
@@ -5877,7 +5893,7 @@ async function handlePayPalPayment(request: Request, env: Env, params: Record<st
         if (lease) await releaseInvoiceLinkLease(env, inquiry.account_id, invoiceId, lease.claimToken);
         const account = await env.DB.prepare('SELECT owner_user_id FROM accounts WHERE id=?').bind(inquiry.account_id).first<{ owner_user_id: string | null }>();
         const stock = result.payment_status === 'paid' && account?.owner_user_id
-          ? await applyConfirmedPaymentStock(env, invoiceId, { accountId: inquiry.account_id, userId: account.owner_user_id, role: 'owner' })
+          ? await takeStockForConfirmedPayment(env, invoiceId, { accountId: inquiry.account_id, userId: account.owner_user_id, role: 'owner' })
           : { state: 'not_due' };
         return { ...result, payment_id: recorded.id, idempotent: !recorded.inserted, stock };
       },
@@ -5930,20 +5946,6 @@ const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params, ex
 };
 
 // ── Operator side of the ledger ──────────────────────────────────────────────
-
-async function applyConfirmedPaymentStock(
-  env: Env, invoiceId: string, ctx: { accountId: string; userId: string; role: string; email?: string | null },
-) {
-  const stock = await deductStockForPaidInvoice(env, {
-    accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
-    actorRole: ctx.role, actorEmail: ctx.email ?? null,
-  });
-  if (stock.state === 'blocked') {
-    await env.DB.prepare('UPDATE invoices SET stock_exception=? WHERE id=? AND account_id=? AND inventory_deducted=0')
-      .bind(stock.reason || 'stock_deduction_failed', invoiceId, ctx.accountId).run();
-  }
-  return stock;
-}
 
 // GET /api/invoices/:id/payments — the payment history on one order.
 const handleGetShippingNotification: Handler = async (request, env, params) => {
@@ -6012,7 +6014,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
     const result = current ? await recomputeInvoicePaymentStatus(env, current) : null;
     await settleHostCredit(env, invoice.id);
     const stock = result?.payment_status === 'paid'
-      ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+      ? await takeStockForConfirmedPayment(env, invoice.id, ctx)
       : { state: 'not_due' as const };
     return json({ payment_id: payment.id, idempotent: true, ...result, stock }, 200);
   }
@@ -6020,7 +6022,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   const result = await recomputeInvoicePaymentStatus(env, invoice);
   await settleHostCredit(env, invoice.id);
   const stock = result.payment_status === 'paid'
-    ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+    ? await takeStockForConfirmedPayment(env, invoice.id, ctx)
     : { state: 'not_due' as const };
   await auditInvoicePayment(
     env, ctx, invoice, 'INVOICE_PAYMENT_RECORDED',
@@ -6107,12 +6109,14 @@ async function settleInvoiceAsPaid(
           // and both insert. Whoever sees the ledger above the total takes
           // their own row back, so the order is never paid twice.
           const after = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
-          // Only the later row steps back (by id), so one of two racing taps stays.
+          // Only the row written later steps back, so exactly one of two
+          // racing taps stays. The ids are random and say nothing of order.
           const earlier = settledUsd(after) > invoice.total_usd + PAYMENT_EPSILON
             ? await env.DB.prepare(
                 `SELECT 1 FROM invoice_payments
                   WHERE invoice_id = ? AND account_id = ? AND status = 'confirmed'
-                    AND claimed_by = 'operator' AND note = 'Marked paid' AND id < ? LIMIT 1`
+                    AND claimed_by = 'operator' AND note = 'Marked paid'
+                    AND rowid < (SELECT rowid FROM invoice_payments WHERE id = ?) LIMIT 1`
               ).bind(invoice.id, ctx.accountId, payment.id).first()
             : null;
           if (earlier) {
@@ -6136,7 +6140,7 @@ async function settleInvoiceAsPaid(
   const result = await recomputeInvoicePaymentStatus(env, invoice);
   await settleHostCredit(env, invoice.id);
   const stock = result.payment_status === 'paid'
-    ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+    ? await takeStockForConfirmedPayment(env, invoice.id, ctx)
     : { state: 'not_due' as const };
   if (confirmedClaims > 0 || recordedUsd > 0) {
     await auditInvoicePayment(
@@ -6209,7 +6213,7 @@ async function transitionInvoicePayment(
   const result = await recomputeInvoicePaymentStatus(env, invoice);
   await settleHostCredit(env, invoice.id);
   const stock = next === 'confirmed' && result.payment_status === 'paid'
-    ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+    ? await takeStockForConfirmedPayment(env, invoice.id, ctx)
     : { state: 'not_due' as const };
   if (changed) {
     const amount = Number(row.amount_usd || 0).toFixed(2);
@@ -6934,8 +6938,8 @@ async function namesForLines(
   if (productIds.length > 0) {
     const rows = await env.DB.prepare(
       `SELECT id, COALESCE(given_name, product_name) AS name FROM products
-        WHERE account_id = ? AND id IN (${productIds.map(() => '?').join(', ')})`
-    ).bind(accountId, ...productIds).all();
+        WHERE account_id = ? AND id IN ${ID_LIST}`
+    ).bind(accountId, idList(productIds)).all();
     for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
       names.set(String(row.id), String(row.name || 'A line'));
     }
@@ -6974,9 +6978,16 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   if (invoice.quote_before_payment && 'status' in body && !acceptingQuote && body.status !== 'Draft') {
     return restError(409, 'Use the accept or cancel action for this request.', 'order_action_required');
   }
-  const INVOICE_ALLOWED_COLS = new Set(['customer_name','customer_id','customer_phone','customer_email','status','notes','display_currency','amount_usd','shipping_cost_usd','shipping_destination','tracking_number','message_text','payment_status','paid_at','payment_date','due_date','payment_method','currency_rate','source_event_id']);
+  const INVOICE_ALLOWED_COLS = new Set(['customer_name','customer_id','status','notes','display_currency','shipping_cost_usd','shipping_destination','tracking_number','payment_status','payment_date','payment_method','source_event_id']);
   const cols = Object.keys(body).filter(k => INVOICE_ALLOWED_COLS.has(k));
   if (cols.length === 0) return json({ success: true });
+  if ('status' in body && !['Draft', 'Pending', 'Filled', 'Void'].includes(String(body.status))) {
+    return restError(400, 'status must be Draft, Pending, Filled or Void', 'invalid_invoice_status');
+  }
+  // Voiding gave the stock back and closed the money; reopening would sell it twice.
+  if (invoice.status === 'Void' && 'status' in body && body.status !== 'Void') {
+    return restError(409, 'A cancelled order cannot be reopened. Make a new one.', 'invoice_void');
+  }
   if (invoice.inventory_deducted && body.status && body.status !== invoice.status) {
     return restError(409, 'A paid order must be shipped or cancelled through its own action', 'paid_order_status_locked');
   }
@@ -7154,7 +7165,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       statements.push(env.DB.prepare(
         'UPDATE invoices SET sold_by_user_id=?,payment_recipient_user_id=? WHERE id=? AND account_id=? AND fulfillment_claim_token=?'
       ).bind(seller.actorUserId, resolvePaymentRecipientUserId(authorized), params.id, accountId, editClaim));
-    } else if (invoice.status === 'Pending' && body.status === 'Draft') {
+    } else if (invoice.status === 'Pending' && ['Draft', 'Void'].includes(String(body.status))) {
       statements.push(env.DB.prepare('DELETE FROM stock_holds WHERE invoice_id=? AND account_id=? AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)')
         .bind(params.id, accountId, params.id, accountId, editClaim));
     }
@@ -7205,6 +7216,10 @@ const handleDeleteInvoice: Handler = async (request, env, params) => {
     .bind(params.id, accountId).first();
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
   if (invoice.status !== 'Void') return json({ error: 'Only Void invoices can be deleted' }, 400);
+  // Deleting hides the order everywhere, the money still owed back with it.
+  if (Number(invoice.refund_required) === 1) {
+    return restError(409, 'This order still has money to give back. Record the refund first, then delete it.', 'refund_required');
+  }
 
   await env.DB.batch([
     env.DB.prepare("UPDATE invoices SET deleted_at = datetime('now') WHERE id = ? AND account_id = ?")
@@ -7225,13 +7240,14 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
 
   const invoice = await env.DB.prepare('SELECT * FROM invoices WHERE id = ? AND account_id = ?')
     .bind(invoice_id, accountId).first() as Record<string, any> | null;
-  if (!invoice) return json({ error: 'Invoice not found' }, 404);
+  if (!invoice || invoice.deleted_at) return json({ error: 'Invoice not found' }, 404);
   if (invoice.source_inquiry_id) return restError(409, 'Use the ship order action for a website order', 'use_ship_invoice');
   if (invoice.inventory_deducted) return json({ error: 'Inventory already deducted' }, 409);
 
-  const items = await env.DB.prepare(
+  const readLines = () => env.DB.prepare(
     `SELECT ili.* FROM invoice_line_items ili WHERE ili.invoice_id = ? AND ili.account_id = ?`
   ).bind(invoice_id, accountId).all();
+  const items = await readLines();
 
   // Fetch current stock for all affected products — skip custom items (no product_id)
   const quantities = new Map<string, number>();
@@ -7301,6 +7317,12 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
   const releaseClaim = () => env.DB.prepare(
     'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
   ).bind(invoice_id, accountId, fulfillmentClaim).run();
+  // The lines above were read before the claim. An edit that finished between
+  // the two would have the shelf give up amounts the invoice no longer shows.
+  if (JSON.stringify((await readLines()).results) !== JSON.stringify(items.results)) {
+    await releaseClaim().catch(() => {});
+    return restError(409, 'The invoice changed just now. Check it and try again.', 'invoice_edit_conflict');
+  }
 
   // All stock, ledger, audit, and invoice writes below commit in one D1 batch.
   // The non-negative-stock trigger aborts the whole batch if stock changed
@@ -7342,9 +7364,9 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
     // Listings mirror grams only; teaware pieces are not mirrored.
     if (!pieces) stmts.push(
       env.DB.prepare(
-        `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE id = ?
+        `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT}
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
-      ).bind(qty, `list_${productId}`, invoice_id, accountId, fulfillmentClaim)
+      ).bind(qty, productId, invoice_id, accountId, fulfillmentClaim)
     );
     stmts.push(env.DB.prepare(
       `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
@@ -7359,8 +7381,8 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
         env.DB.prepare("UPDATE products SET status = 'Sold Out', sold_out_at = datetime('now') WHERE id = ? AND account_id = ? AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)")
           .bind(productId, accountId, invoice_id, accountId, fulfillmentClaim)
       );
-      stmts.push(env.DB.prepare("UPDATE product_listings SET status = 'Sold Out', updated_at = datetime('now') WHERE id = ? AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)")
-        .bind(`list_${productId}`, invoice_id, accountId, fulfillmentClaim));
+      stmts.push(env.DB.prepare(`UPDATE product_listings SET status = 'Sold Out', updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT} AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
+        .bind(productId, invoice_id, accountId, fulfillmentClaim));
       stmts.push(env.DB.prepare(`INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
         SELECT ?, 'PRODUCT_SOLD_OUT', ?, ?, 'product', ?, ? WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
         .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}${pieces ? ' pieces' : 'g'} after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
@@ -7598,39 +7620,6 @@ const handleCreateBatch: Handler = async (request, env) => {
   return json({ id, label, intake_date: body.intake_date || null, vendor: body.vendor || null, note: body.note || null, item_count: 0 });
 };
 
-const handleIncrementStock: Handler = async (request, env) => {
-  const ctx = await requireBundle(request, env, 'stock');
-  if ('error' in ctx) return ctx.error;
-  const { accountId } = ctx;
-
-  const { product_id, amount, batch_id } = await request.json() as { product_id: string; amount: number; batch_id?: string };
-
-  // Read current balance so the ledger row records an accurate balance_after.
-  const product = await env.DB.prepare(
-    'SELECT stock_grams, given_name, product_name, personal_offer_source_id FROM products WHERE id = ? AND account_id = ?'
-  ).bind(product_id, accountId).first<{ stock_grams: number; given_name: string | null; product_name: string; personal_offer_source_id: string | null }>();
-  if (!product) return json({ error: 'not_found' }, 404);
-  if (product.personal_offer_source_id) {
-    return restError(409, 'Add stock to the private holding for this offer.', 'personal_offer_managed');
-  }
-
-  const balanceAfter = Number(product.stock_grams || 0) + amount;
-  const batchId = batch_id || await defaultBatchId(env, accountId);
-
-  await env.DB.batch([
-    env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
-      .bind(amount, product_id, accountId),
-    buildListingStockDelta(env, product_id, amount),
-    // Write a PURCHASE_RECEIPT row so admin stock additions leave an audit trace
-    // (previously this route wrote none) and so the arrival is batch-filterable.
-    env.DB.prepare(
-      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, user_email, note, batch_id, account_id)
-       VALUES (?, ?, ?, ?, 'PURCHASE_RECEIPT', ?, ?, ?, ?)`
-    ).bind(crypto.randomUUID(), product_id, amount, balanceAfter, ctx.email ?? null, 'Stock added (admin)', batchId, accountId),
-  ]);
-  return json({ success: true });
-};
-
 // ── MCP token admin (mint / list / revoke) ──
 //
 // Restricted to the account's owner tier. The plaintext token is shown ONCE
@@ -7757,25 +7746,21 @@ const handleCancelInvoice: Handler = async (request, env) => {
     `UPDATE invoices SET fulfillment_claim_token=?,fulfillment_claimed_at=datetime('now')
      WHERE id=? AND account_id=? AND status IN ('Draft','Pending')
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL
-         OR fulfillment_claimed_at<datetime('now','-5 minutes')) RETURNING id`
-  ).bind(claim, invoiceId, ctx.accountId).first();
+         OR fulfillment_claimed_at<datetime('now','-5 minutes')) RETURNING inventory_deducted`
+  ).bind(claim, invoiceId, ctx.accountId).first<{ inventory_deducted: number }>();
   if (!claimed) return restError(409, 'Order is being changed elsewhere', 'invoice_busy');
   try {
-    const restore: D1PreparedStatement[] = [];
-    if (Number(invoice.inventory_deducted) === 1) {
-      const sold = await env.DB.prepare(`SELECT p.id,CASE WHEN sl.movement_unit='unit' THEN 'Teaware' ELSE 'Tea' END AS type,-SUM(sl.delta) AS quantity FROM stock_ledger sl JOIN products p ON p.id=sl.product_id AND p.account_id=sl.account_id WHERE sl.source_invoice_id=? AND sl.account_id=? AND sl.reason IN ('PAYMENT_CONFIRMED','FULFILLMENT') GROUP BY p.id,sl.movement_unit`).bind(invoiceId,ctx.accountId).all();
-      for (const line of sold.results as any[]) {
-        const column = line.type === 'Teaware' ? 'quantity_units' : 'stock_grams';
-        // Resolve the destination inside the batch in case withdrawal won the race.
-        const returnTo = `COALESCE((SELECT personal_offer_source_id FROM products
-          WHERE id=? AND account_id=? AND personal_offer_withdrawn_at IS NOT NULL), ?)`;
-        const destination = [line.id, ctx.accountId, line.id];
-        restore.push(env.DB.prepare(`UPDATE products SET ${column}=COALESCE(${column},0)+?,status=CASE WHEN status='Sold Out' THEN 'Active' ELSE status END,sold_out_at=CASE WHEN status='Sold Out' THEN NULL ELSE sold_out_at END WHERE id=${returnTo} AND account_id=? AND EXISTS(SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=? AND inventory_deducted=1)`).bind(line.quantity,...destination,ctx.accountId,invoiceId,ctx.accountId,claim));
-        restore.push(env.DB.prepare(`INSERT INTO stock_ledger(id,account_id,product_id,delta,balance_after,movement_unit,reason,source_invoice_id,user_email,note) SELECT ?,?,p.id,?,p.${column},?,'CANCELLATION_RETURN',?,?,'Unshipped goods returned on cancellation' FROM products p WHERE p.id=${returnTo} AND p.account_id=? AND EXISTS(SELECT 1 FROM invoices WHERE id=? AND fulfillment_claim_token=?)`).bind(crypto.randomUUID(),ctx.accountId,line.quantity,line.type==='Teaware'?'unit':'gram',invoiceId,ctx.email,...destination,ctx.accountId,invoiceId,claim));
-        if (column==='stock_grams') restore.push(env.DB.prepare(`UPDATE product_listings SET stock_grams=COALESCE(stock_grams,0)+?,status=CASE WHEN status IN ('Sold Out','archived') THEN 'active' ELSE status END,sold_out_at=NULL WHERE legacy_product_id=${returnTo} AND account_id=?`).bind(line.quantity,...destination,ctx.accountId));
-      }
-      restore.push(...buildSettlementReversalStatements(env,{accountId:ctx.accountId,invoiceId}));
-    }
+    // Asked of the claim, not of the read above: a payment that landed between
+    // the two took the stock, and it has to come back.
+    const restore = Number(claimed.inventory_deducted) === 1
+      ? [
+        ...await invoiceStockReturnStatements(env.DB, {
+          accountId: ctx.accountId, invoiceId, invoiceNumber: invoice.invoice_number, userEmail: ctx.email ?? null,
+          note: 'Unshipped goods returned on cancellation', reason: 'CANCELLATION_RETURN', claimToken: claim,
+        }),
+        ...buildSettlementReversalStatements(env, { accountId: ctx.accountId, invoiceId }),
+      ]
+      : [];
     const results = await env.DB.batch([
       ...restore,
       env.DB.prepare('DELETE FROM stock_holds WHERE invoice_id=? AND account_id=?').bind(invoiceId, ctx.accountId),
@@ -7887,7 +7872,7 @@ const handleRetryPaidStock: Handler = async (request, env) => {
   const body = await request.json().catch(() => ({})) as { invoice_id?: string };
   const invoiceId = String(body.invoice_id || '').trim();
   if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
-  const stock = await applyConfirmedPaymentStock(env, invoiceId, ctx);
+  const stock = await takeStockForConfirmedPayment(env, invoiceId, ctx);
   if (stock.state === 'blocked') return json({ success: false, stock }, 409);
   return json({ success: true, stock });
 };
@@ -7938,46 +7923,30 @@ const handleVoidInvoice: Handler = async (request, env) => {
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
      WHERE id = ? AND account_id = ? AND status != 'Void'
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL OR fulfillment_claimed_at < datetime('now', '-5 minutes'))
-     RETURNING id`
-  ).bind(voidClaim, invoice_id, accountId).first();
+     RETURNING inventory_deducted`
+  ).bind(voidClaim, invoice_id, accountId).first<{ inventory_deducted: number }>();
   if (!voidClaimed) return json({ error: 'This invoice is being changed elsewhere. Try again in a moment.' }, 409);
 
+  // Asked of the claim, not of the read above: a payment or a fulfilment that
+  // landed between the two changes what there is to give back.
+  const release = () => env.DB.prepare(
+    'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
+  ).bind(invoice_id, accountId, voidClaim).run().catch(() => {});
+  const stockTaken = Number(voidClaimed.inventory_deducted) === 1;
   const stmts: D1PreparedStatement[] = [];
-
-  if (invoice.inventory_deducted) {
-    const items = await env.DB.prepare(
-      'SELECT * FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
-    ).bind(invoice_id, accountId).all();
-
-    for (const item of items.results as any[]) {
-      if (!item.product_id) continue; // custom line items have no stock to restore
-      const product = await env.DB.prepare(
-        'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
-      ).bind(item.product_id, accountId).first() as any;
-      const qty = Number(item.quantity) || 0;
-      // Grams for tea, whole pieces for teaware (worker/src/voidStockReturn.ts).
-      const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
-        accountId, product: product ?? { id: item.product_id }, quantity: qty,
-        invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string, userEmail, note: null, placeId: item.stock_place_id ?? null,
-      });
-      const newBalance = restored.balanceAfter;
-      stmts.push(...restored.statements);
-
-      if (product && product.status === 'Sold Out' && newBalance > 0) {
-        stmts.push(
-          env.DB.prepare("UPDATE products SET status = 'Active', sold_out_at = NULL WHERE id = ? AND account_id = ?")
-            .bind(item.product_id, accountId)
-        );
-        stmts.push(buildListingStatusMirror(env, item.product_id as string, 'Active'));
-        // Restore linked compass entry from depleted to in_stock
-        if (product.source_compass_entry_id) {
-          stmts.push(
-            env.DB.prepare("UPDATE tea_compass_entries SET status = 'in_stock', updated_at = datetime('now') WHERE id = ? AND status = 'depleted'")
-              .bind(product.source_compass_entry_id)
-          );
-        }
-      }
+  try {
+    const paid = (await loadInvoiceLedgerTotals(env, [invoice_id])).get(invoice_id)?.paid_usd ?? 0;
+    if (paid > 0) {
+      await release();
+      return restError(409, 'Use cancel order to preserve payment and mark refund needed', 'refund_required');
     }
+    if (stockTaken) stmts.push(...await invoiceStockReturnStatements(env.DB, {
+      accountId, invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string,
+      userEmail, note: null, reason: 'VOID', claimToken: voidClaim,
+    }));
+  } catch (error) {
+    await release();
+    throw error;
   }
 
   stmts.push(
@@ -7986,6 +7955,7 @@ const handleVoidInvoice: Handler = async (request, env) => {
   );
   stmts.push(...buildSettlementReversalStatements(env, { accountId, invoiceId: invoice_id }));
 
+  const finalizeIndex = stmts.length;
   stmts.push(
     // Still holding the claim taken above, so this cannot be the second of two
     // concurrent voids. Releasing it in the same batch means the invoice is
@@ -7998,19 +7968,20 @@ const handleVoidInvoice: Handler = async (request, env) => {
   );
   stmts.push(buildActivityLog(
     env, 'INVOICE_VOIDED',
-    `Invoice ${invoice.invoice_number} voided.${invoice.inventory_deducted ? ' Stock restored.' : ''}`,
+    `Invoice ${invoice.invoice_number} voided.${stockTaken ? ' Stock restored.' : ''}`,
     userEmail, 'invoice', invoice_id, accountId
   ));
 
   try {
-    await env.DB.batch(stmts);
+    const results = await env.DB.batch(stmts);
+    if (!Number(results[finalizeIndex]?.meta?.changes || 0)) {
+      return json({ error: 'This invoice is being changed elsewhere. Try again in a moment.' }, 409);
+    }
   } catch (err: any) {
     console.error('handleVoidInvoice batch failed:', err);
     // The batch rolled back, so the invoice is unchanged — but the claim was
     // taken outside it and would otherwise pin the invoice for five minutes.
-    await env.DB.prepare(
-      'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?'
-    ).bind(invoice_id, accountId, voidClaim).run().catch(() => {});
+    await release();
     return json({ error: 'Void failed — no changes were committed' }, 500);
   }
   await settleHostCredit(env, invoice_id);
@@ -8047,6 +8018,7 @@ const handleSplitInvoice: Handler = async (request, env) => {
   if (!splitClaim) return restError(409, 'Invoice is no longer available for editing', 'invoice_edit_conflict');
   const release = () => releaseInvoiceEditLease(env, accountId, invoice_id, splitClaim);
   let snapshotItems: AuthorizedInvoiceLine[];
+  let discountLines: AuthorizedInvoiceLine[] = [];
   let deadline: string | null = null;
   let paidUsd = 0;
   try {
@@ -8056,14 +8028,18 @@ const handleSplitInvoice: Handler = async (request, env) => {
       'SELECT * FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
     ).bind(invoice_id, accountId).all<AuthorizedInvoiceLine>();
     snapshotItems = allItems.results;
-    if (line_item_ids.length >= snapshotItems.length) {
-      await release();
-      return json({ error: 'Must select a proper subset of items to split' }, 400);
-    }
     const invoiceLineIds = new Set(snapshotItems.map(item => item.id));
     if (line_item_ids.some(itemId => !invoiceLineIds.has(itemId))) {
       await release();
       return json({ error: 'Every selected line item must belong to the invoice' }, 400);
+    }
+    // The discount is not a thing to move: each side keeps its own share of it.
+    discountLines = snapshotItems.filter(item => isDiscountLine(item));
+    snapshotItems = snapshotItems.filter(item => !isDiscountLine(item));
+    const selected = snapshotItems.filter(item => item.id && line_item_ids.includes(item.id)).length;
+    if (selected === 0 || selected >= snapshotItems.length) {
+      await release();
+      return json({ error: 'Must select a proper subset of items to split' }, 400);
     }
     const seller = await invoiceSellerAuthorizationContext(env, accountId, invoice);
     await validateInvoiceLineSnapshots(env, {
@@ -8087,11 +8063,21 @@ const handleSplitInvoice: Handler = async (request, env) => {
   }
 
   const leaseGuard = { invoiceId: invoice_id, claimToken: splitClaim, status: 'Pending', inventoryDeducted: 0 };
-  const movedIds = new Set(line_item_ids);
+  const movedIds = new Set(line_item_ids.filter(id => !discountLines.some(line => line.id === id)));
   const movedItems = snapshotItems.filter(item => item.id && movedIds.has(item.id));
   const remainingItems = snapshotItems.filter(item => !item.id || !movedIds.has(item.id));
   const movedPaymentRecipient = resolvePaymentRecipientUserId(movedItems);
   const remainingPaymentRecipient = resolvePaymentRecipientUserId(remainingItems);
+
+  // A discount follows the teas it was given on, at the same percent. What the
+  // moved teas do not carry stays here, so the two totals add up to the one agreed.
+  const movedSubtotal = movedItems.reduce((sum, item) => sum + Number(item.quantity) * Number(item.price_at_sale), 0);
+  const discountShares = discountLines.map(line => {
+    const percent = discountLinePercent(line) ?? 0;
+    const whole = roundUsd(-Number(line.quantity) * Number(line.price_at_sale));
+    const moved = Math.min(whole, discountAmount(roundUsd(movedSubtotal), percent));
+    return { id: line.id, name: discountLineName(percent), moved, kept: roundUsd(whole - moved) };
+  });
 
   const newId = crypto.randomUUID();
 
@@ -8153,7 +8139,20 @@ const handleSplitInvoice: Handler = async (request, env) => {
        WHERE id=? AND account_id=? AND status='Pending' AND inventory_deducted=0 AND fulfillment_claim_token=?`
     ).bind(remainingPaymentRecipient, deadline, invoice_id, accountId, splitClaim));
 
-    for (const itemId of line_item_ids) {
+    const underLease = `EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = 'Pending'
+      AND inventory_deducted = 0 AND fulfillment_claim_token = ?)`;
+    for (const share of discountShares) {
+      stmts.push(share.kept > 0
+        ? env.DB.prepare(`UPDATE invoice_line_items SET quantity = 1, price_at_sale = ? WHERE id = ? AND account_id = ? AND invoice_id = ? AND ${underLease}`)
+          .bind(-share.kept, share.id, accountId, invoice_id, invoice_id, accountId, splitClaim)
+        : env.DB.prepare(`DELETE FROM invoice_line_items WHERE id = ? AND account_id = ? AND invoice_id = ? AND ${underLease}`)
+          .bind(share.id, accountId, invoice_id, invoice_id, accountId, splitClaim));
+      if (share.moved > 0) stmts.push(env.DB.prepare(
+        `INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale)
+         SELECT ?, ?, ?, NULL, ?, 1, ? WHERE ${underLease}`
+      ).bind(crypto.randomUUID(), accountId, newId, share.name, -share.moved, invoice_id, accountId, splitClaim));
+    }
+    for (const itemId of movedIds) {
       stmts.push(
         env.DB.prepare(
           `UPDATE invoice_line_items SET invoice_id = ? WHERE id = ? AND account_id = ? AND invoice_id = ?
@@ -8172,7 +8171,7 @@ const handleSplitInvoice: Handler = async (request, env) => {
     }));
 
     stmts.push(buildActivityLog(env, 'INVOICE_SPLIT',
-      `Invoice ${invoice.invoice_number} split. ${line_item_ids.length} item(s) moved to ${newNumber}.`,
+      `Invoice ${invoice.invoice_number} split. ${movedIds.size} item(s) moved to ${newNumber}.`,
       userEmail, 'invoice', invoice_id, accountId));
     stmts.push(buildActivityLog(env, 'INVOICE_SPLIT',
       `Invoice ${newNumber} created from split of ${invoice.invoice_number}.`,
@@ -8226,6 +8225,13 @@ const handleSplitInvoice: Handler = async (request, env) => {
     return json({ error: 'Could not allocate a unique invoice number — please retry' }, 409);
   }
   await ensureContactRelationship(env, accountId, invoice.customer_id, 'buyer', 'workflow', 'invoice', newId);
+  // Fewer teas are left to pay for here, so money already received may now cover them.
+  const remaining = await loadLedgerInvoice(env, invoice_id, accountId);
+  if (remaining && String(invoice.payment_status || 'unpaid') !== 'unpaid') {
+    const settled = await recomputeInvoicePaymentStatus(env, remaining);
+    if (settled.payment_status === 'paid') await takeStockForConfirmedPayment(env, invoice_id, ctx);
+  }
+  await settleHostCredit(env, invoice_id);
   await settleHostCredit(env, newId);
   return json({ original_id: invoice_id, new_id: newId, new_invoice_number: newNumber }, 201);
 };
@@ -8245,7 +8251,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   }
   const ALLOWED_ITEM_UPDATE_FIELDS = new Set([
     'lineItems', 'shipping_cost_usd', 'customer_name', 'customer_id', 'customer_whatsapp',
-    'display_currency', 'notes', 'source_event_id', 'customer_phone', 'customer_email', 'discount_percent',
+    'display_currency', 'notes', 'source_event_id', 'discount_percent',
   ]);
   const updateKeys = Object.keys(body).filter(key => ALLOWED_ITEM_UPDATE_FIELDS.has(key));
   if (updateKeys.length === 0) return restError(400, 'No invoice changes provided', 'validation_failed');
@@ -8307,6 +8313,18 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   const editClaim = await claimInvoiceEditLease(env, accountId, params.id, invoice.status as 'Draft' | 'Pending');
   if (!editClaim) return restError(409, 'Invoice is no longer available for editing', 'invoice_edit_conflict');
   const leaseGuard = { invoiceId: params.id, claimToken: editClaim, status: String(invoice.status), inventoryDeducted: 0 };
+
+  // New shipping changes what is still owed, as it does on the Shipping panel's save.
+  const repricesShipping = updateKeys.includes('shipping_cost_usd');
+  if (repricesShipping) {
+    try {
+      const prior = await loadLedgerInvoice(env, params.id, accountId);
+      if (prior) await reconcileLedgerWithColumn(env, prior);
+    } catch (error) {
+      await releaseInvoiceEditLease(env, accountId, params.id, editClaim);
+      throw error;
+    }
+  }
 
   const stmts: D1PreparedStatement[] = [];
   let replacementPaymentRecipient: string | null | undefined;
@@ -8437,6 +8455,10 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
     const written = await writeInvoiceDiscount(env, accountId, params.id, discountTarget, String(invoice.status));
     if (!written.ok) return restError(409, 'The lines were saved but the discount could not be written again. Open the invoice and save the discount.', 'discount_not_written');
   }
+  if (repricesShipping) {
+    const current = await loadLedgerInvoice(env, params.id, accountId);
+    if (current) await recomputeInvoicePaymentStatus(env, current);
+  }
   await ensureContactRelationship(env, accountId, hasCustomerIdUpdate ? input.customer_id : null, 'buyer', 'workflow', 'invoice', params.id);
   return json({ success: true });
 };
@@ -8446,8 +8468,8 @@ async function productNamesFor(env: Env, accountId: string, lines: Array<{ produ
   const ids = [...new Set(lines.map(line => line.product_id).filter((id): id is string => !!id))].slice(0, 90);
   if (ids.length === 0) return new Map();
   const rows = await env.DB.prepare(
-    `SELECT id, COALESCE(NULLIF(given_name, ''), product_name) AS name FROM products WHERE account_id = ? AND id IN (${ids.map(() => '?').join(',')})`
-  ).bind(accountId, ...ids).all<{ id: string; name: string }>();
+    `SELECT id, COALESCE(NULLIF(given_name, ''), product_name) AS name FROM products WHERE account_id = ? AND id IN ${ID_LIST}`
+  ).bind(accountId, idList(ids)).all<{ id: string; name: string }>();
   return new Map((rows.results ?? []).map(row => [row.id, row.name]));
 }
 
@@ -8531,9 +8553,15 @@ const handleLinkLineItem: Handler = async (request, env) => {
       await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
       return json({ error: 'Line item not found' }, 404);
     }
+    // Its own tea already left the shelf for this line; taking another would
+    // leave the first one gone with nothing on the invoice to show for it.
+    if (invoice.inventory_deducted && lineItem.product_id) {
+      await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
+      return restError(409, 'This line is already linked and its stock is taken', 'line_already_linked');
+    }
 
     product = await env.DB.prepare(
-      'SELECT id, stock_grams, low_stock_threshold, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, type, stock_grams, quantity_units, low_stock_threshold, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
     ).bind(product_id, accountId).first() as Record<string, any> | null;
     if (!product) {
       await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
@@ -8604,38 +8632,29 @@ const handleLinkLineItem: Handler = async (request, env) => {
 
   if (invoice.inventory_deducted) {
     const qty = Number(lineItem.quantity) || 0;
-    const available = Number(product.stock_grams) || 0;
-
-    // C2 — availability pre-check before any retroactive deduction.
+    // Teaware moves whole pieces (quantity_units), tea moves grams.
+    const { pieces, column, unit, onHand: available } = stockUnitOf(product);
     if (qty > available) {
+      await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
       return json({ error: 'insufficient_stock', product_id, requested: qty, available }, 409);
     }
-
-    // Atomic, guarded deduction. RETURNING gives us the true balance_after; an
-    // empty result means a concurrent fulfillment drained stock since the
-    // pre-check — abort with 409 before committing the rest of the batch.
-    const deducted = await env.DB.prepare(
-      'UPDATE products SET stock_grams = stock_grams - ? WHERE id = ? AND account_id = ? AND stock_grams >= ? RETURNING stock_grams'
-    ).bind(qty, product_id, accountId, qty).first() as { stock_grams?: number } | null;
-    if (!deducted) {
-      const fresh = await env.DB.prepare('SELECT stock_grams FROM products WHERE id = ? AND account_id = ?')
-        .bind(product_id, accountId).first();
-      return json({
-        error: 'insufficient_stock', product_id, requested: qty,
-        available: fresh ? Number(fresh.stock_grams) || 0 : 0,
-      }, 409);
-    }
-    const newBalance = Number(deducted.stock_grams) || 0;
-
-    // Listing mirror — clamp to 0 (mirror the wholesale path's MAX(0, COALESCE(...))).
+    // In the batch with everything else, so the link and the stock it takes
+    // both land or neither does. Stock drained since the read above goes
+    // negative and the trigger refuses the whole batch.
     stmts.push(env.DB.prepare(
-      `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE id = ?`
-    ).bind(qty, `list_${product_id}`));
+      `UPDATE products SET ${column} = COALESCE(${column}, 0) - ? WHERE id = ? AND account_id = ?`
+    ).bind(qty, product_id, accountId));
+    const newBalance = available - qty;
 
-    stmts.push(buildStockLedgerEntry(
-      env, product_id, -qty, newBalance, 'FULFILLMENT',
-      userEmail, invoice_id, invoice.invoice_number as string, 'retroactive link', accountId
-    ));
+    // Listings mirror grams only; clamped so a mirror that drifted low cannot refuse the sale.
+    if (!pieces) stmts.push(env.DB.prepare(
+      `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE ${LISTING_OF_PRODUCT}`
+    ).bind(qty, product_id));
+
+    stmts.push(env.DB.prepare(
+      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+       SELECT ?, p.id, ?, p.${column}, ?, 'FULFILLMENT', ?, ?, ?, 'retroactive link', p.account_id FROM products p WHERE p.id = ? AND p.account_id = ?`
+    ).bind(crypto.randomUUID(), -qty, unit, invoice_id, invoice.invoice_number as string, userEmail, product_id, accountId));
 
     if (newBalance <= 0 && product.status !== 'Sold Out') {
       stmts.push(env.DB.prepare(
@@ -8672,16 +8691,8 @@ const handleLinkLineItem: Handler = async (request, env) => {
     await env.DB.batch(stmts);
   } catch (err: any) {
     console.error('handleLinkLineItem batch failed:', err);
-    // If we already committed a guarded deduction above, compensate it so the
-    // failed link can't leave stock reduced (and a retry double-deduct).
-    if (invoice.inventory_deducted) {
-      const qty = Number(lineItem.quantity) || 0;
-      try {
-        await env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
-          .bind(qty, product_id, accountId).run();
-      } catch (e) { console.error('handleLinkLineItem rollback failed:', e); }
-    }
     await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
+    if (isNegativeStockError(err)) return json({ error: 'insufficient_stock', product_id }, 409);
     return json({ error: 'Failed to link line item — no changes were committed' }, 500);
   }
   return json({ success: true, inventory_deducted: !!invoice.inventory_deducted });
@@ -8800,13 +8811,12 @@ async function listContactRelationshipsForCustomers(
   const ids = [...new Set(customerIds.filter(Boolean))];
   if (ids.length === 0) return map;
   try {
-    const placeholders = ids.map(() => '?').join(',');
     const rows = await env.DB.prepare(
       `SELECT customer_id, kind
          FROM contact_relationships
-        WHERE account_id = ? AND customer_id IN (${placeholders})
+        WHERE account_id = ? AND customer_id IN ${ID_LIST}
         ORDER BY created_at ASC`
-    ).bind(accountId, ...ids).all();
+    ).bind(accountId, idList(ids)).all();
     for (const row of (rows.results ?? []) as any[]) {
       if (!isContactRelationshipKind(row.kind)) continue;
       const list = map.get(row.customer_id) ?? [];
@@ -9588,13 +9598,12 @@ async function contributorGalleryImages(env: Env, contributorId: string) {
 async function contributorGalleryImagesByIds(env: Env, contributorIds: string[]) {
   const map = new Map<string, ReturnType<typeof projectPublicGalleryImage>[]>();
   if (!contributorIds.length) return map;
-  const placeholders = contributorIds.map(() => '?').join(', ');
   const rows = await env.DB.prepare(
     `SELECT id, contributor_id, image_url, caption, focus, position
        FROM contributor_gallery_images
-      WHERE contributor_id IN (${placeholders})
+      WHERE contributor_id IN ${ID_LIST}
       ORDER BY contributor_id, position ASC`
-  ).bind(...contributorIds).all();
+  ).bind(idList(contributorIds)).all();
   for (const row of (rows.results as GalleryImageRow[] ?? [])) {
     const list = map.get(row.contributor_id) ?? [];
     list.push(projectPublicGalleryImage(row));
@@ -12813,7 +12822,7 @@ const handleGetActivityLogs: Handler = async (request, env) => {
   const binds: any[] = [accountId];
 
   if (action) { conditions.push('action = ?'); binds.push(action); }
-  if (search) { conditions.push('details LIKE ?'); binds.push(`%${search}%`); }
+  if (search) { conditions.push(holdsText('details')); binds.push(search); }
   if (entityId) { conditions.push('entity_id = ?'); binds.push(entityId); }
 
   const where = `WHERE ${conditions.join(' AND ')}`;
@@ -14331,7 +14340,7 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm', '?1')}
-     WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR etm.reveal_date <= datetime('now'))
+     WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR datetime(etm.reveal_date) <= datetime('now'))
      ORDER BY etm.brew_order ASC`
   ).bind(attendee.account_id, attendee.event_id, Number(attendee.account_public) === 1 ? 1 : 0).all();
 
@@ -14858,11 +14867,10 @@ const handleSubmitTastingNotes: Handler = async (request, env, params) => {
     normalizedNotes.flatMap(note => note.teaMenuId === null ? [] : [note.teaMenuId])
   )];
   if (teaMenuIds.length > 0) {
-    const placeholders = teaMenuIds.map(() => '?').join(', ');
     const ownedMenu = await env.DB.prepare(
       `SELECT id FROM event_tea_menu
-       WHERE event_id = ? AND account_id = ? AND id IN (${placeholders})`
-    ).bind(attendee.event_id, attendee.account_id, ...teaMenuIds).all<{ id: string }>();
+       WHERE event_id = ? AND account_id = ? AND id IN ${ID_LIST}`
+    ).bind(attendee.event_id, attendee.account_id, idList(teaMenuIds)).all<{ id: string }>();
     const ownedIds = new Set(ownedMenu.results.map(row => row.id));
     if (teaMenuIds.some(id => !ownedIds.has(id))) {
       return json({ error: 'Invalid tea menu item' }, 400);
@@ -15383,30 +15391,28 @@ const handleGetAttendees: Handler = async (request, env, params) => {
   const journeyByEmail: Record<string, { sessions_attended: number; last_attended: string | null }> = {};
 
   if (phones.length > 0) {
-    const placeholders = phones.map(() => '?').join(',');
     const phoneRows = await env.DB.prepare(
       `SELECT ea2.phone_number, COUNT(*) as sessions_attended, MAX(e.event_date) as last_attended
        FROM event_attendees ea2
        JOIN events e ON e.id = ea2.event_id
-       WHERE ea2.phone_number IN (${placeholders}) AND ea2.status = 'confirmed' AND ea2.attended = 1
+       WHERE ea2.phone_number IN ${ID_LIST} AND ea2.status = 'confirmed' AND ea2.attended = 1
          AND e.account_id = ? AND ea2.account_id = e.account_id
        GROUP BY ea2.phone_number`
-    ).bind(...phones, accountId).all();
+    ).bind(idList(phones), accountId).all();
     for (const row of phoneRows.results as Record<string, any>[]) {
       journeyByPhone[row.phone_number] = { sessions_attended: row.sessions_attended || 0, last_attended: row.last_attended || null };
     }
   }
 
   if (emails.length > 0) {
-    const placeholders = emails.map(() => '?').join(',');
     const emailRows = await env.DB.prepare(
       `SELECT ea2.email, COUNT(*) as sessions_attended, MAX(e.event_date) as last_attended
        FROM event_attendees ea2
        JOIN events e ON e.id = ea2.event_id
-       WHERE ea2.email IN (${placeholders}) AND ea2.status = 'confirmed' AND ea2.attended = 1
+       WHERE ea2.email IN ${ID_LIST} AND ea2.status = 'confirmed' AND ea2.attended = 1
          AND e.account_id = ? AND ea2.account_id = e.account_id
        GROUP BY ea2.email`
-    ).bind(...emails, accountId).all();
+    ).bind(idList(emails), accountId).all();
     for (const row of emailRows.results as Record<string, any>[]) {
       journeyByEmail[row.email] = { sessions_attended: row.sessions_attended || 0, last_attended: row.last_attended || null };
     }
@@ -15475,30 +15481,28 @@ const handleGetPendingAttendees: Handler = async (request, env) => {
 
   // Step 3: batch journey queries (same pattern as handleGetAttendees)
   if (phones.length > 0) {
-    const placeholders = phones.map(() => '?').join(',');
     const phoneRows = await env.DB.prepare(
       `SELECT ea2.phone_number, COUNT(*) as sessions_attended, MAX(e.event_date) as last_attended
        FROM event_attendees ea2
        JOIN events e ON e.id = ea2.event_id
-       WHERE ea2.phone_number IN (${placeholders}) AND ea2.status = 'confirmed' AND ea2.attended = 1
+       WHERE ea2.phone_number IN ${ID_LIST} AND ea2.status = 'confirmed' AND ea2.attended = 1
          AND e.account_id = ? AND ea2.account_id = e.account_id
        GROUP BY ea2.phone_number`
-    ).bind(...phones, accountId).all();
+    ).bind(idList(phones), accountId).all();
     for (const row of phoneRows.results as Record<string, any>[]) {
       journeyByPhone[row.phone_number] = { sessions_attended: row.sessions_attended || 0, last_attended: row.last_attended || null };
     }
   }
 
   if (emails.length > 0) {
-    const placeholders = emails.map(() => '?').join(',');
     const emailRows = await env.DB.prepare(
       `SELECT ea2.email, COUNT(*) as sessions_attended, MAX(e.event_date) as last_attended
        FROM event_attendees ea2
        JOIN events e ON e.id = ea2.event_id
-       WHERE ea2.email IN (${placeholders}) AND ea2.status = 'confirmed' AND ea2.attended = 1
+       WHERE ea2.email IN ${ID_LIST} AND ea2.status = 'confirmed' AND ea2.attended = 1
          AND e.account_id = ? AND ea2.account_id = e.account_id
        GROUP BY ea2.email`
-    ).bind(...emails, accountId).all();
+    ).bind(idList(emails), accountId).all();
     for (const row of emailRows.results as Record<string, any>[]) {
       journeyByEmail[row.email] = { sessions_attended: row.sessions_attended || 0, last_attended: row.last_attended || null };
     }
@@ -15509,16 +15513,15 @@ const handleGetPendingAttendees: Handler = async (request, env) => {
   const favoriteTypesMap: Record<string, string[]> = {};
 
   if (customerIds.length > 0) {
-    const placeholders = customerIds.map(() => '?').join(',');
     const typeRows = await env.DB.prepare(
       `SELECT i.customer_id, p.type, COUNT(*) as cnt
        FROM invoice_line_items ili
        JOIN invoices i ON i.id = ili.invoice_id
        JOIN products p ON p.id = ili.product_id
-       WHERE i.customer_id IN (${placeholders}) AND p.type IS NOT NULL AND i.account_id = ?
+       WHERE i.customer_id IN ${ID_LIST} AND p.type IS NOT NULL AND i.account_id = ?
        GROUP BY i.customer_id, p.type
        ORDER BY cnt DESC`
-    ).bind(...customerIds, accountId).all();
+    ).bind(idList(customerIds), accountId).all();
     for (const row of typeRows.results as Record<string, any>[]) {
       if (!favoriteTypesMap[row.customer_id]) {
         favoriteTypesMap[row.customer_id] = [];
@@ -16269,10 +16272,9 @@ const handleUpsertTeaMenu: Handler = async (request, env, params) => {
     .map(item => item.product_id)
     .filter((productId): productId is string => typeof productId === 'string' && productId.length > 0))];
   if (productIds.length > 0) {
-    const placeholders = productIds.map(() => '?').join(',');
     const products = await env.DB.prepare(
-      `SELECT id FROM products WHERE account_id = ? AND id IN (${placeholders})`
-    ).bind(accountId, ...productIds).all();
+      `SELECT id FROM products WHERE account_id = ? AND id IN ${ID_LIST}`
+    ).bind(accountId, idList(productIds)).all();
     if ((products.results || []).length !== productIds.length) {
       return json({ error: 'All tea menu products must belong to the event account' }, 400);
     }
@@ -16816,8 +16818,8 @@ async function pausedInwardProductIds(env: Env, accountId: string, productIds: s
   if (productIds.length === 0) return new Set();
   const { results } = await env.DB.prepare(
     `SELECT p.id FROM products p WHERE p.account_id = ? AND ${INWARD_ORDERS_PAUSED_SQL}
-       AND p.id IN (${productIds.map(() => '?').join(',')})`
-  ).bind(accountId, ...productIds).all<{ id: string }>();
+       AND p.id IN ${ID_LIST}`
+  ).bind(accountId, idList(productIds)).all<{ id: string }>();
   return new Set(results.map(row => row.id));
 }
 
@@ -16827,13 +16829,13 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
   // and carries the price the link quoted (collectionCart.ts).
   const fromLinks = await collectionCartTeas(env.DB, accountId, items);
   const linkIds = [...fromLinks.keys()];
-  const linkClause = linkIds.length ? ` OR (p.status = 'Active' AND p.id IN (${linkIds.map(() => '?').join(',')}))` : '';
+  const linkClause = linkIds.length ? ` OR (p.status = 'Active' AND p.id IN ${ID_LIST})` : '';
   const [productRows, rateRows] = await Promise.all([
     productIds.length ? env.DB.prepare(
       `SELECT p.*, COALESCE(tp.form, p.form) AS form
          FROM products p LEFT JOIN tea_profiles tp ON tp.id='prof_' || p.id
-        WHERE p.account_id=? AND ((${PUBLIC_REQUEST_PRODUCT})${linkClause}) AND p.id IN (${productIds.map(() => '?').join(',')})`
-    ).bind(accountId, ...linkIds, ...productIds).all() : Promise.resolve({ results: [] }),
+        WHERE p.account_id=? AND ((${PUBLIC_REQUEST_PRODUCT})${linkClause}) AND p.id IN ${ID_LIST}`
+    ).bind(accountId, ...(linkIds.length ? [idList(linkIds)] : []), idList(productIds)).all() : Promise.resolve({ results: [] }),
     env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all(),
   ]);
   // A basket is kept in the browser, so it can hold a tea the shop has since
@@ -17160,10 +17162,10 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
           WHERE a.id=? AND m.role='owner' AND m.status='active'`).bind(accountId).first<{ owner_user_id: string }>();
         const productIds = [...new Set(lines.map(line => line.product_id))];
         const knownStock = await env.DB.prepare(`SELECT COUNT(*) AS total FROM products
-          WHERE account_id=? AND id IN (${productIds.map(() => '?').join(',')})
+          WHERE account_id=? AND id IN ${ID_LIST}
             AND stock_known_at IS NOT NULL
             AND CASE WHEN type='Teaware' THEN quantity_units ELSE stock_grams END > 0`
-        ).bind(accountId, ...productIds).first<{ total: number }>();
+        ).bind(accountId, idList(productIds)).first<{ total: number }>();
         if (owner && knownStock?.total === productIds.length) {
           const authorized = await authorizeInvoiceLines(env, {
             accountId, actorUserId: owner.owner_user_id, actorRole: 'owner', lines,
@@ -17238,7 +17240,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
           ...(whatsappRecipient && !checkout ? [buildCustomerOrderNotificationInsert(env.DB, {
             accountId, invoiceId, orderRef: normalized.value.refNumber, customerName: name,
             customerContact: contact, deliveryLocation: location || null,
-            orderSummary: `${lines.map(line => `${line.custom_name}, ${line.quantity} g`).join('; ')} · tea subtotal USD ${serverSubtotalUsd.toFixed(2)} (shipping pending)`,
+            orderSummary: `${lines.map(line => line.quantity_unit === 'unit' ? line.custom_name : `${line.custom_name}, ${line.quantity} g`).join('; ')} · tea subtotal USD ${serverSubtotalUsd.toFixed(2)} (shipping pending)`,
             invoiceUrl: `${appOrigin(env)}/order/${encodeURIComponent(normalized.value.trackingToken)}`,
             recipientNumber: whatsappRecipient, consentAt: new Date().toISOString(),
           })] : []),
@@ -17297,10 +17299,9 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     // into a named line at no price, exactly as it does for a retired tea.
     const productIds = catalogProductIds(normalized.value.items);
     if (productIds.length > 0) {
-      const placeholders = productIds.map(() => '?').join(', ');
       const availableProducts = await env.DB.prepare(
-        `SELECT p.id FROM products p WHERE p.account_id = ? AND ${PUBLIC_REQUEST_PRODUCT} AND p.id IN (${placeholders})`
-      ).bind(accountId, ...productIds).all();
+        `SELECT p.id FROM products p WHERE p.account_id = ? AND ${PUBLIC_REQUEST_PRODUCT} AND p.id IN ${ID_LIST}`
+      ).bind(accountId, idList(productIds)).all();
       if (availableProducts.results.length !== productIds.length) {
         return json({ error: 'Store or items not found' }, 404);
       }
@@ -17622,62 +17623,9 @@ const handleConvertInquiry: Handler = async (request, env, params) => {
     return json({ error: 'This request is already an order', invoice_id: inquiry.converted_invoice_id as string }, 409);
   }
 
-  let items: Array<Record<string, any>> = [];
-  try {
-    const parsed = JSON.parse(String(inquiry.items || '[]'));
-    if (Array.isArray(parsed)) items = parsed.filter(item => item && typeof item === 'object');
-  } catch {
-    items = [];
-  }
-  if (items.length === 0) return json({ error: 'This request has no items to price' }, 400);
-
-  // Use the same catalogue data and pack arithmetic as the storefront. A client
-  // amount is an estimate, never authority to set an invoice's price.
-  const productIds = catalogProductIds(items);
-  const [productRows, rateRows] = await Promise.all([
-    productIds.length ? env.DB.prepare(
-      `SELECT p.*, COALESCE(tp.form, p.form) AS form
-         FROM products p LEFT JOIN tea_profiles tp ON tp.id = 'prof_' || p.id
-        WHERE p.account_id = ? AND p.id IN (${productIds.map(() => '?').join(', ')})`
-    ).bind(accountId, ...productIds).all() : Promise.resolve({ results: [] }),
-    env.DB.prepare('SELECT currency, rate_to_usd FROM exchange_rates').all(),
-  ]);
-  const rates = new Map<string, number>((rateRows.results as any[]).map(row => [row.currency, row.rate_to_usd]));
-  const freightDefaults = await accountFreightDefaults(env, accountId, rates);
-  const products = new Map<string, Record<string, any>>();
-  for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    const priced = addPricingFields(row, rates, freightDefaults);
-    const currency = String(row.cost_currency || '').trim();
-    const missingRate = currency && currency.toUpperCase() !== 'UNK' && !lookupRateToUsd(rates, currency);
-    // addPricingFields' browse fallback is zero; an invoice must not turn an
-    // unknown cost/rate into a pack charged only for handling.
-    if (row.fixed_retail_price_usd==null&&(row.cost_amount == null || missingRate)) priced.retail_price_per_gram_usd = null;
-    products.set(row.id as string, priced);
-  }
-
-  // A line added from a collection link keeps the link's price (collectionCart.ts).
-  const fromLinks = await collectionCartTeas(env.DB, accountId, items);
-  const linkRate = (item: Record<string, any>) => typeof item.collectionSlug === 'string' ? fromLinks.get(String(item.id || ''))?.pricePerGram ?? null : null;
-  let lineItems: Array<{ product_id: string | null; custom_name: string | null; quantity: number; price_at_sale: number;quantity_unit:'g'|'unit' }>;
-  try {
-    lineItems = items.map(item => {
-      const packing = inquiryPacking(item);
-      if (!packing) throw new Error('This request contains an invalid pack quantity.');
-      const quantity = packing.packGrams * packing.packs;
-      const product = products.get(String(item.id || ''));
-      const name = String(product?.given_name || product?.product_name || item.name || 'Item');
-      const linked = product && (isStoredTeaType(String(product.type || ''))||product.type==='Teaware');
-      return {
-        product_id: linked ? String(product.id) : null,
-        custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
-        quantity,quantity_unit:product?.type==='Teaware'?'unit':'g',
-        price_at_sale: !product ? 0
-          : quoteInquiryLine(item, linkRate(item) != null ? atLinkRate(product, linkRate(item)!) : product) / quantity,
-      };
-    });
-  } catch (error) {
-    return json({ error: error instanceof Error ? error.message : 'Could not price this request.' }, 400);
-  }
+  const order = await priceOrderRequest(env, accountId, inquiry.items);
+  if ('error' in order) return json({ error: order.error }, 400);
+  const { items, lines: lineItems } = order;
 
   const customerName = String(inquiry.name || 'Customer');
   const contact = String(inquiry.email || '').trim();
@@ -19744,10 +19692,9 @@ const handleGetTeawareCollection: Handler = async (request, env) => {
   const items = result.results as any[];
   if (items.length > 0) {
     const ids = items.map(i => i.id as string);
-    const placeholders = ids.map(() => '?').join(',');
     const photos = await env.DB.prepare(
-      `SELECT * FROM teaware_photos WHERE teaware_id IN (${placeholders}) ORDER BY sort_order, created_at`
-    ).bind(...ids).all();
+      `SELECT * FROM teaware_photos WHERE teaware_id IN ${ID_LIST} ORDER BY sort_order, created_at`
+    ).bind(idList(ids)).all();
 
     const photoMap = new Map<string, any[]>();
     for (const p of photos.results as any[]) {
@@ -20678,7 +20625,7 @@ async function prepareStockMovement(
         ? [after, knownAt, knownAt, movementGuard, productId, ctx.accountId, current]
         : [after, knownAt, movementGuard, productId, ctx.accountId, current]), ...invoiceBinds);
   const statements: D1PreparedStatement[] = [stockUpdate];
-  if (input.unit === 'g') statements.push(env.DB.prepare(`UPDATE product_listings SET stock_grams = ?, stock_known_at = ?, status=CASE WHEN status IN ('Sold Out','archived') AND ${after}>0 THEN 'active' ELSE status END,sold_out_at=CASE WHEN ${after}>0 THEN NULL ELSE sold_out_at END, updated_at = datetime('now') WHERE legacy_product_id = ? AND account_id = ? AND EXISTS (SELECT 1 FROM products WHERE id = legacy_product_id AND account_id = product_listings.account_id AND stock_movement_guard = ?)`).bind(after, knownAt, productId, ctx.accountId, movementGuard));
+  if (input.unit === 'g') statements.push(env.DB.prepare(`UPDATE product_listings SET stock_grams = ?, stock_known_at = ?, status=CASE WHEN ${after}>0 AND (status='Sold Out' OR (status='archived' AND EXISTS (SELECT 1 FROM products p WHERE p.id=product_listings.legacy_product_id AND p.account_id=product_listings.account_id AND p.status='Active'))) THEN 'active' ELSE status END,sold_out_at=CASE WHEN ${after}>0 THEN NULL ELSE sold_out_at END, updated_at = datetime('now') WHERE legacy_product_id = ? AND account_id = ? AND EXISTS (SELECT 1 FROM products WHERE id = legacy_product_id AND account_id = product_listings.account_id AND stock_movement_guard = ?)`).bind(after, knownAt, productId, ctx.accountId, movementGuard));
   statements.push(buildStockMovementLedgerInsert(env, {
     id, productId, delta, balanceAfter: after, unit: input.unit, movementType: input.movement_type,
     idempotencyKey: input.idempotency_key, sourceInvoiceId: input.source_invoice_id,
@@ -22574,7 +22521,6 @@ const handleGetJourney: Handler = async (request, env, params) => {
   if (eventIds.length > 0) {
     // Fetch tasting notes for this attendee across all events
     const attendeeIds = (sessions.results as Record<string, any>[]).map(s => s.attendee_id);
-    const placeholders = attendeeIds.map(() => '?').join(', ');
 
     const notes = await env.DB.prepare(
       `SELECT etn.impression, etn.is_favorite, etn.tea_menu_id,
@@ -22585,9 +22531,9 @@ const handleGetJourney: Handler = async (request, env, params) => {
        LEFT JOIN products p ON p.id = etm.product_id AND p.account_id = etn.account_id
        JOIN event_attendees ea ON ea.id = etn.attendee_id AND ea.account_id = etn.account_id
        JOIN events e ON e.id = ea.event_id AND e.account_id = ea.account_id
-       WHERE etn.attendee_id IN (${placeholders})
+       WHERE etn.attendee_id IN ${ID_LIST}
          AND etn.account_id = ? AND ea.account_id = ? AND e.account_id = ?`
-    ).bind(...attendeeIds, tokenRow.account_id, tokenRow.account_id, tokenRow.account_id).all();
+    ).bind(idList(attendeeIds), tokenRow.account_id, tokenRow.account_id, tokenRow.account_id).all();
 
     totalTeas = notes.results.length;
 
@@ -24396,15 +24342,14 @@ async function storePayabilityGap(env: Env, accountId: string): Promise<StorePay
   const published = rows.filter(row => Number(row.is_published) === 1).map(row => String(row.id));
   if (published.length === 0) return 'profile_not_published';
 
-  const placeholders = published.map(() => '?').join(', ');
   const method = await env.DB.prepare(
     `SELECT 1
        FROM payment_methods
       WHERE is_published = 1
         AND (account_id = ? OR account_id IS NULL)
-        AND contributor_id IN (${placeholders})
+        AND contributor_id IN ${ID_LIST}
       LIMIT 1`
-  ).bind(accountId, ...published).first();
+  ).bind(accountId, idList(published)).first();
 
   return method ? null : 'no_payment_method';
 }
@@ -24664,12 +24609,7 @@ const handleInviteAccountMember: Handler = async (request, env, params) => {
   // Generate an invite/reset link for new users so they can set their password.
   let inviteLink: string | null = null;
   if (membershipStatus === 'invited') {
-    const inviteToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-    const resetId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-    await env.DB.prepare(
-      "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+14 days'))"
-    ).bind(resetId, user.id, inviteToken).run();
-    inviteLink = `/invite/${inviteToken}`;
+    inviteLink = `/invite/${await createPasswordLink(env, user.id as string, INVITE_LINK_HOURS, false)}`;
   }
 
   return json({ success: true, user_id: user.id, created_user: createdUser, invite_link: inviteLink }, 201);
@@ -25528,7 +25468,7 @@ function inviteEmailHtml(inviteUrl: string, accountName: string): string {
   return `
     <div style="font-family:serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#2a2a2a">
       <h2 style="font-size:20px;margin-bottom:8px">You've been invited to Teajia</h2>
-      <p style="color:#666;margin-bottom:24px">You've been added as an owner of <strong>${accountName}</strong>.</p>
+      <p style="color:#666;margin-bottom:24px">You've been added as an owner of <strong>${emailEscape(accountName)}</strong>.</p>
       <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#b8924e;color:#fff;text-decoration:none;border-radius:6px;font-size:14px">
         Set up your account
       </a>
@@ -25889,19 +25829,13 @@ const handlePlatformResendInvite: Handler = async (request, env, params) => {
   // Invalidate old tokens
   await env.DB.prepare('DELETE FROM password_reset_tokens WHERE user_id = ?').bind(params.id).run();
 
-  const inviteToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-  const resetId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-  await env.DB.prepare(
-    "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+14 days'))"
-  ).bind(resetId, params.id, inviteToken).run();
-
-  const inviteLink = `/invite/${inviteToken}`;
+  const inviteLink = `/invite/${await createPasswordLink(env, params.id, INVITE_LINK_HOURS, true)}`;
 
   // Try to send email if configured
   let emailSent = false;
   const body = await request.json().catch(() => ({})) as { account_name?: string };
   if (env.SENDER_EMAIL && user.email) {
-    const inviteUrl = `https://teajia.app${inviteLink}`;
+    const inviteUrl = `${appOrigin(env)}${inviteLink}`;
     emailSent = await sendEmail(
       env,
       user.email as string,
@@ -26149,19 +26083,14 @@ const handlePlatformCreateAccount: Handler = async (request, env) => {
     ).bind(accountId, user.id, claims.sub, membershipStatus).run();
 
     if (membershipStatus === 'invited') {
-      const inviteToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-      const resetId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-      await env.DB.prepare(
-        "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+14 days'))"
-      ).bind(resetId, user.id, inviteToken).run();
-      inviteLink = `/invite/${inviteToken}`;
+      inviteLink = `/invite/${await createPasswordLink(env, user.id as string, INVITE_LINK_HOURS, true)}`;
     }
   }
 
   // Try to send invite email if owner was newly created
   let emailSent = false;
   if (inviteLink && body.owner_email && env.SENDER_EMAIL) {
-    const inviteUrl = `https://teajia.app${inviteLink}`;
+    const inviteUrl = `${appOrigin(env)}${inviteLink}`;
     emailSent = await sendEmail(env, body.owner_email, `You've been invited to manage ${name} on Teajia`, inviteEmailHtml(inviteUrl, name));
   }
 
@@ -26313,12 +26242,7 @@ const handlePlatformDecideApplication: Handler = async (request, env, params) =>
   // Generate claim link
   let claimLink: string | null = null;
   if (membershipStatus === 'invited') {
-    const inviteToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-    const resetId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-    await env.DB.prepare(
-      "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+14 days'))"
-    ).bind(resetId, user.id, inviteToken).run();
-    claimLink = `/invite/${inviteToken}`;
+    claimLink = `/invite/${await createPasswordLink(env, user.id as string, INVITE_LINK_HOURS, true)}`;
   }
 
   // Mark application approved
@@ -26397,12 +26321,7 @@ const handlePlatformInviteTeaMaster: Handler = async (request, env) => {
   // Generate claim link
   let claimLink: string | null = null;
   if (membershipStatus === 'invited') {
-    const inviteToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-    const resetId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
-    await env.DB.prepare(
-      "INSERT INTO password_reset_tokens (id, user_id, token, expires_at) VALUES (?, ?, ?, datetime('now', '+14 days'))"
-    ).bind(resetId, user.id, inviteToken).run();
-    claimLink = `/invite/${inviteToken}`;
+    claimLink = `/invite/${await createPasswordLink(env, user.id as string, INVITE_LINK_HOURS, true)}`;
   }
 
   // Try to send invite email if Resend is configured. If it fails or env vars
@@ -26410,8 +26329,7 @@ const handlePlatformInviteTeaMaster: Handler = async (request, env) => {
   // admin UI can prompt the operator to share the claim link manually.
   let emailSent = false;
   if (claimLink) {
-    const origin = new URL(request.url).origin;
-    const inviteUrl = `${origin}${claimLink}`;
+    const inviteUrl = `${appOrigin(env)}${claimLink}`;
     emailSent = await sendEmail(
       env,
       email,
@@ -26526,7 +26444,7 @@ const handleGetNetworkStores: Handler = async (_request, env) => {
         WHERE e.account_id = a.id AND e.status = 'active'
           AND ${PUBLIC_EVENT_STORE}
           AND e.lifecycle_status IN ('published', 'registration_closed')
-          AND e.event_date >= datetime('now')
+          AND datetime(e.event_date) >= datetime('now')
         ORDER BY e.event_date ASC
         LIMIT 1
      )
@@ -27436,7 +27354,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
-  const refunds=rows.length?await env.DB.prepare(`SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE invoice_id IN (${rows.map(()=>'?').join(',')}) GROUP BY invoice_id`).bind(...rows.map(row=>row.id)).all():{results:[]};
+  const refunds=rows.length?await env.DB.prepare(`SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE invoice_id IN ${ID_LIST} GROUP BY invoice_id`).bind(idList(rows.map(row=>row.id))).all():{results:[]};
   const refundMap=new Map((refunds.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
   const orders = rows.map(r => ({
     id: r.id as string,account_id:r.account_id,
@@ -27692,7 +27610,7 @@ const handleDecideHostCreditSpend: Handler = async (request, env, params) => {
     // Credit that settles the order takes its stock, as a confirmed payment does.
     const { settled, ...answer } = decision;
     const stock = settled.payment_status === 'paid'
-      ? await applyConfirmedPaymentStock(env, settled.invoice_id, ctx)
+      ? await takeStockForConfirmedPayment(env, settled.invoice_id, ctx)
       : { state: 'not_due' as const };
     return json({ ...answer, stock });
   }
@@ -27822,9 +27740,9 @@ const handleMemberSearch: Handler = async (request, env) => {
     `SELECT u.id, u.name, u.username, u.email, am.role
      FROM users u
      JOIN account_members am ON am.user_id = u.id AND am.account_id = ?
-     WHERE u.id != ? AND (u.name LIKE ? OR u.username LIKE ? OR u.email LIKE ?)
+     WHERE u.id != ? AND (${holdsText('u.name')} OR ${holdsText('u.username')} OR ${holdsText('u.email')})
      LIMIT 20`
-  ).bind(accountId, userId, `%${q}%`, `%${q}%`, `%${q}%`).all();
+  ).bind(accountId, userId, q, q, q).all();
 
   return json({ members: result.results });
 };
@@ -27960,7 +27878,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
 
   if (sessions.results.length > 0) {
     const attendeeIds = (sessions.results as Record<string, any>[]).map(s => s.attendee_id);
-    const placeholders = attendeeIds.map(() => '?').join(', ');
 
     const notes = await env.DB.prepare(
       `SELECT etn.impression, etn.is_favorite, etn.tea_menu_id,
@@ -27975,8 +27892,8 @@ const handleGetMyJourney: Handler = async (request, env) => {
        LEFT JOIN products p ON p.id = etm.product_id
        JOIN event_attendees ea ON ea.id = etn.attendee_id
        JOIN events e ON e.id = ea.event_id
-       WHERE etn.attendee_id IN (${placeholders})`
-    ).bind(...attendeeIds).all();
+       WHERE etn.attendee_id IN ${ID_LIST}`
+    ).bind(idList(attendeeIds)).all();
 
     totalTeas = notes.results.length;
     for (const n of notes.results as Record<string, any>[]) {
@@ -29920,7 +29837,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
         AND e.status = 'active'
         AND e.lifecycle_status = 'published'
         AND e.public_visibility = 'public'
-        AND e.event_date >= datetime('now')
+        AND datetime(e.event_date) >= datetime('now')
         AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY e.event_date ASC
       LIMIT 1`
@@ -30954,7 +30871,7 @@ const handleMintInvoicePayLink: Handler = async (request, env, params) => {
 // GET /api/analytics/revenue — weekly revenue from fulfilled invoices (last 26 weeks)
 // Also returns the 10 oldest active products (by last sale date) as inventory age alerts.
 const handleGetRevenueAnalytics: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -30996,9 +30913,13 @@ const handleGetRevenueAnalytics: Handler = async (request, env) => {
 // GET /api/customers/rfm — Recency / Frequency / Monetary segmentation
 // Returns top 10 by lifetime spend, lapsed (>90 days), and new (<30 days).
 const handleGetCustomerRFM: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
+
+  // A contact the owner marked as personal is the owner's alone, as on the contacts list.
+  const contactsShown = ctx.role === 'owner' ? '1' : `NOT EXISTS (SELECT 1 FROM contact_relationships cr
+    WHERE cr.account_id = c.account_id AND cr.customer_id = c.id AND cr.kind = 'personal_connection')`;
 
   const [top10Rows, lapsedRows, newRows] = await Promise.all([
     env.DB.prepare(
@@ -31009,7 +30930,7 @@ const handleGetCustomerRFM: Handler = async (request, env) => {
        FROM customers c
        JOIN invoices i ON i.customer_id = c.id AND i.status = 'Filled'
        JOIN invoice_line_items ili ON ili.invoice_id = i.id
-       WHERE c.account_id = ?
+       WHERE c.account_id = ? AND ${contactsShown}
        GROUP BY c.id
        ORDER BY lifetime_usd DESC
        LIMIT 10`
@@ -31021,7 +30942,7 @@ const handleGetCustomerRFM: Handler = async (request, env) => {
        FROM customers c
        JOIN invoices i ON i.customer_id = c.id AND i.status = 'Filled'
        JOIN invoice_line_items ili ON ili.invoice_id = i.id
-       WHERE c.account_id = ?
+       WHERE c.account_id = ? AND ${contactsShown}
        GROUP BY c.id
        HAVING last_order_at < datetime('now', '-90 days')
        ORDER BY last_order_at ASC
@@ -31034,7 +30955,7 @@ const handleGetCustomerRFM: Handler = async (request, env) => {
        FROM customers c
        JOIN invoices i ON i.customer_id = c.id AND i.status = 'Filled'
        JOIN invoice_line_items ili ON ili.invoice_id = i.id
-       WHERE c.account_id = ?
+       WHERE c.account_id = ? AND ${contactsShown}
        GROUP BY c.id
        HAVING first_order_at >= datetime('now', '-30 days')
        ORDER BY first_order_at DESC
@@ -31131,14 +31052,13 @@ const handleListCollections: Handler = async (request, env) => {
   const ids = (results as any[]).map(r => r.id);
   let thumbMap = new Map<string, string[]>();
   if (ids.length) {
-    const placeholders = ids.map(() => '?').join(',');
     const thumbRows = await env.DB.prepare(
       `SELECT ci.collection_id, p.image_url
          FROM collection_items ci
          JOIN products p ON p.id = ci.product_id
-        WHERE ci.collection_id IN (${placeholders})
+        WHERE ci.collection_id IN ${ID_LIST}
         ORDER BY ci.collection_id, ci.position`
-    ).bind(...ids).all();
+    ).bind(idList(ids)).all();
     for (const r of (thumbRows.results ?? []) as any[]) {
       const existing = thumbMap.get(r.collection_id) ?? [];
       if (existing.length < 3 && r.image_url) {
@@ -31245,7 +31165,7 @@ const handleCreateCollection: Handler = async (request, env) => {
     ctx.userId, curatorUserId, curatorDisplayName, now, now
   ).run();
 
-  const productIds: string[] = Array.isArray(body.initial_product_ids) ? body.initial_product_ids : [];
+  const productIds = await teasForCollection(env, ctx.accountId, body.initial_product_ids);
   if (productIds.length) {
     // Seed default amount + price per product so rows arrive pre-filled.
     // Matches handleAddCollectionItems.
@@ -31309,8 +31229,8 @@ async function seedDefaultsForProducts(
   const out = new Map<string, { qty: string; price: number | null }>();
   if (!productIds.length) return out;
   const rows = await env.DB.prepare(
-    `SELECT id, type, fixed_retail_price_usd FROM products WHERE id IN (${productIds.map(() => '?').join(',')})`
-  ).bind(...productIds).all();
+    `SELECT id, type, fixed_retail_price_usd FROM products WHERE id IN ${ID_LIST}`
+  ).bind(idList(productIds)).all();
   for (const r of (rows.results ?? []) as any[]) {
     const isTeaware = r.type === 'Teaware';
     const qty = isTeaware ? '1' : '50';
@@ -31321,6 +31241,17 @@ async function seedDefaultsForProducts(
     out.set(r.id, { qty, price });
   }
   return out;
+}
+
+/** The teas a shop may put in a collection: its own, and any a shop has on public sale. Another shop's private tea is not found. */
+async function teasForCollection(env: Env, accountId: string, productIds: unknown): Promise<string[]> {
+  const asked = Array.isArray(productIds) ? [...new Set(productIds.filter((id): id is string => typeof id === 'string'))] : [];
+  if (!asked.length) return [];
+  const { results } = await env.DB.prepare(
+    `SELECT p.id FROM products p WHERE p.id IN ${ID_LIST} AND (p.account_id = ? OR (${PUBLIC_REQUEST_PRODUCT}))`
+  ).bind(idList(asked), accountId).all<{ id: string }>();
+  const allowed = new Set(results.map(row => row.id));
+  return asked.filter(id => allowed.has(id));
 }
 
 const handleAddCollectionItems: Handler = async (request, env, params) => {
@@ -31343,7 +31274,7 @@ const handleAddCollectionItems: Handler = async (request, env, params) => {
     `SELECT product_id FROM collection_items WHERE collection_id = ?`
   ).bind(params.id).all();
   const have = new Set((existing.results as any[]).map(r => r.product_id));
-  const toInsert = productIds.filter(pid => !have.has(pid));
+  const toInsert = (await teasForCollection(env, ctx.accountId, productIds)).filter(pid => !have.has(pid));
 
   if (toInsert.length) {
     const seeds = await seedDefaultsForProducts(env, toInsert);
@@ -31880,7 +31811,6 @@ const handleGetShopCollections: Handler = async (_request, env) => {
 
   // Batch-fetch items for all returned collections.
   const collectionIds = (pubs as any[]).map((p: any) => p.collection_id);
-  const placeholders = collectionIds.map(() => '?').join(',');
 
   const { results: allItems } = await env.DB.prepare(
     `SELECT ci.collection_id,
@@ -31901,12 +31831,12 @@ const handleGetShopCollections: Handler = async (_request, env) => {
             p.quantity_units
        FROM collection_items ci
        JOIN products p ON p.id = ci.product_id
-      WHERE ci.collection_id IN (${placeholders})
+      WHERE ci.collection_id IN ${ID_LIST}
         AND p.status = 'Active'
         AND p.is_public = 1 AND p.shown_in_shop = 1
         AND NOT ${INWARD_ORDERS_PAUSED_SQL}
       ORDER BY ci.collection_id, ci.position ASC`
-  ).bind(...collectionIds).all();
+  ).bind(idList(collectionIds)).all();
 
   // Group items by collection.
   const itemsByCollection = new Map<string, any[]>();
@@ -32050,14 +31980,13 @@ const handleListInboundCollections: Handler = async (request, env) => {
   const ids = (results as any[]).map(r => r.collection_id);
   const thumbMap = new Map<string, string[]>();
   if (ids.length) {
-    const placeholders = ids.map(() => '?').join(',');
     const thumbRows = await env.DB.prepare(
       `SELECT ci.collection_id, p.image_url
          FROM collection_items ci
          JOIN products p ON p.id = ci.product_id
-        WHERE ci.collection_id IN (${placeholders})
+        WHERE ci.collection_id IN ${ID_LIST}
         ORDER BY ci.collection_id, ci.position`
-    ).bind(...ids).all();
+    ).bind(idList(ids)).all();
     for (const r of (thumbRows.results ?? []) as any[]) {
       const existing = thumbMap.get(r.collection_id) ?? [];
       if (existing.length < 3 && r.image_url) {
@@ -32158,8 +32087,8 @@ const handleImportInboundItems: Handler = async (request, env, params) => {
     `SELECT ci.product_id
        FROM collection_items ci
       WHERE ci.collection_id = ?
-        AND ci.product_id IN (${productIds.map(() => '?').join(',')})`
-  ).bind(pub.collection_id, ...productIds).all();
+        AND ci.product_id IN ${ID_LIST}`
+  ).bind(pub.collection_id, idList(productIds)).all();
   const valid = new Set((validRows.results as any[]).map(r => r.product_id));
   const toImport = productIds.filter(id => valid.has(id));
   if (toImport.length === 0) return json({ imported: [], skipped: productIds.length });
@@ -32169,8 +32098,8 @@ const handleImportInboundItems: Handler = async (request, env, params) => {
     `SELECT imported_from_product_id FROM products
       WHERE account_id = ?
         AND imported_via_publication_id = ?
-        AND imported_from_product_id IN (${toImport.map(() => '?').join(',')})`
-  ).bind(ctx.accountId, params.pubId, ...toImport).all();
+        AND imported_from_product_id IN ${ID_LIST}`
+  ).bind(ctx.accountId, params.pubId, idList(toImport)).all();
   const already = new Set((existingRows.results as any[]).map(r => r.imported_from_product_id));
   const fresh = toImport.filter(id => !already.has(id));
   if (fresh.length === 0) {
@@ -32178,15 +32107,15 @@ const handleImportInboundItems: Handler = async (request, env, params) => {
   }
 
   const sourceRows = await env.DB.prepare(
-    `SELECT * FROM products WHERE id IN (${fresh.map(() => '?').join(',')})`
-  ).bind(...fresh).all();
+    `SELECT * FROM products WHERE id IN ${ID_LIST}`
+  ).bind(idList(fresh)).all();
 
   const COPY_COLS = [
     'type', 'form', 'given_name', 'chinese_name', 'product_name', 'year',
     'origin_country', 'origin_region', 'description', 'tasting_notes', 'image_url',
     'additional_images', 'lore', 'show_wisdom', 'processing_notes', 'terroir', 'mood',
     'experience', 'tea_key', 'tasting', 'material', 'capacity_ml', 'teaware_category',
-    'quantity_units', 'is_featured', 'is_curated', 'can_reorder',
+    'is_featured', 'is_curated', 'can_reorder',
   ];
 
   const stmts: D1PreparedStatement[] = [];
@@ -32205,13 +32134,14 @@ const handleImportInboundItems: Handler = async (request, env, params) => {
        row carries none and follows Adrian's; left out, the table would have
        said the tea ships free and prices at 2.5x. */
     const cols = [
-      'id', 'account_id', 'status', 'is_public', 'stock_grams', 'fixed_retail_price_usd',
+      'id', 'account_id', 'status', 'is_public', 'stock_grams', 'quantity_units', 'fixed_retail_price_usd',
       'cost_amount', 'shipping_rate_per_kg', 'markup_multiplier',
       'imported_from_product_id', 'imported_via_publication_id',
       ...COPY_COLS,
     ];
     const vals = [
-      id, ctx.accountId, 'Draft', 0, 0, null,
+      // None of the other shop's stock comes with it, in grams or in pieces.
+      id, ctx.accountId, 'Draft', 0, 0, src.type === 'Teaware' ? 0 : null, null,
       null, null, null,
       src.id, params.pubId,
       // The other shop's score is its own: the copy carries the words.
@@ -32518,13 +32448,12 @@ const handleListMyCollections: Handler = async (request, env) => {
   // What each one holds, so the Save picker can tick the collections a tea is already in.
   const productMap = new Map<string, string[]>();
   if (ids.length) {
-    const placeholders = ids.map(() => '?').join(',');
     const thumbRows = await env.DB.prepare(
       `SELECT ci.collection_id, ci.product_id, p.image_url
          FROM collection_items ci JOIN products p ON p.id = ci.product_id
-        WHERE ci.collection_id IN (${placeholders})
+        WHERE ci.collection_id IN ${ID_LIST}
         ORDER BY ci.collection_id, ci.position`
-    ).bind(...ids).all();
+    ).bind(idList(ids)).all();
     for (const r of (thumbRows.results ?? []) as any[]) {
       const arr = thumbMap.get(r.collection_id) ?? [];
       if (arr.length < 3 && r.image_url) { arr.push(r.image_url); thumbMap.set(r.collection_id, arr); }
@@ -32637,10 +32566,9 @@ const handleMakeCollection: Handler = async (request, env) => {
   if ((recent?.n ?? 0) >= MADE_COLLECTIONS_PER_DAY) return json({ error: 'That is a lot of collections for one day. Try again tomorrow.' }, 429);
 
   // Only teas the shop sells to anyone can go in, all from one shop.
-  const placeholders = wanted.map(() => '?').join(',');
   const { results } = await env.DB.prepare(
-    `SELECT p.id, p.account_id FROM products p WHERE p.id IN (${placeholders}) AND ${PUBLIC_REQUEST_PRODUCT}`
-  ).bind(...wanted).all() as { results: Array<{ id: string; account_id: string }> };
+    `SELECT p.id, p.account_id FROM products p WHERE p.id IN ${ID_LIST} AND ${PUBLIC_REQUEST_PRODUCT}`
+  ).bind(idList(wanted)).all() as { results: Array<{ id: string; account_id: string }> };
   const found = new Map((results ?? []).map(row => [row.id, row.account_id]));
   const teas = wanted.filter(id => found.has(id));
   if (!teas.length) return json({ error: 'None of these teas are in the shop now' }, 400);
@@ -33049,15 +32977,12 @@ const handleNetworkCatalog: Handler = async (request, env) => {
   let overrideMap = new Map<string, number>(); // profile_id -> margin_pct_override
 
   if (profileIds.length > 0) {
-    // D1 does not support IN (?, ?, ...) with dynamic binding via batch, so we
-    // build the placeholders manually. Safe: values are profile IDs from our own DB.
-    const placeholders = profileIds.map(() => '?').join(', ');
     const overrideResult = await env.DB.prepare(
       `SELECT profile_id, margin_pct_override
        FROM account_wholesale_overrides
        WHERE buyer_account_id = ?
-         AND profile_id IN (${placeholders})`
-    ).bind(accountId, ...profileIds).all();
+         AND profile_id IN ${ID_LIST}`
+    ).bind(accountId, idList(profileIds)).all();
 
     for (const row of overrideResult.results as any[]) {
       overrideMap.set(row.profile_id as string, row.margin_pct_override as number);
@@ -33517,9 +33442,11 @@ const handleUpdateListing: Handler = async (request, env) => {
     if(product){const movement=await applyStockMovement(env,stockAccess,listing.legacy_product_id,decodeStockMovement({movement_type:'recount',balance:Number(body.stock_grams),unit:'g',expected_balance:Number(product.stock_grams||0),idempotency_key:request.headers.get('Idempotency-Key')||crypto.randomUUID(),note:'Network listing recount'}));if(movement.status>=400)return json(movement.value,movement.status);}
   }
   await env.DB.prepare(`UPDATE product_listings SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run();
-  if(listing?.legacy_product_id){const current=await env.DB.prepare('SELECT fixed_retail_price_usd,listing_photos,store_note,is_sample FROM product_listings WHERE id=?').bind(listingId).first() as any;
-    let photos:string[]=[];try{photos=JSON.parse(current.listing_photos||'[]');}catch{}
-    await env.DB.prepare(`UPDATE products SET fixed_retail_price_usd=?,image_url=?,additional_images=?,updated_at=datetime('now') WHERE id=? AND account_id=?`).bind(current.fixed_retail_price_usd,photos[0]??null,JSON.stringify(photos.slice(1)),listing.legacy_product_id,accountId).run();
+  // The product carries the price the shop charges. Only a price that was sent
+  // is copied to it: its photos are edited on the product, never from here.
+  if (listing?.legacy_product_id && (body.price_amount !== undefined || body.fixed_retail_price_usd !== undefined)) {
+    await env.DB.prepare(`UPDATE products SET fixed_retail_price_usd = (SELECT fixed_retail_price_usd FROM product_listings WHERE id = ?), updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
+      .bind(listingId, listing.legacy_product_id, accountId).run();
   }
 
   // Audit only when the change is meaningful (skip for store_note-only blurs;
@@ -34671,8 +34598,8 @@ async function prepareWholesaleInvoices(
   const profileIds = [...new Set((items.results as any[]).map(item => String(item.profile_id)))];
   if (profileIds.length > 0) {
     const named = await env.DB.prepare(
-      `SELECT id, name FROM tea_profiles WHERE id IN (${profileIds.map(() => '?').join(', ')})`
-    ).bind(...profileIds).all();
+      `SELECT id, name FROM tea_profiles WHERE id IN ${ID_LIST}`
+    ).bind(idList(profileIds)).all();
     for (const row of (named.results ?? []) as Array<Record<string, any>>) {
       profileNames.set(String(row.id), String(row.name || 'Tea'));
     }
@@ -36080,7 +36007,6 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/rpc/void-invoice', handleVoidInvoice],
   ['POST', '/api/rpc/split-invoice', handleSplitInvoice],
   ['POST', '/api/rpc/link-line-item', handleLinkLineItem],
-  ['POST', '/api/rpc/increment-stock', handleIncrementStock],
 
   // Working Feature Guide (admin-only internal build tracker)
   ['GET',  '/api/admin/feature-status', handleFeatureStatusList],
