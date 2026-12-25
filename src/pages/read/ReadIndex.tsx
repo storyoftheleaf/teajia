@@ -12,7 +12,7 @@
  * OWNER-ONLY: Templates Room section (dashed border, grid background, 4 draft
  * placeholder cards), gated by real login, never a demo toggle.
  */
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { LoadFailed } from '../../components/shared/LoadFailed';
 import { Link } from 'react-router-dom';
@@ -332,6 +332,13 @@ const ReadIndex: React.FC = () => {
     try { await loadReadPublishState(true); } finally { setRetrying(false); }
   };
   const ready = isAdmin || (settled && verified && !checking);
+  // Say so when the wait is long enough to read as an empty page.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (ready) return;
+    const timer = setTimeout(() => setSlow(true), 1500);
+    return () => { clearTimeout(timer); setSlow(false); };
+  }, [ready]);
   const room = useRef<HTMLDivElement>(null);
   const lastRoomHeight = useRef(0);
   useLayoutEffect(() => {
@@ -402,6 +409,9 @@ const ReadIndex: React.FC = () => {
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
             ))}
+            {!ready && !settled && !checking && slow && (
+              <p role="status" className="text-ui-14 text-tea-text-sec">Loading stories…</p>
+            )}
             {!isAdmin && !checking && settled && !verified && (
               retrying ? <p role="status" className="text-ui-14 text-tea-text-sec">Loading stories…</p>
                 : <LoadFailed sentence="The stories could not be loaded." onRetry={retryContents} />

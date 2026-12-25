@@ -24,7 +24,11 @@ export type ReadPublishSnapshot = {
   verified: boolean;
 };
 
-const READ_TIMEOUT_MS = 2500;
+// A slow line is not a withdrawn story. One 2.5 second try used to empty Read
+// of its article for anyone on a weak connection or a laptop just waking, so a
+// slow answer is waited for and a dropped one is asked for again.
+const READ_TIMEOUT_MS = 10_000;
+const RETRY_AFTER_MS = [400, 1200];
 
 let snapshot: ReadPublishSnapshot = { states: {}, settled: false, verified: false };
 let inFlight: Promise<void> | null = null;
@@ -59,6 +63,22 @@ function asStates(body: unknown): ReadPublishOverrides | null {
   return out;
 }
 
+/** Ask for the states, again after a short pause if the answer was lost, all inside one time limit. */
+async function readStates(signal: AbortSignal, stillWanted: () => boolean): Promise<ReadPublishOverrides> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const res = await fetch(editorialRequestUrl(`${API_URL}/api/public/read/publish-state`), { signal, cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      const states = asStates(await res.json());
+      if (!states) throw new Error('shape');
+      return states;
+    } catch (error) {
+      if (attempt >= RETRY_AFTER_MS.length || signal.aborted || !stillWanted()) throw error;
+      await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_MS[attempt]));
+    }
+  }
+}
+
 /** Read again on a curated route entry, sharing any request already in flight. */
 export function loadReadPublishState(refresh = false): Promise<void> {
   if (inFlight) return inFlight;
@@ -66,14 +86,8 @@ export function loadReadPublishState(refresh = false): Promise<void> {
   const startedAfter = latestWrite;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), READ_TIMEOUT_MS);
-  inFlight = fetch(editorialRequestUrl(`${API_URL}/api/public/read/publish-state`), {
-    signal: controller.signal,
-    cache: 'no-store',
-  })
-    .then(async (res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      const states = asStates(await res.json());
-      if (!states) throw new Error('shape');
+  inFlight = readStates(controller.signal, () => startedAfter === latestWrite)
+    .then((states) => {
       if (startedAfter === latestWrite) emit({ states, settled: true, verified: true });
     })
     .catch(() => {
