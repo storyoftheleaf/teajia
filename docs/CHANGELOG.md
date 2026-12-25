@@ -1,6 +1,7 @@
-## 2026-12-25: New hosts are walked through what Teajia does for them
+## 2026-12-25: The shop's teaware shelf is the tea shelf with pieces on it
 
-Adrian, on the first drawings: "You don't have to tell the hosts how to host", then "I prefer real pictures than rendered graphics", then yes to the page in his own photographs. `/account/host` opens on seven steps (set the day, send one link, the way in, the teas before or after, thank your guests, the same table again) for anyone signed out or with no table yet. Set your table opens the card, by sign-in when needed. A host with tables still opens on the card and finds the walk at the foot, its buttons leading to their own tables. Adrian can change any photograph where it stands. Checks: `src/components/host/HostWalk.test.tsx`, `tests/host-a-table-doors.spec.ts`.
+Adrian: teaware "should be matching almost perfectly" the tea section. The public teaware list is now drawn by the tea list itself (`TeaLedger` with `ware`): the row of kinds to jump between, List or Squares, search, sort by price, the same headings, row tint and Add box, "In your order", and a closing line back to the teas. The choice of List or Squares and the sort hold when a person changes shelf. `TeawareCartControl` is the tea row's own control stepping through pieces. The count line, the separate grid and the staff-only stock dot and pencil are gone, as the tea list has none. Prices are unchanged. A row's description no longer stops at a decimal ("holds 1.5 L"). Checks: `teawareShelf.test.tsx`, `shop-unpublished.spec.ts`.
+
 ## 2026-12-25: Teaware in Stock is laid out like tea
 
 Adrian: teaware "should be matching almost perfectly" the tea section, "drag and drop, items, objects, readings, whether they're on drafts, personal". The Wares side of Stock now has the tea side's columns in the same places and widths, the same tabs and words (Needs writing and To count are new there), the same dot for how recent a count is, and the same side bar with Private, Shop and Published. Switching sides keeps the tab, the view, the columns and the order, and Back returns to the other side. Tabs count their own side only (both used to count tea and teaware together). By type sorts pieces into Pots & Kettles, Cups & Bowls and so on. A piece nobody has counted reads "?" and not 0, and the 100 g limit no longer calls pieces low. "Readings" was read as the words written about each item. Checks: `stockSides.test.ts`.
@@ -15,6 +16,10 @@ Tapping two things in quick succession on a busy phone (All, then Waiting in the
 ## 2026-12-25: People choose whether a shop sees their first name
 
 Adrian: "This is a setting that someone chooses when they sign up." A box at sign-up, and Your name in account settings, decides what a shop sees when someone opens its link or keeps or tastes its tea: their first name, or "someone". Nobody is named until they choose, everyone who already has an account included. Sales, Since yesterday and unshared notes in Guest notes follow it, and so do the agents' tools. Orders and payments still carry the customer's name. The words are placeholders for Adrian.
+
+## 2026-12-25: New hosts are walked through what Teajia does for them
+
+Adrian, on the first drawings: "You don't have to tell the hosts how to host", then "I prefer real pictures than rendered graphics", then yes to the page in his own photographs. `/account/host` opens on seven steps (set the day, send one link, the way in, the teas before or after, thank your guests, the same table again) for anyone signed out or with no table yet. Set your table opens the card, by sign-in when needed. A host with tables still opens on the card and finds the walk at the foot, its buttons leading to their own tables. Adrian can change any photograph where it stands. Checks: `src/components/host/HostWalk.test.tsx`, `tests/host-a-table-doors.spec.ts`.
 
 ## 2026-12-24: Since yesterday shows parcels that landed and teas people kept
 

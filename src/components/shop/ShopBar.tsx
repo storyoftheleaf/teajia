@@ -64,7 +64,10 @@ export interface ShopBarFilters {
 /** What the teaware shelf offers the bar in place of the tea filters. */
 export interface ShopWareFilters {
   category: ShopBarChoice;
-  view: ShopBarChoice;
+  sort: ShopBarChoice;
+  /** Rows or squares; absent where the list has only rows (a storefront). */
+  view?: ShopBarChoice;
+  search: { text: string; set: (text: string) => void };
 }
 
 export interface ShopBarHead {
@@ -211,26 +214,28 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   }, [drawer]);
 
   const review = head?.review;
-  const choices = [filters?.type, filters?.place, filters?.feeling, filters?.sort, filters?.view, ware?.category, ware?.view]
+  const choices = [filters?.type, filters?.place, filters?.feeling, filters?.sort, filters?.view, ware?.category, ware?.sort, ware?.view]
     .filter((choice): choice is ShopBarChoice => Boolean(choice));
   const narrowed = choices.filter(choice => choice.changed).length
     + (filters?.saved?.on ? 1 : 0) + (filters?.bought?.on ? 1 : 0) + (review?.unpublished ? 1 : 0);
   const hasCells = choices.length > 0 || Boolean(review);
-  const searchText = filters?.search.text ?? '';
-  const closeSearch = () => { filters?.search.set(''); setDrawer(null); };
+  const search = filters?.search ?? ware?.search;
+  const searchWords = ware ? 'Search teaware' : 'Search teas';
+  const searchText = search?.text ?? '';
+  const closeSearch = () => { search?.set(''); setDrawer(null); };
 
   const body: Record<DrawerId, React.ReactNode> = {
-    search: filters && (
+    search: search && (
       <label className="flex h-11 w-full min-w-0 items-center gap-2 rounded-md border border-tea-border bg-tea-surface px-2.5 focus-within:border-tea-gold lg:max-w-xl" data-testid="tea-shop-search">
         <Icons.Search className="h-4 w-4 shrink-0 text-tea-text-sec" aria-hidden="true" />
         <input
           type="search"
           autoFocus={drawer === 'search'}
           value={searchText}
-          onChange={event => filters.search.set(event.target.value)}
+          onChange={event => search.set(event.target.value)}
           onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); closeSearch(); } }}
-          placeholder="Search teas"
-          aria-label="Search teas"
+          placeholder={searchWords}
+          aria-label={searchWords}
           className="h-full w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent text-ui-16 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none [&::-webkit-search-cancel-button]:appearance-none"
           style={{ fontFamily: 'var(--font-body)' }}
         />
@@ -350,8 +355,8 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           </div>
         )}
         <div className="ml-auto flex shrink-0 items-center min-[420px]:gap-x-1">
-          {filters && (
-            <DrawerMark label="Search teas" closeLabel="Close tea search" open={drawer === 'search'} lit={searchText !== ''} onClick={() => (drawer === 'search' ? closeSearch() : toggle('search'))}>
+          {search && (
+            <DrawerMark label={searchWords} closeLabel={ware ? 'Close teaware search' : 'Close tea search'} open={drawer === 'search'} lit={searchText !== ''} onClick={() => (drawer === 'search' ? closeSearch() : toggle('search'))}>
               <Icons.Search className="h-4 w-4" aria-hidden="true" />
             </DrawerMark>
           )}
