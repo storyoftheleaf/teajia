@@ -580,7 +580,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
               {/* Operations: staff, admin, owner */}
               <Route path="sent" element={<Navigate to={salesPathFromSent(location.search)} replace />} />
-              <Route path="activity" element={!hasSellBundle && hasPublishBundle && salesTab === 'collections' ? <Navigate to="/admin/collections" replace /> : <ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} canUseCollections={hasPublishBundle} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
+              <Route path="activity" element={!hasSellBundle && hasPublishBundle && salesTab === 'collections' ? <Navigate to={carryQuery('/admin/collections', location.search)} replace /> : <ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} canUseCollections={hasPublishBundle} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
               <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />

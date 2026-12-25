@@ -41,8 +41,9 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({ inSales = fals
   const isWide = useIsWide();
   const [searchParams] = useSearchParams();
   // A step in history, in the address (CLAUDE.md, "Back and forward").
-  const [, stepShow] = useStepParam('show', 'all');
   const show = collectionShow(searchParams);
+  // The fallback is what shows now, so leaving an older `list`/`tab` link for All is a step too.
+  const [, stepShow] = useStepParam('show', show);
   // Auto-open the create form when arriving via "Send a Collection" (?new=1),
   // so the profile-panel entry lands straight in the build flow, not the list.
   const [creating, setCreating] = useState(() => searchParams.get('new') === '1');
@@ -93,7 +94,7 @@ export const CollectionsView: React.FC<CollectionsViewProps> = ({ inSales = fals
       ]}
       active={show}
       // An older link kept its choice under `list` or `tab`. In Sales, `tab` names this tab and stays.
-      onChange={id => stepShow(id === 'all' ? null : id, { drop: inSales ? ['list', 'new'] : ['list', 'tab', 'new'] })}
+      onChange={id => stepShow(id, { drop: inSales ? ['list', 'new'] : ['list', 'tab', 'new'] })}
     />
   );
   const add = (

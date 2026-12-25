@@ -81,7 +81,7 @@ test.describe('the Manage regroup keeps old addresses working', () => {
   test('Collections stays a page for someone who publishes but does not sell, and Sales hides it from someone who only sells', async ({ page, browser }) => {
     await signInWith(page, ['publish']);
     await page.goto('/admin/activity?tab=collections');
-    await expect(page).toHaveURL(/\/admin\/collections$/);
+    await expect(page).toHaveURL(/\/admin\/collections(\?|$)/);
     await expect(page.getByRole('heading', { name: 'Collections', exact: true })).toBeVisible();
 
     const seller = await (await browser.newContext()).newPage();
