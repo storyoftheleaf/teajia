@@ -31,5 +31,5 @@ export function TeawareCartControl({ item, formatPrice, onAddToCart, addWord }: 
     return <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">Sold out</span>;
   }
   return <TeaWeighControl item={item} preferredGrams={1} options={options} formatPrice={formatPrice} onAddToCart={onAddToCart}
-    addWord={addWord} lastOfStock spoken={{ amount: `How many of ${item.name}`, less: 'One fewer', more: 'One more' }} />;
+    addWord={addWord} lastOfStock spoken={{ less: 'One fewer', more: 'One more' }} />;
 }

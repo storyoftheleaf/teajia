@@ -77,7 +77,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
     const place = (kind: string) => { const at = order.indexOf(kind); return at < 0 ? order.length : at; };
     const byKind = new Map<string, TeaItem[]>();
     for (const item of externalInventory) {
-      const kind = teawareKindId(item.subcategory);
+      const kind = teawareKindId(item.subcategory).toLowerCase(); // 'Gaiwan' and 'gaiwan' are one kind
       byKind.set(kind, [...(byKind.get(kind) ?? []), item]);
     }
     return [...byKind.entries()].sort(([a], [b]) => place(a) - place(b))

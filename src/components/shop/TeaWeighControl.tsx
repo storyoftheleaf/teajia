@@ -77,7 +77,7 @@ interface TeaWeighControlProps {
   /** The amounts the weight opens are showing under the row. */
   amountsOpen?: boolean;
   /** What the four buttons say aloud, where "cart" and "weigh" are the wrong words. */
-  spoken?: { add?: string; amount: string; less: string; more: string };
+  spoken?: { add?: string; amount?: string; less: string; more: string };
 }
 
 /**
@@ -131,7 +131,8 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const stepsShown = !href && item.exactPackPriceUsd == null && (options.length > 1 || !!onChooseAmount || !!lastOfStock);
   // With one amount neither step can move: they stand aside, the weight stays.
   const stepsIdle = atMin && atMax;
-  const lastOfIt = lastOfStock && stepsIdle && !href && (item.stock_g ?? 0) <= current.grams;
+  // A picker that keeps the amount (onStep) says "Last" of a tea only; its pieces keep their count.
+  const lastOfIt = lastOfStock && stepsIdle && !href && (item.category === 'tea' || !onStep) && (item.stock_g ?? 0) <= current.grams;
 
   return (
     // `tea-weigh-price` draws the box; `tea-weigh` and `tea-weigh-steps` are
@@ -201,8 +202,8 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           ) : <button
             type="button"
             disabled={!onChooseAmount}
-            aria-label={spoken?.amount ?? `Choose amount for ${item.name}`}
-            aria-haspopup={amountsOpen === undefined ? 'dialog' : undefined}
+            aria-label={spoken && !spoken.amount ? undefined : spoken?.amount ?? `Choose amount for ${item.name}`}
+            aria-haspopup={amountsOpen === undefined && onChooseAmount ? 'dialog' : undefined}
             aria-expanded={amountsOpen}
             title={onChooseAmount ? 'All amounts' : undefined}
             onClick={event => {
