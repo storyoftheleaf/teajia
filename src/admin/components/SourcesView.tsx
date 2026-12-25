@@ -28,6 +28,7 @@ import { VendorFaceGallery } from '../../components/vendors/VendorFaceGallery';
 import { toFaceVendor, vendorFacePhoto } from '../../components/vendors/vendorFaces';
 import { supplierReachable } from '../../../shared/needsYou/suppliersToReach';
 import { SuppliersBar } from './people/SuppliersBar';
+import { firstContactLine } from '../../components/vendors/VendorDetailsCard';
 import { useSupplierListTabs } from '../../components/vendors/SupplierListTabs';
 
 import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
@@ -270,17 +271,6 @@ const CollapsibleSection = ({ title, defaultOpen = true, children }: {
   );
 };
 
-/** The first way to reach a supplier, as written on their card. */
-const CONTACT_ORDER = ['wechat', 'whatsapp', 'phone', 'email'];
-const CONTACT_NAME: Record<string, string> = { wechat: 'WeChat', whatsapp: 'WhatsApp' };
-function contactOf(source: Customer): string {
-  const ways = [...(source.contacts ?? []).map(({ channel, handle }) => ({ channel: channel as string, handle })),
-    { channel: 'whatsapp', handle: source.whatsapp }, { channel: 'phone', handle: source.phone }, { channel: 'email', handle: source.email }].filter(way => way.handle?.trim());
-  const rank = (channel: string) => { const at = CONTACT_ORDER.indexOf(channel); return at < 0 ? CONTACT_ORDER.length : at; };
-  const [first] = ways.sort((a, b) => rank(a.channel) - rank(b.channel));
-  return first ? [CONTACT_NAME[first.channel], first.handle].filter(Boolean).join(' ') : '';
-}
-
 const AddContact = ({ source }: { source: Customer }) => (
   <Link to={`/admin/vendors/${encodeURIComponent(source.id)}`} aria-label={`Add contact for ${source.name}`} className="btn-chip shrink-0" onClick={event => event.stopPropagation()}>Add contact</Link>
 );
@@ -441,7 +431,7 @@ export const SourcesView = () => {
           case 'company': cmp = (a.company || '').localeCompare(b.company || ''); break;
           case 'country': cmp = (a.country || '').localeCompare(b.country || ''); break;
           case 'contact': {
-            cmp = contactOf(a).localeCompare(contactOf(b));
+            cmp = firstContactLine(a).localeCompare(firstContactLine(b));
             break;
           }
           case 'teaCount': cmp = a.teaCount - b.teaCount; break;
@@ -512,7 +502,7 @@ export const SourcesView = () => {
       setEditingSource(null);
       refetch();
     } catch (err: any) {
-      showToast('Could not save source: ' + err.message, 'error');
+      showToast('Could not save supplier: ' + err.message, 'error');
     }
   };
 
@@ -530,7 +520,7 @@ export const SourcesView = () => {
       setPendingDeleteSource(null);
       refetch();
     } catch (err: any) {
-      showToast('Could not delete source: ' + err.message, 'error');
+      showToast('Could not delete supplier: ' + err.message, 'error');
     } finally {
       setDeleteLoading(false);
     }
@@ -549,7 +539,7 @@ export const SourcesView = () => {
     try {
       await api.customers.update(id, payload);
     } catch (err: any) {
-      showToast(`Could not update source field: ${err.message}`, 'error');
+      showToast(`Could not update supplier: ${err.message}`, 'error');
       refetch();
     }
   };
@@ -570,7 +560,7 @@ export const SourcesView = () => {
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
     link.setAttribute('href', url);
-    link.setAttribute('download', 'sources_export.csv');
+    link.setAttribute('download', 'suppliers_export.csv');
     link.click();
     showToast('Export generated', 'success');
   };
@@ -696,7 +686,7 @@ export const SourcesView = () => {
         return (
           <td className="px-4 py-2 align-middle overflow-hidden">
             <div className="flex items-center gap-2 text-ui-12 text-tea-text-sec truncate">
-              {contactOf(source) && <span className="truncate">{contactOf(source)}</span>}
+              {firstContactLine(source) && <span className="truncate">{firstContactLine(source)}</span>}
               {!supplierReachable(source) && <AddContact source={source} />}
             </div>
           </td>

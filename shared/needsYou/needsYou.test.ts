@@ -84,5 +84,8 @@ describe('suppliersToReach', () => {
     ], teas)).toEqual([]);
     // An email is not a way to reach a tea supplier here.
     expect(suppliersToReach([supplier('mail', { contacts: [{ channel: 'email', handle: 'a@b.c' }] })], [{ supplierId: 'mail', rejected: false }]).map(s => s.id)).toEqual(['mail']);
+    // Older rows were written as {type, value}.
+    const old = [{ type: 'wechat', value: 'qing' }] as unknown as SupplierReach['contacts'];
+    expect(suppliersToReach([supplier('old', { contacts: old })], [{ supplierId: 'old', rejected: false }])).toEqual([]);
   });
 });

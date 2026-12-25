@@ -16,7 +16,9 @@ const REACH = new Set(['phone', 'whatsapp', 'wechat']);
 
 export function supplierReachable(supplier: SupplierReach): boolean {
   if ([supplier.phone, supplier.whatsapp, supplier.wechat].some(value => !!value?.trim())) return true;
-  return (supplier.contacts ?? []).some(contact => REACH.has(contact.channel) && !!contact.handle?.trim());
+  // Older rows were written as {type, value}.
+  return ((supplier.contacts ?? []) as ReadonlyArray<{ channel?: string; type?: string; handle?: string | null; value?: string | null }>)
+    .some(contact => REACH.has(contact.channel ?? contact.type ?? '') && !!(contact.handle ?? contact.value)?.trim());
 }
 
 /** In name order, so the list reads the same every time. */

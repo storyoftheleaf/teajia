@@ -84,7 +84,7 @@ export function SuppliersBar<K extends string>({ sellers, unreachable, onlyUnrea
               className="w-full rounded-none border-b border-tea-border bg-transparent py-1.5 pl-8 pr-3 font-serif text-base text-tea-text outline-none transition-colors placeholder-tea-text-sec/50 focus:border-tea-text-sec focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg md:text-xs"
             />
           </div>
-          <Button type="button" variant="chip" aria-expanded={open} aria-label="View" title="View" onClick={() => setOpen(now => !now)}><SlidersHorizontal size={14} aria-hidden /></Button>
+          <Button type="button" variant="chip" aria-expanded={open} aria-label="View" title="View" onClick={() => { setOpen(now => !now); setNaming(null); }}><SlidersHorizontal size={14} aria-hidden /></Button>
           <Button type="button" variant="chip" className="max-md:!hidden" aria-pressed={editing} aria-label={editing ? 'Done editing' : 'Edit the list'} title={editing ? 'Done editing' : 'Edit the list'} onClick={() => onEditing(!editing)}>{editing ? <Check size={13} aria-hidden /> : <Pencil size={13} aria-hidden />}</Button>
           <button type="button" onClick={onNew} aria-label="New supplier" className="btn-primary"><Plus size={13} aria-hidden /><span className="hidden sm:inline">New</span></button>
         </div>
