@@ -2,7 +2,7 @@
    own (teaSpaceCover.css, src/styles/tokens.css); only the setting is here. */
 
 .ltr-cover { position: relative; }
-.ltr-cover-photo { position: relative; height: 62vh; min-height: 420px; max-height: 560px; overflow: hidden; }
+.ltr-cover-photo { position: relative; height: var(--letter-cover-h); overflow: hidden; }
 .ltr-cover-photo img, .ltr-frame img { filter: saturate(0.92); }
 .ltr-cover-photo::after {
   content: '';
@@ -14,8 +14,7 @@
 .ltr-cover-words { padding: var(--space-8) var(--band-gutter) 0; text-wrap: pretty; }
 .ltr-cover-words .tsb-gi { display: block; font-size: 0.84em; white-space: normal; }
 
-.ltr-lede, .ltr-beside .ltr-caption > .tsb-kicker { margin-bottom: var(--space-3); }
-.ltr-caption p {
+.ltr-lede, .ltr-beside .ltr-caption p {
   font-family: var(--font-display-italic);
   font-style: italic;
   font-size: var(--fs-band-lede);
@@ -44,7 +43,8 @@
   margin: 0;
   text-wrap: pretty;
 }
-.ltr-words > * + .ltr-lead, .ltr-words > * + .ltr-text { margin-top: 0.9em; }
+.ltr-words > .ltr-lead + .ltr-text { margin-top: var(--space-6); }
+.ltr-words > .tsb-kicker + * { margin-top: var(--space-4); }
 .ltr-words > .tsb-kicker { margin: 0; }
 .ltr-words > :not(.tsb-kicker) + .tsb-kicker { margin-top: var(--space-12); }
 .ltr-link {
@@ -61,7 +61,7 @@
 .ltr-lines { list-style: none; margin: var(--space-4) 0 0; padding: 0; font-family: var(--font-body); font-size: var(--fs-letter-body); line-height: 1.6; color: var(--tj-read-taupe); }
 .ltr-lines li + li { margin-top: var(--space-2); }
 .ltr-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-2); }
-.ltr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); }
+.ltr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-6); }
 .ltr-end { padding-bottom: var(--band-pad); }
 .ltr-end-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-band-action); line-height: 1; color: var(--tj-read-cream); margin: 0.3em 0 0; }
 .ltr-signed, .ltr-to { font-family: var(--font-display-italic); font-style: italic; font-size: var(--fs-band-lede); color: var(--tj-read-cream); margin: var(--space-8) 0 0; }
@@ -72,7 +72,8 @@
 .ltr-frame { position: relative; overflow: hidden; aspect-ratio: 3 / 2; }
 .ltr-caption { padding: var(--space-6) var(--band-gutter) 0; }
 .ltr-heading { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-band-heading); line-height: var(--lh-band-heading); color: var(--tj-read-cream); margin: 0; }
-.ltr-heading::after { content: ''; display: block; width: 40px; height: 1px; margin-top: var(--space-4); background: var(--tsb-gold); }
+.ltr-heading::after { content: ''; display: block; width: var(--space-8); height: var(--border-w); margin-top: var(--space-4); background: var(--tsb-gold); }
+.ltr-caption > .tsb-kicker { margin-bottom: var(--space-3); }
 .ltr-caption p { font-family: var(--font-body); font-size: var(--fs-letter-body); line-height: var(--lh-band-body); color: var(--tj-read-taupe); margin: var(--space-4) 0 0; max-width: 22em; }
 .ltr-beside { padding-inline: var(--band-gutter); }
 .ltr-beside .ltr-frame { aspect-ratio: 4 / 3; }
@@ -83,7 +84,7 @@
 
 /* ── A proposal's own pieces ──────────────────────────────────────────── */
 .ltr-quote { font-family: var(--font-display-italic); font-style: italic; font-size: var(--fs-letter-lead); line-height: 1.36; color: var(--tj-read-cream); margin: 0.8em 0 0; }
-.ltr-quote p { margin: 0; }
+.ltr-quote p { margin: 0; line-height: inherit; }
 .ltr-brings { list-style: none; margin: 0; padding: var(--space-8) var(--band-gutter) 0; display: grid; gap: var(--space-8); }
 .ltr-brings li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--space-4); align-items: center; }
 .ltr-brings li:not(:has(.ltr-frame)) { grid-template-columns: minmax(0, 1fr); }
@@ -94,10 +95,11 @@
 .ltr-steps { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
 .ltr-steps li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) 0; }
 .ltr-steps b { display: block; }
+.ltr-steps b + p { margin-top: var(--space-1); }
 
 @media (min-width: 900px) {
-  .ltr-cover { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); height: clamp(600px, 94vh, 880px); }
-  .ltr-cover-photo { height: auto; max-height: none; }
+  .ltr-cover { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); height: var(--letter-cover-desk-h); }
+  .ltr-cover-photo { height: auto; }
   .ltr-cover-words { align-self: end; padding: 0 var(--space-12) calc(var(--band-pad) * 0.75) calc(var(--space-12) * 1.5); }
   .ltr-words { padding-inline: 0; width: min(640px, 100% - 2 * var(--band-gutter)); margin-inline: auto; }
   .ltr-band { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: end; }

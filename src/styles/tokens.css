@@ -160,6 +160,8 @@
   --fs-band-door: clamp(22px, 2vw, 27px);       /* a door card's name */
   --fs-letter-lead: clamp(27px, 2.7vw, 38px);   /* the letter's own sentences (src/components/letter/) */
   --fs-letter-body: clamp(17px, 1.35vw, 19px);  /* and the words under them */
+  --letter-cover-h: clamp(420px, 62vh, 560px);  /* its cover photograph on a phone */
+  --letter-cover-desk-h: clamp(600px, 94vh, 880px);
   --fs-wisdom-brush: 120px;                       /* a Wisdom plate's brush characters */
   --fs-wisdom-brush-long: 64px;
   --fs-wisdom-brush-phone: 84px;
