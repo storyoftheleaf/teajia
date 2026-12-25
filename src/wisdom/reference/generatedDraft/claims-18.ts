@@ -5,92 +5,776 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "huang-pian:leaf-age-why",
-    "pageId": "huang-pian",
-    "sectionKey": "leaf-age-why",
-    "label": "What changes as a leaf grows old",
+    "claimId": "honey-fragrance:farming",
+    "pageId": "honey-fragrance",
+    "sectionKey": "farming",
+    "label": "A pest that growers keep",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "huang-pian"
+      "grade": "honey-fragrance"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
-    "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+    "scope": "growing for leafhopper teas",
+    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
     "sourceIds": [
-      "li-2016"
+      "global-tea-hut-2018-09-p61",
+      "qin-2015",
+      "scott-2020"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
-        "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; inference is marked as such and the limit is stated",
+        "scope": "growing for leafhopper teas",
+        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-D86E295CA6D00BD206A13E71"
+          "EVIDENCE-D1B8CA780BE1036AE2231289",
+          "EVIDENCE-482458085F8BD7A3F964D50F",
+          "EVIDENCE-C150261236A3A6A01B834A47"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "huang-pian:notice",
-    "pageId": "huang-pian",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "honey-fragrance:how-much",
+    "pageId": "honey-fragrance",
+    "sectionKey": "how-much",
+    "label": "More bites are not more honey",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "grade": "huang-pian"
+      "grade": "honey-fragrance"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+    "scope": "degree of leafhopper damage and quality",
+    "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "li-beauty-2023",
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "degree of leafhopper damage and quality",
+        "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-F44C693E2C0DE29D554B8DF8",
+          "EVIDENCE-9CA2D95B04B4CE231616A5E3",
+          "EVIDENCE-811256CB65239BE2D7657424"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:notice",
+    "pageId": "honey-fragrance",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of honey fragrance teas",
+    "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
+    "sourceIds": [
+      "cicada-black-2026",
+      "li-beauty-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general impressions of honey fragrance teas",
+        "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E04D80FE5F131D368941AC40",
+          "EVIDENCE-2F438A3B225B9188A4582092"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:red-why",
+    "pageId": "honey-fragrance",
+    "sectionKey": "red-why",
+    "label": "What happens when it is made red",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Guangdong study of bug bitten red tea",
+    "text": "A 2026 study followed red tea made from bitten leaf against red tea made from leaf that had not been attacked. The authors grouped some compounds as honey like, benzyl alcohol and phenylethyl alcohol among them, and in the bitten tea their combined aroma value was more than twice that of the ordinary tea. The strongest single player was beta damascenone, which smells of honey and rose and comes from the breakdown of carotenoid pigments. Time mattered too. Five hours of oxidation gave the highest honey and fruit scores, while seven hours brought up grassy and floral notes and the honey faded. So the insect loads the leaf, but the maker can still keep or lose what it gave.",
+    "sourceIds": [
+      "cicada-black-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Guangdong study of bug bitten red tea",
+        "text": "A 2026 study followed red tea made from bitten leaf against red tea made from leaf that had not been attacked. The authors grouped some compounds as honey like, benzyl alcohol and phenylethyl alcohol among them, and in the bitten tea their combined aroma value was more than twice that of the ordinary tea. The strongest single player was beta damascenone, which smells of honey and rose and comes from the breakdown of carotenoid pigments. Time mattered too. Five hours of oxidation gave the highest honey and fruit scores, while seven hours brought up grassy and floral notes and the honey faded. So the insect loads the leaf, but the maker can still keep or lose what it gave.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4A05DFBBFF27AAFE34511113"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:definition",
+    "pageId": "hong-yu",
+    "sectionKey": "definition",
+    "label": "What Hong Yu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "红玉",
+        "pinyin": "hong yu",
+        "gloss": "red jade, ruby"
+      },
+      {
+        "original": "台茶18号",
+        "pinyin": "tai cha shi ba hao",
+        "gloss": "Taiwan Tea No. 18"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity",
+    "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity",
+        "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Station, year and cross agree in two opened sources and on the live Yuchi page",
+        "evidenceIds": [
+          "EVIDENCE-C5161DE50A018FC757D3E190",
+          "EVIDENCE-1FAADEA35C178746CD0FC7B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:history",
+    "pageId": "hong-yu",
+    "sectionKey": "history",
+    "label": "Half a century to a name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Breeding and naming",
+    "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
+    "sourceIds": [
+      "global-tea-hut-2016-03-p3",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding and naming",
+        "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1925, 1999 and 2003 each opened",
+        "evidenceIds": [
+          "EVIDENCE-2E998CC8E086004C2A8A5FC7",
+          "EVIDENCE-D414C18991E9CF2FAFAD3513"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:leaf-why",
+    "pageId": "hong-yu",
+    "sectionKey": "leaf-why",
+    "label": "Why the colour runs deep",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "茶黄素",
+        "pinyin": "cha huang su",
+        "gloss": "theaflavins, the orange pigments of black tea"
+      },
+      {
+        "original": "水杨酸甲酯",
+        "pinyin": "shui yang suan jia zhi",
+        "gloss": "methyl salicylate"
+      }
+    ],
+    "rev": 1,
+    "scope": "Leaf chemistry, and what is not yet measured",
+    "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
+    "sourceIds": [
+      "chen-tea-colour-2025",
+      "wang-guangdong-black-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Leaf chemistry, and what is not yet measured",
+        "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Colour, theaflavins and equal enzyme activity checked in the 2025 study; mint limited to what was measured",
+        "evidenceIds": [
+          "EVIDENCE-C836E1515172C7927D917B1E",
+          "EVIDENCE-F857A6B9C27A69369C0B23F0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:notice",
+    "pageId": "hong-yu",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of black tea from this cultivar",
+    "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
+    "sourceIds": [
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of black tea from this cultivar",
+        "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aromas and colour quoted from the opened entry",
+        "evidenceIds": [
+          "EVIDENCE-C108405BBF37B56DA0D9BCD8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:parents",
+    "pageId": "hong-yu",
+    "sectionKey": "parents",
+    "label": "A wild father",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "台湾山茶",
+        "pinyin": "tai wan shan cha",
+        "gloss": "Taiwan mountain tea, the wild parent"
+      },
+      {
+        "original": "缅甸大叶种",
+        "pinyin": "mian dian da ye zhong",
+        "gloss": "Burmese large-leaf tea, the mother"
+      }
+    ],
+    "rev": 2,
+    "scope": "Parentage and the wild parent",
+    "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage and the wild parent",
+        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Botanists count Taiwan's wild tea as a species of its own, Camellia formosensis. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both parents quoted; separate grouping of the wild tea checked in the 2014 study",
+        "evidenceIds": [
+          "EVIDENCE-49A58F30F32663F52494A998",
+          "EVIDENCE-402FE85A6676A63BA1747CEF"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Parentage and the wild parent",
+        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-49A58F30F32663F52494A998",
+          "EVIDENCE-402FE85A6676A63BA1747CEF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:scent",
+    "pageId": "hong-yu",
+    "sectionKey": "scent",
+    "label": "Cinnamon and mint",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "rou gui",
+        "gloss": "cinnamon"
+      },
+      {
+        "original": "薄荷",
+        "pinyin": "bo he",
+        "gloss": "mint"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma and why it is grown",
+    "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
+    "sourceIds": [
+      "global-tea-hut-2016-03-p3",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma and why it is grown",
+        "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cinnamon, mint and caramel quoted from two opened sources",
+        "evidenceIds": [
+          "EVIDENCE-00FEE9791857362F485D0FA8",
+          "EVIDENCE-86DA14151420217504ECED8A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:hakka",
+    "pageId": "hsinchu",
+    "sectionKey": "hakka",
+    "label": "A Hakka tea country",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "客家",
+        "pinyin": "Kèjiā",
+        "gloss": "Hakka"
+      },
+      {
+        "original": "擂茶",
+        "pinyin": "léichá",
+        "gloss": "lei cha; ground tea with nuts and grains"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+    "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions, not a promise for any lot.",
-        "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four independent trade and drinker places agree on sweet, mild, low bitterness; endurance claim cut",
+        "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+        "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "huang-pian:sorting",
-    "pageId": "huang-pian",
-    "sectionKey": "sorting",
-    "label": "Where it comes from",
+    "claimId": "hsinchu:on-a-label",
+    "pageId": "hsinchu",
+    "sectionKey": "on-a-label",
+    "label": "Hsinchu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新竹縣",
+        "pinyin": "Xīnzhú xiàn",
+        "gloss": "Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Hsinchu on a label does and does not tell a buyer.",
+    "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What Hsinchu on a label does and does not tell a buyer.",
+        "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:oriental-beauty-names",
+    "pageId": "hsinchu",
+    "sectionKey": "oriental-beauty-names",
+    "label": "Oriental Beauty and its names",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "báiháo wūlóng",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "膨風茶",
+        "pinyin": "péngfēng chá",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Names used for Oriental Beauty in Hsinchu; origin stories stated as unsettled.",
+    "text": "Oriental Beauty is also called bai hao oolong, meaning white tip oolong, after the pale buds in the leaf. In Hsinchu it has an older folk name, pengfeng cha, which means braggart's tea. Stories about how it got the name Oriental Beauty, and about it being sent to a queen, are told in many places, but they differ in detail and are not settled history.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Names used for Oriental Beauty in Hsinchu; origin stories stated as unsettled.",
+        "text": "Oriental Beauty is also called bai hao oolong, meaning white tip oolong, after the pale buds in the leaf. In Hsinchu it has an older folk name, pengfeng cha, which means braggart's tea. Stories about how it got the name Oriental Beauty, and about it being sent to a queen, are told in many places, but they differ in detail and are not settled history.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:summer-leafhopper",
+    "pageId": "hsinchu",
+    "sectionKey": "summer-leafhopper",
+    "label": "The summer leafhopper",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "small green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the leafhopper shapes Oriental Beauty as made in Hsinchu; does not describe other oolong.",
+    "text": "Oriental Beauty depends on a small green leafhopper that feeds on the young shoots in summer. Its bite makes the plant produce the compounds that give the tea its honey and ripe fruit character, so growers avoid spraying pesticide on these gardens. The buds are picked by hand, usually the bud and the next two leaves, and the leaf is oxidised heavily, close to a black tea, before it is dried. This is why Oriental Beauty is a summer tea in Hsinchu, and why it is more costly to grow than an oolong that does not need the insect.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the leafhopper shapes Oriental Beauty as made in Hsinchu; does not describe other oolong.",
+        "text": "Oriental Beauty depends on a small green leafhopper that feeds on the young shoots in summer. Its bite makes the plant produce the compounds that give the tea its honey and ripe fruit character, so growers avoid spraying pesticide on these gardens. The buds are picked by hand, usually the bud and the next two leaves, and the leaf is oxidised heavily, close to a black tea, before it is dried. This is why Oriental Beauty is a summer tea in Hsinchu, and why it is more costly to grow than an oolong that does not need the insect.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:tea-townships",
+    "pageId": "hsinchu",
+    "sectionKey": "tea-townships",
+    "label": "The tea townships",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "峨眉",
+        "pinyin": "Éméi",
+        "gloss": "Emei Township"
+      },
+      {
+        "original": "北埔",
+        "pinyin": "Běipǔ",
+        "gloss": "Beipu Township"
+      },
+      {
+        "original": "橫山",
+        "pinyin": "Héngshān",
+        "gloss": "Hengshan Township"
+      },
+      {
+        "original": "竹東",
+        "pinyin": "Zhúdōng",
+        "gloss": "Zhudong Township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
+    "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
+        "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:where-it-is",
+    "pageId": "hsinchu",
+    "sectionKey": "where-it-is",
+    "label": "Where Hsinchu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新竹",
+        "pinyin": "Xīnzhú",
+        "gloss": "Hsinchu; new bamboo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
+    "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
+        "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:why-people-value-it",
+    "pageId": "hsinchu",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Hsinchu tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng měirén",
+        "gloss": "Oriental Beauty; Eastern Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
+    "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
+        "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:definition",
+    "pageId": "hua-juan",
+    "sectionKey": "definition",
+    "label": "What a hua juan is",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "huang-pian"
+      "grade": "hua-juan"
     },
     "terms": [
       {
-        "original": "毛茶",
-        "pinyin": "maocha",
-        "gloss": "rough, unpressed leaf"
+        "original": "花卷",
+        "pinyin": "hua juan",
+        "gloss": "flower roll"
+      },
+      {
+        "original": "千两茶",
+        "pinyin": "qian liang cha",
+        "gloss": "thousand tael tea"
       }
     ],
     "rev": 1,
-    "scope": "Sorting, household use and blending.",
-    "text": "A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance.",
+    "scope": "The form, its sizes and the two readings of the name.",
+    "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
     "sourceIds": [
-      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p33",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The form, its sizes and the two readings of the name.",
+        "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction and Global Tea Hut article opened; both name readings found in them",
+        "evidenceIds": [
+          "EVIDENCE-09040662ED02795DE90CA6F2",
+          "EVIDENCE-3DD40384302C50CC4001F223",
+          "EVIDENCE-B523845A98CABBCD3E8D57F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:making",
+    "pageId": "hua-juan",
+    "sectionKey": "making",
+    "label": "How a log is pressed",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Secondary processing of the rolls.",
+    "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
+    "sourceIds": [
       "global-tea-hut-2019-04-p4"
     ],
     "reviewState": "approved",
@@ -98,864 +782,173 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sorting, household use and blending.",
-        "text": "A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance.",
+        "scope": "Secondary processing of the rolls.",
+        "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut passages read; flat flake wording trimmed to what they say",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut process account read in full; each step is in it",
         "evidenceIds": [
-          "EVIDENCE-AAAA68A0C54C60EFB4B3BEE5",
-          "EVIDENCE-CDE37D0FEFB9CD5799A71046",
-          "EVIDENCE-E6B64C57E60A675705B1A59B",
-          "EVIDENCE-0151483237036C5A56DB86A7"
+          "EVIDENCE-58EADDEAD9167A8EEBE21CE6",
+          "EVIDENCE-7FB4031445AB2D7940EFF891"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "huangshan:houkui",
-    "pageId": "huangshan",
-    "sectionKey": "houkui",
-    "label": "Houkui, from the Taiping side",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Houkeng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "柿大茶",
-        "pinyin": "shidacha",
-        "gloss": "persimmon large tea, a local landrace"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiping Houkui places within the Huangshan area",
-    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
-    "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Taiping Houkui places within the Huangshan area",
-        "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Villages, bush and date cited; line about another page cut",
-        "evidenceIds": [
-          "EVIDENCE-84AA06670E406A620E6F1572",
-          "EVIDENCE-BC2FB637573FA97D1E3E2159",
-          "EVIDENCE-56D6DF4C7A09C304E208A8D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:land",
-    "pageId": "huangshan",
-    "sectionKey": "land",
-    "label": "Cloud, pine and granite",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and landform of the range",
-    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p17",
-      "wikipedia-huangshan-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate and landform of the range",
-        "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and cloud read in the source",
-        "evidenceIds": [
-          "EVIDENCE-245DED7774937A173CE93081",
-          "EVIDENCE-440A364BCA185F57E69C5B1B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:maofeng",
-    "pageId": "huangshan",
-    "sectionKey": "maofeng",
-    "label": "Maofeng, the downy peak",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛峰",
-        "pinyin": "maofeng",
-        "gloss": "fur peak"
-      },
-      {
-        "original": "谢正安",
-        "pinyin": "Xie Zhengan",
-        "gloss": "a Huizhou tea merchant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Huangshan Maofeng and its history",
-    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "wikipedia-huangshan-maofeng-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Huangshan Maofeng and its history",
-        "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Merchant, year and village on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-646B8D89A65B083EEF1E1AD2",
-          "EVIDENCE-E80E0A08400881A67BF74E37"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:seed-why",
-    "pageId": "huangshan",
-    "sectionKey": "seed-why",
-    "label": "Why no two old bushes match",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic variety of Huangshan landraces",
-    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic variety of Huangshan landraces",
-        "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; same numbers as the live Qimen bush page",
-        "evidenceIds": [
-          "EVIDENCE-E2087499FC7395C14B67CB95",
-          "EVIDENCE-88F36BB1DD4730BFE21BA12A",
-          "EVIDENCE-784F3ED4096B6DEB91C77E87",
-          "EVIDENCE-DEA2EEF2D1694846DA84C15C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:village-making",
-    "pageId": "huangshan",
-    "sectionKey": "village-making",
-    "label": "How a village does it",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One village account of hand making",
-    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One village account of hand making",
-        "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-05D73E50102B1C27566725AD",
-          "EVIDENCE-ED48EEC913ED097111F7860D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:where-it-is",
-    "pageId": "huangshan",
-    "sectionKey": "where-it-is",
-    "label": "A mountain and a city",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The mountain and the wider city named after it",
-    "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "wikipedia-huangshan-maofeng-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The mountain and the wider city named after it",
-        "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both tellings of the park question cited",
-        "evidenceIds": [
-          "EVIDENCE-62474D28376E14940697A89C",
-          "EVIDENCE-80811BF53FEB9C038A881BA0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:beside-yiwu",
-    "pageId": "jiangcheng",
-    "sectionKey": "beside-yiwu",
-    "label": "Next door to Yiwu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trade with neighbouring Yiwu",
-    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Trade with neighbouring Yiwu",
-        "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both quotes checked in opened articles; buying advice removed",
-        "evidenceIds": [
-          "EVIDENCE-0360595E2C2725BA7CBFF5F4",
-          "EVIDENCE-BA7BE8A89C638A6D0193ED3A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:land",
-    "pageId": "jiangcheng",
-    "sectionKey": "land",
-    "label": "Warm, wet and mixed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "整董",
-        "pinyin": "Zhěngdǒng",
-        "gloss": "Zhengdong town"
-      }
-    ],
-    "rev": 1,
-    "scope": "County-wide climate and crops",
-    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "County-wide climate and crops",
-        "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Numbers checked in the opened study; rainfall figures differ so rounded",
-        "evidenceIds": [
-          "EVIDENCE-F7192786A1489BC3385CC0AF",
-          "EVIDENCE-8AA95C7FD4C8240222B7BD29",
-          "EVIDENCE-EC59778205DA0D11C57CA7F3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:places-why",
-    "pageId": "jiangcheng",
-    "sectionKey": "places-why",
-    "label": "How much can a county explain?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-        "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Full study opened; all figures checked",
-        "evidenceIds": [
-          "EVIDENCE-E05F78F6300C8A6A10533524",
-          "EVIDENCE-91671E6930A4677CBE40C6F2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:where-it-is",
-    "pageId": "jiangcheng",
-    "sectionKey": "where-it-is",
-    "label": "Where Jiangcheng is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江城",
-        "pinyin": "Jiāngchéng",
-        "gloss": "river town"
-      },
-      {
-        "original": "李仙江",
-        "pinyin": "Lǐxiān Jiāng",
-        "gloss": "Lixian River"
-      },
-      {
-        "original": "曼老江",
-        "pinyin": "Mànlǎo Jiāng",
-        "gloss": "Manlao River"
-      },
-      {
-        "original": "勐野江",
-        "pinyin": "Měngyě Jiāng",
-        "gloss": "Mengye River"
-      },
-      {
-        "original": "一城连三国",
-        "pinyin": "yī chéng lián sān guó",
-        "gloss": "one town joining three countries"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its name and borders",
-    "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The county, its name and borders",
-        "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry and a field study agree; opened",
-        "evidenceIds": [
-          "EVIDENCE-4E9C882BDCF3C3327BBED659",
-          "EVIDENCE-2F42799B9815A76AAC79F06A",
-          "EVIDENCE-FD56A84A51CB03A368BD6A11"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jilong-kan:definition",
-    "pageId": "jilong-kan",
-    "sectionKey": "definition",
-    "label": "An orchid strain named for its shape",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [
-      {
-        "original": "鸡笼刊",
-        "pinyin": "ji long kan",
-        "gloss": "chicken coop"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, stock and scent group",
-    "text": "Jilong Kan is one Dancong strain of Phoenix Mountain, an oolong bush of the orchid scent group, Zhi Lan Xiang. Like the other named strains it was picked out of the Phoenix Shuixian population by generations of growers. Its tea is usually written with both names, the strain and then the scent. Research that sorts Dancong by scent puts it in the orchid group beside Ba Xian, so it is a second plant behind that scent and not another name for the better known one.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity, stock and scent group",
-        "text": "Jilong Kan is one Dancong strain of Phoenix Mountain, an oolong bush of the orchid scent group, Zhi Lan Xiang. Like the other named strains it was picked out of the Phoenix Shuixian population by generations of growers. Its tea is usually written with both names, the strain and then the scent. Research that sorts Dancong by scent puts it in the orchid group beside Ba Xian, so it is a second plant behind that scent and not another name for the better known one.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two studies opened; scent group and Shuixian origin matched",
-        "evidenceIds": [
-          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
-          "EVIDENCE-B06F278B9D1DA8419F7AE477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jilong-kan:name",
-    "pageId": "jilong-kan",
-    "sectionKey": "name",
-    "label": "A tree that looks like a coop",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [
-      {
-        "original": "娘伞",
-        "pinyin": "niang san",
-        "gloss": "mother's umbrella, a strain name"
-      },
-      {
-        "original": "金狮子",
-        "pinyin": "jin shi zi",
-        "gloss": "golden lion, a strain name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The name describes the plant, not the taste: the old tree is said to have the rounded shape of a farmyard chicken coop. That is a common habit on the mountain, where growers told one tree from the next by what it looked like. A Phoenix Mountain scholar counts fifteen strains named after things their trees resemble, among them Mother’s Umbrella, Golden Lion and Rocky Cave, apart from the ones named for a leaf or a flower.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name",
-        "text": "The name describes the plant, not the taste: the old tree is said to have the rounded shape of a farmyard chicken coop. That is a common habit on the mountain, where growers told one tree from the next by what it looked like. A Phoenix Mountain scholar counts fifteen strains named after things their trees resemble, among them Mother’s Umbrella, Golden Lion and Rocky Cave, apart from the ones named for a leaf or a flower.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Shape agrees with the live page and the Chaozhou naming standard; the fifteen strains read in the article",
-        "evidenceIds": [
-          "EVIDENCE-273E65C3F906E6F2035E77FB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jilong-kan:relatives-why",
-    "pageId": "jilong-kan",
-    "sectionKey": "relatives-why",
-    "label": "Its nearest match on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast placement only",
-    "text": "A 2022 study read the chloroplast genome of 30 kinds of Dancong. This is a small loop of DNA in the leaf that passes down from the mother plant. Jilong Kan came out on the same small branch as Lan Ren Xiang, and not beside Ba Xian, which shares its orchid scent. That should not be read as parentage. The genomes differed very little across all 30, the method cannot see the pollen parent, and the authors say that nuclear DNA is needed to settle how these bushes are related. For now the parents of Jilong Kan are unknown. What the study does suggest is that two bushes can share a scent without being each other’s closest kin.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chloroplast placement only",
-        "text": "A 2022 study read the chloroplast genome of 30 kinds of Dancong. This is a small loop of DNA in the leaf that passes down from the mother plant. Jilong Kan came out on the same small branch as Lan Ren Xiang, and not beside Ba Xian, which shares its orchid scent. That should not be read as parentage. The genomes differed very little across all 30, the method cannot see the pollen parent, and the authors say that nuclear DNA is needed to settle how these bushes are related. For now the parents of Jilong Kan are unknown. What the study does suggest is that two bushes can share a scent without being each other’s closest kin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2",
-          "EVIDENCE-0FB43F356B08D35AB1F68F79"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-jun-mei:aroma-why",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "aroma-why",
-    "label": "What the buds smell of",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample of each of three red teas",
-    "text": "A 2022 study compared one Jin Jun Mei from the Wuyi reserve with one Keemun and one Yunnan red, by nose, instrument and tasting panel. The panel scored Jin Jun Mei highest for floral smell, and linalool, a citrus and flower scent, stood furthest above the level a nose can detect. Keemun led on a green note from hexanal, and the Yunnan red on a roasted, caramel note from furfuryl alcohol. With one sample of each, this shows a tendency and not a rule.",
-    "sourceIds": [
-      "niu-three-black-teas-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample of each of three red teas",
-        "text": "A 2022 study compared one Jin Jun Mei from the Wuyi reserve with one Keemun and one Yunnan red, by nose, instrument and tasting panel. The panel scored Jin Jun Mei highest for floral smell, and linalool, a citrus and flower scent, stood furthest above the level a nose can detect. Keemun led on a green note from hexanal, and the Yunnan red on a roasted, caramel note from furfuryl alcohol. With one sample of each, this shows a tendency and not a rule.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened and matched",
-        "evidenceIds": [
-          "EVIDENCE-1F9E6CF4C5475832FB08C4F5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-jun-mei:buds",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "buds",
-    "label": "One bud at a time",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "银骏眉",
-        "pinyin": "yin jun mei",
-        "gloss": "silver steed eyebrow, a bud with one leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Picking standard and making",
-    "text": "The picking takes the single bud before any leaf opens, in early spring, from the small leaved bushes of the Tongmu mountains. It takes tens of thousands of buds, each nipped by hand, to make 500 grams of finished tea, which explains much of the price. The buds are withered, rolled gently enough to stay whole, oxidised and dried at modest heat. The related Yin Jun Mei, silver steed eyebrow, takes a bud with one leaf.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Picking standard and making",
-        "text": "The picking takes the single bud before any leaf opens, in early spring, from the small leaved bushes of the Tongmu mountains. It takes tens of thousands of buds, each nipped by hand, to make 500 grams of finished tea, which explains much of the price. The buds are withered, rolled gently enough to stay whole, oxidised and dried at modest heat. The related Yin Jun Mei, silver steed eyebrow, takes a bud with one leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yin Jun Mei picking cited; exact bud count and an unsupported taste comparison cut",
-        "evidenceIds": [
-          "EVIDENCE-F8AFDB344D54F0CA48AA19B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-jun-mei:common-impressions",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "common-impressions",
+    "claimId": "hua-juan:notice",
+    "pageId": "hua-juan",
+    "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
+      "grade": "hua-juan"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Unsmoked bud style",
-    "text": "People often notice a honeyed, floral and fruity smell, sometimes sweet potato or longan, a thick, sweet, smooth cup with very little bitterness, a golden orange to amber liquor, and small buds standing whole in the spent leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Unsmoked bud style",
-        "text": "People often notice a honeyed, floral and fruity smell, sometimes sweet potato or longan, a thick, sweet, smooth cup with very little bitterness, a golden orange to amber liquor, and small buds standing whole in the spent leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-jun-mei:definition",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "definition",
-    "label": "What Jin Jun Mei is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金骏眉",
-        "pinyin": "jin jun mei",
-        "gloss": "golden steed eyebrow"
-      },
-      {
-        "original": "芽头",
-        "pinyin": "ya tou",
-        "gloss": "single buds"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its home",
-    "text": "Jin Jun Mei is a red tea made of buds alone, first made in Tongmu in the Wuyi mountains of Fujian, the home of Zhengshan Xiaozhong. The name is usually rendered golden steed eyebrow, and the eyebrow is the small curved shape, which Chinese tea names often borrow. The dry leaf is fine, twisted and mixed black and gold. It is made the Lapsang way without pine smoke, so its sweetness comes from the leaf and the oxidation.",
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
     "sourceIds": [
-      "wiki-jinjunmei-zh"
+      "global-tea-hut-2019-04-p4",
+      "xia-aroma-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The type and its home",
-        "text": "Jin Jun Mei is a red tea made of buds alone, first made in Tongmu in the Wuyi mountains of Fujian, the home of Zhengshan Xiaozhong. The name is usually rendered golden steed eyebrow, and the eyebrow is the small curved shape, which Chinese tea names often borrow. The dry leaf is fine, twisted and mixed black and gold. It is made the Lapsang way without pine smoke, so its sweetness comes from the leaf and the oxidation.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Origin and buds cited; unproven reason for the word gold cut",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Now cited: process account for bamboo and pine, sensory study for age",
         "evidenceIds": [
-          "EVIDENCE-3BD033E8746E97CD7C9A5A07"
+          "EVIDENCE-64E3E349E25309C650828705",
+          "EVIDENCE-559BF2573DFA2DECF59C414C",
+          "EVIDENCE-644105FF72DF757BB39C2BE9"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "jin-jun-mei:history",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "history",
-    "label": "A tea with a birth year",
-    "axis": "type",
+    "claimId": "hua-juan:rolls-history",
+    "pageId": "hua-juan",
+    "sectionKey": "rolls-history",
+    "label": "Stopped and recovered",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
+      "grade": "hua-juan"
     },
     "terms": [
       {
-        "original": "江元勋",
-        "pinyin": "Jiang Yuanxun",
-        "gloss": "Tongmu tea maker"
-      },
-      {
-        "original": "梁骏德",
-        "pinyin": "Liang Junde",
-        "gloss": "tea maker credited with the first batches"
+        "original": "白沙溪",
+        "pinyin": "Baishaxi",
+        "gloss": "White Sand Creek, the factory"
       }
     ],
     "rev": 1,
-    "scope": "Creation in 2005",
-    "text": "Few Chinese teas can be dated so closely. In 2005 guests from Beijing staying in Tongmu suggested making the highest grade of Xiaozhong from buds alone. The Tongmu tea maker Jiang Yuanxun and his team worked it out that year, with the maker Liang Junde credited for the first batches. It sold at prices red tea had not seen at home and set off a wave of Chinese interest in unsmoked red tea, with bud red teas soon made in many other provinces.",
+    "scope": "Two published histories; the founding date is disputed.",
+    "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
     "sourceIds": [
-      "wiki-jinjunmei-zh"
+      "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p51"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Creation in 2005",
-        "text": "Few Chinese teas can be dated so closely. In 2005 guests from Beijing staying in Tongmu suggested making the highest grade of Xiaozhong from buds alone. The Tongmu tea maker Jiang Yuanxun and his team worked it out that year, with the maker Liang Junde credited for the first batches. It sold at prices red tea had not seen at home and set off a wave of Chinese interest in unsmoked red tea, with bud red teas soon made in many other provinces.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year and people checked on the Chinese page; company reference removed",
+        "scope": "Two published histories; the founding date is disputed.",
+        "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut accounts read in full; every date checked, second account now cited",
         "evidenceIds": [
-          "EVIDENCE-666056D3728D060076947861"
+          "EVIDENCE-CF0B06481AE8BD85EF46F06A",
+          "EVIDENCE-CD5581E5CDC12236988E2A37",
+          "EVIDENCE-C11184FB04469A596176171F",
+          "EVIDENCE-2AEC38BAD382CB936850A1D8"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "jin-jun-mei:name-ruling",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "name-ruling",
-    "label": "When a brand became a kind of tea",
-    "axis": "type",
+    "claimId": "hua-juan:storage-why",
+    "pageId": "hua-juan",
+    "sectionKey": "storage-why",
+    "label": "Why a log changes over the years",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
+      "grade": "hua-juan"
     },
-    "terms": [
-      {
-        "original": "通用名称",
-        "pinyin": "tongyong mingcheng",
-        "gloss": "generic name"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Chinese trademark history",
-    "text": "Two Tongmu companies applied to register the name as a trademark in 2007, and others in the village argued that it belonged to all of them. The trademark office refused in 2009 on the ground that it was the name of a kind of red tea, and in December 2013 the Beijing High People's Court ruled it a generic name that cannot be registered. So the words on a packet describe a style. They do not show that the tea came from Tongmu or from buds picked there.",
+    "scope": "Two 2026 studies of stored Qian Liang.",
+    "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
     "sourceIds": [
-      "wiki-jinjunmei-zh"
+      "xia-aroma-2026",
+      "xia-taste-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Chinese trademark history",
-        "text": "Two Tongmu companies applied to register the name as a trademark in 2007, and others in the village argued that it belonged to all of them. The trademark office refused in 2009 on the ground that it was the name of a kind of red tea, and in December 2013 the Beijing High People's Court ruled it a generic name that cannot be registered. So the words on a packet describe a style. They do not show that the tea came from Tongmu or from buds picked there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All dates checked on the Chinese page",
+        "scope": "Two 2026 studies of stored Qian Liang.",
+        "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both open studies read; claims match abstract, introduction and sample table",
         "evidenceIds": [
-          "EVIDENCE-9E845A75C2F5DF306DDCF3A4"
+          "EVIDENCE-FA477ADDCC139B25C5D46ECF",
+          "EVIDENCE-2FA57176FA80C6A6C0AE83D1",
+          "EVIDENCE-C505B623CD766CB4842C5129",
+          "EVIDENCE-E61A0564E3AE1CDBCA9B2850"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:aroma",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "aroma",
+    "label": "What it does as rock tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      }
+    ],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: floral and fruity group, highest totals with one other",
+        "evidenceIds": [
+          "EVIDENCE-BB7AB7973AEDFCB85F081082",
+          "EVIDENCE-40E882CB8B132D897492F9B2"
         ]
       }
     ],

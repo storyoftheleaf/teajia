@@ -5,939 +5,926 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "yancha:making",
-    "pageId": "yancha",
-    "sectionKey": "making",
-    "label": "How Wuyi rock tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "炭焙",
-        "pinyin": "tàn bèi",
-        "gloss": "charcoal roasting"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:meizhan",
-    "pageId": "yancha",
-    "sectionKey": "meizhan",
-    "label": "Meizhan",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "meizhan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅占",
-        "pinyin": "méi zhàn",
-        "gloss": "Meizhan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:notice-aged",
-    "pageId": "yancha",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Wuyi rock tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:roast-levels",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels",
-    "label": "Light, medium and full roast",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "轻火",
-        "pinyin": "qīng huǒ",
-        "gloss": "light roast"
-      },
-      {
-        "original": "中火",
-        "pinyin": "zhōng huǒ",
-        "gloss": "medium roast"
-      },
-      {
-        "original": "足火",
-        "pinyin": "zú huǒ",
-        "gloss": "full roast"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:roast-levels-why",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels-why",
-    "label": "Roast and the smell of baking",
-    "axis": "type",
+    "claimId": "wet-stored:definition",
+    "pageId": "wet-stored",
+    "sectionKey": "definition",
+    "label": "Damp on purpose",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "湿仓",
+        "pinyin": "shi cang",
+        "gloss": "wet store"
+      },
+      {
+        "original": "干仓",
+        "pinyin": "gan cang",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 1,
+    "scope": "The terms and their limits",
+    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The terms and their limits",
+        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-9DFA3E2764577D75BFB99A09",
+          "EVIDENCE-C442124031FC564C8C9A9D8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:history",
+    "pageId": "wet-stored",
+    "sectionKey": "history",
+    "label": "The Hong Kong stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
     },
     "terms": [],
-    "rev": 2,
-    "scope": "Roast and the smell of baking",
-    "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
+    "rev": 1,
+    "scope": "Hong Kong practice and the later reversal",
+    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
     "sourceIds": [
-      "qidan-roast-aroma-2024"
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Roast and the smell of baking",
-        "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning, among them 2-methylbutanal, 3-methylbutanal and 2-methylpyrazine, rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2024-05-22).",
+        "scope": "Hong Kong practice and the later reversal",
+        "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (4 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-138E6BF5CFCF951E4606F6BD"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Roast and the smell of baking",
-        "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-138E6BF5CFCF951E4606F6BD"
+          "EVIDENCE-C8C795183E279AB50D8A08C7",
+          "EVIDENCE-0A1C2C01949ABBD70F3B5FD6",
+          "EVIDENCE-A2E8E083813EA5811219A8B3",
+          "EVIDENCE-18D041AE49208A573994209E"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:rock-rhyme",
-    "pageId": "yancha",
-    "sectionKey": "rock-rhyme",
-    "label": "Rock rhyme",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岩韵",
-        "pinyin": "yán yùn",
-        "gloss": "rock rhyme"
-      },
-      {
-        "original": "岩骨花香",
-        "pinyin": "yán gǔ huā xiāng",
-        "gloss": "rock bone and floral fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:rougui",
-    "pageId": "yancha",
-    "sectionKey": "rougui",
-    "label": "Rougui",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "rougui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "cassia"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:shui-xian",
-    "pageId": "yancha",
-    "sectionKey": "shui-xian",
-    "label": "Shui Xian",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "shui",
-        "xian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian"
-      },
-      {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:zhuangyuan-hong",
-    "pageId": "yancha",
-    "sectionKey": "zhuangyuan-hong",
-    "label": "Zhuangyuan Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuàngyuán hóng",
-        "gloss": "Zhuangyuan red; a bush name, not a red tea"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "míng cóng",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuyi oolong named Zhuangyuan Hong",
-    "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuyi oolong named Zhuangyuan Hong",
-        "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow-label:definition",
-    "pageId": "yellow-label",
-    "sectionKey": "definition",
-    "label": "What Yellow Label means",
+    "claimId": "wet-stored:making",
+    "pageId": "wet-stored",
+    "sectionKey": "making",
+    "label": "In, turned, and out again",
     "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "grade": "yellow-label"
+      "grade": "wet-stored"
     },
     "terms": [
       {
-        "original": "黄标",
-        "pinyin": "huáng biāo",
-        "gloss": "yellow label; a name taken from the label colour"
+        "original": "退仓",
+        "pinyin": "tui cang",
+        "gloss": "retreat from the store"
       }
     ],
     "rev": 1,
-    "scope": "yellow-label",
-    "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
-    "sourceIds": [],
+    "scope": "Hong Kong style practice; durations vary",
+    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "yellow-label",
-        "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
-        "approvedAt": "2026-12-17",
-        "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
-        "evidenceIds": []
+        "scope": "Hong Kong style practice; durations vary",
+        "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2FC897FDE74E88AE1A5FB476",
+          "EVIDENCE-AE0A136C9EC56FBF7EC80F54"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:common-impressions",
-    "pageId": "yellow",
-    "sectionKey": "common-impressions",
+    "claimId": "wet-stored:notice",
+    "pageId": "wet-stored",
+    "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Yellow"
+      "grade": "wet-stored"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Across the family; styles differ",
-    "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
+    "scope": "Sensory and visual signs",
+    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Across the family; styles differ",
-        "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
+        "scope": "Sensory and visual signs",
+        "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:definition",
-    "pageId": "yellow",
+    "claimId": "wet-stored:water-why",
+    "pageId": "wet-stored",
+    "sectionKey": "water-why",
+    "label": "What the water switches on",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Measured effects of humidity on raw pu'er",
+    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "zhang-storage-environments-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Measured effects of humidity on raw pu'er",
+        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-52F54935958A6F8A90C39B08",
+          "EVIDENCE-8CF9A57BDFC034F49DCC53EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:aroma-why",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "aroma-why",
+    "label": "What a wet pile does to scent",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+    "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+    "sourceIds": [
+      "li-pile-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+        "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; sterile and natural piles, gallic acid test match; lotus gloss citation dropped",
+        "evidenceIds": [
+          "EVIDENCE-A540ED5AA701B4B00FFDA650",
+          "EVIDENCE-FD257669E341703CDBFC34C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:definition",
+    "pageId": "white-needle-golden-lotus",
     "sectionKey": "definition",
-    "label": "What yellow tea is",
-    "axis": "type",
-    "basis": "sourced",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "grade": "white-needle-golden-lotus"
     },
     "terms": [
       {
-        "original": "黄茶",
-        "pinyin": "huang cha",
-        "gloss": "yellow tea"
+        "original": "白针金莲",
+        "pinyin": "bai zhen jin lian",
+        "gloss": "white needle, golden lotus"
       },
       {
-        "original": "三黄",
-        "pinyin": "san huang",
-        "gloss": "the three yellows: dry leaf, liquor and spent leaf"
+        "original": "熟茶",
+        "pinyin": "shu cha",
+        "gloss": "ripe tea"
+      },
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
       }
     ],
     "rev": 1,
-    "scope": "The family as a Chinese processing class",
-    "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
+    "scope": "Meaning of the name and what it is",
+    "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the name and what it is",
+        "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Five of six places agree that the name is a ripe tea",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:lotus",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "lotus",
+    "label": "An older lotus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "芽茶",
+        "pinyin": "ya cha",
+        "gloss": "bud tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The lotus comparison in a book of 1775",
+    "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
     "sourceIds": [
-      "wiki-huangcha-zh"
+      "global-tea-hut-2018-12-p19"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The family as a Chinese processing class",
-        "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Extra step cited; three yellows also in two opened studies; size ranking cut",
+        "scope": "The lotus comparison in a book of 1775",
+        "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Date and words opened in the 2018 history",
         "evidenceIds": [
-          "EVIDENCE-D959017A5DAA70941FD9F74F"
+          "EVIDENCE-6D50A62DFD4F00E07EC99147"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:grades",
-    "pageId": "yellow",
+    "claimId": "white-needle-golden-lotus:notice",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas under this name",
+    "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of teas under this name",
+        "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of six places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:raw-question",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "raw-question",
+    "label": "Why some old ripe tea is called raw",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why old ripe tea can be taken for raw",
+    "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why old ripe tea can be taken for raw",
+        "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Partial fermentation line opened",
+        "evidenceIds": [
+          "EVIDENCE-EF941ED73B8686C7595AD52D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:two-names",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "two-names",
+    "label": "Two orders of the same words",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "金针白莲",
+        "pinyin": "jin zhen bai lian",
+        "gloss": "golden needle, white lotus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Relation of the two names",
+    "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Relation of the two names",
+        "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree on the earlier name; the dispute is stated as open",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:ageing",
+    "pageId": "white",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "老白茶",
+        "pinyin": "lǎo bái chá",
+        "gloss": "old white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Well-made, dry white tea is kept to age, and the trade speaks of new white tea and old white tea, lao bai cha. Over the years it changes rather than going stale: the fresh hay and floral notes give way to honey, dried fruit, jujube, herbs and wood, the liquor turns deeper and redder, and the body rounder and thicker. There is no agreed number of years at which white tea counts as aged. Keep it dry, sealed and away from light, damp and strong smells.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "Well-made, dry white tea is kept to age, and the trade speaks of new white tea and old white tea, lao bai cha. Over the years it changes rather than going stale: the fresh hay and floral notes give way to honey, dried fruit, jujube, herbs and wood, the liquor turns deeper and redder, and the body rounder and thicker. There is no agreed number of years at which white tea counts as aged. Keep it dry, sealed and away from light, damp and strong smells.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:brewing",
+    "pageId": "white",
+    "sectionKey": "brewing",
+    "label": "Brewing white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The more delicate the leaf, the cooler the water. Silver Needle and young White Peony take water well below the boil, roughly 75 to 95°C; Shou Mei and aged white tea take water near or at the boil. In a gaiwan or small pot, about 3 to 7 grams to 100 to 150 ml, with short steeps that lengthen each round. White tea is light and bulky, so weigh it rather than measure by the spoon.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:common-impressions",
+    "pageId": "white",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:definition",
+    "pageId": "white",
+    "sectionKey": "definition",
+    "label": "What white tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "白茶",
+        "pinyin": "bái chá",
+        "gloss": "white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:fuding-and-zhenghe",
+    "pageId": "white",
+    "sectionKey": "fuding-and-zhenghe",
+    "label": "Fuding and Zhenghe",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "福鼎大白",
+        "pinyin": "fúdǐng dàbái",
+        "gloss": "Fuding Da Bai"
+      },
+      {
+        "original": "政和大白",
+        "pinyin": "zhènghé dàbái",
+        "gloss": "Zhenghe Da Bai"
+      }
+    ],
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, with large, plump, downy buds, and Zhenghe Da Bai, a taller bush with smaller buds. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-6EFDE3061665F82C129E0B05",
+          "EVIDENCE-CEF500EE4B3A810A0F1EB661"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:grades",
+    "pageId": "white",
     "sectionKey": "grades",
-    "label": "Buds, small leaf, large leaf",
+    "label": "The kinds of white tea",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "White"
     },
     "terms": [
       {
-        "original": "黄芽茶",
-        "pinyin": "huang ya cha",
-        "gloss": "yellow bud tea"
+        "original": "白毫银针",
+        "pinyin": "báiháo yínzhēn",
+        "gloss": "Silver Needle"
       },
       {
-        "original": "黄小茶",
-        "pinyin": "huang xiao cha",
-        "gloss": "small yellow tea"
+        "original": "白牡丹",
+        "pinyin": "bái mǔdān",
+        "gloss": "White Peony"
       },
       {
-        "original": "黄大茶",
-        "pinyin": "huang da cha",
-        "gloss": "large yellow tea"
+        "original": "贡眉",
+        "pinyin": "gòng méi",
+        "gloss": "Gong Mei"
+      },
+      {
+        "original": "寿眉",
+        "pinyin": "shòu méi",
+        "gloss": "Shou Mei"
       }
     ],
-    "rev": 1,
-    "scope": "The three classes by plucking",
-    "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
-    "sourceIds": [
-      "wiki-huangcha-zh"
-    ],
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. The national standard uses Gong Mei in a second sense, for leaf from bushes grown from seed. A grade name says how the leaf was picked; it says nothing about where it grew.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The three classes by plucking",
-        "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. The national standard uses Gong Mei in a second sense, for leaf from bushes grown from seed. A grade name says how the leaf was picked; it says nothing about where it grew.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three classes and named teas checked on the Chinese page",
-        "evidenceIds": [
-          "EVIDENCE-3A641AB78AC0F23E893181C7"
-        ]
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:history",
-    "pageId": "yellow",
+    "claimId": "white:history",
+    "pageId": "white",
     "sectionKey": "history",
-    "label": "How old it is",
+    "label": "How white tea began",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "White"
     },
-    "terms": [
-      {
-        "original": "贡茶",
-        "pinyin": "gong cha",
-        "gloss": "tribute tea"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Origin of the family; dates disputed",
-    "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p37",
-      "wiki-huoshan-zh"
-    ],
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Origin of the family; dates disputed",
-        "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both tellings now cited to opened sources; invented discovery scene cut",
-        "evidenceIds": [
-          "EVIDENCE-32145B7B1B2E7AE474C7DACE",
-          "EVIDENCE-5AB8ADA96FA8E4F0E154F133"
-        ]
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:junshan",
-    "pageId": "yellow",
-    "sectionKey": "junshan",
-    "label": "Junshan Yinzhen",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
-      {
-        "original": "君山银针",
-        "pinyin": "Junshan yinzhen",
-        "gloss": "silver needle of Jun mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named tea from Junshan island",
-    "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The named tea from Junshan island",
-        "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every fact checked on the Chinese page",
-        "evidenceIds": [
-          "EVIDENCE-52AC5F971BD0E90050E29DAC",
-          "EVIDENCE-4097D8058576D85C90AA105D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow:making",
-    "pageId": "yellow",
+    "claimId": "white:making",
+    "pageId": "white",
     "sectionKey": "making",
-    "label": "How it is made",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
-      {
-        "original": "闷黄",
-        "pinyin": "men huang",
-        "gloss": "smothering to yellow"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fix, smother, dry; variants by house and place",
-    "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
-    "sourceIds": [
-      "fan-yellowing-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fix, smother, dry; variants by house and place",
-        "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yellowing as the step that parts it from green tea is cited",
-        "evidenceIds": [
-          "EVIDENCE-AEA1EA2AC170AD2FB96DD9E2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow:mengding-huoshan",
-    "pageId": "yellow",
-    "sectionKey": "mengding-huoshan",
-    "label": "Mengding Huangya and Huoshan Huangya",
+    "label": "How white tea is made",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Mengding huangya",
-        "gloss": "yellow buds of Mengding"
-      },
-      {
-        "original": "霍山黄芽",
-        "pinyin": "Huoshan huangya",
-        "gloss": "yellow buds of Huoshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two named bud teas",
-    "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wiki-huoshan-zh",
-      "wiki-mengding-huangya-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two named bud teas",
-        "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three rounds now cited to the study; shapes matched to the opened pages",
-        "evidenceIds": [
-          "EVIDENCE-2F6B790B6752DB611B3264F1",
-          "EVIDENCE-1C73843BD3360FE60F43AAA4",
-          "EVIDENCE-13F213F19B825ADF3A4C511F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow:smothering-why",
-    "pageId": "yellow",
-    "sectionKey": "smothering-why",
-    "label": "What the smothering does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
+      "type": "White"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Two laboratory trials, one cultivar each",
-    "text": "Fixing has already stopped the leaf's own enzymes, so what follows is mostly the slow work of warmth and water. A 2022 study of one tea, smothered for up to 13 hours, found that catechins and flavonol glycosides, the sources of much bitterness and grip, fell as the hours passed. The grassy green aroma and the brothy edge faded while sweetness and mellowness rose. Sweet taste and smell peaked at about 10 hours, after which an over oxidised smell crept in. A 2019 study of another tea found more soluble sugars, amino acids and theaflavins after longer smothering. Longer is not simply better: the maker has a window to hit.",
-    "sourceIds": [
-      "an-yellowing-time-2019",
-      "fan-yellowing-2022"
-    ],
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Two laboratory trials, one cultivar each",
-        "text": "Fixing has already stopped the leaf's own enzymes, so what follows is mostly the slow work of warmth and water. A 2022 study of one tea, smothered for up to 13 hours, found that catechins and flavonol glycosides, the sources of much bitterness and grip, fell as the hours passed. The grassy green aroma and the brothy edge faded while sweetness and mellowness rose. Sweet taste and smell peaked at about 10 hours, after which an over oxidised smell crept in. A 2019 study of another tea found more soluble sugars, amino acids and theaflavins after longer smothering. Longer is not simply better: the maker has a window to hit.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; the 10 hour peak corrected to sweet taste and aroma",
-        "evidenceIds": [
-          "EVIDENCE-3A1CAB1E7C3B012FA5BB0740",
-          "EVIDENCE-A60759BD5F377F5AEA4EBE13",
-          "EVIDENCE-DF0A9F76598361DC05D8EF52"
-        ]
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yi-bang-village-yunnan:forest-gardens",
-    "pageId": "yi-bang-village-yunnan",
-    "sectionKey": "forest-gardens",
-    "label": "Gardens in the forest",
-    "axis": "place",
-    "basis": "sourced",
+    "claimId": "white:notice-aged",
+    "pageId": "white",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "yibang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼松",
-        "pinyin": "Mànsōng",
-        "gloss": "a village of Yibang"
-      },
-      {
-        "original": "曼拱",
-        "pinyin": "Màngǒng",
-        "gloss": "a village of Yibang"
-      },
-      {
-        "original": "大黑林",
-        "pinyin": "Dàhēi lín",
-        "gloss": "big dark forest"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old gardens and villages of Yibang",
-    "text": "Most of the old tea that is left stands around the villages of Malishu, Yibang and Mangong. About 4 km from Mangong, tea trees grow inside the Dahei Forest, the big dark forest, among tall old growth and close to a stretch of the old tea horse road. Mansong, another village on this mountain, has a name of its own as a source of Qing tribute tea, and its tea is often sold as Mansong with no mention of Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old gardens and villages of Yibang",
-        "text": "Most of the old tea that is left stands around the villages of Malishu, Yibang and Mangong. About 4 km from Mangong, tea trees grow inside the Dahei Forest, the big dark forest, among tall old growth and close to a stretch of the old tea horse road. Mansong, another village on this mountain, has a name of its own as a source of Qing tribute tea, and its tea is often sold as Mansong with no mention of Yibang.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Forest garden quote checked; Mansong as tribute village on Yibang found in four places",
-        "evidenceIds": [
-          "EVIDENCE-5A8FB471031F629A116649A1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yi-bang-village-yunnan:history-history",
-    "pageId": "yi-bang-village-yunnan",
-    "sectionKey": "history-history",
-    "label": "The capital of the tea mountains",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yibang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曹当斋",
-        "pinyin": "Cáo Dāngzhāi",
-        "gloss": "Cao Dangzhai, Qing local chief of Yibang"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing rise and later decline of Yibang",
-    "text": "In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing rise and later decline of Yibang",
-        "text": "In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates and names checked in two opened articles; disputed peak population left out",
-        "evidenceIds": [
-          "EVIDENCE-8172B423EEC4271F4097973D",
-          "EVIDENCE-471042E1C4617A0BDF665E5B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yi-bang-village-yunnan:known-for",
-    "pageId": "yi-bang-village-yunnan",
-    "sectionKey": "known-for",
-    "label": "What Yibang is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yibang"
-      ]
+      "type": "White"
     },
     "terms": [],
     "rev": 1,
-    "scope": "General reputation, not any lot",
-    "text": "Yibang's small leaf tea, above all from around Malishu, is liked for its fragrance, a delicate liquor and a fresh taste that lingers. Among the six mountains it sits at the light end, while Manzhuan and Youle are described as the strong ones. The mountain grows large leaf too, so the name alone does not say which leaf went into a cake.",
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white:pressing",
+    "pageId": "white",
+    "sectionKey": "pressing",
+    "label": "Pressed white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+        "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wild:definition",
+    "pageId": "wild",
+    "sectionKey": "definition",
+    "label": "What wild means on a tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wild"
+    },
+    "terms": [
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      },
+      {
+        "original": "荒野",
+        "pinyin": "huāngyě",
+        "gloss": "wild-grown; a planted garden left untended"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wild",
+    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wild",
+        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is backed by the research: huang ye means planted gardens later abandoned and is not truly wild tea (agreed by 4 of 5 and 3 of 5 sources), true wild tea is rarely sold, and sellers use the two words loosely. The text keeps the grade apart from type and place, adds no family or style, uses no em dashes, and opens on a real fact in plain, direct words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wild:ye-fang",
+    "pageId": "wild",
+    "sectionKey": "ye-fang",
+    "label": "Ye fang on a label",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wild"
+    },
+    "terms": [
+      {
+        "original": "野放",
+        "pinyin": "yěfàng",
+        "gloss": "let go wild; planted trees left untended"
+      },
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ye fang on a wild tea's label",
+    "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ye fang on a wild tea's label",
+        "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+        "approvedAt": "2026-12-11",
+        "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:altitude-why",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "altitude-why",
+    "label": "What height does, and does not do",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "the plant used in the 2022 study"
+      }
+    ],
+    "rev": 1,
+    "scope": "Studies of altitude in Chaozhou Dancong",
+    "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p31"
+      "dancong-gardens-2025",
+      "wang-lingtou-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Yibang's small leaf tea, above all from around Malishu, is liked for its fragrance, a delicate liquor and a fresh taste that lingers. Among the six mountains it sits at the light end, while Manzhuan and Youle are described as the strong ones. The mountain grows large leaf too, so the name alone does not say which leaf went into a cake.",
+        "scope": "Studies of altitude in Chaozhou Dancong",
+        "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote checked; narrowed to the small leaf tea it describes",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both papers opened; the 2025 result was misread as low beats high and is corrected; missed quote replaced",
         "evidenceIds": [
-          "EVIDENCE-EEC02D8EF67C6C445520996C"
+          "EVIDENCE-B17CAB54CA208BFD47EC720D",
+          "EVIDENCE-5A8BC85C412AAE9EE5F8D527",
+          "EVIDENCE-5CEB1DF09279480137673B6C"
         ]
       }
     ],

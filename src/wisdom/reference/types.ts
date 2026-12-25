@@ -36,7 +36,7 @@ export interface PublicTeaReferenceSource {
   url: string;
 }
 
-export type PublicTeaReferencePageKind = 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar';
+export type PublicTeaReferencePageKind = 'named_tea' | 'tea_family' | 'tea_type' | 'major_region' | 'tea_area' | 'leaf_grade' | 'cultivar' | 'producer';
 
 export interface PublicTeaReferencePageSection {
   key: string;

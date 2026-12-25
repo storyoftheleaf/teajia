@@ -5,11 +5,101 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2016-09-p49",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "A History of Taiwanese Oolong",
+    "author": "Ruan Yi Ming",
+    "publishedDate": "2016-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-11-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Calm Fragrance, honey fragrance oolong from Mingjian",
+    "author": "",
+    "publishedDate": "2016-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Origins of Liu Bao",
+    "author": "",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p21",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Modern Liu Bao Tea",
+    "author": "Wuzhou City Agricultural Bureau",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p43",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Tracing the History of Liu Bao, by He Zhiqiang, Global Tea Hut, December 2016",
+    "author": "",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p45",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "One Hundred Baskets",
+    "author": "Luo Yingyin",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-02-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Tea of the Month: Vitality, Global Tea Hut, February 2017",
+    "author": "",
+    "publishedDate": "2017-02",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-03-p15",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Luxi Village",
+    "author": "Luo Yingyin",
+    "publishedDate": "2017-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-03-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Black Tea Family",
+    "author": "Yan Jie",
+    "publishedDate": "2017-03",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2017-03-p3",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
     "title": "Tea of the Month: Golden Thread, 2016 Liu An, Qimen",
     "author": "",
+    "publishedDate": "2017-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-03-p31",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "A Look at Liu An's Names",
+    "author": "Lu Tungjun",
     "publishedDate": "2017-03",
     "url": "https://globalteahut.org"
   },
@@ -29,6 +119,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tasting Aged Liu An, by Zhang Yaoyue, Global Tea Hut, March 2017",
     "author": "",
     "publishedDate": "2017",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-04-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Heavenly Blossom, green tea and blossoms from Mingjian",
+    "author": "",
+    "publishedDate": "2017-04",
     "url": "https://globalteahut.org"
   },
   {
@@ -167,6 +266,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2017-11-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "A Shou Puerh Journal",
+    "author": "Ho King Shing",
+    "publishedDate": "2017-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-11-p23",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Art of Fermentation",
+    "author": "Chen Jr-Tung",
+    "publishedDate": "2017-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-11-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Ways of Ripening Puerh",
+    "author": "Liao Yirong",
+    "publishedDate": "2017-11",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2017-11-p49",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -239,6 +365,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2018-05-p25",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tianmu Kilns in Fujian",
+    "author": "Li Jian'an",
+    "publishedDate": "2018-05",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2018-06-p19",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -302,6 +437,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2018-09-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pure and Organic Clean Tea",
+    "author": "",
+    "publishedDate": "2018-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2018-09-p45",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -347,6 +491,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2018-12-p43",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Masterpiece Era: Red Mark",
+    "author": "Chen Zhitong",
+    "publishedDate": "2018-12",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2018-12-p53",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -380,6 +533,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "The Dark Horse of the Old Tea Road",
     "author": "Luo Ying Yin",
     "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-07-p31",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Anji and Jing Mountain",
+    "author": "Mascha Coetzee, Katrine Friis Olsen",
+    "publishedDate": "2019-07",
     "url": "https://globalteahut.org"
   },
   {
@@ -725,183 +887,21 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.gxdag.org.cn/show/338/17006"
   },
   {
-    "sourceId": "guo-tieguanyin-benshan-2019",
-    "publisher": "BMC Genomics",
+    "sourceId": "guapian-germplasm-2025",
+    "publisher": "BMC Plant Biology",
     "publisherRoleLabel": "Original research",
-    "title": "De novo transcriptome and phytochemical analyses reveal differentially expressed genes and characteristic secondary metabolites in the original oolong tea cultivar Tieguanyin compared with cultivar Benshan",
-    "author": "Guo and others",
-    "publishedDate": "2019-04",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446291/"
-  },
-  {
-    "sourceId": "he-shaking-2026",
-    "publisher": "Science and Technology of Food Industry",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of Controlled Shaking and Withering Stage on the Flavor Profiles of Three Guangdong Dancong Tea Cultivars",
-    "author": "Chang He et al.",
-    "publishedDate": "2026-08",
-    "url": "https://doaj.org/article/c1a2a1e7be8c456ca7765489ad0d2375"
-  },
-  {
-    "sourceId": "he-suitability-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Study on the Suitability of Tea Cultivars for Processing Oolong Tea from the Perspective of Aroma",
-    "author": "He Chang et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498329/"
-  },
-  {
-    "sourceId": "hengzhou-zhwiki",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Hengzhou",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%A8%AA%E5%B7%9E%E5%B8%82"
-  },
-  {
-    "sourceId": "herz-schooler-2002",
-    "publisher": "American Journal of Psychology",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "A naturalistic study of autobiographical memories evoked by olfactory and visual cues: testing the Proustian hypothesis",
-    "author": "",
-    "publishedDate": "2002",
-    "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346"
-  },
-  {
-    "sourceId": "hong-benshan-2023",
-    "publisher": "Heliyon",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of processing procedures on the formation of aroma intensity and odor characteristic of Benshan tea",
-    "author": "Hong and others",
-    "publishedDate": "2023-03",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070919/"
-  },
-  {
-    "sourceId": "hsieh-lowp-2014",
-    "publisher": "MDPI Sustainability",
-    "publisherRoleLabel": "Original research",
-    "title": "Application of Low-Phosphorous Fertilizers on Tea Plantations as a Novel Best Management Practice",
-    "author": "Chi-Feng Chen and others",
-    "publishedDate": "2014-10",
-    "url": "https://www.mdpi.com/2071-1050/6/10/6985"
-  },
-  {
-    "sourceId": "hu-2024",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Morphological variation and genetic diversity of Aspergillus cristatus in Chinese dark tea",
-    "author": "Hu Z",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180798/"
-  },
-  {
-    "sourceId": "hu-oolong-spectra-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Distinguishing Different Varieties of Oolong Tea by Fluorescence Hyperspectral Technology Combined with Chemometrics",
-    "author": "Hu and others",
-    "publishedDate": "2022-08",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9368096/"
-  },
-  {
-    "sourceId": "hu-taiwan-ssr-2023",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "SSR-based molecular diagnosis for Taiwan tea cultivars and its application in identifying cultivar composition of the processed tea",
-    "author": "Chih-Yi Hu, Hsien-Tsung Tsai, Chui-Feng Chiu",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629914/"
-  },
-  {
-    "sourceId": "hu-tea-germplasm-2014",
-    "publisher": "Botanical Studies",
-    "publisherRoleLabel": "Original research",
-    "title": "Development of STS and CAPS markers for variety identification and genetic diversity analysis of tea germplasm in Taiwan",
-    "author": "Chih-Yi Hu, You-Zen Tsai, Shun-Fu Lin",
-    "publishedDate": "2014",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5430312/"
-  },
-  {
-    "sourceId": "huang-stems-2024",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Effect of tea stems on the quality formation of large-leaf yellow tea: Sensomics and flavoromics approaches",
-    "author": "Huang Wenjing and colleagues",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11406333/"
-  },
-  {
-    "sourceId": "huangshan-landraces-2025",
-    "publisher": "PLOS ONE (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Core collection construction and genetic diversity analysis of tea plant accessions in Huangshan city using SSR markers",
-    "author": "",
+    "title": "Genetic diversity analysis and core germplasm construction of tea plants in Lu'an",
+    "author": "Wang Y. et al.",
     "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12021250/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853565/"
   },
   {
-    "sourceId": "hung-taiwan-native-teas-2026",
-    "publisher": "PubMed Central",
+    "sourceId": "guapian-grain-rain-2024",
+    "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
-    "title": "Unveiling Fermentation Effects on the Functional Composition of Taiwanese Native Teas",
-    "author": "Wei-Ting Hung, Chih-Chun Kuo, Jheng-Jhe Lu",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
-  },
-  {
-    "sourceId": "japan-breeding-review-2026",
-    "publisher": "Breeding Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Advances in tea breeding in Japan: from traditional methods to genomic approaches",
-    "author": "Yoshiki Ishiguro et al.",
-    "publishedDate": "2026-03",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437166/"
-  },
-  {
-    "sourceId": "japan-ssr-parentage-2021",
-    "publisher": "Breeding Science (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Parentage analysis of tea cultivars in Japan based on simple sequence repeat markers",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784347/"
-  },
-  {
-    "sourceId": "jasmine-lactone-2018",
-    "publisher": "Peer-reviewed article",
-    "publisherRoleLabel": "Original research",
-    "title": "Biosynthesis of Jasmine Lactone in Tea (Camellia sinensis) Leaves and Its Formation in Response to Multiple Stresses",
-    "author": "",
-    "publishedDate": "2018",
-    "url": "https://europepmc.org/article/MED/29605993"
-  },
-  {
-    "sourceId": "jia-rhizosphere-2025",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones",
-    "author": "Jia Xiaoli et al.",
-    "publishedDate": "2025-11",
-    "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2025.1704146/full"
-  },
-  {
-    "sourceId": "jiang-2024-fujian-snp",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Analysis of the Genetic Diversity in Tea Plant Germplasm in Fujian Province Based on Restriction Site-Associated DNA Sequencing",
-    "author": "Lele Jiang et al.",
+    "title": "Quality of Lu'an Guapian tea during the Grain Rain period",
+    "author": "Wu Y. et al.",
     "publishedDate": "2024",
-    "url": "https://www.mdpi.com/2223-7747/13/1/100"
-  },
-  {
-    "sourceId": "jingdong-market-plants-2025",
-    "publisher": "Journal of Ethnobiology and Ethnomedicine",
-    "publisherRoleLabel": "Original research",
-    "title": "Wisdom in periodic markets and traditionally used edible and medicinal plants in Jingdong intermontane region, Southwest China",
-    "author": "Ziyuan Li, Qing Zhang and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673743/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11283131/"
   }
 ];

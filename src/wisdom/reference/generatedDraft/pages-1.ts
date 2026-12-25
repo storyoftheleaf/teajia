@@ -38,6 +38,53 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "aged-oolong",
+    "slug": "aged-oolong",
+    "kind": "tea_type",
+    "label": "Aged oolong",
+    "visibility": "public",
+    "nativeName": "老乌龙",
+    "parentId": "oolong",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p5",
+      "kuo-2011",
+      "liu-2026",
+      "oolong-storage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Two kinds of old oolong",
+        "sourceIds": [
+          "global-tea-hut-2013-11-p5"
+        ]
+      },
+      {
+        "key": "re-roast",
+        "label": "The argument over roasting again",
+        "sourceIds": [
+          "global-tea-hut-2013-11-p5"
+        ]
+      },
+      {
+        "key": "smell-why",
+        "label": "Why it smells different",
+        "sourceIds": [
+          "kuo-2011"
+        ]
+      },
+      {
+        "key": "taste-why",
+        "label": "What the years take and leave",
+        "sourceIds": [
+          "liu-2026",
+          "oolong-storage-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ailao-mountain",
     "slug": "ailao-mountain",
     "kind": "tea_area",
@@ -279,6 +326,67 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "anji-bai-cha",
+    "slug": "anji-bai-cha",
+    "kind": "cultivar",
+    "label": "Bai Ye No. 1 (Anji Bai Cha)",
+    "visibility": "public",
+    "nativeName": "白叶一号",
+    "growsIn": "zhejiang",
+    "leaf": "green",
+    "sourceIds": [
+      "anji-bai-cha-wikipedia-zh",
+      "global-tea-hut-2019-07-p31",
+      "li-anji-metabolites-2015",
+      "li-white-leaf-proteome-2011",
+      "wikipedia-en-anji-bai-cha-2026",
+      "xu-anji-acetylome-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A white leaf, a green tea",
+        "sourceIds": [
+          "anji-bai-cha-wikipedia-zh",
+          "xu-anji-acetylome-2017"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "One wild bush",
+        "sourceIds": [
+          "anji-bai-cha-wikipedia-zh",
+          "global-tea-hut-2019-07-p31",
+          "wikipedia-en-anji-bai-cha-2026"
+        ]
+      },
+      {
+        "key": "season",
+        "label": "A short white spring",
+        "sourceIds": [
+          "anji-bai-cha-wikipedia-zh",
+          "li-white-leaf-proteome-2011"
+        ]
+      },
+      {
+        "key": "albino-why",
+        "label": "Why the leaf turns white",
+        "sourceIds": [
+          "li-anji-metabolites-2015",
+          "li-white-leaf-proteome-2011",
+          "xu-anji-acetylome-2017"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "li-anji-metabolites-2015"
+        ]
+      }
+    ]
+  },
+  {
     "id": "anxi",
     "slug": "anxi",
     "kind": "major_region",
@@ -333,7 +441,6 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Assam",
     "visibility": "public",
     "nativeName": "阿萨姆",
-    "growsIn": "yuchi",
     "leaf": "red-dark",
     "sourceIds": [
       "genomic-barcodes-thea-2025",
@@ -462,6 +569,70 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "bai-hao-yin-zhen",
+    "slug": "bai-hao-yin-zhen",
+    "kind": "tea_type",
+    "label": "Silver Needle",
+    "visibility": "public",
+    "nativeName": "白毫银针",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026",
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bud and nothing else",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "A short window",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Older than its big buds",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "quiet-cup-why",
+        "label": "Why a rich bud gives a quiet cup",
+        "sourceIds": [
+          "fuding-white-infusions-2018",
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "two-styles",
+        "label": "Fuding and Zhenghe needles",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bai-ji-guan",
     "slug": "bai-ji-guan",
     "kind": "cultivar",
@@ -533,6 +704,62 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2015-06-p3",
           "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan",
+    "slug": "bai-mu-dan",
+    "kind": "tea_type",
+    "label": "White Peony",
+    "visibility": "public",
+    "nativeName": "白牡丹",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "fujian-white-cultivars-2026",
+      "wikipedia-en-baimudan-2026",
+      "zhenghe-peony-storage-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bud with its leaves",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "A long wither and a light hand",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "What the leaves add to the bud",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "ageing-why",
+        "label": "What twelve years do to it",
+        "sourceIds": [
+          "zhenghe-peony-storage-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
         ]
       }
     ]
@@ -728,243 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "in-hsinchu",
         "label": "Beipu and the rest of Hsinchu",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ben-shan",
-    "slug": "ben-shan",
-    "kind": "cultivar",
-    "label": "Ben Shan",
-    "visibility": "public",
-    "nativeName": "本山",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023",
-      "hu-oolong-spectra-2022",
-      "wang-snp-pedigree-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Ben Shan, the close relative",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "guo-tieguanyin-benshan-2019",
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "A child of Tie Guan Yin",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What 45 letters can and cannot say",
-        "sourceIds": [
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How to tell the two bushes apart",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "What it is made into",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "hong-benshan-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "hong-benshan-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bi-luo-chun",
-    "slug": "bi-luo-chun",
-    "kind": "tea_type",
-    "label": "Bi Luo Chun",
-    "visibility": "public",
-    "nativeName": "碧螺春",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-en",
-      "wiki-biluochun-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Bi Luo Chun is",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Scary fragrance and an emperor",
-        "sourceIds": [
-          "wiki-biluochun-en",
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Buds rubbed into snails",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "gardens",
-        "label": "Tea under fruit trees",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "bushes-why",
-        "label": "The bushes are a crowd",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What is in the white down",
-        "sourceIds": [
-          "cao-trichomes-2020"
-        ]
-      },
-      {
-        "key": "elsewhere",
-        "label": "The name in Yunnan, Taiwan and beyond",
-        "sourceIds": [
-          "wiki-biluochun-en"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "bingdao",
-    "slug": "bingdao",
-    "kind": "tea_area",
-    "label": "Bingdao",
-    "visibility": "public",
-    "nativeName": "冰岛",
-    "parentId": "lincang",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Bingdao is",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-is-line",
-        "label": "Bingdao in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages",
-        "label": "The five villages",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages-line",
-        "label": "Five villages in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Bingdao is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for-line",
-        "label": "Bingdao in the cup",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees",
-        "label": "Old trees and the seed garden",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees-line",
-        "label": "Old trees in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "why-prized",
-        "label": "Why Bingdao costs so much",
-        "sourceIds": []
-      },
-      {
-        "key": "why-prized-line",
-        "label": "The price in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Bingdao on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "blue-seal-green-label",
-    "slug": "blue-seal-green-label",
-    "kind": "leaf_grade",
-    "label": "Blue Seal Green Label",
-    "visibility": "draft",
-    "nativeName": "蓝印绿标",
-    "parentId": "sheng",
-    "classOf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": []
-      },
-      {
-        "key": "not-a-grade",
-        "label": "A name for a wrapper, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-does-not-prove",
-        "label": "What the label does not prove",
         "sourceIds": []
       }
     ]

@@ -18,7 +18,7 @@ Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunna
 
 ## Where it comes from and how it is made {#how-made-and-sold}
 
-The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.
+The buds come from wild trees that grow scattered through the forests of Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.
 
 ## Which plant it comes from {#which-plant}
 

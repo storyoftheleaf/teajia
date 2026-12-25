@@ -37,7 +37,7 @@ Models (Adrian kept this split on 2026-11-27): Sonnet researches and writes Wisd
 - Never recompose the seven teas whose wording Adrian reviewed line by line (`worker/src/wisdomWordingReview.json`: Y562 Black Box, Naka Gushu, Yiwu Gushu, Ripe Puerh Brick 1990, Pasha Village, Aged Northern Vietnam, Xiniu Tang Gushu). A rewrite breaks that review.
 - Recomposing a tea replaces its approved entry with a draft. Before shipping, restore from main any entry that did not pass, or the tea loses its live text.
 - A county name is not a maker. "Menghai" was removed from the Menghai Tea Factory match words on 2026-11-27; do not add a bare place word to a producer's alt names again.
-- Reference topic pages (`kind: reference_topic`, which includes every producer page) must stay `visibility: draft`; the builder refuses them public. Their approved claims still feed entries.
+- Reference topic pages (`kind: reference_topic`) must stay `visibility: draft`; the builder refuses them public. A factory whose page is fact-checked and sourced moves to `kind: producer`, which may be public and shows in full at `/wisdom/producer/<id>`. Their approved claims still feed entries.
 - The composer runs in the cloud too: the `claude` CLI is installed there, about 30 seconds a tea, six in parallel is fine.
 
 - Several sessions share this repo. Push with a temporary index on top of `origin/main` (`git read-tree origin/main`, add only your files, `git commit-tree`, push `"${C}:refs/heads/main"`; in zsh write `${C}`). Never commit `.claude/launch.json`.

@@ -1,0 +1,12 @@
+{
+  "id": "yongde",
+  "name": "Yongde",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": null,
+  "description": "A county of Lincang in western Yunnan, with old village gardens such as Mangfei and its own Da Xue Shan.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

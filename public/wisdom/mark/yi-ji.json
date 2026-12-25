@@ -3,12 +3,14 @@
   "name": "Yi Ji",
   "chineseName": "一级",
   "altNames": [
+    "Yiji",
+    "一級",
     "First Grade"
   ],
   "appliesToTypes": [
     "Dark"
   ],
-  "description": "A first-grade classification referring to leaf size and quality, indicating the finest, most tender material, typically from spring harvests.",
+  "description": "First grade raw leaf in Anhua dark tea, a tender picking that sits just below the premium grade.",
   "holding": "marks",
   "license": "CC BY 4.0, see LICENSE.txt",
   "source": "https://teajia.com/wisdom/"
