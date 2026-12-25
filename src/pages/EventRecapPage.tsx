@@ -76,7 +76,7 @@ const EventRecapPage: React.FC = () => {
   if (recap.isError && !recap.data) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-tea-bg px-6">
-        <LoadFailed sentence="Could not open the recap just now." onRetry={() => void recap.refetch()} />
+        <LoadFailed centred sentence="Could not open the recap just now." onRetry={() => void recap.refetch()} />
       </div>
     );
   }

@@ -395,7 +395,7 @@ const JourneyPage: React.FC = () => {
   if (!journey && isError && couldNotLoad(error)) {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
-        <LoadFailed sentence="Could not open your journey just now." onRetry={() => void refetch()} />
+        <LoadFailed centred sentence="Could not open your journey just now." onRetry={() => void refetch()} />
       </div>
     );
   }
