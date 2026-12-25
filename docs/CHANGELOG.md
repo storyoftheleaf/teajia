@@ -1,3 +1,7 @@
+## 2026-12-25: A shop address with a "#" in it opens
+
+Three jade squares have addresses such as `jade-square-antique-style-#15` from before addresses were cleaned, and opening one said Not Found. The public product readers now decode the address before looking it up (`productKeyFromPath`).
+
 ## 2026-12-25: Teaware in Stock is laid out like tea
 
 Adrian: teaware "should be matching almost perfectly" the tea section, "drag and drop, items, objects, readings, whether they're on drafts, personal". The Wares side of Stock now has the tea side's columns in the same places and widths, the same tabs and words (Needs writing and To count are new there), the same dot for how recent a count is, and the same side bar with Private, Shop and Published. Switching sides keeps the tab, the view, the columns and the order, and Back returns to the other side. Tabs count their own side only (both used to count tea and teaware together). By type sorts pieces into Pots & Kettles, Cups & Bowls and so on. A piece nobody has counted reads "?" and not 0, and the 100 g limit no longer calls pieces low. "Readings" was read as the words written about each item. Checks: `stockSides.test.ts`.
