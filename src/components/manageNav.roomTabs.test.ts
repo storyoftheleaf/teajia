@@ -26,7 +26,7 @@ describe('the tabs across the top of a Manage room', () => {
 
   it("leaves out what Stock opens from its own page, and still owns those screens", () => {
     expect(roomTabs(room('inventory')).map(t => t.id)).toEqual(['inventory']);
-    expect(room('inventory').children!.map(c => c.id)).toEqual(['samples', 'purchases']);
+    expect(room('inventory').children!.map(c => c.id)).toEqual(['samples', 'purchases', 'spending']);
   });
 
   it('leaves out the screens Sessions opens from its own page', () => {

@@ -2005,7 +2005,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         (stored.length ? stored : [key]).forEach(toggleInventoryColumn);
       }} onEdit={phoneList || isEditMode || way.on || needs.on ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
       fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key), ...(todoListed ? [NEEDS_TODO] : [])])) } : undefined}
-      filters={<>{sampleSteps.words?.(isMobile)}{way.on && isMobile && <ManagePageLink id="purchases" />}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
+      filters={<>{sampleSteps.words?.(isMobile)}{way.on && isMobile && <div className="flex flex-wrap gap-2"><ManagePageLink id="purchases" /><ManagePageLink id="spending" /></div>}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
   const adjustMenu = <>
