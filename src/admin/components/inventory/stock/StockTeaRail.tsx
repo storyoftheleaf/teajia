@@ -11,7 +11,7 @@ import { HouseNameField } from '../phone/SampleDecide';
 import { CollectionPill } from '../../collections/CollectionPill';
 import { teaMissingItems, type TeaPageSection } from './TeaPage';
 import { getTeaReadiness, missingListingFacts } from '../domain';
-import { TEAWARE_KINDS, teawareKindLabel } from '../../../../lib/teawareKinds';
+import { TEAWARE_KINDS, teawareKindId, teawareKindLabel } from '../../../../lib/teawareKinds';
 import { fmtNum, fmtShopPrice } from '../../../../utils/formatNumber';
 import { api } from '../../../../lib/api';
 import { stockPlacesKey } from '../../../../lib/stockPlacesApi';
@@ -62,7 +62,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const photos = [tea.imageUrl, ...(tea.additionalImages ?? [])].filter((url): url is string => !!url).map(url => mediaUrl(url));
   const ware = tea.type === 'Teaware';
   const unit = ware ? 'pc' : 'g';
-  const kind = TEAWARE_KINDS.find(option => option.id === tea.teawareCategory?.trim().toLowerCase())?.id ?? tea.teawareCategory?.trim() ?? '';
+  const kind = teawareKindId(tea.teawareCategory);
   const amount = ware ? fmtNum(tea.quantityUnits ?? 0, 0) : Number((Number(tea.stockGrams) || 0).toFixed(2));
   const missing = teaMissingItems(tea, ware ? missingListingFacts(tea) : getTeaReadiness(tea).missing);
   // Where it is kept, from the same read the Place switch and Change stock use.

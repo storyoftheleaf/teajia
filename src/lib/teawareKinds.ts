@@ -15,6 +15,11 @@ export const TEAWARE_KINDS = [
 const known = (category: string | null | undefined) => TEAWARE_KINDS.find(kind => kind.id === category?.trim().toLowerCase());
 const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
+/** The id a written kind stands for ('Pot' is 'pot'), else the word as written. */
+export function teawareKindId(category: string | null | undefined): string {
+  return known(category)?.id ?? category?.trim() ?? '';
+}
+
 /** What a group of these pieces is called ("Pots & Kettles"); '' when no kind is written. */
 export function teawareGroupLabel(category: string | null | undefined): string {
   return known(category)?.label ?? capital(category?.trim() ?? '');
