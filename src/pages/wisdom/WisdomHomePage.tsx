@@ -164,6 +164,8 @@ export const WisdomHomeContent: React.FC<{
       <WisdomSubNav active="overview" />
 
       <div className={SPACE.section}>
+        {/* The five chip kinds, each to every section of its kind (Adrian, 2026-12-15). */}
+        <div className="mb-6"><ChipKindRow /></div>
         <WisdomToolbar
           query={query}
           onQueryChange={setQuery}
@@ -172,10 +174,7 @@ export const WisdomHomeContent: React.FC<{
           visible={searching && searchReady ? hits.length : totalEntries}
           total={totalEntries}
           noun="entries"
-        >
-          {/* The five chip kinds, each to every section of its kind (Adrian, 2026-12-15). */}
-          <ChipKindRow />
-        </WisdomToolbar>
+        />
 
         {!searching && (
           <IndexList>

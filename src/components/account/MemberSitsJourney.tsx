@@ -122,7 +122,7 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
   // Someone with no table of their own and no door to host one has no "Tables" block: the heading would stand over nothing.
   if (tablesOpen && entries.length === 0 && !mayHost && !hosting?.record_only && !archive.isError && hosted.state !== 'failed') return null;
   return (
-    <section className="my-6 border-y border-tea-border py-4" aria-labelledby="member-sits-title">
+    <section className={`my-6 border-tea-border ${entries.length > 0 ? 'border-y py-4' : 'border-t pt-4'}`} aria-labelledby="member-sits-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* The page is already titled Your tables, so the word stands here only over a list. */}
         <h2 id="member-sits-title" className={tablesOpen && entries.length === 0 ? 'sr-only' : 'h2'}>{tablesOpen ? 'Tables' : 'Private tables'}</h2>

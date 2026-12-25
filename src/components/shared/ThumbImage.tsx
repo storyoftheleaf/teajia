@@ -1,5 +1,6 @@
 import { useEffect, useState, type ImgHTMLAttributes } from 'react';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { smallShopPhoto, tinyPhoto } from '../../lib/smallShopPhoto';
 
 /**
  * A photo shown small (a list's tea square, a seller's face on a supplier row)
@@ -77,7 +78,8 @@ function forget(src: string, size: number) {
 
 /** `size` is the longest side it shows at, in CSS pixels; the copy kept is twice that. */
 export function ThumbImage({ src, size, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { src: string; size: number }) {
-  const full = mediaUrl(src);
+  // A site photo with a small copy starts from it, never from the large one.
+  const full = mediaUrl(size <= 80 ? tinyPhoto(src) : size <= 160 ? smallShopPhoto(src) : src);
   const [holder, setHolder] = useState<HTMLSpanElement | null>(null);
   const [nearFor, setNearFor] = useState<string | null>(null);
   const near = nearFor === full;

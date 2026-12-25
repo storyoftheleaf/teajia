@@ -3526,7 +3526,7 @@ input[type="number"]::-webkit-outer-spin-button {
   min-height: var(--tap-min);
   padding: var(--space-2) 0;
   font-family: var(--font-body);
-  font-size: calc(var(--fs-ui-11) * var(--display-small-scale));
+  font-size: var(--fs-ui-8);
   letter-spacing: 0.02em;
   text-transform: lowercase;
   color: var(--tea-text-sec);
@@ -6341,7 +6341,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
    (DESIGN_SYSTEM.md, Typography). */
 .tea-facts {
   display: grid;
-  margin: var(--space-4) var(--space-4) 0;
+  margin: var(--space-4) var(--tea-page-gutter, var(--space-4)) 0;
   padding: var(--space-6) var(--space-4) var(--space-4);
   background: var(--sunken-bg);
   border: var(--border-w) solid var(--tea-keyline);
@@ -6440,7 +6440,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
    between two hairlines (Adrian's pick, 2026-11-24). */
 .tea-product-ribbon {
   display: flex;
-  margin: var(--space-4) var(--space-4) 0;
+  margin: var(--space-4) var(--tea-page-gutter) 0;
   border-block: var(--border-w) solid var(--tea-keyline);
 }
 .tea-product-photo-empty { display: flex; justify-content: center; margin: var(--space-3) var(--space-4) 0; }
@@ -6458,7 +6458,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 @media (min-width: 64rem) { .tea-notes__own > blockquote { font-size: var(--fs-ui-24); } }
 .tea-notes__more { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-ui-12); line-height: 1.4; font-family: var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
 .tea-notes__more:hover { color: var(--tea-gold-lt); }
-.tea-notes__name { color: var(--tea-gold); text-decoration: none; }
+.tea-notes__name { color: var(--tea-readgold); text-decoration: none; }
 .tea-notes__name:hover { color: var(--tea-gold-lt); }
 .tea-notes__guests { display: grid; gap: var(--space-3); justify-items: start; padding-block-start: var(--space-3); border-block-start: var(--border-w) solid var(--tea-border); }
 
@@ -7531,6 +7531,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 /* The kind in a word, small capitals in gold: Science, History, Chinese medicine, Mind, Thought. */
 .tea-opener__kind { font-family: var(--font-body); font-weight: var(--fw-medium); font-size: var(--fs-small-caps); letter-spacing: var(--ls-small-caps); text-transform: lowercase; font-variant-caps: small-caps; color: var(--tea-gold-lt); }
+.light .tea-opener__kind { color: var(--tea-readgold); }
 .tea-opener__label { font-family: var(--font-body); font-size: calc(var(--fs-ui-19) * var(--display-small-scale)); line-height: 1.3; overflow-wrap: anywhere; font-weight: var(--fw-medium); }
 .tea-opener__mark { color: var(--tea-gold); font-family: var(--font-sans); font-size: var(--fs-ui-17); line-height: 1; transition: transform 200ms ease; }
 .tea-opener__chip[aria-expanded="true"] .tea-opener__mark { transform: rotate(45deg); }

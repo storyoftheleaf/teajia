@@ -562,7 +562,7 @@ export const CatalogBrowse: React.FC<CatalogBrowseProps> = ({ embedded = false }
   }
 
   // ── Count sentence for heading ─────────────────────────────────────────────
-  const countSentence = profiles != null
+  const countSentence = profiles?.length
     ? `The Teajia catalog · ${profiles.length} ${profiles.length === 1 ? 'tea' : 'teas'} you don't yet carry`
     : 'The Teajia catalog';
 

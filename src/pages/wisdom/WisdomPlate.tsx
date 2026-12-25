@@ -152,7 +152,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}
             <div className="plate-kind">{kind}</div>
             {inMap ? <h2 className="plate-title">{title}</h2> : <h1 className="plate-title">{title}</h1>}
-            <div className="plate-count">{plural(ties, 'tie')} · {plural(teas, 'tea')} in the shop</div>
+            <div className="plate-count">{[ties ? plural(ties, 'tie') : '', teas ? `${plural(teas, 'tea')} in the shop` : ''].filter(Boolean).join(' · ')}</div>
             {inMap ? (
               <div className="flex flex-wrap gap-2">
                 {inMap.onWalk && <button type="button" className="plate-walk is-gold" onClick={inMap.onWalk}>Walk here</button>}
