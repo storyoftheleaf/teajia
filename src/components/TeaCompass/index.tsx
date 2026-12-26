@@ -23,7 +23,7 @@ import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store
 import { useSampleStore } from '../../samples/sampleStore';
 import type { SampleTasting } from '../../samples/types';
 import { hasToken } from '../../lib/api';
-import type { CompassCategory, TeaType } from './types';
+import type { CompassCategory } from './types';
 import { entryIsSample } from './types';
 import { CompassIcon } from './CompassIcon';
 import { SessionStack } from './SessionStack';
@@ -74,8 +74,6 @@ interface TeaCompassProps {
   initialMode?: CompassMode;
   /** Open a specific entry by ID */
   initialEntryId?: string;
-  /** Inventory record that has no linked encounter yet. Creation is explicit. */
-  initialDevelopmentProduct?: { id: string; name: string; type?: string };
   /** In sourcing mode, preselect the capture method. */
   initialCaptureOption?: 'tea' | 'teaware';
   /** Open the Bring in sheet on arrival (Stock's Add tea sends ?bring=1). */
@@ -119,7 +117,7 @@ const CompassRightEmptyState: React.FC<{
 
 // ─── Main Tea Compass ────────────────────────────────────────────────────
 
-export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialDevelopmentProduct, initialCaptureOption, initialBringIn, initialSampleOrder, initialSampleSetId, onSampleOrderRouteClose, onModeChange }) => {
+export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialCaptureOption, initialBringIn, initialSampleOrder, initialSampleSetId, onSampleOrderRouteClose, onModeChange }) => {
   useReconcileReceivedSampleDrafts();
   const redesign = useCurateRedesign();
   const [libraryDisplayPreference, setLibraryDisplayPreference] = useState(readLibraryPricePreference);
@@ -160,17 +158,16 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const [libraryAddOpen, setLibraryAddOpen] = useState(!!initialBringIn);
   // Bring in's "Sample, or bought?" answer, opened on the new capture once it is drawn.
   const pendingCaptureAction = useRef<BringInKind | null>(null);
-  const [developmentStarted, setDevelopmentStarted] = useState(false);
 
   // Account changes always swap the isolated draft bucket. Only Source owns
   // capture-shell creation; opening Library or Ledger must remain read-only.
   useEffect(() => {
     useTeaCompassStore.getState().switchAccount(activeAccountId, activeUserId);
     useLedgerStore.getState().switchAccount(activeAccountId);
-    if (mode === 'sourcing' && activeAccountId && activeUserId && !initialDevelopmentProduct && !useTeaCompassStore.getState().activeEntryId) {
+    if (mode === 'sourcing' && activeAccountId && activeUserId && !useTeaCompassStore.getState().activeEntryId) {
       startNewCapture('tea');
     }
-  }, [activeAccountId, activeUserId, initialDevelopmentProduct, mode, startNewCapture]);
+  }, [activeAccountId, activeUserId, mode, startNewCapture]);
 
   // Incoming pending shares (not yet accepted into compass)
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -236,27 +233,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const [justCommitted, setJustCommitted] = useState<{ id: string; name: string } | null>(null);
   const committedSynced = useTeaCompassStore(state => state.entries.some(entry => entry.id === justCommitted?.id && entry.synced));
   const commitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => { setDevelopmentStarted(false); }, [initialDevelopmentProduct?.id]);
-
-  const startInventoryDevelopment = useCallback(() => {
-    if (!initialDevelopmentProduct) return;
-    const category: CompassCategory = initialDevelopmentProduct.type === 'Teaware' ? 'teaware' : 'tea';
-    const entryId = startNewCapture(category);
-    const validTeaTypes: readonly string[] = ['Green', 'White', 'Yellow', 'Oolong', 'Red', 'Dark', 'Sheng', 'Shou', 'Herbal', 'Teaware'];
-    const compassType = initialDevelopmentProduct.type && validTeaTypes.includes(initialDevelopmentProduct.type)
-      ? initialDevelopmentProduct.type as TeaType
-      : undefined;
-    updateEntry(entryId, {
-      name: initialDevelopmentProduct.name,
-      ...(compassType ? { type: compassType } : {}),
-      draftProductId: initialDevelopmentProduct.id,
-    });
-    setActiveEntry(entryId);
-    setMode('sourcing');
-    setCaptureOption(category);
-    setDevelopmentStarted(true);
-  }, [initialDevelopmentProduct, setActiveEntry, startNewCapture, updateEntry]);
 
   const sessionEntries = getSessionEntries();
   // Subscribe to the active entry itself, not only its id. Desktop action-bar
@@ -861,28 +837,17 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                       header row in pass 6, no duplicate segmented
                       control here. */}
                   <>
-                      {initialDevelopmentProduct && !developmentStarted && (
-                        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-md border border-tea-border bg-tea-surface px-3 py-3" role="status">
-                          <div className="min-w-0 flex-1">
-                            <div className="font-display text-ui-15 text-tea-text">Develop {initialDevelopmentProduct.name} in Curate</div>
-                            <div className="text-ui-12 text-tea-text-sec">No encounter is linked yet. Start one deliberately from this inventory record.</div>
-                          </div>
-                          <button type="button" onClick={startInventoryDevelopment} className="btn-secondary">
-                            Start development
-                          </button>
-                        </div>
-                      )}
                       {/* The old session strip (+ / Batch / Untitled chips)
                           folded into the Run chip at the top of the capture
                           card; the SyncIndicator moved there with it. */}
 
                       {/* Batch mode row, rapid-fire entry for vendor tables */}
-                      {(!initialDevelopmentProduct || developmentStarted) && batchMode && (
+                      {batchMode && (
                         <BatchCaptureRow />
                       )}
 
                       {/* Just-committed banner */}
-                      {(!initialDevelopmentProduct || developmentStarted) && <AnimatePresence>
+                      <AnimatePresence>
                         {justCommitted && (
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
@@ -903,9 +868,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                             </div>
                           </motion.div>
                         )}
-                      </AnimatePresence>}
+                      </AnimatePresence>
 
-                      {activeEntryId && (!initialDevelopmentProduct || developmentStarted) && <CaptureCard
+                      {activeEntryId && <CaptureCard
                         entryId={activeEntryId}
                         voiceRecorder={sourceVoiceRecorder}
                         onSwitchToLedger={() => handleSwitchMode('buying')}
@@ -1223,17 +1188,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     transition={{ duration: 0.15 }}
                     data-testid="curate-desktop-canvas"
                   >
-                    {initialDevelopmentProduct && !developmentStarted ? (
-                      <div className="mb-3 flex flex-wrap items-center gap-3 rounded-md border border-tea-border bg-tea-surface px-3 py-3" role="status">
-                        <div className="min-w-0 flex-1">
-                          <div className="font-display text-ui-15 text-tea-text">Develop {initialDevelopmentProduct.name} in Curate</div>
-                          <div className="text-ui-12 text-tea-text-sec">No encounter is linked yet. Start one deliberately from this inventory record.</div>
-                        </div>
-                        <button type="button" onClick={startInventoryDevelopment} className="btn-secondary">
-                          Start development
-                        </button>
-                      </div>
-                    ) : activeEntryId ? (
+                    {activeEntryId ? (
                       <>
                         {batchMode && <BatchCaptureRow />}
                         <CaptureCard

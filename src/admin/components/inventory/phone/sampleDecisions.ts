@@ -4,6 +4,8 @@ import { useAppStore } from '../../../../lib/store';
 import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 import { addTeaToDraftOrder } from '../../../../components/curate/orderBuy';
 import { orderLinePrice } from '../../../../components/curate/curateV2Model';
+import { shelfTeaFields } from '../../../../components/curate/shelfTeaRecord';
+import { sharedTeaRecordId } from '../../../../lib/sharedTeaRecord';
 import { createEmptyEntry, type TeaCompassEntry } from '../../../../components/curate/types';
 import type { Currency, Product } from '../../../types';
 import { enteredNumber } from '../../../productUpdatePayload';
@@ -49,23 +51,17 @@ export async function rateSample(id: string, quality: number | null): Promise<vo
  */
 export async function linkProductToCurate(product: Product): Promise<string> {
   const store = useTeaCompassStore.getState();
-  const known = product.sourceCompassEntryId ?? store.entries.find((e) => e.draftProductId === product.id)?.id;
-  if (known) return known;
+  const known = sharedTeaRecordId(product, [...store.entries, ...store.pendingEntries]);
+  // One begun by Develop this tea and not yet kept is kept now, never made twice.
+  if (known) { store.retainEntry(known); return known; }
   const currency = product.costCurrency && product.costCurrency !== 'UNK' ? (product.costCurrency as Currency) : undefined;
-  const base = createEmptyEntry('tea', { vendorName: product.vendor, vendorId: product.vendorId, priceCurrency: currency });
-  const year = Number(product.year);
+  const base = createEmptyEntry('tea', { priceCurrency: currency });
   const entry: TeaCompassEntry = {
     ...base,
-    name: product.productName || product.givenName || '',
-    shopName: product.givenName || null,
-    chineseName: product.chineseName,
-    type: (product.type || undefined) as TeaCompassEntry['type'],
-    form: (product.form || undefined) as TeaCompassEntry['form'],
-    year: Number.isFinite(year) && year > 0 ? year : undefined,
+    ...shelfTeaFields(product),
     priceAmount: product.costAmount == null ? undefined : Number(product.costAmount),
     pricePerUnitGrams: product.quantityPurchased ? Number(product.quantityPurchased) : undefined,
     sampleState: 'received',
-    draftProductId: product.id,
     touchedFields: currency ? ['priceCurrency', 'priceAmount'] : ['priceAmount'],
   } as TeaCompassEntry;
   store.addEntry(entry);

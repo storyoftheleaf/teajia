@@ -20,7 +20,7 @@ export function StockPathLine({ product, entryId }: { product: Product; entryId:
     amount: here, cost: here, writeup: { label: 'Write it up', to: sharedStockRecordHref(product.id, 'story') },
     priced: here, photo: here, public: here, entry: record,
   };
-  return <div data-testid="stock-path-line">
+  return <div data-testid="stock-path-line" className="px-4">
     <TeaPathLine path={path} actions={actions} />
   </div>;
 }

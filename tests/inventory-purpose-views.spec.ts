@@ -254,22 +254,38 @@ test('development handoff opens the exact linked record in Stock', async ({ page
 test('unlinked development waits for consent then creates exactly one linked draft', async ({ page }) => {
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="unlinked-needs"]').dispatchEvent('click', { metaKey: true });
-  await editDetails(page);
-  await page.getByRole('button', { name: 'Develop this tea' }).click();
-  await expect(page).toHaveURL(/developProduct=unlinked-needs/);
-  await expect(page.getByText('Develop Unlinked Development Tea in Curate').filter({ visible: true })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => {
+  // On the tea's own Deep side, where a tea that has a record shows it.
+  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('group', { name: 'Quick, deep or mine' }).getByRole('button', { name: 'Deep' }).click();
+  const linkedCount = () => page.evaluate(() => {
     const compass = JSON.parse(localStorage.getItem('teajia-compass') || '{}').state;
     return [...(compass?.pendingEntries || []), ...(compass?.entries || [])]
       .filter((entry: { draftProductId?: string }) => entry.draftProductId === 'unlinked-needs').length;
-  })).toBe(0);
-  await page.getByRole('button', { name: 'Start development' }).filter({ visible: true }).click();
+  });
+  await page.getByRole('button', { name: 'Develop this tea' }).click();
+  await expect(page.getByText('Start a record for Unlinked Development Tea?')).toBeVisible();
+  await page.getByRole('button', { name: 'Not now' }).click();
+  expect(await linkedCount()).toBe(0);
+  await page.getByRole('button', { name: 'Develop this tea' }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/stock\?.*bring=/);
   await expectInputValue(page, 'Unlinked Development Tea');
   await page.getByPlaceholder('Price').filter({ visible: true }).fill('24');
   await expect(page.getByPlaceholder('Price').filter({ visible: true })).toHaveValue('24');
   const compass = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-compass') || '{}').state);
   const linked = [...(compass?.pendingEntries || []), ...(compass?.entries || [])].filter((entry: { draftProductId?: string }) => entry.draftProductId === 'unlinked-needs');
   expect(linked).toHaveLength(1);
+  // Back brings the tea again, now with its record.
+  await page.goBack();
+  await expect(page).toHaveURL(/panel=unlinked-needs/);
+  await expect(page.getByRole('button', { name: 'The whole record' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Develop this tea' })).toHaveCount(0);
+  expect(await linkedCount()).toBe(1);
+});
+
+test('the old Curate address of Develop this tea opens the tea in Stock', async ({ page }) => {
+  await page.goto('/admin/compass?tab=sourcing&developProduct=unlinked-needs&developName=Unlinked&developType=Misc');
+  await expect(page).toHaveURL(/\/admin\/stock\?panel=unlinked-needs/);
 });
 
 test('purpose and sample-size offering persist independently without changing publication gates', async ({ page }) => {

@@ -17,7 +17,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   X as XIcon, ChevronLeft, ChevronRight, ChevronDown,
   Pencil, Plus, Loader2, Check,
-  Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square, ArrowRight,
+  Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square,
 } from 'lucide-react';
 import { refreshCommerceQueries } from '../../lib/refreshCommerce';
 import { SHOP_MARKUP_MULTIPLIER } from '../../lib/markup';
@@ -39,6 +39,7 @@ import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { OPENED_HERE } from './inventory/usePanelInAddress';
+import { DevelopTea } from '../../components/curate/DevelopTea';
 import { sharedTeaRecordId, sharedTeaRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
@@ -1485,11 +1486,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                   onClick={() => navigate(sharedTeaRecordHref(sharedRecordId), OPENED_HERE)} className="tap-target text-tea-gold">The whole record</button>}
                 {sharedRecordId && <button type="button" data-testid="inventory-reorder-ledger" disabled={openingOrder}
                   onClick={() => void openReorder()} className="tap-target text-tea-gold disabled:opacity-50">{openingOrder ? 'Opening draft…' : 'Put on the next order'}</button>}
-                {readiness?.state === 'not_ready' && !sharedRecordId && (
-                  <button type="button" className="btn-secondary"
-                    onClick={() => navigate(`/admin/compass?tab=sourcing&developProduct=${encodeURIComponent(product.id)}&developName=${encodeURIComponent(product.givenName || product.productName)}&developType=${encodeURIComponent(product.type)}`)}
-                  >Develop this tea <ArrowRight size={15} aria-hidden="true" /></button>
-                )}
+                {!sharedRecordId && <DevelopTea product={product} />}
               </div>
             </TeaSection>
 

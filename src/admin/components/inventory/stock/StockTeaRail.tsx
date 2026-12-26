@@ -22,6 +22,7 @@ import { useTeaShortCode } from '../../../hooks/useTeaShortCode';
 import { GhostInput, GhostTextarea } from '../../ProductEditPanel';
 import { TYPE_OPTIONS } from '../config';
 import { RailAddToOrder } from './RailAddToOrder';
+import { DevelopTea } from '../../../../components/curate/DevelopTea';
 import { StockTeaSource, useTeaSource } from './StockTeaSource';
 import { StockTeaYours, TeaSideSwitch, useTalkOpensYours } from './StockTeaYours';
 import { mediaUrl } from '../../../../lib/mediaUrl';
@@ -144,7 +145,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         <span className="stock-switch-label">Story</span>
         <GhostTextarea key={`${tea.id}-story`} variant="bordered" ariaLabel={`Introduction for ${tea.productName}`} value={tea.description || ''} placeholder={`Your introduction to this ${ware ? 'piece' : 'tea'}…`} rows={5} onSave={value => onWrite(tea.id, 'description', value)} />
       </div>
-      {source.id ? <StockTeaSource tea={tea} source={source} line={line} /> : null}
+      {source.id ? <StockTeaSource tea={tea} source={source} line={line} /> : <DevelopTea product={tea} className="stock-tea-rail-all" />}
       <Button variant="plain" type="button" className="stock-tea-rail-all" onClick={() => onAll()}>Everything else<ChevronRight size={14} aria-hidden="true" /></Button>
     </> : <>
       <div className="stock-tea-rail-acts">
