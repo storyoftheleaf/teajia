@@ -1,8 +1,9 @@
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
 
-const Samples = lazy(async () => {
+const Samples = lazyWithRetry(async () => {
   const [{ SampleOrderAction }, { CurateRedesignProvider, NEW_CURATE }] = await Promise.all([
     import('../TeaCompass/SampleOrderAction'),
     import('./curateRedesign'),

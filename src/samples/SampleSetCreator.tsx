@@ -801,7 +801,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   embeddedMode?: 'list' | 'detail';
   initialSetId?: string;
   onNestedOverlayChange?: (open: boolean) => void;
-  /** The batch row opens a step the caller keeps in the address (the Samples sheet's `&batch=`). */
+  /** The batch row opens a step the caller keeps in the address (the Samples sheet's `&sampleBatch=`). */
   onOpenBatch?: (id: string) => void;
   /** Back from a batch is the caller's step back. */
   onBackToList?: () => void;
