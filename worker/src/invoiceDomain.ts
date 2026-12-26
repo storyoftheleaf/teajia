@@ -351,16 +351,21 @@ export async function reconcileLedgerWithColumn(
   const shortfall = roundUsd(invoice.total_usd - (totals?.paid_usd ?? 0) - (totals?.credit_usd ?? 0));
   if (shortfall <= PAYMENT_EPSILON) return;
   const when = invoice.payment_date || new Date().toISOString();
+  // The shortfall is measured again inside the write. Two actions landing
+  // together both read the same gap above, and only the first may fill it.
   await env.DB.prepare(
     `INSERT INTO invoice_payments
        (id, invoice_id, account_id, amount_usd, currency, method_label, note,
         status, claimed_by, claimed_at, confirmed_at)
-     VALUES (?, ?, ?, ?, 'USD', ?, ?, 'confirmed', 'operator', ?, ?)`
+     SELECT ?, i.id, i.account_id, ROUND(? - ${settledUsdSql('i')}, 2), 'USD', ?, ?, 'confirmed', 'operator', ?, ?
+       FROM invoices i
+      WHERE i.id = ? AND i.account_id = ? AND ROUND(? - ${settledUsdSql('i')}, 2) > ?`
   ).bind(
-    crypto.randomUUID(), invoice.id, invoice.account_id, shortfall,
+    crypto.randomUUID(), invoice.total_usd,
     invoice.payment_method || null,
     'Settled on the order before this was recorded as a payment.',
     when, when,
+    invoice.id, invoice.account_id, invoice.total_usd, PAYMENT_EPSILON,
   ).run();
 }
 
