@@ -80,8 +80,8 @@ describe('no two Manage rooms open the same screen', () => {
     });
   }
 
-  it('sees the seven rooms for an owner (the check is not running on an empty list)', () => {
-    expect(buildManageItems(AS.owner).length).toBe(7);
+  it('sees the six rooms for an owner (the check is not running on an empty list)', () => {
+    expect(buildManageItems(AS.owner).length).toBe(6);
     expect(routes.length).toBeGreaterThan(40);
   });
 });

@@ -43,7 +43,7 @@ test('Drafts only reports an empty queue after a successful product read', async
   await expect(empty).toBeVisible();
   await expect(heading).toBeVisible();
   await expect(failure).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Open Curate' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Bring in', exact: true }).last()).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('drafts-empty.png'), scale: 'css' });
 });

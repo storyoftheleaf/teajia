@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { TeaCompassEntry } from '../../../components/curate/types';
 import type { CuratePurchaseReceipt } from '../../../lib/api';
 import type { Product } from '../../types';
-import { needsTitle, needsYouRows } from './needsYouRows';
+import { needsTitle, needsYouRows, shelfWaits } from './needsYouRows';
 
 const entry = (id: string, over: Partial<TeaCompassEntry> = {}) => ({
   id, name: id, category: 'tea', status: 'noted', priceCurrency: 'Yuan', quantity: 1, notes: '', photos: [], audioClips: [],
@@ -13,6 +13,17 @@ const tasted = { sampleState: 'received', isSample: true, tasting: { score: 8 } 
 const came = (entryId: string, quantity: number, unit: 'g' | 'unit' = 'g') => ({ id: `r-${entryId}-${unit}`, compass_entry_id: entryId, status: 'pending', quantity, unit } as CuratePurchaseReceipt);
 const read = (over: Partial<Parameters<typeof needsYouRows>[0]>) => needsYouRows({
   entries: [], products: [], proposals: [], purchaseStatusFor: () => 'none', wares: false, held: new Set(), ...over,
+});
+
+describe('what waits before the shop', () => {
+  it('gives each tea to one group, its card and its shelf record once, and keeps wares apart', () => {
+    const shelf = (id: string, over: Partial<Product>) => ({ id, productName: id, type: 'Oolong', status: 'Draft', inventoryPurpose: 'working', stockGrams: 100, costAmount: 1, quantityPurchased: 100, description: '', ...over }) as unknown as Product;
+    const groups = shelfWaits({ wares: false, proposals: [], purchaseStatusFor: () => 'none',
+      entries: [entry('mine', { ...tasted, decision: 'selected', draftProductId: 'p-1' }), entry('chosen', { ...tasted, decision: 'selected' })],
+      products: [shelf('p-1', { sourceCompassEntryId: 'mine' }), shelf('p-2', {}), shelf('cup', { type: 'Teaware' as Product['type'], quantityUnits: 2 })] });
+    expect(groups.map(group => [group.id, group.rows.length])).toEqual([['stock', 1], ['writeup', 2]]);
+    expect(groups[1].rows.map(row => row.id)).toEqual(['p-1', 'p-2']);
+  });
 });
 
 describe('what needs a decision in Stock', () => {

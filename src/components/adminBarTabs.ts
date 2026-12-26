@@ -9,20 +9,19 @@ export type AdminBarRole = 'shop' | 'staff' | 'member';
 
 export const ADMIN_BAR_TABS: Record<AdminBarRole, [AdminTab[], AdminTab[]]> = {
   shop: [
-    [{ id: 'compass',   label: 'curate',  path: '/admin/compass' },
-     { id: 'inventory', label: 'stock',   path: '/admin/stock' }],
-    [{ id: 'orders',    label: 'sales',   path: '/admin/activity' },
-     { id: 'events',    label: 'sessions', path: '/admin/events' }],
+    [{ id: 'inventory', label: 'stock',   path: '/admin/stock' },
+     { id: 'orders',    label: 'sales',   path: '/admin/activity' }],
+    [{ id: 'events',    label: 'sessions', path: '/admin/events' },
+     { id: 'people',    label: 'people',  path: '/admin/people' }],
   ],
   staff: [
-    [{ id: 'compass', label: 'curate',  path: '/admin/compass' },
+    [{ id: 'inventory', label: 'stock',  path: '/admin/stock' },
      { id: 'orders',  label: 'sales',   path: '/admin/activity' }],
     [{ id: 'events',  label: 'sessions', path: '/admin/events' },
      { id: 'people',  label: 'people',  path: '/admin/people' }],
   ],
   member: [
-    [{ id: 'compass', label: 'curate',  path: '/admin/compass' },
-     { id: 'samples', label: 'samples', path: '/admin/compass?sampleOrder=manage' }],
+    [{ id: 'inventory', label: 'stock', path: '/admin/stock' }],
     [{ id: 'capture', label: 'drafts',  path: '/admin/capture' },
      { id: 'events',  label: 'sessions', path: '/admin/events' }],
   ],

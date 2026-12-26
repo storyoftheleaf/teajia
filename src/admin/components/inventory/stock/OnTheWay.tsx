@@ -11,6 +11,7 @@ import { PointerMenu } from '../../../../components/shared/PointerMenu';
 import type { TeaCompassEntry } from '../../../../components/curate/types';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { api } from '../../../../lib/api';
+import { shopOrderAsTransaction, useShopOrders } from '../../../../components/curate/shopOrders';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
 import { stockQuantityLabel } from '../domain';
 import { noteDay } from '../../../../lib/teaNotes';
@@ -26,6 +27,7 @@ import type { SupplierOrder } from '../supplierOrder';
 import { WayPhoneList } from './OnTheWayLists';
 import { WayAdd, wayChoices } from './WayAdd';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
+import { ManagePageLink } from '../../../../components/ManagePageLink';
 
 // Stock's On the way tab (Adrian, 2026-12-23: "yes" to the pictures in
 // on-the-way/same-table.png). It is Stock's own table: each tea on its way
@@ -154,6 +156,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const held = useMemo(() => new Map((holdings ?? []).map(holding => [String(holding.entry.id), holding])), [holdings]);
   const known = useMemo(() => new Map(entries.map(entry => [entry.id, entry])), [entries]);
   // A cake is ordered in pieces and is still tea: pieces alone only mean teaware when no record says.
+  const transactions = useLedgerStore(state => state.transactions);
   const rows = useMemo(() => everyRow.filter(row => (row.type === 'Teaware' || (known.get(row.entryId ?? '')?.category !== 'tea' && row.parts.every(part => part.unit === 'unit'))) === teaware), [everyRow, known, teaware]);
   const sampleGrams = useMemo(() => new Map([...held].map(([id, holding]) => [id, sampleHere(holding, known.get(id)) ? holding.sample_grams : null])), [held, known]);
   const shelf = useMemo(() => new Map(products.map(product => [product.id, product])), [products]);
@@ -227,7 +230,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const choose = (next: Step | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
   const bar = on ? <div className="way-bar"><CapsTabs<Step | 'all'> ariaLabel="On the way steps" active={step ?? 'all'} onChange={id => choose(id === 'all' || id === step ? null : id)}
     tabs={[{ id: 'all', label: 'All' }, ...WAY_STEPS.map(option => ({ id: option.value, label: option.label, count: option.value === 'arrived' ? undefined : counts(option.value) }))]} />
-    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button></div> : null;
+    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button><span className="max-md:hidden"><ManagePageLink id="purchases" /> <ManagePageLink id="spending" /></span></div> : null;
 
   const move = async (row: WayRow, to: 'ordered' | 'shipped') => {
     try { await setWayStep(arrivable(row.parts), to); await refreshOnTheWay(client, accountId); }
@@ -244,6 +247,15 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     finally { await refreshOnTheWay(client, accountId).catch(() => {}); }
   };
   doRow.current = { order: row => { const found = supplierOf(row.vendorName); if (found) placeOrder(found); }, off: row => { void takeOff(row); } };
+  const shop = useShopOrders(on);
+  /** The orders behind a supplier's teas: this device's own, else as the shop recorded it. */
+  const ordersOf = (group: WaySupplier) => {
+    const parts = group.rows.flatMap(row => row.parts);
+    const drafts = new Set(parts.filter(part => part.kind === 'draft').map(part => part.id));
+    const recorded = [...new Set(parts.flatMap(part => part.orderId ?? []))];
+    return [...transactions.filter(tx => tx.status === 'draft' && tx.items.some(item => drafts.has(item.id))),
+      ...recorded.flatMap(id => { const own = transactions.find(tx => tx.purchaseOrderId === id); const order = own ? undefined : shop.orders.find(found => found.id === id); return own ?? (order ? shopOrderAsTransaction(order) : []); })];
+  };
   const documentsOf = (group: WaySupplier) => {
     const receipts = new Set(group.rows.flatMap(row => row.parts).flatMap(part => part.receiptId ?? []));
     const found = (tracking.data?.rows ?? []).flatMap(row => row.source_document && row.receipt && receipts.has(row.receipt.id) ? [row.source_document] : []);
@@ -268,7 +280,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const body = adding ? <WayAdd key={id} toOrder={kind === 'next'} choices={choices} chosen={choices.find(choice => choice.id === id) ?? choices.find(choice => choice.entryId === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
     : list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
       <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>
-    : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;
+    : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} orders={ordersOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;
   const position = group ? suppliers.indexOf(group) : -1;
   const rail = body && !phone ? <WayRail back="Suppliers" onClose={close} {...(kind === 'seller' ? { onStep: (by: number) => { const next = suppliers[position + by]; if (next) setOpen(`seller:${next.key}`); }, first: position <= 0, last: position === suppliers.length - 1 } : {})}>{body}</WayRail> : null;
 

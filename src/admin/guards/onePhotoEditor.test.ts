@@ -18,7 +18,7 @@ const KEEPS_THE_WHOLE_PHOTO: Record<string, string> = {
   'src/components/curate/CurateRecordTools.tsx': 'private attachments (receipts, business cards, PDFs)',
   'src/components/TeaCompass/import/ImportInput.tsx': 'import: the analysis reads the whole photo',
   'src/components/TeaCompass/import/ImportEvidencePreview.tsx': 'import evidence',
-  'src/components/TeaCompass/LedgerView.tsx': 'a receipt on a ledger line',
+  'src/components/curate/OrderPaper.tsx': 'a receipt on a ledger line',
   'src/components/vendors/VendorFaceGallery.tsx': 'faces are reframed in the Faces grid with the shared editor',
   'src/components/shop/ProductDetailLayout.tsx': 'family photos keep the original and are framed with PhotographCrop',
   'src/components/tasting/TastingPhotographRow.tsx': 'tasting photos keep the original and are framed with PhotographCrop',

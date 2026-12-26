@@ -50,7 +50,7 @@ export const VendorCurateTeasCard: React.FC<{ vendorId: string; stockedIds: Set<
   return (
     <section className="bg-tea-surface border border-tea-border rounded-xl p-5" data-testid="vendor-curate-teas">
       <div className="flex items-baseline justify-between mb-4">
-        <h3 className="h3">In Curate</h3>
+        <h3 className="h3">Not in stock</h3>
         <span className="label-caps text-tea-text-dim">{teas.length}</span>
       </div>
       <div className="border-t border-tea-border">

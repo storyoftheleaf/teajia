@@ -24,7 +24,7 @@ export function RoomTabs({ value, onChange }: { value: RoomTab; onChange: (tab: 
 
 /** What the row's own editor offers, kept within reach on the Shelf tab: the
  *  shop switch, a photo, a tasting and the tasting profile. The tea's next step
- *  (Review listing, Develop in Curate) is already on this tab, just above. */
+ *  (Review listing, Develop this tea) is already on this tab, just above. */
 export function RoomShelfTools({ product, canPublish, onUpdate, onTasting, onPhoto, onTaste }: {
   product: Product;
   canPublish: boolean;

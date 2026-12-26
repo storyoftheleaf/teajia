@@ -37,8 +37,6 @@ export interface AdminNavAccess {
  * screen nobody can find.
  */
 const ADMIN_ITEM_ACCESS: Record<string, (access: AdminNavAccess) => boolean> = {
-  // Curate is the compass screen, which admits the catalog bundle.
-  curate: access => access.hasCatalog,
   inventory: access => access.hasCatalog || access.hasStock,
   // Sales is the activity screen, which admits the sell bundle and nothing else.
   orders: access => access.hasSell,

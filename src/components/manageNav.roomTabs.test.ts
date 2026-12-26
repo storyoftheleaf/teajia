@@ -24,8 +24,9 @@ describe('the tabs across the top of a Manage room', () => {
     expect(rooms.find(item => item.id === 'orders')!.children).toEqual([]);
   });
 
-  it('keeps a child on the same page that is not one of its tabs', () => {
-    expect(roomTabs(room('curate')).map(t => t.id)).toContain('samples');
+  it("leaves out what Stock opens from its own page, and still owns those screens", () => {
+    expect(roomTabs(room('inventory')).map(t => t.id)).toEqual(['inventory']);
+    expect(room('inventory').children!.map(c => c.id)).toEqual(['samples', 'purchases', 'spending']);
   });
 
   it('leaves out the screens Sessions opens from its own page', () => {

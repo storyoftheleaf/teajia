@@ -14,6 +14,7 @@ import { withParam } from '../helpers';
 import { isSampleRow, linkedEntryId } from '../sampleRows';
 import type { SampleHolding } from '../phone/PhoneSamplesList';
 import { Words } from './StockViewOptions';
+import { ManagePageLink } from '../../../../components/ManagePageLink';
 
 /** The Samples tab's own filter row (Adrian, 2026-12-22): the steps a sample
  *  walks through, each with its count, in place of the Show menu. The step is
@@ -107,9 +108,9 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
   if (!on) return { step: null, shown, matches, alsoFound: undefined, active: NONE, stepChoice: null, bar: null, words: null };
   const choose = (key: string, next: string | null) => setParams(current => withParam(current, key, next), { replace: true }); // history: refine
   const steps = SAMPLE_STEPS.map(option => ({ id: option.value, label: wares ? WARE_WORDS[option.value] ?? option.label : option.label }));
-  const bar = <CapsTabs<SampleStep | 'all'> ariaLabel="Sample steps" active={step ?? 'all'}
+  const bar = <div className="way-bar"><CapsTabs<SampleStep | 'all'> ariaLabel="Sample steps" active={step ?? 'all'}
     onChange={id => choose('step', id === 'all' || id === step ? null : id)}
-    tabs={[{ id: 'all', label: 'All' }, ...steps.map(option => ({ ...option, count: option.id === 'archived' ? undefined : counts.get(option.id) ?? 0 }))]} />;
+    tabs={[{ id: 'all', label: 'All' }, ...steps.map(option => ({ ...option, count: option.id === 'archived' ? undefined : counts.get(option.id) ?? 0 }))]} /><ManagePageLink id="samples" /></div>;
   // Only the trips and places these teas were met on.
   const finders: { key: string; label: string; options: (readonly [string, string])[] }[] = [...FINDERS.map(finder => ({ ...finder, options: [...finder.options] })),
     { key: 'trip', label: 'Trip', options: [...met.trips].flatMap(id => { const it = journeys.get(id); return it ? [[id, [it.name, it.year].filter(Boolean).join(' ')] as const] : []; }) },
@@ -119,6 +120,7 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
     {[...(withSteps ? [{ key: 'step', label: 'Step', options: steps.map(option => [option.id, option.label] as const) }] : []), ...finders].filter(finder => finder.options.length > 0)
       .map(finder => <Words key={finder.key} label={finder.label} value={params.get(finder.key) ?? ''} options={finder.options}
         onChange={value => choose(finder.key, value === params.get(finder.key) ? null : value)} />)}
+    {withSteps && <ManagePageLink id="samples" />}
   </>;
   const active = finders.flatMap(finder => finder.options.filter(([value]) => value === params.get(finder.key)).map(([, label]) => `${finder.label}: ${label}`));
   /** The phone has no step row, so a chosen step is said with the rest. */

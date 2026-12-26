@@ -1488,7 +1488,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                 {readiness?.state === 'not_ready' && !sharedRecordId && (
                   <button type="button" className="btn-secondary"
                     onClick={() => navigate(`/admin/compass?tab=sourcing&developProduct=${encodeURIComponent(product.id)}&developName=${encodeURIComponent(product.givenName || product.productName)}&developType=${encodeURIComponent(product.type)}`)}
-                  >Develop in Curate <ArrowRight size={15} aria-hidden="true" /></button>
+                  >Develop this tea <ArrowRight size={15} aria-hidden="true" /></button>
                 )}
               </div>
             </TeaSection>

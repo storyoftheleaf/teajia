@@ -4,8 +4,11 @@ import { MapPin, ChevronRight } from 'lucide-react';
 import type { CurateJourney, CurateVisit } from './types';
 import { JourneyVisitSheet } from './JourneyVisitSheet';
 import { api } from '../../lib/api';
+import { TeaSheetFact } from '../curate/TeaSheetCard';
 
 interface EncounterContextProps {
+  /** One fact line on a tea's record, in place of the form's row. */
+  fact?: boolean;
   inline?: boolean;
   onClose?: () => void;
   vendorId?: string;
@@ -19,7 +22,7 @@ function journeyLabel(journey?: CurateJourney): string | null {
   return [journey.name, journey.season && journey.year ? `${journey.season} ${journey.year}` : journey.year].filter(Boolean).join(', ');
 }
 
-export const EncounterContext: React.FC<EncounterContextProps> = ({ journeyId, visitId, onChange, inline = false, onClose, vendorId }) => {
+export const EncounterContext: React.FC<EncounterContextProps> = ({ journeyId, visitId, onChange, inline = false, fact = false, onClose, vendorId }) => {
   const [open, setOpen] = useState(false);
   const [journeys, setJourneys] = useState<CurateJourney[]>([]);
   const [visits, setVisits] = useState<CurateVisit[]>([]);
@@ -44,6 +47,11 @@ export const EncounterContext: React.FC<EncounterContextProps> = ({ journeyId, v
 
   if (inline) return <JourneyVisitSheet inline open journeyId={journeyId} visitId={visitId} defaultVendorId={vendorId}
     onOpenChange={next => { if (!next) onClose?.(); }} onApply={onChange} onLoaded={onLoaded} />;
+
+  if (fact) return <>
+    <TeaSheetFact label="Trip" onSelect={() => setOpen(true)} ariaLabel={ariaLabel}>{label || <span className="tea-sheet-typed--add">Add</span>}</TeaSheetFact>
+    <JourneyVisitSheet open={open} onOpenChange={setOpen} journeyId={journeyId} visitId={visitId} defaultVendorId={vendorId} onApply={onChange} onLoaded={onLoaded} />
+  </>;
 
   return (
     <>

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrivalReview, useArrivalStep } from '../../../../components/curate/ArrivalReview';
 import { NEW_CURATE } from '../../../../components/curate/curateRedesign';
@@ -13,10 +14,13 @@ import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import { useLibraryPurchases } from '../../../../lib/libraryPurchaseState';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
+import { GROUP_TITLES } from '../../../../../shared/needsYou/kinds';
 import type { Product } from '../../../types';
-import { cardAsProduct, NEEDS_GROUPS, needsTitle, needsYouRows, type NeedsProduct } from '../needsYouRows';
+import { useWisdomEntryIds } from '../../../../components/curate/useWisdomEntryIds';
+import { cardAsProduct, isShelfWait, NEEDS_GROUPS, needsTitle, needsYouRows, shelfWaits, type NeedsProduct } from '../needsYouRows';
 import { refreshOnTheWay } from '../onTheWayActions';
 import { refreshSamples } from '../sampleHoldings';
+import { withParam } from '../helpers';
 import { splitItemCode } from '../sampleRows';
 import type { InventoryProductGroup } from '../types';
 import { useNeedsTodoCount } from './useNeedsTodoCount';
@@ -91,6 +95,10 @@ export interface StockNeedsYou {
   phoneList: (products: readonly Product[], folded: ReadonlySet<string>, onFold: (key: string) => void, withTodo: boolean) => ReactNode;
   /** The last group, what is not a tea on a shelf: finds, unfinished lists, shared teas and reminders. Not while a search or one supplier narrows the list. */
   todo: (folded: ReadonlySet<string>, onFold: (key: string) => void, columns?: { keys: readonly string[]; group: ReactNode }) => ReactNode;
+  /** The one group chosen from the words under the list (`?for=`), said as what narrows it. */
+  waitTitle: string | null;
+  /** What else waits before the shop, each a word with its count that shows those teas here. */
+  waits: ReactNode;
   /** The arrival, the tasting and the reason, each over the list. */
   over: ReactNode;
 }
@@ -119,6 +127,16 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
     purchaseStatusFor: (entry, productId) => stateFor({ entryId: entry.id, productId: productId ?? entry.draftProductId, chosen: entry.decision === 'selected' }).status,
   }) : { rows: [], count: 0 }, [allowed, entries, products, receiptProposals, stateFor, wares, held]);
 
+  // What waits after his decision (writing, a price, photos): Curate's Waiting groups, one at a time.
+  const [params, setParams] = useSearchParams();
+  const wisdomEntryIds = useWisdomEntryIds(on);
+  const shelfGroups = useMemo(() => on ? shelfWaits({ entries, products, proposals: receiptProposals, wares, wisdomEntryIds: wisdomEntryIds ?? undefined,
+    purchaseStatusFor: (entry, productId) => stateFor({ entryId: entry.id, productId: productId ?? entry.draftProductId, chosen: entry.decision === 'selected' }).status,
+  }) : [], [on, entries, products, receiptProposals, stateFor, wares, wisdomEntryIds]);
+  const asked = on ? params.get('for') : null;
+  const waitFor = isShelfWait(asked) ? asked : null;
+  const waiting = shelfGroups.find(found => found.id === waitFor);
+
   // What was approved is on the shelf once the arrival closes.
   const arrivalOpen = on && arrival.scope?.kind === 'tea';
   const wasOpen = useRef(false);
@@ -135,7 +153,8 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
   const cell = useCallback<StockNeedsYou['cell']>((colKey, product) => {
     const { needs, needsEntryId, needsAmountText } = product as NeedsProduct;
     if (colKey === 'needsAmount') return { number: true, content: needsAmountText ? <span className="text-tea-text">{needsAmountText}</span> : null };
-    if (colKey !== 'needsAct' || !needsEntryId) return undefined;
+    if (colKey !== 'needsAct') return undefined;
+    if (!needsEntryId) return { content: null };
     const name = nameOf(product);
     return { content: <span className="needs-act" onClick={event => event.stopPropagation()}>
       {needs === 'arrival' ? <Button variant="secondary" type="button" className="way-act btn-words" aria-label={`${name} arrived`} onClick={() => openArrival({ kind: 'tea', entryId: needsEntryId })}>It arrived</Button>
@@ -146,11 +165,11 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
 
   // The samples in the order they are drawn, so a run of tastings follows the list.
   const drawn = useRef<string[]>([]);
-  const group = useCallback((list: readonly Product[]) => NEEDS_GROUPS.flatMap((id): InventoryProductGroup[] => {
+  const group = useCallback((list: readonly Product[]) => waitFor ? (list.length ? [{ key: `needs-${waitFor}`, label: GROUP_TITLES[waitFor], items: [...list], totalStock: 0, totalRetail: 0, lifecycle: false }] : []) : NEEDS_GROUPS.flatMap((id): InventoryProductGroup[] => {
     const items = list.filter(product => (product as NeedsProduct).needs === id);
     if (id === 'taste') drawn.current = items.map(product => (product as NeedsProduct).needsEntryId!);
     return items.length ? [{ key: `needs-${id}`, label: needsTitle(id, wares), items, totalStock: 0, totalRetail: 0, lifecycle: false }] : [];
-  }), [wares]);
+  }), [wares, waitFor]);
 
   const tasting = taste.id ? entries.find(entry => entry.id === taste.id) : undefined;
   // The run is set when a tasting opens: a saved tasting leaves "Samples to taste" before it is answered.
@@ -173,12 +192,16 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
     const entry = entries.find(found => found.id === id);
     if (entry) onOpenTea(rows.find(row => row.needsEntryId === id) ?? cardAsProduct(entry));
   };
-  const empty = !on || rows.length || todoCount ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : 'Nothing needs you.';
+  const shown = waitFor ? waiting?.rows ?? [] : rows;
+  const empty = !on || shown.length || (todoCount && !waitFor) ? null : purchases.isLoading ? 'Reading the arrivals' : purchases.isError ? 'Arrivals could not be read. Open this again in a moment.' : waitFor ? 'Nothing waits here.' : 'Nothing needs you.';
   return {
-    on, empty, count: purchases.isLoading ? null : count + todoCount, products: rows, todoCount, group, cell,
+    on, empty, count: purchases.isLoading ? null : count + todoCount, products: shown, waitTitle: waitFor && GROUP_TITLES[waitFor],
+    waits: on && !waitFor && shelfGroups.length ? <div className="flex flex-wrap px-1 py-2" role="group" aria-label="Before the shop" data-testid="needs-waits">
+      {shelfGroups.map(found => <Button key={found.id} variant="quiet" type="button" onClick={() => setParams(current => withParam(current, 'for', found.id))}>{found.title} {found.rows.length}</Button>)}
+    </div> : null, todoCount, group, cell,
     phoneList: (list, folded, onFold, withTodo) => {
       const groups = group(list);
-      if (!groups.length) return withTodo && todoCount && !rows.length ? null : <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
+      if (!groups.length) return withTodo && todoCount && !shown.length ? null : <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty ?? 'Nothing here matches.'}</p>;
       return <div data-testid="needs-phone-list">{groups.map(({ key, label, items }) => <section key={key} aria-label={label}>
         <div className="px-2"><SupplierLine plain name={label} meta={items.length} expanded={!folded.has(key)}
           onToggle={() => onFold(key)} /></div>

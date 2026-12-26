@@ -75,6 +75,17 @@ test('a tea with no cost is one word away, and Back returns', async ({ page, isM
   await expect(button(page, 'Taste Peony')).toBeVisible();
 });
 
+test('what waits before the shop is one word each under the list, and Back returns', async ({ page }) => {
+  await openNeeds(page);
+  const waits = page.getByTestId('needs-waits').filter({ visible: true });
+  await waits.getByRole('button').first().click();
+  await expect(page).toHaveURL(/for=/);
+  await expect(page.getByTestId('stock-active-filters').filter({ visible: true })).toContainText('Showing only');
+  await expect(button(page, 'Taste Peony')).toHaveCount(0);
+  await page.goBack();
+  await expect(button(page, 'Taste Peony')).toBeVisible();
+});
+
 // The last group, "To do" (his picture to-do-today-and-after.png): what an
 // agent found, a list not finished, a tea another shop shared, a reminder.
 async function openTodo(page: Page) {

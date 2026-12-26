@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, Check, Download, Pencil, Plus, Save, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '../../../components/shared/Button';
 import type { SourcesLayout } from '../sourcesLayout';
+import { ManagePageLink } from '../../../components/ManagePageLink';
 
 // People > Suppliers' one bar, the same shape as Customers' (2026-12-25): the
 // words, then list or faces, search, View, Edit and New. What sat in menus
@@ -115,6 +116,10 @@ export function SuppliersBar<K extends string>({ sellers, unreachable, onlyUnrea
           </Line>
           <Line name="Columns" className="max-md:!hidden">
             {columns.map(column => <Word key={column.key} on={shownColumns.includes(column.key)} disabled={column.alwaysVisible} onClick={() => onColumn(column.key)}>{column.label}</Word>)}
+          </Line>
+          <Line name="Other shops">
+            <ManagePageLink id="network" />
+            <ManagePageLink id="catalog" />
           </Line>
           <Line name="Export">
             <button type="button" onClick={onExport} className="pill"><Download size={12} aria-hidden /> CSV</button>

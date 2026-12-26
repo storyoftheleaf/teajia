@@ -1,13 +1,14 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, MessageSquare, Tag, Truck, X } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight, FileText, MessageSquare, Tag, Truck, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
 import { money } from '../../../../components/shared/BuyingBasket';
 import { OrderMessageSheet } from '../../../../components/curate/OrderMessageSheet';
 import { parcelMessage } from '../../../../components/curate/orderMessage';
 import { useOpenTagList } from '../../../../components/curate/TagListDoor';
+import { OrderPhotos, useOrderPdf } from '../../../../components/curate/OrderPaper';
 import { useTeaTagList } from '../../../../components/curate/teaTagList';
-import type { LedgerTransaction } from '../../../../lib/ledgerStore';
+import { useLedgerStore, type LedgerTransaction } from '../../../../lib/ledgerStore';
 import { useAppStore } from '../../../../lib/store';
 import { noteDay } from '../../../../lib/teaNotes';
 import { PurchaseInvoiceEvidence } from '../PurchaseInvoiceEvidence';
@@ -19,7 +20,7 @@ const failure = (error: unknown) => (error instanceof Error ? error.message : 'I
 export const costWords = (parts: readonly WayPart[]) => wayCosts(parts).totals.map(total => money(total.amount, total.currency)).join(' + ');
 
 /** Said about one part when its tea has more than one: which purchase it is. */
-const whichPart = (part: WayPart) => part.orderedAt ? `ordered ${noteDay(part.orderedAt)}` : part.kind === 'arrival' ? 'noted in Curate' : '';
+const whichPart = (part: WayPart) => part.orderedAt ? `ordered ${noteDay(part.orderedAt)}` : part.kind === 'arrival' ? 'noted by hand' : '';
 
 /**
  * It arrived (Adrian, 2026-12-23): every tea ticked with what was ordered. Fix
@@ -105,7 +106,7 @@ function parcelsOf(rows: readonly WayRow[]): Parcel[] {
   const parcels = new Map<string, Parcel>();
   for (const row of rows) for (const part of arrivable(row.parts)) {
     const key = part.kind === 'line' ? part.orderId ?? part.receiptId! : 'noted';
-    const parcel = parcels.get(key) ?? { key, label: part.kind === 'line' && part.orderedAt ? `Ordered ${noteDay(part.orderedAt)}` : 'Noted in Curate', tracking: null, parts: [] };
+    const parcel = parcels.get(key) ?? { key, label: part.kind === 'line' && part.orderedAt ? `Ordered ${noteDay(part.orderedAt)}` : 'Noted by hand', tracking: null, parts: [] };
     parcel.tracking ??= part.tracking; parcel.parts.push(part); parcels.set(key, parcel);
   }
   return [...parcels.values()];
@@ -131,13 +132,24 @@ function TrackingLine({ parcel, alone, say }: { parcel: Parcel; alone: boolean; 
   </label>;
 }
 
+/** One order as a PDF, to send or keep. The day tells two orders apart. */
+function OrderPdf({ order, alone }: { order: LedgerTransaction; alone: boolean }) {
+  const { busy, share } = useOrderPdf(order);
+  return <Button variant="plain" type="button" className="stock-tea-rail-act" disabled={busy} aria-label={`Order as PDF, ${noteDay(order.createdAt)}`} onClick={() => { void share(); }}><FileText size={16} aria-hidden="true" /><span>{alone ? 'PDF' : `PDF ${noteDay(order.createdAt)}`}</span></Button>;
+}
+
 /** Everything coming from one supplier: message them, the parcel's number, the
- *  invoice, each tea with its amount, and It arrived. */
-export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, say }: {
+ *  invoice, the order as a PDF and its photos, each tea with its amount, and It arrived. */
+export function WaySupplierCard({ group, documents, orders, onArrived, onOrder, onOpen, say }: {
   group: WaySupplier; documents: readonly { import_id: string; title: string | null }[];
+  /** The orders these teas are on, the draft included. */
+  orders: readonly LedgerTransaction[];
   onArrived: () => void; onOrder: () => void; onOpen: (row: WayRow) => void; say: Say;
 }) {
   const [tracking, setTracking] = useState(false);
+  const [photos, setPhotos] = useState(false);
+  // Photos are kept with the order on the device it was made on.
+  const kept = useLedgerStore(state => state.transactions).filter(tx => orders.some(order => order.id === tx.id));
   const account = useAppStore(state => state.activeAccountId) || 'guest';
   const openTags = useOpenTagList();
   const tagged = [...new Set(group.rows.flatMap(row => row.entryId ?? []))];
@@ -156,13 +168,16 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
   const missing = wayCosts(placed).missing;
   return <div data-testid="way-supplier">
     <h2 className="stock-tea-rail-name">{group.label}</h2>
-    {placed.length > 0 || tagged.length > 0 ? <div className="stock-tea-rail-acts">
+    {placed.length > 0 || tagged.length > 0 || orders.length > 0 ? <div className="stock-tea-rail-acts">
       {placed.length > 0 ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={message}><MessageSquare size={16} aria-hidden="true" /><span>Message</span></Button> : null}
       {placed.length > 0 && parcels.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button> : null}
       {tagged.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={() => { const { lists, add } = useTeaTagList.getState(); add(account, tagged.filter(id => !lists[account]?.some(row => row.id === id))); openTags(); }}><Tag size={16} aria-hidden="true" /><span>Tags</span></Button> : null}
+      {orders.map(order => <OrderPdf key={order.id} order={order} alone={orders.length === 1} />)}
+      {kept.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={photos} onClick={() => setPhotos(open => !open)}><Camera size={16} aria-hidden="true" /><span>Photos</span></Button> : null}
       {documents.map(document => <PurchaseInvoiceEvidence key={document.import_id} look="square" importId={document.import_id} title={document.title} />)}
     </div> : null}
     {tracking ? parcels.map(parcel => <TrackingLine key={parcel.key} parcel={parcel} alone={parcels.length === 1} say={say} />) : null}
+    {photos ? kept.map(order => <OrderPhotos key={order.id} txId={order.id} photos={order.photos} />) : null}
     <div className="stock-tea-rail-lines">
       {line('Step', steps.map(wayStepLabel).join(', '))}
       {!tracking && parcels.length === 1 && parcels[0].tracking ? line('Tracking', parcels[0].tracking) : null}

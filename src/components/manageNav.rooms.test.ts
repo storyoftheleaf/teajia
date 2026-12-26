@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { buildManageItems, isManagePathActive } from './manageNav';
 
-// Seven rooms, named for the job (todo/plans/archive/manage-regroup.md). The order is
-// the order of a working day: bring tea in, shelve it, sell it, the people,
+// Six rooms (Curate became part of the others, 2026-12-25), named for the job (todo/plans/archive/manage-regroup.md). The order is
+// the order of a working day: shelve it, sell it, the people,
 // hosting, publishing, then running the shop.
 
 const OWNER = { hasCatalog: true, hasSell: true, hasPublish: true, isAdmin: false, isOwnerTier: true, platformRole: null };
 
 describe('the Manage rooms', () => {
-  it('are seven, in the order of a working day', () => {
+  it('are six, in the order of a working day', () => {
     expect(buildManageItems(OWNER).map(r => r.label))
-      .toEqual(['Curate', 'Stock', 'Sales', 'People', 'Sessions', 'Publish', 'Settings']);
+      .toEqual(['Stock', 'Sales', 'People', 'Sessions', 'Publish', 'Settings']);
   });
 
   it('have no Dashboard row: Today opens from the word Manage', () => {

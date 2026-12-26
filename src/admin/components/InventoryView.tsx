@@ -6,6 +6,7 @@ import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
 import { preparationHeadings, preparationHeadingText, stockQuantityLabel, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { SAMPLE_PARAMS, useSampleSteps } from './inventory/stock/StockSampleSteps';
+import { ManagePageLink } from '../../components/ManagePageLink';
 import { useOnTheWay, WAY_COLUMNS } from './inventory/stock/OnTheWay';
 import { useStockNeedsYou, NEEDS_COLUMNS, NEEDS_TODO } from './inventory/stock/StockNeedsYou';
 import { StockTeaYours } from './inventory/stock/StockTeaYours';
@@ -806,7 +807,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const groupedProducts = useMemo(() => needs.on ? needs.group(rooms.active ? stockGroups?.find(group => group.key === rooms.active)?.items ?? [] : processedProducts) : stockGroups, [needs.on, needs.group, rooms.active, stockGroups, processedProducts]);
   const openRoom = needs.on ? null : rooms.active; // the one group the table is narrowed to
   // Needs you's To do is of no tea or supplier, so it leaves while either narrows the list.
-  const todoListed = needs.on && !searchQuery?.trim() && !vendorFilter && !rooms.active;
+  const todoListed = needs.on && !needs.waitTitle && !searchQuery?.trim() && !vendorFilter && !rooms.active;
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
     foldsByDefault: !isMobile && !way.on && !needs.on && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
@@ -1967,14 +1968,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onSupplier: value => setSearchParams(params => withParam(params, 'vendor', value || null), { replace: true }),
     needsCount: needs.count, view: way.on ? 'stock-way' : stockStep ? `stock-${stockStep}` : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'stock-way', label: 'On the way', filter: 'Way' },
       ...stockSteps.map(step => ({ value: `stock-${step}`, label: VIEW_FILTER_LABELS[STOCK_VIEW_STEPS[step]], filter: STOCK_VIEW_STEPS[step] }))],
-    onView: id => { if (id === 'stock-way') return openIncoming(); const step = stockSteps.find(name => `stock-${name}` === id); if (step) return setSearchParams(params => withParam(withParam(step === 'needs' ? withParam(params, 'place', null) : params, 'view', step), 'triage', null)); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
-    also: phoneList && sampleSteps.stepChoice ? [sampleSteps.stepChoice, ...sampleSteps.active] : sampleSteps.active, about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
+    onView: id => { if (id === 'stock-way') return openIncoming(); const step = stockSteps.find(name => `stock-${name}` === id); if (step) return setSearchParams(params => withParam(withParam(withParam(step === 'needs' ? withParam(params, 'place', null) : params, 'view', step), 'triage', null), 'for', null)); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
+    also: phoneList && sampleSteps.stepChoice ? [sampleSteps.stepChoice, ...sampleSteps.active] : needs.waitTitle ? [needs.waitTitle] : sampleSteps.active, about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
     onTasting: value => setSearchParams(params => withParam(params, 'tasting', value || null), { replace: true }),
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');
-      const stays = !phoneList && filterType === 'Samples'; // a laptop's Samples is a tab of its own
+      const stays = (!phoneList && filterType === 'Samples') || !!needs.waitTitle; // a laptop's Samples is a tab of its own; one group of Needs you goes back to all of it
       if (everything && !stays) selectStockView(everything);
-      setSearchParams(params => [...(stays ? [] : ['view']), 'teaType', 'vendor', 'tasting', ...SAMPLE_PARAMS].reduce((next, key) => withParam(next, key, null), params), { replace: true }); // history: refine
+      setSearchParams(params => [...(stays ? [] : ['view']), 'teaType', 'vendor', 'tasting', 'for', ...SAMPLE_PARAMS].reduce((next, key) => withParam(next, key, null), params), { replace: true }); // history: refine
     } };
   // The tools that stay with Stock (Adrian, 2026-12-23): Pending AI, Enrich Wisdom,
   // the glossary and tasting library left; Import and Bulk intake live in + (Bring in);
@@ -2004,7 +2005,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         (stored.length ? stored : [key]).forEach(toggleInventoryColumn);
       }} onEdit={phoneList || isEditMode || way.on || needs.on ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
       fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key), ...(todoListed ? [NEEDS_TODO] : [])])) } : undefined}
-      filters={<>{sampleSteps.words?.(isMobile)}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
+      filters={<>{sampleSteps.words?.(isMobile)}{way.on && isMobile && <div className="flex flex-wrap gap-2"><ManagePageLink id="purchases" /><ManagePageLink id="spending" /></div>}{phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={way.on || needs.on ? undefined : { cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : null}</>}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
   const adjustMenu = <>
@@ -2345,7 +2346,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {/* On a phone this data-heavy table goes edge-to-edge: no side gutter, no
             card border, no rounding (those only chrome a narrow column on a small
             screen and steal width). Desktop keeps the bordered card. */}
-        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? <>{needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup, todoListed)}{todoListed && needs.todo(collapsedGroups, toggleCollapsedGroup)}</> : phoneList ? (<>
+        {phoneList && way.on ? way.phoneList(processedProducts) : phoneList && needs.on ? <>{needs.phoneList(processedProducts, collapsedGroups, toggleCollapsedGroup, todoListed)}{todoListed && <>{needs.todo(collapsedGroups, toggleCollapsedGroup)}{needs.waits}</>}</> : phoneList ? (<>
           <PhoneStockList
             emptyText={filterType === 'Samples' ? null : undefined}
             // Samples are drawn below as sample rows, bought ones included.
@@ -2567,6 +2568,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               })}
               {filterType === 'Samples' && rejectedToggle}
               {!phoneList && todoListed && needs.todo(collapsedGroups, toggleCollapsedGroup, { keys: (splitView ? renderSplitCols : renderCols).map(col => col.key), group: splitView ? renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />) : renderCols.map(renderColEl) })}
+              {!phoneList && todoListed && needs.waits}
             </div>
           ) : (
             /* --- FLAT TABLE (with virtualization) --- */

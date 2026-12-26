@@ -56,7 +56,7 @@ describe("The owner's Today on Your Table", () => {
     expect(html).toContain('href="/admin/stock?view=needs"');
     expect(html).not.toContain('group=arrival');
     expect(html).toContain('/admin/people?tab=sources&amp;reach=none');
-    expect(html).toContain('group=photo');
+    expect(html).toContain('/admin/stock?view=needs&amp;for=photo');
     expect(html).not.toContain('9 '); // the cost asks are said once, by the shop itself
     const seller = draw(<ShelfWords curate={[]} ownsStock={false} setPart={() => {}} />);
     expect(seller).not.toContain('to count');

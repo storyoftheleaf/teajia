@@ -407,7 +407,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
       if (isLocalTeaReferenceReview) return;
       if (isLoggedIn && (location.pathname === '/admin' || location.pathname === '/admin/')) {
         const returnTo = adminAuthReturnTo(location);
-        navigate(returnTo === location.pathname + location.search + location.hash ? '/admin/compass' : returnTo, { replace: true });
+        navigate(returnTo === location.pathname + location.search + location.hash ? '/admin/stock' : returnTo, { replace: true });
       } else if (!isLoggedIn && location.pathname.startsWith('/admin')) {
         navigate(authPagePath('signin', adminAuthReturnTo(location)), { replace: true });
       }
@@ -703,7 +703,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   splat route resolves against the whole unmatched path, so "home"
                   from /admin/members went to /admin/members/home, which matched
                   this route again and grew /home/home/home forever. */}
-              <Route path="*" element={<Navigate to={carryQuery("/admin/compass", location.search)} replace />} />
+              <Route path="*" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
           </Routes>
         </div>
 

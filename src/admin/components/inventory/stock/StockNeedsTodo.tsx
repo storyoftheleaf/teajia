@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AgentFindsSheet, errorText, useAgentLists } from '../../../../components/curate/AgentInbox';
@@ -8,13 +9,16 @@ import { listName } from '../../../../components/curate/curateV2Model';
 import { useIncomingShares } from '../../../../components/curate/useIncomingShares';
 import { useSavedImports } from '../../../../components/curate/useSavedImports';
 import { useTodoList } from '../../../../components/curate/useTodoList';
-import { WaitingAgentFailed } from '../../../../components/curate/WaitingFromOthers';
+import { useDriveBroken, WaitingAgentFailed } from '../../../../components/curate/WaitingFromOthers';
 import { Button } from '../../../../components/shared/Button';
+import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { useAppStore } from '../../../../lib/store';
 import { OTHER_GROUP_TITLES } from '../../../../../shared/needsYou/kinds';
+import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { refreshSamples } from '../sampleHoldings';
+import { useBlankRecords } from '../../../../components/curate/useBlankRecords';
 
 // The last group of "Needs you" (Adrian's picture to-do-today-and-after.png,
 // 2026-12-25): what an agent found, lists not finished, teas another shop
@@ -42,7 +46,13 @@ export default function StockNeedsTodo({ folded, onFold, onOpenTea, columns }: {
   const act = (word: string, label: string, onClick: (trigger: HTMLButtonElement) => void, disabled = false) =>
     <Button variant="secondary" type="button" className="way-act btn-words" aria-label={label} disabled={disabled} onClick={event => onClick(event.currentTarget)}>{word}</Button>;
 
+  const driveBroken = useDriveBroken();
+  const blank = useBlankRecords();
+  const [clearing, setClearing] = useState(false);
+
   const rows: TodoRow[] = [
+    ...(driveBroken ? [{ key: 'drive', name: 'Connect Google Drive again', facts: ['Tea photos are not being copied'], seller: '', actions: <Link to="/admin/account-settings#drive" className="way-act btn-words btn-secondary">Settings</Link> }] : []),
+    ...(blank.length ? [{ key: 'blank', name: `${blank.length} records with nothing in them`, facts: ['No name, note, photo or tasting'], seller: '', actions: act('Delete', 'Delete the empty records', () => setClearing(true)) }] : []),
     ...lists.groups.map((find): TodoRow => {
       const teas = find.teas.map(tea => listName(tea.name));
       const name = teas.slice(0, 3).join(', ') + (teas.length > 3 ? ` and ${teas.length - 3} more` : '');
@@ -86,6 +96,8 @@ export default function StockNeedsTodo({ folded, onFold, onOpenTea, columns }: {
       {!folded && <><ul>{rows.map(row => <li key={row.key} className="needs-phone-row"><div className="min-w-0 flex-1 basis-1/2">{name(row)}</div><span className="needs-act">{row.actions}</span></li>)}</ul>{foot}</>}
     </section>}
     <AgentFindsSheet group={lists.groups.find(find => find.batch_id === findId) ?? null} onClose={() => { setFindId(null); refreshSamples(client); }} />
+    {clearing && <ConfirmDialog isOpen title={`Delete ${blank.length} empty records?`} message="Each one has no name, note, photo or tasting." confirmText="Delete" cancelText="Keep"
+      onConfirm={() => { setClearing(false); blank.forEach(id => useTeaCompassStore.getState().removeEntry(id)); refreshSamples(client); }} onCancel={() => setClearing(false)} />}
     {/* Over the whole page: the list it opens from scrolls in a box of its own. */}
     {imports.panel && createPortal(imports.panel, document.body)}
   </CurateRedesignProvider>;
