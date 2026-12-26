@@ -28,7 +28,12 @@ export async function paypalLiveRequest(env: PayPalLiveEnv, path: string, body?:
  });
  if(!token.ok)throw new Error('paypal_provider_unavailable');const credentials=await token.json() as {access_token?:string};if(!credentials.access_token)throw new Error('paypal_provider_unavailable');
  const response=await fetch('https://api-m.paypal.com'+path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+credentials.access_token,'Content-Type':'application/json',...(requestId?{'PayPal-Request-Id':requestId}:{}),'Prefer':'return=representation'},body:body===undefined?undefined:JSON.stringify(body),redirect:'manual',signal:AbortSignal.timeout(10000)});
- if(!response.ok)throw new Error('paypal_provider_unavailable');return response.json();
+ if(!response.ok){
+  // A refused card is a clear answer: no money moved. Everything else stays unclear and retryable.
+  const refusal=await response.json().catch(()=>null) as {details?:Array<{issue?:string}>}|null;
+  throw new Error(response.status===422&&Array.isArray(refusal?.details)&&refusal.details.some(detail=>detail?.issue==='INSTRUMENT_DECLINED')?'paypal_instrument_declined':'paypal_provider_unavailable');
+ }
+ return response.json();
 }
 function validApproval(url: unknown): url is string { try { const u=new URL(String(url));return u.protocol==='https:'&&['www.paypal.com','paypal.com'].includes(u.hostname)&&u.pathname==='/checkoutnow'; }catch{return false;} }
 function cents(value: unknown) { if(typeof value!=='string'||!/^\d+\.\d{2}$/.test(value))return null;const n=Math.round(Number(value)*100);return Number.isSafeInteger(n)?n:null; }
@@ -74,9 +79,12 @@ export async function paypalLiveRoutes(request: Request, env: PayPalLiveEnv, tra
   const failed = async () => { await env.DB.prepare("UPDATE paypal_live_orders SET state='failed' WHERE id=? AND capture_id IS NULL").bind(attempt.id).run(); return reply({error:'PayPal declined or ended this payment. Start a new checkout.',code:'paypal_payment_failed'},409); };
   if(order.status==='VOIDED')return failed();
   if(!unit.payments?.captures?.length){
+   // A replaced checkout can still be approved in an old PayPal tab. It must never take money beside the new one.
+   if(attempt.state==='failed')return failed();
    if(invoice.capture_allowed===false||attempt.quote_key!==invoice.quote_key||attempt.amount_usd!==invoice.amount_usd)return reply({error:'Order total or availability changed. Start checkout again.',code:'paypal_quote_changed'},409);
    if(order.status!=='APPROVED')return reply({state:'pending'});
-   order=await paypalLiveRequest(env,'/v2/checkout/orders/'+encodeURIComponent(orderId)+'/capture',{},attempt.id);
+   try{order=await paypalLiveRequest(env,'/v2/checkout/orders/'+encodeURIComponent(orderId)+'/capture',{},attempt.id);}
+   catch(error){if(error instanceof Error&&error.message==='paypal_instrument_declined')return failed();throw error;}
    unit=verifiedUnit(order,attempt,env);if(!unit)return reply({error:'PayPal payment does not match this order.',code:'paypal_payment_mismatch'},409);
   }
   const captures=unit.payments?.captures;if(!Array.isArray(captures)||captures.length!==1)return reply({state:'pending'});
