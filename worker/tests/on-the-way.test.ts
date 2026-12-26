@@ -210,3 +210,32 @@ describe('a tea is put on the way by hand', () => {
     expect(db.sqlite.prepare('SELECT inventory_purpose, stock_grams FROM products ORDER BY stock_grams').all()).toMatchObject([{ inventory_purpose: 'sample', stock_grams: 0 }, { inventory_purpose: 'personal', stock_grams: 500 }]);
   });
 });
+
+describe('what a tea on an order cost, said later', () => {
+  const cost = (db: SqliteD1, body: unknown, id = 'line') => call(db, 'PUT', `/api/on-the-way/lines/${id}/cost`, body);
+  const priced = (db: SqliteD1) => { order(db); db.sqlite.prepare('UPDATE inventory_receipt_lines SET original_cost_amount = NULL, original_cost_currency = NULL').run();
+    db.sqlite.prepare("INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd) VALUES ('Yuan', 7)").run(); };
+
+  it('is written on the order line in its own money, and the order total follows', async () => {
+    const db = shop(); priced(db);
+    expect((await cost(db, { amount: 700, currency: 'CNY' })).status).toBe(200);
+    expect(one(db, 'SELECT original_cost_amount a, original_cost_currency c, original_unit_cost u FROM inventory_receipt_lines')).toMatchObject({ a: 700, c: 'Yuan', u: 0.7 });
+    expect(one(db, 'SELECT total_usd FROM purchase_orders').total_usd).toBe(100);
+    expect(one(db, "SELECT cost_amount FROM products WHERE id = 'tea'").cost_amount).toBeNull();
+  });
+
+  it('never totals an order with a blank in it, and keeps a typed 0', async () => {
+    const db = shop(); priced(db);
+    db.sqlite.prepare(`INSERT INTO inventory_receipt_lines (id, receipt_id, account_id, product_id, expected_quantity, unit, intended_purpose, source_kind) VALUES ('blank', 'po_1', ?, 'tea', 10, 'g', 'working', 'purchase_order')`).run(ACCOUNT);
+    await cost(db, { amount: 0, currency: 'Yuan' });
+    expect(one(db, "SELECT original_cost_amount a FROM inventory_receipt_lines WHERE id = 'line'").a).toBe(0);
+    expect(one(db, 'SELECT total_usd FROM purchase_orders').total_usd).toBeNull();
+  });
+
+  it('refuses a number without its money, a blank, and a line that is not this shop\'s', async () => {
+    const db = shop(); priced(db);
+    expect((await cost(db, { amount: 700 })).status).toBe(400);
+    expect((await cost(db, { amount: '', currency: 'Yuan' })).status).toBe(400);
+    expect((await cost(db, { amount: 7, currency: 'Yuan' }, 'other')).status).toBe(404);
+  });
+});

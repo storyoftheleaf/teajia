@@ -2393,6 +2393,9 @@ export const api = {
     /** Ordered or shipped, or the parcel's number, for a tea noted in Curate. */
     setArrival: (id: string, body: { step?: 'ordered' | 'in_transit'; tracking_number?: string }): Promise<{ id: string }> =>
       authedFetch(`${API_URL}/api/on-the-way/arrivals/${encodeURIComponent(id)}/step`, { method: 'PUT', body: JSON.stringify(body) }),
+    /** What one tea on an order cost in all. */
+    setLineCost: (lineId: string, amount: number, currency: string): Promise<{ id: string }> =>
+      authedFetch(`${API_URL}/api/on-the-way/lines/${encodeURIComponent(lineId)}/cost`, { method: 'PUT', body: JSON.stringify({ amount, currency }) }),
   },
 
   /** How bought tea travels home (Settings). The buying basket estimates freight from these. */
