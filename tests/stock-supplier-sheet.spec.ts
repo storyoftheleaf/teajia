@@ -290,7 +290,8 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   // The laptop's Show words (Adrian, 2026-12-23): only what narrows the tab, Drafts among them.
   const views = page.getByRole('group', { name: 'Show teas', exact: true });
   await expect(views.getByRole('button', { name: 'Drafts', exact: true })).toHaveCount(1);
-  await expect(views.getByRole('button')).toHaveCount(8);
+  await expect(views.getByRole('button')).toHaveText([/^All/, /^Needs you/, /^Drafts/, /^Not tasted/, /^Running low/,
+    /^Needs writing/, /^No cost/, /^No price/, /^No photo/, /^To count/, /^No place/, /^Archived/]);
   // The laptop row has no menu at all: a supplier in the address still narrows
   // the list, says so in one line, and Clear all undoes it.
   expect(await page.getByTestId('inventory-purpose-row').getByRole('combobox').count()).toBe(0);

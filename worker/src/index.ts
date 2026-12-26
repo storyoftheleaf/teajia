@@ -875,6 +875,11 @@ async function getPublicAccountIdBySlug(env: Env, slug: string): Promise<string 
   return (await getPublicStoreIdentity(env, slug))?.id ?? null;
 }
 
+/** A product's address as one path segment, for links built in SQL: "#" and "?" would otherwise cut the link short. */
+function pathSegmentSql(value: string): string {
+  return `REPLACE(REPLACE(REPLACE(${value}, '%', '%25'), '#', '%23'), '?', '%3F')`;
+}
+
 function publicStoreIdentitySql(alias: string): string {
   return `${alias}.status = 'active' AND ${alias}.public_enabled = 1 AND ${personalSellerApprovedSql(alias)}
     AND (${alias}.personal_inventory_user_id IS NULL OR (${alias}.owner_user_id = ${alias}.personal_inventory_user_id
@@ -10565,7 +10570,7 @@ const handleListMyProfileFavorites: Handler = async (request, env) => {
      SELECT tp.id, tp.name, tp.chinese_name, tp.type, tp.harvest_year,
             tp.origin_region, tp.origin_country, tp.image_url,
             eligible.source_account_id, eligible.source_listing_id, eligible.source_product_id,
-            '/shop/product/' || COALESCE(eligible.source_product_slug, eligible.source_product_id) || '?store=' || eligible.source_account_slug AS public_path
+            '/shop/product/' || ${pathSegmentSql('COALESCE(eligible.source_product_slug, eligible.source_product_id)')} || '?store=' || eligible.source_account_slug AS public_path
        FROM tea_profiles tp
        JOIN eligible_listings eligible ON eligible.profile_id = tp.id AND eligible.listing_rank = 1
       WHERE tp.status = 'published' AND tp.network_visible = 1
@@ -11272,7 +11277,7 @@ const handleGetPublicWisdomRelated: Handler = async (_request, env, params) => {
     ).bind(params.nodeType, params.nodeId).all(),
     env.DB.prepare(
       `SELECT tp.id, tp.name,
-              '/shop/product/' || COALESCE(p.slug, pl.legacy_product_id) || '?store=' || listing_account.slug AS href,
+              '/shop/product/' || ${pathSegmentSql('COALESCE(p.slug, pl.legacy_product_id)')} || '?store=' || listing_account.slug AS href,
               tp.image_url,
               trim(COALESCE(tp.type, '') || CASE WHEN tp.origin_region IS NOT NULL THEN ' · ' || tp.origin_region ELSE '' END) AS detail
          FROM wisdom_relations wr JOIN tea_profiles tp ON tp.id = wr.target_id
@@ -12108,7 +12113,7 @@ function makePublicXrefHandler(tableName: string, fkColumn: string, sourceTable?
               public_account.slug AS account_slug,
               public_account.default_shipping_rate_per_kg AS account_freight_per_kg,
               public_account.default_shipping_rate_currency AS account_freight_currency,
-              '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || public_account.slug AS public_path,
+              '/shop/product/' || ${pathSegmentSql('COALESCE(p.slug, p.id)')} || '?store=' || public_account.slug AS public_path,
               p.origin_country, p.origin_region, p.stock_grams, p.account_id, p.stock_known_at, p.stock_verified_at,
               COALESCE(tp.description, p.description) AS description,
               COALESCE(tp.tasting_notes, p.tasting_notes) AS tasting_notes,
@@ -20111,6 +20116,29 @@ async function validateCompassContext(env: Env, accountId: string, values: Parti
   return sampleSet ? null : json({ error: 'Sample set not found' }, 404);
 }
 
+/**
+ * A device can still hold the link to a sample batch that was deleted after it
+ * last read. Refusing that link refused the whole sync, so no later tea saved
+ * either. The stale link is dropped instead: a newer live batch on the tea
+ * stays, and otherwise the tea keeps no batch, as the delete left it.
+ */
+async function dropDeletedSampleSetLink(env: Env, accountId: string, values: Partial<Record<CompassColumn, unknown>>, existing?: Record<string, unknown> | null): Promise<void> {
+  const sent = values.sample_set_id;
+  if (typeof sent !== 'string' || !sent) return;
+  const archived = (id: string) => env.DB.prepare('SELECT archived FROM tea_sample_sets WHERE id = ? AND account_id = ?')
+    .bind(id, accountId).first<{ archived: number | null }>();
+  if (Number((await archived(sent))?.archived) !== 1) return;
+  const current = existing?.sample_set_id;
+  const currentSet = typeof current === 'string' && current !== sent ? await archived(current) : null;
+  if (currentSet && Number(currentSet.archived) !== 1) {
+    delete values.sample_set_id;
+    delete values.sample_state;
+    return;
+  }
+  values.sample_set_id = null;
+  values.sample_state = null;
+}
+
 async function compassSampleStatements(env: Env, accountId: string, userId: string, entry: Record<string, any>, tastingChanged = false, preferredSetId?: string) {
   if (!entry.sample_state) return [];
   return (await prepareCompassSampleWrite(env.DB, { accountId, userId }, entry, {
@@ -21218,6 +21246,7 @@ const handleSyncCompassEntries: Handler = async (request, env, _params, execCtx)
     if (decoded.values.audio_clips !== undefined) {
       decoded.values.audio_clips = preservePrivateRecordingClips(decoded.values.audio_clips, owner?.audio_clips);
     }
+    await dropDeletedSampleSetLink(env, accountId, decoded.values, owner);
     writtenValues.set(String(entry.id), decoded.values);
     const contextError = await validateCompassContext(env, accountId, decoded.values, owner);
     if (contextError) return contextError;
@@ -29807,7 +29836,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   const productsStmt = env.DB.prepare(
     `SELECT DISTINCT p.id, p.product_name, p.given_name, p.chinese_name, p.image_url,
             a.slug AS account_slug,
-            '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || a.slug AS public_path
+            '/shop/product/' || ${pathSegmentSql('COALESCE(p.slug, p.id)')} || '?store=' || a.slug AS public_path
        FROM contributor_accounts ca
        JOIN accounts a ON a.id = ca.account_id
        JOIN product_listings pl ON pl.account_id = ca.account_id
@@ -29830,7 +29859,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
               COALESCE(p.origin_region, tp.origin_region) AS tea_origin_region,
               COALESCE(p.origin_country, tp.origin_country) AS tea_origin_country,
               a.slug AS account_slug,
-              '/shop/product/' || COALESCE(p.slug, pl.legacy_product_id) || '?store=' || a.slug AS public_path,
+              '/shop/product/' || ${pathSegmentSql('COALESCE(p.slug, pl.legacy_product_id)')} || '?store=' || a.slug AS public_path,
               ROW_NUMBER() OVER (
                 PARTITION BY pf.tea_profile_id
                 ORDER BY pl.is_curated DESC, pl.updated_at DESC, pl.id
@@ -30144,7 +30173,7 @@ const handleGetPublicProfileFavorites: Handler = async (_request, env, params) =
               tp.slug, tp.name, tp.chinese_name, tp.type, tp.form, tp.origin_country,
               tp.origin_region, tp.varietal, tp.harvest_year, tp.description, tp.image_url, p.status AS product_status, p.stock_grams AS product_stock, pl.legacy_product_id AS product_id,
               a.slug AS source_account_slug, a.name AS source_account_name,
-              '/shop/product/' || COALESCE(p.slug, pl.legacy_product_id) || '?store=' || a.slug AS public_path,
+              '/shop/product/' || ${pathSegmentSql('COALESCE(p.slug, pl.legacy_product_id)')} || '?store=' || a.slug AS public_path,
               ROW_NUMBER() OVER (
                 PARTITION BY pf.contributor_id, pf.tea_profile_id
                 ORDER BY CASE

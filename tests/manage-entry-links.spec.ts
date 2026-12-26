@@ -79,10 +79,12 @@ test('narrow sales rows keep the order status and wholesale quantities legible',
   await expect(inquiry).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(await inquiry.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
-  for (const name of ['Sales', 'Inquiries by status']) {
+  // The five Sales tabs take two lines at this width since Collections joined them; the statuses still take one.
+  for (const [name, lines] of [['Sales', 2], ['Inquiries by status', 1]] as const) {
     const choices = page.getByRole('group', { name, exact: true }).getByRole('button');
-    const positions = await choices.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
-    expect(new Set(positions).size, name).toBe(1);
+    for (const choice of await choices.all()) await expect(choice).toBeInViewport({ ratio: 1 });
+    const positions = await choices.evaluateAll(buttons => buttons.map(button => Math.round(button.getBoundingClientRect().top)));
+    expect(new Set(positions).size, name).toBe(lines);
   }
   await page.getByRole('button', { name: 'Open order', exact: true }).first().click({ trial: true });
   await page.getByRole('group', { name: 'Sales' }).getByRole('button', { name: 'Wholesale' }).click();
@@ -118,7 +120,7 @@ test('the Sales retry stays beside the tabs on a narrow phone and restores the c
     await sales.evaluate((group, font) => { group.style.fontFamily = font; }, family);
     await expect(retry).toBeInViewport({ ratio: 1 });
     const tops = await sales.getByRole('button').evaluateAll(buttons => buttons.map(b => Math.round(b.getBoundingClientRect().top)));
-    expect(new Set(tops).size).toBe(1);
+    expect(new Set(tops).size).toBe(2);
     const groupBox = (await sales.boundingBox())!;
     const retryBox = (await retry.boundingBox())!;
     expect(groupBox.x + groupBox.width).toBeLessThanOrEqual(retryBox.x + 1);

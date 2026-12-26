@@ -97,7 +97,14 @@ for (const viewport of [{ width: 1707, height: 940 }, { width: 390, height: 844 
     expect(Math.abs(quoteBox!.x + quoteBox!.width - bylineBox!.x - bylineBox!.width)).toBeLessThan(2);
     await actionGroup.scrollIntoViewIfNeeded();
     await info.attach(`fine-leaf-${viewport.width}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  });
 
+  // Its own test: three fresh page loads on top of the checks above ran past the time limit.
+  test(`Fine Leaf folio's Share, Keep and Taste each open their step at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await mockPublicShop(page);
+    await page.goto(path);
+    const actionGroup = page.locator('article.tea-product-page').getByRole('group', { name: 'With this tea' });
     await actionGroup.getByRole('button', { name: 'Share' }).click();
     await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible();
     await page.goto(path);

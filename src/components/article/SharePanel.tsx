@@ -586,6 +586,10 @@ function ShareTab({ active, disabled, onClick, label, sub }: { active: boolean; 
   );
 }
 
+// Four choices to a row. Under 376px the words draw closer together, so the
+// fourth is never cut off at the edge of a small phone.
+const DEST_TRACKING = 'clamp(0.02em, calc((100vw - 320px) * 0.033), 0.16em)';
+
 function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick?: () => void }) {
   return (
     <button
@@ -600,7 +604,7 @@ function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: str
       }}
     >
       <span style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', color: T.text }}>{icon}</span>
-      <span style={{ ...labelStyle, fontSize: 'var(--fs-ui-9)', letterSpacing: '0.16em', color: T.textSec, whiteSpace: 'nowrap' }}>{label}</span>
+      <span style={{ ...labelStyle, fontSize: 'var(--fs-ui-9)', letterSpacing: DEST_TRACKING, color: T.textSec, whiteSpace: 'nowrap' }}>{label}</span>
     </button>
   );
 }
