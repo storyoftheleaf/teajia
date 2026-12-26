@@ -1876,7 +1876,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   if (searchParams.get('incoming') === '1' && !receiptId) return <Navigate to="/admin/purchase-orders?view=coming" replace/>;
   if (receiptId) {
-    return <div className="h-full flex flex-col overflow-hidden bg-tea-bg"><IncomingReceiptsPanel receiptId={receiptId} onClose={() => { const next = new URLSearchParams(searchParams); next.delete('incoming'); next.delete('receipt'); setSearchParams(next); }} /></div>;
+    return <div className="h-full flex flex-col overflow-hidden bg-tea-bg"><IncomingReceiptsPanel receiptId={receiptId} onClose={() => setSearchParams(current => withParam(withParam(current, 'incoming', null), 'receipt', null))} /></div>;
   }
 
   if (isLoading) {
