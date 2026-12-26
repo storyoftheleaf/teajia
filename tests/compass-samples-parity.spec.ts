@@ -228,6 +228,19 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     expect(writes).toEqual([expect.objectContaining({ cost_amount: 0, cost_currency: 'Yuan' })]);
     await expect(workspace).toBeVisible();
   });
+  test("Stock's Samples opens the batches from its own word, ready to use", async ({ page }, testInfo) => {
+    await installCompassHarness(page);
+    await page.goto('/admin/stock?view=samples', { waitUntil: 'domcontentloaded' });
+    // On the phone the word sits in View options, which must give its place to the sheet.
+    if (testInfo.project.name.startsWith('Mobile')) await page.getByRole('button', { name: /^View options/ }).first().click();
+    await page.getByRole('link', { name: 'Sample batches', exact: true }).filter({ visible: true }).click();
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await expect(workspace.getByPlaceholder('e.g. July Wuyi samples')).toBeVisible();
+    await workspace.getByRole('button', { name: 'Close Samples workspace' }).click();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples$/);
+  });
+
   test('an empty Sample list has no header button and still opens from its address', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);
