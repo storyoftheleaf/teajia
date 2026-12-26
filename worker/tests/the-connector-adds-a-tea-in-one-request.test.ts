@@ -1,6 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
-import { tokenUseIsStale } from '../src/mcp';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 
 /**
@@ -70,7 +69,7 @@ function governor(grant: typeof OWNER_GRANT) {
 }
 
 const sqlite: SqliteD1[] = [];
-afterEach(() => { while (sqlite.length) sqlite.pop()!.close(); });
+afterEach(() => { vi.useRealTimers(); while (sqlite.length) sqlite.pop()!.close(); });
 
 const hash = async (text: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))]
   .map(v => v.toString(16).padStart(2, '0')).join('');
@@ -143,24 +142,34 @@ describe('a busy connector does not pay for its own bookkeeping on every call', 
   });
 
   it('sweeps expired confirmation tickets at most once every few minutes', async () => {
-    const { db } = await shop();
+    const { raw, db } = await shop();
     const gov = governor(OWNER_GRANT);
     const sweeps = (log: string[]) => log.filter(sql => /DELETE FROM mcp_confirmation_tickets/.test(sql)).length;
+    // Past whatever the earlier tests swept, so a sweep is due again.
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 24 * 60 * 60 * 1000 });
+    raw.sqlite.prepare(`INSERT INTO mcp_confirmation_tickets (token_hash, account_id, kind, payload_json, expires_at)
+      VALUES ('long-expired', ?, 'test', '{}', 1)`).run(SHOP);
 
     const one = await call(db, gov, 'curate_add_tea', tea);
     const two = await call(db, gov, 'curate_add_tea', { ...tea, name: 'Second oolong' });
     expect(typeof one.out.confirmation_token).toBe('string');
     expect(typeof two.out.confirmation_token).toBe('string');
-    expect(sweeps(one.log)).toBeLessThanOrEqual(1);
+    expect(sweeps(one.log)).toBe(1);
     expect(sweeps(two.log)).toBe(0);
+    expect(raw.sqlite.prepare("SELECT COUNT(*) AS n FROM mcp_confirmation_tickets WHERE token_hash = 'long-expired'").get()).toEqual({ n: 0 });
   });
 
-  it('counts a last-used time as fresh for five minutes, in the form SQLite writes it', () => {
-    const now = Date.parse('2026-11-27T02:00:00Z');
-    expect(tokenUseIsStale(null, now)).toBe(true);
-    expect(tokenUseIsStale('2026-11-27 01:58:00', now)).toBe(false);
-    expect(tokenUseIsStale('2026-11-27 01:55:00', now)).toBe(true);
-    expect(tokenUseIsStale('2026-11-27T01:59:30.000Z', now)).toBe(false);
-    expect(tokenUseIsStale('not a time', now)).toBe(true);
+  it('writes the last-used time again once it is five minutes old', async () => {
+    const { raw, db } = await shop();
+    const gov = governor(OWNER_GRANT);
+    const touchesAfter = async (age: string) => {
+      raw.sqlite.prepare("UPDATE mcp_tokens SET last_used_at = datetime('now', ?) WHERE id = 'tok-guarded'").run(age);
+      const read = await call(db, gov, 'get_tea', { id: 'red', source: 'product' });
+      expect(read.isError).toBe(false);
+      return read.log.filter(sql => /UPDATE mcp_tokens SET last_used_at/.test(sql)).length;
+    };
+
+    expect(await touchesAfter('-4 minutes')).toBe(0);
+    expect(await touchesAfter('-6 minutes')).toBe(1);
   });
 });

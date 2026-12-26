@@ -41,7 +41,8 @@ export async function prepareCompassSampleWrite(
   const selected = selectedId
     ? await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ?').bind(selectedId).first<Record<string, any>>()
     : null;
-  const operational = QUICK_ADD_BATCHES.has(selected?.purpose);
+  // An archived batch nobody is choosing now is history, whatever its purpose.
+  const operational = QUICK_ADD_BATCHES.has(selected?.purpose) && (!!input.preferredSetId || !selected?.archived);
   let set: Record<string, any> | null = null;
   if (input.preferredSetId || operational) {
     if (!selected || selected.account_id !== accountId || selected.archived || selected.source_id !== vendorId ||

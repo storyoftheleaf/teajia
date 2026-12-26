@@ -38,6 +38,7 @@ import { logisticsTools } from './mcpTools/logistics';
 // admin UI's invariants.
 
 import { customerTagList } from './customerContactHandles';
+import { serverStampDate } from '../../src/lib/serverStamp';
 import { readVendorDependencies, vendorHasDependencies, deleteUnreferencedVendor } from './vendorDependencies';
 import { combineToolModules, type ToolDefinition, type ToolModule } from './mcpTools/registry';
 import { PENDING_TTL_MS as TICKET_PENDING_TTL_MS, reapExpiredTickets } from './mcpTools/tickets';
@@ -727,14 +728,9 @@ async function authenticateMcp(request: Request, env: Env): Promise<McpAuth | Re
 // pay for one more statement and one more row every time. Not awaited: if the
 // isolate ends first, the only loss is a slightly stale time.
 const TOKEN_USE_REFRESH_MS = 5 * 60 * 1000;
-export function tokenUseIsStale(lastUsedAt: string | null, now = Date.now()): boolean {
-  if (!lastUsedAt) return true;
-  const iso = lastUsedAt.replace(' ', 'T');
-  const at = Date.parse(/[zZ]$|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso + 'Z');
-  return !Number.isFinite(at) || now - at >= TOKEN_USE_REFRESH_MS;
-}
 function noteTokenUse(env: Env, tokenId: string, lastUsedAt: string | null): void {
-  if (!tokenUseIsStale(lastUsedAt)) return;
+  const used = serverStampDate(lastUsedAt);
+  if (used && Date.now() - used.getTime() < TOKEN_USE_REFRESH_MS) return;
   env.DB.prepare("UPDATE mcp_tokens SET last_used_at = datetime('now') WHERE id = ?")
     .bind(tokenId).run().catch(() => {});
 }

@@ -20117,22 +20117,22 @@ async function validateCompassContext(env: Env, accountId: string, values: Parti
 }
 
 /**
- * A device can still hold the link to a sample batch that was deleted after it
- * last read. Refusing that link refused the whole sync, so no later tea saved
- * either. The stale link is dropped instead: a newer live batch on the tea
- * stays, and otherwise the tea keeps no batch, as the delete left it.
+ * A device can still hold the link to a sample batch that was deleted or
+ * archived after it last read. Taking that link as a new choice refused the
+ * whole sync, so no later tea saved either. The stale link is ignored: a link
+ * the server still holds stays, and a tea the delete already cleared stays clear.
  */
 async function dropDeletedSampleSetLink(env: Env, accountId: string, values: Partial<Record<CompassColumn, unknown>>, existing?: Record<string, unknown> | null): Promise<void> {
   const sent = values.sample_set_id;
   if (typeof sent !== 'string' || !sent) return;
-  const archived = (id: string) => env.DB.prepare('SELECT archived FROM tea_sample_sets WHERE id = ? AND account_id = ?')
-    .bind(id, accountId).first<{ archived: number | null }>();
-  if (Number((await archived(sent))?.archived) !== 1) return;
+  const set = await env.DB.prepare('SELECT archived FROM tea_sample_sets WHERE id = ? AND account_id = ?')
+    .bind(sent, accountId).first<{ archived: number | null }>();
+  if (Number(set?.archived) !== 1) return;
   const current = existing?.sample_set_id;
-  const currentSet = typeof current === 'string' && current !== sent ? await archived(current) : null;
-  if (currentSet && Number(currentSet.archived) !== 1) {
+  if (typeof current === 'string' && current) {
     delete values.sample_set_id;
-    delete values.sample_state;
+    // The same link means the batch was only archived, so the state is this device's to change.
+    if (current !== sent) delete values.sample_state;
     return;
   }
   values.sample_set_id = null;

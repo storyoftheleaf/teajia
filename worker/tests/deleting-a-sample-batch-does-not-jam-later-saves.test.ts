@@ -147,4 +147,22 @@ describe('deleting a sample batch cannot jam later tea saves', () => {
       activePortions: db.sqlite.prepare("SELECT COUNT(*) AS count FROM tea_samples WHERE account_id='account-a' AND archived_at IS NULL").get(),
     }).toEqual(before);
   });
+
+  it.each(['sourcing', 'event'])('keeps the tea a sample, and saves the rest, when its %s batch was archived and not deleted', async (purpose) => {
+    const { db, call } = await setup();
+    db.sqlite.prepare("UPDATE tea_sample_sets SET purpose = ? WHERE id = 'batch-a'").run(purpose);
+    const archived = await call('/api/admin/sample-sets/batch-a', { method: 'PUT', body: JSON.stringify({ archived: true }) });
+    expect(archived.status).toBe(200);
+
+    const response = await call('/api/compass/sync', { method: 'POST', body: JSON.stringify({ entries: [
+      { id: 'sample-tea', name: 'Whole row', sample_set_id: 'batch-a', sample_state: 'requested' },
+      { id: 'after-archive', name: 'Saved after archive' },
+    ] }) });
+
+    expect(response.status, JSON.stringify(await response.clone().json())).toBe(200);
+    expect(await response.json()).toMatchObject({ syncedIds: expect.arrayContaining(['sample-tea', 'after-archive']) });
+    const tea = db.sqlite.prepare("SELECT name,sample_set_id,sample_state FROM tea_compass_entries WHERE id='sample-tea'").get() as Record<string, unknown>;
+    expect(tea).toMatchObject({ name: 'Whole row', sample_state: 'requested' });
+    expect(tea.sample_set_id).toBeTruthy();
+  });
 });
