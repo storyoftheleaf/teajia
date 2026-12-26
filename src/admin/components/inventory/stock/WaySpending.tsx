@@ -7,7 +7,8 @@ import type { PurchaseTrackingRow } from '../../../../lib/api';
 import { api } from '../../../../lib/api';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
 import { useAppStore } from '../../../../lib/store';
-import { noteDay } from '../../../../lib/teaNotes';
+import { moneyMark } from '../../../../lib/currency';
+import { stampDayMonth } from '../../../../lib/serverStamp';
 import { useRates } from '../../../hooks/useAdminData';
 import { enteredNumber } from '../../../productUpdatePayload';
 import { refreshOnTheWay } from '../onTheWayActions';
@@ -16,7 +17,7 @@ import { readSpending, spendOrders, type SpendGap, type SpendOrder } from '../sp
 
 type Say = (message: string, type: 'success' | 'error' | 'info') => void;
 const supplierWords = (name: string) => (name === NO_SUPPLIER ? 'Unknown supplier' : name);
-const PAID_IN = [['Yuan', '¥'], ['USD', '$'], ['NT', 'NT$']] as const;
+const PAID_IN: readonly string[] = ['Yuan', 'USD', 'NT'];
 
 /** What one tea on an order cost, typed right on it. It stays in view once saved, so a slip can be typed over. */
 function GapAmount({ gap, currency, say }: { gap: SpendGap; currency: string; say: Say }) {
@@ -30,8 +31,9 @@ function GapAmount({ gap, currency, say }: { gap: SpendGap; currency: string; sa
     const amount = enteredNumber(typed);
     const said = `${amount}:${currency}`;
     if (amount === null || said === saved || busy) return;
-    if (amount < 0) { say('Say what it cost. 0 is free.', 'error'); return; }
+    // Marked first, or a refused figure would be refused again on every draw.
     tried.current = said;
+    if (amount < 0) { say('Say what it cost. 0 is free.', 'error'); return; }
     setBusy(true);
     try {
       await api.onTheWay.setLineCost(gap.lineId!, amount, currency);
@@ -45,7 +47,7 @@ function GapAmount({ gap, currency, say }: { gap: SpendGap; currency: string; sa
   useEffect(() => { if (tried.current && !busy && !tried.current.endsWith(`:${currency}`)) void save(); });
   return <label className="stock-tea-rail-line focus-within:border-tea-gold">
     <span className="min-w-0 flex-1 break-words py-2 font-display text-ui-15 leading-snug text-tea-text">{gap.name}</span>
-    <span className="flex shrink-0 items-baseline gap-1 self-center text-ui-13 text-tea-text-sec">{money(0, currency).replace(/[\d.]+/, '')}
+    <span className="flex shrink-0 items-baseline gap-1 self-center text-ui-13 text-tea-text-sec">{moneyMark(currency)}
       <input inputMode="decimal" aria-label={`What ${gap.name} cost`} placeholder="how much" value={typed} readOnly={busy} onChange={event => setTyped(event.target.value)} onBlur={() => { void save(); }}
         onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
         className="num min-h-tap w-20 bg-transparent text-right text-ui-16 text-tea-text outline-none placeholder:text-ui-13 placeholder:text-tea-text-sec" /></span>
@@ -54,10 +56,12 @@ function GapAmount({ gap, currency, say }: { gap: SpendGap; currency: string; sa
 
 function MissingOrder({ order, twice, onDone, say }: { order: SpendOrder; twice: boolean; onDone: () => void; say: Say }) {
   const [open, setOpen] = useState(false);
-  const [currency, setCurrency] = useState<string>(order.currency && PAID_IN.some(([code]) => code === order.currency) ? order.currency : 'Yuan');
+  const [currency, setCurrency] = useState(order.currency ?? 'Yuan');
+  // An order placed in another money is offered that money too.
+  const paidIn = order.currency && !PAID_IN.includes(order.currency) ? [...PAID_IN, order.currency] : PAID_IN;
   const name = supplierWords(order.supplier);
   const teas = order.gaps.filter(gap => gap.lineId);
-  const label = <>{name}{twice && order.at ? <span className="ml-2 text-ui-12 text-tea-text-sec">{noteDay(order.at)}</span> : null}</>;
+  const label = <>{name}{twice && order.at ? <span className="ml-2 text-ui-12 text-tea-text-sec">{stampDayMonth(order.at)}</span> : null}</>;
   return <li>
     <div className="stock-tea-rail-line">
       <span className="min-w-0 flex-1 break-words py-2 text-ui-14 text-tea-text">{label}</span>
@@ -66,7 +70,7 @@ function MissingOrder({ order, twice, onDone, say }: { order: SpendOrder; twice:
         : order.purchaseId ? <Link className="btn-quiet self-center" to={`/admin/purchase-orders?purchaseId=${encodeURIComponent(order.purchaseId)}`} aria-label={`Open ${name}'s order`}>open</Link> : null}
     </div>
     {open ? <div className="mb-3 pl-4">
-      <div role="group" aria-label="Paid in" className="flex gap-1 pt-2">{PAID_IN.map(([code, sign]) => <Button key={code} variant="chip" type="button" aria-label={code} aria-pressed={currency === code} onClick={() => setCurrency(code)}>{sign}</Button>)}</div>
+      <div role="group" aria-label="Paid in" className="flex gap-1 pt-2">{paidIn.map(code => <Button key={code} variant="chip" type="button" aria-label={code} aria-pressed={currency === code} onClick={() => setCurrency(code)}>{moneyMark(code).trim()}</Button>)}</div>
       {teas.map(gap => <GapAmount key={gap.lineId} gap={gap} currency={currency} say={say} />)}
     </div> : null}
   </li>;

@@ -282,7 +282,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const adding = on && (kind === 'add' || kind === 'next');
   const choices = useMemo(() => adding ? wayChoices(products, entries, teaware) : [], [adding, products, entries, teaware]);
   const spending = on && open === 'spending';
-  const body = spending ? <WaySpending tracking={tracking.data?.rows} failed={tracking.isError} onRetry={() => { void tracking.refetch(); }} onSupplier={name => { const found = supplierOf(name); return found && (() => setOpen(`seller:${found.key}`)); }} say={say} />
+  const body = spending ? <WaySpending key={accountId} tracking={tracking.data?.rows} failed={tracking.isError} onRetry={() => { void tracking.refetch(); }} onSupplier={name => { const found = supplierOf(name); return found && (() => setOpen(`seller:${found.key}`)); }} say={say} />
     : adding ? <WayAdd key={id} toOrder={kind === 'next'} choices={choices} chosen={choices.find(choice => choice.id === id) ?? choices.find(choice => choice.entryId === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
     : list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
       <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>

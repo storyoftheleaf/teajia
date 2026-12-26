@@ -64,9 +64,9 @@ export interface WayRow {
 export const NO_SUPPLIER = 'Unknown';
 type Entry = Pick<TeaCompassEntry, 'id' | 'name' | 'shopName' | 'chineseName' | 'type' | 'category' | 'vendorName' | 'vendorId' | 'status' | 'decision'
   | 'priceAmount' | 'priceCurrency' | 'pricePerUnitGrams' | 'buyTotal' | 'buyQuantityGrams' | 'buyQuantityUnits'>;
-const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : null);
-const number = (value: unknown) => (value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value));
-const money = (value: unknown) => { const code = text(value); return code && code !== 'UNK' ? canonicalCurrency(code) ?? code : null; };
+export const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : null);
+export const number = (value: unknown) => (value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value));
+export const money = (value: unknown) => { const code = text(value); return code && code !== 'UNK' ? canonicalCurrency(code) ?? code : null; };
 
 /** This much of the tea at what was paid, else at the price agreed: the worker's
  *  own rule (capturedHolding.ts). Null when no price or no size was said. */

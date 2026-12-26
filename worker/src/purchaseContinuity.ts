@@ -197,6 +197,22 @@ export async function updatePurchaseReceiptStatus(env:Environment, accountId:str
  await env.DB.prepare(`UPDATE purchase_orders SET status=CASE (SELECT state FROM inventory_receipts WHERE id=? AND account_id=?) WHEN 'received' THEN 'received' WHEN 'cancelled' THEN 'cancelled' ELSE CASE WHEN status IN ('sent','shipped') THEN status ELSE 'ordered' END END,updated_at=datetime('now') WHERE receipt_id=? AND account_id=?`).bind(receiptId,accountId,receiptId,accountId).run();
 }
 
+/** What an order's receipt lines come to in dollars, or null while any has no cost or no rate: never a total with a blank in it. A typed 0 is 0 in any money. */
+export async function receiptTotalUsd(db: D1Database, lines: readonly Record<string, any>[]): Promise<number | null> {
+  const rates = (await db.prepare('SELECT currency, rate_to_usd AS rateToUSD FROM exchange_rates').all<{ currency: string; rateToUSD: number }>()).results;
+  let total = 0;
+  for (const line of lines) {
+    const cost = line.original_cost_amount == null ? null : Number(line.original_cost_amount);
+    if (cost === null || !Number.isFinite(cost) || cost < 0) return null;
+    if (cost === 0) continue;
+    const currency = canonicalCurrency(line.original_cost_currency);
+    const rate = currency === 'USD' ? 1 : rateToUsd(rates, currency);
+    if (!rate) return null;
+    total += cost / rate;
+  }
+  return total;
+}
+
 /** An invoice vendor group and its expected receipt are one purchase. This is
  * resumable after receipt creation: no stock is moved, and the receipt identity
  * is the replay key rather than a guessed vendor/date/amount match. */
@@ -215,16 +231,12 @@ export async function linkImportReceiptPurchase(env: Environment, ctx: Context, 
     JOIN products p ON p.id=l.product_id AND p.account_id=l.account_id
     WHERE l.receipt_id=? AND l.account_id=? ORDER BY l.id`).bind(input.receiptId, ctx.accountId).all<Record<string, any>>();
   if (!rows.results.length) throw new Error('Import receipt has no matched lines');
-  const rates = await env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all<{currency:string;rate_to_usd:number}>();
-  let totalUsd: number | null = 0;
+  const totalUsd = await receiptTotalUsd(env.DB, rows.results);
   const currencies = new Set<string>();
   const items = rows.results.map(line => {
     const currency = canonicalCurrency(line.original_cost_currency);
     if (currency) currencies.add(currency);
-    const rate = currency === 'USD' ? 1 : rateToUsd(rates.results.map(row=>({currency:row.currency,rateToUSD:row.rate_to_usd})), currency);
     const cost = line.original_cost_amount == null ? null : Number(line.original_cost_amount);
-    if (cost == null || !Number.isFinite(cost) || cost < 0 || !rate) totalUsd = null;
-    else if (totalUsd != null) totalUsd += cost / rate;
     return {product_id:line.product_id, product_name:line.product_name, quantity:Number(line.expected_quantity), unit:line.unit,
       ...(line.unit==='g'?{quantity_grams:Number(line.expected_quantity)}:{}),
       total_cost:cost, line_total:cost, currency, unit_price:line.original_unit_cost,

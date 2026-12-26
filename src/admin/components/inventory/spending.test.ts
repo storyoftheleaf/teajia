@@ -45,6 +45,13 @@ describe('what the shop has spent', () => {
     expect(spent).toMatchObject({ currency: 'Yuan', total: 1700, missing: [] });
   });
 
+  it('never lets a recorded total of 0 hide a tea nobody priced, and reads the price an older order wrote only on its own list', () => {
+    expect(read([row('a', { total_usd: 0, display_currency: 'USD' }, [line('1', null)])])).toMatchObject({ total: 0, missing: [{ id: 'a' }] });
+    expect(read([row('a', { total_usd: 0, display_currency: 'USD' }, null)])).toMatchObject({ total: 0, missing: [] });
+    const items = [{ receipt_line_id: '2', pricePerUnit: 2, quantity: 100, currency: 'Yuan' }];
+    expect(read([row('b', { items_json: JSON.stringify(items) }, [line('2', null)])])).toMatchObject({ total: 200, missing: [] });
+  });
+
   it('never reads a money with no rate at one', () => {
     const spent = read([row('a', {}, [line('1', 700)]), row('b', {}, [line('2', 90000, { original_cost_currency: 'IDR' })])]);
     expect(spent).toMatchObject({ total: 700, noRate: { IDR: 1 } });

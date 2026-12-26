@@ -84,18 +84,31 @@ function lineOf(raw: unknown, index: number, orderCurrency: Currency, at: string
   };
 }
 
+/** The lines an order was recorded with, as written, or null when the record cannot be read. */
+export function recordedLines(json: string | null | undefined): unknown[] | null {
+  try {
+    const parsed = JSON.parse(json || '[]');
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** What one recorded line comes to in all, or null when it says no price. The arrival fields write a total, Curate a price for each. */
+export function recordedLineCost(line: Record<string, unknown>): number | null {
+  const said = (v: unknown) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const total = said(line.line_total) ?? said(line.total_cost);
+  if (total !== null) return total;
+  const each = said(line.pricePerUnit) ?? said(line.unit_price);
+  const quantity = said(line.quantity) ?? said(line.quantity_grams);
+  return each === null || quantity === null ? null : each * quantity;
+}
+
 export function shopOrderOf(po: PurchaseOrder): ShopOrder {
   const currency = (text(po.display_currency) ?? 'USD') as Currency;
   const createdAt = text(po.created_at) ?? '';
-  let rawLines: unknown[] = [];
-  let unreadableLines = false;
-  try {
-    const parsed = JSON.parse(po.items_json || '[]');
-    if (Array.isArray(parsed)) rawLines = parsed;
-    else unreadableLines = true;
-  } catch {
-    unreadableLines = true;
-  }
+  const rawLines = recordedLines(po.items_json) ?? [];
+  let unreadableLines = recordedLines(po.items_json) === null;
   const items: LedgerLineItem[] = [];
   rawLines.forEach((raw, index) => {
     const line = lineOf(raw, index, currency, createdAt);
@@ -152,7 +165,7 @@ export function shopOrderTotals(order: ShopOrder): ShopOrderTotals {
 }
 
 /** Whether a shop order counts as money spent: not cancelled, and past the builder's "pending". */
-export const shopOrderIsSpend = (order: ShopOrder) => !['cancelled', 'pending'].includes(order.status);
+export const shopOrderIsSpend = (order: Pick<ShopOrder, 'status'>) => !['cancelled', 'pending'].includes(order.status);
 
 export const SHOP_ORDERS_KEY = ['curate', 'purchase-orders'] as const;
 

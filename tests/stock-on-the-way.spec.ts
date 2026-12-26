@@ -32,7 +32,8 @@ async function openWay(page: Page, wanted: unknown[] = []) {
     return route.fulfill({ json: { product_id: 'new', quantity: body.quantity, sample_grams_joined: 0 } });
   });
   await page.goto('/admin/stock?view=way&fold=-');
-  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  // The first open of a cold site builds the page, which can take longer than the usual wait.
+  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 15_000 });
   return arrived;
 }
 

@@ -1,8 +1,9 @@
 import { capturedHoldingFields } from './capturedHolding';
 import { compassHolding } from './compassHoldings';
 import { receiptHoldingTeaId } from './curateMergeLink';
-import { canonicalCurrency, rateToUsd } from '../../src/lib/currency';
+import { canonicalCurrency } from '../../src/lib/currency';
 import { effectiveInventoryPurpose, remainingReceiptQuantity } from './inventoryDomain';
+import { receiptTotalUsd } from './purchaseContinuity';
 
 /**
  * Stock's On the way tab: putting one tea that arrived on the shelf.
@@ -274,14 +275,9 @@ export async function setLineCost(db: D1Database, accountId: string, lineId: str
       original_cost_amount_exact = NULL, original_unit_cost_exact = NULL, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
     .bind(amount, currency, amount, lineId, accountId).run();
   // The order's recorded dollars follow once every tea on it is priced, and are never a total with a blank in it.
-  const lines = (await db.prepare('SELECT original_cost_amount AS amount, original_cost_currency AS currency FROM inventory_receipt_lines WHERE receipt_id = ? AND account_id = ?')
+  const lines = (await db.prepare('SELECT original_cost_amount, original_cost_currency FROM inventory_receipt_lines WHERE receipt_id = ? AND account_id = ?')
     .bind(line.receipt_id, accountId).all<Row>()).results;
-  const rates = (await db.prepare('SELECT currency, rate_to_usd AS rateToUSD FROM exchange_rates').all<{ currency: string; rateToUSD: number }>()).results;
-  let usd: number | null = 0;
-  for (const each of lines) {
-    const rate = each.currency === 'USD' ? 1 : rateToUsd(rates, each.currency);
-    usd = usd === null || each.amount == null || (Number(each.amount) !== 0 && !rate) ? null : usd + Number(each.amount) / (rate || 1);
-  }
+  const usd = await receiptTotalUsd(db, lines);
   if (usd !== null) await db.prepare(`UPDATE purchase_orders SET total_usd = ?, updated_at = datetime('now') WHERE receipt_id = ? AND account_id = ?`)
     .bind(Math.round(usd * 100) / 100, line.receipt_id, accountId).run();
   return { status: 200, value: { id: lineId, amount, currency } };

@@ -1,9 +1,10 @@
 import type { ExchangeRate } from '../../types';
 import type { PurchaseTrackingRow } from '../../../lib/api';
-import { canonicalCurrency, rateToUsd } from '../../../lib/currency';
+import { rateToUsd } from '../../../lib/currency';
 import type { LedgerTransaction } from '../../../lib/ledgerStore';
 import { ledgerItemAmount } from '../../../components/curate/curatePricing';
-import { NO_SUPPLIER } from './onTheWay';
+import { recordedLineCost, recordedLines, shopOrderIsSpend } from '../../../components/curate/shopOrders';
+import { NO_SUPPLIER, money as moneyKey, number as figure, text } from './onTheWay';
 
 // What the shop has spent with its suppliers (Adrian, 2026-12-26: "Yes, build
 // it", spending-today-and-after.png). Read from the orders On the way already
@@ -31,28 +32,13 @@ export interface SpendOrder {
   currency: string | null;
 }
 
-const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : null);
-const figure = (value: unknown) => (value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value));
-const moneyKey = (value: unknown) => { const code = text(value); return code && code !== 'UNK' ? canonicalCurrency(code) ?? code : null; };
 type Line = NonNullable<PurchaseTrackingRow['receipt']>['lines'][number] & { original_cost_amount?: number | null; original_cost_currency?: string | null };
-
-function itemsOf(json: string | null | undefined): Record<string, unknown>[] {
-  try { const read = JSON.parse(json || '[]'); return Array.isArray(read) ? read.filter(item => item && typeof item === 'object') : []; } catch { return []; }
-}
-/** What one line of an order's own list comes to. The builder writes a total, Curate a price for each. */
-function itemCost(item: Record<string, unknown>): number | null {
-  const total = figure(item.line_total) ?? figure(item.total_cost);
-  if (total !== null) return total;
-  const each = figure(item.pricePerUnit) ?? figure(item.unit_price);
-  const quantity = figure(item.quantity) ?? figure(item.quantity_grams);
-  return each === null || quantity === null ? null : each * quantity;
-}
 
 export function spendOrders(tracking: readonly PurchaseTrackingRow[], transactions: readonly LedgerTransaction[]): SpendOrder[] {
   const orders: SpendOrder[] = [];
   for (const { id, purchase, receipt } of tracking) {
     if (!purchase && !receipt) continue;
-    if (purchase && ['cancelled', 'pending'].includes(purchase.status)) continue;
+    if (purchase && !shopOrderIsSpend(purchase)) continue;
     if (receipt && (receipt.state === 'cancelled' || receipt.state === 'planned')) continue;
     const parts: SpendOrder['parts'] = [];
     const gaps: SpendGap[] = [];
@@ -61,19 +47,27 @@ export function spendOrders(tracking: readonly PurchaseTrackingRow[], transactio
       else if (currency) parts.push({ amount: cost, currency });
     };
     const lines = (receipt?.lines ?? []) as Line[];
+    const items = (recordedLines(purchase?.items_json) ?? []).filter((item): item is Record<string, unknown> => !!item && typeof item === 'object');
+    const itemMoney = (item: Record<string, unknown>) => moneyKey(item.currency) ?? moneyKey(purchase?.display_currency);
+    const isOf = (item: Record<string, unknown>, line: Line) => line.id === item.receipt_line_id || (!!item.product_id && line.product_id === item.product_id);
     for (const line of lines) {
       const kept = Number(line.expected_quantity) - Number(line.cancelled_quantity);
       if (!(kept > 0)) continue;
-      const cost = figure(line.original_cost_amount);
-      take(cost === null ? null : cost * kept / Number(line.expected_quantity), moneyKey(line.original_cost_currency), { lineId: line.id, name: line.product_name });
+      let cost = figure(line.original_cost_amount);
+      let currency = moneyKey(line.original_cost_currency);
+      // An older order's line can carry no cost while its own list says the price.
+      const item = cost === null ? items.find(candidate => isOf(candidate, line)) : undefined;
+      if (item) { cost = recordedLineCost(item); currency = itemMoney(item); }
+      take(cost === null ? null : cost * kept / Number(line.expected_quantity), currency, { lineId: line.id, name: line.product_name });
     }
-    for (const item of itemsOf(purchase?.items_json)) {
-      if (lines.some(line => line.id === item.receipt_line_id || (!!item.product_id && line.product_id === item.product_id))) continue;
-      take(itemCost(item), moneyKey(item.currency) ?? moneyKey(purchase?.display_currency), { lineId: null, name: text(item.name) ?? text(item.product_name) ?? 'Unnamed tea' });
+    for (const item of items) {
+      if (lines.some(line => isOf(item, line))) continue;
+      take(recordedLineCost(item), itemMoney(item), { lineId: null, name: text(item.name) ?? text(item.product_name) ?? 'Unnamed tea' });
     }
-    // Nothing said tea by tea, but the shop recorded what the whole order came to.
+    // Nothing said tea by tea, but the shop recorded what the whole order came to. An older
+    // import wrote 0 there for teas nobody had priced, so a 0 never hides one.
     const whole = figure(purchase?.total_usd);
-    if (!parts.length && whole) { parts.push({ amount: whole, currency: 'USD' }); gaps.length = 0; }
+    if (!parts.length && whole !== null && (whole !== 0 || !gaps.length)) { parts.push({ amount: whole, currency: 'USD' }); gaps.length = 0; }
     // A parcel nobody ordered or priced was a gift or a count, not a purchase.
     if (!purchase && !parts.length) continue;
     if (!parts.length && !gaps.length && !lines.length) gaps.push({ lineId: null, name: 'The order' });
