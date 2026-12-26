@@ -26,6 +26,7 @@ import { readyTheOrder, refreshOnTheWay, sayHowMuch, setWayStep, takeOffTheWay }
 import type { SupplierOrder } from '../supplierOrder';
 import { WayPhoneList } from './OnTheWayLists';
 import { WayAdd, wayChoices } from './WayAdd';
+import { WaySpending } from './WaySpending';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
 import { ManagePageLink } from '../../../../components/ManagePageLink';
 
@@ -149,7 +150,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const [params, setParams] = useLiveSearchParams();
   const raw = params.get('step');
   const step = on && isStep(raw) ? raw : null;
-  // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id>, add:<tea id, or nothing yet>, next:<tea id> (the same, still to order) or order (the basket).
+  // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id>, add:<tea id, or nothing yet>, next:<tea id> (the same, still to order), spending or order (the basket).
   const [open, setOpen] = useStepParam('way');
   const { rows: everyRow, tracking } = useWayRows(accountId, products, entries, view !== null);
   const lately = useQuery({ queryKey: ['on-the-way-arrived', accountId], queryFn: () => api.onTheWay.arrived(), enabled: on && !!accountId, staleTime: 30_000 });
@@ -232,7 +233,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const choose = (next: Step | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
   const bar = on ? <div className="way-bar"><CapsTabs<Step | 'all'> ariaLabel="On the way steps" active={step ?? 'all'} onChange={id => choose(id === 'all' || id === step ? null : id)}
     tabs={[{ id: 'all', label: 'All' }, ...WAY_STEPS.map(option => ({ id: option.value, label: option.label, count: option.value === 'arrived' ? undefined : counts(option.value) }))]} />
-    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button><span className="max-md:hidden"><ManagePageLink id="purchases" /> <ManagePageLink id="spending" /></span></div> : null;
+    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button><span className="max-md:hidden"><ManagePageLink id="purchases" /> <ManagePageLink id="spending" to={`?${withParam(params, 'way', 'spending')}`} here={open === 'spending'} /></span></div> : null;
 
   const move = async (row: WayRow, to: 'ordered' | 'shipped') => {
     try { await setWayStep(arrivable(row.parts), to); await refreshOnTheWay(client, accountId); }
@@ -279,7 +280,9 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const openRow = (row: WayRow) => { const product = coming.find(candidate => candidate.way === row); if (product) openTea(product); };
   const adding = on && (kind === 'add' || kind === 'next');
   const choices = useMemo(() => adding ? wayChoices(products, entries, teaware) : [], [adding, products, entries, teaware]);
-  const body = adding ? <WayAdd key={id} toOrder={kind === 'next'} choices={choices} chosen={choices.find(choice => choice.id === id) ?? choices.find(choice => choice.entryId === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
+  const spending = on && open === 'spending';
+  const body = spending ? <WaySpending key={accountId} tracking={tracking.data?.rows} failed={tracking.isError} onRetry={() => { void tracking.refetch(); }} onSupplier={name => { const found = supplierOf(name); return found && (() => setOpen(`seller:${found.key}`)); }} say={say} />
+    : adding ? <WayAdd key={id} toOrder={kind === 'next'} choices={choices} chosen={choices.find(choice => choice.id === id) ?? choices.find(choice => choice.entryId === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
     : list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
       <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>
     : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} orders={ordersOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;

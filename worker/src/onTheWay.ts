@@ -1,7 +1,9 @@
 import { capturedHoldingFields } from './capturedHolding';
 import { compassHolding } from './compassHoldings';
 import { receiptHoldingTeaId } from './curateMergeLink';
+import { canonicalCurrency } from '../../src/lib/currency';
 import { effectiveInventoryPurpose, remainingReceiptQuantity } from './inventoryDomain';
+import { receiptTotalUsd } from './purchaseContinuity';
 
 /**
  * Stock's On the way tab: putting one tea that arrived on the shelf.
@@ -254,4 +256,29 @@ export async function readArrivedLately(db: D1Database, accountId: string): Prom
        AND (s.receipt_proposal_id IS NOT NULL OR s.inventory_receipt_line_id IS NOT NULL)
      GROUP BY s.product_id ORDER BY arrived_at DESC, s.product_id LIMIT 200`).bind(accountId).all<Row>();
   return { arrived: results };
+}
+
+/**
+ * What one tea on an order cost in all, said after it was ordered (Stock's
+ * Spending, Adrian 2026-12-26). It is written on the order's own line, so On
+ * the way, Spending and the tea's cost on arrival all read the same figure. A
+ * tea already on the shelf keeps the cost it has: no price moves.
+ */
+export async function setLineCost(db: D1Database, accountId: string, lineId: string, body: Row): Promise<Result> {
+  const { amount } = body;
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) return refuse(400, 'Say what it cost. 0 is free.');
+  const currency = canonicalCurrency(typeof body.currency === 'string' ? body.currency : null);
+  if (!currency || currency === 'UNK') return refuse(400, 'Say which money it was paid in');
+  const line = await db.prepare('SELECT receipt_id FROM inventory_receipt_lines WHERE id = ? AND account_id = ?').bind(lineId, accountId).first<Row>();
+  if (!line) return refuse(404, 'This tea is no longer on the order');
+  await db.prepare(`UPDATE inventory_receipt_lines SET original_cost_amount = ?, original_cost_currency = ?, original_unit_cost = ? / expected_quantity,
+      original_cost_amount_exact = NULL, original_unit_cost_exact = NULL, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
+    .bind(amount, currency, amount, lineId, accountId).run();
+  // The order's recorded dollars follow once every tea on it is priced, and are never a total with a blank in it.
+  const lines = (await db.prepare('SELECT original_cost_amount, original_cost_currency FROM inventory_receipt_lines WHERE receipt_id = ? AND account_id = ?')
+    .bind(line.receipt_id, accountId).all<Row>()).results;
+  const usd = await receiptTotalUsd(db, lines);
+  if (usd !== null) await db.prepare(`UPDATE purchase_orders SET total_usd = ?, updated_at = datetime('now') WHERE receipt_id = ? AND account_id = ?`)
+    .bind(Math.round(usd * 100) / 100, line.receipt_id, accountId).run();
+  return { status: 200, value: { id: lineId, amount, currency } };
 }

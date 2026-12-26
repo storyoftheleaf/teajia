@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { sampleBatchesHref } from '../lib/curatePaths';
+import { SPENDING_PATH, sampleBatchesHref } from '../lib/curatePaths';
 import type { IconProps } from '@phosphor-icons/react';
 import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
 import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
@@ -103,8 +103,8 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
         ...(f.hasCatalog ? [{ id: 'samples', path: sampleBatchesHref(), label: 'Sample batches', inPage: true as const }] : []),
         // What the shop buys from its suppliers (a People tab until 2026-09-29): a word on On the way.
         ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases', inPage: true as const }] : []),
-        // What was paid to whom, by month, and each order as a PDF: a word beside Purchases.
-        ...(f.hasCatalog ? [{ id: 'spending', path: '/admin/compass?tab=buying', label: 'Spending', inPage: true as const }] : []),
+        // What was paid to whom, by month: a word beside Purchases that opens in On the way's side bar.
+        ...(f.hasCatalog ? [{ id: 'spending', path: SPENDING_PATH, label: 'Spending', inPage: true as const }] : []),
         ...(!f.hasSell && !f.isAdmin && f.hasStock
           ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
           : []),

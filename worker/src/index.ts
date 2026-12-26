@@ -140,7 +140,7 @@ import { promoteCompassEntry, CompassPromotionError } from './curatePromotion';
 import { applySupplierRename, cleanSupplierName, listSupplierFreight, previewSupplierRename, SupplierRenameRefusal } from './supplierRename';
 import { capturedHoldingFields, recordedImageKey, capturedRetailUsd } from './capturedHolding';
 import { invoiceRefundTotals, latePayPalByInvoice } from './refundDomain';
-import { arriveFromTheWay, readArriveInput, readArrivedLately, setArrivalStep } from './onTheWay';
+import { arriveFromTheWay, readArriveInput, readArrivedLately, setArrivalStep, setLineCost } from './onTheWay';
 import { PLACED_PURCHASE_STATUSES, placePurchaseReceipt, preparePurchaseReceipt, updatePurchaseReceiptStatus } from './purchaseContinuity';
 import { authPagePath } from '../../src/lib/authNavigation';
 import {
@@ -26965,6 +26965,11 @@ const handleArrivalStep: Handler = async (request, env, params) => {
   const result = await setArrivalStep(env.DB, ctx.accountId, params.id, body);
   return json(result.value, result.status);
 };
+const handleLineCost: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  const result = await setLineCost(env.DB, ctx.accountId, params.id, await request.json().catch(() => ({})) as Record<string, unknown>);
+  return json(result.value, result.status);
+};
 const handleArrivedLately: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
   return json(await readArrivedLately(env.DB, ctx.accountId));
@@ -36117,6 +36122,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/on-the-way/arrive', handleArriveFromTheWay],
   ['GET', '/api/on-the-way/arrived', handleArrivedLately],
   ['PUT', '/api/on-the-way/arrivals/:id/step', handleArrivalStep],
+  ['PUT', '/api/on-the-way/lines/:id/cost', handleLineCost],
   ['GET','/api/logistics',logisticsHandler()],
   ['POST','/api/logistics/tracking-updates',logisticsTrackingUpdateHandler],
   ['POST','/api/logistics/addresses',logisticsHandler('address_create')],

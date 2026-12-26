@@ -32,7 +32,8 @@ async function openWay(page: Page, wanted: unknown[] = []) {
     return route.fulfill({ json: { product_id: 'new', quantity: body.quantity, sample_grams_joined: 0 } });
   });
   await page.goto('/admin/stock?view=way&fold=-');
-  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  // The first open of a cold site builds the page, which can take longer than the usual wait.
+  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 15_000 });
   return arrived;
 }
 
@@ -179,4 +180,36 @@ test('a tea on the shelf is put on the way, already shipped', async ({ page }) =
   expect(orders).toHaveLength(1);
   expect(orders[0].status).toBe('shipped');
   expect(JSON.parse(orders[0].items_json)[0]).toMatchObject({ quantity: 300, quantity_grams: 300, unit: 'g' });
+});
+
+test('Spending opens beside On the way, and takes an amount nobody had said', async ({ page, isMobile }) => {
+  await openWay(page);
+  let cost: number | null = null;
+  const sent: unknown[] = [];
+  const unpriced = () => ({ ...order, id: 'po2', purchase: { ...order.purchase, id: 'po2', vendor_name: 'Hazel Wen' },
+    receipt: { ...order.receipt, id: 'r2', lines: [{ ...order.receipt.lines[0], id: 'line2', product_name: 'Quiet Cake', original_cost_amount: cost, original_cost_currency: cost === null ? null : 'Yuan' }] } });
+  await page.route('**/api/purchase-orders/tracking', route => route.fulfill({ json: { rows: [order, unpriced()] } }));
+  await page.route('**/api/on-the-way/lines/*/cost', route => { const body = route.request().postDataJSON(); sent.push(body); cost = body.amount; return route.fulfill({ json: { id: 'line2' } }); });
+  await page.reload();
+  if (isMobile) await page.getByRole('button', { name: /view options/i }).filter({ visible: true }).click();
+  await page.getByRole('link', { name: 'Spending', exact: true }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/view=way.*way=spending|way=spending.*view=way/);
+  const panel = page.getByTestId('way-spending').filter({ visible: true });
+  await expect(panel).toContainText('2 orders');
+  await expect(panel.getByTestId('way-spent')).toHaveText('¥1,140');
+
+  await panel.getByRole('button', { name: /Add what Hazel Wen/ }).click();
+  const amount = panel.getByLabel('What Quiet Cake cost');
+  await amount.fill('360');
+  await amount.press('Enter');
+  await expect(panel.getByTestId('way-spent')).toHaveText('¥1,500');
+  await panel.getByRole('button', { name: 'USD', exact: true }).click();
+  await expect.poll(() => sent.length).toBe(2);
+  await panel.getByRole('button', { name: 'Yuan', exact: true }).click();
+  await expect.poll(() => sent).toEqual([{ amount: 360, currency: 'Yuan' }, { amount: 360, currency: 'USD' }, { amount: 360, currency: 'Yuan' }]);
+  await panel.getByRole('button', { name: /Close what Hazel Wen/ }).click();
+  await expect(panel.getByText('No amount yet')).toHaveCount(0);
+
+  await page.goBack();
+  await expect(page.getByTestId('way-spending').filter({ visible: true })).toHaveCount(0);
 });
