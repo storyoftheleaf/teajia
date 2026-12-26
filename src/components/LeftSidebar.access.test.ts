@@ -26,7 +26,7 @@ const SHOP_OWNER: AdminNavAccess = {
 };
 
 const EVERY_ENTRY = [
-  'curate', 'inventory', 'orders', 'people', 'events', 'publish', 'settings',
+  'inventory', 'orders', 'people', 'events', 'publish', 'settings',
 ];
 
 describe('what the Manage navigation offers', () => {
