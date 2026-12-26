@@ -63,7 +63,7 @@ const SHELF_WORDS: Partial<Record<WaitingSummaryRow['id'], string>> = {
   photo: 'need photos', public: 'ready to publish', found: 'found for you', shared: 'shared with you', imports: 'imports to finish', todo: 'to-dos', reach: 'suppliers to reach',
 };
 
-/** Where each of them is answered. The rest are read in Curate's Waiting, whose groups count a tea once. */
+/** Where each of them is answered; any other is a group of its own in Stock's Needs you, counted by the same rule. */
 const NEEDS_YOU = '/admin/stock?view=needs';
 const SHELF_HREFS: Partial<Record<WaitingSummaryRow['id'], string>> = {
   arrival: NEEDS_YOU, taste: NEEDS_YOU, found: NEEDS_YOU, shared: NEEDS_YOU, imports: NEEDS_YOU, todo: NEEDS_YOU, reach: '/admin/people?tab=sources&reach=none',
@@ -92,7 +92,7 @@ export function ShelfWords({ curate, ownsStock, setPart }: { curate: WaitingSumm
     <div className="-mx-2 flex flex-wrap" data-testid="shelf-words">
       {ownsStock && <StockWords setPart={setPart} />}
       {curate.filter(row => SHELF_WORDS[row.id] && (row.count ?? row.names.length) > 0).map(row => (
-        <Link key={row.id} to={SHELF_HREFS[row.id] ?? `/admin/compass?tab=library&show=waiting&group=${row.id}`} className="btn-quiet">{row.count != null ? `${row.count} ${SHELF_WORDS[row.id]}` : row.title}</Link>
+        <Link key={row.id} to={SHELF_HREFS[row.id] ?? `${NEEDS_YOU}&for=${row.id}`} className="btn-quiet">{row.count != null ? `${row.count} ${SHELF_WORDS[row.id]}` : row.title}</Link>
       ))}
     </div>
   );

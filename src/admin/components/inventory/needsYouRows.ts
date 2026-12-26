@@ -3,7 +3,7 @@ import { libraryEntryRejected } from '../../../components/TeaCompass/librarySupp
 import type { TeaCompassEntry } from '../../../components/curate/types';
 import type { CuratePurchaseReceipt } from '../../../lib/api';
 import { sharedStockRecordId } from '../../../lib/sharedTeaRecord';
-import { GROUP_TITLES } from '../../../../shared/needsYou/kinds';
+import { GROUP_TITLES, type WaitingGroupId } from '../../../../shared/needsYou/kinds';
 import type { Product } from '../../types';
 import { curateHoldingAsProduct } from './sampleRows';
 import type { SampleHolding } from './phone/PhoneSamplesList';
@@ -38,6 +38,32 @@ export const cardAsProduct = (entry: TeaCompassEntry): Product => ({
   ...curateHoldingAsProduct({ entry: { id: entry.id }, stock_grams: 0, sample_grams: entry.sampleGrams ?? null, samples: [] } as unknown as SampleHolding, entry),
   imageUrl: entry.photos?.find(Boolean) ?? '',
 });
+
+/** What a tea still waits for on its way to the shop, after his decision: the
+ *  same groups Your Table counts, each a quiet word under Needs you. A cost is
+ *  the filter word "No cost". */
+export const SHELF_WAITS = ['stock', 'amount', 'writeup', 'entry', 'priced', 'photo', 'public'] as const satisfies readonly WaitingGroupId[];
+export type ShelfWait = typeof SHELF_WAITS[number];
+export const isShelfWait = (value: string | null): value is ShelfWait => (SHELF_WAITS as readonly (string | null)[]).includes(value);
+export interface ShelfWaiting { id: ShelfWait; title: string; rows: NeedsProduct[] }
+
+/** Each of those groups with its teas, on one side of Stock, counted by the same rule as Your Table. */
+export function shelfWaits({ entries, products, proposals, purchaseStatusFor, wares, wisdomEntryIds }: Pick<Parameters<typeof libraryWaiting>[0], 'entries' | 'products' | 'proposals' | 'purchaseStatusFor' | 'wisdomEntryIds'> & { wares: boolean }): ShelfWaiting[] {
+  const shelf = new Map(products.map(product => [product.id, product]));
+  return libraryWaiting({ entries: entries.filter(entry => !libraryEntryRejected(entry)), allEntries: entries, products, proposals, purchaseStatusFor, wisdomEntryIds }).flatMap((group): ShelfWaiting[] => {
+    if (!isShelfWait(group.id)) return [];
+    const taken = new Set<string>();
+    const cards = group.entries.filter(entry => (entry.category === 'teaware') === wares).flatMap((entry): NeedsProduct[] => {
+      const productId = sharedStockRecordId(entry, products);
+      if (productId && taken.has(productId)) return [];
+      if (productId) taken.add(productId);
+      const base = (productId && shelf.get(productId)) || cardAsProduct(entry);
+      return [{ ...base, productName: base.productName || 'Unnamed tea', vendor: base.vendor || entry.vendorName || undefined }];
+    });
+    const rows = [...cards, ...group.stockOnly.filter(product => (product.type === 'Teaware') === wares)];
+    return rows.length ? [{ id: group.id, title: group.title, rows }] : [];
+  });
+}
 
 /** Every tea that needs a decision, once, on one side of Stock. `held` keeps the
  *  teas just answered where they were, so an answer can be undone. */

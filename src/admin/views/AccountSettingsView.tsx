@@ -1,6 +1,7 @@
 import { PageTop } from '../../components/shared/PageTop';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ShippingRoutesSection } from '../components/settings/ShippingRoutesSection';
+import { LegacyLocalRecovery } from '../../components/TeaCompass/LegacyLocalRecovery';
 import { DriveLine } from '../../components/curate/DriveLine';
 import { CheckCircle2, Circle, Copy, ExternalLink, Loader2, Save, AlertTriangle, ArrowRight, RefreshCw, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -395,6 +396,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
       <section aria-labelledby="curate-photos-heading" className="mt-6 room-group space-y-3">
         <h2 id="curate-photos-heading" className="label-caps text-tea-text-dim">Curate photos</h2>
         <DriveLine />
+        <LegacyLocalRecovery />
       </section>
 
       {/* How bought tea travels home (addresses, packing, rounding; no rates); saved row by row, outside the form above. */}

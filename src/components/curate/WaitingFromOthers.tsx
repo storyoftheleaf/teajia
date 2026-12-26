@@ -188,8 +188,8 @@ export function WaitingSuppliers({ suppliers, faces }: { suppliers: readonly Sup
 
 /** Whether the shop's Google Drive link is broken. Waiting shows only that;
  *  the line itself lives in Settings (question 8). */
-export function useDriveBroken(): boolean {
-  const status = useQuery({ queryKey: DRIVE_KEY, queryFn: () => api.compass.driveStatus(), enabled: hasToken(), staleTime: 60_000 });
+export function useDriveBroken(on = true): boolean {
+  const status = useQuery({ queryKey: DRIVE_KEY, queryFn: () => api.compass.driveStatus(), enabled: on && hasToken(), staleTime: 60_000 });
   return !!status.data?.connected && !!status.data.needs_reconnect;
 }
 

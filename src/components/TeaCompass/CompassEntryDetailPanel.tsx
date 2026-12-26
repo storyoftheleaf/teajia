@@ -1,3 +1,4 @@
+import { EncounterContext } from './EncounterContext';
 import { useFillFromLabel } from '../curate/useFillFromLabel';
 import { stampDay } from '../../lib/serverStamp';
 import '../../styles/manage-rooms.css';
@@ -197,7 +198,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     && receipt.purpose === 'sample' && receipt.status === 'accepted');
   const openLedger = () => {
     if (purchase.draftTransactionId) useLedgerStore.getState().setActiveTransaction(purchase.draftTransactionId);
-    navigate('/admin/compass?tab=ledger', { state: { reviewDraftId: purchase.draftTransactionId } });
+    navigate('/admin/stock?view=way&way=order');
   };
   const openStock = () => {
     if (stockProductId) {
@@ -458,6 +459,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             {entry.pricePerUnitGrams != null ? <Figures>{`${entry.pricePerUnitGrams.toLocaleString()} g`}</Figures> : <span className="tea-sheet-typed--add">Add</span>}
           </TeaSheetFact>}
           {isTea && amounts.perGram !== '—' && <TeaSheetFact label="Per gram"><Figures>{`${amounts.perGram}${amounts.currency ? ` ${amounts.currency}` : ''}`}</Figures></TeaSheetFact>}
+          {!previewEntry && <EncounterContext fact vendorId={entry.linkedCustomerId ?? entry.vendorId} journeyId={entry.journeyId} visitId={entry.visitId} onChange={(journeyId, visitId) => updateEntry(entry.id, { journeyId, visitId })} />}
           <TeaSourcingConnections look="facts" freight={false} entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} />
         </section>
         <section id={`${sheetId}-orders`} aria-label="Orders" className="tea-ledger__part">

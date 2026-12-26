@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MutableRefObject } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { BottomSheet, SheetOption } from '../../../../components/shared/BottomSheet';
@@ -6,6 +6,7 @@ import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../../.
 import type { CaptureCardActions } from '../../../../components/curate/captureCardTypes';
 import { CurateRedesignProvider, NEW_CURATE } from '../../../../components/curate/curateRedesign';
 import { useSavedImports } from '../../../../components/curate/useSavedImports';
+import { BatchCaptureRow } from '../../../../components/TeaCompass/BatchCaptureRow';
 import { CaptureCard } from '../../../../components/TeaCompass/CaptureCard';
 import { LibraryImportsSection } from '../../../../components/TeaCompass/LibraryImportsSection';
 import type { CompassCategory } from '../../../../components/TeaCompass/types';
@@ -68,6 +69,8 @@ function NewTea({ entryId, kind, onSaved }: { entryId: string; kind: MutableRefO
   const accountId = useAppStore(state => state.activeAccountId) ?? 'guest';
   const entry = useTeaCompassStore(state => state.getEntry(entryId));
   const actions = useRef<CaptureCardActions | null>(null);
+  // Name, type, Enter, next: for a table with twenty teas on it.
+  const [rapid, setRapid] = useState(false);
   usePendingCaptureAction(kind, [actions], entryId);
   const context = `curate:${userId}:${accountId}:${entryId}`;
   const voice = useVoiceRecorder(async (_text, captured, recording) => captured === context && saveRecordedTeaNote(entryId, recording), context, userId);
@@ -85,7 +88,8 @@ function NewTea({ entryId, kind, onSaved }: { entryId: string; kind: MutableRefO
     onSaved();
   };
   return <div className="px-4">
-    <CaptureCard entryId={entryId} actionRef={actions} onCommit={done} purchasePickerId={`stock-bring-in-buy-${entryId}`}
+    {rapid && <BatchCaptureRow />}
+    <CaptureCard entryId={entryId} actionRef={actions} onCommit={done} batchMode={rapid} onToggleBatchMode={() => setRapid(on => !on)} purchasePickerId={`stock-bring-in-buy-${entryId}`}
       voiceRecorder={{ state: voice.state, handlePress: voice.handlePress, hasPendingRecording: !!voice.pendingRecording }} />
   </div>;
 }
