@@ -5,7 +5,8 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { withParam } from '../helpers';
 import { teaPlace } from '../TeaPlace';
 import { isCurateRow } from '../sampleRows';
@@ -68,17 +69,18 @@ export type StockSamplesTab = { on: boolean; count?: number; leave: () => void }
 export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples, way }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab;
   /** The On the way tab: a step like Samples (?view=way). A tea dropped on Private while it is open has arrived. */
   way?: { on: boolean; count?: number; arrived: (productId: string) => void } }) {
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLiveSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
   const tabs = placement === 'tabs';
   const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => !isCurateRow(product.id) && inStockPlace(product, place)).length}</span> : null;
   // The Notes and To write lists show teas wherever they stand, so choosing a place leaves it.
-  // One write each time: a second setParams in the same tick would be built on
-  // the old address and undo the first.
+  // One write each time, so choosing a place is one step.
   const choose = (place: StockPlaceFilter | null) => {
     // Needs you is a list of its own over every place, so choosing a place leaves it too.
-    if (samples?.on || way?.on || params.get('view') === 'needs') {
+    // A list tapped a moment ago may not be drawn yet, so the address is asked too.
+    const view = new URLSearchParams(window.location.search).get('view') ?? '';
+    if (samples?.on || way?.on || ['samples', 'way', 'needs'].includes(view)) {
       samples?.leave();
       setParams(current => withParam(withParam(withParam(withParam(current, 'view', null), 'step', null), 'way', null), 'place', place));
     } else setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine

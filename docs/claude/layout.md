@@ -103,7 +103,7 @@ Adrian, 2026-11-25: "my web browser is not recorded backs and forwards ... once 
 | A redirect or a one-time clean-up of the address | Refinement | `{ replace: true }`, marked `// history: refine` |
 
 **The parts.**
-- `src/hooks/useStepParam.ts` is the one helper for address keys: `setTab('sources')` pushes; `setQ(text, { refine: true })` replaces; `{ only: true }` writes that key alone.
+- `src/hooks/useStepParam.ts` is the one helper for address keys: `setTab('sources')` pushes; `setQ(text, { refine: true })` replaces; `{ only: true }` writes that key alone. A screen that changes several keys in one move uses `useLiveSearchParams()` from the same file, never `useSearchParams()`: the drawn address lags a moment, and a quick second tap would undo the first.
 - `src/admin/hooks/useAdminBack.ts`: `useAdminBack(fallback)` steps back when the visit has an earlier entry and otherwise goes to `fallback`, so a page opened from a link never strands anyone. Never call `navigate(-1)` bare.
 - `src/admin/components/AdminHistoryBar.tsx` draws Back (and Forward after a Back) at the top left of every admin page that has somewhere to go back to. Pages that already carry their own top-left Back are listed in `src/admin/components/adminHistory.ts`; add a page there when it gets its own.
 - `src/hooks/useModeInAddress.ts` keeps a component's internal screen and the address in step both ways, for a large view (Curate) where the screen is set from many places.

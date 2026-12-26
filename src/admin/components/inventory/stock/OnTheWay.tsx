@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, X } from 'lucide-react';
 import { Button } from '../../../../components/shared/Button';
@@ -9,7 +8,7 @@ import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { CartPanel } from '../../../../components/shared/CartPanel';
 import { PointerMenu } from '../../../../components/shared/PointerMenu';
 import type { TeaCompassEntry } from '../../../../components/curate/types';
-import { useStepParam } from '../../../../hooks/useStepParam';
+import { useStepParam, useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { api } from '../../../../lib/api';
 import { shopOrderAsTransaction, useShopOrders } from '../../../../components/curate/shopOrders';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
@@ -147,7 +146,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   // The draft orders are read here now that Curate has no button, so they are tidied here too.
   useReconcileReceivedSampleDrafts(on);
   const client = useQueryClient();
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLiveSearchParams();
   const raw = params.get('step');
   const step = on && isStep(raw) ? raw : null;
   // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id>, add:<tea id, or nothing yet>, next:<tea id> (the same, still to order) or order (the basket).

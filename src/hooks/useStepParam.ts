@@ -1,5 +1,5 @@
 import { useCallback, useState, useTransition } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams, type SetURLSearchParams } from 'react-router-dom';
 
 /** This address without some keys: where Back lands when a step was opened from a link. */
 export function addressWithout(pathname: string, search: string, keys: string[]): string {
@@ -26,6 +26,21 @@ function useLiveParams(params: URLSearchParams) {
     const live = window.location.pathname === pathname;
     return new URLSearchParams(live ? window.location.search : params);
   }, [pathname, params]);
+}
+
+/**
+ * `useSearchParams` for a screen that changes several keys in one move. The
+ * updater form gets the live address (see useLiveParams), so a quick second tap
+ * builds on the first instead of undoing it.
+ */
+export function useLiveSearchParams(): [URLSearchParams, SetURLSearchParams] {
+  const [params, setParams] = useSearchParams();
+  const liveParams = useLiveParams(params);
+  const set = useCallback<SetURLSearchParams>(
+    (next, options) => setParams(typeof next === 'function' ? next(liveParams()) : next, options),
+    [liveParams, setParams],
+  );
+  return [params, set];
 }
 
 /**

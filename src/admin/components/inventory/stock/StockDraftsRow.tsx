@@ -1,5 +1,6 @@
 import { useActivateDrafts } from '../../../hooks/useActivateDrafts';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { Button } from '../../../../components/shared/Button';
 import { useWaitingNoteCount } from '../../../../lib/teaNotes';
 import { withParam } from '../helpers';
@@ -36,7 +37,7 @@ export function StockDraftsRow({ drafts, ready, triage, onTriage, onActivated }:
  *  Show words do not already carry it. */
 export type StockListView = 'write' | 'drafts';
 export function StockListChips({ open, toWrite, drafts }: { open: StockListView | null; toWrite: number; drafts?: number }) {
-  const [, setParams] = useSearchParams();
+  const [, setParams] = useLiveSearchParams();
   const notes = useWaitingNoteCount();
   const chip = (view: StockListView, label: string, count: number) => <Button variant="plain" type="button" className="stock-drafts-chip" aria-pressed={open === view}
     onClick={() => setParams(current => {

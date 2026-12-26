@@ -1,6 +1,6 @@
 import { useCallback, useMemo, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { CapsTabs } from '../../../../components/shared/CapsTabs';
 import { SAMPLE_STEPS, isSampleStep, sampleStepOf, type SampleStep } from '../../../../components/curate/sampleSteps';
 import type { LibraryFilters, TeaCompassEntry } from '../../../../components/curate/types';
@@ -49,7 +49,7 @@ const NO_TRIPS = { journeys: new Map(), visits: new Map() } as const;
 export function useSampleSteps({ products, entries, holdings, on, wares = false, accountId }: {
   products: readonly Product[]; entries: readonly TeaCompassEntry[]; holdings: readonly SampleHolding[] | undefined; on: boolean; wares?: boolean; accountId: string | null;
 }) {
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLiveSearchParams();
   const read = (key: string) => (on ? params.get(key) : null);
   const raw = read('step');
   const step = isSampleStep(raw) ? raw : null;
