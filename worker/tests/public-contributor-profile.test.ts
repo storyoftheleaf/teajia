@@ -158,6 +158,7 @@ describe('public contributor profile (/api/people, /api/people/:slug)', () => {
 
     // Tea selection: a favorite joined to a live, public listing.
     seedPublicTea(db, { profileId: 'prof-favorite', productId: 'prod-favorite' });
+    db.sqlite.prepare("UPDATE products SET slug = 'jade-square-#2' WHERE id = 'prod-favorite'").run();
     db.sqlite.prepare(`INSERT INTO profile_favorites (contributor_id, tea_profile_id, note, position, is_public)
       VALUES ('full-person', 'prof-favorite', 'The one I reach for at dawn.', 0, 1)`).run();
 
@@ -193,7 +194,7 @@ describe('public contributor profile (/api/people, /api/people/:slug)', () => {
       why: 'The one I reach for at dawn.',
       slug: 'prof-favorite',
       image_url: 'https://example.com/tea.jpg',
-      public_path: '/shop/product/prod-favorite?store=acc-one',
+      public_path: '/shop/product/jade-square-%232?store=acc-one',
     });
   });
 

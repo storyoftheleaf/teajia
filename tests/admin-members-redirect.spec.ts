@@ -32,11 +32,11 @@ test('/admin/members lands once on the Members page at /admin/access', async ({ 
   expect(noHomeSegment(page.url())).toBe(true);
 });
 
-test('an unknown admin path lands on the compass, not a growing /home chain', async ({ page }) => {
+test('an unknown admin path lands on Stock, not a growing /home chain', async ({ page }) => {
   await signIn(page);
   await page.goto('/admin/no-such-room/deeper');
-  await expect(page).toHaveURL(/\/admin\/compass$/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/admin\/stock$/, { timeout: 15_000 });
   await page.waitForTimeout(500);
-  expect(new URL(page.url()).pathname).toBe('/admin/compass');
+  expect(new URL(page.url()).pathname).toBe('/admin/stock');
   expect(noHomeSegment(page.url())).toBe(true);
 });
