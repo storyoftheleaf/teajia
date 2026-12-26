@@ -25,7 +25,7 @@ export const FairCapture: React.FC = () => {
 };
 
 const AccountFair: React.FC<{ accountId: string }> = ({ accountId }) => {
-  const back = useAdminBack('/admin/compass');
+  const back = useAdminBack('/admin/stock?view=samples');
   const [view, setView] = useStepParam('fair');
   const [day, setDayState] = useState<FairDay>(() => loadFairDay(accountId) ?? newFairDay());
   const [shots, setShots] = useState<FairShot[]>([]);

@@ -67,7 +67,7 @@ The tea record’s **Build this tea** workspace keeps AR Create passage selectio
 
 ## Start while reading in AR Create
 
-The signed-in receiver accepts `?tab=library&arSource=SOURCE_ID`, reviews the full original and links selected existing teas only after confirmation. It displays current links and can explicitly refresh them using the existing expected-hash guard. No connector token or shop JWT is passed through the URL. The original and public description stay intact. The exact cross-project contract is [AR_CREATE_TEA_LINK_CONTRACT.md](AR_CREATE_TEA_LINK_CONTRACT.md).
+The signed-in receiver opens over Stock (`/admin/stock?view=samples&arSource=SOURCE_ID`, `ArCreateDoor`); the address AR Create sends (`/admin/compass?tab=library&arSource=SOURCE_ID`), its pairing link (`arPair`) and its **Open tea record** link (`entry`) are forwarded there by `stockPathFromCurate`. It reviews the full original and links selected existing teas only after confirmation. It displays current links and can explicitly refresh them using the existing expected-hash guard. No connector token or shop JWT is passed through the URL. The original and public description stay intact. The exact cross-project contract is [AR_CREATE_TEA_LINK_CONTRACT.md](AR_CREATE_TEA_LINK_CONTRACT.md).
 
 
 ## Background connection safeguards

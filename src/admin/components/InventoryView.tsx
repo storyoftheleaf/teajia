@@ -1491,6 +1491,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   useEffect(() => {
     if (!panelProduct) return;
     const handler = (e: KeyboardEvent) => {
+      // A sheet or a field open over the tea has already taken this Escape; the tea stays open.
+      if (e.key === 'Escape' && e.defaultPrevented) return;
       if (e.key === 'Escape') { setPanelProduct(null); e.preventDefault(); return; }
       // Never steal arrow keys while the user is typing in a field, they need
       // them to move the text cursor (e.g. editing a stock value in the panel).

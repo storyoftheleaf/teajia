@@ -15,7 +15,7 @@ export function TagListDoor() {
   return open === '1' ? createPortal(<Suspense fallback={null}><TeaTagList /></Suspense>, document.body) : null;
 }
 
-/** Opens Tags to print where the person already is; from anywhere else, in Curate.
+/** Opens Tags to print where the person already is; from anywhere else, in Stock.
  *  An open tea or supplier gives its place to the list (its sheet would swallow the taps), and Back brings it again. */
 export function useOpenTagList() {
   const { pathname } = useLocation();

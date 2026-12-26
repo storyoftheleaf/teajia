@@ -24,6 +24,10 @@ opaque source ID returned by its existing `/api/sources/tree` and
 
 `https://www.teajia.com/admin/compass?tab=library&arSource=SOURCE_ID`
 
+Teajia forwards that address to Stock, where the review opens, and keeps doing so.
+`https://www.teajia.com/admin/stock?view=samples&arSource=SOURCE_ID` is the same place
+and can be sent instead.
+
 Use URLSearchParams to encode the ID. No text, filesystem path, hash, account,
 authentication token or return URL belongs in this link. Never create a tea from
 a title match. The signed-in person chooses their shop and existing tea records
