@@ -104,6 +104,7 @@ const StockBringIn = React.lazy(() => import('./components/inventory/stock/Stock
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
+import { sharedStockRecordHref } from '../lib/sharedTeaRecord';
 import { withParam } from './components/inventory/helpers';
 const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
 const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
@@ -142,8 +143,7 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const sampleOrder = params.get('sampleOrder');
   const sampleSetId = params.get('set');
   const developProductId = params.get('developProduct');
-  const developName = params.get('developName');
-  const developType = params.get('developType');
+  const developTea = developProductId ? sharedStockRecordHref(developProductId, 'tea') : null;
   const initialMode: CompassMode | undefined =
     tab === 'buying' || tab === 'ledger' || tab === 'orders' ? 'buying' :
     tab === 'sourcing' ? 'sourcing' : tab === 'capture' ? 'sourcing' :
@@ -159,6 +159,8 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     capture === 'teaware' ? 'teaware' :
     capture === 'tea' ? 'tea' :
     undefined;
+  // Develop this tea starts from the tea itself in Stock.
+  if (developTea) return <Navigate to={carryQuery(developTea, location.search)} replace />;
   // Curate wears the redesign Adrian picked (2026-12-01): look B, the tinted
   // card with its line of figures, and Waiting as the Library, guided.
   return (
@@ -167,11 +169,6 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       onBack={onBack}
       initialMode={initialMode}
       initialEntryId={entryId || undefined}
-      initialDevelopmentProduct={developProductId && developName ? {
-        id: developProductId,
-        name: developName,
-        type: developType || undefined,
-      } : undefined}
       initialCaptureOption={initialCaptureOption}
       initialBringIn={params.get('bring') === '1'}
       initialSampleOrder={sampleOrder === 'manage' ? 'manage' : sampleOrder === 'open' ? 'open' : undefined}
