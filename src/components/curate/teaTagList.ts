@@ -45,4 +45,4 @@ export function orderTagIds(transaction: Pick<LedgerTransaction, 'items'>): stri
 }
 
 /** Where the list opens for someone in neither room. */
-export const TAG_LIST_HREF = '/admin/compass?tab=library&tags=1';
+export const TAG_LIST_HREF = '/admin/stock?tags=1';

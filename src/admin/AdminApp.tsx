@@ -1,6 +1,7 @@
 import '../styles/manage-rooms.css';
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { TagListDoor } from '../components/curate/TagListDoor';
+import { ArCreateDoor } from '../components/curate/ArCreateDoor';
 import { lazyPreload } from '../lib/lazyWithRetry';
 import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
@@ -29,6 +30,7 @@ import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
 import { salesPathFromCollections, salesPathFromSent } from '../lib/sentPaths';
+import { stockPathFromCurate } from '../lib/curatePaths';
 import { carryQuery } from './carryQuery';
 import { curateV2Target } from './curateV2Address';
 import { useAdminBack } from './hooks/useAdminBack';
@@ -159,6 +161,10 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     capture === 'teaware' ? 'teaware' :
     capture === 'tea' ? 'tea' :
     undefined;
+  // A link followed here (from AR Create, or an old one) opens in Stock. Asked once, on
+  // arrival: a record opened inside the Library writes the same address and stays.
+  const [arrival] = useState(() => stockPathFromCurate(location.search));
+  if (arrival) return <Navigate to={arrival} replace />;
   // Develop this tea starts from the tea itself in Stock.
   if (developTea) return <Navigate to={carryQuery(developTea, location.search)} replace />;
   // Curate wears the redesign Adrian picked (2026-12-01): look B, the tinted
@@ -611,6 +617,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                     />
                     <BringInDoor onStockSheet={() => setIsImportOpen(true)} />
                     <TagListDoor />
+                    <ArCreateDoor />
                   </AdminPage>
                 </ProtectedRoute>
               } />

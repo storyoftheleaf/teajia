@@ -196,6 +196,7 @@ test('a pairing link asks for an explicit current-store connection before claimi
   await page.goto('/admin/compass?tab=library&arPair=PAIR-SYNTHETIC', { waitUntil: 'domcontentloaded' });
   const connect = page.getByRole('button', { name: 'Connect to this store', exact: true });
   await expect(connect).toBeVisible();
+  await expect(page).toHaveURL(/\/admin\/stock\?view=samples&arPair=PAIR-SYNTHETIC$/);
   await expect(page.getByText('You choose which talks and passages to link. The originals stay in AR Create.', { exact: true })).toBeVisible();
   expect(state.claims).toHaveLength(0);
   expect(state.requests).toHaveLength(0);

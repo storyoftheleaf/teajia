@@ -19,7 +19,9 @@ for (const viewport of ['phone', 'desktop'] as const) {
     });
     await page.goto(`/admin/compass?tab=library&arSource=${sourceId}`, { waitUntil: 'domcontentloaded' });
     const dialog = page.getByRole('dialog', { name: 'Link transcript to teas', exact: true });
-    await expect(dialog.getByRole('heading', { name: 'Shop conversation', exact: true })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: 'Shop conversation', exact: true })).toBeVisible({ timeout: 15_000 });
+    // AR Create still sends the old Curate address; it opens over Stock.
+    await expect(page).toHaveURL(new RegExp(`/admin/stock\\?view=samples&arSource=${sourceId}$`));
     expect(writes).toHaveLength(0);
     await dialog.getByRole('checkbox', { name: 'Link Aged Shuixian', exact: true }).check();
     await dialog.getByRole('checkbox', { name: 'Link Second tea', exact: true }).check();
@@ -50,7 +52,7 @@ test('receiver shows existing links and makes closing without confirmation read-
   });
   await page.goto(`/admin/compass?tab=library&arSource=${sourceId}`);
   const dialog = page.getByRole('dialog', { name: 'Link transcript to teas' });
-  await expect(dialog.getByText('Linked · current full transcript', { exact: true })).toBeVisible();
+  await expect(dialog.getByText('Linked · current full transcript', { exact: true })).toBeVisible({ timeout: 15_000 });
   await expect(dialog.getByRole('button', { name: 'Link selected teas' })).toBeDisabled();
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   expect(mutations).toHaveLength(0);

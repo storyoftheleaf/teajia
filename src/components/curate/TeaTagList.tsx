@@ -31,7 +31,7 @@ export function tagLabelFor(entry: TeaCompassEntry, suppliers: ReadonlyArray<{ i
 }
 
 /**
- * Tags to print, opened over Stock or Curate by `TagListDoor` (`?tags=1`). Each row
+ * Tags to print, opened over Stock or the old Curate page by `TagListDoor` (`?tags=1`). Each row
  * is the tea's stacked code, its name and supplier, and how many tags; Clear
  * bottom left, Print bottom right. The sheets themselves are the label
  * sheet's tea tag layout.

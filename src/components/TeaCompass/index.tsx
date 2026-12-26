@@ -2,8 +2,6 @@ import '../../styles/manage-rooms.css';
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
 import type { WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import { ArrivalReview } from '../curate/ArrivalReview';
-import { ArTranscriptHandoff } from './ArTranscriptHandoff';
-import { ArCreatePairing } from './ArTeaSources';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Link, useNavigate } from 'react-router-dom';
@@ -1285,8 +1283,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
       </div>
       {/* END BODY */}
-      <ArCreatePairing />
-      <ArTranscriptHandoff />
 
       <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large full slim className="library-details-sheet">
         {tastingSelectedEntryId && <CompassEntryDetailPanel embedded entryId={tastingSelectedEntryId} onClose={() => selectLibraryRecord(null)} onAcquire={openLibraryAcquisition}
