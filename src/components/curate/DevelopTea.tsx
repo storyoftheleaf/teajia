@@ -5,6 +5,7 @@ import { useToast } from '../../admin/components/Toast';
 import type { Product } from '../../admin/types';
 import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 import { useAppStore } from '../../lib/store';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { Button } from '../shared/Button';
 import { ConfirmDialog } from '../shared/ConfirmDialog';
@@ -28,6 +29,8 @@ export function DevelopTea({ product, className }: { product: Product; className
       // Its record may have been made on another device: read those first, so there is never a second.
       await hydrateCompassEntries(accountId ?? undefined);
       if (useAppStore.getState().activeAccountId !== accountId) return;
+      // A read that failed does not throw; without it a second record could be made.
+      if (useTeaCompassStore.getState().hydrationStatus === 'error') throw new Error('Records could not be read.');
       const { id, saved } = startShelfTeaRecord(product);
       // The form is a sheet, and a phone's open tea is one too, so the tea gives it its place; Back brings the tea again.
       const stock = new URLSearchParams(window.location.pathname === '/admin/stock' ? window.location.search : '');

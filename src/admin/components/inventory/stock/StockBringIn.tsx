@@ -35,8 +35,12 @@ export default function StockBringIn({ onStockSheet }: { onStockSheet?: () => vo
   const kind = useRef<BringInKind | null>(null);
   const begin = (as: BringInKind, category: CompassCategory) => { kind.current = as; setBring(startNewCapture(category)); };
   const entryId = bring && bring !== '1' ? bring : null;
-  // The form of a tea already on the shelf goes back to that tea.
-  const shelfTeaId = useTeaCompassStore(state => entryId ? state.getEntry(entryId)?.draftProductId : undefined);
+  // The form of a tea already on the shelf goes back to that tea. Which forms those are is settled
+  // as each opens: an ordinary new tea can gain a shelf record while open (It is here).
+  const open = useTeaCompassStore(state => entryId ? state.getEntry(entryId) : undefined);
+  const shelfForms = useRef(new Map<string, string | undefined>());
+  if (open && !shelfForms.current.has(open.id)) shelfForms.current.set(open.id, open.draftProductId);
+  const shelfTeaId = entryId ? shelfForms.current.get(entryId) : undefined;
   const toShelfTea = useAdminBack(shelfTeaId ? sharedStockRecordHref(shelfTeaId) : undefined);
   const { showToast } = useToast();
   const queryClient = useQueryClient();
@@ -44,7 +48,7 @@ export default function StockBringIn({ onStockSheet }: { onStockSheet?: () => vo
     const entry = useTeaCompassStore.getState().getEntry(id);
     const name = entry?.name;
     // A shelf tea's own record (Develop this tea) is not a sample.
-    if (entry?.draftProductId) showToast(`${name || 'This tea'} has its record`, 'success');
+    if (shelfForms.current.get(id)) showToast(`${name || 'This tea'} has its record`, 'success');
     else showToast(name ? `${name} is in Samples` : 'Saved in Samples', 'success');
     refreshSamples(queryClient);
   };

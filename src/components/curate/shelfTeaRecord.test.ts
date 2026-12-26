@@ -10,7 +10,7 @@ describe('starting the record of a tea already on the shelf', () => {
   it('is linked to the tea and filled with its own name, type and supplier', () => {
     const { id, saved } = startShelfTeaRecord(tea);
     expect(saved).toBe(false);
-    expect(useTeaCompassStore.getState().getEntry(id)).toMatchObject({ draftProductId: 'shelf-1', name: 'Morning Red', type: 'Red', vendorName: 'Lin', vendorId: 'v-lin' });
+    expect(useTeaCompassStore.getState().getEntry(id)).toMatchObject({ draftProductId: 'shelf-1', name: 'Red 12', shopName: 'Morning Red', type: 'Red', vendorName: 'Lin', vendorId: 'v-lin' });
   });
   it('never borrows the last supplier used, and leaves an unknown type open', () => {
     const { id } = startShelfTeaRecord({ ...tea, type: 'Misc', vendor: undefined, vendorId: undefined } as unknown as Parameters<typeof startShelfTeaRecord>[0]);
@@ -22,6 +22,10 @@ describe('starting the record of a tea already on the shelf', () => {
     expect(startShelfTeaRecord(tea)).toEqual({ id: first.id, saved: false });
     useTeaCompassStore.getState().commitEntry(first.id);
     expect(startShelfTeaRecord(tea)).toEqual({ id: first.id, saved: true });
+    expect(useTeaCompassStore.getState().pendingEntries).toHaveLength(0);
+  });
+  it('knows the record the tea already names', () => {
+    expect(startShelfTeaRecord({ ...tea, sourceCompassEntryId: 'entry-1' })).toEqual({ id: 'entry-1', saved: true });
     expect(useTeaCompassStore.getState().pendingEntries).toHaveLength(0);
   });
   it('reads Stock\'s longer Puer names', () => {
