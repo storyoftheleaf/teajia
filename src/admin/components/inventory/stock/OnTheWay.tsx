@@ -13,6 +13,7 @@ import { useStepParam } from '../../../../hooks/useStepParam';
 import { api } from '../../../../lib/api';
 import { shopOrderAsTransaction, useShopOrders } from '../../../../components/curate/shopOrders';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
+import { useReconcileReceivedSampleDrafts } from '../../../../lib/libraryPurchaseState';
 import { stockQuantityLabel } from '../domain';
 import { noteDay } from '../../../../lib/teaNotes';
 import type { Product } from '../../../types';
@@ -143,6 +144,8 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   teaware: boolean; phone: boolean; order: SupplierOrder; onOpenTea: (product: Product) => void; say: (message: string, type: 'success' | 'error' | 'info') => void;
 }): OnTheWay {
   const on = view === 'way';
+  // The draft orders are read here now that Curate has no button, so they are tidied here too.
+  useReconcileReceivedSampleDrafts(on);
   const client = useQueryClient();
   const [params, setParams] = useSearchParams();
   const raw = params.get('step');

@@ -13,16 +13,16 @@ import { useAdminBack } from '../../admin/hooks/useAdminBack';
 interface SampleOrderActionProps {
   open: boolean;
   managing: boolean;
-  initialSetId?: string;
   onOpenChange: (open: boolean) => void;
-  onRequestCloseRoute?: () => void;
   onManagingChange: (managing: boolean) => void;
   onCaptureTea: () => void;
   onBrowseLibrary: () => void;
+  /** Opened from its address alone, with no pill of its own (Stock). */
+  withoutPill?: boolean;
 }
 
 export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
-  open, managing, initialSetId, onOpenChange, onRequestCloseRoute, onManagingChange, onCaptureTea, onBrowseLibrary,
+  open, managing, onOpenChange, onManagingChange, onCaptureTea, onBrowseLibrary, withoutPill = false,
 }) => {
   const count = useSampleCartStore((state) => state.items.length);
   // The redesign (Q8): one sheet, the Sample list on top and the batches under
@@ -32,13 +32,12 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
   const location = useLocation();
   const navigate = useNavigate();
   const [samplesParam, setSamplesParam] = useStepParam('samples');
-  const [batchParam, setBatchParam] = useStepParam('batch');
-  const leaveSheet = useAdminBack(addressWithout(location.pathname, location.search, ['samples', 'batch']));
-  const leaveBatch = useAdminBack(addressWithout(location.pathname, location.search, ['batch']));
+  const [batchParam, setBatchParam] = useStepParam('sampleBatch');
+  const leaveSheet = useAdminBack(addressWithout(location.pathname, location.search, ['samples', 'sampleBatch']));
+  const leaveBatch = useAdminBack(addressWithout(location.pathname, location.search, ['sampleBatch']));
   const sheetOpen = oneSheet ? open || samplesParam === '1' : open;
-  // The batch on show: one opened from the list (`&batch=`), or one a link
-  // named (a card's batch link, Stock's new batch: `sampleOrder=manage&set=`).
-  const openBatch = batchParam || (managing ? initialSetId : undefined);
+  // The batch on show, opened from the list or named by a link (`sampleBatchesHref`).
+  const openBatch = batchParam || undefined;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -49,12 +48,11 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
     // Closing leaves the whole sheet: from the list it is a step back; from a
     // batch opened in it, the address without the sheet (Back opens it again).
     if (oneSheet && samplesParam === '1') {
-      if (batchParam) navigate(addressWithout(location.pathname, location.search, ['samples', 'batch']));
+      if (batchParam) navigate(addressWithout(location.pathname, location.search, ['samples', 'sampleBatch']));
       else leaveSheet();
     }
     onOpenChange(false);
     onManagingChange(false);
-    onRequestCloseRoute?.();
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
 
@@ -95,7 +93,7 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
           as a small pill only while it has teas in it. Sample batches stay
           reachable from Manage, a card's batch link and the Library's View
           sheet, all of which open this workspace from the address. */}
-      {(count > 0 || (oneSheet && batchCount > 0)) && (
+      {!withoutPill && (count > 0 || (oneSheet && batchCount > 0)) && (
         <button
           ref={triggerRef}
           type="button"
@@ -135,17 +133,17 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
               {oneSheet ? (
                 openBatch ? (
                   <SampleSetCreator key={openBatch} initialSetId={openBatch} onNestedOverlayChange={setNestedOverlayOpen}
-                    onBackToList={batchParam ? leaveBatch : () => onManagingChange(false)} />
+                    onBackToList={leaveBatch} />
                 ) : (
                   <>
                     {/* A plain box, so the list takes its own height and the batches follow it. */}
                     <div><SampleCartPanel onCaptureTea={onCaptureTea} onBrowseLibrary={onBrowseLibrary} /></div>
                     <div className="mx-4 border-t border-tea-border" data-testid="samples-sheet-batches">
-                      <SampleSetCreator embeddedMode="list" initialSetId={initialSetId} onNestedOverlayChange={setNestedOverlayOpen} onOpenBatch={id => setBatchParam(id)} />
+                      <SampleSetCreator embeddedMode="list" onNestedOverlayChange={setNestedOverlayOpen} onOpenBatch={id => setBatchParam(id)} />
                     </div>
                   </>
                 )
-              ) : managing ? <SampleSetCreator key={initialSetId ?? 'sample-sets'} initialSetId={initialSetId} onNestedOverlayChange={setNestedOverlayOpen} /> : <SampleCartPanel onCaptureTea={onCaptureTea} onBrowseLibrary={onBrowseLibrary} />}
+              ) : managing ? <SampleSetCreator onNestedOverlayChange={setNestedOverlayOpen} /> : <SampleCartPanel onCaptureTea={onCaptureTea} onBrowseLibrary={onBrowseLibrary} />}
             </div>
           </div>
         </div>

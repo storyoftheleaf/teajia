@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { sampleBatchesHref } from '../lib/curatePaths';
 import type { IconProps } from '@phosphor-icons/react';
 import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
 import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
@@ -99,7 +100,7 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
         // Drafts is a chip on Stock's filter row and a choice in its Stock menu (Adrian, 2026-12-20), not a tab.
         // Each of these opens from the part of Stock it belongs beside (ManagePageLink).
         // Portions sent out and received together: a word on Samples.
-        ...(f.hasCatalog ? [{ id: 'samples', path: '/admin/compass?sampleOrder=manage', label: 'Sample batches', inPage: true as const }] : []),
+        ...(f.hasCatalog ? [{ id: 'samples', path: sampleBatchesHref(), label: 'Sample batches', inPage: true as const }] : []),
         // What the shop buys from its suppliers (a People tab until 2026-09-29): a word on On the way.
         ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases', inPage: true as const }] : []),
         // What was paid to whom, by month, and each order as a PDF: a word beside Purchases.

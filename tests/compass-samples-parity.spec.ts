@@ -228,6 +228,19 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     expect(writes).toEqual([expect.objectContaining({ cost_amount: 0, cost_currency: 'Yuan' })]);
     await expect(workspace).toBeVisible();
   });
+  test("Stock's Samples opens the batches from its own word, ready to use", async ({ page }, testInfo) => {
+    await installCompassHarness(page);
+    await page.goto('/admin/stock?view=samples', { waitUntil: 'domcontentloaded' });
+    // On the phone the word sits in View options, which must give its place to the sheet.
+    if (testInfo.project.name.startsWith('Mobile')) await page.getByRole('button', { name: /^View options/ }).first().click();
+    await page.getByRole('link', { name: 'Sample batches', exact: true }).filter({ visible: true }).click();
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await expect(workspace.getByPlaceholder('e.g. July Wuyi samples')).toBeVisible();
+    await workspace.getByRole('button', { name: 'Close Samples workspace' }).click();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples$/);
+  });
+
   test('an empty Sample list has no header button and still opens from its address', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);
@@ -241,10 +254,11 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByText('Your Sample list is empty', { exact: true }).filter({ visible: true })).toBeVisible();
     await page.getByRole('button', { name: 'Capture tea' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
-    await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toBeFocused();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples&bring=1$/);
     await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Browse library' }).click();
-    await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples$/);
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
   });
 
   test('a lost batch reply never overwrites a newer name on reload', async ({ page }) => {
@@ -359,7 +373,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('button', { name: 'Edit 1998 Dong Ding' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
-    await expect(page).not.toHaveURL(/sampleOrder|set=/);
+    await expect(page).not.toHaveURL(/samples=1|sampleBatch=/);
   });
 
   test('nested label and edit overlays own Escape before the Sample list', async ({ page }) => {
@@ -386,7 +400,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
   });
 
-  test('opens the exact sample set from a Library batch link without remounting Compass', async ({ page }) => {
+  test('opens the exact sample set from a Library batch link, over Stock', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);
     await page.evaluate(async () => {
@@ -425,14 +439,12 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
-    await expect(page).not.toHaveURL(/sampleOrder|set=/);
-    await page.getByRole('button', { name: /To taste/ }).click();
-    await page.getByRole('button', { name: 'Library Click Batch' }).click();
-    await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
+    await expect(page).not.toHaveURL(/samples=1|sampleBatch=/);
     await page.goBack();
-    await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
-    await page.goForward();
+    await expect(page).toHaveURL(/\/admin\/stock\?view=samples&samples=1&sampleBatch=set-library-click$/);
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
   });
 
   test('shows count and saves a nonempty cart as a historical set', async ({ page }) => {

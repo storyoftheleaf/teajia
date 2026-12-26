@@ -76,9 +76,6 @@ interface TeaCompassProps {
   initialCaptureOption?: 'tea' | 'teaware';
   /** Open the Bring in sheet on arrival (Stock's Add tea sends ?bring=1). */
   initialBringIn?: boolean;
-  initialSampleOrder?: 'open' | 'manage';
-  initialSampleSetId?: string;
-  onSampleOrderRouteClose?: () => void;
   /** A screen change from inside Curate, for the route to record in history. */
   onModeChange?: (mode: CompassMode) => void;
 }
@@ -115,7 +112,7 @@ const CompassRightEmptyState: React.FC<{
 
 // ─── Main Tea Compass ────────────────────────────────────────────────────
 
-export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialCaptureOption, initialBringIn, initialSampleOrder, initialSampleSetId, onSampleOrderRouteClose, onModeChange }) => {
+export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialCaptureOption, initialBringIn, onModeChange }) => {
   useReconcileReceivedSampleDrafts();
   const redesign = useCurateRedesign();
   const [libraryDisplayPreference, setLibraryDisplayPreference] = useState(readLibraryPricePreference);
@@ -179,16 +176,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   // Batch entry mode, rapid-fire name + type row for vendor table sessions
   const [batchMode, setBatchMode] = useState(false);
-  const [sampleOrderOpen, setSampleOrderOpen] = useState(initialSampleOrder != null);
-  const [sampleOrderManaging, setSampleOrderManaging] = useState(initialSampleOrder === 'manage');
-  const sampleOrderRequestRef = useRef(`${initialSampleOrder ?? ''}:${initialSampleSetId ?? ''}`);
-  useEffect(() => {
-    const request = `${initialSampleOrder ?? ''}:${initialSampleSetId ?? ''}`;
-    if (request === sampleOrderRequestRef.current) return;
-    sampleOrderRequestRef.current = request;
-    setSampleOrderOpen(initialSampleOrder != null);
-    setSampleOrderManaging(initialSampleOrder === 'manage');
-  }, [initialSampleOrder, initialSampleSetId]);
+  const [sampleOrderOpen, setSampleOrderOpen] = useState(false);
+  const [sampleOrderManaging, setSampleOrderManaging] = useState(false);
   // The Add to Library button that opened the sheet. An import opened from the
   // sheet returns focus here on close: the row it was opened from lives in the
   // sheet, which has closed and taken that button with it.
@@ -625,9 +614,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
             <SampleOrderAction
               open={sampleOrderOpen}
               managing={sampleOrderManaging}
-              initialSetId={initialSampleSetId}
               onOpenChange={setSampleOrderOpen}
-              onRequestCloseRoute={initialSampleOrder ? onSampleOrderRouteClose : undefined}
               onManagingChange={setSampleOrderManaging}
               onCaptureTea={() => {
                 setSampleOrderOpen(false);

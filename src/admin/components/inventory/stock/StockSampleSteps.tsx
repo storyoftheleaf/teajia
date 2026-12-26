@@ -120,7 +120,6 @@ export function useSampleSteps({ products, entries, holdings, on, wares = false,
     {[...(withSteps ? [{ key: 'step', label: 'Step', options: steps.map(option => [option.id, option.label] as const) }] : []), ...finders].filter(finder => finder.options.length > 0)
       .map(finder => <Words key={finder.key} label={finder.label} value={params.get(finder.key) ?? ''} options={finder.options}
         onChange={value => choose(finder.key, value === params.get(finder.key) ? null : value)} />)}
-    {withSteps && <ManagePageLink id="samples" />}
   </>;
   const active = finders.flatMap(finder => finder.options.filter(([value]) => value === params.get(finder.key)).map(([, label]) => `${finder.label}: ${label}`));
   /** The phone has no step row, so a chosen step is said with the rest. */

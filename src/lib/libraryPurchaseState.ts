@@ -160,13 +160,13 @@ function usePurchaseProposals(scope: ReturnType<typeof usePrivateQueryScope>, on
 }
 
 /** Close already received sample drafts left behind by older clients. */
-export function useReconcileReceivedSampleDrafts() {
+export function useReconcileReceivedSampleDrafts(on = true) {
   const scope = usePrivateQueryScope();
   const transactions = useLedgerStore(s => s.transactions);
   const ledgerAccount = useLedgerStore(s => s.accountScopeId);
-  const proposals = usePurchaseProposals(scope);
+  const proposals = usePurchaseProposals(scope, on);
   useEffect(() => {
-    if (!scope.ready || ledgerAccount !== scope.key[0] || !proposals.data) return;
+    if (!on || !scope.ready || ledgerAccount !== scope.key[0] || !proposals.data) return;
     const settled = proposals.data.filter(receipt => receipt.status === 'accepted'
       && receipt.purpose === 'sample' && receipt.acquisition_kind === 'free_sample');
     if (!settled.length) return;
@@ -179,7 +179,7 @@ export function useReconcileReceivedSampleDrafts() {
       if (covered.length && covered.length === tx.items.length && !tx.photos.length) ledger.removeTransaction(tx.id);
       else for (const item of covered) ledger.removeLineItem(tx.id, item.id);
     }
-  }, [scope.ready, scope.key[0], ledgerAccount, transactions, proposals.data]);
+  }, [on, scope.ready, scope.key[0], ledgerAccount, transactions, proposals.data]);
 }
 
 /** `on` false asks the shop for nothing, for a person who may not see arrivals. */

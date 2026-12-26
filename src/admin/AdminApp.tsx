@@ -2,6 +2,7 @@ import '../styles/manage-rooms.css';
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { TagListDoor } from '../components/curate/TagListDoor';
 import { ArCreateDoor } from '../components/curate/ArCreateDoor';
+import { SampleBatchesDoor } from '../components/curate/SampleBatchesDoor';
 import { lazyPreload } from '../lib/lazyWithRetry';
 import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
@@ -30,7 +31,7 @@ import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
 import { salesPathFromCollections, salesPathFromSent } from '../lib/sentPaths';
-import { stockPathFromCurate } from '../lib/curatePaths';
+import { sampleBatchesFrom, stockPathFromCurate } from '../lib/curatePaths';
 import { carryQuery } from './carryQuery';
 import { curateV2Target } from './curateV2Address';
 import { useAdminBack } from './hooks/useAdminBack';
@@ -142,8 +143,6 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const tab = params.get('tab');
   const entryId = params.get('entry');
   const capture = params.get('capture');
-  const sampleOrder = params.get('sampleOrder');
-  const sampleSetId = params.get('set');
   const developProductId = params.get('developProduct');
   const developTea = developProductId ? sharedStockRecordHref(developProductId, 'tea') : null;
   const initialMode: CompassMode | undefined =
@@ -177,18 +176,10 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       initialEntryId={entryId || undefined}
       initialCaptureOption={initialCaptureOption}
       initialBringIn={params.get('bring') === '1'}
-      initialSampleOrder={sampleOrder === 'manage' ? 'manage' : sampleOrder === 'open' ? 'open' : undefined}
-      initialSampleSetId={sampleSetId || undefined}
       // A screen change inside Curate is its own history entry, so browser back
       // and forward step between Source, Library and Buying. Only the screen is
       // carried: an entry or capture param would re-open that record on arrival.
       onModeChange={(mode) => navigate({ pathname: location.pathname, search: `?tab=${mode}` })}
-      onSampleOrderRouteClose={() => {
-        const next = new URLSearchParams(params);
-        next.delete('sampleOrder');
-        next.delete('set');
-        navigate({ pathname: '/admin/compass', search: next.toString() ? `?${next}` : '' }, { replace: true });
-      }}
     />
     </CurateRedesignProvider>
   );
@@ -580,7 +571,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
               <Route path="venues" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><VenueManager /></AdminPage></ProtectedRoute>} />
-              <Route path="samples" element={<Navigate to={carryQuery("/admin/compass?sampleOrder=manage", location.search)} replace />} />
+              <Route path="samples" element={<Navigate to={sampleBatchesFrom(location.search)} replace />} />
 
               {/* Operations: staff, admin, owner */}
               <Route path="sent" element={<Navigate to={salesPathFromSent(location.search)} replace />} />
@@ -618,6 +609,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                     <BringInDoor onStockSheet={() => setIsImportOpen(true)} />
                     <TagListDoor />
                     <ArCreateDoor />
+                    <SampleBatchesDoor />
                   </AdminPage>
                 </ProtectedRoute>
               } />
