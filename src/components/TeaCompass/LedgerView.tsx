@@ -3,7 +3,6 @@ import { Button } from '../shared/Button';
 import { validAcquisitionQuantity } from './acquisitionPricing';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { isoCurrencyCode } from '../../lib/currency';
-import { mediaUrl } from '../../lib/mediaUrl';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { confirmPurchase, recordPurchase } from '../curate/placeOrder';
@@ -23,12 +22,10 @@ import {
   Check,
   ShoppingBag,
   Share2,
-  Camera,
   MoreHorizontal,
   BookOpen,
   Package,
   X,
-  ChevronLeft,
   ChevronRight,
   Tag,
 } from 'lucide-react';
@@ -40,7 +37,6 @@ import { selectHasBundle, useAppStore } from '../../lib/store';
 import { useOpenTagList } from '../curate/TagListDoor';
 import { orderTagIds, useTeaTagList } from '../curate/teaTagList';
 import { api } from '../../lib/api';
-import { compressImage } from '../../lib/imageCompressor';
 import { useRates } from '../../admin/hooks/useAdminData';
 import { usePurchaseLogistics } from '../../admin/hooks/usePurchaseLogistics';
 import type { LogisticsTracking } from '../../lib/logisticsTypes';

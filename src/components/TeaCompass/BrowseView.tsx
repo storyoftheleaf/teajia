@@ -7,7 +7,8 @@ import { SupplierLine } from '../shared/SupplierLine';
 import { SessionReview } from './SessionReview';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Fuse from 'fuse.js';
-import { entryHasDeliberateInput, useTeaCompassStore } from '../../lib/teaCompassStore';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
+import { useBlankRecords } from '../curate/useBlankRecords';
 import { LibraryCurrencyPicker } from './LibraryCurrencyPicker';
 import { sharedStockRecordId } from '../../lib/sharedTeaRecord';
 import { BrowseCard } from './BrowseCard';
@@ -427,14 +428,11 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const viewChanged = browseSort !== 'recent' || showRejected || showTransferred || activeLibraryFilterCount(libraryFilters) > 0;
 
   // Entries with no deliberate field fragment, safe to bulk-delete.
-  const emptyEntries = useMemo(() =>
-    entries.filter((e) => !entryHasDeliberateInput(e)),
-    [entries]
-  );
+  const emptyEntries = useBlankRecords();
 
   const handleCleanup = () => {
     if (!window.confirm(`Delete ${emptyEntries.length} entries with no name, notes, or tasting data?`)) return;
-    emptyEntries.forEach((e) => removeEntry(e.id));
+    emptyEntries.forEach((id) => removeEntry(id));
     setCleanupDismissed(true);
   };
 
@@ -820,7 +818,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
 
       {/* Cleanup banner, shown when empty test entries exist */}
       <AnimatePresence>
-        {!cleanupDismissed && emptyEntries.length >= 3 && (
+        {!cleanupDismissed && emptyEntries.length > 0 && (
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}

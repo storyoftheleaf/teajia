@@ -18,7 +18,7 @@ import { useAppStore } from '../../../../lib/store';
 import { OTHER_GROUP_TITLES } from '../../../../../shared/needsYou/kinds';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { refreshSamples } from '../sampleHoldings';
-import { useBlankRecords } from './useNeedsTodoCount';
+import { useBlankRecords } from '../../../../components/curate/useBlankRecords';
 
 // The last group of "Needs you" (Adrian's picture to-do-today-and-after.png,
 // 2026-12-25): what an agent found, lists not finished, teas another shop

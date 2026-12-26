@@ -205,7 +205,7 @@ export function useManageNav(): ManageNav {
 /**
  * Whether a Manage path is where the person is standing. A path with a query
  * (`/admin/network?tab=wholesale`) matches only when every parameter it names
- * agrees, so Sales' Wholesale and Curate's Network, two tabs of one screen,
+ * agrees, so Sales' Wholesale and People's Network, two tabs of one screen,
  * light their own room and not each other's. A plain path also matches its own
  * detail pages (`/admin/events/123` is still Sessions).
  */

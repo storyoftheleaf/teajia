@@ -88,7 +88,7 @@ export const OrderPhotos: React.FC<{ txId: string; photos: string[]; inOrderActi
 
       <div className={inOrderActions ? undefined : 'pt-2'}>
         {photos.length > 0 ? (
-          <div className={inOrderActions ? 'flex flex-wrap gap-2 px-3 py-2' : 'flex gap-2 overflow-x-auto pb-1 scrollbar-hide'}>
+          <div className={inOrderActions ? 'flex flex-wrap gap-2 px-3 py-2' : 'flex flex-wrap gap-2 pt-1.5 pb-1'}>
             {photos.map((url, i) => (
               <div key={i} className="relative shrink-0">
                 <img
