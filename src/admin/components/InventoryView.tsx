@@ -32,14 +32,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { COMMERCE_CHANGED_EVENT, refreshCommerceQueries, type CommerceChange } from '../../lib/refreshCommerce';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { BottomSheet } from '../../components/shared/BottomSheet';
-import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
+import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import {
   Plus, Download,
   AlertTriangle, Mic, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, X as XIcon, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, History, SlidersHorizontal,
   Receipt, Tag, Trash2,
 } from 'lucide-react';
 import { AdminHistoryArrows } from './AdminHistoryBar';
-import { useStepParam } from '../../hooks/useStepParam';
+import { useStepParam, useLiveSearchParams } from '../../hooks/useStepParam';
 import { SourceSuggestions } from './inventory/stock/SourceSuggestions';
 import { AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
@@ -208,7 +208,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const { addSampleSet, addSample, setActiveSet } = useSampleStore();
 
   // --- STATE ---
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useLiveSearchParams();
   const { state: navigationState } = useLocation();
   const vendorFilter = searchParams.get('vendor') || '';
   const teaTypeFilter = inventoryTeaType(searchParams.get('teaType') || '');
@@ -1876,7 +1876,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   if (searchParams.get('incoming') === '1' && !receiptId) return <Navigate to="/admin/purchase-orders?view=coming" replace/>;
   if (receiptId) {
-    return <div className="h-full flex flex-col overflow-hidden bg-tea-bg"><IncomingReceiptsPanel receiptId={receiptId} onClose={() => { const next = new URLSearchParams(searchParams); next.delete('incoming'); next.delete('receipt'); setSearchParams(next); }} /></div>;
+    return <div className="h-full flex flex-col overflow-hidden bg-tea-bg"><IncomingReceiptsPanel receiptId={receiptId} onClose={() => setSearchParams(current => withParam(withParam(current, 'incoming', null), 'receipt', null))} /></div>;
   }
 
   if (isLoading) {

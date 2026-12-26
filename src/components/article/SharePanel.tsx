@@ -586,8 +586,10 @@ function ShareTab({ active, disabled, onClick, label, sub }: { active: boolean; 
   );
 }
 
-// Four choices to a row. Under 376px the words draw closer together, so the
-// fourth is never cut off at the edge of a small phone.
+// Four choices to a row. On a small phone the words and the gaps draw closer, so the
+// fourth is never cut off at the edge, even in the wider
+// letters a phone shows until the site's own have loaded.
+const DEST_GAP = 'clamp(2px, calc(2px + (100vw - 320px) * 0.036), 6px)';
 const DEST_TRACKING = 'clamp(0.02em, calc((100vw - 320px) * 0.033), 0.16em)';
 
 function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick?: () => void }) {
@@ -886,7 +888,7 @@ export function SharePanel({ page, article, onClose, returnFocusTo, url, notAPie
           </div>
         </div>
 
-        <div style={{ padding: '10px 14px 8px', display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 6 }}>
+        <div style={{ padding: '10px 14px 8px', display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', columnGap: DEST_GAP, rowGap: 6 }}>
           <ShareDest icon={<IcCopy />} label="Copy link"                        onClick={handleCopyLink} />
           <ShareDest icon={<IcSave />} label="Save image" onClick={posterReady ? handleSaveImage : undefined} />
           <ShareDest icon={<IcMsg  />} label="Messages"                          onClick={handleMessages} />

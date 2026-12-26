@@ -87,6 +87,13 @@ for (const layout of ['default', 'immersive_scroll']) {
       return panel.scrollWidth <= panel.clientWidth;
     });
     expect.soft(await panelFits()).toBe(true);
+    // Until the site's font loads a phone draws its own, wider letters.
+    const fallback = await page.addStyleTag({ content: ':root { --font-sans: "Liberation Sans", Arial, sans-serif !important; }' });
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 690 });
+      expect.soft(await panelFits(), `fits at ${width}px in the fallback font`).toBe(true);
+    }
+    await fallback.evaluate(style => (style as HTMLStyleElement).remove());
 
     await page.setViewportSize({ width: 568, height: 260 });
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });

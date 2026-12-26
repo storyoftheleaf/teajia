@@ -68,6 +68,37 @@ describe('Production PayPal is isolated and verified by the server', () => {
   const result=await f.handle('POST',{});expect(result.status).toBe(201);expect(await result.json()).toMatchObject({order_id:'SECONDTESTORDER123'});
   expect(f.db.sqlite.prepare('SELECT COUNT(*) AS n FROM paypal_live_orders').get()!.n).toBe(2);expect(f.settled).not.toHaveBeenCalled();
  });
+ it('tells the buyer a refused card was refused, and never captures that checkout again', async()=>{
+  const f=fixture();const spy=provider();await f.handle('POST',{});
+  let cardWorks=false;
+  spy.mockImplementation(async(url:any)=>{
+   if(String(url).endsWith('/token'))return Response.json({access_token:'test'});
+   const custom_id=f.db.sqlite.prepare('SELECT id FROM paypal_live_orders').get()!.id;
+   const unit={custom_id,payee:{merchant_id:'TESTMERCHANT'},amount:{currency_code:'USD',value:'18.00'}};
+   if(String(url).endsWith('/capture'))return cardWorks
+    ?Response.json({id:'TESTORDER123456789',status:'COMPLETED',purchase_units:[{...unit,payments:{captures:[{id:'CAPTURE123456789',status:'COMPLETED',amount:{currency_code:'USD',value:'18.00'}}]}}]})
+    :Response.json({name:'UNPROCESSABLE_ENTITY',details:[{issue:'INSTRUMENT_DECLINED'}]},{status:422});
+   return Response.json({id:'TESTORDER123456789',status:'APPROVED',purchase_units:[unit]});
+  });
+  const capture=()=>f.handle('POST',{order_id:'TESTORDER123456789'},'https://api.teajia.com/api/orders/private-order/paypal/capture');
+  const refused=await capture();
+  expect(refused.status).toBe(409);expect(await refused.json()).toMatchObject({code:'paypal_payment_failed'});
+  expect(f.db.sqlite.prepare('SELECT state FROM paypal_live_orders').get()!.state).toBe('failed');
+  // A late approval of the abandoned checkout must not take money beside the new one.
+  cardWorks=true;expect((await capture()).status).toBe(409);
+  expect(spy.mock.calls.filter(c=>String(c[0]).endsWith('/capture'))).toHaveLength(1);
+  expect(f.settled).not.toHaveBeenCalled();
+ });
+ it('keeps an unclear capture answer retryable instead of calling it refused', async()=>{
+  const f=fixture();const spy=provider();await f.handle('POST',{});
+  spy.mockImplementation(async(url:any)=>{
+   if(String(url).endsWith('/token'))return Response.json({access_token:'test'});
+   if(String(url).endsWith('/capture'))return Response.json({name:'INTERNAL_SERVER_ERROR'},{status:500});
+   return Response.json({id:'TESTORDER123456789',status:'APPROVED',purchase_units:[{custom_id:f.db.sqlite.prepare('SELECT id FROM paypal_live_orders').get()!.id,payee:{merchant_id:'TESTMERCHANT'},amount:{currency_code:'USD',value:'18.00'}}]});
+  });
+  expect((await f.handle('POST',{order_id:'TESTORDER123456789'},'https://api.teajia.com/api/orders/private-order/paypal/capture')).status).toBe(503);
+  expect(f.db.sqlite.prepare('SELECT state FROM paypal_live_orders').get()!.state).toBe('created');
+ });
  it('rejects a stale quote, unknown order and foreign invoice without capturing', async()=>{
   const f=fixture();const spy=provider();await f.handle('POST',{});f.load.mockResolvedValue({...invoice,quote_key:'changed'});
   spy.mockImplementation(async(url:any)=>String(url).endsWith('/token')?Response.json({access_token:'test'}):Response.json({id:'TESTORDER123456789',status:'APPROVED',purchase_units:[{custom_id:f.db.sqlite.prepare('SELECT id FROM paypal_live_orders').get()!.id,payee:{merchant_id:'TESTMERCHANT'},amount:{currency_code:'USD',value:'18.00'}}]}));

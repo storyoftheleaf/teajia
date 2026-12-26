@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import type { ShopOrder } from '../../../../components/curate/shopOrders';
 import { Button } from '../../../../components/shared/Button';
 import { libraryCardAmounts } from '../../../../components/TeaCompass/libraryCardWorkflow';
@@ -36,7 +37,7 @@ export function StockTeaSource({ tea, source, line }: {
   line: (label: string, value: ReactNode, open?: () => void, note?: ReactNode) => ReactNode;
 }) {
   const navigate = useNavigate();
-  const [, setParams] = useSearchParams();
+  const [, setParams] = useLiveSearchParams();
   const purchases = useLibraryPurchases();
   const { id, entry, status } = source;
   // Read and not there (removed, or not this person's to see): nothing to show.

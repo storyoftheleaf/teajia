@@ -71,6 +71,25 @@ describe('production PayPal to the real invoice ledger',()=>{
   f.setReceipt('COMPLETED');expect(await (await f.request(f.path+'?invoice='+f.id+'&order_id=TESTORDER123456789')).json()).toMatchObject({enabled:true});
   expect(await (await f.capture()).json()).toMatchObject({state:'completed',payment_status:'paid'});expect(f.captureCalls()).toBe(1);
  });
+ it('asks for a refund when PayPal clears a slow payment after the order was cancelled',async()=>{
+  const f=await fixture();await f.create();f.setReceipt('PENDING');expect(await (await f.capture()).json()).toMatchObject({state:'pending'});
+  expect(await (await f.request('/api/rpc/cancel-invoice',{invoice_id:f.id},true)).json()).toMatchObject({success:true,refund_required:false});
+  f.setReceipt('COMPLETED');
+  for(let i=0;i<2;i++){const late=await f.capture();expect(late.status).toBe(200);expect(await late.json()).toMatchObject({state:'completed',order_cancelled:true,refund_due_usd:18,refund_required:true});}
+  expect(f.db.sqlite.prepare('SELECT status,refund_required FROM invoices WHERE id=?').get(f.id)).toMatchObject({status:'Void',refund_required:1});
+  expect(f.db.sqlite.prepare("SELECT COUNT(*) AS n FROM activity_logs WHERE action='PAYPAL_PAID_AFTER_CANCELLATION'").get()!.n).toBe(1);
+  expect(f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams).toBe(1000);
+  const listed=async()=>((await (await f.request('/api/invoices',undefined,true)).json()) as any[]).find(row=>row.id===f.id);
+  expect(await listed()).toMatchObject({refund_due_usd:18});
+  const refund=(amount_usd:number,request_id:string)=>f.request('/api/invoices/'+f.id+'/refunds',{amount_usd,request_id},true);
+  expect(await (await refund(8,'made-up-part-refund')).json()).toMatchObject({refunded_usd:8,refund_due_usd:10,refund_required:true});
+  expect((await refund(11,'made-up-too-much')).status).toBe(409);
+  expect(await (await refund(10,'made-up-last-refund')).json()).toMatchObject({refund_due_usd:0,refund_required:false});
+  // PayPal repeats its notices. A finished refund must not be asked for again.
+  expect(await (await f.capture()).json()).toMatchObject({refund_due_usd:0,refund_required:false});
+  expect(f.db.sqlite.prepare('SELECT refund_required FROM invoices WHERE id=?').get(f.id)!.refund_required).toBe(0);
+  expect(await listed()).toMatchObject({refund_due_usd:0,refunded_usd:18});
+ });
  it('does not settle a wrong captured amount',async()=>{
   const f=await fixture();await f.create();f.setReceipt('COMPLETED','0.01');expect((await f.capture()).status).toBe(409);expect(f.db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_payments').get()!.n).toBe(0);
  });

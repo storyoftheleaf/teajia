@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { BottomSheet, SheetOption } from '../../../../components/shared/BottomSheet';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../../../../components/curate/BringInSheet';
@@ -11,7 +10,7 @@ import { CaptureCard } from '../../../../components/TeaCompass/CaptureCard';
 import { LibraryImportsSection } from '../../../../components/TeaCompass/LibraryImportsSection';
 import type { CompassCategory } from '../../../../components/TeaCompass/types';
 import { useAdminBack } from '../../../hooks/useAdminBack';
-import { useStepParam } from '../../../../hooks/useStepParam';
+import { useStepParam, useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { useVoiceRecorder } from '../../../../hooks/useVoiceRecorder';
 import { sharedStockRecordHref } from '../../../../lib/sharedTeaRecord';
 import { saveRecordedTeaNote } from '../../../../lib/recordedTeaNote';
@@ -76,7 +75,7 @@ export default function StockBringIn({ onStockSheet }: { onStockSheet?: () => vo
 
 /** Curate's form for a new tea. Save shows it in Samples, or goes back to the shelf tea it belongs to. */
 function NewTea({ entryId, kind, onShelf, onSaved }: { entryId: string; kind: MutableRefObject<BringInKind | null>; onShelf?: () => void; onSaved: () => void }) {
-  const [, setParams] = useSearchParams();
+  const [, setParams] = useLiveSearchParams();
   const userId = useAppStore(state => state.activeUserId) ?? 'guest';
   const accountId = useAppStore(state => state.activeAccountId) ?? 'guest';
   const entry = useTeaCompassStore(state => state.getEntry(entryId));

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrivalReview, useArrivalStep } from '../../../../components/curate/ArrivalReview';
 import { NEW_CURATE } from '../../../../components/curate/curateRedesign';
@@ -128,7 +128,7 @@ export function useStockNeedsYou({ allowed, on, accountId, products, entries, wa
   }) : { rows: [], count: 0 }, [allowed, entries, products, receiptProposals, stateFor, wares, held]);
 
   // What waits after his decision (writing, a price, photos): Curate's Waiting groups, one at a time.
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLiveSearchParams();
   const wisdomEntryIds = useWisdomEntryIds(on);
   const shelfGroups = useMemo(() => on ? shelfWaits({ entries, products, proposals: receiptProposals, wares, wisdomEntryIds: wisdomEntryIds ?? undefined,
     purchaseStatusFor: (entry, productId) => stateFor({ entryId: entry.id, productId: productId ?? entry.draftProductId, chosen: entry.decision === 'selected' }).status,

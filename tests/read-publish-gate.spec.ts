@@ -186,6 +186,9 @@ test('a warm curated visit checks withdrawal again before loading the story', as
   await page.getByRole('link', { name: 'Back to Read' }).click();
   await expect(page).toHaveURL('/read');
   await expect(page.getByRole('heading', { name: /The Reading Room|The Art of Tea/ }).first()).toBeVisible();
+  // The contents page lists its stories once it has its own answer. Withdraw after that,
+  // or going back would rightly share the read already under way.
+  await expect(page.getByRole('main').locator(`a[href="${story}"]`).first()).toBeVisible();
   state = 'draft';
   await page.goBack();
   await expect(page).toHaveURL(story);

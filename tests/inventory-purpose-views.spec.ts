@@ -332,6 +332,19 @@ test('All composes with category, search, sort, grouping, and visible columns', 
   await expect(page.getByText('Personal Cake')).toHaveCount(0);
 });
 
+test('a tab tapped before Wares has drawn keeps Wares', async ({ page }) => {
+  const tabs = page.getByTestId('stock-path-words');
+  test.skip(!await tabs.isVisible(), 'The tabs are the laptop bar.');
+  const wares = await page.getByRole('button', { name: 'Wares' }).elementHandle();
+  // Both taps land in one task, so the second runs before the first is drawn.
+  await tabs.getByRole('button', { name: /^All (teas|wares)( \d+)?$/ }).evaluate((tab: HTMLElement, first) => {
+    (first as HTMLElement).click();
+    tab.click();
+  }, wares);
+  await expect(page.getByText('Field Gaiwan')).toBeVisible();
+  await expect(page.getByText('Personal Cake')).toHaveCount(0);
+});
+
 test('Wares composes with Working, Samples, Personal, and All purpose views', async ({ page }) => {
   await page.getByRole('button', { name: 'Wares' }).click();
 
