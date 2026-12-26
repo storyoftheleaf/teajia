@@ -586,10 +586,10 @@ function ShareTab({ active, disabled, onClick, label, sub }: { active: boolean; 
   );
 }
 
-// Four choices to a row. Under 376px the words and the gaps draw closer, so the
-// fourth is never cut off at the edge of a small phone, even in the wider
+// Four choices to a row. On a small phone the words and the gaps draw closer, so the
+// fourth is never cut off at the edge, even in the wider
 // letters a phone shows until the site's own have loaded.
-const DEST_GAP = 'clamp(2px, calc(2px + (100vw - 320px) * 0.072), 6px)';
+const DEST_GAP = 'clamp(2px, calc(2px + (100vw - 320px) * 0.036), 6px)';
 const DEST_TRACKING = 'clamp(0.02em, calc((100vw - 320px) * 0.033), 0.16em)';
 
 function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick?: () => void }) {
