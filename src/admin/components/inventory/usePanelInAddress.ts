@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../hooks/useStepParam';
 import type { Product } from '../../types';
 import { withParam } from './helpers';
 import { isCurateRow } from './sampleRows';
@@ -19,7 +20,7 @@ export const OPENED_HERE = { state: { panelOpenedHere: true } } as const;
  * resolve against the current store's product list.
  */
 export function usePanelInAddress(products: Product[]) {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useLiveSearchParams();
   const { state: navigationState } = useLocation();
   const navigate = useNavigate();
   const panelParam = searchParams.get('panel') || '';

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronLeft, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { refreshSamples } from '../sampleHoldings';
@@ -9,7 +9,7 @@ import { Button } from '../../../../components/shared/Button';
 import { useAppStore } from '../../../../lib/store';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { useAdminBack } from '../../../hooks/useAdminBack';
-import { useAddressWithout, useStepParam } from '../../../../hooks/useStepParam';
+import { useAddressWithout, useStepParam, useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 
 // Curate's own record of the tea, loaded only when a sample is opened, so the
@@ -44,7 +44,7 @@ function SampleRecord({ entryId, onClose, sheet = false }: { entryId: string; on
   useEffect(() => () => refreshSamples(queryClient), [entryId, queryClient]);
   const accountId = useAppStore(state => state.activeAccountId);
   const known = useTeaCompassStore(state => state.entries.some(entry => entry.id === entryId) || state.pendingEntries.some(entry => entry.id === entryId));
-  const [, setParams] = useSearchParams();
+  const [, setParams] = useLiveSearchParams();
   // Order goes to On the way, with this tea already chosen: a step, so Back returns to the sample.
   const order = (id: string) => setParams(current => {
     const next = new URLSearchParams(current);

@@ -5,7 +5,8 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLiveSearchParams } from '../../../../hooks/useStepParam';
 import { withParam } from '../helpers';
 import { teaPlace } from '../TeaPlace';
 import { isCurateRow } from '../sampleRows';
@@ -68,7 +69,7 @@ export type StockSamplesTab = { on: boolean; count?: number; leave: () => void }
 export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples, way }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab;
   /** The On the way tab: a step like Samples (?view=way). A tea dropped on Private while it is open has arrived. */
   way?: { on: boolean; count?: number; arrived: (productId: string) => void } }) {
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLiveSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
   const tabs = placement === 'tabs';
