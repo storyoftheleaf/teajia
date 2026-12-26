@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stockPathFromCurate } from './curatePaths';
+import { sampleBatchesHref, stockPathFromCurate } from './curatePaths';
 
 describe('old Curate addresses that open in Stock', () => {
   it('opens a transcript or a computer from AR Create over the samples, encoded', () => {
@@ -11,8 +11,12 @@ describe('old Curate addresses that open in Stock', () => {
   it("opens a tea's record on its sample in Stock", () => {
     expect(stockPathFromCurate('?tab=library&entry=tea-1')).toBe('/admin/stock?view=samples&panel=curate%3Atea-1');
   });
+  it('opens the Samples sheet, and the batch a link names', () => {
+    expect(stockPathFromCurate('?sampleOrder=open')).toBe(sampleBatchesHref());
+    expect(stockPathFromCurate('?tab=library&sampleOrder=manage&set=a%26b')).toBe('/admin/stock?view=samples&samples=1&sampleBatch=a%26b');
+  });
   it('leaves the screens Curate still holds', () => {
-    for (const search of ['', '?tab=buying', '?tab=library', '?sampleOrder=manage&set=s1', '?entry=import-1', '?tab=sourcing&entry=import-1']) {
+    for (const search of ['', '?tab=buying', '?tab=library', '?entry=import-1', '?tab=sourcing&entry=import-1']) {
       expect(stockPathFromCurate(search), search).toBeNull();
     }
   });

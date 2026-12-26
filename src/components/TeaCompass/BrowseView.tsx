@@ -1,4 +1,5 @@
 import '../../styles/manage-rooms.css';
+import { sampleBatchesHref } from '../../lib/curatePaths';
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, X, Trash2 } from 'lucide-react';
@@ -206,12 +207,11 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const pricePreference = displayPreference ?? localPreference;
   const [showTransferred, setShowTransferred] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  // A sample's card links back to the batch it was requested in. The URL is
-  // the same one Curate's Sample list uses, so Back closes the workspace.
+  // A sample's card links back to the batch it was requested in, over Stock.
   const navigate = useNavigate();
   const sampleSets = useSampleStore((s) => s.sampleSets);
   const sampleSetNames = useMemo(() => new Map(sampleSets.map((set) => [set.id, set.name || 'Untitled batch'])), [sampleSets]);
-  const openSampleBatch = (setId: string) => navigate(`/admin/compass?tab=library&sampleOrder=manage&set=${encodeURIComponent(setId)}`);
+  const openSampleBatch = (setId: string) => navigate(sampleBatchesHref(setId));
   const { entries, browseSort, setBrowseSort, browseLayout, setBrowseLayout, libraryFilters, setLibraryFilters, removeEntry, hydrationStatus } = useTeaCompassStore();
   const [cleanupDismissed, setCleanupDismissed] = useState(false);
   const [sortSheetOpen, setSortSheetOpen] = useState(false);
@@ -896,7 +896,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
             <SheetRow label="More filters" value={activeLibraryFilterCount(libraryFilters) ? `${activeLibraryFilterCount(libraryFilters)} on` : undefined}
               onSelect={() => { setSortSheetOpen(false); setFilterSheetOpen(true); }} />
             {reviewEntries.length >= 2 && !redesign?.sortIntoWaiting && <SheetRow label={`Review ${reviewEntries.length} tasted teas`} onSelect={() => { setSortSheetOpen(false); setReviewOpen(true); }} />}
-            {!redesign?.oneDoor && <SheetRow label="Sample batches" onSelect={() => { setSortSheetOpen(false); navigate('/admin/compass?tab=library&sampleOrder=manage'); }} />}
+            {!redesign?.oneDoor && <SheetRow label="Sample batches" onSelect={() => { setSortSheetOpen(false); navigate(sampleBatchesHref()); }} />}
           </div>
         </div>
       </BottomSheet>

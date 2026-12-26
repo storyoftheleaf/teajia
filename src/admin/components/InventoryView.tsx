@@ -1,4 +1,5 @@
 import { inventoryTeaType } from '../../wisdom/vocabulary';
+import { sampleBatchesHref } from '../../lib/curatePaths';
 import { STOCK_RECORD_PARTS, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockHeadingStudy } from './inventory/stock/StockHeadingStudy';
 import type { InventoryFacetFilter } from './inventory/domain';
@@ -1857,7 +1858,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     setActiveSet(newSet.id);
     setSelectedIds(new Set());
     lastSelectedIdxRef.current = null;
-    navigate(`/admin/compass?sampleOrder=manage&set=${encodeURIComponent(newSet.id)}`);
+    navigate(sampleBatchesHref(newSet.id));
   };
 
   // Hooks above every early return below (Incoming, loading, error), or React

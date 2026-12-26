@@ -147,7 +147,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/tasting-events/:sessionId` | TastingControlRoom | gather |
 | `/admin/tasting-events/:sessionId/live` | TastingControlRoom | gather |
 | `/admin/venues` | VenueManager | gather |
-| `/admin/samples` |  | redirect to `/admin/compass?sampleOrder=manage` |
+| `/admin/samples` |  | redirect to `/admin/stock?view=samples&samples=1` |
 | `/admin/activity` | ActivityView | sell |
 | `/admin/activity-logs` |  | redirect to `/admin/activity?tab=log` |
 | `/admin/people` | PeopleView | any bundle |

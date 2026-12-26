@@ -279,10 +279,12 @@ test.describe('Sample list and Sample batches interface', () => {
     })).toEqual(['July Wuyi samples']);
 
     await page.getByRole('button', { name: 'Back to batches' }).click();
-    await page.getByRole('button', { name: /All/ }).click();
+    // The sheet opens over Stock, whose own tabs also say All.
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: /All/ }).click();
     const allSearch = page.getByLabel('Search all samples');
     await expect(allSearch).toHaveCSS('font-size', '16px');
-    for (const control of await page.getByRole('button', { name: /^(All|Requested|Received|Untasted|Tasted|Favorite|To Order|Ordered|Passed)$/ }).all()) {
+    for (const control of await workspace.getByRole('button', { name: /^(All|Requested|Received|Untasted|Tasted|Favorite|To Order|Ordered|Passed)$/ }).all()) {
       const box = await control.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
     }
