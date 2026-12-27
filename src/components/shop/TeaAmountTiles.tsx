@@ -12,6 +12,7 @@ const QUICK = 3;
 /** The three amounts offered first: 25, 50 and 100g where the tea has them, else its own nearest three (whole units, or what is left). */
 export function quickAmounts(item: InventoryItem): WeighOption[] {
   const all = weighOptions(item);
+  if (all.some(option => option.label)) return all.slice(0, QUICK);
   const usual = all.filter(option => option.grams >= 25 && option.grams <= 100);
   return (usual.length ? usual : all).slice(0, QUICK);
 }
@@ -38,7 +39,7 @@ export function TeaAmountTiles({ item, grams, onChange }: { item: InventoryItem;
       <div className="grid grid-cols-4 gap-2" role="group" aria-label={`Amount of ${item.name}`} data-testid="tea-amount-tiles">
         {quick.map(option => (
           <Button key={option.grams} variant="plain" type="button" aria-pressed={option.grams === chosen} className={look(option.grams === chosen)} onClick={() => onChange(option.grams)}>
-            <span>{option.grams}g</span><span className={price}>{shopPrice.total(option.totalUsd)}</span>
+            <span>{option.label ?? `${option.grams}g`}</span><span className={price}>{shopPrice.total(option.totalUsd)}</span>
           </Button>
         ))}
         {item.exactPackPriceUsd == null && (

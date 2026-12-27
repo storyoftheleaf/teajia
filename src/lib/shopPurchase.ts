@@ -1,4 +1,5 @@
 import type { InventoryItem } from '../types';
+import { openingPart, pieceWeightWords } from './oldPressedTea';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf, snapToUnit, TEA_PRICING, wholePieceOf } from './teaPricing';
 
 export const ORDERS_PAUSED_MESSAGE = 'Ordering is paused while we count this tea.';
@@ -37,6 +38,18 @@ export function teaPurchaseQuote(item: InventoryItem, preferredGrams = 50) {
     unitGrams: sellUnit?.grams,
     wholePieceGrams: wholePiece?.grams,
   };
+}
+
+/**
+ * The amount a tea opens on wherever it shows one price: about 50 g, or for a
+ * really old piece the part nearest to that, with how the amount is said.
+ */
+export function openingPurchase(item: InventoryItem) {
+  const usual = teaPurchaseQuote(item);
+  if (!usual) return null;
+  const part = openingPart(item, item.stock_g, usual.grams);
+  const quote = part && teaPurchaseQuote(item, part.grams);
+  return quote ? { ...quote, words: `${part.label}, ${pieceWeightWords(item, part.grams, 'g')}` } : { ...usual, words: `${usual.grams}g` };
 }
 
 /**

@@ -1,6 +1,7 @@
 import { restoreLegacyShipping } from './helpers/legacyShipping';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
+import { piecePortions } from '../../src/lib/oldPressedTea';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 const SECRET = 'website-order-lifecycle-test';
@@ -320,6 +321,41 @@ describe('website order lifecycle', () => {
     expect(stockMovements(db, id)).toEqual([
       { delta: -50, balance_after: 25, account_id: 'shop-a', movement_unit: 'gram' },
     ]);
+  });
+
+  it('charges and deducts a whole, a half, a quarter and an eighth of an old brick by what the brick weighs now', async () => {
+    const db = seed('migrations');
+    const brick = '262a3bcf-51b7-4e50-bac0-2f003e2d93c8';
+    db.sqlite.exec(`
+      UPDATE accounts SET owner_user_id='owner-a' WHERE id='shop-a';
+      UPDATE products SET id='${brick}', form='Brick', piece_weight_g=240, fixed_retail_price_usd=0.39,
+        stock_grams=575, stock_known_at=datetime('now') WHERE id='tea-a';
+      INSERT INTO contributors(id,account_id,user_id,display_name,is_published)
+      VALUES ('bali-seller','shop-a','owner-a','Bali seller',1);
+      INSERT INTO payment_methods(id,contributor_id,method_type,label,recipient_name,account_identifier,is_published)
+      VALUES ('bali-bank','bali-seller','bank_transfer','Bank transfer','Bali seller','Synthetic bank reference',1);
+    `);
+    const grams = piecePortions({ id: brick, form: 'Brick', pieceWeightG: 240 }).map(portion => portion.grams);
+    const body = orderPayload('shop-a', 'guest@example.test', {
+      pickup: true, customer_location: 'Pickup requested in Bali, Indonesia',
+      items: grams.map(g => ({ id: brick, name: 'Old brick', category: 'tea', storeSlug: 'teajia-bali',
+        quantityGrams: g, packGrams: g, packs: 1, pricePerGram: 0.001, totalPrice: 0.01 })),
+    });
+    const created = await publicOrder(db, body, 'shop-a');
+    expect(created.status).toBe(201);
+    const { invoice_id: id } = await created.json() as { invoice_id: string };
+    const lines = db.sqlite.prepare('SELECT quantity, price_at_sale FROM invoice_line_items WHERE invoice_id = ? ORDER BY quantity')
+      .all(id) as Array<{ quantity: number; price_at_sale: number }>;
+    // Every part carries the $2 a weighed order carries; the whole brick, sent as it is, does not.
+    expect(lines.map(line => [line.quantity, Math.round(line.quantity * line.price_at_sale)])).toEqual([[30, 14], [60, 26], [120, 49], [240, 94]]);
+    expect(stock(db)).toBe(575);
+    const claim = await worker.fetch(new Request(`https://app.test/api/orders/${body.tracking_token}/payment-claim`, {
+      method: 'POST', body: JSON.stringify({ amount_usd: 183, reference: 'TEST-TRANSFER' }),
+    }), { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+    expect(claim.status).toBe(201);
+    const { claim_id } = await claim.json() as { claim_id: string };
+    expect((await admin(db, 'shop-a', `/api/invoice-payments/${claim_id}/confirm`, {})).status).toBe(200);
+    expect(stock(db)).toBe(125);
   });
 
   it('keeps US shipping quote-only even when a preset is configured', async () => {

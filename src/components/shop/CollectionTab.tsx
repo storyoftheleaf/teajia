@@ -8,6 +8,7 @@ import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
 import { useShopPrice } from './shopPrice';
 import { quoteForDisplay } from '../../lib/teaPricing';
+import { openingPart, pieceWeightWords } from '../../lib/oldPressedTea';
 import { AddToSampleButton } from '../samples/AddToSampleButton';
 import { BODY, HEADING, NUMERAL } from '../shared/typeRoles';
 import { SendAsCollection } from './SendAsCollection';
@@ -63,8 +64,9 @@ const ItemCard: React.FC<{
   // already read. This card used to multiply price per gram by 50 directly,
   // which left out the handling fee, so a saved tea read one price here and
   // a higher one on the page it opens.
+  const part = isTea ? openingPart(item, item.stock_g) : undefined;
   const quote = isTea
-    ? quoteForDisplay(pricePerGram, 50, {
+    ? quoteForDisplay(pricePerGram, part?.grams ?? 50, {
         form: item.form,
         pieceWeightG: item.pieceWeightG,
         soldInWholeUnits: item.soldInWholeUnits,
@@ -148,7 +150,7 @@ const ItemCard: React.FC<{
               <span className={`${BODY} ${NUMERAL} text-tea-gold`}>
                 {isTea && quote ? shopPrice.total(quote.totalUsd) : shopPrice.total(priceUnit)}
               </span>
-              <span className={`${BODY} ml-1 text-tea-text-sec`}>{isTea && quote ? `/ ${quote.grams}g` : 'each'}</span>
+              <span className={`${BODY} ml-1 text-tea-text-sec`}>{isTea && quote ? `/ ${part ? `${part.label}, ${pieceWeightWords(item, part.grams, 'g')}` : `${quote.grams}g`}` : 'each'}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
               {isTea && (
@@ -179,7 +181,7 @@ const ItemCard: React.FC<{
                 disabled={isSoldOut}
                 className={`btn-primary ${isSoldOut ? 'cursor-not-allowed' : ''}`}
               >
-                {isSoldOut ? 'Sold Out' : isTea ? 'Add 50g' : 'Add to Cart'}
+                {isSoldOut ? 'Sold Out' : isTea ? `Add ${part?.label.toLowerCase() ?? '50g'}` : 'Add to Cart'}
               </button>
             </div>
           </div>

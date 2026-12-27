@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { teaPurchaseQuote } from './shopPurchase';
+import { openingPurchase, teaPurchaseQuote } from './shopPurchase';
+import { piecePortions } from './oldPressedTea';
 import type { InventoryItem } from '../types';
 
 const tea = (overrides: Partial<InventoryItem> = {}) => ({
@@ -34,5 +35,18 @@ describe('a purchasable catalogue pack', () => {
   });
   it('keeps the whole-piece price without charging handling', () => {
     expect(teaPurchaseQuote(tea({ form: 'Cake', pieceWeightG: 200 }), 200)?.totalUsd).toBe(42);
+  });
+
+  it('opens an old brick on its quarter and any other tea on 50 g, with the amount in words', () => {
+    const brick = { id: '262a3bcf-51b7-4e50-bac0-2f003e2d93c8', form: 'Brick', pieceWeightG: 240, stock_g: 575 };
+    expect(openingPurchase(tea(brick))).toMatchObject({ grams: 60, words: 'Quarter brick, about 60g' });
+    // A sealed one is never broken, and a tea off the list keeps its grams.
+    expect(openingPurchase(tea({ ...brick, soldInWholeUnits: true }))).toMatchObject({ grams: 240, words: '240g' });
+    expect(openingPurchase(tea({ ...brick, id: 'newer' }))).toMatchObject({ grams: 50, words: '50g' });
+  });
+
+  it('never promises an unbroken piece from a link that does not know the stock', () => {
+    const item = tea({ id: '262a3bcf-51b7-4e50-bac0-2f003e2d93c8', form: 'Brick', pieceWeightG: 240, stock_g: 1000, stockUnknown: true });
+    expect(piecePortions(item, item.stock_g).map(part => part.share)).toEqual(['Eighth', 'Quarter', 'Half']);
   });
 });

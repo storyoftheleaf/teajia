@@ -92,6 +92,7 @@ export function teaPage(p: PublicRow, about: string, entryHtml: string | null, i
   const url = `${SEARCH_SITE}${path}`;
   const stock = item.stock_g || 0;
   const { offers } = productOffers({
+    id: item.id,
     isWare,
     pricePerGram: parseFloat(item.price_per_gram ?? ''),
     unitPrice: isWare ? teawareUnitPrice(item) : null,

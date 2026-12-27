@@ -3,6 +3,7 @@ import type { InventoryItem } from '../../../types';
 import { Heart, Pencil, FlaskConical, Share } from 'lucide-react';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../../utils/formatNumber';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
+import { piecePortions, pieceWeightWords } from '../../../lib/oldPressedTea';
 import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
@@ -211,6 +212,8 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
      ladder, because for such a tea the units ARE the sizes. */
   const sellUnit = isTea ? sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) : undefined;
   const wholePiece = sellUnit ?? (isTea ? wholePieceOf(item.form, item.pieceWeightG) : undefined);
+  // An old piece is priced by its parts, so its bar says the part and what it weighs, never a rate.
+  const byPiece = isTea && piecePortions(item, sliderMax).length > 0;
   /* The rate beside the total is the rate you are ACTUALLY paying, not the
      shelf rate. With handling folded into the curve those two diverge: 50 g of
      a $0.15/g tea comes to $9.50, which is $0.19 a gram, and a button reading
@@ -449,7 +452,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           <div className="order-ledger__foot">
             <p className="order-ledger__total">
               <span className="order-ledger__sum">{isSoldOut ? closedLabel : formatPrice ? total : `$${total}`}</span>
-              {!isSoldOut && <span className="order-ledger__rate">{fixedPack ? `${grams} g pack` : completeRateLabel ? `${grams} g · ${completeRateLabel}` : `${grams} g`}</span>}
+              {!isSoldOut && <span className="order-ledger__rate">{fixedPack ? `${grams} g pack` : byPiece ? pieceWeightWords(item, grams) : completeRateLabel ? `${grams} g · ${completeRateLabel}` : `${grams} g`}</span>}
             </p>
             <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="order-ledger__icon tap-target">
               <Heart size={18} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.2} />
@@ -663,7 +666,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 <span className="alcove-order-total">
                   {formatPrice ? total : `$${total}`}
                 </span>
-                {fixedPack ? <span className="text-ui-12 text-tea-text-sec">{grams} g pack</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
+                {fixedPack ? <span className="text-ui-12 text-tea-text-sec">{grams} g pack</span> : byPiece ? <span className="text-ui-12 text-tea-text-sec">{pieceWeightWords(item, grams)}</span> : pricePerGram > 0 && completeRateLabel && (isTea || grams > 1) && (
                   <span className="alcove-order-rate">{completeRateLabel}</span>
                 )}
               </span>

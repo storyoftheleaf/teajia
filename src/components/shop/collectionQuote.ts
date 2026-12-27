@@ -1,6 +1,6 @@
 import type { InventoryItem } from '../../types';
 import type { ShopPrice } from './shopPrice';
-import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { openingPurchase } from '../../lib/shopPurchase';
 import { teawareUnitPrice } from '../../lib/teawareOrder';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 
@@ -12,8 +12,8 @@ export function collectionQuote(item: InventoryItem, price: ShopPrice): string {
     const unit = teawareUnitPrice(item);
     return unit == null ? 'Unavailable' : `${price.total(unit)} each`;
   }
-  const quote = teaPurchaseQuote(item);
+  const quote = openingPurchase(item);
   if (!quote) return 'Unavailable';
   const total = item.exactPackPriceUsd == null ? price.total(quote.totalUsd) : formatPersonalTeaMoney(quote.totalUsd, 'USD');
-  return `${quote.grams}g ${total}`;
+  return `${quote.words} ${total}`;
 }

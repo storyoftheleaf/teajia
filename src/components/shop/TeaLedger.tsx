@@ -11,6 +11,7 @@ import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
+import { piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
 import type { InventoryItem } from '../../types';
@@ -630,10 +631,12 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
   const styleWord = item.year ? null : teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type });
   const photo = item.image || null;
   const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
-  const quote = closed ? null : ware ? ware.quote : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
+  // An old piece with no whole one left shows the largest part the shop has.
+  const part = ware ? undefined : piecePortions(item, item.stock_g).at(-1);
+  const quote = closed ? null : ware ? ware.quote : teaPurchaseQuote(item, part?.grams ?? piece?.grams ?? priceWeight);
   const fixedPack = item.exactPackPriceUsd != null;
   const stock = Math.floor(item.stock_g ?? 0);
-  const amount = !quote ? '' : ware ? (stock <= 1 ? 'Last one' : 'a piece') : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
+  const amount = !quote ? '' : ware ? (stock <= 1 ? 'Last one' : 'a piece') : part ? `${part.label} · ${pieceWeightWords(item, part.grams, 'g')}` : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
   const han = !photo && item.chineseName ? hanColumns(item.chineseName) : null;
   return (

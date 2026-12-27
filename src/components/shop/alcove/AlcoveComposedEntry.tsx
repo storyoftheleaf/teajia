@@ -2,6 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners } from '../../../wisdom/reference/depths';
+import { OLD_PIECE_NOTE } from '../../../lib/oldPieceWords';
 import { LABEL_GAP, READING, SMALL_CAPS } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
@@ -81,6 +82,22 @@ const Paragraph: React.FC<{
   );
 };
 
+/** The shop's one note on old pieces, opened like every other note on the page. */
+const PIECE_NOTE = {
+  claimId: 'shop:old-pieces', sectionKey: 'old-pieces', label: OLD_PIECE_NOTE.title, text: OLD_PIECE_NOTE.text,
+  listingEligible: true, sourceIds: [],
+} as unknown as PublicClaim;
+
+/**
+ * How a really old pressed tea is sold, on its own page after the story: the
+ * line about its weight, with the shop's note closed under it (Adrian,
+ * 2026-12-27: "So people can understand why they aren't exactly the weight").
+ */
+const PieceWeight: React.FC<{ line: string }> = ({ line }) => {
+  const [open, setOpen] = useState<string>();
+  return <Paragraph paragraph={{ layer: 'lot', label: 'The weight', text: line }} className="text-tea-text" openers={[PIECE_NOTE]} openId={open} setOpen={setOpen} />;
+};
+
 /**
  * The tea's one written entry: a short paragraph for each step it stands on
  * (the tree, the strain, the place, the years, the scent), then what people
@@ -88,7 +105,12 @@ const Paragraph: React.FC<{
  * Under each paragraph, what the Wisdom Base says more of sits closed until
  * tapped, so the reader learns as they read and never leaves the tea.
  */
-export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: readonly PublicClaim[] }> = ({ entry, claims }) => {
+export const AlcoveComposedEntry: React.FC<{
+  entry: ComposedEntry;
+  claims: readonly PublicClaim[];
+  /** The line about an old piece's weight (`oldPieceLine`), on the teas that have one. */
+  pieceLine?: string | null;
+}> = ({ entry, claims, pieceLine }) => {
   const openers = useOpeners(entry, claims);
   // One open note per paragraph, by paragraph index.
   const [open, setOpenMap] = useState<Record<number, string | undefined>>({});
@@ -99,6 +121,7 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
       {entry.paragraphs.map((paragraph, index) => (
         <Paragraph key={index} paragraph={paragraph} className="text-tea-text" openers={openers[index]} openId={open[index]} setOpen={setOpen(index)} />
       ))}
+      {pieceLine && <PieceWeight line={pieceLine} />}
       {entry.notice && (
         <Paragraph
           paragraph={{ ...entry.notice, label: styleInGeneral(entry.notice.styleName) }}

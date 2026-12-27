@@ -4,6 +4,7 @@ import { mediaUrl } from '../../lib/mediaUrl';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { ShareCard } from '../shared/CardShare';
 import { plantPageHref } from '../../lib/plantFacts';
+import { pieceWeightWords } from '../../lib/oldPressedTea';
 import { stockClayReading } from '../../wisdom/teawareClay';
 import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
@@ -161,7 +162,7 @@ function pieceLabel(item: InventoryItem): string {
   if (typeof grams !== 'number' || !Number.isFinite(grams) || grams <= 0) return '';
   const form = normalizeTeaForm(item.form);
   const noun = form && form !== 'Loose' && form !== 'Rolled' ? form.toLowerCase() : 'piece';
-  return `${grams} g ${noun}`;
+  return `${pieceWeightWords(item, grams)} ${noun}`;
 }
 
 function known(value: string | undefined) {
@@ -369,7 +370,7 @@ export interface TeaFigure { value: string; label: string; to?: string; words?: 
 export const FIGURE_RUNGS = ['one plant', 'old trees', 'aroma', 'strain', 'grade', 'piece'] as const;
 export type FigureRung = typeof FIGURE_RUNGS[number];
 
-export function definingFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears' | 'cultivar' | 'name' | 'variant' | 'chineseName' | 'form' | 'pieceWeightG'>): TeaFigure | undefined {
+export function definingFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears' | 'cultivar' | 'name' | 'variant' | 'chineseName' | 'form' | 'pieceWeightG'> & Partial<Pick<InventoryItem, 'id'>>): TeaFigure | undefined {
   return plantFigure(item) ?? aromaFigure(item) ?? strainFigure(item) ?? gradeFigure(item) ?? pieceFigure(item);
 }
 
@@ -422,11 +423,11 @@ function gradeFigure(item: Pick<InventoryItem, 'name' | 'variant' | 'chineseName
   return { value: page.label, label: kind === 'Leaf grade' ? 'grade' : kind.toLowerCase(), to: `/wisdom/grade/${encodeURIComponent(page.id)}`, rung: 'grade' };
 }
 
-/** "357 g / cake": a pressed piece. Loose leaf is never the figure (Adrian, 2026-12-16: "No one cares that it's loose leaf"). */
-function pieceFigure(item: Pick<InventoryItem, 'form' | 'pieceWeightG'>): TeaFigure | undefined {
+/** "357 g / cake": a pressed piece ("about 240 g / brick" for a really old one). Loose leaf is never the figure (Adrian, 2026-12-16: "No one cares that it's loose leaf"). */
+function pieceFigure(item: Pick<InventoryItem, 'form' | 'pieceWeightG'> & Partial<Pick<InventoryItem, 'id'>>): TeaFigure | undefined {
   const form = normalizeTeaForm(item.form);
   if (!form || form === 'Loose' || form === 'Rolled') return undefined;
-  const grams = typeof item.pieceWeightG === 'number' && item.pieceWeightG > 0 ? `${item.pieceWeightG} g` : '';
+  const grams = typeof item.pieceWeightG === 'number' && item.pieceWeightG > 0 ? pieceWeightWords({ id: item.id ?? '' }, item.pieceWeightG) : '';
   return grams ? { value: grams, label: form.toLowerCase(), rung: 'piece' } : { value: form, label: 'pressed', rung: 'piece' };
 }
 

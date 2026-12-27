@@ -25,6 +25,7 @@ import { TeaLedger, type TeaLedgerGroup } from '../components/shop/TeaLedger';
 import { weighOptions, startingIndex, type WeighOption } from '../components/shop/TeaWeighControl';
 import { useShopPrice } from '../components/shop/shopPrice';
 import { TEA_PRICING, quoteGrams } from '../lib/teaPricing';
+import { pieceWeightWords } from '../lib/oldPressedTea';
 import { PageOutline } from '../components/shared/SectionSkeleton';
 import { HIT_AREA } from '../components/shared/typeRoles';
 import { hereUrl, useCardShare } from '../components/shared/CardShare';
@@ -479,13 +480,13 @@ const CardFooter: React.FC<{
                 aria-pressed={i === index}
                 className={`btn-chip tap-target${i === index ? ' is-active' : ''}`}
               >
-                {option.grams}g
+                {option.label ?? `${option.grams}g`}
               </button>
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <span className="font-body text-ui-14 text-tea-text">
-              {current.grams}g <span className="text-tea-gold">· {formatPrice(current.totalUsd)}</span>
+              {current.label ? `${current.label}, ${pieceWeightWords({ id: shelfItem.id }, current.grams, 'g')}` : `${current.grams}g`} <span className="text-tea-gold">· {formatPrice(current.totalUsd)}</span>
             </span>
             <div className="flex items-center gap-3">
               {inCart && onOpenCart && (
