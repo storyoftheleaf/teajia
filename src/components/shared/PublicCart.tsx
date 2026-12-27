@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
+import { sameTeaName } from '../../../shared/catalog/teaIdentity';
 import { currentOrderVia, forgetOrderVia } from '../../lib/orderVia';
 import type { CartItem as PublicCartItem } from '../../types';
 import type { Currency } from '../../admin/types';
@@ -512,7 +513,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           type: 'inquiry', ref: result.ref_number, invoiceNumber: result.invoice_number, trackingUrl,
           customerName: details.name.trim(), customerContact: contact, customerLocation: location,
           notes: details.notes.trim(), currency: orderCurrency,
-          items: savedItems.map(item => ({ name: item.name, variant: item.variant?.trim().toLowerCase() === item.name.trim().toLowerCase() ? undefined : item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
+          items: savedItems.map(item => ({ name: item.name, variant: item.variant && !sameTeaName(item.variant, item.name) ? item.variant : undefined, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
           subtotal: receiptTotal(savedSubtotal), total: receiptTotal(total),
           shipping: quoteBeforePayment && shipping ? receiptTotal(shipping.shipping_usd) : undefined,
         });
@@ -839,8 +840,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         : <Button fullWidth onClick={onClose}>Continue browsing</Button> : cart.length > 0 ? <>
         {baliMethod ? <div className="space-y-2">
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-            <span className="font-body text-ui-14 text-tea-text-sec">{baliMethod === 'gosend' ? 'Tea subtotal' : 'Total'} <span className="num text-ui-17 text-tea-text">{cartSubtotal}</span></span>
-            <span className="font-body text-ui-14 text-tea-text-sec">Due now <span className="num text-ui-17 text-tea-gold-lt">{formatRupiah(0)}</span></span>
+            <span className="font-body text-ui-14 text-tea-text-sec">{baliMethod === 'gosend' ? 'Subtotal' : 'Total'} <span className="num text-ui-15 sm:text-ui-17 text-tea-text">{cartSubtotal}</span></span>
+            <span className="font-body text-ui-14 text-tea-text-sec">Due now <span className="num text-ui-15 sm:text-ui-17 text-tea-gold-lt">{formatRupiah(0)}</span></span>
           </div>
           {isPersisting ? <span role="status" className="font-body text-ui-15 text-tea-text">Saving request…</span>
             : <Button ref={submitRef} type="submit" form="checkout-form" fullWidth disabled={unavailable}>

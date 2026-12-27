@@ -122,10 +122,11 @@ async function checkCartWidth(page: Page) {
   expect(Math.max(...overflow)).toBeLessThanOrEqual(1);
 }
 
-async function checkBaliSummary(page: Page, label: 'Tea subtotal' | 'Total') {
+async function checkBaliSummary(page: Page, label: 'Subtotal' | 'Total') {
   const cart = page.getByRole('dialog', { name: 'Your order' });
   const total = cart.getByText(`${label} Rp192.000`, { exact: true });
   const due = cart.getByText('Due now Rp0', { exact: true });
+  await page.evaluate(() => document.fonts.ready);
   await expect(total).toBeInViewport({ ratio: 1 });
   await expect(due).toBeInViewport({ ratio: 1 });
   expect((await total.boundingBox())?.y).toEqual((await due.boundingBox())?.y);
@@ -139,14 +140,14 @@ test.describe('Bali guest checkout', () => {
     await page.goto('/shop');
     await openCart(page);
     const cart = page.getByRole('dialog', { name: 'Your order' });
-    await checkBaliSummary(page, 'Tea subtotal');
+    await checkBaliSummary(page, 'Subtotal');
     await cart.getByLabel('Bali address or map pin').fill('Sample address, Ubud');
     await cart.getByLabel('Your name', { exact: true }).fill('Guest Customer');
     await cart.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
     const quote = cart.getByRole('button', { name: 'Request a quote' });
     await quote.click();
     await expect(cart.getByRole('alert')).toContainText('The price changed.');
-    await expect(cart.getByText('Tea subtotal Rp195.000', { exact: true })).toBeVisible();
+    await expect(cart.getByText('Subtotal Rp195.000', { exact: true })).toBeVisible();
     expect(requests.map(r => r.expected_subtotal_idr)).toEqual([192000]);
     await quote.click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Rp195.000');
@@ -163,7 +164,7 @@ test.describe('Bali guest checkout', () => {
     await expect(cart.getByRole('radio', { name: 'GoSend in Bali' })).toBeChecked();
     await expect(cart.getByRole('combobox', { name: 'Currency', exact: true })).toHaveCount(0);
     await expect(cart.getByLabel('ZIP code')).toHaveCount(0);
-    await checkBaliSummary(page, 'Tea subtotal');
+    await checkBaliSummary(page, 'Subtotal');
     await expect(cart).not.toContainText(/PayPal|USD|\$/);
     await expect(cart.locator('[data-phone-country] select')).toHaveValue('ID');
     await checkCartWidth(page);

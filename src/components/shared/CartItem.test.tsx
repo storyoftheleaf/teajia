@@ -34,6 +34,18 @@ describe('cart controls inside checkout', () => {
     expect(buttons.every(button => button.includes('type="button"'))).toBe(true);
   });
 
+  it('shows the tea name once but keeps distinguishing grades and sizes', () => {
+    const line = (name: string, variant: string) => renderToStaticMarkup(
+      <MemoryRouter>
+        <CartItemRow item={{ ...item, name, variant }} formatLocalPrice={() => 'Rp203.000'}
+          onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(line('Organic Liu Bao Grade 5', 'Organic Liu Bao, Grade 5')).not.toContain('Liu Bao, Grade');
+    expect(line('Organic Liu Bao Grade 5', 'Organic Liu Bao Grade 7')).toContain('Grade 7');
+    expect(line('125 g', '1,25 g')).toContain('1,25 g');
+  });
+
   it('keeps the pack count and local line amount together in the Bali cart', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter><CartItemRow item={item} formatLocalPrice={usd => formatRupiah(baliPriceIdr(usd, 16000))} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,

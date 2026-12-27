@@ -7,6 +7,7 @@ import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { sameTeaName } from '../../../shared/catalog/teaIdentity';
 import { tileFill } from './tileFill';
 
 export type CartRowFocus = 'selected' | 'other' | 'firstStep' | 'lastStep';
@@ -66,6 +67,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
      reading as the single pack it has always been. */
   const packGrams = item.packGrams ?? item.quantityGrams;
   const packs = item.packs ?? 1;
+  const weight = packs > 1 ? `${packs} × ${packGrams} g` : `${packGrams} g`;
   const [customGrams, setCustomGrams] = useState(String(packGrams));
   const packLimit = maximumCartPackGrams(isTea ? item.unitGrams : undefined);
   /* A tea with less than its smallest amount left keeps the plain limit: the
@@ -79,9 +81,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const productPath = buildPublicProductHref({ id: item.id }, item.storeSlug === DEFAULT_PUBLIC_STORE_SLUG ? null : item.storeSlug);
 
   // Suppress the variant when it only repeats the product name.
-  const showVariant =
-    !!item.variant &&
-    item.variant.trim().toLowerCase() !== item.name.trim().toLowerCase();
+  const showVariant = !!item.variant?.trim() && !sameTeaName(item.variant, item.name);
 
   /**
    * What this amount actually works out to a gram, not the catalogue rate.
@@ -162,8 +162,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           </div>
           {formatLocalPrice ? <p className="flex flex-wrap items-baseline gap-x-2 num text-ui-15 text-tea-text-sec">
             {showVariant && <span>{item.variant}</span>}
-            {isTea && <span>{packs > 1 ? `${packs} × ` : ''}{packGrams} g ·</span>}
-            <span>{displayPrice(item.totalPrice)}</span>
+            <span>{isTea && `${weight} · `}{displayPrice(item.totalPrice)}</span>
           </p> : <p className="font-body text-ui-13 text-tea-text-sec">
             {meta && <span>{meta}</span>}
             {meta && isTea && <span aria-hidden="true">{' · '}</span>}
