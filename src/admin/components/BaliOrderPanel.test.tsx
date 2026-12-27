@@ -195,7 +195,8 @@ describe('cash at pickup in Ubud', () => {
   it('defaults to cash and uses the same ledger key across tabs and both methods for one accepted pickup', () => {
     const order = sale(pickup, { payment: bank });
     const html = panel(order);
-    expect(html).toMatch(/aria-pressed="true"[^>]*><span>Cash at pickup/);
+    expect(html).toMatch(/aria-pressed="true"[^>]*aria-label="Cash at pickup"/);
+    expect(html).toContain('17:00 Bali time');
     expect(html).toMatch(/aria-pressed="false"[^>]*><span>Bank transfer/);
     expect(html).toContain('Record cash');
     expect(html).not.toMatch(/Reference|Record transfer/);

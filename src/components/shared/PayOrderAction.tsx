@@ -103,7 +103,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       </a>}
       {deadline && Number.isFinite(deadlineMs) && (
         <p className="text-ui-12 text-balance text-tea-text-sec">
-          {payUrl && !cashAtPickup ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{cashAtPickup ? baliHoldTime(deadline) : new Intl.DateTimeFormat(undefined, {
+          {payUrl && !cashAtPickup ? 'Pay by' : 'Reserved until'} <time className={cashAtPickup ? 'inline-block' : undefined} dateTime={deadline}>{cashAtPickup ? baliHoldTime(deadline) : new Intl.DateTimeFormat(undefined, {
             month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
           }).format(deadlineMs)}</time>.
         </p>

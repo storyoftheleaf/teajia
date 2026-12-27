@@ -6,10 +6,10 @@ import { BaliOrderTotals } from '../../components/shared/BaliOrderTotals';
 import { useCheckoutHoldExpired } from '../../components/shared/useCheckoutHoldExpired';
 import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { api, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
-import { BALI_PICKUP_CASH, formatRupiah, type BaliOrder } from '../../lib/baliOrder';
+import { BALI_PICKUP_CASH, baliHoldTime, formatRupiah, type BaliOrder } from '../../lib/baliOrder';
 import { baliReceipt } from '../../lib/baliReceipt';
 import { goSendArea } from '../../lib/goSendAreas';
-import { serverStampDate, stampMoment } from '../../lib/serverStamp';
+import { serverStampDate } from '../../lib/serverStamp';
 import { useAppStore } from '../../lib/store';
 import type { InvoiceWithItems } from '../types';
 import { baliCash, baliQuote, baliRefund, baliTransfer, baliReply, baliSettled, goSendTracking, matchesBaliClaim } from './baliSale';
@@ -267,12 +267,14 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
           icon={copiedUrl === tracking ? <Check aria-hidden /> : <Copy aria-hidden />} onClick={() => void copy(tracking)} />
       </div>}
       {elapsed && reported && <p>The stock hold ended. Check the reported payment before releasing the order.</p>}
-      {quoted && deadline && <p>Stock held until {stampMoment(deadline)}.</p>}
+      {quoted && deadline && <p>Stock held until <time className="inline-block" dateTime={deadline.toISOString()}>{baliHoldTime(deadline.toISOString())}</time>.</p>}
       {!reported && (unavailable || collect) && <div className="flex flex-wrap items-center justify-between gap-2">
         {canPayCash && canPay && <div role="group" aria-label="Payment method" className="flex flex-wrap gap-2">
           <Button type="button" variant="chip" className="tap-target" disabled={busy || reload} aria-pressed={cash}
-            onClick={() => { reset(); setBankSelected(false); }}>{BALI_PICKUP_CASH}</Button>
+            aria-label={BALI_PICKUP_CASH} icon={cash ? <Check aria-hidden /> : undefined}
+            onClick={() => { reset(); setBankSelected(false); }}>Cash</Button>
           <Button type="button" variant="chip" className="tap-target" disabled={busy || reload} aria-pressed={!cash}
+            icon={!cash ? <Check aria-hidden /> : undefined}
             onClick={() => { reset(); setBankSelected(true); }}>Bank transfer</Button>
         </div>}
         {unavailable || canPay || cash
