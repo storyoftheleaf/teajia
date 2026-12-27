@@ -33,6 +33,8 @@ export interface AttentionItem {
   method?: string | null;
   /** The number to write back to on WhatsApp, as stored. */
   whatsapp?: string | null;
+  /** The email to write back to, when they left one with a website order. */
+  email?: string | null;
   /** The teas asked for or on the order, by name. */
   teas?: string[];
   /** Unpriced only: a line has no price (else it is a converted request still a draft). */

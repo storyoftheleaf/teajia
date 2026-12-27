@@ -122,6 +122,17 @@ describe('website order requests', () => {
     expect(sent.html).toContain('+12015550123');
   });
 
+  it('hands the seller the email to write back to, and no email when the buyer left a number', async () => {
+    const db = seed();
+    expect((await create(db)).status).toBe(201);
+    expect((await create(db, payload({ tracking_token: `${TOKEN}b`, ref_number: 'TJ-WEBSITE-B', customer_name: 'Mei', customer_contact: '+12015550123' }))).status).toBe(201);
+    const waiting = (await (await admin(db, '/api/attention')).json() as any).items;
+    expect(waiting.find((item: any) => item.person === 'Guest')).toMatchObject({ kind: 'unpriced', email: 'guest@example.com', whatsapp: null });
+    expect(waiting.find((item: any) => item.person === 'Mei')).toMatchObject({ kind: 'unpriced', email: null, whatsapp: '+12015550123' });
+    const invoices = await (await admin(db, '/api/invoices')).json() as any[];
+    expect(invoices.map(row => [row.customer_name, row.buyer_email]).sort()).toEqual([['Guest', 'guest@example.com'], ['Mei', null]]);
+  });
+
   it('returns only the saved order store’s public WhatsApp contact on the private tracking page', async () => {
     const db = seed();
     seedIdentity(db, { userId: 'other-owner', accountId: 'other-shop', bundles: ['sell'] });
