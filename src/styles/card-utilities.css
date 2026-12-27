@@ -2656,7 +2656,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .alcove-source-link--face:hover .alcove-source-name { opacity: 1; }
 /* The supplier's face (VendorFace) beside the Source line, in a hairline ring
    a sliver off the photo that turns gold on hover. */
-.supplier-face {
+.alcove-source-face {
   display: inline-flex;
   flex-shrink: 0;
   padding: calc(var(--space-1) / 2);
@@ -2664,7 +2664,7 @@ input[type="number"]::-webkit-outer-spin-button {
   border: var(--border-hairline);
   transition: border-color var(--dur-micro) ease;
 }
-.alcove-source-link--face:hover .supplier-face { border-color: var(--tea-gold); }
+.alcove-source-link--face:hover .alcove-source-face { border-color: var(--tea-gold); }
 
 /* Magazine prose link, keeps semantic <a> but as plain text with hover shift. */
 .alcove-magazine-link {
