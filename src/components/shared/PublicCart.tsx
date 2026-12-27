@@ -17,7 +17,7 @@ import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from './WhatsAppUpdatesConsent';
 import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
-import { baliPriceIdr, formatRupiah, type BaliMethod } from '../../lib/baliOrder';
+import { BALI_PICKUP_REQUEST, baliPriceIdr, formatRupiah, type BaliMethod } from '../../lib/baliOrder';
 import { GO_SEND_AREAS, goSendArea } from '../../lib/goSendAreas';
 import { dialCountryForTable } from '../../lib/dialCodes';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
@@ -83,7 +83,7 @@ function receiptNextStep(order: SavedOrder): string {
   }
   if (order.checkExistingOrder) return 'Open your private order page to check the current status and balance.';
   if (order.baliMethod === 'gosend') return 'We’ll check the route in Gojek. Open your order to see the fare and confirm the total before you pay.';
-  if (order.baliMethod === 'pickup') return 'We’ll agree on a pickup time and place in Ubud with you before payment.';
+  if (order.baliMethod === 'pickup') return BALI_PICKUP_REQUEST;
   if (order.quoteBeforePayment) return 'We’ll check stock and confirm shipping. Once we accept your order, we’ll reserve it for 24 hours.';
   return 'We’ll confirm your tea first.';
 }
@@ -799,7 +799,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 : baliMethod === 'gosend' ? area?.estimateIdr === null
                   ? 'We’ll check delivery to your address and confirm the total before you pay.'
                   : 'We’ll confirm the GoSend fare and total before you pay.'
-                : baliMethod === 'pickup' ? 'Free pickup in Ubud. We’ll agree on a time and place before you pay.'
+                : baliMethod === 'pickup' ? 'Free pickup in Ubud. You can pay in cash when you collect.'
                 : quoteBeforePayment ? 'Once we confirm shipping and accept your order, we’ll hold your items for 24 hours. You’ll pay for everything together.'
                 : 'Pay for your tea first. Shipping is quoted and charged separately later.'}</p>
               </>}

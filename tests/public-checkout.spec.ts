@@ -667,6 +667,7 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('combobox', { name: 'Delivery area' })).toHaveCount(0);
     await expect(page.getByLabel('GoSend estimate')).toHaveCount(0);
     await expect(page.getByText(/Free pickup in Ubud/)).toBeVisible();
+    await expect(page.getByText(/pay in cash when you collect/)).toBeVisible();
     await checkBaliSummary(page, 'Total');
     await expect(page.locator('#checkout-form')).toContainText('Rp192.000');
     await checkCartWidth(page);
@@ -677,6 +678,7 @@ test.describe('guest public checkout', () => {
     await expect(receipt).toContainText('Rp195.000');
     await expect(receipt).toContainText('Nothing is due now.');
     await expect(receipt).toContainText('in Ubud');
+    await expect(receipt).toContainText('pay cash at pickup');
     await expect(receipt).not.toContainText(/reserved|Pay by|PayPal|USD|\$/);
     await expect(page.getByRole('link', { name: 'View order status' }))
       .toHaveAttribute('href', `/order/${requests[0].tracking_token}`);

@@ -1,5 +1,5 @@
 import type { InvoicePayment, OrderJourney } from './api';
-import { baliPriceIdr, formatRupiah, MAX_BALI_FARE_IDR, type BaliOrder } from './baliOrder';
+import { BALI_PICKUP_REQUEST, baliPriceIdr, formatRupiah, MAX_BALI_FARE_IDR, type BaliOrder } from './baliOrder';
 
 /** Display the same saved price in every currency setting, even after rates move. */
 export function baliLinePrice(usd: number, bali: BaliOrder): string {
@@ -42,9 +42,12 @@ export function baliReceipt({ bali, status, journey, payment }: BaliReceipt) {
     Number.isSafeInteger(bali.total_idr) && bali.total_idr === bali.subtotal_idr + bali.fare_idr
     ? bali.total_idr : null;
   const pending = (quote || state === 'expired') && payment && payment.claims_pending > 0;
-  const canPay = quote && !pending && total != null && bali.paid_idr === 0 && Number.isFinite(bali.rate) && bali.rate > 0 &&
-    (!payment?.bali || (payment.bali.state === 'quoted' && payment.bali.revision === bali.revision && payment.bali.total_idr === total)) &&
-    Boolean(payment?.has_methods && isRupiahLink(payment.pay_url, total));
+  const payable = quote && !pending && total != null && bali.paid_idr === 0 && Number.isFinite(bali.rate) && bali.rate > 0 &&
+    Number.isSafeInteger(bali.revision) && bali.revision >= 0 &&
+    (!payment?.bali || (payment.bali.state === 'quoted' && payment.bali.method === bali.method &&
+      payment.bali.revision === bali.revision && payment.bali.total_idr === total && payment.bali.paid_idr === 0));
+  const canPayCash = pickup && payable;
+  const canPay = payable && Boolean(payment?.has_methods && isRupiahLink(payment.pay_url, total));
   const shown: BaliOrder = { ...bali, state, total_idr: total };
   const stage = (stage: OrderJourney['stage'], label: string, detail: string | null = null): OrderJourney =>
     ({ stage, label, detail, at: journey?.stage === stage ? journey.at : null });
@@ -61,12 +64,13 @@ export function baliReceipt({ bali, status, journey, payment }: BaliReceipt) {
     if (state === 'quoted' && total == null) return stage('received', 'Please check with the shop', 'We couldn’t verify the quote. Contact us before paying.');
     if (quote && total != null) {
       return stage(bali.paid_idr > 0 ? 'part_paid' : 'awaiting_payment', pickup ? 'Pickup in Ubud' : 'Your delivery quote',
-        !canPay ? 'Contact the shop to arrange payment.' : pickup ? 'Confirm your total to pay in rupiah.' :
+        canPayCash ? (canPay ? 'Pay cash at pickup or transfer the total in advance.' : 'Pay in cash when you collect your order.') :
+          !canPay ? 'Contact the shop to arrange payment.' :
           'We’ve checked the route. Please confirm you’ll be there to receive your tea.');
     }
     return pickup
-      ? stage('received', 'Pickup requested', 'We’ll agree on a place and time in Ubud before payment.')
+      ? stage('received', 'Pickup requested', BALI_PICKUP_REQUEST)
       : stage('received', 'Waiting for the fare', 'The shop is checking whether a driver can reach your pin.');
   };
-  return { bali: shown, journey: describe(), canPay, deadline, deadlineMs, amount: formatRupiah(total ?? bali.subtotal_idr) };
+  return { bali: shown, journey: describe(), canPay, canPayCash, deadline, deadlineMs, amount: formatRupiah(total ?? bali.subtotal_idr) };
 }

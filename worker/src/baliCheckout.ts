@@ -1,4 +1,4 @@
-import { MAX_BALI_FARE_IDR, baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
+import { BALI_PICKUP_CASH, BALI_PICKUP_REQUEST, MAX_BALI_FARE_IDR, baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { currencyInText } from '../../src/lib/currency';
 import { goSendArea } from '../../src/lib/goSendAreas';
 import { idList, ID_LIST } from './idList';
@@ -82,7 +82,7 @@ export function baliAwaitingMessage(local: BaliOrder): string {
   if (local.state === 'cancelled') return 'This order was cancelled.';
   if (local.state === 'expired') return 'The hold ended. Contact the shop before paying.';
   if (local.state === 'unavailable') return 'GoSend is unavailable. Choose pickup in Ubud or ask us to check again.';
-  if (local.method === 'pickup') return 'We’ll confirm a pickup time in Ubud before you pay.';
+  if (local.method === 'pickup') return BALI_PICKUP_REQUEST;
   return 'We’ll check the fare from Ubud and confirm the total before you pay.';
 }
 
@@ -127,13 +127,18 @@ export async function changeBaliRequest(db: D1Database, input: {
   return result.meta.changes === 1;
 }
 
-/** A transfer settles the full accepted IDR amount. Keep the matching USD
+/** A transfer or in-person receipt settles the full accepted IDR amount. Keep the matching USD
  * book value for the existing accounting and inventory ledger, never convert
  * the buyer's payment at today's rate. */
 export function baliTransfer(
   local: BaliOrder, totalUsd: number, body: Record<string, unknown>, source: 'operator' | 'customer',
 ): Record<string, unknown> | { error: string } {
   const amount = source === 'operator' ? body.amount_idr : body.amount;
+  const label = body.method_label ?? body.method;
+  if (typeof label === 'string' && /\bcash\b/i.test(label) &&
+      (source !== 'operator' || local.method !== 'pickup' || label !== BALI_PICKUP_CASH)) {
+    return { error: 'Only the shop can record cash for a pickup.' };
+  }
   if (local.total_idr === null || !Number.isSafeInteger(amount) || amount !== local.total_idr ||
       (source === 'customer' && body.currency !== 'IDR') ||
       (body.currency != null && body.currency !== 'IDR') ||

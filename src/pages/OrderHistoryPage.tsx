@@ -84,7 +84,7 @@ export default function OrderHistoryPage() {
             const refundLabel = refundProgress(order, journey);
             const amountLabel = receipt ? (receipt.bali.total_idr == null ? 'Subtotal' : '') : order.quote_before_payment ? 'Estimate' : '';
             const amount = receipt?.amount ?? formatOrderAmount(order.total_amount_usd, order.currency, rates);
-            const offersPayment = receipt ? receipt.canPay : !order.quote_before_payment && offersOrderPayment(order.status, journey, order.payment);
+            const offersPayment = receipt ? receipt.canPay || receipt.canPayCash : !order.quote_before_payment && offersOrderPayment(order.status, journey, order.payment);
             return (
             <li key={order.id}>
               <button
@@ -107,6 +107,7 @@ export default function OrderHistoryPage() {
                     {order.line_items_count > 0 && (
                       <span> · {order.line_items_count} {order.line_items_count === 1 ? 'item' : 'items'}</span>
                     )}
+                    {receipt?.canPayCash && <span> · Cash at pickup</span>}
                   </p>
                 </div>
                 <div className="text-right flex items-center gap-2 shrink-0">
@@ -123,7 +124,8 @@ export default function OrderHistoryPage() {
                   an invitation to send money against it. */}
               {offersPayment && (
                 <>
-                  <PayOrderAction payment={order.payment} reference={order.invoice_number} className="mt-2 px-4"
+                  <PayOrderAction payment={receipt && !receipt.canPay ? null : order.payment} cashAtPickup={receipt?.canPayCash}
+                    reference={order.invoice_number} className="mt-2 px-4"
                     confirmTotal={Boolean(receipt)} reservationDeadline={receipt?.deadline} />
                   {/* Collapsed to a single line until it is used, so a list of
                       orders stays a list rather than a column of forms. */}

@@ -8,7 +8,7 @@ import type { WhatsAppOrderEnv } from './whatsappOrderNotifications';
 import { fallbackEmailFor, whatsappUnavailable } from './shippingEmailFallback';
 import { sendableFirst } from './shippingRetryOrder';
 import { US_CHECKOUT_HOLD_EXPIRED_SQL } from './usCheckoutShipping';
-import { formatRupiah } from '../../src/lib/baliOrder';
+import { baliHoldTime, formatRupiah } from '../../src/lib/baliOrder';
 import { loadBaliOrders } from './baliCheckout';
 import { sha256Hex } from './inquiryDomain';
 
@@ -111,11 +111,10 @@ export async function baliOrderUpdate(db: D1Database, env: ShippingNotificationE
   if (local.state === 'unavailable') return { to, link, subject: 'GoSend is unavailable for this trip',
     detail: 'There’s nothing to pay. Choose free pickup in Ubud or ask us to check GoSend again on your order page.' };
   if (local.state !== 'quoted' || local.fare_idr == null || local.total_idr == null || !local.deadline) return null;
-  const trip = local.method === 'pickup' ? 'Pickup in Ubud is free.' : 'GoSend from Ubud costs ' + formatRupiah(local.fare_idr) + '.';
-  const deadline = new Date(local.deadline).toLocaleString('en-GB', { timeZone: 'Asia/Makassar', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const trip = local.method === 'pickup' ? 'Pickup in Ubud is free. You can pay in cash when you collect.' : 'GoSend from Ubud costs ' + formatRupiah(local.fare_idr) + '.';
   return { to, link, subject: 'Your Teajia order is ready to confirm',
     detail: 'Subtotal ' + formatRupiah(local.subtotal_idr) + '. ' + trip + ' Total ' + formatRupiah(local.total_idr) +
-      '. We’ll hold your order until ' + deadline + ' Bali time. Check the total on your private order page before paying.' };
+      '. We’ll hold your order until ' + baliHoldTime(local.deadline) + '. Check the total on your private order page before paying.' };
 }
 
 async function setupCode(db:D1Database,env:ShippingNotificationEnv,row:Notice,target:Target,fetcher?:typeof fetch):Promise<string|null> {
