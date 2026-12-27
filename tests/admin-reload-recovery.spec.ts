@@ -16,11 +16,11 @@ test('authenticated admin does not reload repeatedly on stale-build recovery sig
 
   let adminNavigations = 0;
   page.on('framenavigated', frame => {
-    if (frame === page.mainFrame() && new URL(frame.url()).pathname === '/admin/compass') adminNavigations += 1;
+    if (frame === page.mainFrame() && new URL(frame.url()).pathname === '/admin/stock') adminNavigations += 1;
   });
 
-  await page.goto('/admin/compass', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
+  await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-inventory-header-row]').first()).toBeVisible({ timeout: 30_000 });
   const settledNavigations = adminNavigations;
   await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError')));
   await page.waitForTimeout(750);

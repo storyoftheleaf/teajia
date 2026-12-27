@@ -21,7 +21,7 @@ for (const [screen, width, height] of [['desktop', 1360, 900], ['phone', 390, 84
       if (request.method() !== 'GET' && (path === '/api/compass/sync' || path.includes('/ar-create/links'))) writes.push(path);
     });
     await page.route('**/api/curate/ar-create/status', route => route.fulfill({ json: { connected: true, paired: true, canSearch: true } }));
-    await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: `Add information for ${teaName}`, exact: true }).click();
     const details = page.getByRole('dialog', { name: 'Tea details', exact: true });
     await openPart(page, 'Description');

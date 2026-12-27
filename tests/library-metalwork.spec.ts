@@ -10,7 +10,7 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  ]});
  await page.addInitScript(() => localStorage.setItem('teajia.library.price-display.v1', JSON.stringify({currency:'source',basis:'gram'})));
  await page.setViewportSize({width:390,height:844});
- await page.goto('/admin/compass?tab=library');
+ await page.goto('/admin/curate-parts?tab=library');
  const card=page.getByTestId('library-entry-metal-dark').filter({visible:true});
  await expect(card).toBeVisible();
  await page.waitForTimeout(700);
@@ -61,7 +61,7 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await expect(page.getByRole('button',{name:/close/i}).last()).toBeVisible();
  await page.keyboard.press('Escape');
  await page.setViewportSize({width:1440,height:950});
- await page.goto('/admin/compass?tab=library');
+ await page.goto('/admin/curate-parts?tab=library');
  await expect(page.getByTestId('library-entry-metal-dark').filter({visible:true})).toBeVisible();
  await page.waitForTimeout(700);
  await page.screenshot({path:'/tmp/library-metalwork-desktop.png'});

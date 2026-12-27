@@ -111,6 +111,5 @@ export function WaySpending({ tracking, failed, onRetry, onSupplier, say }: {
     </> : null}
     {noRate.length ? <p className="mt-4 text-ui-13 text-tea-text-sec">Not counted, no exchange rate: {noRate.map(([code, count]) => `${count} in ${code}`).join(', ')}</p> : null}
     {asked.length ? <>{head('No amount yet')}<ul>{asked.map(order => <MissingOrder key={order.id} order={order} twice={asked.filter(other => other.supplier === order.supplier).length > 1} onDone={() => setAsked(asked.filter(known => known.id !== order.id))} say={say} />)}</ul></> : null}
-    <Link to="/admin/compass?tab=buying" className="tap-target mt-8 inline-flex min-h-tap items-center text-ui-13 text-tea-text-sec hover:text-tea-text">Quick notes and sales</Link>
   </div>;
 }

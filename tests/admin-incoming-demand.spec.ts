@@ -39,7 +39,7 @@ test('unrelated admin screen never fetches incoming shares, including after the 
 // Shares wait in the Library's Waiting with everything else, one row each.
 test('incoming shares remain fresh in Waiting, and Take it and Not now each take one off', async ({ page }) => {
   const reads = await prepare(page);
-  await page.goto('/admin/compass?tab=library&show=waiting');
+  await page.goto('/admin/curate-parts?tab=library&show=waiting');
   const rows = page.getByTestId('library-waiting-share-row').filter({ visible: true });
   await expect(rows).toHaveCount(2, { timeout: 15_000 });
   await expect(rows.first()).toContainText('From Supplier A');

@@ -8,10 +8,8 @@ describe('legacy admin redirects keep the incoming query', () => {
     const tags = source.match(/<Navigate\b[^>]*?\/>/g) ?? [];
     expect(tags.length).toBeGreaterThan(10);
     for (const tag of tags) {
-      // An old Curate address is translated once, on arrival (`curatePaths.test.ts`).
-      if (tag === '<Navigate to={arrival} replace />') continue;
-      // An old Sent, Collections or samples address is translated word by word, not appended to (`sentPaths.test.ts`).
-      expect(tag, tag).toMatch(/(?:carryQuery\([^)]*|salesPathFrom(?:Sent|Collections)\(|sampleBatchesFrom\()location\.search\)/);
+      // An old Curate, Sent, Collections or samples address is translated word by word, not appended to (`curatePaths.test.ts`, `sentPaths.test.ts`).
+      expect(tag, tag).toMatch(/(?:carryQuery\([^)]*|salesPathFrom(?:Sent|Collections)\(|sampleBatchesFrom\(|stockPathFromCurate(?:V2)?\()location\.search\)/);
     }
   });
   it('seeds the Stock search from ?search=', () => {

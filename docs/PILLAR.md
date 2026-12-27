@@ -38,7 +38,7 @@ Teajia is a lineage, not a franchise. Each space keeps its own character, and th
 
 ## From a supplier to the shelf
 
-Curate’s supplier-grouped Library holds the original name, quote, unit, currency and source evidence. Adrian can give the tea a working name, taste a sample or connect an AR Create transcript. Private notes, recordings and source photographs stay with the record. An operator selects the description and image that may appear in Shop.
+A sourced tea’s record in Stock, grouped by supplier, holds the original name, quote, unit, currency and source evidence. Adrian can give the tea a working name, taste a sample or connect an AR Create transcript. Private notes, recordings and source photographs stay with the record. An operator selects the description and image that may appear in Shop.
 
 Ordering creates an expected purchase. A parcel can reach a logistics company, travel onward and arrive in parts. Only a physical count adds the received quantity to the studio shelf. If 100 g of a 250 g order arrives, Stock gains 100 g and Purchases still expects 150 g. The operator and an authorized assistant act on the same purchase. [Tea system map](agents/TEA-SYSTEM-MAP.md) · [Purchases and arrivals](PURCHASE_LOGISTICS.md)
 

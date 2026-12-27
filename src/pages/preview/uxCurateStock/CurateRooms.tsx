@@ -1,8 +1,8 @@
 // Curate with all three rooms, Source / Library / Orders: the shop's own
-// TeaCompass, the very screen /admin/compass draws, on the preview's made-up
+// TeaCompass, the very screen /admin/compass drew, on the preview's made-up
 // shop. "Today" is it without the redesign. "New" is the same screen with the
 // redesign's answers switched on (src/components/curate/curateRedesign.tsx),
-// as /admin/compass draws it; every change sits in the real parts behind that
+// as /admin/compass drew it; every change sits in the real parts behind that
 // switch, so nothing here is a copy.
 import { TeaCompass, type CompassMode } from '../../../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../../../components/curate/curateRedesign';
@@ -21,7 +21,7 @@ export function CurateRooms({ version }: { version: 'today' | 'new' }) {
     <div className="flex min-h-0 flex-1 flex-col font-sans" data-testid="curate-rooms" data-curate-version={version}>
       <TeaCompass
         initialMode={modeFrom(tab)}
-        // Each room is a step: Back moves between them, as /admin/compass does.
+        // Each room is a step: Back moves between them, as /admin/compass did.
         onModeChange={mode => setTab(mode === 'sourcing' ? null : mode)}
         onBack={back}
       />

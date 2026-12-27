@@ -537,9 +537,9 @@ export async function expectNoUnhandledCompassApi(page: Page) {
   expect(unhandledByPage.get(page) ?? [], 'Compass test made unhandled API requests').toEqual([]);
 }
 
-/** Opens Curate on Source. `form: 'classic'` opens the earlier Source form
+/** Opens Curate's parts (`src/admin/dev/CurateParts.tsx`, development only) on Source. `form: 'classic'` opens the earlier Source form
  *  (`?form=classic`); without it the default 'flow' form opens. */
 export async function openCompass(page: Page, form?: 'classic') {
-  await page.goto(form ? `/admin/compass?form=${form}` : '/admin/compass', { waitUntil: 'domcontentloaded' });
+  await page.goto(form ? `/admin/curate-parts?form=${form}` : '/admin/curate-parts', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
 }

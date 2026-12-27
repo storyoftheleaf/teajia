@@ -1278,7 +1278,7 @@ test.describe('analyzed inventory import review', () => {
     await expect(completion.getByRole('link', { name: /Open its record/ }).first()).toHaveAttribute('href', /\/admin\/stock\?view=samples&panel=curate%3A/);
     const completionActions = completion.getByRole('button');
     await expect(completionActions).toHaveText(['Close summary', 'Start another import']);
-    await expect(page).toHaveURL(/\/admin\/compass/);
+    await expect(page).toHaveURL(/\/admin\/curate-parts/);
     await completion.getByRole('button', { name: 'Close summary' }).click();
     await page.getByRole('tab', { name: 'Source', exact: true }).click();
     await page.getByRole('tab', { name: 'Import', exact: true }).first().click();
@@ -1681,7 +1681,7 @@ test.describe('Imports to finish wait in the Library', () => {
     };
     await page.route('**/api/curate/imports?state=incomplete', route => route.fulfill({ json: { imports: [savedImport] } }));
     await page.route('**/api/curate/imports/batch-w', route => route.fulfill({ json: savedImport }));
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const row = page.getByTestId('library-waiting-import-row').filter({ visible: true });
     await expect(row).toContainText('Wang price list', { timeout: 15_000 });
     await expect(row).toContainText('One tea to confirm');

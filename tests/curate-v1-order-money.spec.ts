@@ -1,5 +1,5 @@
 /**
- * Curate v1 (/admin/compass): what a purchase order SENDS. The same money rules
+ * Curate v1 (/admin/curate-parts): what a purchase order SENDS. The same money rules
  * Curate v2 is held to in curate-v2-requests.spec.ts: total_usd is dollars or
  * absent, never the order's own money; one order is one money; "Record as sent"
  * names the order the shop recorded.
@@ -51,7 +51,7 @@ async function buyThroughCaptureCard(page: Page, teas: Array<Record<string, unkn
 }
 
 async function openLedger(page: Page) {
-  await page.goto('/admin/compass?tab=buying', { waitUntil: 'domcontentloaded' });
+  await page.goto('/admin/curate-parts?tab=buying', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('tablist', { name: 'Screen' }).getByRole('tab', { name: 'Orders', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
 }
 

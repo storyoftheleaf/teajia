@@ -29,7 +29,7 @@ Each step says: his hands, where it happens, what an agent does, what he cannot 
 ### 2. The sample
 
 - **His hands.** "Ask for one" or "It is here" on the tea's Sample panel (`src/components/curate/SampleChoice.tsx`). A sample is never asked its weight.
-- **Where.** The tea's page in Curate's Library (`/admin/compass?tab=library&entry=<id>`), and Stock's Samples only filter.
+- **Where.** The tea's record in Stock's Samples (`/admin/stock?view=samples&panel=curate:<id>`).
 - **An agent.** `curate_update_tea` with `sample_state`, and `sample_grams` only when he has weighed it.
 - **He cannot see.** That a sample is not a tea the shop carries. Nothing on the sample says "not for sale until you say so". It is true in the data (a sample holding is kept apart from saleable stock and a promoted tea starts as a private draft), but the screen does not say it.
 - **Doubled.** The sample shows in two rooms, Curate's card and Stock's Samples only list, each with its own tasting button.

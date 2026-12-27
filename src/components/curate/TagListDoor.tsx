@@ -7,7 +7,7 @@ import { TAG_LIST_HREF } from './teaTagList';
 const TeaTagList = lazy(() => import('./TeaTagList'));
 
 /** The rooms that hold a `TagListDoor`, so the list opens over them. */
-const ROOMS = ['/admin/stock', '/admin/compass'];
+const ROOMS = ['/admin/stock', '/admin/curate-parts'];
 
 /** Tags to print, over the room that asked for it (`?tags=1`, a step). */
 export function TagListDoor() {

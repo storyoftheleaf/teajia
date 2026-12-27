@@ -5,7 +5,7 @@ import '../../styles/curate-directions.css';
 /**
  * The Curate redesign (todo/ux-upgrade/curate-redesign.md), as one switch per
  * question it put to Adrian. Off (no provider) is Curate as it was before.
- * /admin/compass turns Adrian's answers on (NEW_CURATE): the look he picked
+ * Stock turns Adrian's answers on (NEW_CURATE): the look he picked
  * (flat rows like the shop, the tinted card with its line of figures) and
  * Waiting as the Library, guided, where each tea is its Library card with one
  * guide line naming its next step and a chosen tea goes by way of its

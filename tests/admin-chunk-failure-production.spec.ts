@@ -36,13 +36,13 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
     if (path === '/api/auth/me') authMeRequests += 1;
   });
   page.on('framenavigated', frame => {
-    if (frame === page.mainFrame() && new URL(frame.url()).pathname === '/admin/compass') {
+    if (frame === page.mainFrame() && new URL(frame.url()).pathname === '/admin/stock') {
       adminNavigations += 1;
       boot = adminNavigations;
     }
   });
 
-  await page.goto('/admin/compass', { waitUntil: 'domcontentloaded' });
+  await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(100);
   const settledNavigations = adminNavigations;
 
@@ -104,7 +104,7 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   expect(adminNavigations).toBe(settledNavigations);
   await retry.focus();
   await retry.press('Enter');
-  await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
+  await expect(page.locator('[data-inventory-header-row]').first()).toBeVisible({ timeout: 30_000 });
   expect(moduleRequests.slice(1)).toEqual(['fetch']);
   await page.waitForTimeout(2_000);
   expect(adminNavigations).toBeLessThanOrEqual(settledNavigations + 1);

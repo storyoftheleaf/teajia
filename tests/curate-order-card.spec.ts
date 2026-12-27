@@ -43,7 +43,7 @@ for (const size of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { 
         lines: [{ id: 'shipment-line-demo', purchase_id: 'po-demo', receipt_line_id: lines[0].id, quantity: 750, received_quantity: 0 }],
       }],
     } }));
-    await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
     const reference = page.getByTestId(`library-entry-${teas[0].id}`).filter({ visible: true }).first();
     await expect(reference).toBeVisible({ timeout: 30_000 });
     const bands = (card: HTMLElement) => [...card.querySelectorAll<HTMLElement>('.library-card-title-row,.library-card-subrow,.library-workbar')].map(row => ({ height: row.offsetHeight, background: getComputedStyle(row).backgroundImage }));
