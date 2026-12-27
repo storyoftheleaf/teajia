@@ -1,5 +1,9 @@
 import { expect, test, type Page, type Route } from './fixtures';
 import { openYourTable } from './helpers/navigation';
+import { baliPriceIdr } from '../src/lib/baliOrder';
+
+// Keep postal checkout deterministic even when the machine running the tests is in Bali.
+test.use({ timezoneId: 'America/Los_Angeles', locale: 'en-US' });
 
 const CART_ITEM = {
   id: 'checkout-tea', name: 'Moonlight White', variant: '', category: 'tea',
@@ -22,17 +26,18 @@ type SubmittedRequest = {
   tracking_token: string; ref_number: string; source: string; customer_location: string;
   customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; update_email?: string;
   total_estimate_usd: number; currency: string; pickup?: boolean; us_shipping_postcode?: string;
+  bali_method?: 'gosend' | 'pickup'; delivery_address?: string; store_slug?: string;
 };
 async function json(route: Route, body: unknown, status = 200) {
   await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 }
 
-async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; pickupDeadline?: string; usShipping?: number; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
+async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; usShipping?: number; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
   const requests: SubmittedRequest[] = [];
   await page.addInitScript(({ item, allowPopup, light, emptyCart }) => {
     // Seed once per test context; a reload must exercise the app's saved state.
     if (!localStorage.getItem('checkout-fixture-seeded')) {
-      localStorage.setItem('teajia-storage', JSON.stringify({ version: 5, state: { publicCart: emptyCart ? [] : [item], currency: 'IDR', shopStoreSlug: 'teajia-bali' } }));
+      localStorage.setItem('teajia-storage', JSON.stringify({ version: 5, state: { publicCart: emptyCart ? [] : [item], currency: 'USD', shopStoreSlug: 'teajia-bali' } }));
       localStorage.setItem('checkout-fixture-seeded', 'true');
     }
     if (light) localStorage.setItem('teajia_theme', 'light');
@@ -48,17 +53,25 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
       const body = route.request().postDataJSON() as SubmittedRequest;
       requests.push(body);
       if (options.failFirst && requests.length === 1) return json(route, { error: 'Could not save your request. Please retry.' }, 503);
+      // This catalogue has a 100 g pack or two 25 g packs. The accepted exchange
+      // rate differs from /api/rates so the confirmation must use the saved quote.
+      const quantity = body.bali_method ? JSON.parse(body.items_json)[0].quantityGrams : 50;
+      const savedPrice = options.canonicalPrice ?? (body.bali_method ? quantity === 100 ? 17 : 12 : undefined);
+      const rate = 16210;
       return json(route, {
         success: true, id: 'request-1', invoice_id: 'invoice-1', invoice_number: 'TJB-0001',
         tracking_token: body.tracking_token, ref_number: body.ref_number, source: body.source, email_sent: false,
         shipping_quote_requested: body.us_shipping_postcode && options.usShipping == null ? true : undefined,
         checkout_payment_deadline: options.teaOnlyReady ? '2099-01-01T08:00:00Z' : undefined,
-        pickup_payment_deadline: body.pickup ? options.pickupDeadline : undefined,
+        bali: body.bali_method && savedPrice != null ? {
+          method: body.bali_method, state: 'requested', rate, subtotal_idr: baliPriceIdr(savedPrice, rate),
+          fare_idr: null, total_idr: null, paid_idr: 0, deadline: null, revision: 0,
+        } : undefined,
         shipping_checkout: options.usShipping != null && body.us_shipping_postcode
           ? { packed_grams: null, shipping_usd: options.usShipping, payment_deadline: '2099-01-01T08:00:00Z' } : undefined,
-        ...(options.canonicalPrice === undefined ? {} : {
-          total_estimate_usd: options.canonicalPrice,
-          invoice_items: [{ id: 'saved-line', product_id: CART_ITEM.id, name: CART_ITEM.name, quantity: 50, quantity_unit: 'g', unit_price_usd: options.canonicalPrice / 50, line_total_usd: options.canonicalPrice }],
+        ...(savedPrice === undefined ? {} : {
+          total_estimate_usd: savedPrice,
+          invoice_items: [{ id: 'saved-line', product_id: CART_ITEM.id, name: CART_ITEM.name, quantity, quantity_unit: 'g', unit_price_usd: savedPrice / quantity, line_total_usd: savedPrice }],
         }),
       });
     }
@@ -91,6 +104,104 @@ async function beginOrder(page: Page, chooseEmail = true) {
 async function savedCart(page: Page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
 }
+
+function expectNoUsOrPriceFields(request: SubmittedRequest) {
+  for (const field of ['us_shipping_postcode', 'delivery_city', 'delivery_state', 'delivery_country',
+    'bali', 'rate', 'total_idr', 'fare_idr', 'subtotal_idr']) {
+    expect(request).not.toHaveProperty(field);
+  }
+}
+
+async function checkCartWidth(page: Page) {
+  await page.evaluate(() => document.fonts.ready);
+  const panel = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: 'Close cart' }) });
+  const overflow = await panel.evaluate(el => [document.documentElement, el, ...el.querySelectorAll('form, section, .tea-card-scroll, .btn-primary, [data-cart-line] button')]
+    .map(node => node.scrollWidth - node.clientWidth));
+  expect(Math.max(...overflow)).toBeLessThanOrEqual(1);
+}
+
+async function checkBaliSummary(page: Page, label: 'Tea subtotal' | 'Total') {
+  const cart = page.getByRole('dialog', { name: 'Your order' });
+  const total = cart.getByText(`${label} Rp192.000`, { exact: true });
+  const due = cart.getByText('Due now Rp0', { exact: true });
+  await expect(total).toBeInViewport({ ratio: 1 });
+  await expect(due).toBeInViewport({ ratio: 1 });
+  expect((await total.boundingBox())?.y).toEqual((await due.boundingBox())?.y);
+}
+
+test.describe('Bali guest checkout', () => {
+  test.use({ timezoneId: 'Asia/Makassar' });
+
+  test('requests GoSend with a private map pin and retries after reload without automatic updates', async ({ page, isMobile }, testInfo) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+    const requests = await prepare(page, { failFirst: true });
+    await page.goto('/shop');
+    await openCart(page);
+    const cart = page.getByRole('dialog', { name: 'Your order' });
+    await expect(cart.getByRole('radio', { name: 'GoSend in Bali' })).toBeChecked();
+    await expect(cart.getByRole('combobox', { name: 'Currency', exact: true })).toHaveCount(0);
+    await expect(cart.getByLabel('ZIP code')).toHaveCount(0);
+    await checkBaliSummary(page, 'Tea subtotal');
+    await expect(cart).not.toContainText(/PayPal|USD|\$/);
+    await expect(cart.locator('[data-phone-country] select')).toHaveValue('ID');
+    await checkCartWidth(page);
+    await page.screenshot({ path: testInfo.outputPath('bali-gosend.png'), animations: 'disabled' });
+
+    await cart.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+    await cart.getByLabel('Your WhatsApp number', { exact: true }).fill('08111234567');
+    const consent = cart.getByRole('checkbox', { name: /Send me order and payment updates/ });
+    await consent.uncheck();
+    const quote = cart.getByRole('button', { name: 'Request a quote' });
+    await quote.click();
+    const dropoff = cart.getByLabel('Bali address or map pin');
+    await expect(dropoff).toBeFocused();
+    expect(requests).toHaveLength(0);
+    const pin = 'https://maps.example.test/ubud/private-pin-for-order?place=EntranceToTheGardenGate';
+    await dropoff.fill(pin);
+    await checkCartWidth(page);
+    await quote.click();
+    await expect(cart.getByRole('alert')).toContainText('Could not save');
+    await expect(dropoff).toHaveValue(pin);
+    expect(requests[0]).toMatchObject({
+      store_slug: 'teajia-bali', source: 'website', currency: 'IDR', bali_method: 'gosend',
+      customer_location: 'Bali, Indonesia', delivery_address: pin, total_estimate_usd: 12,
+      customer_contact: '+628111234567', whatsapp_confirmation_consent: false,
+    });
+    expectNoUsOrPriceFields(requests[0]);
+    expect(requests[0]).not.toHaveProperty('pickup');
+    expect(requests[0]).not.toHaveProperty('update_email');
+    const storage = () => page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
+    expect(await storage()).not.toContain('private-pin-for-order');
+    await page.reload();
+    await openCart(page);
+    await expect(dropoff).toHaveValue('');
+    await expect(consent).not.toBeChecked();
+    await dropoff.fill(pin);
+    await quote.click();
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toContainText('Nothing is due now.');
+    await expect(receipt).toContainText('check the route in Gojek');
+    await expect(receipt).toContainText('Rp195.000');
+    await expect(receipt).not.toContainText(/Rp192\.000|reserved|Pay by|PayPal|USD|\$|private-pin-for-order/);
+    expect(requests).toHaveLength(2);
+    expect(requests[1]).toEqual(requests[0]);
+    const path = `/order/${requests[0].tracking_token}`;
+    await expect(receipt.getByRole('link', { name: /View order status/ })).toHaveAttribute('href', path);
+    const handoff = page.getByRole('link', { name: 'Discuss this order on WhatsApp' });
+    const message = new URL((await handoff.getAttribute('href'))!).searchParams.get('text');
+    expect(message).toContain(path);
+    expect(message).toContain(requests[0].ref_number);
+    expect(message).not.toMatch(/private-pin-for-order|08111234567|Guest Customer/);
+    expect(await storage()).not.toContain('private-pin-for-order');
+    expect(await page.evaluate(() => (window as any).__checkoutPopupCalls)).toBe(0);
+    expect(await savedCart(page)).toEqual([]);
+    await checkCartWidth(page);
+    await page.screenshot({ path: testInfo.outputPath('bali-gosend-receipt.png'), animations: 'disabled' });
+    await page.getByRole('button', { name: 'Close cart' }).click();
+    await openCart(page);
+    await expect(page.getByRole('link', { name: new RegExp(requests[0].ref_number) })).toHaveAttribute('href', path);
+  });
+});
 
 test('a paid guest can open the selling shop’s tea and return to the same private invoice', async ({ page }) => {
   await prepare(page, { emptyCart: true });
@@ -148,7 +259,7 @@ test.describe('guest public checkout', () => {
       const wait = new Promise<void>(resolve => { release = resolve; });
       await page.route('**/api/inquiries', async route => { await wait; await route.fallback(); });
       const sent = page.waitForRequest(r => r.method() === 'POST' && new URL(r.url()).pathname === '/api/inquiries');
-      const submit = page.getByRole('button', { name: 'Place order request' });
+      const submit = page.getByRole('button', { name: 'Request pickup' });
       try {
         await submit.press('Enter');
         await sent;
@@ -193,7 +304,7 @@ test.describe('guest public checkout', () => {
       const order = new Promise<void>(resolve => { releaseOrder = resolve; });
       await page.route('**/api/products/public*', async route => { await catalogue; await route.fallback(); });
       await page.route('**/api/inquiries', async route => { await order; await route.fallback(); });
-      const submit = page.getByRole('button', { name: 'Place order request' });
+      const submit = page.getByRole('button', { name: 'Request pickup' });
       try {
         // Open a saved basket before today's prices are available.
         await page.goto('/shop', { waitUntil: 'domcontentloaded' });
@@ -201,7 +312,7 @@ test.describe('guest public checkout', () => {
         await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
         await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
         await page.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
-        await page.getByRole('combobox', { name: 'Currency' }).selectOption('USD');
+        await expect(page.getByRole('combobox', { name: 'Currency', exact: true })).toHaveCount(0);
         const sent = page.waitForRequest('**/api/inquiries');
         await submit.press('Enter');
         await sent;
@@ -228,7 +339,7 @@ test.describe('guest public checkout', () => {
         await expect(page.getByText('The price changed since you added this.')).toBeVisible();
         await submit.click();
       }
-      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('$22');
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Rp357.000');
       expect(await savedCart(page)).toEqual([]);
       expect(requests).toHaveLength(failFirst ? 2 : 1);
       expect(new Set(requests.map(request => request.tracking_token)).size).toBe(1);
@@ -356,7 +467,7 @@ test.describe('guest public checkout', () => {
     const requests = await prepare(page, { whatsapp: false });
     await beginOrder(page, false);
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
-    await page.getByRole('button', { name: 'Place order request' }).press('Enter');
+    await page.getByRole('button', { name: 'Request pickup' }).press('Enter');
     const receipt = page.getByRole('region', { name: 'Order request confirmation' });
     await expect(receipt).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Request received' })).toBeFocused();
@@ -406,6 +517,9 @@ test.describe('guest public checkout', () => {
     expect(item.totalPrice).toBe(17);
     await openCart(page);
     await expect(page.locator('.cart-toast')).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: 'GoSend in Bali' })).toBeChecked();
+    await expect(page.locator('#checkout-form')).toContainText('Rp272.000');
+    await page.getByRole('radio', { name: 'US shipping quoted before payment' }).check();
     await expect(page.getByRole('combobox', { name: 'Currency', exact: true })).toHaveValue('IDR');
     await expect(page.locator('#checkout-form')).toContainText('Rp272k');
     await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeInViewport({ ratio: 1 });
@@ -487,28 +601,46 @@ test.describe('guest public checkout', () => {
     await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath('checkout-light-form.png'), fullPage: true });
-    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    await page.getByRole('button', { name: 'Request pickup', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0].customer_location).toBe('Pickup requested in Bali, Indonesia');
     expect(requests[0]).toMatchObject({
       source: 'website', customer_contact: 'guest@example.com', whatsapp_confirmation_consent: false,
+      currency: 'IDR', bali_method: 'pickup', pickup: true,
     });
     expect(requests[0]).not.toHaveProperty('update_email');
   });
 
-  test('offers bank transfer immediately for confirmed pickup', async ({ page }) => {
-    const requests = await prepare(page, { whatsapp: false, pickupDeadline: '2026-11-18T08:00:00Z' });
-    await beginOrder(page, false);
+  test('switches from US shipping and GoSend to free Ubud pickup without sharing either address', async ({ page, isMobile }, testInfo) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+    const requests = await prepare(page);
+    await beginOrder(page);
+    await fillUsAddress(page);
+    await page.getByRole('radio', { name: 'GoSend in Bali' }).check();
+    await page.getByLabel('Bali address or map pin').fill('Bali test drop-off, Ubud');
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
-    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
-    await expect(page.getByText('Your order is reserved.')).toBeVisible();
-    await expect(page.getByText('Total · free pickup')).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Order request confirmation' })).not.toContainText('charged separately');
-    await expect(page.getByText(/Pay by .*Bali time/)).toBeVisible();
-    await expect(page.getByRole('link', { name: 'View order and pay' }))
+    await expect(page.getByLabel('Bali address or map pin')).toHaveCount(0);
+    await expect(page.getByText(/Free pickup in Ubud/)).toBeVisible();
+    await checkBaliSummary(page, 'Total');
+    await expect(page.locator('#checkout-form')).toContainText('Rp192.000');
+    await checkCartWidth(page);
+    await page.screenshot({ path: testInfo.outputPath('bali-pickup.png'), animations: 'disabled' });
+    await page.getByRole('button', { name: 'Request pickup' }).click();
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toContainText('Total · free pickup');
+    await expect(receipt).toContainText('Rp195.000');
+    await expect(receipt).toContainText('Nothing is due now.');
+    await expect(receipt).toContainText('in Ubud');
+    await expect(receipt).not.toContainText(/reserved|Pay by|PayPal|USD|\$/);
+    await expect(page.getByRole('link', { name: 'View order status' }))
       .toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
-    expect(requests[0]).toMatchObject({ pickup: true, customer_location: 'Pickup requested in Bali, Indonesia' });
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toMatchObject({ pickup: true, customer_location: 'Pickup requested in Bali, Indonesia', bali_method: 'pickup', currency: 'IDR', source: 'website' });
+    expectNoUsOrPriceFields(requests[0]);
     expect(requests[0]).not.toHaveProperty('delivery_address');
+    expect(JSON.stringify(requests[0])).not.toMatch(/Bali test drop-off|12 Test Lane|90012/);
+    await checkCartWidth(page);
+    await page.screenshot({ path: testInfo.outputPath('bali-pickup-receipt.png'), animations: 'disabled' });
   });
 
   test('preserves payment when a retry finds an older accepted tea-only reservation',async({page})=>{
@@ -789,7 +921,7 @@ test.describe('guest public checkout', () => {
     await page.goto('/shop');
     await openCart(page);
     const choices = page.locator('label:has(input[name=delivery]), label:has(input[name=reply-channel])');
-    await expect(choices).toHaveCount(5);
+    await expect(choices).toHaveCount(6);
     await page.evaluate(() => document.fonts.ready);
     const clipped = await choices.evaluateAll(labels => labels.flatMap(label => {
       const box = label.getBoundingClientRect();
@@ -835,7 +967,7 @@ test.describe('guest public checkout', () => {
     expect(focus).toEqual(['checkout-address', 'checkout-state']);
   });
 
-  test('shows US as the only shipping destination and refuses an incomplete postal address', async ({ page }) => {
+  test('defaults to US shipping for a US guest and refuses an incomplete postal address', async ({ page }) => {
     const requests = await prepare(page);
     await beginOrder(page);
     await expect(page.getByRole('radio', { name: 'US shipping quoted before payment', exact: true })).toBeChecked();
@@ -846,7 +978,7 @@ test.describe('guest public checkout', () => {
     expect((await state.boundingBox())?.y).toEqual((await zip.boundingBox())?.y);
     await expect(page.getByRole('textbox', { name: 'Order note' })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
-    await expect(page.locator('input[name=delivery]')).toHaveCount(3);
+    await expect(page.locator('input[name=delivery]')).toHaveCount(4);
     await expect(page.getByRole('radio', { name: 'Pickup by arrangement in Bali' })).not.toBeChecked();
     await expect(page.getByRole('radio', { name: 'Somewhere else ask us first' })).not.toBeChecked();
     await expect(page.locator('input[name=reply-channel]')).toHaveCount(2);

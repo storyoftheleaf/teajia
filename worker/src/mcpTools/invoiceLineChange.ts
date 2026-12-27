@@ -20,8 +20,9 @@
  * changed in Manage, whose editor rewrites the hold; this tool says so.
  */
 import { agentName, str } from './curateIntake';
+import { invoiceForEdit } from './invoiceForEdit';
 import { describeLineChange } from '../invoiceEdit';
-import { findInvoice, linesOf } from './invoiceLines';
+import { linesOf } from './invoiceLines';
 import type { ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -103,8 +104,9 @@ function stockFollows(line: Row, taken: number): boolean {
 }
 
 const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
-  const invoice = await findInvoice(env, auth.accountId, args);
-  if (!invoice) return { error: 'invoice_not_found', note: 'Give invoice_id or invoice_number.' };
+  const found = await invoiceForEdit(env, auth.accountId, args);
+  if ('error' in found) return found;
+  const { invoice } = found;
   const refused = await refusal(env, auth.accountId, invoice);
   if (refused) return refused;
 
@@ -156,7 +158,7 @@ const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
     `UPDATE invoice_line_items SET quantity = ?, price_at_sale = ?
       WHERE id = ? AND invoice_id = ? AND quantity = ? AND price_at_sale = ?
         AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
-          AND COALESCE(payment_status, '') != 'paid' AND fulfillment_claim_token IS NULL)`,
+          AND bali_method IS NULL AND COALESCE(payment_status, '') != 'paid' AND fulfillment_claim_token IS NULL)`,
   ).bind(to.quantity, to.price, line.id, invoice.id, from.quantity, from.price, invoice.id, auth.accountId, invoice.status).run();
 
   const old = { quantity: before.quantity, price: before.price_at_sale };

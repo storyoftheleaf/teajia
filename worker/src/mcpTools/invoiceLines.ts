@@ -14,6 +14,7 @@
  */
 import { ID_LIST, idList } from '../idList';
 import { agentName, str } from './curateIntake';
+import { invoiceForEdit } from './invoiceForEdit';
 import type { ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -39,16 +40,6 @@ export function splitAmounts(quantity: number, raw: unknown): number[] | null {
   return amounts.reduce((sum, a) => sum + a, 0) === quantity ? amounts : null;
 }
 
-export async function findInvoice(env: Parameters<ToolHandler>[0], accountId: string, args: any): Promise<Row | null> {
-  const id = str(args?.invoice_id, 100);
-  const number = str(args?.invoice_number, 100);
-  if (!id && !number) return null;
-  return env.DB.prepare(
-    `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token FROM invoices
-      WHERE account_id = ? AND ${id ? 'id = ?' : 'invoice_number = ?'} AND deleted_at IS NULL`,
-  ).bind(accountId, id ?? number).first<Row>();
-}
-
 export async function linesOf(env: Parameters<ToolHandler>[0], accountId: string, invoiceId: string): Promise<Row[]> {
   const rows = await env.DB.prepare(
     `SELECT li.rowid AS position, li.*, COALESCE(p.given_name, p.product_name, li.custom_name) AS name
@@ -60,8 +51,9 @@ export async function linesOf(env: Parameters<ToolHandler>[0], accountId: string
 }
 
 const splitInvoiceLine: ToolHandler = async (env, auth, args) => {
-  const invoice = await findInvoice(env, auth.accountId, args);
-  if (!invoice) return { error: 'invoice_not_found', note: 'Give invoice_id or invoice_number.' };
+  const found = await invoiceForEdit(env, auth.accountId, args);
+  if ('error' in found) return found;
+  const { invoice } = found;
   if (!['Draft', 'Pending'].includes(String(invoice.status)) || Number(invoice.inventory_deducted) || invoice.payment_status === 'paid') {
     return { error: 'invoice_not_editable', note: 'Only an unpaid Draft or Pending invoice whose stock has not been taken.' };
   }
@@ -105,7 +97,7 @@ const splitInvoiceLine: ToolHandler = async (env, auth, args) => {
   // split packs sit where the line was. All of it only while the invoice is
   // still unpaid, unfulfilled and not being edited elsewhere.
   const guard = `EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
-    AND inventory_deducted = 0 AND fulfillment_claim_token IS ?)`;
+    AND bali_method IS NULL AND inventory_deducted = 0 AND fulfillment_claim_token IS ?)`;
   const guardValues = [invoice.id, auth.accountId, invoice.status, invoice.fulfillment_claim_token ?? null];
   const columns = COPY_COLUMNS.join(', ');
   const statements: D1PreparedStatement[] = [];

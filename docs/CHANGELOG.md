@@ -1,3 +1,7 @@
+## 2026-12-27 · GoSend from Ubud and pickup in rupiah
+
+Buyers can request a GoSend fare for tea or arrange free pickup in Ubud. Sales confirms the full rupiah total before payment and holds stock for 24 hours. A transfer report waits for staff to check the bank. The private receipt distinguishes dispatch from collection. See the [real-order trial](LAUNCH_VALIDATION.md#bali-order-trial).
+
 ## 2026-12-27: A buyer who chose email can be written back to from the order
 
 Every order carries a WhatsApp number or an email, but only a number had a link: an order left with an email showed the address inside its note and nothing to press. Your Table's opened order and the order's sheet in Sales now carry Message (WhatsApp) or Email (`WriteToBuyer`), whichever they left. The link opens the message; the seller sends it. Check: `worker/tests/website-order-request.test.ts`.

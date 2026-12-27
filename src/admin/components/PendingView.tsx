@@ -12,7 +12,8 @@ import { TeaCreditSection } from './TeaCreditSection';
 import { Book, Figure, GroupHead, IndexFrame, IndexRow, JumpLine, Settled, SheetUnder, SubHead } from './IndexRow';
 import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection } from './Sheet';
 import { CAPS, Dot, NOTE, Waits } from './sendType';
-import { isQuoteDraft, orderTotal, quoteAcceptance } from './orderRows';
+import { isQuoteDraft, orderTotal, orderWords, quoteAcceptance, type OrderFacts } from './orderRows';
+import { baliReceipt } from '../../lib/baliReceipt';
 
 /**
  * Sales > Waiting, in the hand of the Sales list: one framed index of what
@@ -278,7 +279,8 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
         <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
       ) : orders.length === 0 ? (
         <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending orders.</li>
-      ) : orders.map((order) => {
+      ) : orders.map((order: OrderFacts) => {
+        const local = order.bali && baliReceipt({ ...order, bali: order.bali });
         const quoteDraft = isQuoteDraft(order);
         const savedQuote = quoteAcceptance(order);
         const total = savedQuote?.total ?? orderTotal(order);
@@ -293,11 +295,12 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
             after={order.invoice_number}
             afterIsFigure
             wrapReference
-            note={age >= 7 ? `${age}d` : undefined}
-            figure={total > 0 ? <Figure>{quoteDraft && !savedQuote ? 'Subtotal ' : ''}${total.toFixed(2)}</Figure> : undefined}
+            note={local ? orderWords(order, null).join(' · ') : age >= 7 ? `${age}d` : undefined}
+            figure={local ? <Figure>{local.amount}</Figure> : total > 0 ? <Figure>{quoteDraft && !savedQuote ? 'Subtotal ' : ''}${total.toFixed(2)}</Figure> : undefined}
             // Requests awaiting review and accepted pending orders share this queue.
-            state={<Waits>{quoteDraft ? (savedQuote ? 'Review shipping' : 'Quote shipping') : order.status === 'Draft' ? 'Pending request' : 'Pending'}</Waits>}
-            onToggle={() => navigate(quoteDraft ? `/admin/activity?tab=orders&invoice=${encodeURIComponent(order.id)}` : `/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
+            state={<Waits>{local ? (local.bali.total_idr == null ? 'Subtotal' : order.payment_status === 'paid' ? 'Paid' : 'Not paid yet')
+              : quoteDraft ? (savedQuote ? 'Review shipping' : 'Quote shipping') : order.status === 'Draft' ? 'Pending request' : 'Pending'}</Waits>}
+            onToggle={() => navigate(quoteDraft || local ? `/admin/activity?tab=orders&invoice=${encodeURIComponent(order.id)}` : `/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
           />
         );
       })}

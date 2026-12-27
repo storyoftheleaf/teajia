@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TAG_LIST_HREF } from './teaTagList';
 
-const TeaTagList = lazy(() => import('./TeaTagList'));
+const TeaTagList = lazy(() => import('./TeaTagList.tsx'));
 
 /** The rooms that hold a `TagListDoor`, so the list opens over them. */
 const ROOMS = ['/admin/stock', '/admin/curate-parts'];

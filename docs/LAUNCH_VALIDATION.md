@@ -16,6 +16,19 @@ kg:
 **Created:** 2026-07-13  
 **Launch status:** Incomplete
 
+## Bali order trial
+
+**Awaiting a real transfer and handoff.** The isolated shop checks cover a quoted trip, the switch to free pickup, a simulated transfer, one stock deduction and a private receipt. No live payment, driver or delivery is implied.
+
+1. In [Payment methods](https://www.teajia.com/account/settings#your-page) publish the bank transfer method that accepts rupiah, with IDR in its label. Check that its receiving instructions are correct.
+2. Have a willing buyer order one small in-stock tea for a nearby Bali address or pin. They should owe nothing on submission. Keep the private order link between the buyer and shop.
+3. Open [Sales → Orders](https://www.teajia.com/admin/activity?tab=orders). Check the route from the Ubud pickup point in Gojek. Enter the full fare in whole rupiah. Check the total and select **Confirm fare & accept**. For an unavailable trip choose **GoSend unavailable** so the buyer can retry or switch to pickup.
+4. Check that the buyer received the private quote. Use **Copy reply** for a personal follow-up as needed. The buyer checks the total, transfers it once and taps **I’ve paid**. Match the deposit and reference in the bank, enter the amount received and confirm it in Sales. Verify one deduction from stock.
+5. Confirm the recipient’s contact and availability. Check the fare again before booking in Gojek. Keep the accepted buyer total fixed. Enter the tracking reference at handoff and confirm the buyer received the tea. If the paid trip cannot proceed, contact the buyer before cancelling. Record a full refund only after returning the funds through the bank.
+6. Check a pickup separately. Agree a meeting time, accept with Rp0 delivery, confirm payment and mark picked up only when the tea changes hands.
+
+Record the date, order reference, matching amount, inventory change and delivery outcome here. Leave private links, bank details, address and telephone out of this record.
+
 ## Flagship journeys
 
 Record dated results here as people complete the journeys in [Direction](CONSOLIDATED_DIRECTION.md). Keep evidence references private where appropriate.

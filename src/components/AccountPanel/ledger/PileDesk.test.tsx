@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AttentionItem } from '../../../lib/attentionTypes';
+import type { BaliOrder } from '../../../lib/baliOrder';
+import { invoicesWaiting } from '../invoicesWaiting';
 
 const state = vi.hoisted(() => ({ wide: true }));
 vi.mock('../../../hooks/useIsWide', () => ({ useIsWide: () => state.wide }));
@@ -26,6 +28,32 @@ const draw = (path: string, chosen: Pile['id'] | null, whole = false, piles: Pil
 beforeEach(() => { state.wide = true; });
 
 describe('one pile at a time', () => {
+  it('keeps transfers, drafts and handoffs in Sales, including bulk mode and old waiting links', () => {
+    const bali: BaliOrder = {
+      method: 'gosend', state: 'quoted', revision: 5, rate: 16_000, subtotal_idr: 203_000,
+      fare_idr: 40_000, total_idr: 243_000, paid_idr: 0, deadline: '2099-01-01T09:00:00Z',
+    };
+    const local: AttentionItem = { ...claim('p', 'Ubud', 15.15), invoice_id: 'local', bali };
+    const later = invoicesWaiting([{ id: 'wait', status: 'Pending', customer_name: 'Example', bali,
+      payment: { recipient_slug: null, recipient_name: null, pay_url: null, has_methods: false,
+        outstanding_usd: 15.15, total_usd: 15.15, paid_usd: 0, claims_pending: 0 } }]);
+    const rows = ['a', 'b', 'c', 'd'].map(key => ({ key, order: { ...local, id: key } }));
+    const html = draw('/account?pile=money&later=1', 'money', false, [{ id: 'money', rows, later }]);
+    expect(html).toContain('Rp972.000');
+    expect(html).toContain('Rp243.000');
+    expect(html).toContain('GoSend · check transfer');
+    expect(html).toContain('/admin/activity?tab=orders&amp;invoice=local');
+    expect(html).toContain('/admin/activity?tab=orders&amp;invoice=wait');
+    expect(html).not.toMatch(/\$|Received|Mark paid|Choose several/);
+    state.wide = false;
+    for (const kind of ['unpriced', 'unsent'] as const) {
+      const pile = kind === 'unsent' ? 'parcels' : 'replies';
+      const mobile = draw('/account', null, true, [{ id: pile, rows: [{ key: 'local', order: { ...local, kind } }] }]);
+      expect(mobile).toContain('Open in Sales');
+      expect(mobile).not.toMatch(/\$|Accept|Mark sent/);
+    }
+  });
+
   it('shows every pile with its count, and only the chosen one worked through', () => {
     const html = draw('/account?pile=money', 'money');
     expect(html).toContain('ledger-pile-money');

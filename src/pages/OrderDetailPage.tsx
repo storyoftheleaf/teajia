@@ -5,6 +5,7 @@ import { boughtTeaHref, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { firstTableOpen } from '../lib/firstTable';
+import { formatRupiah } from '../lib/baliOrder';
 import { refundProgress } from '../lib/orderTrackingDomain';
 import { api, ApiError, getTokenClaims, hasToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
@@ -12,6 +13,8 @@ import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useRates } from '../admin/hooks/useAdminData';
 import { formatOrderAmount } from '../lib/orderMoney';
+import { baliLinePrice } from '../lib/baliReceipt';
+import { BaliOrderReceipt } from '../components/shared/BaliOrderReceipt';
 import { invoiceSums } from '../components/profile/payInvoiceSums';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
@@ -109,15 +112,20 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
   if (!isCurrentBuyer()) return null;
 
   const isMissing = order === null;
+  const bali = order?.bali ?? order?.payment?.bali;
   const journey = normalizeJourney(order?.journey);
   const refundLabel = refundProgress(order, journey);
   const askChannel = (message: string) => resolveContactChannels({
     whatsappNumber: order?.contact.whatsapp, email: order?.contact.email, subject: `Question about order ${order?.invoice_number ?? ''}`, message,
   });
   const quoteBeforePayment = order?.quote_before_payment === true;
-  const confirmedUsShipping = order?.shop_slug === 'teajia-bali' && order.shipping_quote_status === 'confirmed' && !quoteBeforePayment;
+  const confirmedUsShipping = !bali && order?.shop_slug === 'teajia-bali' && order.shipping_quote_status === 'confirmed' && !quoteBeforePayment;
   const credit = confirmedUsShipping ? invoiceSums(order?.payment).credit_usd : undefined;
-  const offersPayment = !quoteBeforePayment && offersOrderPayment(order?.status, journey, order?.payment);
+  const offersPayment = !bali && !quoteBeforePayment && offersOrderPayment(order?.status, journey, order?.payment);
+  const arrivedButton = journey?.stage === 'sent' ? (
+    <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
+  ) : undefined;
+  const arrivalError = journey?.stage === 'sent' && arrived.isError && <p role="status" className="text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>;
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
@@ -151,7 +159,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
         </div>
       )}
 
-      {order && (
+      {order && !(bali && query.isError) && (
         <div className="space-y-8">
           <header>
             <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold mb-2`}>Order reference</p>
@@ -202,7 +210,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
                     trailing={
                       /* What was bought is a fact, not a choice: plain words, no box (Adrian, 2026-12-16). */
                       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right lining-nums">
-                        <span className="whitespace-nowrap text-ui-15 font-semibold text-tea-text">{formatOrderAmount(item.line_total_usd, order.currency, rates)}</span>
+                        <span className="whitespace-nowrap text-ui-15 font-semibold text-tea-text">{bali ? baliLinePrice(item.line_total_usd, bali) : formatOrderAmount(item.line_total_usd, order.currency, rates)}</span>
                         <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">{amount}</span>
                         {chest ?? (again ? <Link to={again} state={{ backToBuyerOrder: true }} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : privateTea ? <span className={WEIGH_UNDER_WORD}>View tea</span> : null)}
                       </div>
@@ -222,6 +230,12 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
             </div>
           </section>
 
+          {bali ? (
+            <BaliOrderReceipt order={{ bali, status: order.status, journey, payment: order.payment }}>
+              {arrivedButton}
+              {arrivalError}
+            </BaliOrderReceipt>
+          ) : (
           <section aria-label="Order totals" className="space-y-2 text-ui-14">
             <div className="flex justify-between gap-4 text-tea-text-sec"><span>{quoteBeforePayment ? 'Estimated subtotal' : 'Subtotal'}</span><span>{formatOrderAmount(order.subtotal_amount_usd, order.currency, rates)}</span></div>
             {!quoteBeforePayment && <>
@@ -234,11 +248,12 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
               </>}
             </>}
           </section>
+          )}
 
           {/* Where it is going and the carrier's number, as the order status page says them. */}
-          {(order.shipping_destination || order.tracking_number) && (
+          {((!bali && order.shipping_destination) || order.tracking_number) && (
             <section aria-label="Delivery" className="space-y-1" data-testid="order-delivery">
-              {order.shipping_destination && <p className="text-ui-13 text-tea-text-sec break-words">Delivery: {order.shipping_destination}</p>}
+              {!bali && order.shipping_destination && <p className="text-ui-13 text-tea-text-sec break-words">Delivery: {order.shipping_destination}</p>}
               {order.tracking_number && <p className="text-ui-13 text-tea-text-sec break-words">Tracking: {order.tracking_number}</p>}
             </section>
           )}
@@ -248,12 +263,10 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
               absence the customer cannot act on. The payment controls sit inside
               the stage rather than beside it, so an order waiting for payment
               carries the way to pay directly under the line that says so. */}
-          {refundLabel && <p role="status" className="text-ui-14 text-tea-text">{refundLabel}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}
+          {refundLabel && <p role="status" className="text-ui-14 text-tea-text">{refundLabel}{bali ? bali.paid_idr > 0 && ` · ${formatRupiah(bali.paid_idr)}` : order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}
           {/* The buyer's one word on a sent order, beside the state it answers. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
-          <OrderJourneyStatus journey={journey} aside={journey?.stage === 'sent' ? (
-            <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
-          ) : undefined}>
-            {journey?.stage === 'sent' && arrived.isError && <p role="status" className="text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
+          {!bali && <OrderJourneyStatus journey={journey} aside={arrivedButton}>
+            {arrivalError}
             {offersPayment && (
               <div className="space-y-4">
                 <PayOrderAction payment={order.payment} reference={order.invoice_number}
@@ -269,13 +282,21 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
                 />
               </div>
             )}
-          </OrderJourneyStatus>
+          </OrderJourneyStatus>}
 
           {(order.contact.whatsapp || order.contact.email) && (() => {
-            const ask = askChannel(`Hello, I have a question about order ${order.invoice_number}.`);
+            const ask = askChannel(bali?.state === 'unavailable'
+              ? `Hello, can we arrange pickup in Ubud or try GoSend again later for order ${order.invoice_number}?`
+              : `Hello, I have a question about order ${order.invoice_number}.`);
             const action = ask.whatsapp ? { href: ask.whatsapp.href, label: 'Ask about this order on WhatsApp', external: true }
               : ask.email ? { href: ask.email.href, label: 'Ask about this order by email', external: false } : null;
             if (!action) return null;
+            if (bali) return (
+              <a data-testid="order-contact-action" href={action.href} className="btn-quiet"
+                {...(action.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                {bali.state === 'unavailable' ? 'Ask about pickup or another trip' : action.label}
+              </a>
+            );
             return (
               <section className="border-t border-tea-border pt-6">
                 <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>Questions about this order?</h2>

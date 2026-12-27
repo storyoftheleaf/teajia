@@ -42,7 +42,7 @@ export type InvoiceDiscountState = {
 
 export async function readInvoiceDiscount(env: Db, accountId: string, invoiceId: string): Promise<InvoiceDiscountState | null> {
   const invoice = await env.DB.prepare(
-    `SELECT status, payment_status, inventory_deducted, fulfillment_claim_token FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL`
+    `SELECT status, payment_status, inventory_deducted, fulfillment_claim_token, bali_method FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL`
   ).bind(invoiceId, accountId).first<Record<string, any>>();
   if (!invoice) return null;
   const [lines, paid] = await Promise.all([
@@ -62,7 +62,7 @@ export async function readInvoiceDiscount(env: Db, accountId: string, invoiceId:
   }
   const percent = discount ? discountLinePercent(discount) : null;
   return {
-    editable: ['Draft', 'Pending'].includes(String(invoice.status)) && !Number(invoice.inventory_deducted)
+    editable: invoice.bali_method == null && ['Draft', 'Pending'].includes(String(invoice.status)) && !Number(invoice.inventory_deducted)
       && invoice.payment_status !== 'paid' && !invoice.fulfillment_claim_token && !(Number(paid?.paid) > 0),
     subtotal_usd: Math.round(subtotal * 100) / 100,
     percent,
@@ -88,7 +88,7 @@ export async function writeInvoiceDiscount(
   if (!state.editable || state.status !== expectedStatus) return { ok: false, error: 'invoice_not_editable' };
   const amount = percent > 0 ? discountAmount(state.subtotal_usd, percent) : 0;
   const guard = `EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
-    AND inventory_deducted = 0 AND fulfillment_claim_token IS NULL AND COALESCE(payment_status, '') != 'paid')`;
+    AND bali_method IS NULL AND inventory_deducted = 0 AND fulfillment_claim_token IS NULL AND COALESCE(payment_status, '') != 'paid')`;
   const guardValues = [invoiceId, accountId, expectedStatus];
   const statements = [
     env.DB.prepare(

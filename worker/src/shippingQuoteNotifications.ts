@@ -8,6 +8,8 @@ import type { WhatsAppOrderEnv } from './whatsappOrderNotifications';
 import { fallbackEmailFor, whatsappUnavailable } from './shippingEmailFallback';
 import { sendableFirst } from './shippingRetryOrder';
 import { US_CHECKOUT_HOLD_EXPIRED_SQL } from './usCheckoutShipping';
+import { formatRupiah } from '../../src/lib/baliOrder';
+import { loadBaliOrders } from './baliCheckout';
 import { sha256Hex } from './inquiryDomain';
 
 export interface ShippingNotificationEnv extends SealEnv, WhatsAppOrderEnv, ShippingWhatsAppApprovalEnv {
@@ -52,14 +54,14 @@ export function buildShippingQuoteNotificationInsert(db:D1Database,input:{accoun
  return db.prepare(`INSERT OR IGNORE INTO shipping_payment_notifications(id,account_id,invoice_id,quote_revision,quote_usd)
  SELECT ?,account_id,id,shipping_quote_revision,shipping_cost_usd FROM invoices
  WHERE account_id=? AND id=? AND shipping_quote_revision=? AND shipping_quote_status='confirmed'
- AND shipping_cost_usd>0 AND source_inquiry_id IS NOT NULL AND status IN ('Draft','Pending') AND deleted_at IS NULL
+ AND bali_method IS NULL AND shipping_cost_usd>0 AND source_inquiry_id IS NOT NULL AND status IN ('Draft','Pending') AND deleted_at IS NULL
  AND COALESCE(fulfillment_method,'')!='bali_pickup'`)
  .bind(crypto.randomUUID(),input.accountId,input.invoiceId,input.expectedRevision);
 }
 
 export async function getShippingQuoteNotificationStatus(db:D1Database,accountId:string,invoiceId:string):Promise<ShippingNotificationStatus> {
- const invoice=await db.prepare('SELECT source_inquiry_id,shipping_quote_revision,shipping_quote_status,shipping_cost_usd,status,fulfillment_method FROM invoices WHERE id=? AND account_id=? AND deleted_at IS NULL').bind(invoiceId,accountId).first<any>();
- if(!invoice)return{state:'not_requested',channel:null};
+ const invoice=await db.prepare('SELECT source_inquiry_id,shipping_quote_revision,shipping_quote_status,shipping_cost_usd,status,fulfillment_method,bali_method FROM invoices WHERE id=? AND account_id=? AND deleted_at IS NULL').bind(invoiceId,accountId).first<any>();
+ if(!invoice || invoice.bali_method)return{state:'not_requested',channel:null};
  const target=await db.prepare('SELECT channel,unavailable_code FROM order_shipping_notification_targets WHERE account_id=? AND inquiry_id=?').bind(accountId,invoice.source_inquiry_id).first<Target>();
  if(invoice.shipping_quote_status!=='confirmed')return{state:'not_requested',channel:target?.channel||null};
  if(!(invoice.shipping_cost_usd>0)||invoice.fulfillment_method==='bali_pickup'||['Void','Filled'].includes(invoice.status))return{state:'suppressed',channel:target?.channel||null};
@@ -81,6 +83,41 @@ function appOrigin(env:ShippingNotificationEnv):string|null {
   if(url.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(url.hostname))return url.origin;
  }catch{}return null;
 }
+/** Local orders include free pickup and routes that could not be quoted.
+ * Only use an existing, opted-in order contact and its sealed private page.
+ * The export queue and its approved USD templates never carry these messages. */
+export async function baliOrderUpdate(db: D1Database, env: ShippingNotificationEnv,
+  accountId: string, invoiceId: string, revision: number,
+): Promise<{ to: string; subject: string; detail: string; link: string } | null> {
+  if (env.SHIPPING_PAYMENT_NOTIFICATIONS_ENABLED !== 'true' || env.SHIPPING_PAYMENT_NOTIFICATIONS_ACCOUNT_ID !== accountId ||
+      !env.KEY_ENCRYPTION_SECRET || !env.RESEND_API_KEY || !emailAddress(env.SENDER_EMAIL) ||
+      await suppressVerificationNotifications(db, accountId)) return null;
+  const origin = appOrigin(env);
+  if (!origin) return null;
+  const target = await db.prepare(`SELECT t.channel,t.recipient,t.fallback_email,t.tracking_token_sealed,q.tracking_token_hash
+    FROM invoices i JOIN inquiries q ON q.id=i.source_inquiry_id AND q.account_id=i.account_id
+    JOIN order_shipping_notification_targets t ON t.inquiry_id=q.id AND t.account_id=q.account_id
+    WHERE i.account_id=? AND i.id=? AND i.bali_method IS NOT NULL AND i.shipping_quote_revision=?
+      AND i.deleted_at IS NULL AND i.status IN ('Draft','Pending')
+      AND NOT EXISTS (SELECT 1 FROM invoice_payments p WHERE p.account_id=i.account_id AND p.invoice_id=i.id
+        AND p.status IN ('claimed','confirmed'))`).bind(accountId, invoiceId, revision).first<Target & { tracking_token_hash: string }>();
+  const to = emailAddress(target?.channel === 'email' ? target.recipient : target?.fallback_email);
+  if (!to || !target?.tracking_token_sealed) return null;
+  const token = await decryptSecret(target.tracking_token_sealed, env);
+  if (!/^[A-Za-z0-9_-]{32,128}$/.test(token) || await sha256Hex(token) !== target.tracking_token_hash) return null;
+  const local = (await loadBaliOrders(db, [invoiceId], accountId)).get(invoiceId);
+  if (!local || local.revision !== revision) return null;
+  const link = new URL('/order/' + token, origin).href;
+  if (local.state === 'unavailable') return { to, link, subject: 'GoSend is unavailable for this trip',
+    detail: 'There’s nothing to pay. Choose free pickup in Ubud or ask us to check GoSend again on your order page.' };
+  if (local.state !== 'quoted' || local.fare_idr == null || local.total_idr == null || !local.deadline) return null;
+  const trip = local.method === 'pickup' ? 'Pickup in Ubud is free.' : 'GoSend from Ubud costs ' + formatRupiah(local.fare_idr) + '.';
+  const deadline = new Date(local.deadline).toLocaleString('en-GB', { timeZone: 'Asia/Makassar', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return { to, link, subject: 'Your Teajia order is ready to confirm',
+    detail: 'Subtotal ' + formatRupiah(local.subtotal_idr) + '. ' + trip + ' Total ' + formatRupiah(local.total_idr) +
+      '. We’ll hold your order until ' + deadline + ' Bali time. Check the total on your private order page before paying.' };
+}
+
 async function setupCode(db:D1Database,env:ShippingNotificationEnv,row:Notice,target:Target,fetcher?:typeof fetch):Promise<string|null> {
  if(env.SHIPPING_PAYMENT_NOTIFICATIONS_ENABLED!=='true')return 'shipping_notifications_disabled';
  if(row.account_id!==env.SHIPPING_PAYMENT_NOTIFICATIONS_ACCOUNT_ID)return 'shipping_account_not_enabled';
@@ -122,7 +159,7 @@ export async function processShippingQuoteNotifications(db:D1Database,env:Shippi
    if(!claimed)continue;
    const invoice=lease.invoice;
    if(await suppressVerificationNotifications(db,row.account_id)){await settle(db,row.id,claim,'suppressed','isolated_live_verification');result.suppressed++;continue;}
-   if(invoice.deleted_at||invoice.status!=='Pending'||invoice.fulfillment_method==='bali_pickup'||invoice.shipping_quote_status!=='confirmed'||
+   if(invoice.bali_method||invoice.deleted_at||invoice.status!=='Pending'||invoice.fulfillment_method==='bali_pickup'||invoice.shipping_quote_status!=='confirmed'||
     Number(invoice.shipping_quote_revision)!==row.quote_revision||Number(invoice.shipping_cost_usd)!==row.quote_usd){await settle(db,row.id,claim,'suppressed','quote_superseded_or_order_closed');result.suppressed++;continue;}
    if(claimed.hold_expired){await settle(db,row.id,claim,'suppressed','invoice_hold_expired');result.suppressed++;continue;}
    const ledgerInvoice=await loadLedgerInvoice({DB:db},row.invoice_id,row.account_id);

@@ -24,6 +24,7 @@ const OFF_URL = process.env.HOST_CREDIT_OFF_URL ?? 'http://127.0.0.1:7896';
 
 test.skip(!process.env.HOST_CREDIT_SCREENS, 'Needs the two sites above; set HOST_CREDIT_SCREENS=1 to run');
 test.setTimeout(120_000);
+test.use({ timezoneId: 'America/Los_Angeles', locale: 'en-US' });
 // A machine whose Chromium is not where Playwright looks names it here.
 if (process.env.L5_CHROMIUM) test.use({ launchOptions: { executablePath: process.env.L5_CHROMIUM } });
 
@@ -79,8 +80,8 @@ const PRODUCT = {
   stock_grams: 500, status: 'Active', description: 'Soft florals.',
 };
 
-/** A signed-in host with a cart in Teajia Bali. Returns what checkout sent. */
-async function asHost(page: Page) {
+/** The Bali shop takes requests first. Another shop still offers tea credit at checkout. */
+async function asHost(page: Page, storeSlug = 'teajia-bali') {
   const sent: Array<Record<string, unknown>> = [];
   const reads: string[] = [];
   const uses: string[] = [];
@@ -88,11 +89,11 @@ async function asHost(page: Page) {
     if (!localStorage.getItem('credit-fixture-seeded')) {
       localStorage.setItem('teajia_token', token);
       localStorage.setItem('teajia-storage', JSON.stringify({ version: 5, state: {
-        publicCart: [item], currency: 'USD', shopStoreSlug: 'teajia-bali', activeUserId: 'host',
+        publicCart: [item], currency: 'USD', shopStoreSlug: item.storeSlug, activeUserId: 'host',
       } }));
       localStorage.setItem('credit-fixture-seeded', 'true');
     }
-  }, { token: hostToken, item: CART_ITEM });
+  }, { token: hostToken, item: { ...CART_ITEM, storeSlug, storeName: storeSlug === 'teajia-bali' ? CART_ITEM.storeName : 'Fixture Tea House' } });
   await page.context().route('https://wa.me/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<p>captured</p>' }));
   await page.route('**/api/**', async route => {
     const request = route.request();
@@ -100,7 +101,7 @@ async function asHost(page: Page) {
     const path = url.pathname;
     if (path === '/api/me/tea-credit') {
       reads.push(url.search);
-      return json(route, url.searchParams.get('store') === 'teajia-bali' ? { ...MINE, store_available: 12 } : MINE);
+      return json(route, url.searchParams.get('store') === storeSlug ? { ...MINE, store_available: 12 } : MINE);
     }
     if (path === '/api/inquiries' && request.method() === 'POST') {
       const body = request.postDataJSON() as Record<string, unknown>;
@@ -108,6 +109,10 @@ async function asHost(page: Page) {
       return json(route, {
         success: true, id: 'request-1', invoice_id: 'invoice-1', invoice_number: 'TJB-0042', tracking_token: body.tracking_token,
         ref_number: body.ref_number, source: 'website', email_sent: false,
+        bali: body.bali_method ? {
+          method: body.bali_method, state: 'requested', rate: 16000, subtotal_idr: 192000,
+          fare_idr: null, total_idr: null, paid_idr: 0, deadline: null, revision: 0,
+        } : undefined,
       }, 201);
     }
     if (path === '/api/me/tea-credit/orders/invoice-1/use' && request.method() === 'POST') {
@@ -118,8 +123,12 @@ async function asHost(page: Page) {
       id: 'bali-account', slug: 'teajia-bali', name: 'Teajia Bali', public_enabled: true, can_be_paid: true,
       whatsapp_number: '6281234567890', contact_email: 'shop@example.com',
     });
-    if (path === '/api/products/public' || path === '/api/s/teajia-bali/products') return json(route, [PRODUCT]);
-    if (path === '/api/rates') return json(route, [{ currency: 'USD', rate_to_usd: 1 }]);
+    if (path === '/api/s/shop-a') return json(route, {
+      id: 'shop-account', slug: 'shop-a', name: 'Fixture Tea House', public_enabled: true, can_be_paid: true,
+      whatsapp_number: '6281234567890', contact_email: 'shop@example.test',
+    });
+    if (path === '/api/products/public' || path === '/api/s/teajia-bali/products' || path === '/api/s/shop-a/products') return json(route, [PRODUCT]);
+    if (path === '/api/rates') return json(route, [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'IDR', rate_to_usd: 16000 }]);
     if (path === '/api/auth/me') return json(route, { id: 'host', name: 'Rayi', email: 'rayi@example.test', role: 'user' });
     if (path === '/api/auth/refresh') return json(route, { token: hostToken });
     if (path === '/api/network/stores') return json(route, { stores: [] });
@@ -134,12 +143,18 @@ async function openCart(page: Page) {
   await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeVisible();
 }
 
-async function fillOrder(page: Page) {
-  await page.getByLabel('City', { exact: true }).fill('Los Angeles');
-  await page.getByLabel('State', { exact: true }).fill('CA');
-  await page.getByLabel('ZIP code', { exact: true }).fill('90012');
-  await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
+async function fillOrder(page: Page, destination: 'US' | 'Australia' | 'Bali' = 'US') {
+  if (destination === 'US') {
+    await page.getByLabel('City', { exact: true }).fill('Los Angeles');
+    await page.getByLabel('State', { exact: true }).fill('CA');
+    await page.getByLabel('ZIP code', { exact: true }).fill('90012');
+    await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
+  } else if (destination === 'Australia') {
+    await page.getByRole('textbox', { name: 'Country', exact: true }).fill('Australia');
+    await page.getByLabel('Town or city', { exact: true }).fill('Melbourne');
+  }
   await page.getByLabel('Your name', { exact: true }).fill('Rayi');
+  await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+628111234567');
 }
 
 /** The owner in Sales > Waiting, with one held use of credit and one order over the ceiling. */
@@ -187,7 +202,7 @@ for (const firstResponse of [422, 502]) {
     const origin = new URL(ON_URL).origin;
     if (new URL(origin).hostname !== '127.0.0.1') throw new Error('Use the local host credit fixture.');
     await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-    const { uses } = await asHost(page);
+    const { uses } = await asHost(page, 'shop-a');
     const attempts: Array<{ tracking_token: string; ref_number: string }> = [];
     await page.route('**/api/inquiries', async route => {
       attempts.push(route.request().postDataJSON());
@@ -200,8 +215,7 @@ for (const firstResponse of [422, 502]) {
     }));
     await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
     await openCart(page);
-    await fillOrder(page);
-    await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+    await fillOrder(page, 'Australia');
     const credit = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
     const submit = page.getByRole('button', { name: 'Place order request', exact: true });
     await credit.check();
@@ -220,6 +234,25 @@ for (const firstResponse of [422, 502]) {
     await expect(page).toHaveURL(new RegExp('/order/' + attempts[1].tracking_token + '$'));
     expect(new Set(attempts.map(attempt => attempt.tracking_token)).size).toBe(1);
     expect(uses).toHaveLength(0);
+  });
+}
+
+for (const method of ['gosend', 'pickup'] as const) {
+  test(`Bali ${method} requests never hold the host’s tea credit`, async ({ page }) => {
+    const { sent, uses } = await asHost(page);
+    await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await page.getByRole('radio', { name: method === 'gosend' ? 'GoSend in Bali' : 'Pickup by arrangement in Bali' }).check();
+    if (method === 'gosend') await page.getByLabel('Bali address or map pin').fill('Fixture Street 12, Ubud');
+    await fillOrder(page, 'Bali');
+    await expect(page.locator('#checkout-form')).not.toContainText(/tea credit/i);
+    await page.getByRole('button', { name: method === 'gosend' ? 'Request a quote' : 'Request pickup' }).click();
+    const receipt = page.getByRole('region', { name: 'Order request confirmation' });
+    await expect(receipt).toContainText('Nothing is due now');
+    await expect(receipt).not.toContainText(/tea credit/i);
+    expect(sent).toMatchObject([{ bali_method: method, currency: 'IDR' }]);
+    expect(uses).toEqual([]);
+    expect(Object.keys(sent[0]).filter(key => /credit/.test(key))).toEqual([]);
   });
 }
 
@@ -246,7 +279,8 @@ for (const size of SIZES) {
       await openCart(page);
       await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
       const choice = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
-      await choice.check();
+      await expect(choice).toHaveCount(0);
+      await expect(page.locator('#checkout-form')).not.toContainText(/tea credit/i);
       await page.getByRole('radio', { name: /US shipping/ }).check();
       await expect(choice).toHaveCount(0);
       await expect(page.getByText(/Your Table under Tea credit/)).toBeVisible();
@@ -259,20 +293,21 @@ for (const size of SIZES) {
       expect(uses).toHaveLength(0);
     });
 
-    test('pickup offers one plain choice, sends no amount, and the WhatsApp message says credit was asked for', async ({ page }) => {
-      const { sent, reads, uses } = await asHost(page);
+    test('another shop offers one credit choice, sends no amount, and the WhatsApp message records the request', async ({ page }) => {
+      const { sent, reads, uses } = await asHost(page, 'shop-a');
       await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
       await openCart(page);
-      await fillOrder(page);
-      await page.getByRole('radio', { name: 'Pickup by arrangement in Bali' }).check();
+      await fillOrder(page, 'Australia');
+      await expect(page.getByRole('radio', { name: /GoSend|Pickup/ })).toHaveCount(0);
       const choice = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
       await expect(choice).toBeVisible();
       await expect(page.getByText('You have $12.00. The shop approves it by hand.')).toBeVisible();
-      expect(reads).toContain('?store=teajia-bali');
+      expect(reads).toContain('?store=shop-a');
       await choice.check();
       await assertNoOverflow(page);
       await page.getByRole('button', { name: 'Place order request', exact: true }).click();
       await expect.poll(() => sent.length).toBe(1);
+      expect(sent[0]).toMatchObject({ store_slug: 'shop-a', customer_location: 'Melbourne, Australia' });
       // The order carries nothing about credit; the ask is its own call, with no amount.
       expect(Object.keys(sent[0]).filter(key => /credit/.test(key))).toEqual([]);
       await expect.poll(() => uses.length).toBe(1);

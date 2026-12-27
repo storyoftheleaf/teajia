@@ -42,4 +42,11 @@ describe('WhatsApp order updates at checkout', () => {
     expect(updateEmailError(false, 'not-an-email')).toMatch(/Enter an email address/);
     expect(updateEmailError(false, '')).toBeNull();
   });
+
+  it('keeps the email option for local orders without promising separate shipping payments', () => {
+    const html = renderToStaticMarkup(<WhatsAppUpdatesConsent storeName="Shop" localOrder consent={false} onConsent={() => {}} email="" onEmail={() => {}} />);
+    expect(html).toContain('Send me order and payment updates from Shop on WhatsApp');
+    expect(html).toContain('Email for order updates (optional)');
+    expect(html).not.toContain('shipping');
+  });
 });

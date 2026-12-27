@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { api, type InvoicePaymentRecord } from '../../lib/api';
+import { formatRupiah } from '../../lib/baliOrder';
 import { sendsApi } from '../../lib/sendsApi';
 import { relativeTime } from '../../lib/incidentWords';
 import { useAppStore } from '../../lib/store';
@@ -12,7 +13,7 @@ import { MarkPaidButton } from '../shared/MarkPaidButton';
 import { SENT_PAID_PATH, SENT_PATH, sentInvoicePath } from '../../lib/sentPaths';
 import { formatUsd } from '../shared/paymentClaimDomain';
 import {
-  openedNote, owedTotal, sentNote, standingNote, waitingInvoicePath,
+  localInvoice, openedNote, owedAmount, owedTotal, sentNote, standingNote, waitingInvoicePath,
   type InvoiceOpens, type InvoicesTable, type WaitingInvoice,
 } from './invoicesWaiting';
 
@@ -45,7 +46,7 @@ export function owedWords(waiting: WaitingInvoice[]): { amount: string | null; l
   if (owed.invoices === 0) return { amount: null, line: 'Nothing owed.' };
   const across = owed.invoices === 1 ? 'still to come, on one invoice' : `still to come, across ${owed.invoices} invoices`;
   const said = owed.claimed === 0 ? '' : owed.claimed === 1 ? '. One says it is paid' : `. ${owed.claimed} say they are paid`;
-  return { amount: formatUsd(owed.usd), line: `${across}${said}.` };
+  return { amount: owedAmount(owed, formatUsd), line: `${across}${said}.` };
 }
 
 export interface InvoicesSectionViewProps {
@@ -95,21 +96,22 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
       {shown.length > 0 && (
         <ul className="border-t border-tea-border divide-y divide-tea-border">
           {shown.map(invoice => {
-            const open = inPlace && openId === invoice.id;
+            const bali = invoice.bali && localInvoice(invoice.bali, invoice.payment);
+            const open = !bali && inPlace && openId === invoice.id;
             const claim = claims?.get(invoice.id) ?? null;
             const asking = askingId === invoice.id && !!claim;
             const facts = [
               invoice.invoice_number,
               sentNote(invoice.created_at, now),
               standingNote(invoice),
-              invoice.draft ? '' : openedNote(opens?.get(invoice.id), now),
+              bali ? 'Open in Sales' : invoice.draft ? '' : openedNote(opens?.get(invoice.id), now),
             ].filter(Boolean).join(' · ');
             return (
               <li key={invoice.id} data-testid={`table-invoice-${invoice.id}`} className="animate-in fade-in duration-300">
                 <button
                   type="button"
-                  onClick={() => onToggle(invoice)}
-                  aria-expanded={inPlace ? open : undefined}
+                  onClick={() => bali ? onGo(sentInvoicePath(invoice.id)) : onToggle(invoice)}
+                  aria-expanded={inPlace && !bali ? open : undefined}
                   className="flex w-full min-h-tap items-start gap-3 px-1 py-3 text-left hover:bg-tea-accent-sub transition-colors"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
@@ -117,14 +119,14 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0 truncate font-display text-ui-17 leading-snug text-tea-text">{invoice.customer_name || invoice.invoice_number || 'Invoice'}</span>
-                      <span className="num shrink-0 text-ui-15 text-tea-text">{formatUsd(invoice.outstanding_usd)}</span>
+                      <span className="num shrink-0 text-ui-15 text-tea-text">{bali ? formatRupiah(bali.total_idr ?? bali.subtotal_idr) : formatUsd(invoice.outstanding_usd)}</span>
                     </span>
                     <span className="mt-0.5 block text-ui-12 leading-snug text-tea-text-sec">{facts}</span>
-                    {invoice.claimed && <span className="mt-0.5 block break-words text-ui-12 leading-snug text-tea-gold">{claimLine(claim)}</span>}
+                    {invoice.claimed && !bali && <span className="mt-0.5 block break-words text-ui-12 leading-snug text-tea-gold">{claimLine(claim)}</span>}
                   </span>
                 </button>
 
-                {invoice.claimed && inPlace && !open && (
+                {!bali && invoice.claimed && inPlace && !open && (
                   <div className="flex flex-wrap items-center gap-2 pb-3 pl-5">
                     {asking && claim ? (
                       <>
@@ -140,7 +142,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
                   </div>
                 )}
 
-                {!invoice.claimed && !open && (
+                {!bali && !invoice.claimed && !open && (
                   <div className="flex flex-wrap items-center justify-end gap-2 pb-3 pl-5">
                     {!invoice.part_paid && (
                       <Button variant="quiet" size="sm" onClick={() => onGo(sentInvoicePath(invoice.id, 'delete'))} data-testid="table-invoice-delete">Delete</Button>
@@ -162,13 +164,13 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
             <li key={invoice.id} className="animate-in fade-in duration-700">
               <button
                 type="button"
-                onClick={() => onGo(waitingInvoicePath(invoice.id))}
+                onClick={() => onGo(invoice.bali ? sentInvoicePath(invoice.id) : waitingInvoicePath(invoice.id))}
                 className="flex w-full min-h-tap items-center gap-2.5 px-1 py-2 text-left text-ui-13 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text transition-colors"
                 style={{ WebkitTapHighlightColor: 'transparent' }}
               >
                 <Check size={13} weight="bold" className="-ml-0.5 shrink-0 text-tea-gold" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate">{invoice.customer_name || invoice.invoice_number} · received {relativeTime(invoice.paid_at, now)}</span>
-                <span className="num shrink-0">{formatUsd(invoice.paid_usd)}</span>
+                <span className="num shrink-0">{invoice.bali ? formatRupiah(invoice.bali.paid_idr) : formatUsd(invoice.paid_usd)}</span>
               </button>
             </li>
           ))}
@@ -220,7 +222,7 @@ export const InvoicesSection: React.FC<{ table: InvoicesTable; inPlace: boolean;
   });
 
   // The same read, under the same key, as the payments part that opens in place.
-  const claimed = inPlace ? shown.filter(invoice => invoice.claimed) : [];
+  const claimed = inPlace ? shown.filter(invoice => !invoice.bali && invoice.claimed) : [];
   const claimQueries = useQueries({
     queries: claimed.map(invoice => ({
       queryKey: ['invoice-payments', invoice.id],

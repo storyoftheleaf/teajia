@@ -31,6 +31,7 @@ import { useIsWide } from '../../../hooks/useIsWide';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { normalizeJourney } from '../../shared/orderJourneyDomain';
 import { formatOrderAmount } from '../../../lib/orderMoney';
+import { useBaliReceipts } from '../../shared/useBaliReceipts';
 import { useRates } from '../../../admin/hooks/useAdminData';
 import type { ShelfPart } from '../../../admin/components/today/ShopToday';
 import { useOpenTeaChestStock, useTeaChestStockAccount } from '../TeaChestStockLinks';
@@ -182,9 +183,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const chestTeas = [...(chest.data?.items ?? [])]
     .sort((a, b) => Number(b.grams > 0) - Number(a.grams > 0) || (a.createdAt < b.createdAt ? 1 : -1))
     .slice(0, wide ? 8 : 6);
-  const myOrders = orders.data?.orders ?? [];
+  const myOrders = useBaliReceipts(orders.data?.orders ?? []);
   const openOrders = myOrders.filter(order => {
-    const journey = normalizeJourney(order.journey);
+    const journey = order.receipt?.journey ?? normalizeJourney(order.journey);
     return journey ? journey.stage !== 'closed' : !['Cancelled', 'Void', 'Voided'].includes(order.status);
   }).slice(0, 3);
   const myTables = upcomingTables(tables.data?.tables ?? []);
@@ -203,11 +204,13 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // An order asks for payment until the person has said the money is on its
   // way; after that it waits on the shop, not on them.
   const payOrders: PayOrder[] = myOrders.filter(order =>
+    order.receipt ? order.receipt.canPay :
     ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')
     && !order.payment?.hold_expired && !((order.payment?.claims_pending ?? 0) > 0)
   ).map(order => ({
     id: order.id, number: order.invoice_number, since: order.created_at, teas: order.line_items_count,
-    partial: normalizeJourney(order.journey)?.stage === 'part_paid', total: formatOrderAmount(order.total_amount_usd, order.currency, rates ?? []),
+    partial: (order.receipt?.journey ?? normalizeJourney(order.journey))?.stage === 'part_paid',
+    total: order.receipt?.amount ?? formatOrderAmount(order.total_amount_usd, order.currency, rates ?? []),
   }));
   const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
   const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay: payOrders.length, nextSeat: nextSeats[0] ?? null });
@@ -261,7 +264,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`order-${order.id}`}
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
         title={`Order ${order.invoice_number}`}
-        meta={order.payment?.hold_expired ? 'Stock hold expired' : [order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
+        meta={order.receipt ? [order.receipt.journey.label, order.receipt.amount].join(' · ') : order.payment?.hold_expired ? 'Stock hold expired' : [order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
         to={`/account/orders/${encodeURIComponent(order.id)}`}
       />
     )),

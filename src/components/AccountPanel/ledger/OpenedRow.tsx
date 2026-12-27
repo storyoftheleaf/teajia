@@ -15,7 +15,7 @@ import { ToastProvider, useToast } from '../../../admin/components/Toast';
 import { Button } from '../../shared/Button';
 import { MarkPaidButton } from '../../shared/MarkPaidButton';
 import { WriteToBuyer } from '../../shared/WriteToBuyer';
-import { waitingInvoiceOf, type WaitingInvoice } from '../invoicesWaiting';
+import { localInvoice, localStanding, waitingInvoiceOf, type WaitingInvoice } from '../invoicesWaiting';
 import { LEDGER_LABEL } from './ledgerParts';
 import { errorWords, type OrderMoves } from './useOrderMoves';
 import { capital, firstName, itemKey, orderMeaning, sumWords } from './piles';
@@ -113,10 +113,10 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
 }) {
   const navigate = useNavigate();
   const [asking, setAsking] = React.useState(false);
-  const invoiceId = invoice?.id ?? item?.invoice_id ?? null;
+  const invoiceId = invoice?.id ?? item?.invoice_id ?? (item?.bali ? item.id : null);
   const row = useQuery({
     queryKey: ['invoice-row', invoiceId],
-    enabled: Boolean(invoiceId) && face !== 'open',
+    enabled: Boolean(invoiceId) && !item?.bali && !invoice?.bali && face !== 'open',
     retry: false,
     queryFn: async () => {
       const found = (await api.invoices.list(200)).find(candidate => candidate.id === invoiceId);
@@ -130,6 +130,14 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
   const failed = moves.failed.get(key) ?? (row.isError ? errorWords(row.error) : null);
   const title = capital(item?.person ?? invoice?.customer_name ?? invoice?.invoice_number ?? 'Order');
   const number = item?.invoice_number ?? item?.reference ?? invoice?.invoice_number ?? '';
+  // A saved paper/edit address can still land here even when the row now opens in Sales.
+  const bali = item?.bali ?? invoice?.bali ?? row.data?.payment?.bali;
+  if (bali && invoiceId) return (
+    <Opened label={[label, number].filter(Boolean).join(' · ')} title={title} onClose={onClose} framed={framed}
+      more={item?.kind === 'refund' ? 'Refund due' : localStanding(localInvoice(bali), !!invoice?.claimed || item?.kind === 'claim')}>
+      <Button className="mt-4" onClick={() => navigate(sentInvoicePath(invoiceId))}>Open in Sales</Button>
+    </Opened>
+  );
   const amount = item ? item.amount_usd : invoice?.outstanding_usd;
   const more = finished ? `${finished.words}.` : item ? orderMeaning(item) : invoiceMeaning(invoice!);
   const ask = item ? askFor(item) : null;

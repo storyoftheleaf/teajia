@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button } from '../shared/Button';
+import { sentInvoicePath } from '../../lib/sentPaths';
 import { OrderPayLink } from '../../admin/components/OrderPayLink';
 import { OrderPaymentsPanel } from '../../admin/components/OrderPayments';
 import { SendRecordPanel } from '../../admin/components/SendRecordPanel';
@@ -20,7 +21,9 @@ const InvoiceInPlace: React.FC<{
   onGo: (path: string) => void;
   /** Where the edit form opens over the page itself (Today); else it goes to Sales. */
   onEdit?: () => void;
-}> = ({ invoice, onChanged, onClose, onGo, onEdit }) => (
+}> = ({ invoice, onChanged, onClose, onGo, onEdit }) => invoice.bali || invoice.payment.bali ? (
+  <Button onClick={() => onGo(sentInvoicePath(invoice.id))}>Open in Sales</Button>
+) : (
   <ToastProvider>
     <div className="space-y-3 pb-5 pt-1" data-testid="table-invoice-open">
       {!invoice.draft && (

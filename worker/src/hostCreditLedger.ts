@@ -266,7 +266,7 @@ async function reverseAwards(
 
 // A reopened US request keeps its original deadline but loses its reservation.
 // A Pending request uses the same line coverage and clock as a cash payment.
-const US_CREDIT_BLOCKED_SQL = `CASE WHEN i.status='Draft' AND ${US_WEBSITE_ORDER_SQL}
+const US_CREDIT_BLOCKED_SQL = `CASE WHEN i.bali_method IS NOT NULL THEN 1 WHEN i.status='Draft' AND ${US_WEBSITE_ORDER_SQL}
   THEN 1 ELSE ${US_CHECKOUT_HOLD_EXPIRED_SQL} END`;
 
 const RELEASE_UNRESERVED_SQL = (scope: string) => `UPDATE host_credit_spend_requests AS h

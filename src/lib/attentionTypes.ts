@@ -1,4 +1,5 @@
 import type { WaitingSummaryRow } from '../../shared/needsYou/kinds';
+import type { BaliOrder } from './baliOrder';
 
 /**
  * One thing waiting on the tea master, from `GET /api/attention`.
@@ -25,6 +26,8 @@ export interface AttentionItem {
   /** The order it is about; for a claim `id` is the payment, so this is the order. */
   invoice_id?: string | null;
   invoice_number?: string | null;
+  /** Local orders are settled and handed off on the order in Sales. */
+  bali?: BaliOrder;
   /** Claim: the sum reported. Unsent: the sum received. Refund: still to refund. Request: the cart total. */
   amount_usd?: number | null;
   /** Refund only: what has gone back already. */

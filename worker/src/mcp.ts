@@ -64,6 +64,7 @@ import { curatePhotoTools } from './mcpTools/curatePhotos';
 import { curateArrivalTools } from './mcpTools/curateArrivals';
 import { orderTrackingTools } from './mcpTools/orderTracking';
 import { invoiceLineTools } from './mcpTools/invoiceLines';
+import { BALI_ORDER_LOCKED } from './mcpTools/invoiceForEdit';
 import { invoiceLineChangeTools } from './mcpTools/invoiceLineChange';
 import { invoiceKeepTools } from './mcpTools/invoiceKeep';
 import { stockTakenByHandTools } from './mcpTools/stockTakenByHand';
@@ -2964,9 +2965,10 @@ async function toolUpdateInvoice(env: Env, auth: McpAuth, args: any) {
   if (Object.keys(fields).length === 0) throw new Error('At least one field to update is required');
 
   const invoice = await env.DB.prepare(
-    'SELECT id, invoice_number, customer_id, customer_name, notes, status FROM invoices WHERE id = ? AND account_id = ?'
+    'SELECT id, invoice_number, customer_id, customer_name, notes, status, bali_method FROM invoices WHERE id = ? AND account_id = ?'
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
+  if (invoice.bali_method != null && ('customer_id' in fields || 'customer_name' in fields)) return BALI_ORDER_LOCKED;
   if (invoice.status === 'Void') return { error: 'void_invoice_cannot_be_modified' };
   try {
     await assertInvoiceCustomerBelongsToAccount(env, auth.accountId, fields.customer_id);
@@ -2988,7 +2990,7 @@ async function toolUpdateInvoice(env: Env, auth: McpAuth, args: any) {
         action: 'update_invoice',
         invoice: { id: invoiceId, invoice_number: invoice.invoice_number, status: invoice.status },
         changes,
-        note: 'Line items are not mutated by this tool — use void_invoice + record_sale to rebook.',
+        note: invoice.bali_method != null ? BALI_ORDER_LOCKED.spoken : 'Line items are not mutated by this tool — use void_invoice + record_sale to rebook.',
       },
       confirmation_token: token,
       expires_in_seconds: PENDING_TTL_MS / 1000,
@@ -2999,6 +3001,7 @@ async function toolUpdateInvoice(env: Env, auth: McpAuth, args: any) {
   if (!pending || pending.kind !== 'update_invoice' || pending.invoiceId !== invoiceId) {
     return { error: 'invalid_or_expired_confirmation_token' };
   }
+  if (invoice.bali_method != null && Object.keys(pending.fields).some(key => key !== 'notes')) return BALI_ORDER_LOCKED;
   return commitUpdateInvoice(env, pending);
 }
 
@@ -3007,18 +3010,21 @@ async function commitUpdateInvoice(env: Env, m: Extract<PendingMutation, { kind:
   if (cols.length === 0) return { committed: true, action: 'update_invoice', changes: 0 };
 
   const sets = cols.map(c => `${c} = ?`).join(', ');
-  await env.DB.batch([
-    env.DB.prepare(`UPDATE invoices SET ${sets} WHERE id = ? AND account_id = ?`)
+  // The ticket, not the arguments repeated on confirmation, selects the fields.
+  const notesOnly = cols.every(c => c === 'notes');
+  const [updated] = await env.DB.batch([
+    env.DB.prepare(`UPDATE invoices SET ${sets} WHERE id = ? AND account_id = ?${notesOnly ? '' : ' AND bali_method IS NULL'}`)
       .bind(...cols.map(c => m.fields[c]), m.invoiceId, m.accountId),
     env.DB.prepare(
       `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
-       VALUES (?, 'INVOICE_UPDATED_MCP', ?, ?, 'invoice', ?, ?)`
+       SELECT ?, 'INVOICE_UPDATED_MCP', ?, ?, 'invoice', ?, ? WHERE changes() = 1`
     ).bind(
       crypto.randomUUID(),
       `Invoice ${m.invoiceId} updated via MCP: ${cols.join(', ')}`,
       m.userEmail, m.invoiceId, m.accountId,
     ),
   ]);
+  if (!updated.meta.changes) return { error: 'invoice_changed_since_preview' };
   return {
     committed: true,
     action: 'update_invoice',
@@ -3036,9 +3042,10 @@ async function toolVoidInvoice(env: Env, auth: McpAuth, args: any) {
   if (!invoiceId) throw new Error('invoice_id is required');
 
   const invoice = await env.DB.prepare(
-    'SELECT id, invoice_number, customer_name, customer_id, status, inventory_deducted,source_inquiry_id,payment_status FROM invoices WHERE id = ? AND account_id = ?'
+    'SELECT id, invoice_number, customer_name, customer_id, status, inventory_deducted,source_inquiry_id,payment_status,bali_method FROM invoices WHERE id = ? AND account_id = ?'
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
+  if (invoice.bali_method != null) return BALI_ORDER_LOCKED;
   // A website order that took no stock and no payment has nothing to give
   // back, so voiding it is the same as cancelling it: one that did goes
   // through the Orders screen's cancel, which returns stock and marks refunds.
@@ -3103,7 +3110,7 @@ async function commitVoidInvoice(
   const voidClaim = crypto.randomUUID();
   const voidClaimed = await env.DB.prepare(
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
-     WHERE id = ? AND account_id = ? AND status != 'Void'
+     WHERE id = ? AND account_id = ? AND status != 'Void' AND bali_method IS NULL
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL OR fulfillment_claimed_at < datetime('now', '-5 minutes'))
      RETURNING inventory_deducted, source_inquiry_id`
   ).bind(voidClaim, m.invoiceId, m.accountId).first<{ inventory_deducted: number; source_inquiry_id: string | null }>();
@@ -4236,9 +4243,10 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
   if (!invoiceId) throw new Error('invoice_id is required');
 
   const invoice = await env.DB.prepare(
-    'SELECT id, invoice_number, customer_name, status, inventory_deducted,sold_by_user_id,source_inquiry_id FROM invoices WHERE id = ? AND account_id = ?'
+    'SELECT id, invoice_number, customer_name, status, inventory_deducted,sold_by_user_id,source_inquiry_id,bali_method FROM invoices WHERE id = ? AND account_id = ?'
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
+  if (invoice.bali_method != null) return BALI_ORDER_LOCKED;
   if (invoice.source_inquiry_id) return { error: 'use_ship_invoice_for_website_order' };
   if (invoice.status === 'Void') return { error: 'void_invoice_cannot_be_fulfilled' };
   if (invoice.inventory_deducted) return { error: 'inventory_already_deducted', invoice_status: invoice.status };
@@ -4366,7 +4374,7 @@ async function commitFulfillInvoice(
   // a second time and quietly reversing the void.
   const claimed = await env.DB.prepare(
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
-     WHERE id = ? AND account_id = ? AND inventory_deducted = 0
+     WHERE id = ? AND account_id = ? AND inventory_deducted = 0 AND bali_method IS NULL
        AND status IN ('Draft', 'Pending')
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL OR fulfillment_claimed_at < datetime('now', '-5 minutes'))
      RETURNING id`
@@ -4569,6 +4577,8 @@ async function toolMarkInvoicePaid(env: Env, auth: McpAuth, args: any) {
   if (!row) {
     return { error: 'invoice_not_found', invoice_id: invoiceId || null, invoice_number: invoiceNumber || null };
   }
+  const { bali_method, ...invoice } = row;
+  if (bali_method != null) return BALI_ORDER_LOCKED;
   if (row.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (row.status === 'Void') return { error: 'invoice_void' };
 
@@ -4581,7 +4591,7 @@ async function toolMarkInvoicePaid(env: Env, auth: McpAuth, args: any) {
   return {
     preview: {
       action: 'mark_invoice_paid',
-      invoice: row,
+      invoice,
       payment_method: paymentMethod,
       stock_effect: fulfillStock
         ? 'deduct stock on full payment, then mark the order shipped'
@@ -4602,14 +4612,14 @@ async function findInvoiceForPayment(
 ): Promise<any | null> {
   if (invoiceId) {
     return env.DB.prepare(
-      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date, bali_method,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
          FROM invoices i WHERE id = ? AND account_id = ? AND deleted_at IS NULL`
     ).bind(invoiceId, accountId).first() as Promise<any | null>;
   }
   if (invoiceNumber) {
     const rows = await env.DB.prepare(
-      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+      `SELECT id, invoice_number, customer_name, status, payment_status, payment_date, bali_method,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
          FROM invoices i WHERE invoice_number = ? AND account_id = ? AND deleted_at IS NULL`
     ).bind(invoiceNumber, accountId).all();
@@ -4618,7 +4628,7 @@ async function findInvoiceForPayment(
     return matches[0] ?? null;
   }
   return env.DB.prepare(
-    `SELECT id, invoice_number, customer_name, status, payment_status, payment_date,
+    `SELECT id, invoice_number, customer_name, status, payment_status, payment_date, bali_method,
               ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
        FROM invoices i
       WHERE account_id = ? AND deleted_at IS NULL AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
@@ -4635,12 +4645,13 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
             payment_date = ?,
             payment_method = ?
       WHERE id = ? AND account_id = ? AND deleted_at IS NULL AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid'
-        AND NOT (${US_QUOTE_DRAFT_SQL})`
+        AND bali_method IS NULL AND NOT (${US_QUOTE_DRAFT_SQL})`
   ).bind(now, m.paymentMethod, m.invoiceId, m.accountId).run();
   const alreadyPaid = (paymentResult.meta?.changes ?? 0) === 0;
   if (alreadyPaid) {
-    const current = await env.DB.prepare(`SELECT status, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment FROM invoices i WHERE id=? AND account_id=?`)
-      .bind(m.invoiceId, m.accountId).first() as { status: string; quote_before_payment: number } | null;
+    const current = await env.DB.prepare(`SELECT status, bali_method, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment FROM invoices i WHERE id=? AND account_id=?`)
+      .bind(m.invoiceId, m.accountId).first() as { status: string; bali_method: string | null; quote_before_payment: number } | null;
+    if (current?.bali_method != null) return BALI_ORDER_LOCKED;
     if (current?.quote_before_payment) return WAIT_FOR_US_QUOTE;
     if (current?.status === 'Void') return { error: 'invoice_void' };
   }
@@ -4685,7 +4696,7 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
     } else {
       const shipped = await env.DB.prepare(
         `UPDATE invoices SET status='Filled',fulfilled_at=COALESCE(fulfilled_at,datetime('now'))
-         WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
+         WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1 AND bali_method IS NULL
            AND COALESCE(shipping_quote_status,'confirmed')!='requested'
            AND fulfillment_claim_token IS NULL
            AND ${settledUsdSql('invoices')}
@@ -5654,6 +5665,7 @@ async function toolConfirmPayment(env: Env, auth: McpAuth, args: any) {
   }
 
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, auth.accountId);
+  if (invoice?.bali) return BALI_ORDER_LOCKED;
   if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', payment_id: paymentId, spoken: 'The order behind that payment is gone. Nothing was recorded.' };
@@ -5739,6 +5751,7 @@ async function commitConfirmPayment(env: Env, m: Extract<PendingMutation, { kind
   }
 
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, m.accountId);
+  if (invoice?.bali) return BALI_ORDER_LOCKED;
   if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', spoken: 'The order behind that payment is gone. Nothing was recorded.' };
@@ -5858,6 +5871,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
   }
 
   const invoice = resolvedId ? await loadLedgerInvoice(env, resolvedId, auth.accountId) : null;
+  if (invoice?.bali) return BALI_ORDER_LOCKED;
   if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return {
@@ -5934,6 +5948,7 @@ async function toolRecordPayment(env: Env, auth: McpAuth, args: any) {
 
 async function commitRecordPayment(env: Env, m: Extract<PendingMutation, { kind: 'record_payment' }>) {
   const invoice = await loadLedgerInvoice(env, m.invoiceId, m.accountId);
+  if (invoice?.bali) return BALI_ORDER_LOCKED;
   if (invoice?.quote_before_payment) return WAIT_FOR_US_QUOTE;
   if (!invoice) {
     return { error: 'invoice_not_found', spoken: 'That order is gone. Nothing was recorded.' };

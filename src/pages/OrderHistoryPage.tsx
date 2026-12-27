@@ -10,6 +10,7 @@ import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { Icons } from '../components/Icons';
 import { useRates } from '../admin/hooks/useAdminData';
 import { formatOrderAmount } from '../lib/orderMoney';
+import { useBaliReceipts } from '../components/shared/useBaliReceipts';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
@@ -44,9 +45,8 @@ export default function OrderHistoryPage() {
     ...REVOCABLE_QUERY,
   });
 
+  const orders = useBaliReceipts(data?.orders ?? []);
   if (!authed) return null;
-
-  const orders = data?.orders ?? [];
 
   return (
     <div className="page-column pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
@@ -79,18 +79,19 @@ export default function OrderHistoryPage() {
           {orders.map(order => {
             // Same derived stage the detail page reads, so a customer moving
             // between the two never sees the order described two ways.
-            const journey = normalizeJourney(order.journey);
+            const { receipt } = order;
+            const journey = receipt?.journey ?? normalizeJourney(order.journey);
             const refundLabel = refundProgress(order, journey);
-            const estimate = order.quote_before_payment === true;
-            const amount = formatOrderAmount(order.total_amount_usd, order.currency, rates);
-            const offersPayment = !estimate && offersOrderPayment(order.status, journey, order.payment);
+            const amountLabel = receipt ? (receipt.bali.total_idr == null ? 'Subtotal' : '') : order.quote_before_payment ? 'Estimate' : '';
+            const amount = receipt?.amount ?? formatOrderAmount(order.total_amount_usd, order.currency, rates);
+            const offersPayment = receipt ? receipt.canPay : !order.quote_before_payment && offersOrderPayment(order.status, journey, order.payment);
             return (
             <li key={order.id}>
               <button
                 type="button"
                 onClick={() => navigate(`/account/orders/${encodeURIComponent(order.id)}`)}
                 className="w-full min-h-tap border border-tea-border bg-tea-surface px-4 py-3 flex items-center justify-between gap-4 text-left hover:border-tea-gold/30 transition-colors"
-                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${estimate ? 'Estimate ' : ''}${amount}`}
+                aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${amountLabel ? amountLabel + ' ' : ''}${amount}`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -110,7 +111,7 @@ export default function OrderHistoryPage() {
                 </div>
                 <div className="text-right flex items-center gap-2 shrink-0">
                   <p className="text-ui-14 text-tea-text font-medium">
-                    {estimate && <span className="block text-ui-12 text-tea-text-sec">Estimate</span>}
+                    {amountLabel && <span className="block text-ui-12 text-tea-text-sec">{amountLabel}</span>}
                     {amount}
                   </p>
                   <Icons.ChevronRight className="w-4 h-4 text-tea-text-sec" aria-hidden="true" />
@@ -122,17 +123,18 @@ export default function OrderHistoryPage() {
                   an invitation to send money against it. */}
               {offersPayment && (
                 <>
-                  <PayOrderAction payment={order.payment} reference={order.invoice_number} className="mt-2 px-4" />
+                  <PayOrderAction payment={order.payment} reference={order.invoice_number} className="mt-2 px-4"
+                    confirmTotal={Boolean(receipt)} reservationDeadline={receipt?.deadline} />
                   {/* Collapsed to a single line until it is used, so a list of
                       orders stays a list rather than a column of forms. */}
-                  <ReportPaymentAction
+                  {!receipt && <ReportPaymentAction
                     payment={order.payment}
                     source={{ kind: 'account', invoiceId: order.id }}
                     onReported={() => {
                       void queryClient.invalidateQueries({ queryKey: ['me', 'orders'] });
                     }}
                     className="mt-2 px-4"
-                  />
+                  />}
                 </>
               )}
             </li>

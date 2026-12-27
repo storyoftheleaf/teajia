@@ -23,6 +23,8 @@ interface CartItemProps {
   priceChanged?: boolean;
   /** What the shop has of this tea now, once the catalogue is read; the order offers no more than that. */
   stockGrams?: number;
+  /** Bali orders show the full local price irrespective of the shop's browsing currency. */
+  formatLocalPrice?: (usd: number) => string;
 }
 
 /**
@@ -40,16 +42,17 @@ interface CartItemProps {
  * Every figure is set in the numeral face and every line that holds a figure
  * aligns on the baseline, so a price never sits lower than the name beside it.
  */
-export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged, stockGrams }) => {
+export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged, stockGrams, formatLocalPrice }) => {
   const { total, plainTotal, symbol, perGramExact } = useShopPrice();
   const fixedPack = item.exactPackPriceUsd != null;
-  const displayPrice = fixedPack ? (usd: number) => formatPersonalTeaMoney(usd, 'USD') : total;
+  const displayPrice = fixedPack ? (usd: number) => formatPersonalTeaMoney(usd, 'USD') : formatLocalPrice ?? total;
   /* The size tiles carry the bare mark of the money, "¥142" or "$15", not the
      country-qualified one ("CN¥", "NT$") the rest of the panel uses: the
      picker above already says which yuan or dollar it is, and six tiles in a
      row repeating "CN" was the clutter Adrian asked to remove. */
   const tileMark = symbol.replace(/^[A-Z]+(?=[^A-Za-z])/, '');
   const tilePrice = (usd: number) => {
+    if (formatLocalPrice) return formatLocalPrice(usd);
     const plain = plainTotal(usd);
     const lead = /^[~-]/.test(plain) ? plain[0] : '';
     return lead + tileMark + plain.slice(lead.length);
@@ -155,13 +158,17 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 {item.name}
               </Link>
             </h3>
-            <span className="num text-ui-20 leading-none text-tea-text shrink-0">{displayPrice(item.totalPrice)}</span>
+            {!formatLocalPrice && <span className="num text-ui-20 leading-none text-tea-text shrink-0">{displayPrice(item.totalPrice)}</span>}
           </div>
-          <p className="font-body text-ui-13 text-tea-text-sec">
+          {formatLocalPrice ? <p className="flex flex-wrap items-baseline gap-x-2 num text-ui-15 text-tea-text-sec">
+            {showVariant && <span>{item.variant}</span>}
+            {isTea && <span>{packs > 1 ? `${packs} × ` : ''}{packGrams} g ·</span>}
+            <span>{displayPrice(item.totalPrice)}</span>
+          </p> : <p className="font-body text-ui-13 text-tea-text-sec">
             {meta && <span>{meta}</span>}
             {meta && isTea && <span aria-hidden="true">{' · '}</span>}
             {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
-          </p>
+          </p>}
           {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
           {tooMuch && <p role="status" className="font-body text-ui-13 text-tea-text">{inStock} g left. Choose a smaller amount.</p>}
         </div>
@@ -175,17 +182,20 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
         >
           {quotes.map(q => {
             const on = q.grams === packGrams && !otherIsLive;
+            // The ladder quotes an unrounded pack. Bali converts the whole
+            // dollar price of that pack, just as the catalogue does.
+            const packUsd = formatLocalPrice ? Math.ceil(q.totalUsd) : q.totalUsd;
             return (
               <button
                 type="button"
                 key={q.grams}
                 onClick={event => { setShowOther(false); setGrams(q.grams, event.detail === 0 ? 'selected' : undefined); }}
                 aria-pressed={on}
-                aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
+                aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(packUsd)}`}
                 className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(on)}`}
               >
                 <span className="num text-ui-13 leading-none">{q.whole ? `Whole ${q.grams}g` : `${q.grams}g`}</span>
-                <span className="num text-ui-12 leading-none text-tea-text-sec">{tilePrice(q.totalUsd)}</span>
+                <span className="num text-ui-12 leading-none text-tea-text-sec">{tilePrice(packUsd)}</span>
               </button>
             );
           })}

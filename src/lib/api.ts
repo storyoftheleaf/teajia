@@ -187,14 +187,12 @@ export interface InquiryItem {
   totalPrice?: number;
 }
 
-// Who this order is paid to, and the link that takes the customer to their
-// transfer details. Resolved worker-side so every surface renders the same
-// link. `pay_url` is null whenever `has_methods` is false: that tea master has
-// published no transfer details, and no button should be rendered.
+// The worker resolves the private transfer link. No matching method means no payment button.
 export interface InvoicePayment {
   recipient_slug: string | null;
   recipient_name: string | null;
   pay_url: string | null;
+  bali?: import('./baliOrder').BaliOrder;
   has_methods: boolean;
   /** Line items plus shipping, in USD. There is no total column on invoices. */
   total_usd: number;
@@ -202,11 +200,7 @@ export interface InvoicePayment {
   paid_usd: number;
   /** Approved Tea Credit already applied to the balance. */
   credit_usd?: number;
-  /**
-   * Total minus paid, never below zero, and what `pay_url` now asks for. After
-   * a confirmed part payment the link asks for the balance, not the total.
-   * `pay_url` is null once this reaches zero.
-   */
+  /** Outstanding book balance. Bali payment links use the locked rupiah total. */
   outstanding_usd: number;
   /** Reports the customer has sent that are still waiting to be confirmed. */
   claims_pending: number;
@@ -314,6 +308,7 @@ export interface PaymentClaimResult {
 }
 
 export interface InquiryRecord {
+  bali?: import('./baliOrder').BaliOrder;
   id: string;
   account_id: string;
   name: string;
@@ -2024,13 +2019,13 @@ export const api = {
     },
     // Money the operator has seen arrive. Lands confirmed in one step, and the
     // invoice's payment_status is recomputed from the ledger before returning.
-    recordPayment: async (id: string, input: RecordPaymentInput): Promise<InvoicePaymentOutcome & { payment_id: string }> => {
+    recordPayment: async (id: string, input: RecordPaymentInput | (Omit<RecordPaymentInput, 'amount_usd'> & { amount_idr: number; request_id: string })): Promise<InvoicePaymentOutcome & { payment_id: string }> => {
       return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(id)}/payments`, {
         method: 'POST',
         body: JSON.stringify(input),
       });
     },
-    recordRefund: async (id: string, input: { amount_usd: number; request_id: string; reference?: string; note?: string }): Promise<{ success: true; refund_required: boolean; refunded_usd?: number }> => {
+    recordRefund: async (id: string, input: ({ amount_usd: number; amount_idr?: never } | { amount_idr: number; amount_usd?: never }) & { request_id: string; reference?: string; note?: string }): Promise<{ success: true; refund_required: boolean; refunded_usd?: number }> => {
       return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(id)}/refunds`, {
         method: 'POST', body: JSON.stringify(input), retryTimeouts: true,
       });
@@ -2213,10 +2208,10 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId }),
       });
     },
-    shipInvoice: async (invoiceId: string) => {
+    shipInvoice: async (invoiceId: string, trackingNumber?: string) => {
       return authedFetch(`${API_URL}/api/rpc/ship-invoice`, {
         method: 'POST',
-        body: JSON.stringify({ invoice_id: invoiceId }),
+        body: JSON.stringify({ invoice_id: invoiceId, tracking_number: trackingNumber }),
       });
     },
     retryPaidStock: async (invoiceId: string): Promise<{ success: true; stock: { state: string } }> => {
@@ -3347,6 +3342,15 @@ export const api = {
   },
 
   inquiries: {
+    baliChoice: async (ref: string, action: 'pickup' | 'retry', revision: number): Promise<{ success: true }> => {
+      const response = await fetchWithTimeout(`${API_URL}/api/inquiries/${encodeURIComponent(ref)}/bali`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, revision }), reportIncident: false,
+      });
+      if (!response.ok) throw new Error('The order changed. Refresh to see the current options.');
+      return response.json();
+    },
     claim: async (trackingToken: string): Promise<{ success: true }> =>
       authedFetch(`${API_URL}/api/inquiries/${encodeURIComponent(trackingToken)}/claim`, { method: 'POST', retryTimeouts: true }),
     create: async (data: {
@@ -3362,6 +3366,7 @@ export const api = {
       delivery_city?: string;
       delivery_state?: string;
       pickup?: boolean;
+      bali_method?: import('./baliOrder').BaliMethod;
       us_shipping_postcode?: string;
       delivery_country?: 'US';
       notes?: string;
@@ -3371,7 +3376,7 @@ export const api = {
       source: 'whatsapp' | 'email' | 'copy' | 'website';
       /** Launch 1: the session thank-you this order began from (src/lib/orderVia.ts). */
       via?: string;
-    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number | null; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
+    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; bali?: import('./baliOrder').BaliOrder; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number | null; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
       const token = getToken();
       if (expectedUserId !== undefined && (getTokenClaims(token)?.sub ?? null) !== expectedUserId) {
         throw new Error('The signed-in person changed before this order could be sent.');
@@ -4644,6 +4649,7 @@ export const api = {
     },
     orders: async (): Promise<{
       orders: Array<{
+        bali?: import('./baliOrder').BaliOrder;
         id: string;
         invoice_number: string;
         status: string;
@@ -5161,16 +5167,15 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, shop_slug: typeof data.invoice.shop_slug === 'string' ? data.invoice.shop_slug : null, shop_name: typeof data.invoice.shop_name === 'string' ? data.invoice.shop_name : null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, received_at: data.invoice.received_at ?? null, paid_at: data.invoice.paid_at ?? null, words: data.invoice.words ?? {}, contact: { whatsapp: data.invoice.contact?.whatsapp ?? null, email: data.invoice.contact?.email ?? null }, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { bali: data.invoice.bali, invoice_number: data.invoice.invoice_number ?? null, shop_slug: typeof data.invoice.shop_slug === 'string' ? data.invoice.shop_slug : null, shop_name: typeof data.invoice.shop_name === 'string' ? data.invoice.shop_name : null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, received_at: data.invoice.received_at ?? null, paid_at: data.invoice.paid_at ?? null, words: data.invoice.words ?? {}, contact: { whatsapp: data.invoice.contact?.whatsapp ?? null, email: data.invoice.contact?.email ?? null }, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
-    // "I've paid" on an invoice's pay link: a report the shop then confirms.
-    // Needs no account; the link's own token is the permission.
-    reportPaidFromLink: async (slug: string, token: string): Promise<Partial<PaymentClaimResult> & { already?: boolean }> => {
+    // The private invoice link authorizes a report. Only the seller confirms receipt.
+    reportPaidFromLink: async (slug: string, token: string, bali?: import('./baliOrder').BaliOrder): Promise<Partial<PaymentClaimResult> & { already?: boolean }> => {
       const res = await fetchWithTimeout(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/paid`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token }),
+        body: JSON.stringify(bali ? { token, amount: bali.total_idr, currency: 'IDR', revision: bali.revision } : { token }),
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;

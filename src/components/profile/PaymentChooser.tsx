@@ -7,6 +7,7 @@ import { canonicalCurrency, isoCurrencyCode } from '../../lib/currency';
 import type { Currency } from '../../admin/types';
 import { PaymentOrderSummary } from './PaymentOrderSummary';
 import { looksLikePastedDetails, methodCurrency, pastedLines } from './pastedPayment';
+import { formatRupiah } from '../../lib/baliOrder';
 import { formatLocalAmount, localAmountNote } from './profileDomain';
 import type { PaymentContext, PaymentLocalAmount, PaymentMethod, PaymentOrderSummaryData } from './types';
 
@@ -206,7 +207,8 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
   // own would become the amount the customer thinks they owe.
   const localFigure = context.amount ? formatLocalAmount(local) : null;
   const localNote = localFigure ? localAmountNote(local, context) : null;
-  const amountText = context.amount ? `${context.currency ? `${context.currency} ` : ''}${context.amount}` : null;
+  const wholeRupiah = context.currency === 'IDR' && context.amount != null && Number.isSafeInteger(Number(context.amount));
+  const amountText = wholeRupiah ? formatRupiah(Number(context.amount)) : context.amount ? `${context.currency ? `${context.currency} ` : ''}${context.amount}` : null;
 
   return (
     <div>
@@ -217,7 +219,7 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
                 approximation with a copy button beside it is an invitation to
                 paste it into a transfer. */}
             {amountText && (
-              <Field label="Amount" value={amountText} mono>
+              <Field label="Amount" value={wholeRupiah ? String(Number(context.amount)) : amountText} mono>
                 <strong data-testid="payment-amount" className="font-medium">{amountText}</strong>
               </Field>
             )}

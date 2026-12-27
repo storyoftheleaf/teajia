@@ -281,7 +281,9 @@ export function useYourPiles(input: YourPilesInput): { piles: Pile[]; tidy: () =
   const seats = tableRows.reduce((sum, row) => sum + (row.testId === 'ledger-ask-seat' && !row.dim ? row.count ?? 1 : 0), 0);
   // Said to be paid is worked through above; the rest is still to come. When
   // the waiting list could not be read, those are kept here instead.
-  const later = (invoicesTable?.waiting ?? []).filter(invoice => !invoice.claimed || attentionItems === null);
+  const later = (invoicesTable?.waiting ?? []).filter(invoice => invoice.bali
+    ? !items.some(item => item.bali && item.invoice_id === invoice.id)
+    : !invoice.claimed || attentionItems === null);
   const shop = attentionItems !== null || invoicesTable !== null;
   const forYou: Pile = { id: 'you', rows: you };
   const work: Pile[] = [

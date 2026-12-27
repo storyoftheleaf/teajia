@@ -16,13 +16,15 @@ import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
 import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
 import { Link, useNavigate } from 'react-router-dom';
 import type { AttentionItem } from '../../../lib/attentionTypes';
+import { formatRupiah } from '../../../lib/baliOrder';
+import { sentInvoicePath } from '../../../lib/sentPaths';
 import { useIsWide } from '../../../hooks/useIsWide';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { actionLabel, askFor, needsPrice, needsQuote, needsStock, quotePath } from '../../../admin/components/today/todayWords';
 import { TeaCup } from '../../TeaCupIcon';
 import { Button } from '../../shared/Button';
 import { MarkPaidButton } from '../../shared/MarkPaidButton';
-import { openedNote, standingNote, type WaitingInvoice } from '../invoicesWaiting';
+import { localInvoice, localStanding, openedNote, owedAmount, owedTotal, standingNote, type WaitingInvoice } from '../invoicesWaiting';
 import { daysWord } from '../primitives';
 import { LEDGER_LABEL, LedgerAsk, QuietAsks, type LedgerActionDef } from './ledgerParts';
 import { OpenedAsk, OpenedOrder, Question, type OrderFace } from './OpenedRow';
@@ -74,7 +76,7 @@ export const pileCount = (pile: Pile, moves: OrderMoves) => pile.rows.reduce((su
 const oldest = (pile: Pile, moves: OrderMoves) => Math.max(0, ...pile.rows.filter(row => !isDone(row, moves)).map(row => daysWaited(row.order?.waiting_since ?? row.since) ?? 0));
 
 /** Can be chosen with others: a payment said to be sent, a parcel whose teas are already taken. */
-const choosable = (row: PileRow, moves: OrderMoves) => Boolean(row.order && !isDone(row, moves) && (row.order.kind === 'claim' || (row.order.kind === 'unsent' && !needsStock(row.order))));
+const choosable = (row: PileRow, moves: OrderMoves) => Boolean(row.order && !row.order.bali && !isDone(row, moves) && (row.order.kind === 'claim' || (row.order.kind === 'unsent' && !needsStock(row.order))));
 
 export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf }: {
   piles: Pile[];
@@ -145,6 +147,16 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
   const drawRow = (from: Pile, row: PileRow) => {
     if (row.node) return <React.Fragment key={row.key}>{row.node}</React.Fragment>;
     const item = row.order;
+    if (item?.bali) {
+      const bali = localInvoice(item.bali);
+      const to = quotePath(item);
+      const amount = item.kind === 'claim' ? item.bali.total_idr : item.kind === 'refund' ? bali.paid_idr : bali.total_idr;
+      const total = amount == null ? null : formatRupiah(amount);
+      return <LedgerAsk key={row.key} testId={`today-${itemKey(item)}`} title={capital(item.person ?? item.label)}
+        note={item.kind === 'refund' ? 'Refund due' : needsStock(item) ? 'Check stock' : localStanding(bali, item.kind === 'claim')}
+        amount={wide ? total : null} meta={wide ? null : total} onOpen={() => navigate(to)}
+        actions={[{ label: 'Open in Sales', to, primary: true }]} />;
+    }
     const settled = item ? moves.done.get(itemKey(item)) : undefined;
     const waited = daysWaited(item?.waiting_since ?? row.since);
     const line = settled?.words ?? (item ? capital(orderLine(item)) : row.line);
@@ -181,12 +193,11 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
   const drawLater = (from: Pile) => {
     const waiting = from.later ?? [];
     if (waiting.length === 0) return null;
-    const owed = waiting.filter(invoice => !invoice.draft);
-    const total = sumWords(Math.round(owed.reduce((sum, invoice) => sum + invoice.outstanding_usd, 0) * 100) / 100);
+    const total = owedAmount(owedTotal(waiting), sumWords);
     return (
       <div className="border-t border-tea-border" data-block="money">
         <div className="flex min-h-14 items-center justify-between gap-3">
-          <span className="font-sans text-ui-13 text-tea-text-sec" data-testid="ledger-later">Still to come: {waiting.length} {waiting.length === 1 ? 'invoice' : 'invoices'}, {total}</span>
+          <span className="font-sans text-ui-13 text-tea-text-sec" data-testid="ledger-later">Still to come: {waiting.length} {waiting.length === 1 ? 'invoice' : 'invoices'}{total && `, ${total}`}</span>
           <Button variant="quiet" className="-mr-2" onClick={() => setLater(laterShown ? null : '1')} aria-expanded={laterShown}>{laterShown ? 'Hide' : 'Show'}</Button>
         </div>
         {laterShown && (
@@ -194,6 +205,14 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
             {waiting.map(invoice => {
               const key = `later-${invoice.id}`;
               const waited = daysWaited(invoice.created_at);
+              if (invoice.bali) {
+                const bali = localInvoice(invoice.bali, invoice.payment);
+                const to = sentInvoicePath(invoice.id);
+                const total = bali.total_idr == null ? null : formatRupiah(bali.total_idr);
+                return <LedgerAsk key={key} testId={`table-invoice-${invoice.id}`} title={invoice.customer_name || invoice.invoice_number}
+                  note={standingNote(invoice)} amount={wide ? total : null} meta={wide ? null : total}
+                  actions={[{ label: 'Open in Sales', to }]} onOpen={() => navigate(to)} />;
+              }
               const line = [invoice.invoice_number, standingNote(invoice), invoice.draft ? '' : openedNote(opens.data?.find(send => send.id === invoice.id))].filter(Boolean).join(', ');
               return (
                 <LedgerAsk key={key} testId={`table-invoice-${invoice.id}`} title={invoice.customer_name || invoice.invoice_number || 'Invoice'} note={line}

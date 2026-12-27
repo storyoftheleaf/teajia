@@ -319,6 +319,11 @@ CREATE TABLE IF NOT EXISTS invoices (
     fulfillment_method TEXT CHECK (fulfillment_method IS NULL OR fulfillment_method IN ('bali_pickup', 'us_shipping')),
     shipping_quote_status TEXT CHECK (shipping_quote_status IS NULL OR shipping_quote_status IN ('requested', 'confirmed')),
     shipping_quote_revision INTEGER NOT NULL DEFAULT 0,
+    bali_method TEXT CHECK (bali_method IS NULL OR bali_method IN ('gosend','pickup')),
+    bali_rate REAL CHECK (bali_rate > 0),
+    bali_subtotal_idr INTEGER CHECK (bali_subtotal_idr > 0),
+    bali_fare_idr INTEGER CHECK (bali_fare_idr >= 0),
+    bali_unavailable INTEGER NOT NULL DEFAULT 0 CHECK (bali_unavailable IN (0,1)),
     tracking_number TEXT,
     stock_exception TEXT,
     source_inquiry_id TEXT,
@@ -428,6 +433,36 @@ CREATE TABLE IF NOT EXISTS invoice_payments (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_invoice_payment_request_once
   ON invoice_payments(account_id, invoice_id, request_id) WHERE request_id IS NOT NULL;
+-- The protected invoice link, the operator and agent tools all use this ledger.
+-- One payment is for the full confirmed local price. Repeated request IDs are
+-- handled by the existing unique index. Never let two confirmations race.
+CREATE TRIGGER IF NOT EXISTS bali_transfer_on_insert
+BEFORE INSERT ON invoice_payments
+WHEN EXISTS (
+  SELECT 1 FROM invoices i WHERE i.id=NEW.invoice_id AND i.bali_method IS NOT NULL
+    AND (i.account_id<>NEW.account_id OR i.status<>'Pending' OR i.deleted_at IS NOT NULL
+      OR i.fulfillment_claim_token IS NOT NULL OR i.bali_fare_idr IS NULL OR NEW.currency IS NOT 'IDR'
+      OR NEW.amount_original IS NOT (i.bali_subtotal_idr + i.bali_fare_idr)
+      OR NEW.amount_usd IS NOT ROUND(i.shipping_cost_usd + (
+           SELECT SUM(l.quantity*l.price_at_sale) FROM invoice_line_items l
+           WHERE l.invoice_id=i.id AND l.account_id=i.account_id), 2)
+      OR NOT (julianday(i.order_payment_deadline)>julianday('now'))
+      OR i.order_payment_deadline IS NULL
+      OR EXISTS (SELECT 1 FROM invoice_payments p WHERE p.invoice_id=i.id
+        AND p.status IN ('claimed','confirmed') AND (NEW.request_id IS NULL OR p.request_id IS NOT NEW.request_id)))
+)
+BEGIN SELECT RAISE(ABORT, 'bali_transfer_conflict'); END;
+
+CREATE TRIGGER IF NOT EXISTS bali_transfer_on_confirmation
+BEFORE UPDATE OF status ON invoice_payments
+WHEN NEW.status='confirmed' AND OLD.status<>'confirmed' AND EXISTS (
+  SELECT 1 FROM invoices i WHERE i.id=NEW.invoice_id AND i.bali_method IS NOT NULL
+    AND (i.status<>'Pending' OR i.deleted_at IS NOT NULL OR i.bali_fare_idr IS NULL
+      OR NEW.currency IS NOT 'IDR' OR NEW.amount_original IS NOT (i.bali_subtotal_idr + i.bali_fare_idr)
+      OR EXISTS (SELECT 1 FROM invoice_payments p WHERE p.invoice_id=i.id AND p.id<>NEW.id AND p.status='confirmed'))
+)
+BEGIN SELECT RAISE(ABORT, 'bali_transfer_conflict'); END;
+
 CREATE TRIGGER IF NOT EXISTS invoice_payment_no_confirmed_on_void_insert
 BEFORE INSERT ON invoice_payments
 WHEN NEW.status='confirmed' AND EXISTS (SELECT 1 FROM invoices WHERE id=NEW.invoice_id AND account_id=NEW.account_id AND status='Void')

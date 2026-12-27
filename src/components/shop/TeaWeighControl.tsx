@@ -122,6 +122,8 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
 
   // Outside the shop every price box reads the same way, in the visitor's chosen currency.
   const priceText = current.price ?? (item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
+  // The fixed line on an invoice shows both its weight and its full currency amount.
+  const invoiceAmount = current.price != null && options.length === 1 && !onAddToCart && !onChooseAmount && !href;
   const priceBox = 'tea-weigh-price flex h-9 items-baseline justify-center gap-2 whitespace-nowrap px-1 pt-[10px]';
   const countClass = `rounded ${linkedSteps ? 'tap-target flex-1' : 'px-1.5 py-2 -my-1'} focus-visible:outline focus-visible:outline-tea-gold`;
   const countWord = (count ?? (item.exactPackPriceUsd == null ? 'weigh' : 'pack')) === 'pack' ? 'Pack' : 'Weigh';
@@ -137,7 +139,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   return (
     // `tea-weigh-price` draws the box; `tea-weigh` and `tea-weigh-steps` are
     // the names a row's photo look reseats the price by (card-utilities.css).
-    <div className={`tea-weigh flex flex-col items-stretch gap-0.5 sm:gap-1.5 ${linkedSteps ? 'w-[116px]' : 'w-[92px] sm:w-[116px]'}`}>
+    <div className={`tea-weigh flex flex-col items-stretch gap-0.5 sm:gap-1.5 ${invoiceAmount ? 'w-max' : linkedSteps ? 'w-[116px]' : 'w-[92px] sm:w-[116px]'}`}>
       {href ? (
         <Link to={href} onClick={event => event.stopPropagation()} onKeyDown={stopKeys}
           aria-label={`${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`} className={priceBox}>
