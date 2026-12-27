@@ -31,10 +31,8 @@ import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
 import { salesPathFromCollections, salesPathFromSent } from '../lib/sentPaths';
-import { sampleBatchesFrom, stockPathFromCurate } from '../lib/curatePaths';
+import { sampleBatchesFrom, stockPathFromCurate, stockPathFromCurateV2 } from '../lib/curatePaths';
 import { carryQuery } from './carryQuery';
-import { curateV2Target } from './curateV2Address';
-import { useAdminBack } from './hooks/useAdminBack';
 import { AdminHistoryBar } from './components/AdminHistoryBar';
 import { ManageRoomTabs } from '../components/ManageRoomTabs';
 
@@ -104,9 +102,7 @@ const LogisticsMapPage = lazyPreload(() => import('./views/LogisticsMapPage').th
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
 const FairCapture = lazyPreload(() => import('../components/curate/fair/FairCapture'));
 const StockBringIn = React.lazy(() => import('./components/inventory/stock/StockBringIn'));
-const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
-import type { CompassMode } from '../components/TeaCompass';
-import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
+const CurateParts = import.meta.env.DEV ? React.lazy(() => import('./dev/CurateParts')) : null; // for the browser suite
 import { sharedStockRecordHref } from '../lib/sharedTeaRecord';
 import { withParam } from './components/inventory/helpers';
 const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
@@ -135,60 +131,20 @@ const BringInDoor: React.FC<{ onStockSheet: () => void }> = ({ onStockSheet }) =
   return used ? <React.Suspense fallback={null}><StockBringIn onStockSheet={onStockSheet} /></React.Suspense> : null;
 };
 
-/** Reads ?tab= and ?entry= query params and passes them to TeaCompass */
-const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
-  const [params] = useSearchParams();
-  const navigate = useNavigate();
+/** Curate's page is closed (Adrian, 2026-12-27): every address it had opens Stock. */
+const CurateToStock: React.FC<{ v2?: boolean }> = ({ v2 }) => {
   const location = useLocation();
-  const tab = params.get('tab');
-  const entryId = params.get('entry');
-  const capture = params.get('capture');
-  const developProductId = params.get('developProduct');
-  const developTea = developProductId ? sharedStockRecordHref(developProductId, 'tea') : null;
-  const initialMode: CompassMode | undefined =
-    tab === 'buying' || tab === 'ledger' || tab === 'orders' ? 'buying' :
-    tab === 'sourcing' ? 'sourcing' : tab === 'capture' ? 'sourcing' :
-    tab === 'samples' ? 'sourcing' :
-    // 'tasting' kept as a back-compat alias for the old query param.
-    // The internal name is now 'library' since this view is the Library of
-    // past compass captures, not the Tasting surface (that lives at
-    // /account/journal).
-    tab === 'tasting' ? 'library' : tab === 'browse' ? 'library' :
-    tab === 'library' ? 'library' :
-    undefined;
-  const initialCaptureOption: 'tea' | 'teaware' | undefined =
-    capture === 'teaware' ? 'teaware' :
-    capture === 'tea' ? 'tea' :
-    undefined;
-  // A link followed here (from AR Create, or an old one) opens in Stock. Asked once, on
-  // arrival: a record opened inside the Library writes the same address and stays.
-  const [arrival] = useState(() => stockPathFromCurate(location.search));
-  if (arrival) return <Navigate to={arrival} replace />;
-  // Develop this tea starts from the tea itself in Stock.
+  const develop = new URLSearchParams(location.search).get('developProduct');
+  const developTea = develop && sharedStockRecordHref(develop, 'tea');
   if (developTea) return <Navigate to={carryQuery(developTea, location.search)} replace />;
-  // Curate wears the redesign Adrian picked (2026-12-01): look B, the tinted
-  // card with its line of figures, and Waiting as the Library, guided.
-  return (
-    <CurateRedesignProvider value={NEW_CURATE}>
-    <TeaCompass
-      onBack={onBack}
-      initialMode={initialMode}
-      initialEntryId={entryId || undefined}
-      initialCaptureOption={initialCaptureOption}
-      initialBringIn={params.get('bring') === '1'}
-      // A screen change inside Curate is its own history entry, so browser back
-      // and forward step between Source, Library and Buying. Only the screen is
-      // carried: an entry or capture param would re-open that record on arrival.
-      onModeChange={(mode) => navigate({ pathname: location.pathname, search: `?tab=${mode}` })}
-    />
-    </CurateRedesignProvider>
-  );
+  if (v2) return <Navigate to={stockPathFromCurateV2(location.search)} replace />;
+  return <Navigate to={stockPathFromCurate(location.search)} replace />;
 };
 
 // Start loading a room when someone reaches for its link (routePreload.ts).
 // An idle browser can still have a busy connection loading the current room.
 const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
-  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/stock/walk', ShelfWalkView], ['/admin/capture', DraftsView],
+  ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/stock/walk', ShelfWalkView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
   ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
   ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
@@ -228,9 +184,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
-  // Curate's header back leaves Curate. Opened straight in, there is no earlier
-  // admin page, so it goes to the shop rather than off the site.
-  const curateBack = useAdminBack('/');
 
   // Zustand Store
   const {
@@ -366,7 +319,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   }, [location.pathname, location.search]);
   const isOnCapture = location.pathname.includes('/admin/capture');
   const isOnIntake = location.pathname.includes('/admin/intake');
-  const isOnHome = location.pathname === '/admin/' || location.pathname === '/admin/compass';
   const isLocalTeaReferenceReview = TEA_REFERENCE_PREVIEW_ENABLED && location.pathname === '/admin/wisdom';
 
   // React Query Hooks, only fetch when authenticated to avoid 401 errors on initial load
@@ -512,37 +464,19 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
         <div className={`flex-1 relative min-h-0 ${isOnInventory || isOnCapture || isOnIntake ? 'overflow-hidden' : 'overflow-y-auto pb-nav scroll-pb-nav'}`}>
           <Routes>
               <Route path="/" element={null} />
-              <Route path="home" element={<Navigate to={carryQuery("../compass", location.search)} replace />} />
+              <Route path="home" element={<CurateToStock />} />
 
+              <Route path="compass" element={<CurateToStock />} />
+              <Route path="compass-playbook" element={<CurateToStock />} />
+              <Route path="compass-current" element={<CurateToStock />} />
+              <Route path="compass/v2" element={<CurateToStock v2 />} />
+              <Route path="curate/v2" element={<CurateToStock v2 />} />
+              {CurateParts && <Route path="curate-parts" element={<AdminPage><CurateParts /></AdminPage>} />}
               {/* Member tools, all authenticated members */}
-              <Route path="compass" element={
-                <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <AdminPage>
-                    <CompassWithMode onBack={curateBack} />
-                  </AdminPage>
-                </ProtectedRoute>
-              } />
               {/* Fair capture: a maker's card and bags, one tap each, sent to Curate imports. */}
               <Route path="compass/fair" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
                   <FairCapture />
-                </ProtectedRoute>
-              } />
-              {/* Curate version 2 is gone; its old addresses land on the live Curate. */}
-              <Route path="compass/v2" element={<Navigate to={carryQuery(curateV2Target(location.search), location.search)} replace />} />
-              <Route path="curate/v2" element={<Navigate to={carryQuery(curateV2Target(location.search), location.search)} replace />} />
-              <Route path="compass-playbook" element={
-                <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <AdminPage>
-                    <CompassWithMode onBack={curateBack} />
-                  </AdminPage>
-                </ProtectedRoute>
-              } />
-              <Route path="compass-current" element={
-                <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <AdminPage>
-                    <CompassWithMode onBack={curateBack} />
-                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="capture" element={
@@ -724,7 +658,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
         )}
 
         <UndoKey say={showToast} />
-        <CommandPalette onAddProduct={() => navigate(canManageInventory ? '/admin/stock?bring=1' : '/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
+        <CommandPalette onAddProduct={() => navigate('/admin/stock?bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
 
       </main>
     </div>

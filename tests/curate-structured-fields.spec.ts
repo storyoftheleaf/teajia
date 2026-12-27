@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
 import { openFilesAndHistory, openPart } from './helpers/teaRecord';
 
-for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
+for (const [tree, path] of [['Curate', '/admin/curate-parts']] as const) {
   test(`${tree} stores sourcing facts in fields and keeps incomplete route prices local`, async ({ page }, testInfo) => {
     await installCompassHarness(page, { compassEntries: [{ id: 'structured-tea', account_id: 'acct-bali', name: 'HTH sample', type: 'Shou', category: 'tea', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' }] });
     for (const [endpoint, body] of [['suggestions', { suggestions: [] }], ['todos', { todos: [] }], ['receipt-proposals', { proposals: [] }], ['drive', { files: [], folders: [] }]] as const) {

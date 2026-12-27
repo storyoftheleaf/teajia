@@ -5,7 +5,7 @@ import { isTestSupportFile, REPO_ROOT } from './sourceFiles.testkit';
 
 // GUARD: the old Curate folder is frozen to fixes.
 //
-// src/components/TeaCompass/ (live at /admin/compass) is being replaced by
+// src/components/TeaCompass/ (its parts open inside Stock) is being replaced by
 // Curate built in a neutral folder, src/components/curate/ (see
 // https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/manage-rebuild.md, root cause 2). Curate version 2,
 // the second old folder, was deleted on 2026-11-28. So the folder may not gain a

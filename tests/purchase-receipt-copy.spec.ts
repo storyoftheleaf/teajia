@@ -31,7 +31,7 @@ async function openPurchaseReceipt(page: Page) {
       }],
     } }));
   }, tea);
-  await page.goto('/admin/compass?tab=buying');
+  await page.goto('/admin/curate-parts?tab=buying');
   // Desktop also has the same action beside the spending summary.
   await page.getByRole('button', { name: 'Purchase Order Builder', exact: true }).first().click();
   await page.getByPlaceholder('Vendor Name *').fill('Test supplier');

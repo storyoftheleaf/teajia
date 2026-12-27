@@ -727,7 +727,7 @@ test.describe('Library Waiting in the address', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
   test('opens Waiting from a link, and back returns to All', async ({ page }) => {
-    await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
     const all = page.getByRole('button', { name: /^All \d+$/ });
     await expect(all).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
     await page.getByRole('button', { name: /^Waiting \d+$/ }).click();
@@ -736,7 +736,7 @@ test.describe('Library Waiting in the address', () => {
     await page.goBack();
     await expect(all).toHaveAttribute('aria-pressed', 'true');
     await expect(page).not.toHaveURL(/show=/);
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('button', { name: /^Waiting \d+$/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
   });
 });
@@ -749,7 +749,7 @@ test.describe('Library Waiting brings in Stock teas with no Library card', () =>
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
   test('a Stock tea with no cost waits under what it cost, and opens in Stock', async ({ page }) => {
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const group = page.getByTestId('library-waiting-cost').filter({ visible: true });
     await expect(group).toContainText('Bulk Intake Oolong', { timeout: 15_000 });
     await expect(group.getByRole('link', { name: 'Open in Stock' })).toHaveAttribute('href', '/admin/stock?panel=bulk-1');
@@ -768,7 +768,7 @@ test.describe('Library Waiting holds what agents left and suppliers to reach', (
       compassEntries: [{ id: 'chen-tea', name: 'Chen Oolong', category: 'tea', status: 'noted', vendor_id: 'vendor-chen', linked_customer_id: 'vendor-chen', vendor_name: 'Chen Family', created_at: '2026-11-20T00:00:00.000Z' }],
       agentSuggestions: [find], todos: [todo],
     });
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const found = page.getByTestId('library-waiting-found').filter({ visible: true });
     await expect(found).toContainText('GrokBot', { timeout: 15_000 });
     await found.getByRole('button', { name: 'Pick' }).click();
@@ -793,7 +793,7 @@ test.describe('Library Waiting holds what agents left and suppliers to reach', (
       compassEntries: [{ id: 'waiting-sample', name: 'Waiting Sample', category: 'tea', status: 'noted', sample_state: 'received', created_at: '2026-11-20T00:00:00.000Z' }],
       failRequests: [{ match: 'GET /api/curate/todos', times: 10 }],
     });
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const waiting = page.getByTestId('library-waiting').filter({ visible: true });
     await expect(waiting).toContainText('Waiting Sample', { timeout: 15_000 });
     await expect(waiting.getByText('What your agent left could not be read', { exact: false })).toBeVisible({ timeout: 15_000 });
@@ -807,7 +807,7 @@ test.describe('Library Waiting says when Google Drive needs connecting again', (
       compassEntries: [{ id: 'just-noted', name: 'Just Noted', category: 'tea', status: 'noted', created_at: '2026-11-20T00:00:00.000Z' }],
       drive: { connected: true, needs_reconnect: true },
     });
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const drive = page.getByTestId('library-waiting-drive').filter({ visible: true });
     await expect(drive).toContainText('Curate photos are not being copied', { timeout: 15_000 });
     await expect(drive.getByRole('link', { name: 'Reconnect in Settings' })).toHaveAttribute('href', '/admin/account-settings#drive');
@@ -821,7 +821,7 @@ test.describe('Library Waiting opens at a group named in the address', () => {
     await installCompassHarness(page, {
       compassEntries: [...samples, { id: 'chen-tea', name: 'Chen Oolong', category: 'tea', status: 'noted', vendor_id: 'vendor-chen', linked_customer_id: 'vendor-chen', vendor_name: 'Chen Family', created_at: '2026-11-20T00:00:00.000Z' }],
     });
-    await page.goto('/admin/compass?tab=library&show=waiting&group=reach', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting&group=reach', { waitUntil: 'domcontentloaded' });
     const reach = page.getByTestId('library-waiting-reach').filter({ visible: true });
     await expect(reach).toContainText('Chen Family', { timeout: 15_000 });
     await expect(reach).toBeInViewport();
@@ -835,7 +835,7 @@ test.describe('Library Waiting rows stay where they were tapped', () => {
     await installCompassHarness(page, {
       compassEntries: [{ id: 'tasted', name: 'Honey Orchid Dancong', category: 'tea', type: 'Oolong', status: 'noted', sample_state: 'received', tasting: JSON.stringify({ quality: 8 }), vendor_name: 'Li', created_at: '2026-11-19T00:00:00.000Z' }],
     });
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     // Waiting is the Library, guided: the tea is its Library card under a guide line.
     const decide = page.getByTestId('library-waiting-decide').filter({ visible: true });
     const card = decide.getByTestId('library-entry-tasted');
@@ -864,7 +864,7 @@ test.describe('One arrival sheet', () => {
       compassEntries: [{ id: 'arriving', name: 'Jingmai Gushu', category: 'tea', type: 'Puerh', status: 'incoming', decision: 'selected', vendor_name: 'Wang', created_at: '2026-11-20T00:00:00.000Z' }],
       pendingReceipts: [receipt('r-1', 357), receipt('r-2', 200)],
     });
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const arrivals = page.getByTestId('library-waiting-arrival').filter({ visible: true });
     await arrivals.getByRole('button', { name: 'Review' }).click({ timeout: 15_000 });
     await expect(page).toHaveURL(/arrival=tea%3Aarriving|arrival=tea:arriving/);

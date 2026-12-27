@@ -17,7 +17,7 @@ test('Source records a weighed sample with its full tea name in Stock', async ({
     method: 'POST', data: { name: vendor, type: 'supplier', tags: ['vendor'] },
   })).status).toBe(201);
 
-  await page.goto('/admin/compass');
+  await page.goto('/admin/curate-parts');
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill(name);
   await page.getByTestId('curate-supplier-header').getByRole('button', { name: /^Vendor/ }).click();

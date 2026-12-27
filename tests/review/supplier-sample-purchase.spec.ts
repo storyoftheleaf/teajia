@@ -14,7 +14,7 @@ test('a fractional supplier sample and its purchased stock arrive independently'
   const created = await call(page, owner, '/api/customers', { method: 'POST', data: { name: vendor, type: 'supplier', tags: ['vendor'] } });
   expect(created.status).toBe(201);
 
-  await page.goto('/admin/compass');
+  await page.goto('/admin/curate-parts');
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill(name);
   await page.getByTestId('curate-supplier-header').getByRole('button', { name: /^Vendor/ }).click();

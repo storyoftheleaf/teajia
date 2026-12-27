@@ -313,7 +313,7 @@ test.describe('Curate field capture preservation', () => {
     { query: 'buying', tab: 'Orders' },
   ]) {
     test(`opens ${destination.tab} without creating a capture shell`, async ({ page }) => {
-      await page.goto(`/admin/compass?tab=${destination.query}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`/admin/curate-parts?tab=${destination.query}`, { waitUntil: 'domcontentloaded' });
       await expect(page.getByRole('tab', { name: destination.tab, exact: true }))
         .toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
       await expect.poll(() => page.evaluate(async () => {

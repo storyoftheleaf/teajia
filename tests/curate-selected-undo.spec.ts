@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
 import { openFilesAndHistory } from './helpers/teaRecord';
 
-for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
+for (const [tree, path] of [['Curate', '/admin/curate-parts']] as const) {
   test(`${tree} previews the chosen history entry without an automatic write`, async ({ page }, testInfo) => {
     await installCompassHarness(page, { compassEntries: [{ id: 'undo-tea', account_id: 'acct-bali', name: 'Sample for undo', category: 'tea', status: 'noted', photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' }] });
     await page.route('**/api/curate/attachments?*', route => route.fulfill({ json: [] }));

@@ -89,7 +89,7 @@ test.describe('Library workspace handoffs', () => {
     await expect(row(page).getByRole('button', { name: /Save|Carry|Pass|Add to/ })).toHaveCount(0);
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => localStorage.setItem('teajia_theme', value), theme);
-      await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+      await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
       await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
       await expect(row(page)).toBeVisible();
       await noOverflow(page);
@@ -170,7 +170,7 @@ test.describe('Library workspace handoffs', () => {
     await page.keyboard.press('Escape');
     // 70 Yuan for 100 g is 0.7 a gram in yuan, where it was 0.1 in dollars at 7 to 1.
     await expect(perGram).toHaveText('0.7');
-    await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
     await expect(perGram).toHaveText('0.7');
     await noOverflow(page);

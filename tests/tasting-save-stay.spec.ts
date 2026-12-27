@@ -7,7 +7,7 @@ test('Save keeps tasting open even after the tea leaves To taste', async ({ page
     id: 'save-stay', category: 'tea', name: 'Save in place tea', type: 'Dark',
     vendor_name: 'Hazel Wen', status: 'incoming', created_at: new Date().toISOString(),
   }] });
-  await page.goto('/admin/compass?tab=library');
+  await page.goto('/admin/curate-parts?tab=library');
   await page.getByRole('button', { name: /^To taste/ }).click();
   await expect(page.getByRole('button', { name: /^To taste/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Taste Save in place tea', exact: true }).click();
@@ -27,5 +27,5 @@ test('Save keeps tasting open even after the tea leaves To taste', async ({ page
   await expect(page.getByRole('button', { name: 'Tasting saved', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(nav).toBeHidden();
-  await expect(page).toHaveURL(/\/admin\/compass\?tab=library/);
+  await expect(page).toHaveURL(/\/admin\/curate-parts\?tab=library/);
 });

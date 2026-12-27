@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sampleBatchesHref, stockPathFromCurate } from './curatePaths';
+import { sampleBatchesHref, stockPathFromCurate, stockPathFromCurateV2 } from './curatePaths';
 
 describe('old Curate addresses that open in Stock', () => {
   it('opens a transcript or a computer from AR Create over the samples, encoded', () => {
@@ -15,9 +15,21 @@ describe('old Curate addresses that open in Stock', () => {
     expect(stockPathFromCurate('?sampleOrder=open')).toBe(sampleBatchesHref());
     expect(stockPathFromCurate('?tab=library&sampleOrder=manage&set=a%26b')).toBe('/admin/stock?view=samples&samples=1&sampleBatch=a%26b');
   });
-  it('leaves the screens Curate still holds', () => {
-    for (const search of ['', '?tab=buying', '?tab=library', '?entry=import-1', '?tab=sourcing&entry=import-1']) {
-      expect(stockPathFromCurate(search), search).toBeNull();
-    }
+  it('opens each closed Curate screen where its work is now', () => {
+    const opens: Array<[string, string]> = [
+      ['', '?view=samples'], ['?tab=library', '?view=samples'], ['?tab=samples', '?view=samples'],
+      ['?tab=library&show=waiting&group=reach', '?view=needs'],
+      ['?tab=buying', '?view=way'], ['?tab=ledger', '?view=way'],
+      ['?tab=sourcing', '?bring=1'], ['?capture=teaware', '?bring=1'], ['?tab=library&bring=1', '?bring=1'],
+      ['?tags=1', '?tags=1'],
+      ['?tab=sourcing&entry=import-1', '?view=samples&panel=curate%3Aimport-1'],
+    ];
+    for (const [search, to] of opens) expect(stockPathFromCurate(search), search).toBe(`/admin/stock${to}`);
+  });
+  it('opens version 2 addresses too, whose first screen was Today', () => {
+    expect(stockPathFromCurateV2('')).toBe('/admin/stock?view=needs');
+    expect(stockPathFromCurateV2('?tab=table')).toBe('/admin/stock?bring=1');
+    expect(stockPathFromCurateV2('?tab=orders')).toBe('/admin/stock?view=way');
+    expect(stockPathFromCurateV2('?tab=teas&entry=e1')).toBe('/admin/stock?view=samples&panel=curate%3Ae1');
   });
 });

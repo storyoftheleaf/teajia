@@ -1681,7 +1681,7 @@ test.describe('Imports to finish wait in the Library', () => {
     };
     await page.route('**/api/curate/imports?state=incomplete', route => route.fulfill({ json: { imports: [savedImport] } }));
     await page.route('**/api/curate/imports/batch-w', route => route.fulfill({ json: savedImport }));
-    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
     const row = page.getByTestId('library-waiting-import-row').filter({ visible: true });
     await expect(row).toContainText('Wang price list', { timeout: 15_000 });
     await expect(row).toContainText('One tea to confirm');

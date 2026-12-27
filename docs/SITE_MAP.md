@@ -134,10 +134,10 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | Route | Opens | Gate |
 |---|---|---|
 | `/admin` |  | redirect to `/admin/compass` |
-| `/admin/home` |  | redirect to `/admin/compass` |
-| `/admin/compass` | CompassWithMode | catalog |
-| `/admin/compass-playbook` | CompassWithMode | catalog |
-| `/admin/compass-current` | CompassWithMode | catalog |
+| `/admin/home` |  | redirect to `/admin/stock` |
+| `/admin/compass` | CurateToStock | redirect to `/admin/stock` |
+| `/admin/compass-playbook` | CurateToStock | redirect to `/admin/stock` |
+| `/admin/compass-current` | CurateToStock | redirect to `/admin/stock` |
 | `/admin/capture` | DraftsView | catalog |
 | `/admin/pour` | PourView (pick a tea, type its weight, send the sit) | gather |
 | `/admin/events` | EventsManager | gather |
@@ -357,7 +357,7 @@ Bundles (per NETWORK_ROLLOUT_PLAN): Catalog, Stock, Publish, Gather, Sell, Membe
 - `/admin/products`: Product edit/create (tea profiles)
 - `/admin/network?tab=catalog`: Catalog browse (carry from network, step 2)
 - `/admin/network?tab=suggestions`: Incoming edit suggestions (step 3)
-- `/admin/compass`: Vendor/sourcing UI, tea preference profiling
+- `/admin/compass`: opens Stock
 - `/admin/capture`: Quick data entry for sourcing
 - **Status:** Mostly WIRED (Catalog browse: STUB; Suggestions: STUB per UI brief)
 

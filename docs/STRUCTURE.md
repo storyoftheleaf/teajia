@@ -64,4 +64,4 @@ ops/incidents/         the incident queue a workflow writes
 
 ## Old names still in code
 
-Compass is the old name for Curate (`/admin/compass`, `src/components/TeaCompass/`). `MAGAZINE` is the code value for Read. The Offerings page is served by `StartHerePage.tsx` and `src/pages/start/`. A tea house holds tea spaces; its pages are under `/tea-houses` and `src/pages/teaHouses/`. A contributor is a person's public page.
+Compass is the old name for Curate (`src/components/TeaCompass/`), whose parts now open inside Stock; `/admin/compass` forwards there. `MAGAZINE` is the code value for Read. The Offerings page is served by `StartHerePage.tsx` and `src/pages/start/`. A tea house holds tea spaces; its pages are under `/tea-houses` and `src/pages/teaHouses/`. A contributor is a person's public page.

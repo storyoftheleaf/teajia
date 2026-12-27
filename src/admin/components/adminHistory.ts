@@ -10,7 +10,7 @@ export function historyIndex(): number {
  * back row stays off these so a page never shows two.
  */
 const OWN_BACK: RegExp[] = [
-  /^\/admin\/(compass|compass-playbook|compass-current)(\/|$)/, // Curate's header back
+  /^\/admin\/(compass|curate-parts)(\/|$)/, // Fair capture's own back; Curate's parts for the browser suite
   /^\/admin\/stock(\/|$)/, // Stock's Back sits on its Tea and Wares row
   /^\/admin\/vendors\/[^/]+/,
   /^\/admin\/people\/[^/]+/,

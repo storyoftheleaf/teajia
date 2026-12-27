@@ -207,7 +207,7 @@ test.describe('Curate Source form, default layout', () => {
       id: 'photo-tea', category: 'tea', status: 'noted', name: 'Yiwu Gushu Spring', type: 'Sheng', year: '2021', vendor_name: 'Hazel Wen',
       notes: '', photos: JSON.stringify(['https://img.test/one.svg', 'https://img.test/two.svg']), audio_clips: '[]', created_at: now, updated_at: now,
     }] });
-    await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/curate-parts?tab=library', { waitUntil: 'domcontentloaded' });
     const card = page.getByTestId('library-entry-photo-tea').filter({ visible: true }).first();
     await expect(card.getByTestId('library-photo-thumb')).toContainText('2', { timeout: 15_000 });
     await card.getByRole('button', { name: /^Photos for/ }).click();

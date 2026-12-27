@@ -14,7 +14,7 @@ import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 
 // Curate's own record of the tea, loaded only when a sample is opened, so the
 // Stock list itself stays as light as it was.
-// It wears today's Curate (Want / Reject, the card he picked), as /admin/compass does.
+// It wears today's Curate (Want / Reject, the card he picked).
 type RecordProps = { entryId: string; onClose: () => void; onOpenInventory: (productId: string) => void; onAcquire: (entryId: string) => void; onShare?: (entryId: string) => void };
 const ShareSample = lazy(() => import('../../../../components/TeaCompass/CompassShareModal').then(m => ({ default: m.CompassShareModal })));
 const CurateRecord = lazy(async () => {

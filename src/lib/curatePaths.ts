@@ -15,15 +15,12 @@ export function sampleBatchesFrom(search: string): string {
   return sampleBatchesHref(new URLSearchParams(search).get('set') ?? undefined);
 }
 
-/** Old Curate addresses that meant "the Library", where a tea's record opened. */
-const LIBRARY = ['library', 'browse', 'tasting'];
-
 /**
- * Where an old Curate address (`/admin/compass?...`) now opens in Stock, or null
- * when that screen is still Curate's own. AR Create keeps sending these
- * addresses, so they are translated here for good.
+ * Where an old Curate address (`/admin/compass?...`) opens in Stock. The page is
+ * closed, but AR Create and old bookmarks keep sending these addresses, so they
+ * are translated here for good.
  */
-export function stockPathFromCurate(search: string): string | null {
+export function stockPathFromCurate(search: string): string {
   const old = new URLSearchParams(search);
   const asked = AR_CREATE.find(key => old.has(key));
   if (asked) {
@@ -33,5 +30,18 @@ export function stockPathFromCurate(search: string): string | null {
   }
   if (old.has('sampleOrder')) return sampleBatchesFrom(search);
   const entry = old.get('entry');
-  return entry && LIBRARY.includes(old.get('tab') ?? '') ? sharedTeaRecordHref(entry) : null;
+  if (entry) return sharedTeaRecordHref(entry);
+  if (old.get('tags') === '1') return '/admin/stock?tags=1';
+  const tab = old.get('tab') ?? '';
+  if (tab === 'today' || old.get('show') === 'waiting') return '/admin/stock?view=needs';
+  if (['buying', 'ledger', 'orders'].includes(tab)) return '/admin/stock?view=way';
+  if (['sourcing', 'capture', 'table'].includes(tab) || old.has('capture') || old.get('bring') === '1') return '/admin/stock?bring=1';
+  return '/admin/stock?view=samples';
+}
+
+/** Version 2 (`/admin/compass/v2`) opened on Today when its address named no screen. */
+export function stockPathFromCurateV2(search: string): string {
+  const old = new URLSearchParams(search);
+  if (!old.has('tab')) old.set('tab', 'today');
+  return stockPathFromCurate(`?${old}`);
 }

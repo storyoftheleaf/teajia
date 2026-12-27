@@ -18,7 +18,6 @@ describe('pageTitleFor', () => {
   it('names the sections and Manage rooms in the words the bar and rail carry', () => {
     expect(routeTitle('/shop')).toBe('Shop');
     expect(routeTitle('/read/lessons')).toBe('Lessons');
-    expect(routeTitle('/admin/compass')).toBe('Curate');
     expect(routeTitle('/admin/stock')).toBe('Stock');
     expect(pageTitleFor('/account/')).toBe('Your Table');
   });
