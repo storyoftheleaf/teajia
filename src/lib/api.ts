@@ -2019,7 +2019,7 @@ export const api = {
     },
     // Money the operator has seen arrive. Lands confirmed in one step, and the
     // invoice's payment_status is recomputed from the ledger before returning.
-    recordPayment: async (id: string, input: RecordPaymentInput | (Omit<RecordPaymentInput, 'amount_usd'> & { amount_idr: number; request_id: string })): Promise<InvoicePaymentOutcome & { payment_id: string }> => {
+    recordPayment: async (id: string, input: RecordPaymentInput | (Omit<RecordPaymentInput, 'amount_usd'> & { amount_idr: number; revision: number; request_id: string })): Promise<InvoicePaymentOutcome & { payment_id: string }> => {
       return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(id)}/payments`, {
         method: 'POST',
         body: JSON.stringify(input),

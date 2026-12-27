@@ -187,7 +187,7 @@ describe('cash at pickup in Ubud', () => {
       expect(reply?.match(/Bali time/g)).toHaveLength(1);
       expect(reply).not.toMatch(/transfer|https|GoSend/i);
       expect(baliCash(order, 'Rp203.000')).toEqual({ kind: 'record', input: {
-        method_label: 'Cash at pickup', amount_idr: 203_000, request_id: expect.stringMatching(/^[a-zA-Z0-9_-]{8,128}$/),
+        method_label: 'Cash at pickup', amount_idr: 203_000, revision: pickup.revision, request_id: expect.stringMatching(/^[a-zA-Z0-9_-]{8,128}$/),
       } });
     }
   });
@@ -283,7 +283,7 @@ describe('a single bank transfer per accepted order', () => {
     for (const amount of ['', '242999', '243001', '243000.1', '15.15']) expect(baliTransfer(order, amount, '')).toBeNull();
     const transfer = baliTransfer(order, '243000', ' Bank 44 ');
     expect(transfer).toEqual({ kind: 'record', input: {
-      amount_idr: 243_000, method_label: 'Bank transfer', reference: 'Bank 44', request_id: expect.stringMatching(/^[a-zA-Z0-9_-]{8,128}$/),
+      amount_idr: 243_000, revision: quoted.revision, method_label: 'Bank transfer', reference: 'Bank 44', request_id: expect.stringMatching(/^[a-zA-Z0-9_-]{8,128}$/),
     } });
     expect(baliTransfer(order, 'Rp243.000', 'Bank 44')).toEqual(transfer);
     for (const other of [sale(expired), sale(paid), sale(quoted, { status: 'Void' }), sale({ ...quoted, deadline: expired.deadline })]) {

@@ -119,7 +119,7 @@ import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJs
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
 import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliDestination, baliOrder, baliPaymentRecipient, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
-import { baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
+import { BALI_PICKUP_CASH, baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
@@ -5740,12 +5740,17 @@ async function insertInvoicePayment(env: Env, args: {
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
   const confirmed = args.status === 'confirmed';
+  // A hold can end and be reopened between the payment checks and this write.
+  const local = args.invoice.bali;
+  const values = '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?';
+  const source = local ? `SELECT ${values} FROM invoices i WHERE i.id=? AND i.account_id=?
+    AND i.shipping_quote_revision=? AND (${CHECKOUT_HOLD_DEADLINE_SQL}) IS NOT NULL` : `VALUES (${values})`;
   const written = await env.DB.prepare(
     `INSERT OR IGNORE INTO invoice_payments
        (id, invoice_id, account_id, amount_usd, amount_original, currency,
         method_label, reference, note, status, claimed_by, claimed_at,
         confirmed_by_user_id, confirmed_at, request_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+     ${source}`
   ).bind(
     id, args.invoice.id, args.invoice.account_id, args.amount,
     args.fields.amountOriginal, args.fields.currency,
@@ -5753,6 +5758,7 @@ async function insertInvoicePayment(env: Env, args: {
     args.status, args.claimedBy, now,
     confirmed ? (args.confirmedByUserId ?? null) : null,
     confirmed ? now : null, args.requestId ?? null,
+    ...(local ? [args.invoice.id, args.invoice.account_id, local.revision] : []),
   ).run();
   if (Number(written.meta?.changes || 0) > 0) return { id, inserted: true };
   if (args.requestId) {
@@ -5762,6 +5768,7 @@ async function insertInvoicePayment(env: Env, args: {
       return { id: prior.id as string, inserted: false };
     }
   }
+  if (local) throw new Error('bali_transfer_conflict');
   throw new Error('Payment was not recorded');
 }
 
@@ -6062,7 +6069,9 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
     if (prior && !paymentRequestMatches(prior, fields, fields.amount, 'operator')) {
       return restError(409, 'Review the previously recorded payment.', 'payment_request_conflict');
     }
-    if (!prior && (invoice.bali.state !== 'quoted' ||
+    // An expired pickup can be accepted again at the same price. Older transfer clients omit revision.
+    const checkRevision = fields.methodLabel === BALI_PICKUP_CASH || 'revision' in body;
+    if (!prior && (invoice.bali.state !== 'quoted' || (checkRevision && body.revision !== invoice.bali.revision) ||
         !(await loadCheckoutPaymentHolds(env, [invoice.id])).get(invoice.id)?.payment_deadline)) {
       return restError(409, BALI_STALE, 'bali_transfer_conflict');
     }
@@ -6075,7 +6084,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
       requestId,
     });
   } catch (error) {
-    if (String(error).includes('bali_transfer_conflict')) return restError(409, 'Check the existing transfer in Sales.', 'bali_transfer_conflict');
+    if (String(error).includes('bali_transfer_conflict')) return restError(409, 'Check the current order and payment in Sales.', 'bali_transfer_conflict');
     if (/payment_request_conflict/i.test(String(error))) {
       return restError(409, 'This payment request ID was already used with different details', 'payment_request_conflict');
     }

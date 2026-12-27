@@ -82,7 +82,7 @@ function recordPayment(order: InvoiceWithItems, raw: string, method_label: typeo
   if (method_label === BALI_PICKUP_CASH && !receipt.canPayCash) return null;
   // Both methods share one key per accepted revision, even across retries and different tabs.
   return { kind: 'record', input: {
-    amount_idr: amount, method_label, request_id: `bali_payment_${order.id}_${bali.revision}`,
+    amount_idr: amount, method_label, revision: bali.revision, request_id: `bali_payment_${order.id}_${bali.revision}`,
     ...(reference.trim() ? { reference: reference.trim() } : {}),
   } } as const;
 }

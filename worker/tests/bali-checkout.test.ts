@@ -180,7 +180,7 @@ describe('Bali orders from Ubud', () => {
     const { db, req, request, holds, stock, tracking, row } = await shop();
     db.sqlite.exec("UPDATE payment_methods SET is_published=0 WHERE id='bank'");
     const { id, pay, quote } = await request({ bali_method: 'pickup', delivery_address: undefined });
-    const cash = { amount_idr: 225000, method_label: 'Cash at pickup', request_id: 'pickup-cash-test' };
+    const cash = { amount_idr: 225000, method_label: 'Cash at pickup', revision: 1, request_id: 'pickup-cash-test' };
     const collect = () => req('rpc/ship-invoice', { invoice_id: id }, true);
     expect((await pay(cash)).status).toBe(409);
     expect((await quote(0)).status).toBe(200);
@@ -201,6 +201,26 @@ describe('Bali orders from Ubud', () => {
     expect(stock()).toBe(950);
     expect((await collect()).status).toBe(200);
     expect((await tracking()).body.order).toMatchObject({ status: 'Filled', bali: { paid_idr: 225000 } });
+    expect(stock()).toBe(950);
+  });
+
+  it('keeps the same pickup total tied to its own hold after reopening', async () => {
+    const { request, db, row, holds, stock } = await shop();
+    const { update, quote, pay } = await request({ bali_method: 'pickup', delivery_address: undefined });
+    expect((await quote(0)).status).toBe(200);
+    const first = { amount_idr: 225000, method_label: 'Cash at pickup', revision: 1, request_id: 'first-pickup' };
+    db.sqlite.exec("UPDATE invoices SET order_payment_deadline='2020-01-01T00:00:00Z'; UPDATE stock_holds SET expires_at='2020-01-01T00:00:00Z'");
+    expect((await pay(first)).status).toBe(409);
+    expect((await update({ bali_action: 'pickup', expected_shipping_quote_revision: 1 })).status).toBe(200);
+    expect((await quote(0, 2)).status).toBe(200);
+    expect((await pay(first)).status).toBe(409);
+    expect((await pay({ ...first, revision: undefined })).status).toBe(409);
+    expect(row('SELECT count(*) AS n FROM invoice_payments').n).toBe(0);
+    expect(holds()).toBe(1);
+    expect(stock()).toBe(1000);
+    const latest = { ...first, revision: 3, request_id: 'latest-pickup' };
+    expect((await pay(latest)).status).toBe(201);
+    expect((await pay(latest)).body.idempotent).toBe(true);
     expect(stock()).toBe(950);
   });
 
