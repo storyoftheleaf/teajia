@@ -1278,7 +1278,7 @@ test.describe('analyzed inventory import review', () => {
     await expect(completion.getByRole('link', { name: /Open its record/ }).first()).toHaveAttribute('href', /\/admin\/stock\?view=samples&panel=curate%3A/);
     const completionActions = completion.getByRole('button');
     await expect(completionActions).toHaveText(['Close summary', 'Start another import']);
-    await expect(page).toHaveURL(/\/admin\/compass/);
+    await expect(page).toHaveURL(/\/admin\/curate-parts/);
     await completion.getByRole('button', { name: 'Close summary' }).click();
     await page.getByRole('tab', { name: 'Source', exact: true }).click();
     await page.getByRole('tab', { name: 'Import', exact: true }).first().click();
