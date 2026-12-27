@@ -306,7 +306,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     </nav>
   );
   const chooser = (
-    <PaymentChooser contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={instructions} local={bali ? null : normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={bali ? null : summary}
+    <PaymentChooser baliOrder={!!bali} contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={instructions} local={bali ? null : normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={bali ? null : summary}
       amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend invoiceNumber={access.invoice.invoice_number} /> : undefined} />
   );
   // The same quiet offer the collection link makes: an account is never

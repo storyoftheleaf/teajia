@@ -49,6 +49,18 @@ export function baliShelfTotal(lines: Array<{ quantity: number; price_at_sale: n
   return lines.reduce((sum, line) => sum + baliPriceIdr(line.quantity * line.price_at_sale, rate), 0);
 }
 
+/** Keep the seller attribution separate from the account that takes the money.
+ * Unassigned shop stock has no individual payee. The flagship's older owner
+ * records live in account_members, with a nullable accounts.owner_user_id. */
+export async function baliPaymentRecipient(db: D1Database, accountId: string, stockOwner: string | null) {
+  if (stockOwner) return stockOwner;
+  const owners = await db.prepare(`SELECT m.user_id FROM accounts a
+    JOIN account_members m ON m.account_id=a.id AND m.status='active' AND m.role='owner'
+    WHERE a.id=? AND (a.owner_user_id IS NULL OR a.owner_user_id=m.user_id)
+    LIMIT 2`).bind(accountId).all<{ user_id: string }>();
+  return owners.results.length === 1 ? owners.results[0].user_id : null;
+}
+
 export function baliBank(method: Pick<PaymentMethodRow, 'method_type'|'label'|'instructions'|'account_identifier'>): boolean {
   if (method.method_type !== 'bank_transfer' || !(method.account_identifier?.trim() || method.instructions?.trim())) return false;
   const text = [method.label, method.instructions].filter(Boolean).join(' ');

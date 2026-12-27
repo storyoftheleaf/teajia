@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { currentOrderVia, forgetOrderVia } from '../../lib/orderVia';
 import type { CartItem as PublicCartItem } from '../../types';
 import type { Currency } from '../../admin/types';
@@ -234,7 +235,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
   }, [catalogue, repricePublicCart, isPersisting]);
   const shopPrice = useShopPrice();
-  const { data: rates = [] } = useRates();
+  const { data: rates = [], refetch: refreshRates } = useRates();
+  const queryClient = useQueryClient();
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
   const receiptWhatsApp = placedOrder?.whatsappNumber;
   const askElsewhere = isBaliStore && !!channels.whatsapp && !!whatsappNumber;
@@ -258,8 +260,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   // Round each catalogue line before adding, as the shop will save it.
   const formatTotal = baliMethod ? (usd: number) => formatRupiah(baliPriceIdr(usd, baliRate))
     : isFixedPackOrder ? (usd: number) => formatPersonalTeaMoney(usd, orderCurrency) : shopPrice.total;
-  const cartSubtotal = baliMethod
-    ? formatRupiah(cart.reduce((sum, item) => sum + baliPriceIdr(item.totalPrice, baliRate), 0)) : formatTotal(subtotal);
+  const baliSubtotal = baliMethod ? cart.reduce((sum, item) => sum + baliPriceIdr(item.totalPrice, baliRate), 0) : undefined;
+  const cartSubtotal = baliSubtotal === undefined ? formatTotal(subtotal) : formatRupiah(baliSubtotal);
   const quoteBeforePayment = isBaliStore && !elsewhere && isUsDelivery(details);
   // Launch 5: a signed-in host with credit in this shop gets one plain choice.
   // The worker decides the amount; closed or signed out, nothing is asked.
@@ -402,6 +404,12 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     event.preventDefault();
     if (saving.current || placedOrder || elsewhere) return;
     if (unavailable) { setCheckoutError(paymentUnavailable ? 'This seller cannot accept payment right now.' : 'We could not check the shop. Please retry.'); return; }
+    if (baliMethod && !Number.isSafeInteger(baliSubtotal)) {
+      const refreshed = await refreshRates();
+      setCheckoutError(rateToUsd(refreshed.data ?? [], 'IDR')
+        ? 'Review the rupiah total before sending your request.' : 'The rupiah price is unavailable. Try again shortly.');
+      return;
+    }
     const nextErrors = validateCheckoutDetails(details, channel, isBaliStore);
     const requestWhatsApp = channel === 'whatsapp' && whatsappConsent;
     if (channel === 'whatsapp' && internationalWhatsAppNumber(details.contact)?.slice(1) === whatsappNumber?.replace(/\D/g, '')) nextErrors.contact = 'Enter your own WhatsApp number, rather than the store’s number.';
@@ -465,6 +473,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         whatsapp_confirmation_consent: requestWhatsApp,
         update_email: updateEmailAddress,
         ...destination,
+        expected_subtotal_idr: baliSubtotal,
         notes: details.notes.trim() || undefined,
         items_json: JSON.stringify(cart),
         total_estimate_usd: subtotal,
@@ -529,6 +538,11 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       try { sessionStorage.removeItem('teajia_cartState'); } catch { /* Best effort. */ }
     } catch (error) {
       if (!isCurrentBasket()) return;
+      if (baliMethod && error instanceof ApiError && error.status === 409 && error.data?.code === 'bali_price_changed') {
+        await Promise.all([refreshRates(), queryClient.invalidateQueries({ queryKey: ['products', 'public'] })]);
+        if (isCurrentBasket()) setCheckoutError(error.message);
+        return;
+      }
       if (prior && error instanceof ApiError && error.status === 409 && error.message === 'Tracking token conflict') {
         try {
           const saved = await api.inquiries.getByTrackingToken(prior.trackingToken);

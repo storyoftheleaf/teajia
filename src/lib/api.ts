@@ -3367,6 +3367,7 @@ export const api = {
       delivery_state?: string;
       pickup?: boolean;
       bali_method?: import('./baliOrder').BaliMethod;
+      expected_subtotal_idr?: number;
       us_shipping_postcode?: string;
       delivery_country?: 'US';
       notes?: string;
@@ -3390,7 +3391,7 @@ export const api = {
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
         if (res.status === 429) throw new ApiError('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.', res.status);
-        throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status);
+        throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status, error ?? undefined);
       }
       const saved = await res.json();
       notifyCommerceChanged(accountId);

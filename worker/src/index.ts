@@ -118,7 +118,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliOrder, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
+import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliOrder, baliPaymentRecipient, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
 import { baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
@@ -5093,7 +5093,7 @@ async function resolveInvoicePayments(
   const recipientByInvoice = new Map<string, string>();
   for (const invoice of rows) {
     const account = accounts.get(invoice.account_id as string);
-    const userId = account?.personal_inventory_user_id
+    const userId = localOrders.has(invoice.id) ? invoice.payment_recipient_user_id : account?.personal_inventory_user_id
       || invoice.payment_recipient_user_id
       || invoice.sold_by_user_id
       || (account?.owner_user_id as string | null)
@@ -5155,13 +5155,15 @@ async function resolveInvoicePayments(
   //    reused on every read after that, so the same order always shares the
   //    same URL. The row records which contributor's details it opens.
   const existingLinks = new Map<string, string>();
+  const linkOwners = new Map<string, string>();
   {
     const linkRows = await env.DB.prepare(
-      `SELECT invoice_id, token FROM payment_share_links
+      `SELECT invoice_id, token, contributor_id FROM payment_share_links
         WHERE invoice_id IN ${ID_LIST}`
     ).bind(idList(rows.map(invoice => invoice.id))).all();
     for (const row of (linkRows.results ?? []) as Array<Record<string, any>>) {
       existingLinks.set(row.invoice_id as string, row.token as string);
+      linkOwners.set(row.invoice_id as string, row.contributor_id as string);
     }
   }
   const shareTokenFor = async (invoice: PayableInvoice, contributorId: string): Promise<string> => {
@@ -5190,7 +5192,7 @@ async function resolveInvoicePayments(
     const accountId = invoice.account_id as string;
     const account = accounts.get(accountId);
     const samePerson = contributorsByUser.get(userId) ?? [];
-    const candidates = account?.personal_inventory_user_id
+    const candidates = account?.personal_inventory_user_id || localOrders.has(invoice.id)
       ? samePerson.filter(row => row.pay_page_visible && familyPageAllowsPay(familyPageTierOf(row.page_tier)))
       : samePerson;
     if (candidates.length === 0) continue;
@@ -5212,6 +5214,7 @@ async function resolveInvoicePayments(
       linked ? accountId : null,
     );
     const local = localOrders.get(invoice.id);
+    if (local && linkOwners.has(invoice.id) && linkOwners.get(invoice.id) !== contributorId) continue;
     const methods = local ? publishedMethods.filter(baliBank) : checkBankOnly
       ? publishedMethods.filter(method => method.method_type === 'bank_transfer' && method.account_identifier?.trim())
       : publishedMethods;
@@ -7302,6 +7305,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
         ? await invoiceSellerAuthorizationContext(env, accountId, invoice)
         : { actorUserId: ctx.userId, actorRole: ctx.role };
       const authorized = await authorizeInvoiceLines(env, { accountId, ...seller, lines: current.results as any[] });
+      const stockRecipient = resolvePaymentRecipientUserId(authorized);
+      const recipient = local ? await baliPaymentRecipient(env.DB, accountId, stockRecipient) : stockRecipient;
+      if (local && (!recipient || (lease.invoice.payment_recipient_user_id && lease.invoice.payment_recipient_user_id !== recipient))) {
+        await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+        return restError(409, 'Check the payment recipient before accepting this order.', 'bali_recipient_changed');
+      }
       for (const line of authorized) statements.push(env.DB.prepare(
         'UPDATE invoice_line_items SET stock_owner_user_id=?,sales_grant_id=?,owner_share_type=?,owner_share_value=?,quantity_unit=? WHERE id=? AND account_id=?'
       ).bind(line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value,line.quantity_unit??'g', line.id, accountId));
@@ -7312,7 +7321,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       }));
       statements.push(env.DB.prepare(
         'UPDATE invoices SET sold_by_user_id=?,payment_recipient_user_id=? WHERE id=? AND account_id=? AND fulfillment_claim_token=?'
-      ).bind(seller.actorUserId, resolvePaymentRecipientUserId(authorized), params.id, accountId, editClaim));
+      ).bind(seller.actorUserId, recipient, params.id, accountId, editClaim));
     } else if (invoice.status === 'Pending' && ['Draft', 'Void'].includes(String(body.status))) {
       statements.push(env.DB.prepare('DELETE FROM stock_holds WHERE invoice_id=? AND account_id=? AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)')
         .bind(params.id, accountId, params.id, accountId, editClaim));
@@ -7944,7 +7953,7 @@ const handleRecordInvoiceRefund:Handler=async(request,env,params)=>{
  const ctx=await requireBundle(request,env,'sell');if('error' in ctx)return ctx.error;
  const body=await request.json().catch(()=>({})) as any;
  const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
- if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+ if (!invoice) return json({error:'Order not found or being changed'},409);
  const local = invoice.bali;
  if (local ? ('amount_usd' in body || !Number.isSafeInteger(body.amount_idr) || body.amount_idr !== local.paid_idr || local.paid_idr <= 0) : 'amount_idr' in body) {
    return restError(400, 'Record the full amount returned in the original currency.', 'invalid_refund_amount');
@@ -17386,6 +17395,11 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         const subtotal = rate ? baliShelfTotal(lines, rate) : NaN;
         if (!rate || !Number.isSafeInteger(subtotal) || subtotal <= 0) {
           return restError(503, 'The rupiah price is unavailable. Try again shortly.', 'idr_rate_unavailable');
+        }
+        // A replay already returned its saved quote above. For new orders, a
+        // changed catalogue or rate must be shown before the buyer submits.
+        if (body.expected_subtotal_idr !== undefined && body.expected_subtotal_idr !== subtotal) {
+          return restError(409, 'The price changed. Review the new total before sending your request.', 'bali_price_changed');
         }
         bali = { method: baliMethod, rate, subtotal_idr: subtotal, state: 'requested', fare_idr: null,
           total_idr: null, paid_idr: 0, revision: 0, deadline: null };
@@ -30664,9 +30678,13 @@ async function resolvePayAccess(
   // the link says so, and no longer hands out transfer details or an amount.
   let cancelled = false;
   if (link?.invoice_id) {
-    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
-      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    const state = await env.DB.prepare('SELECT status, deleted_at, bali_method, payment_recipient_user_id FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null; bali_method: string | null; payment_recipient_user_id: string | null }>();
     cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
+    if (state?.bali_method && (!state.payment_recipient_user_id || state.payment_recipient_user_id !== contributor.user_id)) {
+      return { decision: decidePayAccess({ isOwner:false, hasApprovedGrant:false, hasValidLink:false }), link: null, grant: null,
+        refusal: { error: 'Check the payment recipient with the shop.', code: 'bali_recipient_changed' } };
+    }
   }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {

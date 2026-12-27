@@ -26,13 +26,13 @@ type SubmittedRequest = {
   tracking_token: string; ref_number: string; source: string; customer_location: string;
   customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; update_email?: string;
   total_estimate_usd: number; currency: string; pickup?: boolean; us_shipping_postcode?: string;
-  bali_method?: 'gosend' | 'pickup'; delivery_address?: string; store_slug?: string;
+  bali_method?: 'gosend' | 'pickup'; expected_subtotal_idr?: number; delivery_address?: string; store_slug?: string;
 };
 async function json(route: Route, body: unknown, status = 200) {
   await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 }
 
-async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; usShipping?: number; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
+async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: boolean; failFirst?: boolean; changeRate?: boolean; allowPopup?: boolean; light?: boolean; emptyCart?: boolean; product?: Record<string, unknown>; canonicalPrice?: number; usShipping?: number; emptyCatalogue?: boolean; teaOnlyReady?: boolean } = {}) {
   const requests: SubmittedRequest[] = [];
   await page.addInitScript(({ item, allowPopup, light, emptyCart }) => {
     // Seed once per test context; a reload must exercise the app's saved state.
@@ -52,6 +52,8 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
     if (pathname === '/api/inquiries' && route.request().method() === 'POST') {
       const body = route.request().postDataJSON() as SubmittedRequest;
       requests.push(body);
+      if (options.changeRate && body.expected_subtotal_idr !== 195000) return json(route,
+        { code: 'bali_price_changed', error: 'The price changed. Review the new total before sending your request.' }, 409);
       if (options.failFirst && requests.length === 1) return json(route, { error: 'Could not save your request. Please retry.' }, 503);
       // This catalogue has a 100 g pack or two 25 g packs. The accepted exchange
       // rate differs from /api/rates so the confirmation must use the saved quote.
@@ -80,7 +82,7 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
       can_be_paid: options.canBePaid ?? true, whatsapp_number: options.whatsapp === false ? '' : '6281234567890', contact_email: 'shop@example.com',
     });
     if (pathname === '/api/products/public' || pathname === '/api/s/teajia-bali/products') return json(route, options.emptyCatalogue ? [] : [{ ...PRODUCT, ...options.product }]);
-    if (pathname === '/api/rates') return json(route, [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'IDR', rate_to_usd: 16000 }, { currency: 'Yuan', rate_to_usd: 7.1 }]);
+    if (pathname === '/api/rates') return json(route, [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'IDR', rate_to_usd: options.changeRate && requests.length ? 16210 : 16000 }, { currency: 'Yuan', rate_to_usd: 7.1 }]);
     if (pathname.includes('/api/auth/')) return json(route, { error: 'Unauthorized' }, 401);
     if (pathname === '/api/network/stores') return json(route, { stores: [] });
     return json(route, []);
@@ -131,6 +133,26 @@ async function checkBaliSummary(page: Page, label: 'Tea subtotal' | 'Total') {
 
 test.describe('Bali guest checkout', () => {
   test.use({ timezoneId: 'Asia/Makassar' });
+
+  test('refreshes the rupiah amount for review if prices change before the request lands', async ({ page }) => {
+    const requests = await prepare(page, { changeRate: true, whatsapp: false });
+    await page.goto('/shop');
+    await openCart(page);
+    const cart = page.getByRole('dialog', { name: 'Your order' });
+    await checkBaliSummary(page, 'Tea subtotal');
+    await cart.getByLabel('Bali address or map pin').fill('Sample address, Ubud');
+    await cart.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+    await cart.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
+    const quote = cart.getByRole('button', { name: 'Request a quote' });
+    await quote.click();
+    await expect(cart.getByRole('alert')).toContainText('The price changed.');
+    await expect(cart.getByText('Tea subtotal Rp195.000', { exact: true })).toBeVisible();
+    expect(requests.map(r => r.expected_subtotal_idr)).toEqual([192000]);
+    await quote.click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Rp195.000');
+    expect(requests.map(r => r.expected_subtotal_idr)).toEqual([192000, 195000]);
+    expect(requests[0].tracking_token).toBe(requests[1].tracking_token);
+  });
 
   test('requests GoSend with a private map pin and retries after reload without automatic updates', async ({ page, isMobile }, testInfo) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
