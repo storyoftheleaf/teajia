@@ -18,6 +18,7 @@ import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from './WhatsAppUpdatesConsent';
 import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
 import { baliPriceIdr, formatRupiah, type BaliMethod } from '../../lib/baliOrder';
+import { GO_SEND_AREAS, goSendArea } from '../../lib/goSendAreas';
 import { dialCountryForTable } from '../../lib/dialCodes';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { Button } from './Button';
@@ -256,6 +257,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
      three-letter code", and the error sat off screen, so the button looked dead. */
   const destination = checkoutDestination(details, isBaliStore);
   const baliMethod = placedOrder ? placedOrder.baliMethod : elsewhere ? undefined : destination.bali_method;
+  const area = baliMethod === 'gosend' ? goSendArea(details.baliArea) : undefined;
   const baliRate = (placedOrder ? placedOrder.baliRate : rateToUsd(rates, 'IDR')) ?? NaN;
   const orderCurrency = baliMethod ? 'IDR' : isFixedPackOrder ? 'USD' : isoCurrencyCode(shopPrice.code);
   // Round each catalogue line before adding, as the shop will save it.
@@ -763,9 +765,24 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 </div>
                 <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Ask us on WhatsApp if we can send this order to you.</p>
               </div> : <>
-              {baliMethod === 'gosend'
-                ? field('dropoff', 'Bali address or map pin', { autoComplete: 'off', maxLength: 500, placeholder: 'Street and area, or map link' })
-                : baliMethod === 'pickup' ? null : isBaliStore ? <>
+              {baliMethod === 'gosend' ? <>
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 font-body text-ui-13">
+                    <label className="text-tea-text-sec" htmlFor="checkout-bali-area">Delivery area</label>
+                    <output id="checkout-estimate" htmlFor="checkout-bali-area" aria-label="GoSend estimate" className="num text-ui-15 text-tea-text">
+                      {area?.estimateIdr != null && `About ${formatRupiah(area.estimateIdr)}`}
+                    </output>
+                  </div>
+                  <select id="checkout-bali-area" className="checkout-input" value={details.baliArea}
+                    onChange={event => updateDetail('baliArea', event.target.value)} required
+                    aria-invalid={!!errors.baliArea} aria-describedby={errors.baliArea ? 'checkout-area-error' : 'checkout-estimate'}>
+                    <option value="" disabled>Choose your area</option>
+                    {GO_SEND_AREAS.map(({ location, name }) => <option key={location} value={location}>{name}</option>)}
+                  </select>
+                  {errors.baliArea && <p id="checkout-area-error" role="alert" className="font-body text-ui-14 text-tea-error">{errors.baliArea}</p>}
+                </div>
+                {field('dropoff', 'Bali address or map pin', { autoComplete: 'off', maxLength: 500, placeholder: 'Street address or map link' })}
+              </> : baliMethod === 'pickup' ? null : isBaliStore ? <>
                 {field('address', 'Street address and apartment', { autoComplete: 'street-address', maxLength: 500 })}
                 {field('location', 'City', { autoComplete: 'address-level2' })}
                 <div className="grid grid-cols-2 gap-3">
@@ -779,7 +796,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 {field('address', 'Street address (optional)', { autoComplete: 'street-address', maxLength: 500 })}
               </>}
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{isFixedPackOrder ? 'The seller confirms your order before you pay. Shipping is quoted separately.'
-                : baliMethod === 'gosend' ? 'We’ll check the fare from Ubud in Gojek. You’ll see the total before you pay.'
+                : baliMethod === 'gosend' ? area?.estimateIdr === null
+                  ? 'We’ll check delivery to your address and confirm the total before you pay.'
+                  : 'We’ll confirm the GoSend fare and total before you pay.'
                 : baliMethod === 'pickup' ? 'Free pickup in Ubud. We’ll agree on a time and place before you pay.'
                 : quoteBeforePayment ? 'Once we confirm shipping and accept your order, we’ll hold your items for 24 hours. You’ll pay for everything together.'
                 : 'Pay for your tea first. Shipping is quoted and charged separately later.'}</p>

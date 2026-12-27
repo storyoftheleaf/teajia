@@ -118,7 +118,7 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
-import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliOrder, baliPaymentRecipient, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
+import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliDestination, baliOrder, baliPaymentRecipient, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
 import { baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
@@ -17483,7 +17483,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
               bali_method,bali_rate,bali_subtotal_idr)
              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,'unpaid',?,?,?,?,?,?,?,?)`
           ).bind(invoiceId, accountId, invoiceNumber, name, customerPhone, normalized.value.currency,buyerId,buyerLibrary,
-            shipping ? shipping.usd : 0, bali ? (pickupRequested ? 'Pickup in Ubud, Bali' : 'GoSend from Ubud, Bali') : checkout && pickup ? PICKUP_DESTINATION : location || null,
+            shipping ? shipping.usd : 0, bali ? baliDestination(bali.method, location) : checkout && pickup ? PICKUP_DESTINATION : location || null,
             deliveryAddress || null, shipping?.packedGrams ?? null, requestId, checkout ? 'Pending' : 'Draft', `From order request ${normalized.value.refNumber}. Reply to: ${contact}. ${notes ? `Customer note: ${notes}. ` : ''}${bali ? '' : checkout ? livePayPal ? 'Awaiting PayPal payment. Shipping quoted separately where applicable.' : 'Awaiting bank transfer.' : 'Review prices and availability before sending.'}`.trim(),
             personalSeller || checkout?.ownerId || null, personalSeller || checkout?.ownerId || null,
             pickupRequested ? 'bali_pickup' : usShippingRequested ? 'us_shipping' : null,

@@ -91,8 +91,48 @@ describe('GoSend from Ubud', () => {
     expect(baliQuote({ ...requested, subtotal_idr: Number.MAX_SAFE_INTEGER }, '1')).toBeNull();
   });
 
+  it('offers the area estimate once without filling the fare or accepting a new or retried order', () => {
+    for (const revision of [0, 6]) {
+      const order = sale({ ...requested, revision }, { shipping_destination: 'Canggu, Bali, Indonesia' });
+      const html = panel(order);
+      expect(html).toContain('GoSend · Canggu');
+      expect(html).toContain('Check from Mario Antiques in Gojek. Book after payment.');
+      expect(html).toContain('Area estimate');
+      expect(html).toMatch(/<button[^>]*type="button"[^>]*><span>Use Rp80\.000<\/span>/);
+      expect(html.match(/Rp80\.000/g)).toHaveLength(1);
+      expect(html).toMatch(/<input[^>]*value=""/);
+      expect(html).toMatch(/<button[^>]*disabled=""[^>]*><span>Confirm fare &amp; accept/);
+      expect(html).toContain(order.delivery_address);
+      expect(html).toContain('Copy address or pin');
+      expect(html).not.toMatch(/Rp283\.000|href=|Record transfer|Copy reply|Handoff/);
+    }
+  });
+
+  it.each(['Amed', 'Lovina', 'Other area'])('asks staff to check %s without inventing a fare', name => {
+    const html = panel(sale(requested, { shipping_destination: `${name}, Bali, Indonesia` }));
+    expect(html).toContain(`GoSend · ${name}`);
+    expect(html).toContain('Check availability from Mario Antiques in Gojek');
+    expect(html).toContain('GoSend fare (IDR)');
+    expect(html).not.toMatch(/Area estimate|Use Rp|Rp0/);
+  });
+
+  it('shows only the saved fare after acceptance and keeps suggestions off inactive trips and pickup', () => {
+    const destination = { shipping_destination: 'Canggu, Bali, Indonesia' };
+    for (const state of [quoted, paid]) {
+      const html = panel(sale(state, destination));
+      expect(html).toContain('Rp40.000');
+      expect(html).toContain('Rp243.000');
+      expect(html).not.toMatch(/Rp80\.000|Area estimate|GoSend fare \(IDR\)/);
+    }
+    expect(panel(sale({ ...requested, method: 'pickup' }, destination))).not.toMatch(/Canggu|Mario Antiques|Use Rp/);
+    for (const state of [expired, { ...requested, state: 'unavailable' as const }]) {
+      expect(panel(sale(state, destination))).not.toMatch(/Area estimate|Use Rp/);
+    }
+  });
+
   it('offers a manual fare and plain-text destination without a payment or booking link', () => {
-    const html = panel(sale(requested));
+    const html = panel(sale(requested, { shipping_destination: 'GoSend from Ubud, Bali', delivery_address: 'Canggu, Bali, Indonesia' }));
+    expect(html).not.toMatch(/Area estimate|Use Rp/);
     expect(html).toContain('GoSend from Ubud');
     expect(html).toContain('Copy address or pin');
     expect(html).toContain('Copy phone');
@@ -101,6 +141,12 @@ describe('GoSend from Ubud', () => {
     expect(html).toContain('Confirm fare &amp; accept');
     expect(html).toContain('Rp203.000');
     expect(html).not.toMatch(/href=|USD|\$|Record transfer|Mark paid|Copy reply|Handoff/);
+  });
+
+  it('keeps one copy action when the pin is the only detail', () => {
+    const html = panel(sale(requested, { customer_name: '', customer_phone: '' }));
+    expect(html).toContain('Copy address or pin');
+    expect(html).not.toMatch(/Copy details|Copy phone/);
   });
 
   it('lets the shop offer another trip or free pickup without sending a payment request', () => {

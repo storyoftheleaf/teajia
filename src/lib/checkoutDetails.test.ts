@@ -40,8 +40,11 @@ describe('guest delivery and reply details', () => {
       expect(readCheckoutDetails(false, null, 'IDR').delivery).toBe('international');
     }
   });
-  it('asks for only one private GoSend destination and still requires a reply address', () => {
-    const details = { ...emptyCheckoutDetails(true), name: customer.name, contact: customer.contact, delivery: 'bali-gosend' as const };
+  it('asks for a GoSend area, one private destination and a reply address', () => {
+    const details = { ...emptyCheckoutDetails(true), name: customer.name, contact: customer.contact, delivery: 'bali-gosend' as const, baliArea: 'Ubud, Bali, Indonesia' };
+    for (const baliArea of ['', 'Rp10.000', 'a private pin']) {
+      expect(validateCheckoutDetails({ ...details, baliArea, dropoff: 'Sample address' }, 'website', true)).toHaveProperty('baliArea');
+    }
     expect(validateCheckoutDetails(details, 'website', true)).toEqual({ dropoff: expect.stringContaining('map pin') });
     for (const dropoff of ['   ', '12', 'a'.repeat(501)]) {
       expect(validateCheckoutDetails({ ...details, dropoff }, 'website', true)).toHaveProperty('dropoff');
@@ -51,10 +54,24 @@ describe('guest delivery and reply details', () => {
       expect(validateCheckoutDetails({ ...details, dropoff, contact: '' }, 'whatsapp', true)).toHaveProperty('contact');
     }
   });
+  it('restores only a listed GoSend area, never a saved pin or a buyer-entered fare', () => {
+    for (const baliArea of ['Lovina, Bali, Indonesia', 'Other area, Bali, Indonesia', 'Canggu, Bali, Indonesia', 'Rp1']) {
+      vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ ...customer, delivery: 'bali-gosend', baliArea, dropoff: 'private pin', fare_idr: 1 }) });
+      const details = readCheckoutDetails(true);
+      expect(details.baliArea).toBe(baliArea === 'Rp1' ? '' : baliArea);
+      expect(details.dropoff).toBe('');
+      expect(readCheckoutDetails(false).baliArea).toBe('');
+      if (baliArea !== 'Rp1') {
+        const retry = { ...details, dropoff: 'Sample address' };
+        expect(validateCheckoutDetails(retry, 'website', true)).toEqual({});
+        expect(checkoutDestination(retry, true)).toStrictEqual({ bali_method: 'gosend', customer_location: baliArea, delivery_address: retry.dropoff });
+      }
+    }
+  });
   it('never sends hidden address fields after switching among US, GoSend and pickup', () => {
-    const entered = { ...customer, dropoff: '  https://maps.example.test/pin  ' };
+    const entered = { ...customer, dropoff: '  https://maps.example.test/pin  ', baliArea: 'Sanur, Bali, Indonesia' };
     expect(checkoutDestination({ ...entered, delivery: 'bali-gosend' }, true)).toStrictEqual({
-      bali_method: 'gosend', customer_location: 'Bali, Indonesia', delivery_address: entered.dropoff.trim(),
+      bali_method: 'gosend', customer_location: 'Sanur, Bali, Indonesia', delivery_address: entered.dropoff.trim(),
     });
     expect(checkoutDestination({ ...entered, delivery: 'bali-pickup' }, true)).toStrictEqual({
       bali_method: 'pickup', customer_location: 'Pickup requested in Bali, Indonesia',

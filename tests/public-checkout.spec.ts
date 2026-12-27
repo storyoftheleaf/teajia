@@ -109,7 +109,7 @@ async function savedCart(page: Page) {
 
 function expectNoUsOrPriceFields(request: SubmittedRequest) {
   for (const field of ['us_shipping_postcode', 'delivery_city', 'delivery_state', 'delivery_country',
-    'bali', 'rate', 'total_idr', 'fare_idr', 'subtotal_idr']) {
+    'bali', 'rate', 'total_idr', 'fare_idr', 'subtotal_idr', 'bali_fare_idr', 'estimate_idr', 'estimateIdr']) {
     expect(request).not.toHaveProperty(field);
   }
 }
@@ -141,6 +141,7 @@ test.describe('Bali guest checkout', () => {
     await openCart(page);
     const cart = page.getByRole('dialog', { name: 'Your order' });
     await checkBaliSummary(page, 'Subtotal');
+    await cart.getByRole('combobox', { name: 'Delivery area' }).selectOption({ label: 'Ubud' });
     await cart.getByLabel('Bali address or map pin').fill('Sample address, Ubud');
     await cart.getByLabel('Your name', { exact: true }).fill('Guest Customer');
     await cart.getByLabel('Your email address', { exact: true }).fill('guest@example.com');
@@ -148,6 +149,7 @@ test.describe('Bali guest checkout', () => {
     await quote.click();
     await expect(cart.getByRole('alert')).toContainText('The price changed.');
     await expect(cart.getByText('Subtotal Rp195.000', { exact: true })).toBeVisible();
+    await expect(cart.getByLabel('GoSend estimate')).toHaveText('About Rp30.000');
     expect(requests.map(r => r.expected_subtotal_idr)).toEqual([192000]);
     await quote.click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Rp195.000');
@@ -168,13 +170,30 @@ test.describe('Bali guest checkout', () => {
     await expect(cart).not.toContainText(/PayPal|USD|\$/);
     await expect(cart.locator('[data-phone-country] select')).toHaveValue('ID');
     await checkCartWidth(page);
-    await page.screenshot({ path: testInfo.outputPath('bali-gosend.png'), animations: 'disabled' });
+    const area = cart.getByRole('combobox', { name: 'Delivery area' });
+    const estimate = cart.getByLabel('GoSend estimate');
+    await expect(area).toHaveValue('');
+    await expect(estimate).toBeEmpty();
 
     await cart.getByLabel('Your name', { exact: true }).fill('Guest Customer');
     await cart.getByLabel('Your WhatsApp number', { exact: true }).fill('08111234567');
     const consent = cart.getByRole('checkbox', { name: /Send me order and payment updates/ });
     await consent.uncheck();
     const quote = cart.getByRole('button', { name: 'Request a quote' });
+    await quote.click();
+    await expect(area).toBeFocused();
+    await area.selectOption({ label: 'Canggu' });
+    await expect(estimate).toHaveText('About Rp80.000');
+    for (const name of ['Lovina', 'Amed', 'Other area']) {
+      await area.selectOption({ label: name });
+      await expect(estimate).toBeEmpty();
+      await expect(cart).toContainText('check delivery to your address');
+    }
+    await area.selectOption({ label: 'Ubud' });
+    await expect(estimate).toHaveText('About Rp30.000');
+    await checkBaliSummary(page, 'Subtotal');
+    await checkCartWidth(page);
+    await page.screenshot({ path: testInfo.outputPath('bali-gosend.png'), animations: 'disabled' });
     await quote.click();
     const dropoff = cart.getByLabel('Bali address or map pin');
     await expect(dropoff).toBeFocused();
@@ -187,7 +206,7 @@ test.describe('Bali guest checkout', () => {
     await expect(dropoff).toHaveValue(pin);
     expect(requests[0]).toMatchObject({
       store_slug: 'teajia-bali', source: 'website', currency: 'IDR', bali_method: 'gosend',
-      customer_location: 'Bali, Indonesia', delivery_address: pin, total_estimate_usd: 12,
+      customer_location: 'Ubud, Bali, Indonesia', delivery_address: pin, total_estimate_usd: 12,
       customer_contact: '+628111234567', whatsapp_confirmation_consent: false,
     });
     expectNoUsOrPriceFields(requests[0]);
@@ -198,6 +217,7 @@ test.describe('Bali guest checkout', () => {
     await page.reload();
     await openCart(page);
     await expect(dropoff).toHaveValue('');
+    await expect(estimate).toHaveText('About Rp30.000');
     await expect(consent).not.toBeChecked();
     await dropoff.fill(pin);
     await quote.click();
@@ -640,9 +660,12 @@ test.describe('guest public checkout', () => {
     await beginOrder(page);
     await fillUsAddress(page);
     await page.getByRole('radio', { name: 'GoSend in Bali' }).check();
+    await page.getByRole('combobox', { name: 'Delivery area' }).selectOption({ label: 'Ubud' });
     await page.getByLabel('Bali address or map pin').fill('Bali test drop-off, Ubud');
     await page.getByRole('radio', { name: 'Pickup by arrangement in Bali', exact: true }).check();
     await expect(page.getByLabel('Bali address or map pin')).toHaveCount(0);
+    await expect(page.getByRole('combobox', { name: 'Delivery area' })).toHaveCount(0);
+    await expect(page.getByLabel('GoSend estimate')).toHaveCount(0);
     await expect(page.getByText(/Free pickup in Ubud/)).toBeVisible();
     await checkBaliSummary(page, 'Total');
     await expect(page.locator('#checkout-form')).toContainText('Rp192.000');

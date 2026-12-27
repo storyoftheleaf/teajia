@@ -1,8 +1,18 @@
 import { MAX_BALI_FARE_IDR, baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { currencyInText } from '../../src/lib/currency';
+import { goSendArea } from '../../src/lib/goSendAreas';
 import { idList, ID_LIST } from './idList';
 import type { PaymentMethodRow } from './profileDomain';
 import { CHECKOUT_HOLD_DEADLINE_SQL } from './usCheckoutShipping';
+
+const UBUD_PICKUP_DESTINATION = 'Pickup in Ubud, Bali';
+
+// The destination appears on the tracking link. Only the area may leave
+// Sales, and its estimate is never a fare.
+export function baliDestination(method: BaliMethod, location: string): string {
+  if (method === 'pickup') return UBUD_PICKUP_DESTINATION;
+  return goSendArea(location)?.location ?? 'GoSend from Ubud, Bali';
+}
 
 // Fields needed to rebuild a receipt from an invoice, never from query parameters.
 // The stock hold is verified independently before a payment is offered.
@@ -100,7 +110,7 @@ export async function changeBaliRequest(db: D1Database, input: {
   const result = await db.prepare(`UPDATE invoices AS i
     SET bali_method=?, fulfillment_method=?, bali_unavailable=?, shipping_quote_status='requested',
       shipping_quote_revision=shipping_quote_revision+1, bali_fare_idr=NULL, shipping_cost_usd=0,
-      shipping_destination=CASE WHEN ?='pickup' THEN 'Pickup in Ubud, Bali' ELSE 'GoSend from Ubud, Bali' END,
+      shipping_destination=COALESCE(?, shipping_destination),
       delivery_address=CASE WHEN ?='pickup' THEN NULL ELSE delivery_address END,
       status='Draft', order_payment_deadline=NULL
     WHERE i.account_id=? AND i.id=? AND (i.bali_method='gosend'
@@ -112,7 +122,8 @@ export async function changeBaliRequest(db: D1Database, input: {
       AND (?<>'retry' OR i.bali_unavailable=1 OR i.status='Pending')
       AND (?<>'unavailable' OR (i.bali_unavailable=0 AND i.status='Draft'))`)
     .bind(method, method === 'pickup' ? 'bali_pickup' : null, Number(action === 'unavailable'),
-      method, method, accountId, invoiceId, action, Number(customer), revision, Number(customer), action, action).run();
+      method === 'pickup' ? UBUD_PICKUP_DESTINATION : null, method, accountId, invoiceId,
+      action, Number(customer), revision, Number(customer), action, action).run();
   return result.meta.changes === 1;
 }
 
