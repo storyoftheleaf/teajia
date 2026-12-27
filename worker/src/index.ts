@@ -5872,7 +5872,8 @@ const handleCreateOrderPaymentClaim: Handler = async (request, env, params, exec
   ).bind(tokenHash).first() as Record<string, any> | null;
   // Nothing to pay until the request has been priced into an invoice.
   if (!inquiry?.converted_invoice_id) return json({ error: 'Not found' }, 404);
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const body = request.body ? await jsonObjectBody(request) : {};
+  if (body instanceof Response) return body;
   const selectedInvoiceId = typeof body.invoice_id === 'string' ? body.invoice_id : inquiry.converted_invoice_id;
   const associated = await env.DB.prepare(`SELECT id FROM invoices
     WHERE id=? AND account_id=? AND deleted_at IS NULL AND (id=? OR source_inquiry_id=?)`
@@ -5999,7 +6000,8 @@ const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params, ex
   if (!owned) return json({ error: 'Order not found' }, 404);
   const invoice = await loadLedgerInvoice(env, params.id, String(owned.account_id));
   if (!invoice) return json({ error: 'Order not found' }, 404);
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const body = request.body ? await jsonObjectBody(request) : {};
+  if (body instanceof Response) return body;
   return createCustomerPaymentClaim(env, invoice, body, {
     name: ctx.name || invoice.customer_name,
     contact: ctx.email || null,
@@ -6042,7 +6044,8 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const body = await jsonObjectBody(request);
+  if (body instanceof Response) return body;
   const fields = readTransfer(invoice, body, 'operator');
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
   if (fields.amount == null) return restError(400, 'Amount is required', 'invalid_payment_amount');
@@ -7070,6 +7073,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   } catch (error) {
     return invalidInvoiceResponse(error);
   }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return invalidInvoiceResponse(null);
   const expectedQuoteRevision = body.expected_shipping_quote_revision;
   if (expectedQuoteRevision !== undefined &&
       (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
@@ -7951,7 +7955,8 @@ const handleCancelInvoice: Handler = async (request, env) => {
 
 const handleRecordInvoiceRefund:Handler=async(request,env,params)=>{
  const ctx=await requireBundle(request,env,'sell');if('error' in ctx)return ctx.error;
- const body=await request.json().catch(()=>({})) as any;
+ const body = await jsonObjectBody(request);
+ if (body instanceof Response) return body;
  const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
  if (!invoice) return json({error:'Order not found or being changed'},409);
  const local = invoice.bali;
@@ -9802,7 +9807,7 @@ function contributorHostStatements(env: Env, accountId: string, contributorId: s
   return statements;
 }
 
-async function contributorJson(request: Request): Promise<Record<string, unknown> | Response> {
+async function jsonObjectBody(request: Request): Promise<Record<string, unknown> | Response> {
   try {
     const body = await request.json();
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'A JSON object is required' }, 400);
@@ -9839,7 +9844,7 @@ function contributorDatabaseError(error: unknown): Response {
 const handleCreateAdminContributor: Handler = async (request, env) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const body = bodyResult;
   const id = typeof body.id === 'string' ? body.id.trim() : typeof body.slug === 'string' ? body.slug.trim() : '';
@@ -9927,7 +9932,7 @@ const handleUpdateAdminContributor: Handler = async (request, env, params) => {
   if (!existing) {
     return json({ error: 'Contributor not found' }, 404);
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const body = bodyResult;
   const parsed = parseContributorWrite(body);
@@ -10395,7 +10400,7 @@ const handlePutMyProfileCollection: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
   const { contributor, ctx } = owned;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   if (bodyResult.title !== null && bodyResult.title !== undefined && typeof bodyResult.title !== 'string') {
     return json({ error: 'title must be a string or null' }, 400);
@@ -10449,7 +10454,7 @@ const handlePutMyProfileCollection: Handler = async (request, env) => {
 const handlePutMyPublicProfile: Handler = async (request, env) => {
   const ctx = await requireAuthenticatedUser(request, env);
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const safeBody = Object.fromEntries(Object.entries(bodyResult).filter(([field]) => SELF_CONTRIBUTOR_WRITE_FIELDS.has(field)));
   const parsed = parseContributorWrite(safeBody);
@@ -10521,7 +10526,7 @@ const handlePutMyProfileGalleryImages: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const contributor = await contributorForUser(env, ctx.userId);
   if (!contributor) return json({ error: 'Profile not found', code: 'profile_not_found' }, 404);
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parseGalleryImages((bodyResult as Record<string, unknown>).gallery_images);
   if (parsed.error) return json({ error: parsed.error }, 400);
@@ -10575,7 +10580,7 @@ const handleGetContributorAccounts: Handler = async (request, env, params) => {
 const handlePutContributorAccounts: Handler = async (request, env, params) => {
   const authorized = await requireContributorSteward(request, env, params.id);
   if ('error' in authorized) return authorized.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const rows = Array.isArray(bodyResult.accounts) ? bodyResult.accounts : null;
   if (!rows) return json({ error: 'accounts must be an array' }, 400);
@@ -10654,7 +10659,7 @@ const handlePutContributorGalleryImages: Handler = async (request, env, params) 
   if ('error' in ctx) return ctx.error;
   const existing = await env.DB.prepare('SELECT id FROM contributors WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
   if (!existing) return json({ error: 'Contributor not found' }, 404);
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parseGalleryImages((bodyResult as Record<string, unknown>).gallery_images);
   if (parsed.error) return json({ error: parsed.error }, 400);
@@ -10665,7 +10670,7 @@ const handlePutContributorGalleryImages: Handler = async (request, env, params) 
 const handleRequestContributorChanges: Handler = async (request, env, params) => {
   const authorized = await requireContributorEditorialSteward(request, env, params.id);
   if ('error' in authorized) return authorized.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const note = typeof bodyResult.note === 'string' ? bodyResult.note.trim() : '';
   if (!note || note.length > 1000) {
@@ -10813,7 +10818,7 @@ async function validateFavoriteSelection(env: Env, input: {
 const handleCreateMyProfileFavorite: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const teaProfileId = typeof bodyResult.tea_profile_id === 'string' ? bodyResult.tea_profile_id.trim() : '';
   if (!teaProfileId) return json({ error: 'tea_profile_id is required' }, 400);
@@ -10849,7 +10854,7 @@ const handleCreateMyProfileFavorite: Handler = async (request, env) => {
 const handleUpdateMyProfileFavorite: Handler = async (request, env, params) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const fields: string[] = [];
   const values: unknown[] = [];
@@ -10886,7 +10891,7 @@ const handleDeleteMyProfileFavorite: Handler = async (request, env, params) => {
 const handleOrderMyProfileFavorites: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const ids = Array.isArray(bodyResult.tea_profile_ids) ? bodyResult.tea_profile_ids : null;
   if (!ids || ids.some(id => typeof id !== 'string') || new Set(ids).size !== ids.length) {
@@ -11019,7 +11024,7 @@ const handleCreateMyPaymentMethod: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
   if (!familyPageAllowsPay(familyPageTierOf(owned.contributor.page_tier))) return restError(403, 'Pay is for hosts.', 'pay_not_for_this_page');
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parsePaymentMethodWrite(bodyResult);
   if ('error' in parsed) return parsed.error;
@@ -11056,7 +11061,7 @@ const handleCreateMyPaymentMethod: Handler = async (request, env) => {
 const handleUpdateMyPaymentMethod: Handler = async (request, env, params) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parsePaymentMethodWrite(bodyResult, true);
   if ('error' in parsed) return parsed.error;
@@ -11202,7 +11207,7 @@ const handleGetAdminWisdomRelations: Handler = async (request, env) => {
 const handleCreateAdminWisdomRelation: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'publish');
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const input = {
     node_type: typeof bodyResult.node_type === 'string' ? bodyResult.node_type.trim() : '',
@@ -11245,7 +11250,7 @@ const handleUpdateAdminWisdomRelation: Handler = async (request, env, params) =>
     const authError = await requirePlatformAdmin(request, env);
     if (authError) return authError;
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const nextStatus = typeof bodyResult.review_status === 'string' ? bodyResult.review_status : existing.review_status;
   if (existing.account_id !== null && nextStatus !== existing.review_status && nextStatus !== 'proposed') {
@@ -11293,7 +11298,7 @@ const handlePutAdminWisdomNode: Handler = async (request, env, params) => {
   if (!wisdomNodeExists(params.nodeType, params.nodeId)) {
     return restError(404, 'Wisdom node not found', 'wisdom_node_not_found');
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const editorialStatus = typeof bodyResult.editorial_status === 'string' ? bodyResult.editorial_status : 'draft';
   const publicState = typeof bodyResult.public_state === 'string' ? bodyResult.public_state : 'inherit';
@@ -17160,7 +17165,9 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
   const preReadError = validateContentLength(request, INQUIRY_MAX_REQUEST_BYTES, 0);
   if (preReadError) return preReadError;
 
-  const body = await request.json() as Record<string, any>;
+  const input = await jsonObjectBody(request);
+  if (input instanceof Response) return input;
+  const body: Record<string, any> = input;
   const source = typeof body.source === 'string' && body.source.trim() ? body.source.trim().slice(0, 50) : 'cart';
   const nameValue = body.customer_name || body.name;
   const contactValue = body.customer_contact || body.email;
@@ -30898,7 +30905,8 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params, executio
   }
   const contributor = await loadPayContributor(env, params.slug);
   if (!contributor) return json({ error: 'Not found' }, 404);
-  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const body = await jsonObjectBody(request);
+  if (body instanceof Response) return body;
   const token = typeof body.token === 'string' ? body.token : null;
   const viewer = await optionalAuthenticatedUser(request, env);
   const { link, refusal } = await resolvePayAccess(env, contributor, viewer, token);

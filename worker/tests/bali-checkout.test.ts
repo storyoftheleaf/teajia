@@ -34,9 +34,9 @@ async function shop(config: Record<string, string> = {}) {
             ('usd','sample-shop','bank_transfer','Bank USD','Sample','Foreign test',1,1);`);
   const auth = await signedToken('test', { sub: 'seller', email: 'seller@example.test', active_account_id: 'shop', role: 'owner' });
   const env = { ...config, DB: db, JWT_SECRET: 'test', INQUIRY_LIMITER: { limit: async () => ({success:true}) } };
-  async function req(path: string, data?: object, owner = false, method = data ? 'POST' : 'GET') {
+  async function req(path: string, data?: unknown, owner = false, method = data ? 'POST' : 'GET') {
     const response = await worker.fetch(new Request('https://app.test/api/' + path, {
-      method, body: data ? JSON.stringify(data) : undefined,
+      method, body: JSON.stringify(data),
       headers: { 'Content-Type': 'application/json', ...(owner ? { Authorization: 'Bearer ' + auth, 'X-Teajia-Account':'shop' } : {}) },
     }), env as never, {} as never);
     const body = await response.json() as any;
@@ -173,6 +173,51 @@ describe('Bali orders from Ubud', () => {
     expect((await tracking()).body.order).toMatchObject({status:'Filled',tracking_number:'GS-UBUD-TEST',bali:{state:'paid',paid_idr:270678}});
     expect(JSON.stringify((await req(link+'?with=payment&t='+key)).body)).not.toContain('Test only');
     expect(stock()).toBe(950);
+  });
+
+  it('keeps the private rupiah total in a signed-in buyer’s order list, payment report and receipt', async () => {
+    const { request, db, req } = await shop();
+    const { id, quote } = await request();
+    const buyer = seedIdentity(db, { userId: 'buyer', accountId: 'library', role: 'owner' });
+    const auth = await signedToken('test', { sub: buyer.userId, email: buyer.email, active_account_id: buyer.accountId, role: 'owner' });
+    const visit = async (path: string, data?: object) => {
+      const response = await worker.fetch(new Request('https://app.test/api/' + path, {
+        method: data ? 'POST' : 'GET', body: data && JSON.stringify(data),
+        headers: { Authorization: 'Bearer ' + auth, 'X-Teajia-Account': buyer.accountId, 'Content-Type': 'application/json' },
+      }), { DB: db, JWT_SECRET: 'test' } as never, {} as never);
+      return { status: response.status, body: await response.json() as any };
+    };
+    const detail = 'me/orders/' + id;
+    expect((await visit(detail)).status).toBe(404);
+    expect((await visit('inquiries/' + token + '/claim', {})).status).toBe(200);
+    expect((await visit(detail)).body).toMatchObject({ bali: { state: 'requested' }, payment: null });
+    expect((await quote(42556)).status).toBe(200);
+    const quoted = { id, currency: 'IDR', bali: { state: 'quoted', total_idr: 267556 }, payment: { pay_url: expect.any(String) } };
+    expect((await visit('me/orders')).body.orders).toMatchObject([quoted]);
+    const accepted = (await visit(detail)).body;
+    expect(accepted).toMatchObject(quoted);
+    expect(new URL(accepted.payment.pay_url).searchParams.get('currency')).toBe('IDR');
+    expect((await visit(detail + '/payment-claim', { amount: 267556, currency: 'USD' })).status).toBe(400);
+    expect((await visit(detail + '/payment-claim', { amount: 267556, currency: 'IDR' })).status).toBe(409);
+    const report = await visit(detail + '/payment-claim', {
+      amount: 267556, currency: 'IDR', revision: accepted.bali.revision, request_id: 'buyer-report',
+    });
+    expect(report).toMatchObject({ status: 201, body: { claims_pending: 1 } });
+    expect((await visit(detail)).body.bali.paid_idr).toBe(0);
+    expect((await req('invoice-payments/' + report.body.claim_id + '/confirm', {}, true)).status).toBe(200);
+    expect((await visit(detail)).body.bali).toMatchObject({ state: 'paid', paid_idr: 267556 });
+  });
+
+  it('declines empty or malformed transfer and refund details without recording money', async () => {
+    const { req, request, row } = await shop();
+    const { path, quote } = await request();
+    expect((await quote(50000)).status).toBe(200);
+    for (const invalid of [null, 1, []]) {
+      expect((await req(path + '/payments', invalid, true, 'POST')).status).toBe(400);
+      expect((await req(path + '/refunds', invalid, true, 'POST')).status).toBe(400);
+    }
+    expect(row('SELECT count(*) AS n FROM invoice_payments').n).toBe(0);
+    expect(row('SELECT count(*) AS n FROM invoice_refunds').n).toBe(0);
   });
 
   it('restores stock on cancellation and records a full IDR refund only once at the original price', async () => {

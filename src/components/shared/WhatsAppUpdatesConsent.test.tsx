@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -27,8 +28,8 @@ const item = { id: 'tea', name: 'Spring oolong', category: 'tea', storeSlug: 'sh
 describe('WhatsApp order updates at checkout', () => {
   it('opens with the WhatsApp updates box ticked', () => {
     storage({ name: 'Mei', contact: '+14155550100' });
-    const html = renderToStaticMarkup(<MemoryRouter><PublicCart storeSlug="shop" storeName="Shop" cart={[item]} isOpen whatsappNumber="+6281339712339"
-      onRemoveItem={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} onAddItem={() => {}} /></MemoryRouter>);
+    const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><MemoryRouter><PublicCart storeSlug="shop" storeName="Shop" cart={[item]} isOpen whatsappNumber="+6281339712339"
+      onRemoveItem={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} onAddItem={() => {}} /></MemoryRouter></QueryClientProvider>);
     const box = html.slice(html.indexOf('data-testid="whatsapp-updates-consent"'));
     expect(box).toMatch(/<input type="checkbox"[^>]*checked=""/);
     expect(box).not.toContain('checkout-update-email');

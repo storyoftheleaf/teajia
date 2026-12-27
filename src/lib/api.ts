@@ -288,11 +288,11 @@ export interface RecordPaymentInput {
 }
 
 /**
- * Body of the two payment-claim endpoints. Every field is optional: an omitted
- * amount defaults to the whole outstanding balance. An amount above the balance
- * by more than a cent is refused.
+ * An ordinary claim defaults to the outstanding balance. A Bali claim
+ * must include the accepted revision, exact amount and IDR currency.
  */
 export interface PaymentClaimInput {
+  revision?: number;
   invoice_id?: string;
   request_id?: string;
   amount?: number;
