@@ -16,6 +16,11 @@ describe('writing back to a buyer', () => {
     expect(html).toContain('Email Mei');
   });
 
+  it('never lets a typed address add a hidden recipient', () => {
+    const html = renderToStaticMarkup(<WriteToBuyer name="Mei" email="mei@example.com?bcc=other%40example.com" />);
+    expect(html).toContain('mailto:mei@example.com%3Fbcc%3Dother%2540example.com?subject=');
+  });
+
   it('shows nothing when an old order has neither', () => {
     expect(renderToStaticMarkup(<WriteToBuyer name="Mei" />)).toBe('');
   });
