@@ -17263,12 +17263,12 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     const locationError = inquiryFieldTooLong('Location', location, INQUIRY_MAX_LOCATION);
     if (locationError) return json({ error: locationError }, 400);
     if (source === 'website' && !location) return json({ error: 'Approximate delivery location is required' }, 400);
-    const pickupRequested = source === 'website' && body.pickup === true;
     const baliMethod = body.bali_method as BaliMethod | undefined;
+    const pickupRequested = source === 'website' && (baliMethod === 'pickup' || body.pickup === true);
     if (baliMethod !== undefined && (
       !['gosend', 'pickup'].includes(baliMethod) || source !== 'website' || personalSeller ||
       normalized.value.storeSlug !== 'teajia-bali' || normalized.value.currency !== 'IDR' ||
-      pickupRequested !== (baliMethod === 'pickup') || body.delivery_country ||
+      (body.pickup !== undefined && body.pickup !== (baliMethod === 'pickup')) || body.delivery_country ||
       body.us_shipping_postcode || body.delivery_city || body.delivery_state
     )) return restError(400, 'Choose GoSend or pickup in Bali and pay in rupiah.', 'invalid_bali_delivery');
     if (pickupRequested && normalized.value.storeSlug !== 'teajia-bali') {

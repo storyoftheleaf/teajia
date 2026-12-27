@@ -72,7 +72,9 @@ export function checkoutLocation(details: CheckoutDetails): string {
  * back and forth without clearing a postcode or accidentally sharing a pin. */
 export function checkoutDestination(details: CheckoutDetails, isBaliStore: boolean) {
   const customer_location = checkoutLocation(details);
-  if (details.delivery === 'bali-pickup') return { customer_location, bali_method: 'pickup' as const, pickup: true };
+  // An older Worker treats pickup:true as an immediate reservation and payment.
+  // Send only the new method so an old deployment refuses it without a write.
+  if (details.delivery === 'bali-pickup') return { customer_location, bali_method: 'pickup' as const };
   if (details.delivery === 'bali-gosend') return { customer_location, bali_method: 'gosend' as const, delivery_address: details.dropoff.trim() };
   const delivery_address = details.address.trim() || undefined;
   if (!isUsDelivery(details)) return { customer_location, delivery_address };

@@ -119,6 +119,19 @@ describe('Bali orders from Ubud', () => {
     expect(stock()).toBe(950);
   });
 
+  it('keeps new Ubud pickup requests unpaid even when the shop takes immediate legacy pickups', async () => {
+    const { request, holds, tracking, row } = await shop({ SHOP_PICKUP_ACCOUNT_ID: 'shop' });
+    const { saved, quote } = await request({ bali_method: 'pickup', delivery_address: undefined });
+    expect(saved.bali).toMatchObject({ method: 'pickup', state: 'requested', total_idr: null });
+    expect((await tracking()).body.payment).toBeNull();
+    expect(holds()).toBe(0);
+    expect(row('SELECT status,fulfillment_method FROM invoices')).toEqual({ status: 'Draft', fulfillment_method: 'bali_pickup' });
+    expect((await quote(1)).status).toBe(400);
+    expect((await quote(0)).status).toBe(200);
+    expect(holds()).toBe(1);
+    expect((await tracking()).body.order.bali).toMatchObject({ method: 'pickup', fare_idr: 0, total_idr: 225000 });
+  });
+
   it('keeps unavailable and pickup free of courier charges and prevents stale edits',async()=>{
     const {request,change,tracking,holds,row}=await shop();
     const {update,quote}=await request();
@@ -285,6 +298,7 @@ describe('Bali orders from Ubud', () => {
     const {db, req, row} = await shop();
     for (const extra of [
       {delivery_address:''}, {bali_method:'bike'}, {currency:'USD'}, {pickup:true},
+      {bali_method:'pickup', pickup:false, delivery_address:''},
       {store_slug:'somewhere-else'}, {items:[{...fixture().items[0],storeSlug:'other'}]},
       {items:[{...fixture().items[0],id:'not-sold-here'}]},
     ]) {

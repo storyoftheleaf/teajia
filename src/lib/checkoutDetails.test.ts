@@ -57,7 +57,7 @@ describe('guest delivery and reply details', () => {
       bali_method: 'gosend', customer_location: 'Bali, Indonesia', delivery_address: entered.dropoff.trim(),
     });
     expect(checkoutDestination({ ...entered, delivery: 'bali-pickup' }, true)).toStrictEqual({
-      bali_method: 'pickup', customer_location: 'Pickup requested in Bali, Indonesia', pickup: true,
+      bali_method: 'pickup', customer_location: 'Pickup requested in Bali, Indonesia',
     });
     expect(checkoutDestination(entered, true)).toStrictEqual({
       customer_location: 'Los Angeles, CA 90012, United States', delivery_country: 'US', us_shipping_postcode: '90012',

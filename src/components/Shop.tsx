@@ -33,7 +33,6 @@ import { useStockGalleryCovers } from './shop/useStockGalleryPreviews';
 import type { StarterSet } from '../types';
 import type { Product } from '../admin/types';
 import { api } from '../lib/api';
-import { buildProductUpdatePayload } from '../admin/productUpdatePayload';
 
 /** Two names for the same kind of tea ("Shou Puer", "Shou") are one thread. */
 function sameKind(a: string, b: string): boolean {
@@ -657,6 +656,7 @@ export const Shop: React.FC<ShopProps> = ({
                 // whole save path and does not fall back to its own writer, so
                 // a handler that only touched local state silently discarded
                 // every edit made from the public shop.
+                const { buildProductUpdatePayload } = await import('../admin/productUpdatePayload');
                 const payload = buildProductUpdatePayload(field, value);
                 if (payload) await api.products.updateByDomain(id, payload);
                 // Then reflect it, so the field does not snap back on re-render.

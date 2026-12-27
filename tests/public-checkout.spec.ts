@@ -628,7 +628,7 @@ test.describe('guest public checkout', () => {
     expect(requests[0].customer_location).toBe('Pickup requested in Bali, Indonesia');
     expect(requests[0]).toMatchObject({
       source: 'website', customer_contact: 'guest@example.com', whatsapp_confirmation_consent: false,
-      currency: 'IDR', bali_method: 'pickup', pickup: true,
+      currency: 'IDR', bali_method: 'pickup',
     });
     expect(requests[0]).not.toHaveProperty('update_email');
   });
@@ -657,7 +657,8 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('link', { name: 'View order status' }))
       .toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests).toHaveLength(1);
-    expect(requests[0]).toMatchObject({ pickup: true, customer_location: 'Pickup requested in Bali, Indonesia', bali_method: 'pickup', currency: 'IDR', source: 'website' });
+    expect(requests[0]).not.toHaveProperty('pickup');
+    expect(requests[0]).toMatchObject({ customer_location: 'Pickup requested in Bali, Indonesia', bali_method: 'pickup', currency: 'IDR', source: 'website' });
     expectNoUsOrPriceFields(requests[0]);
     expect(requests[0]).not.toHaveProperty('delivery_address');
     expect(JSON.stringify(requests[0])).not.toMatch(/Bali test drop-off|12 Test Lane|90012/);
