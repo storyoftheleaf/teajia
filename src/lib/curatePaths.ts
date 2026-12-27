@@ -32,6 +32,9 @@ export function stockPathFromCurate(search: string): string {
   const entry = old.get('entry');
   if (entry) return sharedTeaRecordHref(entry);
   if (old.get('tags') === '1') return '/admin/stock?tags=1';
+  if (old.get('samples') === '1') return sampleBatchesHref(old.get('sampleBatch') ?? undefined);
+  const arrival = old.get('arrival');
+  if (arrival?.startsWith('tea:')) return `/admin/stock?${new URLSearchParams({ view: 'needs', arrival })}`;
   const tab = old.get('tab') ?? '';
   if (tab === 'today' || old.get('show') === 'waiting') return '/admin/stock?view=needs';
   if (['buying', 'ledger', 'orders'].includes(tab)) return '/admin/stock?view=way';

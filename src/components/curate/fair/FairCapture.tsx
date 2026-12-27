@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, X } from 'lucide-react';
 import { useAppStore } from '../../../lib/store';
+import { useBlobObjectUrl } from '../../../hooks/useBlobObjectUrl';
 import { compressImage } from '../../../lib/imageCompressor';
 import { useFocusTrap } from '../../../hooks/useFocusTrap';
 import { useStepParam } from '../../../hooks/useStepParam';
@@ -300,20 +301,8 @@ const AccountFair: React.FC<{ accountId: string }> = ({ accountId }) => {
   );
 };
 
-function useBlobUrl(blob?: Blob) {
-  // Made and let go in one effect, so a photo never keeps an address that was already let go.
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!blob) { setUrl(null); return; }
-    const made = URL.createObjectURL(blob);
-    setUrl(made);
-    return () => URL.revokeObjectURL(made);
-  }, [blob]);
-  return url;
-}
-
 const Thumb: React.FC<{ shot: FairShot; onPeek: (s: FairShot) => void; size?: number }> = ({ shot, onPeek, size = 44 }) => {
-  const url = useBlobUrl(shot.blob);
+  const url = useBlobObjectUrl(shot.blob);
   return (
     <button type="button" onClick={event => { event.currentTarget.focus({ preventScroll: true }); onPeek(shot); }} className="relative shrink-0 overflow-hidden border border-tea-border bg-tea-elevated" style={{ width: size, height: size }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
       {url && <img src={url} alt="" className="h-full w-full object-cover" />}
@@ -350,7 +339,7 @@ const PriceLine: React.FC<{ bag: string; onDone: (text: string | null) => void }
 };
 
 const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => void }> = ({ shot, onClose, onRemove }) => {
-  const url = useBlobUrl(shot.blob);
+  const url = useBlobObjectUrl(shot.blob);
   const dialog = useFocusTrap<HTMLDivElement>(true);
   return (
     <div ref={dialog} className="fixed inset-0 z-takeover flex flex-col bg-tea-bg" role="dialog" aria-modal="true"

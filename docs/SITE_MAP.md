@@ -133,7 +133,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 | Route | Opens | Gate |
 |---|---|---|
-| `/admin` |  | redirect to `/admin/compass` |
+| `/admin` |  | redirect to `/admin/stock` |
 | `/admin/home` |  | redirect to `/admin/stock` |
 | `/admin/compass` | CurateToStock | redirect to `/admin/stock` |
 | `/admin/compass-playbook` | CurateToStock | redirect to `/admin/stock` |

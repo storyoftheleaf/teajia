@@ -22,6 +22,8 @@ describe('old Curate addresses that open in Stock', () => {
       ['?tab=buying', '?view=way'], ['?tab=ledger', '?view=way'],
       ['?tab=sourcing', '?bring=1'], ['?capture=teaware', '?bring=1'], ['?tab=library&bring=1', '?bring=1'],
       ['?tags=1', '?tags=1'],
+      ['?tab=sourcing&samples=1&sampleBatch=s1', '?view=samples&samples=1&sampleBatch=s1'],
+      ['?tab=library&show=waiting&arrival=tea:e1', '?view=needs&arrival=tea%3Ae1'],
       ['?tab=sourcing&entry=import-1', '?view=samples&panel=curate%3Aimport-1'],
     ];
     for (const [search, to] of opens) expect(stockPathFromCurate(search), search).toBe(`/admin/stock${to}`);

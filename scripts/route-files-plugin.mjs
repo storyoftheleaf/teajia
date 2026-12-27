@@ -20,7 +20,7 @@ export const ROUTE_MODULES = [
   ['^/read/?$', ['src/pages/read/ReadIndex.tsx']],
   ['^/read/lessons/?$', ['src/pages/lessons/LessonsHub.tsx']],
   ['^/wisdom/?$', ['src/pages/wisdom/WisdomRoom.tsx', 'src/pages/wisdom/WisdomHomePage.tsx']],
-  ['^/admin/(stock|compass)/?$', ['src/admin/AdminApp.tsx', 'src/admin/components/InventoryView.tsx']],
+  ['^/admin(/((stock|compass)/?)?)?$', ['src/admin/AdminApp.tsx', 'src/admin/components/InventoryView.tsx']],
   ['^/admin/activity', ['src/admin/AdminApp.tsx', 'src/admin/components/ActivityView.tsx']],
   ['^/admin/people/?$', ['src/admin/AdminApp.tsx', 'src/admin/components/PeopleView.tsx']],
   ['^/admin', ['src/admin/AdminApp.tsx']],

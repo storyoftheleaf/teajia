@@ -21,7 +21,7 @@ it with `VITE_LIBRARY_LOCAL_PREVIEW=1 TEAJIA_API_PROXY=http://127.0.0.1:8790`
 VITE_LIBRARY_LOCAL_PREVIEW=1 TEAJIA_API_PROXY=http://127.0.0.1:8790 ./node_modules/.bin/vite --host 127.0.0.1 --port 7789 --strictPort
 ```
 
-Open `/admin/compass?tab=library`. Sign in using the username and
+Open `/admin/curate-parts?tab=library` (development only). Sign in using the username and
 password in `worker/.wrangler/library-preview/credentials.json`; this is ordinary
 local authentication, with no production session or authorization bypass.
 
