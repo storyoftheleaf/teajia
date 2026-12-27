@@ -41,6 +41,7 @@ cropper or a photo picker that skips the editor.
 | A link already issued for a collection, shared by the Stock and collection editor confirmation screens | `PublicationLink` | `src/admin/components/collections/PublicationLink.tsx` |
 | Browser copy feedback for a link, with a selectable address when automatic copying fails | `useLinkCopy`, `ManualCopyLink` | `src/hooks/useLinkCopy.ts`, `src/components/shared/ManualCopyLink.tsx` |
 | A private seat link for a guest who joined by name | `GuestPassLink` | `src/components/events/GuestPassLink.tsx`, on the pass and the seat confirmation |
+| Writing back to whoever placed an order: Message on WhatsApp when they left a number, Email when they left an email; it opens the message, the seller sends it | `WriteToBuyer` | `src/components/shared/WriteToBuyer.tsx`, on Your Table's opened order and the order's sheet in Sales |
 | A link a person passes on themselves: Send on WhatsApp (the link written in, they pick who) and Copy link | `ShareLinkRow` | `src/components/shared/ShareLinkRow.tsx`, on a session's invitation and its seat sheet |
 | The editor itself (only reach for it when the hook can't do it, such as reframing a photo already saved) | `SquareCropModal` | `src/components/shared/SquareCropModal.tsx` |
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |

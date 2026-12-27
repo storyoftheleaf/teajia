@@ -6,16 +6,15 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { X } from '@phosphor-icons/react/dist/csr/X';
-import { WhatsappLogo } from '@phosphor-icons/react/dist/csr/WhatsappLogo';
 import { api, type InvoicePayment } from '../../../lib/api';
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import { sentInvoicePath } from '../../../lib/sentPaths';
-import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { actionLabel, askFor, doneWords, needsPrice, needsQuote, quotePath } from '../../../admin/components/today/todayWords';
 import { ToastProvider, useToast } from '../../../admin/components/Toast';
 import { Button } from '../../shared/Button';
 import { MarkPaidButton } from '../../shared/MarkPaidButton';
+import { WriteToBuyer } from '../../shared/WriteToBuyer';
 import { waitingInvoiceOf, type WaitingInvoice } from '../invoicesWaiting';
 import { LEDGER_LABEL } from './ledgerParts';
 import { errorWords, type OrderMoves } from './useOrderMoves';
@@ -131,7 +130,6 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
   const failed = moves.failed.get(key) ?? (row.isError ? errorWords(row.error) : null);
   const title = capital(item?.person ?? invoice?.customer_name ?? invoice?.invoice_number ?? 'Order');
   const number = item?.invoice_number ?? item?.reference ?? invoice?.invoice_number ?? '';
-  const whatsapp = item?.whatsapp ?? invoice?.customer_whatsapp ?? null;
   const amount = item ? item.amount_usd : invoice?.outstanding_usd;
   const more = finished ? `${finished.words}.` : item ? orderMeaning(item) : invoiceMeaning(invoice!);
   const ask = item ? askFor(item) : null;
@@ -190,7 +188,7 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
       {failed && <p role="alert" className="m-0 mt-3 font-sans text-ui-13 text-tea-text">{failed}</p>}
       {face !== 'paper' && (
         <div className="-mx-2 mt-2 flex flex-wrap items-center">
-          {whatsapp && <a className="btn-quiet" href={buildWhatsAppUrl(whatsapp, `Hi ${firstName(title)}, `)} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={16} weight="light" />Message {firstName(title)}</a>}
+          <WriteToBuyer name={firstName(title)} whatsapp={item?.whatsapp ?? invoice?.customer_whatsapp} email={item?.email ?? invoice?.buyer_email} orderRef={number} />
           {invoiceId && <Button variant="quiet" onClick={() => setFace('paper')}>The invoice</Button>}
           {invoice && !invoice.part_paid && <Button variant="quiet" onClick={() => navigate(sentInvoicePath(invoice.id, 'delete'))}>Delete</Button>}
           {item?.kind === 'request' && !finished && (

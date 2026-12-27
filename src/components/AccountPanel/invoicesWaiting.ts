@@ -16,6 +16,8 @@ export interface WaitingInvoice {
   invoice_number: string;
   customer_name: string;
   customer_whatsapp: string | null;
+  /** The email they left with a website order, when they chose email. */
+  buyer_email?: string | null;
   outstanding_usd: number;
   /** The buyer pressed "I've sent payment" and it is waiting for a yes. */
   claimed: boolean;
@@ -48,6 +50,7 @@ type InvoiceRow = {
   invoice_number?: string | null;
   customer_name?: string | null;
   customer_whatsapp?: string | null;
+  buyer_email?: string | null;
   status?: string | null;
   created_at?: string | null;
   payment_date?: string | null;
@@ -64,6 +67,7 @@ export function waitingInvoiceOf(row: InvoiceRow & { payment: InvoicePayment }):
     invoice_number: row.invoice_number || '',
     customer_name: (row.customer_name || '').trim(),
     customer_whatsapp: row.customer_whatsapp?.trim() || null,
+    buyer_email: row.buyer_email || null,
     outstanding_usd: row.payment.outstanding_usd,
     claimed: row.payment.claims_pending > 0,
     part_paid: row.payment.paid_usd > 0,

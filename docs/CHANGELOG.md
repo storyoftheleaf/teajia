@@ -1,3 +1,7 @@
+## 2026-12-27: A buyer who chose email can be written back to from the order
+
+Every order carries a WhatsApp number or an email, but only a number had a link: an order left with an email showed the address inside its note and nothing to press. Your Table's opened order and the order's sheet in Sales now carry Message (WhatsApp) or Email (`WriteToBuyer`), whichever they left. The link opens the message; the seller sends it. Check: `worker/tests/website-order-request.test.ts`.
+
 ## 2026-12-25: No order is saved without a way to answer it
 
 An order (TJB-00017) arrived with a home address and no phone or email, because the WhatsApp choice let a buyer leave the number empty. Adrian: "if it doesn't require it, then I'm screwed." Checkout now needs a WhatsApp number with its country, or an email, and the server refuses any order request without one, including from pages opened before the change. See [WhatsApp orders](WHATSAPP_ORDER_SETUP.md#every-order-carries-a-contact).

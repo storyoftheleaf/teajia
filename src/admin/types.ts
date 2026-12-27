@@ -246,6 +246,8 @@ export interface Invoice {
   tracking_number?: string | null;
   source_inquiry_id?: string | null;
   website_order_reference?: string | null;
+  /** The email they left with a website order, when they chose email. */
+  buyer_email?: string | null;
   fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
   /** The shop must save shipping separately before accepting this website draft. */
   quote_before_payment?: boolean;

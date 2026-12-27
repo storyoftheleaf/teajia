@@ -6309,6 +6309,8 @@ export interface AttentionItem {
   method?: string | null;
   /** The number to write back to on WhatsApp, as stored. */
   whatsapp?: string | null;
+  /** The email to write back to, when they left one with a website order. */
+  email?: string | null;
   /** The teas asked for or on the order, by name. */
   teas?: string[];
   /** Unpriced only: a line has no price (else it is a converted request still a draft). */
@@ -6364,12 +6366,18 @@ function attentionOrderRef(row: Record<string, any>): string {
   return String(row.invoice_number || '').trim() || 'an order';
 }
 
+/** The email left with the website order an invoice came from. A buyer who chose WhatsApp has a number in that column, which is no email. The + keeps SQLite on the two id indexes instead of reading every request in the account. */
+const BUYER_EMAIL_SQL = `(SELECT q.email FROM inquiries q
+  WHERE +q.account_id = i.account_id AND (q.id = i.source_inquiry_id OR q.converted_invoice_id = i.id)
+    AND INSTR(q.email, '@') > 0 LIMIT 1) AS buyer_email`;
+
 /** The facts a Today row acts on and shows, beside its words. */
 function attentionFacts(row: Record<string, any>, extra: Partial<AttentionItem>): Partial<AttentionItem> {
   return {
     person: attentionPerson(row.customer_name),
     invoice_number: (row.invoice_number as string | null) || null,
     whatsapp: (row.customer_whatsapp as string | null) || null,
+    email: (row.buyer_email as string | null) || null,
     ...extra,
   };
 }
@@ -6430,7 +6438,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, email, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -6444,7 +6452,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A plain draft the operator is mid-composing does not nag, and a shipped
     // order is water under the bridge.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, ${BUYER_EMAIL_SQL}, i.status, i.created_at, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
               EXISTS (SELECT 1 FROM invoice_line_items l
                        WHERE l.invoice_id = i.id AND COALESCE(l.price_at_sale, 0) <= 0) AS zero_line,
               COUNT(*) OVER () AS total_count
@@ -6468,7 +6476,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // report is not a payment: this row has moved nothing.
     env.DB.prepare(
       `SELECT p.id, p.amount_usd, p.claimed_at, p.method_label,
-              i.id AS invoice_id, i.invoice_number, i.customer_name, i.customer_whatsapp,
+              i.id AS invoice_id, i.invoice_number, i.customer_name, i.customer_whatsapp, ${BUYER_EMAIL_SQL},
               COUNT(*) OVER () AS total_count
          FROM invoice_payments p
          JOIN invoices i ON i.id = p.invoice_id
@@ -6482,7 +6490,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // as paid and the order still shows up as waiting to be sent. It waits from
     // the moment the money landed, not from when it was ordered.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.created_at, i.inventory_deducted,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, ${BUYER_EMAIL_SQL}, i.created_at, i.inventory_deducted,
               COALESCE(p.paid_usd, 0) AS paid_usd,
               COALESCE(p.last_paid_at, i.payment_date, i.created_at) AS paid_at,
               COUNT(*) OVER () AS total_count
@@ -6515,7 +6523,7 @@ const handleGetAttention: Handler = async (request, env) => {
 
   const items: AttentionItem[] = [];
   const counts = { requests: 0, unpriced: 0, claims: 0, unsent: 0, refunds:0 };
-  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,customer_whatsapp,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
+  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,customer_whatsapp,${BUYER_EMAIL_SQL},cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices i WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
   counts.refunds=Number((refunds.results[0] as any)?.total_count||0);
   for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();const totals=await invoiceRefundTotals(env,accountId,row.id);items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number,...attentionFacts(row,{invoice_id:row.id,amount_usd:totals.refund_due_usd,refunded_usd:totals.refunded_usd})});}
   /** The window function's count survives the LIMIT; the row count would not. */
@@ -6536,6 +6544,7 @@ const handleGetAttention: Handler = async (request, env) => {
       reference: (row.ref_number as string | null) || null,
       person: attentionPerson(row.name),
       whatsapp: (row.phone as string | null) || null,
+      email: inquiryEmail(String(row.email ?? '')) ? String(row.email) : null,
       amount_usd: row.total_usd == null ? null : Number(row.total_usd),
       teas: inquiryTeaNames(row.items),
       message: String(row.message ?? '').trim() || null,
@@ -6641,7 +6650,7 @@ const handleGetInvoices: Handler = async (request, env) => {
     : 'WHERE i.account_id = ? AND i.deleted_at IS NULL';
   const result = await env.DB.prepare(
     `SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
-       q.ref_number AS website_order_reference, COALESCE(t.line_total, 0) as computed_total,
+       q.ref_number AS website_order_reference, ${BUYER_EMAIL_SQL}, COALESCE(t.line_total, 0) as computed_total,
        ev.title as source_event_title, ev.slug as source_event_slug,
        ono.state AS notification_status, ono.message_purpose AS notification_purpose
      FROM invoices i

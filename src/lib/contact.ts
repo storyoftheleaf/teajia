@@ -13,7 +13,8 @@ export function resolveContactChannels(input: {
   return {
     whatsapp: digits.length >= 7 ? { href: buildWhatsAppUrl(input.whatsappNumber || '', input.message) } : null,
     email: email.includes('@') ? {
-      href: `mailto:${email}?subject=${encodeURIComponent(input.subject || 'Teajia inquiry')}&body=${encodeURIComponent(input.message)}`,
+      // A buyer types this address, so nothing in it may add a recipient ("?bcc=…").
+      href: `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent(input.subject || 'Teajia inquiry')}&body=${encodeURIComponent(input.message)}`,
     } : null,
     unavailable: digits.length < 7 && !email.includes('@'),
   };
