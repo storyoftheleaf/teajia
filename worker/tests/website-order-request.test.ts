@@ -131,6 +131,10 @@ describe('website order requests', () => {
     expect(waiting.find((item: any) => item.person === 'Mei')).toMatchObject({ kind: 'unpriced', email: null, whatsapp: '+12015550123' });
     const invoices = await (await admin(db, '/api/invoices')).json() as any[];
     expect(invoices.map(row => [row.customer_name, row.buyer_email]).sort()).toEqual([['Guest', 'guest@example.com'], ['Mei', null]]);
+    // A request turned into an order by hand is known only by converted_invoice_id.
+    db.sqlite.exec('UPDATE invoices SET source_inquiry_id = NULL');
+    const converted = await (await admin(db, '/api/invoices')).json() as any[];
+    expect(converted.find(row => row.customer_name === 'Guest').buyer_email).toBe('guest@example.com');
   });
 
   it('returns only the saved order store’s public WhatsApp contact on the private tracking page', async () => {

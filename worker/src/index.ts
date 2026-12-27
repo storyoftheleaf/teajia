@@ -6366,9 +6366,9 @@ function attentionOrderRef(row: Record<string, any>): string {
   return String(row.invoice_number || '').trim() || 'an order';
 }
 
-/** The email left with the website order an invoice came from. A buyer who chose WhatsApp has a number in that column, which is no email. */
+/** The email left with the website order an invoice came from. A buyer who chose WhatsApp has a number in that column, which is no email. The + keeps SQLite on the two id indexes instead of reading every request in the account. */
 const BUYER_EMAIL_SQL = `(SELECT q.email FROM inquiries q
-  WHERE q.account_id = i.account_id AND (q.id = i.source_inquiry_id OR q.converted_invoice_id = i.id)
+  WHERE +q.account_id = i.account_id AND (q.id = i.source_inquiry_id OR q.converted_invoice_id = i.id)
     AND INSTR(q.email, '@') > 0 LIMIT 1) AS buyer_email`;
 
 /** The facts a Today row acts on and shows, beside its words. */
@@ -6650,7 +6650,7 @@ const handleGetInvoices: Handler = async (request, env) => {
     : 'WHERE i.account_id = ? AND i.deleted_at IS NULL';
   const result = await env.DB.prepare(
     `SELECT i.*, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
-       q.ref_number AS website_order_reference, CASE WHEN INSTR(q.email, '@') > 0 THEN q.email END AS buyer_email, COALESCE(t.line_total, 0) as computed_total,
+       q.ref_number AS website_order_reference, ${BUYER_EMAIL_SQL}, COALESCE(t.line_total, 0) as computed_total,
        ev.title as source_event_title, ev.slug as source_event_slug,
        ono.state AS notification_status, ono.message_purpose AS notification_purpose
      FROM invoices i

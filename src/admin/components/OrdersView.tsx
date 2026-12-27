@@ -620,7 +620,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         viewingInvoice.website_order_reference ? `Website order ${viewingInvoice.website_order_reference}` : null,
       ].filter(Boolean).map((word, index) => <React.Fragment key={index}>{index > 0 && <Dot />}{word}</React.Fragment>)}
     >
-      {viewingInvoice.source_inquiry_id && viewingInvoice.customer_name && viewingInvoice.status !== 'Void' && (
+      {(viewingInvoice.source_inquiry_id || viewingInvoice.buyer_email) && viewingInvoice.customer_name && viewingInvoice.status !== 'Void' && (
         <div className="-ml-2 mt-2">
           <WriteToBuyer name={firstName(viewingInvoice.customer_name)} whatsapp={viewingInvoice.customer_whatsapp} email={viewingInvoice.buyer_email} orderRef={viewingInvoice.invoice_number} />
         </div>
