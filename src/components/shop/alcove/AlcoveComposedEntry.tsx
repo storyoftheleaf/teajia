@@ -2,6 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners } from '../../../wisdom/reference/depths';
+import { OLD_PIECE_NOTE } from '../../../lib/oldPressedTea';
 import { LABEL_GAP, READING, SMALL_CAPS } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
@@ -82,13 +83,49 @@ const Paragraph: React.FC<{
 };
 
 /**
+ * How a really old pressed tea is sold, on its own page after the story: the
+ * line about its weight, and the shop's one note closed under it like every
+ * other note here (Adrian, 2026-12-27: "So people can understand why they
+ * aren't exactly the weight").
+ */
+const PieceWeight: React.FC<{ line: string }> = ({ line }) => {
+  const noteId = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="tea-entry__part grid min-w-0 gap-1" data-old-piece>
+      <h2 className={`${SMALL_CAPS} ${LABEL_GAP} m-0 text-tea-text-dim`}>The weight</h2>
+      <p className={`${READING} m-0 text-tea-text [overflow-wrap:anywhere]`}>{line}</p>
+      <div className="tea-openers">
+        <div className="tea-opener">
+          <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? noteId : undefined} onClick={() => setOpen(!open)}>
+            <span className="tea-opener__kind">More</span>
+            <span className="tea-opener__label">{OLD_PIECE_NOTE.title}</span>
+            <span className="tea-opener__mark" aria-hidden="true">+</span>
+          </button>
+          {open && (
+            <div id={noteId} className="tea-opener__body">
+              <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{OLD_PIECE_NOTE.paragraphs.join('\n\n')}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
  * The tea's one written entry: a short paragraph for each step it stands on
  * (the tree, the strain, the place, the years, the scent), then what people
  * often notice about the style. No brewing on a tea page (Adrian, 2026-11-30).
  * Under each paragraph, what the Wisdom Base says more of sits closed until
  * tapped, so the reader learns as they read and never leaves the tea.
  */
-export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: readonly PublicClaim[] }> = ({ entry, claims }) => {
+export const AlcoveComposedEntry: React.FC<{
+  entry: ComposedEntry;
+  claims: readonly PublicClaim[];
+  /** The line about an old piece's weight (`oldPieceLine`), on the teas that have one. */
+  pieceLine?: string | null;
+}> = ({ entry, claims, pieceLine }) => {
   const openers = useOpeners(entry, claims);
   // One open note per paragraph, by paragraph index.
   const [open, setOpenMap] = useState<Record<number, string | undefined>>({});
@@ -99,6 +136,7 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
       {entry.paragraphs.map((paragraph, index) => (
         <Paragraph key={index} paragraph={paragraph} className="text-tea-text" openers={openers[index]} openId={open[index]} setOpen={setOpen(index)} />
       ))}
+      {pieceLine && <PieceWeight line={pieceLine} />}
       {entry.notice && (
         <Paragraph
           paragraph={{ ...entry.notice, label: styleInGeneral(entry.notice.styleName) }}

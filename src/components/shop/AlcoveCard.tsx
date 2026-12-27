@@ -42,6 +42,7 @@ import { siteUrl, useCardShare } from '../shared/CardShare';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { nearestPortion, oldPieceLine, piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
 import { resolveTermLabel } from '../../data/tastingTaxonomy';
 import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences, useWisdomListing } from './alcove/AlcoveWisdomPassages';
 import { AlcoveComposedEntry } from './alcove/AlcoveComposedEntry';
@@ -201,7 +202,10 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const favorited = favoriteTeas.includes(item.id);
   const tastingCount = useTastingCount(item.id);
   const tastingEntry = useTastingEntry(item.id);
-  const [chosenGrams, setGrams] = useState(() => teaPurchaseQuote(item)?.grams ?? 50);
+  const [chosenGrams, setGrams] = useState(() => {
+    const usual = teaPurchaseQuote(item)?.grams ?? 50;
+    return nearestPortion(piecePortions(item, item.stock_g), usual)?.grams ?? usual;
+  });
   const [customMode, setCustomMode] = useState(false);
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
@@ -296,7 +300,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const identity = {
     ...productIdentity(item), isAdmin,
     footNote: layout === 'page' && wholePieceGrams
-      ? `One whole ${(wholePiece?.label ?? '').toLowerCase()} · ${wholePieceGrams}g`
+      ? `One whole ${(wholePiece?.label ?? '').toLowerCase()} · ${pieceWeightWords(item, wholePieceGrams, 'g')}`
       : undefined,
     onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`),
   };
@@ -627,7 +631,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         factsTitle="Provenance"
         history={<>
           {composed
-            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} />
+            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} pieceLine={oldPieceLine(item)} />
             : <AlcoveWisdomPassages listing={wisdomPassages} />}
         </>}
         order={privatePreview && !privatePreview.countKnown ? undefined

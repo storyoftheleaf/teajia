@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import type { InventoryItem } from '../../types';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TEA_PRICING } from '../../lib/teaPricing';
+import { piecePortions } from '../../lib/oldPressedTea';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { TeaCup } from '../TeaCupIcon';
 
@@ -20,9 +21,15 @@ export interface WeighOption {
  * The amounts one tea can be bought in from the list, smallest first. They are
  * the shop's own sizes run through the same quote the cart and product page
  * use, so a sealed tea snaps to whole pieces and nothing past the stock is
- * offered. Sizes that snap to the same amount collapse to one.
+ * offered. Sizes that snap to the same amount collapse to one. A really old
+ * piece steps through its parts instead: an eighth, a quarter, a half, the whole.
  */
 export function weighOptions(item: InventoryItem): WeighOption[] {
+  const portions = piecePortions(item, item.stock_g).flatMap(({ share, grams }) => {
+    const quote = teaPurchaseQuote(item, grams);
+    return quote ? [{ grams, totalUsd: quote.totalUsd, label: share }] : [];
+  });
+  if (portions.length) return portions;
   const seen = new Set<number>();
   const options: WeighOption[] = [];
   for (const size of TEA_PRICING.sizesG) {

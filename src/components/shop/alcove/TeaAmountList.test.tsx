@@ -63,4 +63,38 @@ describe('shared tea amount list', () => {
     expect(cells[1]).toMatchObject({ sub: '30.00', caption: '200g' });
     expect(cells.at(-1)?.caption).toBe('in whole boxes');
   });
+
+  const oldPiece = (id: string, form: string, pieceWeightG: number, maxGrams: number, seller = false) => buildTeaAmountCells({
+    ...props, maxGrams, seller, item: { ...props.item, id, form, pieceWeightG } as InventoryItem,
+  });
+  const pieces = (cells: ReturnType<typeof oldPiece>) => cells.filter(cell => /brick|cake/i.test(cell.label))
+    .map(cell => [cell.label, cell.chooseGrams, cell.caption]);
+
+  it('sells a really old brick by its parts, each with its own price and approximate weight, and no price a gram', () => {
+    const cells = oldPiece('262a3bcf-51b7-4e50-bac0-2f003e2d93c8', 'Brick', 240, 575);
+    expect(cells.map(cell => [cell.label, cell.chooseGrams, cell.caption, cell.sub])).toEqual([
+      ['Eighth brick', 30, 'about 30g', '6.50'],
+      ['Quarter brick', 60, 'about 60g', '11.00'],
+      ['Half brick', 120, 'about 120g', '20.00'],
+      ['Whole brick', 240, 'about 240g, unbroken, keeps ageing', '36.00'],
+      ['Other amount', undefined, 'any weight', ''],
+    ]);
+    expect(cells.some(cell => cell.rate || cell.perGram)).toBe(false);
+  });
+
+  it('leaves out the parts the shop no longer has, and any too small to sell', () => {
+    expect(pieces(oldPiece('e4531569-2424-48ec-8e24-3bca2550c661', 'Cake', 300, 250)).map(([label, grams]) => [label, grams]))
+      .toEqual([['Eighth cake', 38], ['Quarter cake', 75], ['Half cake', 150]]);
+    expect(pieces(oldPiece('2a818fa4-8a3c-4dd2-baa3-f04795b0fc18', 'Disc', 60, 300)).map(([label]) => label))
+      .toEqual(['Quarter cake', 'Half cake', 'Whole cake']);
+  });
+
+  it('keeps the gram sizes beside the parts for the seller, and gives a newer brick no parts', () => {
+    const seller = oldPiece('262a3bcf-51b7-4e50-bac0-2f003e2d93c8', 'Brick', 240, 575, true);
+    expect(pieces(seller).map(([label]) => label)).toEqual(['Eighth brick', 'Quarter brick', 'Half brick', 'Whole brick', 'Two bricks']);
+    expect(seller.some(cell => cell.chooseGrams === 50)).toBe(true);
+    const newer = oldPiece('a-2009-brick', 'Brick', 250, 1500);
+    expect(pieces(newer).map(([label]) => label)).toEqual(['The brick']);
+    expect(newer.find(cell => cell.chooseGrams === 50)?.rate).toBeDefined();
+  });
 });

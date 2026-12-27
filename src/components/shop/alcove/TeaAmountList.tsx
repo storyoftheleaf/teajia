@@ -1,5 +1,6 @@
 import type { InventoryItem } from '../../../types';
 import { fmtShopPrice } from '../../../utils/formatNumber';
+import { piecePortions, pieceWeightWords } from '../../../lib/oldPressedTea';
 import { offeredSizes, quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
 import { ShopCurrencyPicker } from '../ShopCurrencyPicker';
 
@@ -92,8 +93,16 @@ export function buildTeaAmountCells({
       ? formatPlainTotal(quoteAt(g).totalUsd)
       : priceFor(g);
 
+  // An old piece is sold and priced by its parts, in place of the gram sizes. The seller's list keeps both.
+  const portions = sellUnit ? [] : piecePortions(item, maxGrams);
+  const portionLabel = new Map(portions.map(portion => [portion.grams, portion.label]));
   // Which sizes this tea shows, and what each costs, both from one place.
-  const shopQuotes = offeredSizes(pricePerGram, maxGrams, { wholePieceGrams: wholePiece?.grams, unitGrams: sellUnit?.grams });
+  const byPiece = portions.length > 0 && !seller;
+  const usualQuotes = byPiece ? [] : offeredSizes(pricePerGram, maxGrams, { wholePieceGrams: wholePiece?.grams, unitGrams: sellUnit?.grams });
+  const shopQuotes = [
+    ...usualQuotes,
+    ...portions.filter(portion => !usualQuotes.some(q => q.grams === portion.grams)).map(portion => quoteAt(portion.grams)),
+  ];
   // The seller's extra rungs, on the same quote so a figure never disagrees with the shop's.
   const SELLER_CAPTION: Record<string, string> = {};
   const sellerGrams: number[] = [];
@@ -143,7 +152,7 @@ export function buildTeaAmountCells({
       const units = sellUnit ? Math.round(q.grams / sellUnit.grams) : 0;
       return {
         key: isWhole ? 'whole-piece' : String(q.grams),
-        label: sellerLabel ?? (sellUnit
+        label: portionLabel.get(q.grams) ?? sellerLabel ?? (sellUnit
           ? unitLabel(units, sellUnit.label)
           : isWhole ? `The ${wholePiece!.label.toLowerCase()}` : `${q.grams}g`),
         sub: plainPriceFor(q.grams),
@@ -153,15 +162,17 @@ export function buildTeaAmountCells({
           : sellUnit
           ? `${q.grams}g${units === 1 ? ', sealed' : ''}`
           : isWhole
-            ? `${q.grams}g, unbroken, keeps ageing`
-            : SIZE_CAPTION[q.grams],
-        perGram: formatPerGram ? formatPerGram(q.perGramUsd) : undefined,
-        rate: formatRate ? formatRate(q.perGramUsd) : undefined,
+            ? `${pieceWeightWords(item, q.grams, 'g')}, unbroken, keeps ageing`
+            : portionLabel.has(q.grams)
+              ? pieceWeightWords(item, q.grams, 'g')
+              : SIZE_CAPTION[q.grams],
+        perGram: formatPerGram && !byPiece ? formatPerGram(q.perGramUsd) : undefined,
+        rate: formatRate && !byPiece ? formatRate(q.perGramUsd) : undefined,
         chooseGrams: q.grams,
         whole: isWhole || units === 1,
         active: !customActive && grams === q.grams,
         ariaLabel: isWhole
-          ? `One whole ${wholePiece!.label.toLowerCase()}, ${q.grams} grams`
+          ? `One whole ${wholePiece!.label.toLowerCase()}, ${pieceWeightWords(item, q.grams, ' grams')}`
           : undefined,
         onSelect: () => onChoose(q.grams),
       };
@@ -173,7 +184,7 @@ export function buildTeaAmountCells({
       subFull: customActive ? priceFor(grams!) : '',
       caption: sellUnit
         ? `in whole ${pluralUnit(sellUnit.label)}`
-        : 'any weight, same curve',
+        : byPiece ? 'any weight' : 'any weight, same curve',
       active: customActive,
       ariaLabel: sellUnit ? 'A larger number of units' : 'Custom amount, including sample sizes',
       onSelect: onCustom,
@@ -183,7 +194,7 @@ export function buildTeaAmountCells({
 
 /** The existing list layout also renders the footer's counted teaware cells. */
 export function AmountCellList({
-  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces, title,
+  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces, byPiece, title,
 }: {
   /** The tea's name, set over the open list like its plaque (Adrian, 2026-12-17). */
   title?: string;
@@ -196,6 +207,8 @@ export function AmountCellList({
   /** What the shop has to say about stock before an amount is chosen, as one sentence. */
   stockSentence?: string;
   countedPieces?: boolean;
+  /** An old piece's list: each row is a part of it with its own price. */
+  byPiece?: boolean;
 }) {
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
@@ -249,7 +262,7 @@ export function AmountCellList({
             the bottom is rather than promising a discount that no
             longer arrives. */}
         {!countedPieces && <span className="min-w-0 flex-1 font-sans text-ui-10 leading-[1.35] tracking-[0.02em] text-tea-text-dim">
-          {wholePiece
+          {byPiece ? 'Priced by the piece. Its weight is approximate.' : wholePiece
             ? `Quantity provides a lower price, down to one ${wholePiece.label.toLowerCase()}.`
             : 'Quantity provides a lower price.'}
         </span>}
@@ -345,6 +358,7 @@ export function TeaAmountList(props: TeaAmountListProps) {
   return <AmountCellList
     cells={buildTeaAmountCells(props)}
     wholePiece={wholePiece}
+    byPiece={!props.seller && piecePortions(item, props.maxGrams).length > 0}
     variant={props.variant}
     id={props.id}
     showCurrency={!!props.formatPlainTotal}

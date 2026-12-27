@@ -205,6 +205,11 @@ plant, old or wild trees, the aroma the name gives, the strain, a grade word, a
 pressed piece. Loose leaf is never a figure. File every rung the label or seller
 gives, or the page has nothing to raise.
 
+**A really old cake, brick or tuo sells by its parts** (Adrian, 2026-12-27): whole,
+half, quarter or eighth, by approximate weight and with no price a gram. Add its
+product id to `OLD_PRESSED_TEAS` in `src/lib/oldPressedTea.ts` and enter what one
+piece weighs now, not what it was pressed at, as its piece weight.
+
 ## 5. Wisdom before words
 
 Run `node scripts/tea-wisdom-compose/needs.mjs` for the tea: every name word, place

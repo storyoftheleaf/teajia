@@ -1,7 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartItem as PublicCartItemType } from '../../types';
-import { maximumCartPackGrams, minimumOrderGrams, offeredSizes } from '../../lib/teaPricing';
+import { pieceWeightWords, portionsOf } from '../../lib/oldPressedTea';
+import { maximumCartPackGrams, minimumOrderGrams, offeredSizes, quoteGrams } from '../../lib/teaPricing';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
@@ -100,16 +101,21 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
    * so the rungs, the whole piece and the minimum-order rule stay in step by
    * construction. The cart knows the pack limit even without a stock count.
    */
+  const portions = useMemo(() => (isTea ? portionsOf(item.id, item.wholePieceGrams, maximumGrams) : []), [isTea, item.id, item.wholePieceGrams, maximumGrams]);
   const quotes = useMemo(
     () =>
-      isTea
+      portions.length
+        ? portions.map(portion => quoteGrams(item.pricePerGram, portion.grams, { wholePieceGrams: item.wholePieceGrams }))
+        : isTea
         ? offeredSizes(item.pricePerGram, maximumGrams, {
             wholePieceGrams: item.wholePieceGrams,
             unitGrams: item.unitGrams,
           })
         : [],
-    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams],
+    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams, portions],
   );
+  // An old piece's part goes by its name ("Half"), with no price a gram.
+  const shareOf = (grams: number) => portions.find(portion => portion.grams === grams)?.share;
 
   const onPresetList = quotes.some(q => q.grams === packGrams);
   const otherIsLive = showOther || (isTea && !onPresetList);
@@ -166,7 +172,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           </p> : <p className="font-body text-ui-13 text-tea-text-sec">
             {meta && <span>{meta}</span>}
             {meta && isTea && <span aria-hidden="true">{' · '}</span>}
-            {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
+            {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : portions.length ? [shareOf(packGrams), pieceWeightWords(item, packGrams)].filter(Boolean).join(', ') : `${perGramExact(effectivePerGram)} per gram`}</span>}
           </p>}
           {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
           {tooMuch && <p role="status" className="font-body text-ui-13 text-tea-text">{inStock} g left. Choose a smaller amount.</p>}
@@ -190,10 +196,10 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 key={q.grams}
                 onClick={event => { setShowOther(false); setGrams(q.grams, event.detail === 0 ? 'selected' : undefined); }}
                 aria-pressed={on}
-                aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(packUsd)}`}
+                aria-label={`${q.whole ? 'Whole piece, ' : shareOf(q.grams) ? `${shareOf(q.grams)} piece, ` : ''}${q.grams}g pack, ${displayPrice(packUsd)}`}
                 className={`flex grow shrink-0 flex-col items-center justify-center gap-0.5 min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(on)}`}
               >
-                <span className="num text-ui-13 leading-none">{q.whole ? `Whole ${q.grams}g` : `${q.grams}g`}</span>
+                <span className="num text-ui-13 leading-none">{shareOf(q.grams) ?? (q.whole ? `Whole ${q.grams}g` : `${q.grams}g`)}</span>
                 <span className="num text-ui-12 leading-none text-tea-text-sec">{tilePrice(packUsd)}</span>
               </button>
             );
