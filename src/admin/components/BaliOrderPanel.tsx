@@ -8,6 +8,7 @@ import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { api, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
 import { formatRupiah, type BaliOrder } from '../../lib/baliOrder';
 import { baliReceipt } from '../../lib/baliReceipt';
+import { goSendArea } from '../../lib/goSendAreas';
 import { serverStampDate, stampMoment } from '../../lib/serverStamp';
 import { useAppStore } from '../../lib/store';
 import type { InvoiceWithItems } from '../types';
@@ -98,6 +99,7 @@ function Destination({ order }: { order: LocalOrder }) {
   const phone = order.customer_phone?.trim() || order.customer_whatsapp?.trim();
   const address = order.bali.method === 'gosend' ? order.delivery_address?.trim() : '';
   const details = [order.customer_name, phone, address].filter(Boolean).join('\n');
+  const showDetails = details && details !== address && details !== phone;
   const copyButton = (label: string, text: string, iconOnly = false) => (
     <Button type="button" variant={iconOnly ? 'icon' : 'quiet'} size="sm" aria-label={label} title={label}
       onClick={() => void copy(text)} className="shrink-0 tap-target"
@@ -110,13 +112,13 @@ function Destination({ order }: { order: LocalOrder }) {
       <span className="min-w-0 select-text whitespace-pre-line [overflow-wrap:anywhere] text-tea-text">{address}</span>
       {copyButton('Copy address or pin', address, true)}
     </div>}
-    <div className="flex flex-wrap items-center justify-between gap-x-2">
+    {(phone || showDetails) && <div className="flex flex-wrap items-center justify-between gap-x-2">
       {phone && <span className="flex min-w-0 items-center gap-1">
         <span className="num select-text [overflow-wrap:anywhere]">{phone}</span>
         {copyButton('Copy phone', phone, true)}
       </span>}
-      {details && copyButton('Copy details', details)}
-    </div>
+      {showDetails && copyButton('Copy details', details)}
+    </div>}
     {manualUrl && <textarea readOnly aria-label="Details to copy" rows={3} className="checkout-input"
       onFocus={event => event.target.select()} value={manualUrl} />}
   </>;
@@ -129,6 +131,8 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
   const { bali, deadlineMs, canPay } = baliReceipt(order);
   useCheckoutHoldExpired(bali.state === 'quoted' ? deadlineMs : NaN);
   const pickup = bali.method === 'pickup';
+  const area = bali.method === 'gosend' ? goSendArea(order.shipping_destination) : undefined;
+  const estimate = area?.estimateIdr;
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -204,7 +208,7 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
     finally { pending.current = false; setBusy(false); }
   };
 
-  return <SheetSection label={pickup ? 'Pickup in Ubud' : 'GoSend from Ubud'}
+  return <SheetSection label={pickup ? 'Pickup in Ubud' : area ? `GoSend · ${area.name}` : 'GoSend from Ubud'}
     trailing={!quoted && !settled && !cancelled && <Figure>Subtotal {formatRupiah(bali.subtotal_idr)}</Figure>}>
     <div className="min-w-0 space-y-3 text-ui-13 text-tea-text-sec">
       {cancelled && order.bali.paid_idr > 0 && <Refund order={order} save={save} busy={busy || reload} />}
@@ -215,7 +219,9 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
         if (quote) void save(() => api.invoices.update(order.id, quote));
       }}>
         {pickup ? <p>Free pickup by arrangement.</p> : <>
-          <p>Check the fare in Gojek. Book only after payment.</p>
+          <p>{area
+            ? `Check${estimate == null ? ' availability' : ''} from Mario Antiques in Gojek. Book after payment.`
+            : 'Check the fare in Gojek. Book only after payment.'}</p>
           <label className="block">GoSend fare (IDR)
             <input className="checkout-input mt-1" inputMode="numeric" autoComplete="off" value={text}
               disabled={busy || reload} aria-invalid={!!text && !quote} onChange={event => setText(event.target.value)} />
@@ -223,6 +229,11 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
           {text && !quote && <p role="alert">Enter a whole rupiah fare. Use 0 for free delivery.</p>}
         </>}
         <div aria-live="polite" className="flex flex-wrap items-baseline justify-between gap-x-2">
+          {estimate != null && !text && <>
+            <span>Area estimate</span>
+            <Button type="button" variant="secondary" size="sm" className="btn-words tap-target"
+              disabled={busy || reload} onClick={() => setText(String(estimate))}>Use {formatRupiah(estimate)}</Button>
+          </>}
           {quote && <>
             <span className="num">{pickup ? 'Pickup' : 'GoSend'} {formatRupiah(quote.bali_fare_idr)}</span>
             <strong className="num ml-auto text-ui-17 text-tea-text">Total {formatRupiah(quote.expected_total_idr)}</strong>

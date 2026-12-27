@@ -80,6 +80,7 @@ describe('Bali orders from Ubud', () => {
     expect(stock()).toBe(1000);
     const waiting = (await tracking()).body;
     expect(waiting.order.bali).toEqual(saved.bali);
+    expect(waiting.order.shipping_destination).toBe('GoSend from Ubud, Bali');
     expect(waiting.payment).toBeNull();
     expect(JSON.stringify(waiting)).not.toContain(address);
     expect((await update({status:'Pending',shipping_cost_usd:0})).status).toBe(409);
@@ -119,6 +120,49 @@ describe('Bali orders from Ubud', () => {
     expect(stock()).toBe(950);
   });
 
+  it('shows Sales the selected GoSend area and private pin, charging only the shop’s accepted fare', async () => {
+    const { request, req, change, tracking, row } = await shop();
+    const area = 'Canggu, Bali, Indonesia';
+    const pin = 'https://maps.example.test/private-pin';
+    const order = { customer_location: area, delivery_address: pin };
+    const { id, saved, quote, update } = await request({
+      ...order, shipping_destination: pin, estimate_idr: 80000, bali_fare_idr: 1, shipping_cost_usd: 45,
+    });
+    expect(saved.bali).toMatchObject({ state: 'requested', fare_idr: null, total_idr: null, paid_idr: 0 });
+    expect((await req('invoices', undefined, true)).body).toMatchObject([{
+      id, shipping_destination: area, delivery_address: pin, bali_fare_idr: null, shipping_cost_usd: 0,
+    }]);
+    expect((await update({ bali_action: 'unavailable', expected_shipping_quote_revision: 0 })).status).toBe(200);
+    const waiting = (await tracking()).body;
+    expect(waiting.order).toMatchObject({ shipping_destination: area, bali: { state: 'unavailable' } });
+    expect(waiting.payment).toBeNull();
+    expect((await change('retry', 1)).status).toBe(200);
+    expect(row('SELECT shipping_destination, delivery_address FROM invoices')).toEqual({
+      shipping_destination: area, delivery_address: pin,
+    });
+    expect((await quote(42556, 2)).status).toBe(200);
+    const accepted = (await tracking()).body;
+    expect(accepted.order).toMatchObject({ shipping_destination: area, bali: { fare_idr: 42556, total_idr: 267556 } });
+    expect(accepted.payment.pay_url).toContain('amount=267556');
+    const replay = await req('inquiries', fixture(order));
+    expect(replay.body).toMatchObject({ idempotent: true, invoice_id: id, bali: accepted.order.bali });
+    const changed = await req('inquiries', fixture({ ...order, customer_location: 'Sanur, Bali, Indonesia' }));
+    expect(changed.status).toBe(409);
+    expect(row('SELECT count(*) AS n FROM invoices').n).toBe(1);
+    expect(row('SELECT shipping_destination, delivery_address, shipping_cost_usd FROM invoices')).toEqual({
+      shipping_destination: area, delivery_address: pin, shipping_cost_usd: 2.66,
+    });
+    expect(JSON.stringify([saved, waiting, accepted, replay.body, changed.body])).not.toContain(pin);
+  });
+
+  it('never promotes free text from a GoSend location into the visible destination', async () => {
+    const { request, tracking } = await shop();
+    await request({ customer_location: 'Canggu, Bali, Indonesia, ' + address });
+    const buyer = (await tracking()).body;
+    expect(buyer.order.shipping_destination).toBe('GoSend from Ubud, Bali');
+    expect(JSON.stringify(buyer)).not.toContain(address);
+  });
+
   it('keeps new Ubud pickup requests unpaid even when the shop takes immediate legacy pickups', async () => {
     const { request, holds, tracking, row } = await shop({ SHOP_PICKUP_ACCOUNT_ID: 'shop' });
     const { saved, quote } = await request({ bali_method: 'pickup', delivery_address: undefined });
@@ -134,13 +178,16 @@ describe('Bali orders from Ubud', () => {
 
   it('keeps unavailable and pickup free of courier charges and prevents stale edits',async()=>{
     const {request,change,tracking,holds,row}=await shop();
-    const {update,quote}=await request();
+    const {update,quote}=await request({ customer_location: 'Amed, Bali, Indonesia' });
+    expect((await tracking()).body.order.shipping_destination).toBe('Amed, Bali, Indonesia');
     expect((await update({bali_action:'unavailable',expected_shipping_quote_revision:0})).status).toBe(200);
     expect((await tracking()).body.order.bali).toMatchObject({state:'unavailable',total_idr:null});
     expect((await change('retry',1)).status).toBe(200);
     expect((await change('pickup',1)).status).toBe(409);
     expect((await change('pickup',2)).status).toBe(200);
-    expect(row('SELECT delivery_address FROM invoices')).toMatchObject({delivery_address:null});
+    expect(row('SELECT shipping_destination, delivery_address FROM invoices')).toEqual({
+      shipping_destination: 'Pickup in Ubud, Bali', delivery_address: null,
+    });
     expect((await quote(40000,3)).status).toBe(400);
     expect(holds()).toBe(0);
     expect((await quote(0,3)).status).toBe(200);

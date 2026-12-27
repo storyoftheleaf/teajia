@@ -120,7 +120,7 @@ through `top` or `footer`. If the slot it needs does not exist, add the slot
 there, so the shop page keeps being the one place the tea is drawn.
 ## Prices, amounts, the cart
 
-For flagship Bali orders, `src/lib/baliOrder.ts` supplies the shared price and whole-rupiah formatter. `BaliOrderTotals` renders the saved amounts on the private order, payment sheet and Sales. `BaliOrderReceipt` adds buyer actions and `BaliOrderPanel` holds the staff actions. An unknown fare stays blank until acceptance. The held total stays fixed across currency changes. The Worker checks the saved rate, revision, hold and transfer independently.
+For flagship Bali orders, `src/lib/baliOrder.ts` supplies the shared price and whole-rupiah formatter. `BaliOrderTotals` renders the saved amounts on the private order, payment sheet and Sales. `BaliOrderReceipt` adds buyer actions and `BaliOrderPanel` holds the staff actions. The area list in `src/lib/goSendAreas.ts` supplies the same estimates to `PublicCart` and Sales. The Worker saves only a recognized area as the invoice destination and keeps the pin separate. Staff can use the suggestion or enter a different fare. Only acceptance sets the amount due. The held total stays fixed across currency changes. The Worker checks the saved rate, revision, hold and transfer independently.
 | Need | Use | Lives in |
 |---|---|---|
 | An amount from a shop's records beside its currency's code ("USD 1,250.00"), empty when there is none (wholesale orders) | `fmtCodeAmount(amount, currency)` | `src/utils/formatNumber.ts` |

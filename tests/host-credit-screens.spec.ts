@@ -243,7 +243,10 @@ for (const method of ['gosend', 'pickup'] as const) {
     await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
     await openCart(page);
     await page.getByRole('radio', { name: method === 'gosend' ? 'GoSend in Bali' : 'Pickup by arrangement in Bali' }).check();
-    if (method === 'gosend') await page.getByLabel('Bali address or map pin').fill('Fixture Street 12, Ubud');
+    if (method === 'gosend') {
+      await page.getByRole('combobox', { name: 'Delivery area' }).selectOption({ label: 'Ubud' });
+      await page.getByLabel('Bali address or map pin').fill('Fixture Street 12, Ubud');
+    }
     await fillOrder(page, 'Bali');
     await expect(page.locator('#checkout-form')).not.toContainText(/tea credit/i);
     await page.getByRole('button', { name: method === 'gosend' ? 'Request a quote' : 'Request pickup' }).click();

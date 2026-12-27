@@ -1,4 +1,5 @@
 import { firstVisitCurrency } from './firstVisitCurrency';
+import { goSendArea } from './goSendAreas';
 import { usStateCode, validateUsShippingAddress } from './usShippingAddress';
 import { internationalWhatsAppNumber } from './whatsappContact';
 
@@ -14,6 +15,7 @@ export interface CheckoutDetails {
   address: string;
   /** Kept separate from a postal address. Neither address goes in browser storage. */
   dropoff: string;
+  baliArea: string;
   location: string;
   country: string;
   state: string;
@@ -23,7 +25,7 @@ export interface CheckoutDetails {
 }
 
 export function emptyCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
-  return { name: '', contact: '', address: '', dropoff: '', location: '', country: isBaliStore ? 'United States' : '', state: '', postcode: '', notes: '', delivery: 'international' };
+  return { name: '', contact: '', address: '', dropoff: '', baliArea: '', location: '', country: isBaliStore ? 'United States' : '', state: '', postcode: '', notes: '', delivery: 'international' };
 }
 
 export function checkoutDetailsStorageKey(userId: string | null): string {
@@ -50,6 +52,7 @@ export function readCheckoutDetails(isBaliStore: boolean, userId: string | null 
       // A saved US destination or local choice takes precedence on a retry.
       // Older free-text Bali destinations were never GoSend requests.
       if (saved.delivery === 'bali-gosend' || saved.delivery === 'bali-pickup') result.delivery = saved.delivery;
+      if (saved.delivery === 'bali-gosend') result.baliArea = goSendArea(saved.baliArea)?.location ?? '';
       if (saved.delivery === 'international' && result.state.trim() && result.postcode.trim()) result.delivery = 'international';
     }
   } catch { /* Ordering remains available with blocked or corrupt storage. */ }
@@ -62,7 +65,7 @@ export function isUsDelivery(details: CheckoutDetails): boolean {
 
 export function checkoutLocation(details: CheckoutDetails): string {
   if (details.delivery === 'bali-pickup') return 'Pickup requested in Bali, Indonesia';
-  if (details.delivery === 'bali-gosend') return 'Bali, Indonesia';
+  if (details.delivery === 'bali-gosend') return goSendArea(details.baliArea)?.location ?? 'Bali, Indonesia';
   const area = [details.location.trim(), ...(isUsDelivery(details) && details.state.trim() ? [usStateCode(details.state) ?? details.state.trim()] : [])].join(', ');
   const place = [area, details.postcode.trim()].filter(Boolean).join(' ');
   return `${place}, ${details.country.trim()}`;
@@ -101,6 +104,7 @@ export function validateCheckoutDetails(details: CheckoutDetails, channel: Reply
   }
   if (details.delivery === 'bali-pickup') return errors;
   if (details.delivery === 'bali-gosend') {
+    if (!goSendArea(details.baliArea)) errors.baliArea = 'Choose your delivery area.';
     const pin = details.dropoff.trim();
     if (pin.length < 3 || pin.length > 500) errors.dropoff = 'Enter your Bali address or paste a map pin.';
     return errors;
