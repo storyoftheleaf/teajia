@@ -1,5 +1,15 @@
 /** Local shop orders keep the accepted price in whole rupiah. No live conversion on a receipt. */
 export const MAX_BALI_FARE_IDR = 999_999_999;
+export const BALI_PICKUP_CASH = 'Cash at pickup';
+export const BALI_PICKUP_REQUEST = 'We’ll arrange a time and place in Ubud. You can pay cash at pickup.';
+
+/** Show one local collection deadline in the receipt, shop reply and confirmation email. */
+export function baliHoldTime(deadline: string) {
+  return new Date(deadline).toLocaleString('en-GB', {
+    timeZone: 'Asia/Makassar', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+  }) + ' Bali time';
+}
+
 export type BaliMethod = 'gosend' | 'pickup';
 export interface BaliOrder {
   method: BaliMethod;

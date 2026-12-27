@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { BaliOrder } from '../../lib/baliOrder';
 import type { InvoicePayment, InvoicePaymentRecord } from '../types';
 import { BaliOrderPanel } from './BaliOrderPanel';
-import { baliLineName, baliQuote, baliRefund, baliReply, baliTransfer, canCancelBali, goSendTracking } from './baliSale';
+import { baliCash, baliLineName, baliQuote, baliRefund, baliReply, baliTransfer, canCancelBali, goSendTracking } from './baliSale';
 import { canAddToInvoice } from './OpenInvoiceSheet';
 import { canShip, canShipNoChargeOrder, orderPlace, orderWords, quoteAcceptance, salesTotal, type OrderFacts } from './orderRows';
 
@@ -163,6 +163,98 @@ describe('GoSend from Ubud', () => {
     expect(pickup).toContain('Accept pickup');
     expect(pickup).toContain('Rp0');
     expect(pickup).not.toMatch(/GoSend|maps.example|Copy address/);
+  });
+});
+
+describe('cash at pickup in Ubud', () => {
+  const pickup: BaliOrder = { ...quoted, method: 'pickup', fare_idr: 0, total_idr: requested.subtotal_idr };
+  const noBank = { ...payment, has_methods: false, pay_url: null };
+  const bank = { ...payment, pay_url: 'https://teajia.com/people/example/pay?t=private-test&currency=IDR&amount=203000' };
+
+  it('can copy the amount and collect cash with no IDR bank or payment link', () => {
+    for (const payment of [noBank, null]) {
+      const order = sale(pickup, { payment });
+      const html = panel(order);
+      expect(html).toContain('Copy reply');
+      expect(html).toContain('Cash received (IDR)');
+      expect(html).toMatch(/<button[^>]*disabled=""[^>]*><span>Record cash/);
+      expect(html).not.toMatch(/bank|transfer|reference|handoff/i);
+      const reply = baliReply(order);
+      expect(reply).toContain('Ubud');
+      expect(reply).toContain('Rp203.000');
+      expect(reply).toContain('cash');
+      expect(reply).toContain('17:00 Bali time');
+      expect(reply?.match(/Bali time/g)).toHaveLength(1);
+      expect(reply).not.toMatch(/transfer|https|GoSend/i);
+      expect(baliCash(order, 'Rp203.000')).toEqual({ kind: 'record', input: {
+        method_label: 'Cash at pickup', amount_idr: 203_000, request_id: expect.stringMatching(/^[a-zA-Z0-9_-]{8,128}$/),
+      } });
+    }
+  });
+
+  it('defaults to cash and uses the same ledger key across tabs and both methods for one accepted pickup', () => {
+    const order = sale(pickup, { payment: bank });
+    const html = panel(order);
+    expect(html).toMatch(/aria-pressed="true"[^>]*><span>Cash at pickup/);
+    expect(html).toMatch(/aria-pressed="false"[^>]*><span>Bank transfer/);
+    expect(html).toContain('Record cash');
+    expect(html).not.toMatch(/Reference|Record transfer/);
+    expect(baliReply(order)).toContain('cash');
+    expect(baliReply(order, 'https://teajia.com/i/example')).toContain('https://teajia.com/i/example');
+    const cash = baliCash(order, '203000');
+    expect(baliCash({ ...order }, 'Rp203.000')).toEqual(cash);
+    const transfer = baliTransfer(order, '203000', 'Bank 44');
+    expect(transfer).toMatchObject({ kind: 'record', input: {
+      request_id: cash?.input.request_id, method_label: 'Bank transfer', reference: 'Bank 44',
+    } });
+    const revised = baliCash(sale({ ...pickup, revision: 7 }, { payment: bank }), '203000');
+    expect(revised).not.toBeNull();
+    expect(revised?.input.request_id).not.toBe(cash?.input.request_id);
+  });
+
+  it('requires the exact whole-rupiah sum and an unpaid, active, accepted pickup', () => {
+    for (const amount of ['', '0', '202999', '203001', '203000.1', '12.65']) {
+      expect(baliCash(sale(pickup, { payment: noBank }), amount)).toBeNull();
+    }
+    const collected: BaliOrder = { ...pickup, state: 'paid', paid_idr: 203_000 };
+    for (const order of [
+      sale(quoted), sale({ ...requested, method: 'pickup' }), sale(pickup, { status: 'Void' }),
+      sale({ ...pickup, deadline: expired.deadline }), sale(pickup, { payment: { ...bank, hold_expired: true } }),
+      sale(pickup, { payment_status: 'partial' }), sale(collected), sale({ ...pickup, rate: 0 }),
+      sale({ ...pickup, revision: -1 }), sale({ ...pickup, fare_idr: 10_000, total_idr: 213_000 }),
+    ]) {
+      expect(baliCash(order, String(order.bali.total_idr))).toBeNull();
+      expect(panel(order)).not.toContain('Record cash');
+      expect(baliReply(order)).toBeNull();
+    }
+    const received = panel(sale(collected, { payment_method: 'Cash at pickup' }));
+    expect(received).toContain('Cash at pickup');
+    expect(received).toContain('Handoff');
+    expect(received).not.toMatch(/bank|transfer|Copy reply/i);
+  });
+
+  it('records a cancelled cash pickup refund only after the full amount was returned', () => {
+    const order = sale({ ...pickup, state: 'cancelled', paid_idr: 203_000 },
+      { status: 'Void', payment_status: 'paid', payment_method: 'Cash at pickup', refund_required: true });
+    const html = panel(order);
+    expect(html).toContain('Return the cash first');
+    expect(html).not.toMatch(/bank|transfer|Record cash|Copy reply/i);
+    expect(baliRefund(order, '202999')).toBeNull();
+    expect(baliRefund(order, '203000')).toMatchObject({ amount_idr: 203_000 });
+  });
+
+  it('leaves a reported pickup transfer for review even after the hold or bank link ends', () => {
+    const claim = { ...report, amount_original: 203_000 };
+    for (const deadline of [pickup.deadline, expired.deadline]) {
+      const order = sale({ ...pickup, deadline }, { payment: { ...noBank, claims_pending: 1 } });
+      expect(baliCash(order, '203000')).toBeNull();
+      expect(baliReply(order)).toBeNull();
+      expect(baliTransfer(order, '203000', '', claim)).toEqual({ kind: 'confirm', id: claim.id });
+      const html = panel(order, [claim]);
+      expect(html).toContain('Confirm transfer');
+      expect(html).toContain('Reject report');
+      expect(html).not.toMatch(/cash|Record transfer|Copy reply|Reopen pickup/i);
+    }
   });
 });
 

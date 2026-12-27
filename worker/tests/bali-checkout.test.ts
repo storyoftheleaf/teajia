@@ -176,6 +176,47 @@ describe('Bali orders from Ubud', () => {
     expect((await tracking()).body.order.bali).toMatchObject({ method: 'pickup', fare_idr: 0, total_idr: 225000 });
   });
 
+  it('takes exact pickup cash once without a published bank, then requires a separate handoff', async () => {
+    const { db, req, request, holds, stock, tracking, row } = await shop();
+    db.sqlite.exec("UPDATE payment_methods SET is_published=0 WHERE id='bank'");
+    const { id, pay, quote } = await request({ bali_method: 'pickup', delivery_address: undefined });
+    const cash = { amount_idr: 225000, method_label: 'Cash at pickup', request_id: 'pickup-cash-test' };
+    const collect = () => req('rpc/ship-invoice', { invoice_id: id }, true);
+    expect((await pay(cash)).status).toBe(409);
+    expect((await quote(0)).status).toBe(200);
+    expect((await tracking()).body.payment).toMatchObject({ pay_url: null, has_methods: false });
+    expect((await collect()).status).toBe(409);
+    expect((await pay({ ...cash, amount_idr: 224999 })).status).toBe(400);
+    expect(holds()).toBe(1);
+    expect(stock()).toBe(1000);
+    expect((await pay(cash)).status).toBe(201);
+    expect((await pay(cash)).body.idempotent).toBe(true);
+    expect((await pay({ ...cash, method_label: 'Bank transfer' })).status).toBe(409);
+    expect((await pay({ ...cash, request_id: 'another-cash-key' })).status).toBe(409);
+    expect(row('SELECT count(*) AS n, method_label, amount_original, currency, status FROM invoice_payments')).toEqual({
+      n: 1, method_label: 'Cash at pickup', amount_original: 225000, currency: 'IDR', status: 'confirmed',
+    });
+    expect((await tracking()).body.order).toMatchObject({ status: 'Pending', payment_status: 'paid' });
+    expect(holds()).toBe(0);
+    expect(stock()).toBe(950);
+    expect((await collect()).status).toBe(200);
+    expect((await tracking()).body.order).toMatchObject({ status: 'Filled', bali: { paid_idr: 225000 } });
+    expect(stock()).toBe(950);
+  });
+
+  it('forbids recording cash for GoSend or reporting cash through a customer payment link', async () => {
+    for (const method of ['gosend', 'pickup']) {
+      const { request, tracking, req, row } = await shop();
+      const { quote, pay } = await request(method === 'pickup' ? { bali_method: method, delivery_address: undefined } : {});
+      expect((await quote(0)).status).toBe(200);
+      const url = new URL((await tracking()).body.payment.pay_url);
+      const report = { token: url.searchParams.get('t'), amount: 225000, currency: 'IDR', revision: 1, method: 'Cash at pickup' };
+      expect((await req('public/people/sample-shop/pay-access/paid', report)).status).toBe(400);
+      if (method === 'gosend') expect((await pay({ amount_idr: 225000, method_label: 'Cash at pickup' })).status).toBe(400);
+      expect(row('SELECT count(*) AS n FROM invoice_payments').n).toBe(0);
+    }
+  });
+
   it('keeps unavailable and pickup free of courier charges and prevents stale edits',async()=>{
     const {request,change,tracking,holds,row}=await shop();
     const {update,quote}=await request({ customer_location: 'Amed, Bali, Indonesia' });
@@ -391,6 +432,7 @@ describe('Bali orders from Ubud', () => {
     expect((await quote(0,2)).body.idempotent).toBe(true);
     expect(notices()).toHaveLength(2);
     expect(notices()[1].html).toContain('Pickup in Ubud is free.');
+    expect(notices()[1].html).toContain('pay in cash when you collect');
     expect(notices()[1].html).toContain('Total Rp225.000');
     for (const {html} of notices()) {
       expect(html).toContain('https://www.teajia.com/order/'+token);

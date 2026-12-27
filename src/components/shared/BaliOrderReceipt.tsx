@@ -43,7 +43,7 @@ function GoSendChoices({ tracking, revision, unavailable }: { tracking: Tracking
 }
 
 export function BaliOrderReceipt({ order, tracking, children }: { order: BaliReceipt; tracking?: Tracking; children?: ReactNode }) {
-  const { bali, journey, deadlineMs, deadline, canPay } = baliReceipt(order);
+  const { bali, journey, deadlineMs, deadline, canPay, canPayCash } = baliReceipt(order);
   // Re-render the whole quote, including its fare and status, when the hold ends.
   useCheckoutHoldExpired(bali.state === 'quoted' ? deadlineMs : NaN);
   const gosend = bali.method === 'gosend';
@@ -53,9 +53,10 @@ export function BaliOrderReceipt({ order, tracking, children }: { order: BaliRec
       <BaliOrderTotals bali={bali} />
       {tracking && gosend && (unavailable || bali.state === 'requested') &&
         <GoSendChoices key={bali.revision} tracking={tracking} revision={bali.revision} unavailable={unavailable} />}
-      {canPay && <>
+      {(canPay || canPayCash) && <>
         {gosend && <p className="text-ui-14 text-tea-text-sec">Once payment clears, we’ll book GoSend and tell you when your tea is on its way.</p>}
-        <PayOrderAction confirmTotal payment={order.payment} reservationDeadline={deadline} trackingToken={tracking?.token} />
+        <PayOrderAction confirmTotal cashAtPickup={canPayCash} payment={canPay ? order.payment : null}
+          reservationDeadline={deadline} trackingToken={tracking?.token} />
       </>}
       {journey.stage === 'sent' && children}
     </OrderJourneyStatus>

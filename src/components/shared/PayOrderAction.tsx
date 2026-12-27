@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 import type { InvoicePayment } from '../../lib/api';
+import { baliHoldTime } from '../../lib/baliOrder';
 import { rememberPayOrderToken, sameOriginPayUrl } from './payOrderHandoff';
 import { pendingClaimCount, referenceFromPayUrl } from './paymentClaimDomain';
 
@@ -24,6 +25,8 @@ export interface PayOrderActionProps {
   payment?: OrderPayment | null;
   /** The buyer agrees to the saved rupiah quote before opening the transfer details. */
   confirmTotal?: boolean;
+  /** The reservation also applies to cash. An optional transfer must be clearly identified. */
+  cashAtPickup?: boolean;
   /** Quoted beside the button when the pay link carries no reference of its own. */
   reference?: string | null;
   /** A confirmed reservation still has a deadline when the shop only offers PayPal. */
@@ -60,14 +63,14 @@ function PayUntil({ deadlineMs, children }: { deadlineMs: number; children: Reac
  * an incoming bank transfer back to an order. A customer may need to read it,
  * and may need to type it into a banking app.
  */
-export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken, confirmTotal }) => {
+export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken, confirmTotal, cashAtPickup }) => {
   const payUrl = sameOriginPayUrl(payment?.pay_url);
   const deadline = payment?.payment_deadline ?? reservationDeadline;
   const deadlineMs = deadline ? Date.parse(deadline) : NaN;
   if (payment?.hold_expired) return null;
-  if (!payUrl && (!reservationDeadline || !Number.isFinite(deadlineMs) || !payment || payment.outstanding_usd <= 0)) return null;
+  if (!payUrl && (!reservationDeadline || !Number.isFinite(deadlineMs) || (!cashAtPickup && (!payment || payment.outstanding_usd <= 0)))) return null;
   const recipient = payment?.recipient_name?.trim();
-  const label = confirmTotal ? 'Confirm total' : recipient ? `Pay ${recipient}` : 'Pay for this order';
+  const label = cashAtPickup ? 'Pay by transfer' : confirmTotal ? 'Confirm total' : recipient ? `Pay ${recipient}` : 'Pay for this order';
   // Keyed on the reference the payment page will read out of its own address,
   // not on the one displayed here: those are the invoice number and the order
   // number, and they are different strings. Keying on the wrong one would hand
@@ -100,7 +103,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       </a>}
       {deadline && Number.isFinite(deadlineMs) && (
         <p className="text-ui-12 text-balance text-tea-text-sec">
-          {payUrl ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{new Intl.DateTimeFormat(undefined, {
+          {payUrl && !cashAtPickup ? 'Pay by' : 'Reserved until'} <time dateTime={deadline}>{cashAtPickup ? baliHoldTime(deadline) : new Intl.DateTimeFormat(undefined, {
             month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
           }).format(deadlineMs)}</time>.
         </p>

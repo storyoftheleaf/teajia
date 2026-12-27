@@ -79,7 +79,30 @@ describe('buyer receipt for a Bali order', () => {
       { payment: { ...payment, pay_url: '/people/shop/pay?t=invoice-link' } });
     expect(free).toContain('Pickup in Ubud');
     expect(free).toContain('Rp0');
-    expect(free).toContain('Confirm total');
+    expect(free).toContain('Pay cash at pickup');
+    expect(free).toContain('Pay by transfer');
+    expect(free).toContain('Reserved until');
+    expect(free).not.toContain('Pay by <time');
+  });
+
+  it('keeps the cash pickup reservation usable without an IDR bank, and never asks for money twice', () => {
+    const pickup: Partial<BaliOrder> = { method: 'pickup', fare_idr: 0, total_idr: 203_000 };
+    for (const pay of [null, { ...payment, has_methods: false, pay_url: null }, payment]) {
+      const view = render(pickup, { payment: pay });
+      expect(view).toContain('Pay in cash when you collect');
+      expect(view).toContain('Reserved until');
+      expect(view).toContain('20:00 Bali time');
+      expect(view).not.toMatch(/order-pay-link|invoice-link|Confirm total|Pay by transfer|arrange payment/);
+    }
+    for (const view of [
+      render(pickup, { payment: { ...payment, claims_pending: 1 } }),
+      render(pickup, { payment: { ...payment, bali: { ...order, ...pickup, revision: 1 } } }),
+      render({ ...pickup, deadline: '2020-10-02T12:00:00Z' }),
+      render({ ...pickup, state: 'paid', paid_idr: 203_000 }),
+      render({ ...pickup, state: 'cancelled' }),
+      render({ ...pickup, fare_idr: 5000 }),
+      render(),
+    ]) expect(view).not.toMatch(/cash|Reserved until/i);
   });
 
   it('shows the next step once money has been reported or received, without another invitation to pay', () => {
@@ -136,6 +159,8 @@ describe('the saved quote across invoice and account pages', () => {
       { ...row, bali: order },
       { ...row, invoice_number: 'B2', id: 'two', bali: { ...order, state: 'unavailable' }, status: 'Draft' },
       { ...row, invoice_number: 'US3', id: 'three', payment: null, total_amount_usd: 99 },
+      { ...row, invoice_number: 'B4', id: 'four', payment: null,
+        bali: { ...order, method: 'pickup', fare_idr: 0, total_idr: 203_000 } },
     ] });
     const html = renderToStaticMarkup(<QueryClientProvider client={client}><MemoryRouter><OrderHistoryPage /></MemoryRouter></QueryClientProvider>);
     expect(html).toContain('Rp228.125');
@@ -143,6 +168,8 @@ describe('the saved quote across invoice and account pages', () => {
     expect(html).toContain('Rp203.000');
     expect(html).toContain('$99.00');
     expect(html.match(/Confirm total/g)).toHaveLength(1);
+    expect(html.match(/Cash at pickup/g)).toHaveLength(1);
+    expect(html.match(/Reserved until/g)).toHaveLength(1);
     expect(html).not.toMatch(/\$14\.08|sent payment/);
   });
 });

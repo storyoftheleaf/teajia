@@ -83,6 +83,7 @@ describe('tea credit and local checkout', () => {
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ delivery: 'bali-pickup' }) });
     const pickup = render(true, 'teajia-bali');
     expect(pickup).toContain('Free pickup in Ubud');
+    expect(pickup).toContain('pay in cash when you collect');
     expect(pickup).toContain('Request pickup');
     expect(pickup).toContain('Rp406.000');
     expect(pickup).toContain('Rp0');

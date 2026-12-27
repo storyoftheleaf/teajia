@@ -18,14 +18,14 @@ kg:
 
 ## Bali order trial
 
-**Awaiting a real transfer and handoff.** The isolated shop checks cover a quoted trip, the switch to free pickup, a simulated transfer, one stock deduction and a private receipt. No live payment, driver or delivery is implied.
+**Awaiting a real transfer and handoff.** The isolated shop checks cover a quoted trip, the switch to free pickup, a simulated transfer, cash at collection, one stock deduction and a private receipt. No live payment, driver or delivery is implied.
 
-1. In [Payment methods](https://www.teajia.com/account/settings#your-page) publish the bank transfer method that accepts rupiah, with IDR in its label. Check that its receiving instructions are correct.
+1. In [Payment methods](https://www.teajia.com/account/settings#your-page) verify the account can receive the exact rupiah total before publishing it with IDR in its label. A Wisetag alone does not establish what currency the shop receives. A cash pickup can be tested without a bank.
 2. Have a willing buyer choose a nearby area for one small in-stock tea, check the delivery estimate and enter a private address or pin. They should owe nothing on submission. Keep the private order link between the buyer and shop.
 3. Open [Sales → Orders](https://www.teajia.com/admin/activity?tab=orders). Check the exact route from Mario Antiques in Gojek. Use the area estimate if it matches or enter the actual fare in whole rupiah. Amed, Lovina and other unlisted areas need a separate check. Check the total and select **Confirm fare & accept**. For an unavailable trip choose **GoSend unavailable** so the buyer can retry or switch to pickup.
 4. Check that the buyer received the private quote. Use **Copy reply** for a personal follow-up as needed. The buyer checks the total, transfers it once and taps **I’ve paid**. Match the deposit and reference in the bank, enter the amount received and confirm it in Sales. Verify one deduction from stock.
 5. Confirm the recipient’s contact and availability. Check the fare again before booking in Gojek. Keep the accepted buyer total fixed. Enter the tracking reference at handoff and confirm the buyer received the tea. If the paid trip cannot proceed, contact the buyer before cancelling. Record a full refund only after returning the funds through the bank.
-6. Check a pickup separately. Agree a meeting time, accept with Rp0 delivery, confirm payment and mark picked up only when the tea changes hands.
+6. Check a cash pickup separately. Agree a time in Ubud, select **Accept pickup** with Rp0 delivery and check the hold deadline. Collect the full rupiah amount, enter it in **Cash received (IDR)** and select **Record cash**. Verify one payment and one stock deduction. Select **Mark picked up** when the buyer has the tea. If a transfer was reported, check that report before accepting cash.
 
 Record the date, order reference, matching amount, inventory change and delivery outcome here. Leave private links, bank details, address and telephone out of this record.
 

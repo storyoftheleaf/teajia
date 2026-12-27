@@ -6,13 +6,13 @@ import { BaliOrderTotals } from '../../components/shared/BaliOrderTotals';
 import { useCheckoutHoldExpired } from '../../components/shared/useCheckoutHoldExpired';
 import { useLinkCopy } from '../../hooks/useLinkCopy';
 import { api, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
-import { formatRupiah, type BaliOrder } from '../../lib/baliOrder';
+import { BALI_PICKUP_CASH, formatRupiah, type BaliOrder } from '../../lib/baliOrder';
 import { baliReceipt } from '../../lib/baliReceipt';
 import { goSendArea } from '../../lib/goSendAreas';
 import { serverStampDate, stampMoment } from '../../lib/serverStamp';
 import { useAppStore } from '../../lib/store';
 import type { InvoiceWithItems } from '../types';
-import { baliQuote, baliRefund, baliTransfer, baliReply, baliSettled, goSendTracking, matchesBaliClaim } from './baliSale';
+import { baliCash, baliQuote, baliRefund, baliTransfer, baliReply, baliSettled, goSendTracking, matchesBaliClaim } from './baliSale';
 import { SheetSection } from './Sheet';
 import { Figure } from './IndexRow';
 import { invoiceStockPlacesKey } from './inventory/InvoiceStockPlaces';
@@ -20,7 +20,7 @@ import { invoiceStockPlacesKey } from './inventory/InvoiceStockPlaces';
 type LocalOrder = InvoiceWithItems & { bali: BaliOrder };
 type Save = (write: () => Promise<unknown>) => Promise<void>;
 
-function Transfer({ order, save, busy }: { order: LocalOrder; save: Save; busy: boolean }) {
+function Payment({ order, save, busy, cash }: { order: LocalOrder; save: Save; busy: boolean; cash: boolean }) {
   const [amount, setAmount] = useState('');
   const [reference, setReference] = useState('');
   const reported = Boolean(order.payment && order.payment.claims_pending > 0);
@@ -37,11 +37,12 @@ function Transfer({ order, save, busy }: { order: LocalOrder; save: Save; busy: 
   if (reported && !claim) return reports.isPending ? <p role="status">Checking the transfer report…</p> :
     <p role="alert">Couldn’t read the report. <Button variant="quiet" size="sm" onClick={() => void reports.refetch()}>Retry</Button></p>;
 
-  const ready = baliTransfer(order, amount, reference, claim);
+  const payment = () => cash ? baliCash(order, amount) : baliTransfer(order, amount, reference, claim);
+  const ready = payment();
   const matches = !claim || matchesBaliClaim(order, claim);
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    const receipt = baliTransfer(order, amount, reference, claim);
+    const receipt = payment();
     if (!receipt) return;
     void save(() => receipt.kind === 'confirm'
       ? api.invoicePayments.confirm(receipt.id)
@@ -54,11 +55,11 @@ function Transfer({ order, save, busy }: { order: LocalOrder; save: Save; busy: 
       {claim.reference && <> Reference {claim.reference}</>}
     </p>}
     {matches && <div className="flex flex-wrap gap-2">
-      <label className="min-w-0 flex-auto">Amount received (IDR)
+      <label className="min-w-0 flex-auto">{cash ? 'Cash received (IDR)' : 'Amount received (IDR)'}
         <input inputMode="numeric" autoComplete="off" className="checkout-input mt-1" value={amount}
           disabled={busy} onChange={event => setAmount(event.target.value)} aria-invalid={!!amount && !ready} />
       </label>
-      {!claim && <label className="min-w-0 flex-auto">Reference (optional)
+      {!claim && !cash && <label className="min-w-0 flex-auto">Reference (optional)
         <input className="checkout-input mt-1" maxLength={120} value={reference}
           disabled={busy} onChange={event => setReference(event.target.value)} />
       </label>}
@@ -67,7 +68,9 @@ function Transfer({ order, save, busy }: { order: LocalOrder; save: Save; busy: 
     <div className="flex flex-wrap items-center justify-between gap-2">
       {claim && <Button type="button" variant="quiet" size="sm" disabled={busy}
         onClick={() => void save(() => api.invoicePayments.reject(claim.id))}>Reject report</Button>}
-      {matches && <Button className="ml-auto" type="submit" disabled={busy || !ready}>{claim ? 'Confirm transfer' : 'Record transfer'}</Button>}
+      {matches && <Button className="ml-auto" type="submit" disabled={busy || !ready}>
+        {cash ? 'Record cash' : claim ? 'Confirm transfer' : 'Record transfer'}
+      </Button>}
     </div>
   </form>;
 }
@@ -83,7 +86,7 @@ function Refund({ order, save, busy }: { order: LocalOrder; save: Save; busy: bo
     if (input) void save(() => api.invoices.recordRefund(order.id, input));
   }}>
     <p className="text-tea-text">Refund due · {paid}</p>
-    <p>Return the full payment through your bank first. This only records the refund.</p>
+    <p>{order.payment_method === BALI_PICKUP_CASH ? 'Return the cash first.' : 'Return the full payment through your bank first.'} This only records the refund.</p>
     <label className="block">Amount returned (IDR)
       <input inputMode="numeric" autoComplete="off" className="checkout-input mt-1" value={amount}
         disabled={busy} onChange={event => setAmount(event.target.value)} aria-invalid={!!amount && !input} />
@@ -128,12 +131,13 @@ function Destination({ order }: { order: LocalOrder }) {
 export function BaliOrderPanel({ order, onChanged, handoff }: {
   order: LocalOrder; onChanged: () => Promise<void>; handoff?: React.ReactNode;
 }) {
-  const { bali, deadlineMs, canPay } = baliReceipt(order);
+  const { bali, deadlineMs, canPay, canPayCash } = baliReceipt(order);
   useCheckoutHoldExpired(bali.state === 'quoted' ? deadlineMs : NaN);
   const pickup = bali.method === 'pickup';
   const area = bali.method === 'gosend' ? goSendArea(order.shipping_destination) : undefined;
   const estimate = area?.estimateIdr;
   const [text, setText] = useState('');
+  const [bankSelected, setBankSelected] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(false);
@@ -143,7 +147,7 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
   const account = useAppStore(s => s.activeAccountId);
   const user = getTokenClaims()?.sub;
   const scoped = () => !!account && account === useAppStore.getState().activeAccountId && isTokenScopedToAccount(account, user);
-  const { copy, copiedUrl, manualUrl } = useLinkCopy();
+  const { copy, copiedUrl, manualUrl, reset } = useLinkCopy();
   const deadline = serverStampDate(bali.deadline);
   const elapsed = bali.state === 'expired';
   const cancelled = bali.state === 'cancelled';
@@ -154,6 +158,8 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
   const settled = baliSettled(bali);
   const tracking = order.status === 'Filled' ? goSendTracking(order) : undefined;
   const reported = Boolean(order.payment && order.payment.claims_pending > 0);
+  const collect = quoted && order.payment_status === 'unpaid' && bali.paid_idr === 0 && (!pickup || canPayCash);
+  const cash = canPayCash && (!canPay || !bankSelected);
 
   useEffect(() => {
     mounted.current = true;
@@ -199,17 +205,19 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
     pending.current = true;
     setBusy(true);
     try {
-      const link = canPay ? await api.invoices.mintPayLink(order.id) : null;
+      const link = canPay && !cash ? await api.invoices.mintPayLink(order.id) : null;
       if (!mounted.current || !scoped()) return;
       const message = baliReply(order, link?.url);
       if (message) await copy(message);
-      else setError('Refresh the order to check the payment link.');
+      else setError('Refresh the order to check the payment details.');
     } catch { setError('Couldn’t get the private payment link. Please retry.'); }
     finally { pending.current = false; setBusy(false); }
   };
 
   return <SheetSection label={pickup ? 'Pickup in Ubud' : area ? `GoSend · ${area.name}` : 'GoSend from Ubud'}
-    trailing={!quoted && !settled && !cancelled && <Figure>Subtotal {formatRupiah(bali.subtotal_idr)}</Figure>}>
+    trailing={settled && pickup && order.payment_method
+      ? <span className="min-w-0 [overflow-wrap:anywhere] text-ui-13 text-tea-text-sec">{order.payment_method}</span>
+      : !quoted && !settled && !cancelled && <Figure>Subtotal {formatRupiah(bali.subtotal_idr)}</Figure>}>
     <div className="min-w-0 space-y-3 text-ui-13 text-tea-text-sec">
       {cancelled && order.bali.paid_idr > 0 && <Refund order={order} save={save} busy={busy || reload} />}
       {cancelled && order.bali.paid_idr === 0 && <p>Order cancelled. Nothing to refund.</p>}
@@ -260,16 +268,24 @@ export function BaliOrderPanel({ order, onChanged, handoff }: {
       </div>}
       {elapsed && reported && <p>The stock hold ended. Check the reported payment before releasing the order.</p>}
       {quoted && deadline && <p>Stock held until {stampMoment(deadline)}.</p>}
-      {!cancelled && !reported && (unavailable || quoted) && <div>
-        {unavailable || canPay
+      {!reported && (unavailable || collect) && <div className="flex flex-wrap items-center justify-between gap-2">
+        {canPayCash && canPay && <div role="group" aria-label="Payment method" className="flex flex-wrap gap-2">
+          <Button type="button" variant="chip" className="tap-target" disabled={busy || reload} aria-pressed={cash}
+            onClick={() => { reset(); setBankSelected(false); }}>{BALI_PICKUP_CASH}</Button>
+          <Button type="button" variant="chip" className="tap-target" disabled={busy || reload} aria-pressed={!cash}
+            onClick={() => { reset(); setBankSelected(true); }}>Bank transfer</Button>
+        </div>}
+        {unavailable || canPay || cash
           ? <Button variant="secondary" icon={copiedUrl ? <Check aria-hidden /> : <Copy aria-hidden />} disabled={busy || reload}
               onClick={() => void copyReply()}>{copiedUrl ? 'Reply copied' : 'Copy reply'}</Button>
           : <p>Add IDR transfer details or arrange payment directly with the buyer.</p>}
         {manualUrl && <textarea readOnly aria-label="Reply to copy" rows={4} className="checkout-input" onFocus={event => event.target.select()} value={manualUrl} />}
       </div>}
-      {(quoted || (elapsed && reported)) && !reload && <Transfer order={order} save={save} busy={busy} />}
+      {(collect || (reported && (quoted || elapsed))) && !reload &&
+        <Payment key={cash ? 'cash' : 'transfer'} order={order} save={save} busy={busy} cash={cash} />}
       {handoff && <div className="flex flex-wrap items-center justify-between gap-2">
-        <span>{pickup ? 'Arrange a pickup time with the buyer.' : 'Book GoSend in Gojek, then hand the order to the driver.'}</span>
+        <span>{pickup ? order.payment_method === BALI_PICKUP_CASH ? 'Hand the tea to the buyer.' : 'Arrange a pickup time with the buyer.'
+          : 'Book GoSend in Gojek, then hand the order to the driver.'}</span>
         {handoff}
       </div>}
       {error && <p role="alert" className="text-tea-text">{error}</p>}
