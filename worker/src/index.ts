@@ -30879,21 +30879,22 @@ const handleRequestPayAccess: Handler = async (request, env, params) => {
   return json({ status: 'pending', grant_id: id }, 201);
 };
 
-// POST /api/public/people/:slug/pay-access/keep { token }
+// POST /api/public/people/:slug/pay-access/keep { token, opened? }
 // "Save to my account" on an invoice's pay page: the invoice its link came
-// from joins the signed-in person's orders (payInvoiceKeep.ts).
+// from joins the signed-in person's orders (payInvoiceKeep.ts). `opened` is
+// the same save made by itself when a signed-in buyer opens the link.
 const handleKeepPayInvoice: Handler = async (request, env, params) => {
   const auth = await requireAuthenticatedUser(request, env);
   if ('error' in auth) return auth.error;
   const contributor = await loadPayContributor(env, params.slug);
   if (!contributor) return json({ error: 'Contributor not found' }, 404);
-  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const body = await request.json().catch(() => ({})) as { token?: unknown; opened?: unknown };
   const token = typeof body.token === 'string' ? body.token : null;
   const { link, refusal } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
   // The page of a cancelled invoice no longer opens, so there is nothing on it to save.
   if (refusal?.code === 'invoice_void') return json(refusal, 409);
-  const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
+  const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id, body.opened === true);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
   // A new account with no name takes the first name the invoice was written to.

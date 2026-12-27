@@ -12,7 +12,7 @@ export const EXPLICIT_INVOICE_ACCESS_SQL = `(${LINKED_BUYER_SQL} OR ${SAVED_INVO
 
 type KeepInvoiceResult =
   | { ok: true; already: boolean }
-  | { ok: false; status: 403 | 404 | 409; error: string; code?: 'own_invoice' | 'not_your_invoice' };
+  | { ok: false; status: 403 | 404 | 409; error: string; code?: 'own_invoice' | 'not_your_invoice' | 'given_back' };
 
 type Db = { DB: D1Database };
 
@@ -36,6 +36,27 @@ export async function savedInvoiceHolder(env: Db, accountId: string, invoiceId: 
   return keep?.user_id ?? null;
 }
 
+/**
+ * Whether a save of this invoice by this person was given back with
+ * release_invoice_keep. Opening the link never keeps it for them again; only
+ * their own Keep on the page does.
+ */
+export async function keepGivenBackFrom(env: Db, accountId: string, invoiceId: string, userId: string): Promise<boolean> {
+  const row = await env.DB.prepare(
+    `SELECT 1 FROM platform_audit_log
+      WHERE account_id = ? AND target_id = ? AND action = 'pay_invoice.released' AND target_type = 'invoice'
+        AND json_extract(details, '$.released_user_id') = ?
+      LIMIT 1`
+  ).bind(accountId, invoiceId, userId).first();
+  return Boolean(row);
+}
+
+/**
+ * Keep the invoice for this person. `opened` is the save that happens by
+ * itself when a signed-in buyer opens the link (Adrian, 2026-12-27, "Make it
+ * automatic"); it follows every rule a Keep does, and it never brings back a
+ * save that was given back.
+ */
 export async function keepInvoiceForUser(
   env: Db,
   accountId: string,
@@ -43,7 +64,11 @@ export async function keepInvoiceForUser(
   user: { userId: string; email: string },
   linkId: string,
   contributorUserId?: string | null,
+  opened = false,
 ): Promise<KeepInvoiceResult> {
+  if (opened && await keepGivenBackFrom(env, accountId, invoiceId, user.userId)) {
+    return { ok: false, status: 409, code: 'given_back', error: 'This invoice was given back, so opening it does not save it again.' };
+  }
   const lease = await claimInvoiceLinkLease(env, accountId, invoiceId);
   if (!lease) {
     const invoice = await env.DB.prepare('SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL')
@@ -83,7 +108,7 @@ export async function keepInvoiceForUser(
         `INSERT INTO platform_audit_log (action, actor_id, actor_email, target_type, target_id, details, account_id, actor_account_id)
          SELECT 'pay_invoice.kept', user_id, ?, 'invoice', invoice_id, ?, account_id, account_id
          FROM pay_invoice_keeps WHERE id = ?`
-      ).bind(user.email, JSON.stringify({ link_id: linkId, keep_id: keepId }), keepId),
+      ).bind(user.email, JSON.stringify({ link_id: linkId, keep_id: keepId, ...(opened ? { opened: true } : {}) }), keepId),
     ]);
     return written.meta.changes === 1 ? { ok: true, already: false }
       : { ok: false, status: 409, error: 'This invoice just changed. Reload and try again.' };

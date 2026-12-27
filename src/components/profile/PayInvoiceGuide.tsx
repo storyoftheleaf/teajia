@@ -56,18 +56,21 @@ export function invoiceKeepTeas(lines: readonly PayLinkTeaLine[]) {
 /**
  * Keeping an invoice: it goes into the person's account, so its teas show as
  * theirs in the shop. There is no button for it (Adrian, 2026-11-27, "it is
- * simply the shop"): saving any of its teas keeps the invoice too. Signed
- * out, that save goes through joining, which shows the teas, and the keep
- * finishes by itself on the way back. The shop that sent the invoice never
- * keeps its own.
+ * simply the shop"): a signed-in buyer who opens the link keeps it by itself
+ * (Adrian, 2026-12-27, "Make it automatic"), and saving any of its teas keeps
+ * it too. Signed out, that save goes through joining, which shows the teas,
+ * and the keep finishes by itself on the way back. The shop that sent the
+ * invoice never keeps its own.
  */
-export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend = false }: {
+export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend = false, hasInvoice = false }: {
   slug: string;
   token: string | null;
   signedIn: boolean;
   kept: boolean;
   lines: readonly PayLinkTeaLine[];
   yoursToSend?: boolean;
+  /** An invoice stands behind this link, so opening it signed in keeps it. */
+  hasInvoice?: boolean;
 }) {
   const [search, setSearch] = useSearchParams();
   const userId = useAppStore(state => state.activeUserId);
@@ -81,7 +84,10 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   } | null>(null);
   const queryClient = useQueryClient();
   const busy = useRef<typeof scope | null>(null);
-  const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => {
+  // `opened` is the keep made by itself on opening: nothing they did asked for
+  // it, so a refusal or a line that cannot be kept says nothing, and the next
+  // Keep they press tries again in the ordinary way.
+  const run = (requestedTea: string | null | undefined, preserve: readonly string[], opened: boolean) => {
     if (!token || !signedIn || yoursToSend || busy.current === scope) return;
     // A signed-out Keep returns here before the tea has been saved. Save only
     // that line, independently of the invoice. A retry must respect later removals.
@@ -94,7 +100,7 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     const beforeKeep = [...new Set([...preserve, ...useAppStore.getState().favoriteTeas])];
     busy.current = scope;
     setNotice(null);
-    void keepPayInvoice(slug, token)
+    void keepPayInvoice(slug, token, opened)
       .then(result => {
         const current = useAppStore.getState();
         if (busy.current !== scope || !userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
@@ -104,7 +110,7 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
         for (const tea of result.teas) {
           if (!handled.has(tea.product_id)) current.setFavoriteTea(tea.product_id, true);
         }
-        if (result.not_kept.length) setNotice({ scope, text: notKeptLine(result.not_kept) });
+        if (result.not_kept.length && !opened) setNotice({ scope, text: notKeptLine(result.not_kept) });
         // A new account with no name took the first name on the invoice: greet them by it now.
         const person = useAppStore.getState().authUser;
         if (result.name && person && !person.name) useAppStore.getState().setAuthUser({ ...person, name: result.name });
@@ -112,7 +118,7 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
         void queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] });
       })
       .catch(error => {
-        if (busy.current !== scope) return;
+        if (busy.current !== scope || opened) return;
         // A forwarded link must never disclose who owns the invoice. Only a
         // temporary interruption can be retried, separately from the tea save.
         const retry = isTransientApiError(error) || (error instanceof ApiError && error.status === 409 && error.data?.retryable !== false
@@ -125,6 +131,7 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
       })
       .finally(() => { if (busy.current === scope) busy.current = null; });
   };
+  const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => run(requestedTea, preserve, false);
   // Back from joining with the marker: finish the keep, once.
   const finished = useRef<typeof scope | null>(null);
   const returning = signedIn && search.get(KEEP_PARAM) === '1';
@@ -139,6 +146,14 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     keep(requestedTea);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [returning, search, scope, userId]);
+  // Opened signed in: keep it, once for this person and link.
+  const opened = useRef<typeof scope | null>(null);
+  useEffect(() => {
+    if (opened.current === scope || !hasInvoice || !signedIn || kept || yoursToSend || returning || !token || !userId) return;
+    opened.current = scope;
+    run(null, [], true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasInvoice, signedIn, kept, yoursToSend, returning, token, userId, scope]);
   const shown = notice?.scope === scope && signedIn && !yoursToSend && !(kept && notice.failed) ? notice : null;
   return { keep, returning, notKept: shown?.text ?? null, retryKeep: shown?.retry ? () => keep(null, shown.retry) : undefined };
 }

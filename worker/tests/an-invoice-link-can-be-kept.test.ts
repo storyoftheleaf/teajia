@@ -258,6 +258,48 @@ describe('Save to my account keeps the invoice', () => {
   });
 });
 
+// Opening the link signed in keeps the invoice by itself (Adrian, 2026-12-27,
+// "Make it automatic"): the page sends the same keep with opened: true.
+describe('Opening the link signed in keeps the invoice', () => {
+  it('a paid and sent invoice joins the buyer\'s orders on opening', async () => {
+    const db = seed();
+    db.sqlite.exec(`UPDATE invoices SET status = 'Filled', payment_status = 'paid', payment_date = '2026-12-20',
+      fulfilled_at = '2026-12-21T04:00:00.000Z' WHERE id = 'inv-1'`);
+    const response = await as(db, 'tia-user', KEEP, { token: TOKEN, opened: true });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ ok: true, invoice_id: 'inv-1', already: false });
+    expect(keptBy(db)).toEqual({ user_id: 'tia-user' });
+    expect(await orderIds(db, 'tia-user')).toEqual(['inv-1']);
+    const page = await (await as(db, 'tia-user', `/api/public/people/kenji-tanaka/pay-access?t=${TOKEN}`)).json() as any;
+    expect(page.invoice.kept).toBe(true);
+    const audit = db.sqlite.prepare(
+      `SELECT details FROM platform_audit_log WHERE action = 'pay_invoice.kept' AND target_id = 'inv-1'`
+    ).get() as { details: string };
+    expect(JSON.parse(audit.details)).toMatchObject({ opened: true });
+  });
+
+  it('keeps by the same rules as Keep: never the shop that sent it, and only the email it is made out to', async () => {
+    const db = seed('cust-tia', 'tia-user@test.dev');
+    const own = await as(db, 'kenji-user', KEEP, { token: TOKEN, opened: true });
+    expect(own.status).toBe(403);
+    expect(await own.json()).toMatchObject({ code: 'own_invoice' });
+    const other = await as(db, 'sam-user', KEEP, { token: TOKEN, opened: true });
+    expect(other.status).toBe(403);
+    expect(await other.json()).toMatchObject({ code: 'not_your_invoice' });
+    expect(keptBy(db)).toBeUndefined();
+    expect((await as(db, 'tia-user', KEEP, { token: TOKEN, opened: true })).status).toBe(200);
+    expect(keptBy(db)).toEqual({ user_id: 'tia-user' });
+  });
+
+  it('an invoice already kept by someone else stays theirs', async () => {
+    const db = seed();
+    expect((await as(db, 'tia-user', KEEP, { token: TOKEN, opened: true })).status).toBe(200);
+    expect((await as(db, 'sam-user', KEEP, { token: TOKEN, opened: true })).status).toBe(409);
+    expect(keptBy(db)).toEqual({ user_id: 'tia-user' });
+    expect(await orderIds(db, 'sam-user')).toEqual([]);
+  });
+});
+
 describe('release_invoice_keep gives a saved invoice back', () => {
   const auth = { accountId: 'acc-one', userId: 'kenji-user', userEmail: 'kenji-user@test.dev', tokenId: 'tok-1', creatorTier: 'account_owner' } as any;
   const release = (db: SqliteD1, args: any) =>
@@ -275,6 +317,30 @@ describe('release_invoice_keep gives a saved invoice back', () => {
     expect((await as(db, 'sam-user', '/api/me/orders/inv-1')).status).toBe(404);
     expect((await as(db, 'tia-user', KEEP, { token: TOKEN })).status).toBe(200);
     expect(keptBy(db)).toEqual({ user_id: 'tia-user' });
+  });
+
+  it('opening the link again never brings back a save that was given back, while their own Keep still can', async () => {
+    const db = seed();
+    expect((await as(db, 'sam-user', KEEP, { token: TOKEN, opened: true })).status).toBe(200);
+    const preview = await release(db, { invoice_number: 'TJB-00007' });
+    expect(await release(db, { invoice_number: 'TJB-00007', confirm: preview.confirmation_token })).toMatchObject({ committed: true });
+
+    const reopened = await as(db, 'sam-user', KEEP, { token: TOKEN, opened: true });
+    expect(reopened.status).toBe(409);
+    expect(await reopened.json()).toMatchObject({ code: 'given_back' });
+    expect(keptBy(db)).toBeUndefined();
+    expect((await as(db, 'sam-user', '/api/me/orders/inv-1')).status).toBe(404);
+    // The invoice is free for the right person, who keeps it by opening it.
+    expect((await as(db, 'tia-user', KEEP, { token: TOKEN, opened: true })).status).toBe(200);
+    expect(keptBy(db)).toEqual({ user_id: 'tia-user' });
+
+    // A person given one back can still keep it with their own Keep.
+    const own = seed();
+    expect((await as(own, 'sam-user', KEEP, { token: TOKEN, opened: true })).status).toBe(200);
+    const again = await release(own, { invoice_number: 'TJB-00007' });
+    await release(own, { invoice_number: 'TJB-00007', confirm: again.confirmation_token });
+    expect((await as(own, 'sam-user', KEEP, { token: TOKEN })).status).toBe(200);
+    expect(keptBy(own)).toEqual({ user_id: 'sam-user' });
   });
 
   it('leaves the named customer and its independently verified link intact on release', async () => {
