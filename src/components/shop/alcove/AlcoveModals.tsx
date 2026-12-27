@@ -192,6 +192,8 @@ interface CustomAmountModalProps {
    * because a shop that cannot open the box cannot send 130 g of it.
    */
   unitGrams?: number;
+  /** An old piece's parts are already in the list this opens from, so it only asks for a weight. */
+  byPiece?: boolean;
 }
 
 /**
@@ -207,6 +209,7 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
   formatTotal,
   wholePiece,
   unitGrams,
+  byPiece,
 }) => {
   // Cancel, Escape and backdrop dismissal discard the draft with the dialog.
   const [customInput, setCustomInput] = React.useState('');
@@ -227,7 +230,7 @@ export const CustomAmountModal: React.FC<CustomAmountModalProps> = ({
           label: `${Math.round(g / unit)} × ${wholePiece?.label.toLowerCase() ?? 'unit'}`,
           sub: `${g}g`,
         }))
-    : [
+    : byPiece ? [] : [
         ...[10, 25, 50, 100, 250]
           .filter(g => g <= sliderMax)
           .map(g => ({ grams: g, label: `${g}g` })),

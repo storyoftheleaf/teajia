@@ -2,7 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners } from '../../../wisdom/reference/depths';
-import { OLD_PIECE_NOTE } from '../../../lib/oldPressedTea';
+import { OLD_PIECE_NOTE } from '../../../lib/oldPieceWords';
 import { LABEL_GAP, READING, SMALL_CAPS } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
@@ -82,35 +82,20 @@ const Paragraph: React.FC<{
   );
 };
 
+/** The shop's one note on old pieces, opened like every other note on the page. */
+const PIECE_NOTE = {
+  claimId: 'shop:old-pieces', sectionKey: 'old-pieces', label: OLD_PIECE_NOTE.title, text: OLD_PIECE_NOTE.text,
+  listingEligible: true, sourceIds: [],
+} as unknown as PublicClaim;
+
 /**
  * How a really old pressed tea is sold, on its own page after the story: the
- * line about its weight, and the shop's one note closed under it like every
- * other note here (Adrian, 2026-12-27: "So people can understand why they
- * aren't exactly the weight").
+ * line about its weight, with the shop's note closed under it (Adrian,
+ * 2026-12-27: "So people can understand why they aren't exactly the weight").
  */
 const PieceWeight: React.FC<{ line: string }> = ({ line }) => {
-  const noteId = useId();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="tea-entry__part grid min-w-0 gap-1" data-old-piece>
-      <h2 className={`${SMALL_CAPS} ${LABEL_GAP} m-0 text-tea-text-dim`}>The weight</h2>
-      <p className={`${READING} m-0 text-tea-text [overflow-wrap:anywhere]`}>{line}</p>
-      <div className="tea-openers">
-        <div className="tea-opener">
-          <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? noteId : undefined} onClick={() => setOpen(!open)}>
-            <span className="tea-opener__kind">More</span>
-            <span className="tea-opener__label">{OLD_PIECE_NOTE.title}</span>
-            <span className="tea-opener__mark" aria-hidden="true">+</span>
-          </button>
-          {open && (
-            <div id={noteId} className="tea-opener__body">
-              <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{OLD_PIECE_NOTE.paragraphs.join('\n\n')}</p>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  const [open, setOpen] = useState<string>();
+  return <Paragraph paragraph={{ layer: 'lot', label: 'The weight', text: line }} className="text-tea-text" openers={[PIECE_NOTE]} openId={open} setOpen={setOpen} />;
 };
 
 /**

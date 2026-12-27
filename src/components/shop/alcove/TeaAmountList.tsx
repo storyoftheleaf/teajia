@@ -94,7 +94,7 @@ export function buildTeaAmountCells({
       : priceFor(g);
 
   // An old piece is sold and priced by its parts, in place of the gram sizes. The seller's list keeps both.
-  const portions = sellUnit ? [] : piecePortions(item, maxGrams);
+  const portions = piecePortions(item, maxGrams);
   const portionLabel = new Map(portions.map(portion => [portion.grams, portion.label]));
   // Which sizes this tea shows, and what each costs, both from one place.
   const byPiece = portions.length > 0 && !seller;

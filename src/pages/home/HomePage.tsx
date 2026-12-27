@@ -8,6 +8,7 @@ import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/pub
 import type { ProductImpression } from '../../components/shop/ProductImpressions';
 import { useShopPrice } from '../../components/shop/shopPrice';
 import { quoteForDisplay } from '../../lib/teaPricing';
+import { openingPart } from '../../lib/oldPressedTea';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
 import { HOST_TABLE_PATH, useMayHost, useSignedIn } from '../../hooks/useMayHost';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -160,8 +161,9 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The same quote the shop row and the product page read for 50 g, handling
   // fee and whole-unit rounding included. Multiplying the price per gram by 50
   // here printed $83 on the homepage for a tea the shop sold at $85.
+  const teaPart = tea ? openingPart(tea, tea.stockGrams) : undefined;
   const teaQuote = tea && tea.pricePerGramUSD !== null
-    ? quoteForDisplay(tea.pricePerGramUSD, 50, {
+    ? quoteForDisplay(tea.pricePerGramUSD, teaPart?.grams ?? 50, {
         form: tea.form,
         pieceWeightG: tea.pieceWeightG,
         soldInWholeUnits: tea.soldInWholeUnits,
@@ -280,7 +282,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
           to={tea ? buildPublicProductHref({ id: tea.id, slug: tea.slug }) : '/shop'}
           title={tea ? (tea.givenName || tea.productName) : 'Fine tea, old and new'}
           body={tea ? teaLine(tea) : 'Twenty teas, chosen one lot at a time.'}
-          meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
+          meta={teaQuote ? <>{teaPart?.label ?? `${teaQuote.grams} g`} · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
           src={tea ? tea.imageUrl || undefined : TEMPLATE.tea}
         />
         {/* The offer, shown by the work: the photograph is a space Teajia set up (Intaaya first), read from its record. */}

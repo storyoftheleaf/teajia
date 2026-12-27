@@ -11,8 +11,8 @@ import { TEA_PRICING, wholePieceOf } from './teaPricing';
  * little lighter with age ("we can have the approximate weight, but we won't
  * tell the exact weight for these things to keep them consistent").
  *
- * This file is the one home for which teas those are and for every word said
- * about it. A piece's weight stays where every tea keeps it, on the tea itself
+ * This file is the one home for which teas those are and what they sell in; what
+ * their pages say about it is in `oldPieceWords.ts`, which only a tea's page loads. A piece's weight stays where every tea keeps it, on the tea itself
  * (`pieceWeightG`): until someone enters it the tea has its note and no
  * portions, and the moment it is entered the portions, the amounts and the
  * line on its page all follow from it.
@@ -39,7 +39,7 @@ export const OLD_PRESSED_TEAS: ReadonlySet<string> = new Set([
   'cf2eda17-a788-4f83-8800-37fcd8adb818', // Menghai Jia Ji Tuo, 1998
 ]);
 
-type PressedTea = Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG'>;
+type PressedTea = Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG' | 'soldInWholeUnits' | 'stockUnknown'>;
 
 export const isOldPressedTea = (item: Pick<InventoryItem, 'id'>): boolean => OLD_PRESSED_TEAS.has(item.id);
 
@@ -57,7 +57,7 @@ const SHARES = [['Eighth', 8], ['Quarter', 4], ['Half', 2], ['Whole', 1]] as con
 export function portionsOf(id: string, pieceGrams: number | undefined, stockG = Infinity, noun = 'piece'): PiecePortion[] {
   if (!OLD_PRESSED_TEAS.has(id) || !pieceGrams) return [];
   const smallest = Math.min(...TEA_PRICING.sizesG);
-  return SHARES.map(([share, parts]) => ({ share, label: `${share} ${noun}`, grams: Math.round(pieceGrams / parts) }))
+  return SHARES.map(([share, parts]) => ({ share, label: `${share} ${noun}`, grams: Math.floor(pieceGrams / parts) }))
     .filter(({ grams }) => grams >= smallest && grams <= stockG);
 }
 
@@ -69,32 +69,18 @@ export function portionsOf(id: string, pieceGrams: number | undefined, stockG = 
  */
 export function piecePortions(item: PressedTea, stockG?: number): PiecePortion[] {
   const piece = wholePieceOf(item.form, item.pieceWeightG);
-  return piece ? portionsOf(item.id, piece.grams, stockG, piece.label.toLowerCase()) : [];
+  if (!piece || item.soldInWholeUnits) return [];
+  const portions = portionsOf(item.id, piece.grams, stockG, piece.label.toLowerCase());
+  // A shared link does not know how much is left, so it never promises an unbroken piece.
+  return item.stockUnknown ? portions.filter(({ grams }) => grams < piece.grams) : portions;
 }
 
-/** The portion nearest to a weight the shop would otherwise open on. */
-export function nearestPortion(portions: readonly PiecePortion[], grams: number): PiecePortion | undefined {
-  return portions.length ? portions.reduce((best, next) => (Math.abs(next.grams - grams) < Math.abs(best.grams - grams) ? next : best)) : undefined;
+/** The part an old piece opens on wherever a page shows one price: the nearest to the shop's usual 50 g. */
+export function openingPart(item: PressedTea, stockG?: number, usualG = 50): PiecePortion | undefined {
+  return piecePortions(item, stockG).sort((a, b) => Math.abs(a.grams - usualG) - Math.abs(b.grams - usualG))[0];
 }
 
 /** "about 240 g" for an old piece, "357 g" for any other: how a piece's weight is said wherever it shows. */
 export function pieceWeightWords(item: Pick<InventoryItem, 'id'>, grams: number, unit = ' g'): string {
   return `${isOldPressedTea(item) ? 'about ' : ''}${grams}${unit}`;
 }
-
-/** The line an old pressed tea's page carries about its weight, or null for every other tea. */
-export function oldPieceLine(item: PressedTea): string | null {
-  if (!isOldPressedTea(item)) return null;
-  const piece = wholePieceOf(item.form, item.pieceWeightG);
-  if (!piece) return 'Old pressed tea gets a little lighter with age, so its weights are approximate.';
-  return `A whole ${piece.label.toLowerCase()} is about ${piece.grams} grams, and a half is about ${Math.round(piece.grams / 2)}.`;
-}
-
-/** What opens under that line (the words Adrian read, 2026-12-27). */
-export const OLD_PIECE_NOTE = {
-  title: 'How we sell old bricks and cakes',
-  paragraphs: [
-    'We sell old pressed tea by the piece: whole, half, quarter or eighth. If a whole brick is about 240 grams, a half is about 120, a quarter is about 60 and an eighth is about 30. Cakes, tuos and other pressed teas work the same way.',
-    'The weights are approximate because pressed tea gets a little lighter with age. Over the decades some of its water leaves, and small pieces come off the edges. A brick pressed at 250 grams can be about 240 today. That’s natural, and your half is half of the brick as it is now.',
-  ],
-} as const;

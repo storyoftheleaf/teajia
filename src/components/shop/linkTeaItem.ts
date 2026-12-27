@@ -53,6 +53,7 @@ export function linkTeaInventoryItem(source: LinkTeaSource & LinkTeaDetailFields
     year: source.year != null ? String(source.year) : '',
     origin: [source.originRegion, source.originCountry].filter(Boolean).join(', '),
     stock_g: source.soldOut ? 0 : 1000,
+    stockUnknown: true,
     cost_price: '',
     price_per_gram: source.pricePerGramUsd != null ? String(source.pricePerGramUsd) : undefined,
     description: source.description ?? '',

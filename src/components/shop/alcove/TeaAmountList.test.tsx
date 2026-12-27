@@ -84,8 +84,8 @@ describe('shared tea amount list', () => {
 
   it('leaves out the parts the shop no longer has, and any too small to sell', () => {
     expect(pieces(oldPiece('e4531569-2424-48ec-8e24-3bca2550c661', 'Cake', 300, 250)).map(([label, grams]) => [label, grams]))
-      .toEqual([['Eighth cake', 38], ['Quarter cake', 75], ['Half cake', 150]]);
-    expect(pieces(oldPiece('2a818fa4-8a3c-4dd2-baa3-f04795b0fc18', 'Disc', 60, 300)).map(([label]) => label))
+      .toEqual([['Eighth cake', 37], ['Quarter cake', 75], ['Half cake', 150]]);
+    expect(pieces(oldPiece('2a818fa4-8a3c-4dd2-baa3-f04795b0fc18', 'Cake', 60, 300)).map(([label]) => label))
       .toEqual(['Quarter cake', 'Half cake', 'Whole cake']);
   });
 

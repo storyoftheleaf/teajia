@@ -769,6 +769,7 @@ export interface InventoryItem extends PlantFacts {
   origin: string;
   variant: string;
   stock_g: number; // Stock in grams
+  stockUnknown?: boolean; // From a shared link: `stock_g` only says it is on sale
   cost_price: string; // Original cost in the currency specified by cost_currency
   cost_currency?: CostCurrency; // Currency the cost was entered in (default: USD)
   multiplier?: number; // Multiplier for price calculation (default: 1)

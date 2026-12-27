@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useCallback, useEffect, useRef, useContext } from 'react';
+import React, { Suspense, useState, useMemo, useCallback, useEffect, useRef, useContext } from 'react';
 import { useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
 import { Icons } from './Icons';
 import { X } from 'lucide-react';
@@ -17,9 +17,9 @@ import { useProductModalRoute, PRODUCT_PATH_RE } from '../hooks/useProductModalR
 import { CompareView } from './shop/CompareView';
 import { useTastingCounts } from '../hooks/useTastingCount';
 import type { Product } from '../admin/types';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { TeaFinder } from './shop/TeaFinder';
 import { TeaLedger } from './shop/TeaLedger';
-import { TeaQuantityPicker } from './shop/TeaQuantityPicker';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { SendAsCollection } from './shop/SendAsCollection';
@@ -32,6 +32,9 @@ import {
   type TeaFinderIntent,
   type TeaShopView,
 } from './shop/teaShopView';
+
+/** Every amount of one tea, opened by a tap, so the shop's first download does not carry it. */
+const TeaQuantityPicker = lazyWithRetry(() => import('./shop/TeaQuantityPicker').then(m => ({ default: m.TeaQuantityPicker })));
 
 // Use shared type alias for backward compatibility in this component if needed,
 // or directly use InventoryItem
@@ -886,12 +889,14 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
       )}
 
       {amountItem && onAddToCart && (
-        <TeaQuantityPicker
-          key={amountItem.id}
-          item={amountItem}
-          onAddToCart={onAddToCart}
-          onClose={() => setAmountItemId(null)}
-        />
+        <Suspense fallback={null}>
+          <TeaQuantityPicker
+            key={amountItem.id}
+            item={amountItem}
+            onAddToCart={onAddToCart}
+            onClose={() => setAmountItemId(null)}
+          />
+        </Suspense>
       )}
 
       {/* Compare Overlay */}

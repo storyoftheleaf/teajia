@@ -197,7 +197,6 @@ export function offeredSizes(
  */
 export const PRESSED_FORM_LABEL: Record<string, string> = {
   Cake: 'Cake',
-  Disc: 'Cake',
   Brick: 'Brick',
   Tuo: 'Tuo',
   Ball: 'Ball',

@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { oldPieceLine, OLD_PRESSED_TEAS } from '../../../lib/oldPressedTea';
+import { oldPieceLine } from '../../../lib/oldPieceWords';
+import { OLD_PRESSED_TEAS } from '../../../lib/oldPressedTea';
 import { GENERATED_ENTRIES } from '../../../wisdom/reference/generatedEntries';
 import { AlcoveComposedEntry } from './AlcoveComposedEntry';
 

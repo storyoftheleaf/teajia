@@ -3,6 +3,7 @@ import type { InventoryItem } from '../../types';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { maximumCartPackGrams, quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
+import { piecePortions } from '../../lib/oldPressedTea';
 import { useAppStore } from '../../lib/store';
 import { Modal } from '../shared/Modal';
 import { CustomAmountModal } from './alcove/AlcoveModals';
@@ -104,6 +105,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
         }}
         wholePiece={wholePiece}
         unitGrams={onChooseGrams ? undefined : sellUnit?.grams}
+        byPiece={!onChooseGrams && piecePortions(item, maxGrams).length > 0}
       />}
     </>
   );

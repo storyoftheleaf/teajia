@@ -41,8 +41,9 @@ import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
-import { teaPurchaseQuote } from '../../lib/shopPurchase';
-import { nearestPortion, oldPieceLine, piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
+import { openingPurchase, teaPurchaseQuote } from '../../lib/shopPurchase';
+import { piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
+import { oldPieceLine } from '../../lib/oldPieceWords';
 import { resolveTermLabel } from '../../data/tastingTaxonomy';
 import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences, useWisdomListing } from './alcove/AlcoveWisdomPassages';
 import { AlcoveComposedEntry } from './alcove/AlcoveComposedEntry';
@@ -202,10 +203,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const favorited = favoriteTeas.includes(item.id);
   const tastingCount = useTastingCount(item.id);
   const tastingEntry = useTastingEntry(item.id);
-  const [chosenGrams, setGrams] = useState(() => {
-    const usual = teaPurchaseQuote(item)?.grams ?? 50;
-    return nearestPortion(piecePortions(item, item.stock_g), usual)?.grams ?? usual;
-  });
+  const [chosenGrams, setGrams] = useState(() => openingPurchase(item)?.grams ?? 50);
   const [customMode, setCustomMode] = useState(false);
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
@@ -428,6 +426,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         formatTotal={(g) => resolvedFormatPrice(pricePerGram, g)}
         wholePiece={wholePiece}
         unitGrams={unitGrams}
+        byPiece={piecePortions(item, sliderMax).length > 0}
       />}
       {layout === 'card' && <ImageOverlayModal
         open={imageExpanded}

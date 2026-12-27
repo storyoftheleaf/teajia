@@ -403,6 +403,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
    * with the edge.
    */
   const { offers: quotedOffers, totalFor: quotedTotal } = productOffers({
+    id: item.id,
     isWare,
     pricePerGram,
     unitPrice,
