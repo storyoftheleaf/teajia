@@ -7,6 +7,7 @@ import { canonicalCurrency, isoCurrencyCode } from '../../lib/currency';
 import type { Currency } from '../../admin/types';
 import { PaymentOrderSummary } from './PaymentOrderSummary';
 import { looksLikePastedDetails, methodCurrency, pastedLines } from './pastedPayment';
+import { formatRupiah } from '../../lib/baliOrder';
 import { formatLocalAmount, localAmountNote } from './profileDomain';
 import type { PaymentContext, PaymentLocalAmount, PaymentMethod, PaymentOrderSummaryData } from './types';
 
@@ -25,6 +26,8 @@ interface PaymentChooserProps {
   methods: PaymentMethod[];
   destination: string;
   context: PaymentContext;
+  /** Fixed-rupiah checkout only. Other payment links retain their entered amount. */
+  baliOrder?: boolean;
   /**
    * The approximate figure in the customer's own currency, already converted
    * and already validated. Null whenever no honest conversion exists, in which
@@ -186,7 +189,7 @@ function CopyAll({ text }: { text: string }) {
   );
 }
 
-export function PaymentChooser({ contributorName, methods, context, local, summary, amountFoot }: PaymentChooserProps) {
+export function PaymentChooser({ contributorName, methods, context, local, summary, amountFoot, baliOrder }: PaymentChooserProps) {
   const visibleMethods = methods.filter(method => method.is_published).sort((a, b) => a.position - b.position);
   // Several accounts in different currencies (Wise USD and Wise IDR): show the
   // one for the currency the page is in, with a switch between them. The
@@ -194,7 +197,7 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
   const storeCurrency = useAppStore(state => state.currency);
   const setCurrency = useAppStore(state => state.setCurrency);
   const accountCurrencies = Array.from(new Set(visibleMethods.map(methodCurrency).filter((code): code is string => Boolean(code))));
-  const chosenCurrency = accountCurrencies.length > 1
+  const chosenCurrency = !baliOrder && accountCurrencies.length > 1
     ? accountCurrencies.find(code => code === isoCurrencyCode(storeCurrency))
       ?? accountCurrencies.find(code => code === context.currency)
       ?? accountCurrencies[0]
@@ -206,7 +209,8 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
   // own would become the amount the customer thinks they owe.
   const localFigure = context.amount ? formatLocalAmount(local) : null;
   const localNote = localFigure ? localAmountNote(local, context) : null;
-  const amountText = context.amount ? `${context.currency ? `${context.currency} ` : ''}${context.amount}` : null;
+  const wholeRupiah = baliOrder && context.currency === 'IDR' && context.amount != null && Number.isSafeInteger(Number(context.amount));
+  const amountText = wholeRupiah ? formatRupiah(Number(context.amount)) : context.amount ? `${context.currency ? `${context.currency} ` : ''}${context.amount}` : null;
 
   return (
     <div>
@@ -217,7 +221,7 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
                 approximation with a copy button beside it is an invitation to
                 paste it into a transfer. */}
             {amountText && (
-              <Field label="Amount" value={amountText} mono>
+              <Field label="Amount" value={wholeRupiah ? String(Number(context.amount)) : amountText} mono>
                 <strong data-testid="payment-amount" className="font-medium">{amountText}</strong>
               </Field>
             )}

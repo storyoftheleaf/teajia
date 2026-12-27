@@ -4,6 +4,10 @@ import { refundProgress } from '../../lib/orderTrackingDomain';
 import { roundUsd } from '../../components/shared/paymentClaimDomain';
 import { readPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { enteredNumber } from '../productUpdatePayload';
+import { formatRupiah } from '../../lib/baliOrder';
+import { baliSettled } from './baliSale';
+import { baliReceipt } from '../../lib/baliReceipt';
+import { usd } from './sendType';
 
 /** One row of GET /api/invoices: the invoice with what the worker adds up for it. */
 export type OrderFacts = InvoiceWithItems & { computed_total?: number; buyer_received_at?: string | null };
@@ -11,11 +15,11 @@ export type OrderFacts = InvoiceWithItems & { computed_total?: number; buyer_rec
 /** Where an order stands, as the words over the Sales list sort it. */
 export type OrderPlace = 'draft' | 'unpaid' | 'ship' | 'done' | 'void';
 
-export const isQuoteDraft = (order: Pick<OrderFacts, 'status' | 'quote_before_payment'>) =>
-  order.status === 'Draft' && order.quote_before_payment === true;
+export const isQuoteDraft = (order: Pick<OrderFacts, 'status' | 'quote_before_payment' | 'bali'>) =>
+  !order.bali && order.status === 'Draft' && order.quote_before_payment === true;
 
 /** Only the saved revision can be accepted. A requested quote can also carry a stored zero. */
-export function quoteAcceptance(order: Pick<OrderFacts, 'status' | 'quote_before_payment' | 'shipping_quote_status' | 'shipping_quote_revision' | 'shipping_cost_usd' | 'computed_total'>) {
+export function quoteAcceptance(order: Pick<OrderFacts, 'status' | 'quote_before_payment' | 'bali' | 'shipping_quote_status' | 'shipping_quote_revision' | 'shipping_cost_usd' | 'computed_total'>) {
   if (!isQuoteDraft(order) || order.shipping_quote_status !== 'confirmed') return null;
   const revision = order.shipping_quote_revision;
   const shipping = readPersonalTeaMoney(enteredNumber(order.shipping_cost_usd), 'USD')?.amount;
@@ -31,9 +35,33 @@ const owed = (order: OrderFacts) => Number(order.payment?.outstanding_usd) || 0;
 /** What an order still brings in: the worker's figure, or the whole total when it sent none. */
 export const orderOwed = (order: OrderFacts) => (order.payment ? owed(order) : order.payment_status === 'paid' ? 0 : orderTotal(order));
 
+/** The two currencies stay separate, even with both kinds of orders in one list. */
+export function salesTotal(orders: OrderFacts[], outstanding: boolean): string {
+  let dollars: number | null = null;
+  let rupiah: number | null = null;
+  for (const order of orders) {
+    const { bali } = order;
+    if (!bali) {
+      const amount = outstanding ? orderOwed(order) : orderTotal(order);
+      dollars = dollars === null ? amount : dollars + amount;
+    } else {
+      const active = baliReceipt({ ...order, bali }).bali;
+      if (active.total_idr != null && (outstanding ? active.state === 'quoted' : baliSettled(active))) {
+        const amount = outstanding ? active.total_idr - active.paid_idr : active.total_idr;
+        rupiah = rupiah === null ? amount : rupiah + amount;
+      }
+    }
+  }
+  return [dollars === null ? null : usd(dollars), rupiah === null ? null : formatRupiah(rupiah)].filter(Boolean).join(' · ');
+}
+
 export function orderPlace(order: OrderFacts): OrderPlace {
-  if (order.status === 'Void') return 'void';
+  if (order.status === 'Void' || order.bali?.state === 'cancelled') return 'void';
   if (order.status === 'Draft') return 'draft';
+  if (order.bali) {
+    if (!baliSettled(order.bali) || order.payment_status !== 'paid') return 'unpaid';
+    return order.status === 'Filled' ? 'done' : 'ship';
+  }
   const settled = orderTotal(order) === 0 || (order.payment_status === 'paid' && owed(order) <= 0);
   if (!settled) return 'unpaid';
   return order.status === 'Filled' ? 'done' : 'ship';
@@ -41,19 +69,27 @@ export function orderPlace(order: OrderFacts): OrderPlace {
 
 /** Paid, its stock taken out, nothing left to quote or collect. */
 export function canShip(order: OrderFacts): boolean {
+  if (order.bali && (!baliSettled(order.bali) || order.stock_exception)) return false;
   return order.status === 'Pending' && order.shipping_quote_status !== 'requested' && order.payment_status === 'paid' && order.inventory_deducted && owed(order) <= 0;
 }
 
 export function canShipNoChargeOrder(order: OrderFacts): boolean {
   // The dedicated ship RPC rechecks a zero balance and deducts stock before
   // changing status. A shortage leaves the invoice Pending and stock intact.
-  return order.status === 'Pending' && order.shipping_quote_status !== 'requested' && !order.stock_exception && Number(order.computed_total) === 0 && Number(order.shipping_cost_usd || 0) === 0;
+  return !order.bali && order.status === 'Pending' && order.shipping_quote_status !== 'requested' && !order.stock_exception && Number(order.computed_total) === 0 && Number(order.shipping_cost_usd || 0) === 0;
 }
 
 /** The one thing about an order that asks for a look, or null when it runs as it should. */
 export function orderTrouble(order: OrderFacts): string | null {
   if (order.status === 'Void') return refundProgress(order);
   if (order.stock_exception) return order.payment_status === 'paid' ? 'Paid, stock needs attention' : 'Stock needs attention';
+  if (order.bali) {
+    if (baliReceipt({ ...order, bali: order.bali }).bali.state === 'expired') return 'Hold expired';
+    if (order.bali.state === 'unavailable') return 'Unavailable';
+    if (order.bali.state === 'requested') return order.bali.method === 'gosend' ? 'Check fare' : 'Awaiting acceptance';
+    if (order.bali.state === 'paid' && !order.inventory_deducted) return 'Check stock';
+    return null;
+  }
   if (isQuoteDraft(order)) return quoteAcceptance(order) ? 'Shipping saved' : 'Quote needed';
   if (order.status === 'Draft' && order.source_inquiry_id) return 'Pending request';
   if (order.status === 'Pending' && order.shipping_quote_status === 'requested') return order.payment_status === 'paid' ? 'Tea paid, shipping quote needed' : 'Shipping quote needed';
@@ -68,6 +104,17 @@ export function orderTrouble(order: OrderFacts): string | null {
  */
 export function orderWords(order: OrderFacts, send: SendSummary | null): string[] {
   const trouble = orderTrouble(order);
+  if (order.bali) {
+    const pickup = order.bali.method === 'pickup';
+    const method = pickup ? 'Pickup' : 'GoSend';
+    if (trouble) return [method, trouble];
+    if (order.status === 'Filled') {
+      const day = sentDay(order.fulfilled_at ?? null);
+      return [method, [pickup ? 'Collected' : 'Dispatched', day].filter(Boolean).join(' ')];
+    }
+    if (canShip(order)) return [method, pickup ? 'Ready for pickup' : 'Ready to book'];
+    return [method];
+  }
   // The payment link is unavailable until acceptance. Only the next step matters here.
   if (trouble && isQuoteDraft(order)) return [trouble];
   const words = [trouble];

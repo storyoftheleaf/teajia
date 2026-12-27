@@ -75,6 +75,7 @@ function parcelTitle(rows: InvoiceParcelProps['rows'], count: number, buyer: str
 export function InvoiceParcel({ slug, token, invoice, buyer, seller, rows, formatPrice, onOpen, onTaste, onReceipt, onChanged }: InvoiceParcelProps) {
   const teas = parcelTeas(rows);
   const order = invoice.invoice_number ?? '';
+  const pickup = invoice.bali?.method === 'pickup';
   const write = (message: string) => {
     const { whatsapp, email } = resolveContactChannels({ whatsappNumber: invoice.contact?.whatsapp, email: invoice.contact?.email, subject: `Order ${order}`, message });
     return whatsapp ? { href: whatsapp.href, by: 'WhatsApp' } : email ? { href: email.href, by: 'email' } : null;
@@ -86,10 +87,10 @@ export function InvoiceParcel({ slug, token, invoice, buyer, seller, rows, forma
       </h1>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start lg:gap-5">
         <div className="grid min-w-0 gap-4 lg:gap-5">
-          <div className={`grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-3 ${BOX}`} data-testid="parcel-strip">
+          <div className={`grid ${pickup ? 'grid-cols-2' : 'grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-3'} ${BOX}`} data-testid="parcel-strip">
             <Stage label="Paid" day={stampDay(invoice.paid_at ?? invoice.date, { year: false })} />
-            <Stage label="Sent" day={stampDay(invoice.sent?.at, { year: false })} note={invoice.sent?.tracking_number} />
-            <Arrived slug={slug} token={token} receivedAt={invoice.received_at ?? null} onChanged={onChanged} />
+            <Stage label={pickup ? 'Picked up' : 'Sent'} day={stampDay(invoice.sent?.at, { year: false })} note={pickup ? 'Ubud' : invoice.sent?.tracking_number} />
+            {!pickup && <Arrived slug={slug} token={token} receivedAt={invoice.received_at ?? null} onChanged={onChanged} />}
           </div>
           <ul className="m-0 grid list-none gap-4 p-0 lg:gap-5">
             {teas.map(tea => {

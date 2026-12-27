@@ -4,6 +4,7 @@
  * shop's own view of the pay sheet: see invoiceDiscount.ts.
  */
 import { agentName, str } from './curateIntake';
+import { invoiceForEdit } from './invoiceForEdit';
 import type { ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 import { discountAmount, discountPercent, readInvoiceDiscount, writeInvoiceDiscount } from '../invoiceDiscount';
@@ -18,13 +19,9 @@ type DiscountTicket = {
 };
 
 const setInvoiceDiscount: ToolHandler = async (env, auth, args) => {
-  const id = str(args?.invoice_id, 100);
-  const number = str(args?.invoice_number, 100);
-  if (!id && !number) return { error: 'invoice_not_found', note: 'Give invoice_id or invoice_number.' };
-  const invoice = await env.DB.prepare(
-    `SELECT id, invoice_number, status FROM invoices WHERE account_id = ? AND deleted_at IS NULL AND ${id ? 'id = ?' : 'invoice_number = ?'}`,
-  ).bind(auth.accountId, id ?? number).first<{ id: string; invoice_number: string | null; status: string }>();
-  if (!invoice) return { error: 'invoice_not_found' };
+  const found = await invoiceForEdit(env, auth.accountId, args);
+  if ('error' in found) return found;
+  const { invoice } = found;
   const percent = discountPercent(args?.percent);
   if (percent === null) return { error: 'percent_invalid', note: 'Give a percent from 0 to 99.9; 0 takes the discount off.' };
   const state = await readInvoiceDiscount(env, auth.accountId, invoice.id);

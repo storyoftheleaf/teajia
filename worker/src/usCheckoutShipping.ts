@@ -56,7 +56,8 @@ export const US_WEBSITE_ORDER_SQL = `(i.fulfillment_method='us_shipping'
  * A previous acceptance leaves a deadline even on reopening, so an older
  * tea-first order keeps its terms. Personal sellers and pickup are separate.
  */
-const unaccepted = `i.order_payment_deadline IS NULL AND ${US_WEBSITE_ORDER_SQL}`;
+// A new local order also waits for the shop. Legacy pickup has no local currency snapshot.
+const unaccepted = `i.order_payment_deadline IS NULL AND (i.bali_method IS NOT NULL OR ${US_WEBSITE_ORDER_SQL})`;
 export const US_QUOTE_DRAFT_SQL = `CASE WHEN i.status='Draft' AND ${unaccepted} THEN 1 ELSE 0 END`;
 
 // Cancelling before acceptance ends the request whether postage was saved or

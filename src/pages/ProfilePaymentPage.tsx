@@ -23,6 +23,8 @@ import { accountSlugFromPayUrl, recipientSlugFromPayUrl } from '../components/sh
 import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
+import { formatRupiah } from '../lib/baliOrder';
+import { useCheckoutHoldExpired } from '../components/shared/useCheckoutHoldExpired';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
 import { api, ApiError, sessionReadyToSend } from '../lib/api';
 import { classifyIncident } from '../lib/incidents';
@@ -95,7 +97,9 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // An invoice link carries the amount it was sent with. When the invoice has
   // changed since (a discount offered on it), what it owes now wins, so the
   // amount to send and the reference agree with the sheet.
-  const owedUsd = access?.invoice?.outstanding_usd;
+  const bali = access?.invoice?.bali;
+  const expired = useCheckoutHoldExpired(Date.parse(bali?.deadline ?? ''));
+  const owedUsd = bali ? undefined : access?.invoice?.outstanding_usd;
   useEffect(() => {
     // Let the sign-in return remove its one-use Keep parameters first.
     // Replacing from the same URL twice would restore them on refresh.
@@ -132,7 +136,11 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     const incident = classifyIncident(held, { route: '/people/pay' });
     if (auth.isAuthenticated && shouldReportServiceIncident(held)) void api.incidents.report({ ...incident, severity: 'low' }).catch(() => {});
   }, [failure, loaded, auth.isAuthenticated]);
-  const destination = buildPaymentPageUrl(slug, accountSlug, undefined, context);
+  const instructions = bali ? {
+    amount: bali.state === 'quoted' && bali.total_idr != null ? String(bali.total_idr) : null,
+    reference: access?.invoice?.invoice_number ?? null, currency: 'IDR', display: null, errors: [],
+  } : context;
+  const destination = buildPaymentPageUrl(slug, accountSlug, undefined, instructions);
 
   const ask = useMutation({
     mutationFn: () => api.people.requestPayAccess(slug),
@@ -206,6 +214,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   if (!access) return <PaymentPageLoading onRetry={() => { void accessQuery.refetch(); }} />;
 
+  if (bali?.state === 'quoted' && (expired || !Number.isFinite(Date.parse(bali.deadline ?? '')) ||
+      !Number.isSafeInteger(bali.total_idr) || bali.fare_idr === null || bali.total_idr !== bali.subtotal_idr + bali.fare_idr)) {
+    return <Unavailable message="" refusal="Please contact the shop for a fresh quote before paying." onRetry={() => accessQuery.refetch()} />;
+  }
   const first = firstName(access.contributor.display_name);
 
   // ── The gate ────────────────────────────────────────────────────────────
@@ -284,7 +296,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // An invoice is owed to one account, so its link offers no other while that
   // account has a way to pay: the other ones can be empty, a dead end.
   const settledAccount = Boolean(access.invoice) && visibleCount > 0;
-  const accountLinks = !settledAccount && associationRows.length > 0 && (
+  const accountLinks = !bali && !settledAccount && associationRows.length > 0 && (
     <nav aria-label="Payment account" className="mt-4 flex flex-wrap gap-2">
       <a href={(() => { const url = new URL(buildPaymentPageUrl(slug, null, 'https://teajia.com', context)); return `${url.pathname}${withToken(url.search, shareToken)}`; })()} className={`btn-chip tap-target${!accountSlug ? ' is-active' : ''}`}>Personal default</a>
       {associationRows.map(association => {
@@ -294,7 +306,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     </nav>
   );
   const chooser = (
-    <PaymentChooser contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={context} local={normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={summary}
+    <PaymentChooser baliOrder={!!bali} contributorName={data.contributor.display_name} methods={data.methods} destination={destination} context={instructions} local={bali ? null : normalizeLocalAmount(data.context?.local)} accountName={data.account?.name} resolution={data.resolution} summary={bali ? null : summary}
       amountFoot={access.invoice?.yours_to_send ? <PayInvoiceSend invoiceNumber={access.invoice.invoice_number} /> : undefined} />
   );
   // The same quiet offer the collection link makes: an account is never
@@ -330,7 +342,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     if (parcel && !receiptStep) {
       return (
         <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-4 text-tea-text md:px-6 md:pt-8 lg:px-10" data-testid="pay-sheet">
-          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={parcel.invoice_number} sellerSlug={sellerSlug} onAddToCart={addForSeller}
+          <PayInvoiceTeas lines={invoiceLines} bali={bali} invoiceNumber={parcel.invoice_number} sellerSlug={sellerSlug} onAddToCart={addForSeller}
             signedIn={access.viewer.signed_in} onJoin={mode => joinPath(mode)}
             parcel={{ slug, token: shareToken!, invoice: parcel, buyer: invoiceTo, seller: first, onReceipt: () => setReceiptStep('1'),
               onChanged: () => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] }) }} />
@@ -346,7 +358,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             <span aria-hidden="true" className="text-tea-text-dim">/</span>
             {parcel ? <button type="button" onClick={() => setReceiptStep(null)} className="tap-target hover:text-tea-text transition-colors" data-testid="pay-receipt-back">Your teas</button> : <span>Your invoice</span>}
           </nav>
-          <CurrencySelect />
+          {!bali && <CurrencySelect />}
         </div>
         {/* A short head (Adrian, 2026-12-16: the paid link was too tall): the
             caps line, then the heading with Log in to keep beside it, then
@@ -358,7 +370,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
             )}
-            {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
+            {!bali && access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
               <span className="label-caps text-tea-text-sec" data-testid="pay-sheet-paid">Paid</span>
             ) : (
               <span className="flex flex-wrap items-center gap-2">
@@ -373,7 +385,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <h1 className="min-w-0 text-balance break-words font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
-              {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
+              {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : bali && access.invoice?.claims_pending ? 'Payment reported' : heading}
             </h1>
             {!access.viewer.signed_in && (
               <Button variant="secondary" type="button" className="tap-target shrink-0" data-testid="pay-log-in-to-save"
@@ -382,17 +394,17 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               </Button>
             )}
           </div>
-          {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
+          {!bali && visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
           {/* Once the order is sent, the link says so, for a buyer who never made an account (Adrian, 2026-12-16). */}
           {sentDay && (
             <p className="mt-1 break-words font-body text-ui-13 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
-              {['Sent ' + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
+              {[(bali?.method === 'pickup' ? 'Picked up in Ubud on ' : 'Sent ') + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
             </p>
           )}
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">
-          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
+          <PayInvoiceTeas lines={invoiceLines} bali={bali} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
             onAddToCart={addForSeller}
             onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in
               ? keepInvoice : productId => joinPath('signin', productId)}
@@ -405,12 +417,13 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             discount={access.invoice?.discount ?? null}
             sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
           <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} retryKeep={retryKeep} collection={access.invoice?.collection ?? null} />
-          {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
+          {!receipt && (!bali || bali.state === 'quoted') && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
-            <div className={accountLinks ? 'mt-4' : ''}>{chooser}</div>
+            {bali && !visibleCount ? <p className="text-ui-14 text-tea-text-sec">Contact the shop to arrange a rupiah transfer.</p>
+              : (!bali || !access.invoice?.claims_pending) && <div className={accountLinks ? 'mt-4' : ''}>{chooser}</div>}
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
-                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}
+                key={bali?.revision} bali={bali} amountLabel={bali?.total_idr ? formatRupiah(bali.total_idr) : access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}
                 pending={(access.invoice?.claims_pending ?? 0) > 0} />
             )}
           </section>}

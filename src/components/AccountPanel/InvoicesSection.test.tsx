@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { InvoicePaymentRecord } from '../../lib/api';
+import type { BaliOrder } from '../../lib/baliOrder';
 import { claimLine, InvoicesSectionView, owedWords, type InvoicesSectionViewProps } from './InvoicesSection';
+import InvoiceInPlace from './InvoiceInPlace';
 import { invoicesTable } from './invoicesWaiting';
 
 const NOW = Date.parse('2026-11-28T12:00:00Z');
@@ -21,6 +23,31 @@ const render = (props: Partial<InvoicesSectionViewProps> = {}) => renderToStatic
 );
 
 describe('Invoices in Your Table', () => {
+  it('sends local drafts and reports to Sales without any dollar actions, even with an old open address', () => {
+    const bali: BaliOrder = {
+      method: 'gosend', revision: 2, rate: 16_000, state: 'quoted', deadline: '2099-01-01T09:00:00Z',
+      subtotal_idr: 200_000, fare_idr: 40_001, total_idr: 240_001, paid_idr: 0,
+    };
+    const local = invoicesTable([
+      { id: 'a', status: 'Draft', payment: pay(0), bali: { ...bali, state: 'requested', total_idr: null } },
+      { id: 'b', status: 'Pending', payment: { ...pay(15, 0, 1), bali } },
+      { id: 'c', status: 'Pending', payment: pay(15), bali: { ...bali, deadline: '2020-01-01T09:00:00Z' } },
+      { id: 'd', status: 'Filled', payment: pay(0, 15), payment_date: '2026-11-27', bali: { ...bali, state: 'paid', paid_idr: 240_001 } },
+    ], NOW);
+    expect(owedWords(local.waiting).amount).toBe('Rp240.001');
+    expect(owedWords([...table.waiting, ...local.waiting]).amount).toBe('$272.35 · Rp240.001');
+    const html = render({ table: local, openId: 'a', askingId: 'b', claims: new Map([['b', claim]]), renderOpen: () => <p>legacy editor</p> });
+    expect(html).toContain('GoSend · check fare');
+    expect(html).toContain('GoSend · check transfer');
+    expect(html).toContain('GoSend · hold expired');
+    expect(html).toContain('table-invoices-received');
+    expect(html).toContain('Open in Sales');
+    expect(html).not.toMatch(/\$|legacy editor|Mark paid|Delete|Confirm received|Yes, received/);
+    const paper = renderToStaticMarkup(<InvoiceInPlace invoice={local.waiting[0]} onChanged={() => {}} onClose={() => {}} onGo={() => {}} />);
+    expect(paper).toContain('Open in Sales');
+    expect(paper).not.toMatch(/Edit invoice|Mark paid|\$/);
+  });
+
   it('leads with what is still to come and who says they paid', () => {
     expect(owedWords(table.waiting)).toEqual({ amount: '$272.35', line: 'still to come, across 2 invoices. One says it is paid.' });
     expect(owedWords([])).toEqual({ amount: null, line: 'Nothing owed.' });

@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { CartItemRow } from './CartItem';
+import { baliPriceIdr, formatRupiah } from '../../lib/baliOrder';
 import type { CartItem } from '../../types';
 
 vi.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ theme: 'dark' }) }));
@@ -28,9 +29,30 @@ describe('cart controls inside checkout', () => {
     expect(html).toContain('Remove Red tea from cart');
   });
   it('never submits the checkout form when adjusting a pack', () => {
-    const buttons = render().match(/<button\b[^>]*>/g) ?? [];
+    const buttons: string[] = render().match(/<button\b[^>]*>/g) ?? [];
     expect(buttons.length).toBeGreaterThanOrEqual(4);
     expect(buttons.every(button => button.includes('type="button"'))).toBe(true);
+  });
+
+  it('shows the tea name once but keeps distinguishing grades and sizes', () => {
+    const line = (name: string, variant: string) => renderToStaticMarkup(
+      <MemoryRouter>
+        <CartItemRow item={{ ...item, name, variant }} formatLocalPrice={() => 'Rp203.000'}
+          onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(line('Organic Liu Bao Grade 5', 'Organic Liu Bao, Grade 5')).not.toContain('Liu Bao, Grade');
+    expect(line('Organic Liu Bao Grade 5', 'Organic Liu Bao Grade 7')).toContain('Grade 7');
+    expect(line('125 g', '1,25 g')).toContain('1,25 g');
+  });
+
+  it('keeps the pack count and local line amount together in the Bali cart', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter><CartItemRow item={item} formatLocalPrice={usd => formatRupiah(baliPriceIdr(usd, 16000))} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,
+    );
+    expect(html).toContain('2 × 50 g');
+    expect(html).toContain('Rp384.000');
+    expect(html).not.toContain('$');
   });
 });
 

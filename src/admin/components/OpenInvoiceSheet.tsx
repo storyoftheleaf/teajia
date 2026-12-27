@@ -30,7 +30,7 @@ export interface OpenableInvoice {
 
 /** Whether an invoice's lines can still be added to. */
 export function canAddToInvoice(row: Record<string, any>): boolean {
-  return !row.deleted_at && ['Draft', 'Pending'].includes(String(row.status)) && !row.inventory_deducted
+  return !row.bali && !row.deleted_at && ['Draft', 'Pending'].includes(String(row.status)) && !row.inventory_deducted
     && (!row.payment_status || row.payment_status === 'unpaid') && !(Number(row.payment?.paid_usd) > 0);
 }
 

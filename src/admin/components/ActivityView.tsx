@@ -1,5 +1,6 @@
 import React from 'react';
 import { stampMoment } from '../../lib/serverStamp';
+import { formatRupiah } from '../../lib/baliOrder';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { lazyPreload } from '../../lib/lazyWithRetry';
@@ -384,10 +385,10 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
             <ul>
               {inq.items.map((item, i) => <SheetLine key={i} name={item.name} amount={itemAmount(item)} />)}
             </ul>
-            {inq.total_usd != null && (
+            {(inq.bali || inq.total_usd != null) && (
               <p className="flex items-baseline justify-end gap-3 pt-3">
-                <span className={`${CAPS} text-tea-text-sec`}>Total</span>
-                <span className="num text-ui-20 font-medium tabular-nums text-tea-text">${Number(inq.total_usd).toFixed(2)}</span>
+                <span className={`${CAPS} text-tea-text-sec`}>{inq.bali ? 'Subtotal' : 'Total'}</span>
+                <span className="num text-ui-20 font-medium tabular-nums text-tea-text">{inq.bali ? formatRupiah(inq.bali.subtotal_idr) : `$${Number(inq.total_usd).toFixed(2)}`}</span>
               </p>
             )}
           </SheetSection>
@@ -465,7 +466,7 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
             note={convertedInvoiceId ? 'Turned into an order' : summary}
             noteOneLine={!convertedInvoiceId}
             pressUnder
-            figure={inq.total_usd != null && Number(inq.total_usd) > 0 ? <Figure>${Number(inq.total_usd).toFixed(2)}</Figure> : undefined}
+            figure={inq.bali ? <Figure>Subtotal {formatRupiah(inq.bali.subtotal_idr)}</Figure> : inq.total_usd != null && Number(inq.total_usd) > 0 ? <Figure>${Number(inq.total_usd).toFixed(2)}</Figure> : undefined}
             state={inq.status === 'new' ? <Waits>{STATUS_LABELS[inq.status]}</Waits> : <Settled dim={inq.status === 'closed'}>{STATUS_LABELS[inq.status] ?? inq.status}</Settled>}
             press={convertedInvoiceId ? <ActionWord onClick={() => openOrder(convertedInvoiceId)}>Open order</ActionWord> : undefined}
             onToggle={() => toggle(key)}

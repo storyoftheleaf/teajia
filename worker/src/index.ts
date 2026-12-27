@@ -107,7 +107,7 @@ import { readOrderUpdateEmail } from './orderUpdateEmail';
 import { changeOnGiveBack, emailHostAboutSeat, type HostSeatChange } from './hostSeatEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
 import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
-import { shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
+import { baliOrderUpdate, shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
 import { paypalLiveRoutes, paypalLiveEnabled, verifyPayPalLiveWebhook, paypalUSShipping, type PayPalLiveEnv } from './paypalLive';
 import { formatUsShippingAddress, validateUsShippingAddress } from '../../src/lib/usShippingAddress';
 import { paypalSandboxRoutes, paypalSandboxEnabled, type PayPalSandboxEnv } from './paypalSandbox';
@@ -118,6 +118,8 @@ import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
 import { PUBLIC_TEA_REVIEW_COLUMNS, isShopOwner, tastingWithoutScores, tastingJsonWithoutScores, tastingScoresOnly } from './publicScores';
 import { eraseFamilyPhotoFiles, familyErasureStatements, familyPhotoKeysForUser } from './familyErasure';
 import { recordingAudioUrl, linkedRecordingSql, readOwnedRecording, preservePrivateRecordingClips, mergeRecordingClipsSql } from './privateRecordingMedia';
+import { BALI_COLUMNS, BALI_ORDER_LOCK, BALI_STALE, baliAwaitingMessage, baliBank, baliOrder, baliPaymentRecipient, baliShelfTotal, baliTransfer, changeBaliRequest, loadBaliOrders, verifyBaliFare } from './baliCheckout';
+import { baliPriceIdr, formatRupiah, type BaliMethod, type BaliOrder } from '../../src/lib/baliOrder';
 import { CHECKOUT_HOLD_DEADLINE_SQL, US_PRIVATE_QUOTE_SQL, US_QUOTE_DRAFT_SQL, US_QUOTE_NOT_READY } from './usCheckoutShipping';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { guardFetch } from './allowanceGuard.mjs'; import { classifyTeajiaRequest, noteAgentRefusal } from './agentAllowance';
@@ -4836,6 +4838,7 @@ const handleMarkSalesSettlementPaid: Handler = async (request, env, params) => {
 // less carries no link at all, because a dead pay link is worse than none.
 
 export interface InvoicePaymentInfo {
+  bali?: BaliOrder;
   recipient_slug: string | null;
   recipient_name: string | null;
   pay_url: string | null;
@@ -4959,13 +4962,17 @@ function buildPayUrl(
   amountUsd: number,
   reference: string | null,
   displayCurrency: string | null = null,
+  local?: BaliOrder,
 ): string {
   const url = new URL(`/people/${encodeURIComponent(slug)}/pay`, appOrigin(env));
   if (accountSlug) url.searchParams.set('account', accountSlug);
   // The OUTSTANDING balance, not the invoice total. After a confirmed part
   // payment this link must ask for what is left, or the customer transfers the
   // whole amount a second time.
-  if (Number.isFinite(amountUsd) && amountUsd > 0) {
+  if (local?.state === 'quoted' && local.total_idr !== null) {
+    url.searchParams.set('amount', String(local.total_idr));
+    url.searchParams.set('currency', 'IDR');
+  } else if (!local && Number.isFinite(amountUsd) && amountUsd > 0) {
     url.searchParams.set('amount', amountUsd.toFixed(2));
     // The amount is USD: price_at_sale and shipping_cost_usd are USD columns,
     // and invoices.display_currency is only the label the shop shows them
@@ -5044,7 +5051,8 @@ async function resolveInvoicePayments(
   //     The money is a fact about the invoice, not about who gets paid, so it
   //     is seeded onto every entry now. Every early return below still carries
   //     the three numbers even when no recipient or no transfer details resolve.
-  const [ledger, checkoutHolds] = await Promise.all([
+  const [localOrders, ledger, checkoutHolds] = await Promise.all([
+    checkOnly ? new Map<string, BaliOrder>() : loadBaliOrders(env.DB, rows.map(invoice => invoice.id)),
     loadInvoiceLedgerTotals(env, rows.map(invoice => invoice.id)),
     checkOnly ? new Map<string, CheckoutPaymentHold>() : loadCheckoutPaymentHolds(env, rows.map(invoice => invoice.id)),
   ]);
@@ -5065,7 +5073,7 @@ async function resolveInvoicePayments(
         ? { payment_deadline: checkoutHold.payment_deadline } : { hold_expired: true });
     }
     resolved.set(invoice.id, {
-      ...NO_PAYMENT, ...money.get(invoice.id)!, ...holdInfo.get(invoice.id), tea_line_count: teaLines.get(invoice.id) ?? 0,
+      ...NO_PAYMENT, ...money.get(invoice.id)!, ...holdInfo.get(invoice.id), bali: localOrders.get(invoice.id), tea_line_count: teaLines.get(invoice.id) ?? 0,
     });
   }
 
@@ -5085,7 +5093,7 @@ async function resolveInvoicePayments(
   const recipientByInvoice = new Map<string, string>();
   for (const invoice of rows) {
     const account = accounts.get(invoice.account_id as string);
-    const userId = account?.personal_inventory_user_id
+    const userId = localOrders.has(invoice.id) ? invoice.payment_recipient_user_id : account?.personal_inventory_user_id
       || invoice.payment_recipient_user_id
       || invoice.sold_by_user_id
       || (account?.owner_user_id as string | null)
@@ -5147,13 +5155,15 @@ async function resolveInvoicePayments(
   //    reused on every read after that, so the same order always shares the
   //    same URL. The row records which contributor's details it opens.
   const existingLinks = new Map<string, string>();
+  const linkOwners = new Map<string, string>();
   {
     const linkRows = await env.DB.prepare(
-      `SELECT invoice_id, token FROM payment_share_links
+      `SELECT invoice_id, token, contributor_id FROM payment_share_links
         WHERE invoice_id IN ${ID_LIST}`
     ).bind(idList(rows.map(invoice => invoice.id))).all();
     for (const row of (linkRows.results ?? []) as Array<Record<string, any>>) {
       existingLinks.set(row.invoice_id as string, row.token as string);
+      linkOwners.set(row.invoice_id as string, row.contributor_id as string);
     }
   }
   const shareTokenFor = async (invoice: PayableInvoice, contributorId: string): Promise<string> => {
@@ -5182,7 +5192,7 @@ async function resolveInvoicePayments(
     const accountId = invoice.account_id as string;
     const account = accounts.get(accountId);
     const samePerson = contributorsByUser.get(userId) ?? [];
-    const candidates = account?.personal_inventory_user_id
+    const candidates = account?.personal_inventory_user_id || localOrders.has(invoice.id)
       ? samePerson.filter(row => row.pay_page_visible && familyPageAllowsPay(familyPageTierOf(row.page_tier)))
       : samePerson;
     if (candidates.length === 0) continue;
@@ -5203,13 +5213,16 @@ async function resolveInvoicePayments(
       methodsByContributor.get(contributorId) ?? [],
       linked ? accountId : null,
     );
-    const methods = checkBankOnly
+    const local = localOrders.get(invoice.id);
+    if (local && linkOwners.has(invoice.id) && linkOwners.get(invoice.id) !== contributorId) continue;
+    const methods = local ? publishedMethods.filter(baliBank) : checkBankOnly
       ? publishedMethods.filter(method => method.method_type === 'bank_transfer' && method.account_identifier?.trim())
       : publishedMethods;
     const amounts = {
       ...(money.get(invoice.id) ?? { total_usd: 0, paid_usd: 0, outstanding_usd: 0, claims_pending: 0 }),
       tea_line_count: teaLines.get(invoice.id) ?? 0,
       ...holdInfo.get(invoice.id),
+      bali: local,
     };
     if (methods.length === 0) {
       resolved.set(invoice.id, {
@@ -5229,7 +5242,7 @@ async function resolveInvoicePayments(
     // its link, and that link now asks for the balance rather than the total.
     // This is the only place the decision is made, so every surface inherits it.
     const settled = amounts.outstanding_usd <= 0 || String(invoice.status || '') === 'Void';
-    if (settled || checkOnly || checkoutPaymentRefusal(checkoutHolds.get(invoice.id))) {
+    if (settled || checkOnly || (local && local.state !== 'quoted') || checkoutPaymentRefusal(checkoutHolds.get(invoice.id))) {
       resolved.set(invoice.id, {
         ...amounts,
         recipient_slug: contributorId,
@@ -5248,7 +5261,7 @@ async function resolveInvoicePayments(
       linked ? ((account?.slug as string | null) ?? null) : null,
       amounts.outstanding_usd,
       invoice.invoice_number ?? null,
-      invoice.display_currency ?? null,
+      invoice.display_currency ?? null, local,
     ), token);
     const shortPath = invoiceShortPath(invoice.invoice_number, token);
     resolved.set(invoice.id, {
@@ -5639,6 +5652,19 @@ interface PaymentInputFields {
   note: string | null;
 }
 
+function readTransfer(invoice: LedgerInvoice, body: Record<string, unknown>, actor: 'operator' | 'customer'): PaymentInputFields | { error: string } {
+  if (!invoice.bali) {
+    if ('amount_idr' in body) return { error: 'Choose a rupiah order for this transfer.' };
+    return readPaymentInput(body);
+  }
+  const local = baliTransfer(invoice.bali, invoice.total_usd, body, actor);
+  if (typeof local.error === 'string') return { error: local.error };
+  const fields = readPaymentInput(local);
+  if ('error' in fields) return fields;
+  // The generic cap on the USD amount is not a cap on the count of rupiah.
+  return { ...fields, amountOriginal: invoice.bali.total_idr };
+}
+
 function readPaymentInput(body: Record<string, unknown>): PaymentInputFields | { error: string } {
   const rawAmount = body.amount_usd ?? body.amount;
   let amount: number | null = null;
@@ -5704,6 +5730,13 @@ async function insertInvoicePayment(env: Env, args: {
   confirmedByUserId?: string | null;
   requestId?: string | null;
 }): Promise<{ id: string; inserted: boolean }> {
+  if (args.invoice.bali && args.requestId) {
+    const prior = await loadInvoicePaymentRequest(env, args.invoice, args.requestId);
+    if (prior) {
+      if (!paymentRequestMatches(prior, args.fields, args.amount, args.claimedBy)) throw new Error('payment_request_conflict');
+      return { id: prior.id, inserted: false };
+    }
+  }
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
   const confirmed = args.status === 'confirmed';
@@ -5760,7 +5793,7 @@ async function createCustomerPaymentClaim(
   who: { name: string | null; contact: string | null },
   ctx?: ExecutionContext,
 ): Promise<Response> {
-  const fields = readPaymentInput(body);
+  const fields = readTransfer(invoice, body, 'customer');
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
   if (body.request_id != null && (typeof body.request_id !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(body.request_id))) {
     return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
@@ -5783,6 +5816,10 @@ async function createCustomerPaymentClaim(
   if (money.outstanding_usd <= 0) {
     return restError(409, 'This order has nothing left to pay', 'nothing_outstanding');
   }
+  if (invoice.bali && (money.claims_pending || invoice.bali.state !== 'quoted' ||
+      invoice.bali.revision !== body.revision || !(await loadCheckoutPaymentHolds(env, [invoice.id])).get(invoice.id)?.payment_deadline)) {
+    return restError(409, BALI_STALE, 'bali_transfer_conflict');
+  }
   const amount = fields.amount ?? money.outstanding_usd;
   if (amount > money.outstanding_usd + CLAIM_TOLERANCE_USD) {
     return restError(400, 'That is more than the balance on this order', 'amount_above_outstanding');
@@ -5795,6 +5832,7 @@ async function createCustomerPaymentClaim(
   try {
     claim = await insertInvoicePayment(env, { invoice, fields, amount, claimedBy: 'customer', status: 'claimed', requestId });
   } catch (error) {
+    if (String(error).includes('bali_transfer_conflict')) return restError(409, BALI_STALE, 'bali_transfer_conflict');
     if (error instanceof Error && error.message === 'payment_request_conflict') return conflict();
     throw error;
   }
@@ -5805,7 +5843,7 @@ async function createCustomerPaymentClaim(
     invoiceNumber: invoice.invoice_number,
     customerName: who.name || invoice.customer_name || 'A customer',
     contact: who.contact,
-    amountUsd: amount,
+    amountUsd: amount, bali: invoice.bali,
     outstandingUsd: money.outstanding_usd,
     method: fields.methodLabel,
     reference: fields.reference,
@@ -5834,7 +5872,8 @@ const handleCreateOrderPaymentClaim: Handler = async (request, env, params, exec
   ).bind(tokenHash).first() as Record<string, any> | null;
   // Nothing to pay until the request has been priced into an invoice.
   if (!inquiry?.converted_invoice_id) return json({ error: 'Not found' }, 404);
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const body = request.body ? await jsonObjectBody(request) : {};
+  if (body instanceof Response) return body;
   const selectedInvoiceId = typeof body.invoice_id === 'string' ? body.invoice_id : inquiry.converted_invoice_id;
   const associated = await env.DB.prepare(`SELECT id FROM invoices
     WHERE id=? AND account_id=? AND deleted_at IS NULL AND (id=? OR source_inquiry_id=?)`
@@ -5875,6 +5914,7 @@ async function handlePayPalPayment(request: Request, env: Env, params: Record<st
       load: async () => {
         const invoice = await loadLedgerInvoice(env, invoiceId, inquiry.account_id);
         if (!invoice) return json({ error: 'Order not found.' }, 404);
+        if (invoice.bali) return restError(409, 'This order is payable by rupiah transfer.', 'idr_transfer_required');
         const returningOrder = input?.order_id ?? new URL(request.url).searchParams.get('order_id');
         const storedReceipt = typeof returningOrder === 'string' ? await env.DB.prepare(`SELECT capture_id FROM ${table}
           WHERE paypal_order_id=? AND invoice_id=? AND account_id=?`)
@@ -5960,7 +6000,8 @@ const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params, ex
   if (!owned) return json({ error: 'Order not found' }, 404);
   const invoice = await loadLedgerInvoice(env, params.id, String(owned.account_id));
   if (!invoice) return json({ error: 'Order not found' }, 404);
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const body = request.body ? await jsonObjectBody(request) : {};
+  if (body instanceof Response) return body;
   return createCustomerPaymentClaim(env, invoice, body, {
     name: ctx.name || invoice.customer_name,
     contact: ctx.email || null,
@@ -6003,8 +6044,9 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
   }
-  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
-  const fields = readPaymentInput(body);
+  const body = await jsonObjectBody(request);
+  if (body instanceof Response) return body;
+  const fields = readTransfer(invoice, body, 'operator');
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
   if (fields.amount == null) return restError(400, 'Amount is required', 'invalid_payment_amount');
 
@@ -6015,6 +6057,16 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
   if (requestId && !/^[A-Za-z0-9_-]{8,128}$/.test(requestId)) {
     return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
   }
+  if (invoice.bali) {
+    const prior = requestId ? await loadInvoicePaymentRequest(env, invoice, requestId) : null;
+    if (prior && !paymentRequestMatches(prior, fields, fields.amount, 'operator')) {
+      return restError(409, 'Review the previously recorded payment.', 'payment_request_conflict');
+    }
+    if (!prior && (invoice.bali.state !== 'quoted' ||
+        !(await loadCheckoutPaymentHolds(env, [invoice.id])).get(invoice.id)?.payment_deadline)) {
+      return restError(409, BALI_STALE, 'bali_transfer_conflict');
+    }
+  }
   let payment: { id: string; inserted: boolean };
   try {
     payment = await insertInvoicePayment(env, {
@@ -6023,6 +6075,7 @@ const handleRecordInvoicePayment: Handler = async (request, env, params, executi
       requestId,
     });
   } catch (error) {
+    if (String(error).includes('bali_transfer_conflict')) return restError(409, 'Check the existing transfer in Sales.', 'bali_transfer_conflict');
     if (/payment_request_conflict/i.test(String(error))) {
       return restError(409, 'This payment request ID was already used with different details', 'payment_request_conflict');
     }
@@ -6077,6 +6130,7 @@ async function settleInvoiceAsPaid(
 ): Promise<Response> {
   const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.bali) return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
   if (invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'A void order cannot take a payment', 'invoice_void');
@@ -6205,6 +6259,9 @@ async function transitionInvoicePayment(
   const invoice = await loadLedgerInvoice(env, row.invoice_id as string, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
 
+  if (invoice.bali && row.status !== next && row.status !== 'claimed') {
+    return restError(409, 'This transfer has already been reviewed.', 'transfer_reviewed');
+  }
   if (next === 'confirmed' && invoice.quote_before_payment) return restError(409, US_QUOTE_NOT_READY, 'invoice_not_ready');
   await reconcileLedgerWithColumn(env, invoice);
 
@@ -6213,19 +6270,20 @@ async function transitionInvoicePayment(
     ? env.DB.prepare(
         `UPDATE invoice_payments
             SET status = 'confirmed', confirmed_by_user_id = ?, confirmed_at = ?
-          WHERE id = ? AND account_id = ? AND status IN ('claimed', 'rejected')`
+          WHERE id = ? AND account_id = ? AND ${invoice.bali ? "status='claimed'" : "status IN ('claimed', 'rejected')"}`
       ).bind(ctx.userId, now, paymentId, ctx.accountId)
     // A rejection records who decided, but clears confirmed_at: that column
     // means "when this became money", and a rejected report never did.
     : env.DB.prepare(
         `UPDATE invoice_payments
             SET status = 'rejected', confirmed_by_user_id = ?, confirmed_at = NULL
-          WHERE id = ? AND account_id = ? AND status IN ('claimed', 'confirmed')`
+          WHERE id = ? AND account_id = ? AND ${invoice.bali ? "status='claimed'" : "status IN ('claimed', 'confirmed')"}`
       ).bind(ctx.userId, paymentId, ctx.accountId);
   let changed: boolean;
   try {
     changed = Number((await update.run()).meta?.changes || 0) > 0;
   } catch (error) {
+    if (String(error).includes('bali_transfer_conflict')) return restError(409, BALI_STALE, 'bali_transfer_conflict');
     if (/confirmed_payment_on_void_invoice/i.test(String(error))) {
       return restError(409, 'A cancelled order cannot take payment', 'invoice_void');
     }
@@ -6284,6 +6342,7 @@ const handleRejectInvoicePayment: Handler = (request, env, params, executionCtx)
 export type AttentionKind = 'request' | 'unpriced' | 'claim' | 'unsent' | 'refund';
 
 export interface AttentionItem {
+  bali?: BaliOrder;
   kind: AttentionKind;
   id: string;
   /** Plain and human, and it names the person or the order. */
@@ -6607,7 +6666,18 @@ const handleGetAttention: Handler = async (request, env) => {
   // Across the kinds, not within them. Whoever has waited longest is first,
   // whatever kind of waiting it is.
   items.sort((left, right) => left.waiting_since.localeCompare(right.waiting_since));
-  await attachInvoiceTeas(env, accountId, items);
+  const [local] = await Promise.all([
+    loadBaliOrders(env.DB, items.flatMap(item => item.invoice_id ? [item.invoice_id] : []), accountId),
+    attachInvoiceTeas(env, accountId, items),
+  ]);
+  for (const item of items) {
+    const bali = item.invoice_id && local.get(item.invoice_id);
+    if (!bali) continue;
+    item.bali = bali;
+    if (item.kind === 'claim' && bali.total_idr != null) {
+      item.label = `${item.label.split(' reports paying ')[0]} reports paying ${formatRupiah(bali.total_idr)} on ${item.reference || 'this order'}`;
+    }
+  }
   // The tea half is Curate's Waiting, read by the same rule, one line a group.
   // Only for someone who manages Curate; a failed read says so and leaves the
   // orders standing.
@@ -6681,7 +6751,7 @@ const handleGetInvoices: Handler = async (request, env) => {
   const refundRows=await env.DB.prepare('SELECT invoice_id,SUM(amount_usd) AS refunded_usd FROM invoice_refunds WHERE account_id=? GROUP BY invoice_id').bind(accountId).all();
   const refundMap=new Map((refundRows.results as any[]).map(row=>[row.invoice_id,Number(row.refunded_usd)]));
   const latePayPal=await latePayPalByInvoice(env,rows.filter(row=>row.status==='Void').map(row=>row.id as string));
-  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)+(latePayPal.get(row.id)||0)-refunded_usd)):0};}));
+  return json(rows.map(row => {const payment=payments.get(row.id as string)??null;const refunded_usd=refundMap.get(row.id)||0;return {...row,bali:payment?.bali,quote_before_payment:Boolean(row.quote_before_payment),payment,refunded_usd,refund_due_usd:row.status==='Void'?Math.max(0,roundUsd(Number(payment?.paid_usd||0)+(latePayPal.get(row.id)||0)-refunded_usd)):0};}));
 };
 
 // Canonical invoice-number formatter. ONE source of truth shared across
@@ -6985,6 +7055,13 @@ async function namesForLines(
   );
 }
 
+async function sendBaliUpdate(env: Env, account: string, id: string, revision: number) {
+  const update = await baliOrderUpdate(env.DB, env, account, id, revision);
+  if (!update) return;
+  await sendEmail(env, update.to, update.subject,
+    `<p>${emailEscape(update.detail)}</p><p><a href="${emailEscape(update.link)}">View your order</a></p>`);
+}
+
 const handleUpdateInvoice: Handler = async (request, env, params, execution) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -6996,6 +7073,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   } catch (error) {
     return invalidInvoiceResponse(error);
   }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return invalidInvoiceResponse(null);
   const expectedQuoteRevision = body.expected_shipping_quote_revision;
   if (expectedQuoteRevision !== undefined &&
       (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
@@ -7004,16 +7082,47 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   delete body.account_id;
   delete body.shipping_quote_status;
   const invoice = await env.DB.prepare(`SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,
-    fulfillment_method,shipping_quote_status,order_payment_deadline, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
-    FROM invoices i WHERE i.id=? AND i.account_id=?`)
+    fulfillment_method,shipping_quote_status,payment_status,${BALI_COLUMNS}, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment
+    FROM invoices i WHERE i.id=? AND i.account_id=? AND i.deleted_at IS NULL`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  const local = baliOrder(invoice);
+  const baliAction = body.bali_action;
+  if (baliAction !== undefined) {
+    if (!local || !['quote','unavailable','pickup','retry'].includes(baliAction) || expectedQuoteRevision === undefined) {
+      return restError(400, 'Choose a delivery action for this Bali order.', 'invalid_bali_action');
+    }
+    if (baliAction !== 'quote') {
+      const changed = await changeBaliRequest(env.DB, {
+        accountId, invoiceId: params.id, action: baliAction, revision: expectedQuoteRevision, customer: false,
+      });
+      if (changed && baliAction === 'unavailable') {
+        await finishAfterResponse(execution, sendBaliUpdate(env, accountId, params.id, expectedQuoteRevision + 1));
+      }
+      return changed ? json({ success: true }) : restError(409, BALI_STALE, 'shipping_quote_changed');
+    }
+    const quote = verifyBaliFare(local, body.bali_fare_idr, body.expected_total_idr);
+    if ('error' in quote) return restError(400, quote.error!, 'invalid_bali_quote');
+    // After a timeout, acknowledge this exact acceptance without extending the hold.
+    if (local.state === 'quoted' && expectedQuoteRevision + 1 === local.revision && local.fare_idr === quote.fare) {
+      return json({ success: true, idempotent: true });
+    }
+    if (local.state !== 'requested' || local.revision !== expectedQuoteRevision) {
+      return restError(409, BALI_STALE, 'shipping_quote_changed');
+    }
+    // Only a calculated accounting equivalent enters the legacy USD columns.
+    // Don't let a combined payload reopen the order or edit the price.
+    body = { status: 'Pending', shipping_cost_usd: quote.shippingUsd, bali_fare_idr: quote.fare };
+  } else if (local && Object.keys(body).some(key => !['notes','tracking_number'].includes(key))) {
+    return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
+  }
   const acceptingQuote = Boolean(invoice.quote_before_payment) && body.status === 'Pending';
   if (invoice.quote_before_payment && 'status' in body && !acceptingQuote && body.status !== 'Draft') {
     return restError(409, 'Use the accept or cancel action for this request.', 'order_action_required');
   }
   const INVOICE_ALLOWED_COLS = new Set(['customer_name','customer_id','status','notes','display_currency','shipping_cost_usd','shipping_destination','tracking_number','payment_status','payment_date','payment_method','source_event_id']);
   const cols = Object.keys(body).filter(k => INVOICE_ALLOWED_COLS.has(k));
+  if (local && acceptingQuote) cols.push('bali_fare_idr');
   if (cols.length === 0) return json({ success: true });
   if ('status' in body && !['Draft', 'Pending', 'Filled', 'Void'].includes(String(body.status))) {
     return restError(400, 'status must be Draft, Pending, Filled or Void', 'invalid_invoice_status');
@@ -7046,7 +7155,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
     }
     if (Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd')) {
       const amount = body.shipping_cost_usd;
-      if (invoice.quote_before_payment && !readPersonalTeaMoney(amount, 'USD')) {
+      if (!local && invoice.quote_before_payment && !readPersonalTeaMoney(amount, 'USD')) {
         return restError(400, 'Enter shipping in dollars and cents. Use 0 for free delivery.', 'invalid_shipping_quote');
       }
       body.shipping_cost_usd = validateShippingCostUsd(amount);
@@ -7085,6 +7194,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   }
   const repeatAcceptance = !acceptingQuote && body.status === 'Pending' && body.expected_order_total_usd !== undefined;
   // Check the revision again under the lease even for a status-only acceptance.
+  if (local && acceptingQuote && (lease.invoice.bali_method !== local.method ||
+      lease.invoice.bali_subtotal_idr !== local.subtotal_idr || lease.invoice.bali_unavailable ||
+      lease.invoice.bali_rate !== local.rate || lease.invoice.deleted_at)) {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, BALI_STALE, 'shipping_quote_changed');
+  }
   const acceptingSavedQuote = acceptingQuote && lease.invoice.shipping_quote_status === 'confirmed';
   if ((acceptingSavedQuote || repeatAcceptance || ((quoteChanged || acceptingQuote) && expectedQuoteRevision !== undefined)) &&
       currentQuoteRevision !== expectedQuoteRevision) {
@@ -7144,6 +7259,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
         'SELECT id,product_id,custom_name,quantity,price_at_sale,quantity_unit FROM invoice_line_items WHERE invoice_id=? AND account_id=?'
       ).bind(params.id, accountId).all();
 
+      if (local && (baliShelfTotal(current.results as any[], local.rate) !== local.subtotal_idr ||
+          current.results.some(line => !line.product_id || !(Number(line.price_at_sale) > 0) ||
+            (local.method === 'gosend' && line.quantity_unit !== 'g')))) {
+        await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+        return restError(409, BALI_STALE, 'invoice_edit_conflict');
+      }
       // An edit to the tea can change the reviewed total without changing the
       // shipping revision. Compare the server's own lines under the same lease.
       if (acceptingSavedQuote) {
@@ -7188,6 +7309,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
         ? await invoiceSellerAuthorizationContext(env, accountId, invoice)
         : { actorUserId: ctx.userId, actorRole: ctx.role };
       const authorized = await authorizeInvoiceLines(env, { accountId, ...seller, lines: current.results as any[] });
+      const stockRecipient = resolvePaymentRecipientUserId(authorized);
+      const recipient = local ? await baliPaymentRecipient(env.DB, accountId, stockRecipient) : stockRecipient;
+      if (local && (!recipient || (lease.invoice.payment_recipient_user_id && lease.invoice.payment_recipient_user_id !== recipient))) {
+        await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+        return restError(409, 'Check the payment recipient before accepting this order.', 'bali_recipient_changed');
+      }
       for (const line of authorized) statements.push(env.DB.prepare(
         'UPDATE invoice_line_items SET stock_owner_user_id=?,sales_grant_id=?,owner_share_type=?,owner_share_value=?,quantity_unit=? WHERE id=? AND account_id=?'
       ).bind(line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value,line.quantity_unit??'g', line.id, accountId));
@@ -7198,7 +7325,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
       }));
       statements.push(env.DB.prepare(
         'UPDATE invoices SET sold_by_user_id=?,payment_recipient_user_id=? WHERE id=? AND account_id=? AND fulfillment_claim_token=?'
-      ).bind(seller.actorUserId, resolvePaymentRecipientUserId(authorized), params.id, accountId, editClaim));
+      ).bind(seller.actorUserId, recipient, params.id, accountId, editClaim));
     } else if (invoice.status === 'Pending' && ['Draft', 'Void'].includes(String(body.status))) {
       statements.push(env.DB.prepare('DELETE FROM stock_holds WHERE invoice_id=? AND account_id=? AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)')
         .bind(params.id, accountId, params.id, accountId, editClaim));
@@ -7207,7 +7334,7 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
     statements.push(env.DB.prepare(`UPDATE invoices SET ${sets}${quoteChanged ? ',shipping_quote_revision=shipping_quote_revision+1' : ''},fulfillment_claim_token=NULL,fulfillment_claimed_at=NULL
       WHERE id=? AND account_id=? AND fulfillment_claim_token=? AND status=? AND inventory_deducted=?`)
       .bind(...cols.map(c => body[c] ?? null), params.id, accountId, editClaim, invoice.status, invoice.inventory_deducted));
-    if (quoteChanged) statements.push(buildShippingQuoteNotificationInsert(env.DB, { accountId, invoiceId: params.id, expectedRevision: quoteRevision }));
+    if (quoteChanged && !local) statements.push(buildShippingQuoteNotificationInsert(env.DB, { accountId, invoiceId: params.id, expectedRevision: quoteRevision }));
     const results = await env.DB.batch(statements);
     if (!Number(results[updateIndex]?.meta?.changes || 0)) {
       await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
@@ -7230,12 +7357,14 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   // counts as their word only when it is the one marking the order Filled.
   await settleHostCredit(env, params.id, body.status === 'Filled'
     ? { staffFill: await hostCreditStaffFill(env.DB, accountId, ctx.userId) } : {});
-  if (quoteChanged || body.status === 'Pending') {
+  if (local && acceptingQuote) {
+    await finishAfterResponse(execution, sendBaliUpdate(env, accountId, params.id, quoteRevision));
+  } else if (!local && (quoteChanged || body.status === 'Pending')) {
     const delivery = processPendingShippingQuoteNotifications(env.DB, env, { accountId, invoiceId: params.id, limit: 1 })
       .catch(() => console.error('Shipping payment notification processing failed'));
     if (execution?.waitUntil) execution.waitUntil(delivery); else await delivery;
   }
-  const shipping_notification = invoice.source_inquiry_id
+  const shipping_notification = !local && invoice.source_inquiry_id
     ? await getShippingQuoteNotificationStatus(env.DB, accountId, params.id) : undefined;
   return json({ success: true, payment, ...(shipping_notification ? { shipping_notification } : {}) });
 };
@@ -7779,6 +7908,8 @@ const handleCancelInvoice: Handler = async (request, env) => {
   const claimed = await env.DB.prepare(
     `UPDATE invoices SET fulfillment_claim_token=?,fulfillment_claimed_at=datetime('now')
      WHERE id=? AND account_id=? AND status IN ('Draft','Pending')
+       AND (bali_method IS NULL OR NOT EXISTS (SELECT 1 FROM invoice_payments p
+         WHERE p.invoice_id=invoices.id AND p.account_id=invoices.account_id AND p.status='claimed'))
        AND (fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL
          OR fulfillment_claimed_at<datetime('now','-5 minutes')) RETURNING inventory_deducted`
   ).bind(claim, invoiceId, ctx.accountId).first<{ inventory_deducted: number }>();
@@ -7824,8 +7955,17 @@ const handleCancelInvoice: Handler = async (request, env) => {
 
 const handleRecordInvoiceRefund:Handler=async(request,env,params)=>{
  const ctx=await requireBundle(request,env,'sell');if('error' in ctx)return ctx.error;
- const body=await request.json().catch(()=>({})) as any;
- const amount=Number(body.amount_usd);const key=String(body.request_id??'').trim();
+ const body = await jsonObjectBody(request);
+ if (body instanceof Response) return body;
+ const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
+ if (!invoice) return json({error:'Order not found or being changed'},409);
+ const local = invoice.bali;
+ if (local ? ('amount_usd' in body || !Number.isSafeInteger(body.amount_idr) || body.amount_idr !== local.paid_idr || local.paid_idr <= 0) : 'amount_idr' in body) {
+   return restError(400, 'Record the full amount returned in the original currency.', 'invalid_refund_amount');
+ }
+ // One accepted transfer, one full refund. Use the original ledger amount even after exchange rates move.
+ const amount = local ? invoice.total_usd : Number(body.amount_usd);
+ const key=String(body.request_id??'').trim();
  if(!Number.isFinite(amount)||amount<=0||Math.abs(Math.round(amount*100)/100-amount)>0.00000001||!key||key.length>128)return json({error:'A positive refund amount and request_id are required'},400);
  const prior=await env.DB.prepare('SELECT * FROM invoice_refunds WHERE invoice_id=? AND account_id=? AND request_id=?').bind(params.id,ctx.accountId,key).first() as any;
  if(prior){if(Number(prior.amount_usd)!==amount||String(prior.reference??'')!==String(body.reference??'')||String(prior.note??'')!==String(body.note??''))return json({error:'Refund request already used with different details'},409);return json({id:prior.id,idempotent:true,...await invoiceRefundTotals(env,ctx.accountId,params.id)});}
@@ -7836,7 +7976,7 @@ const handleRecordInvoiceRefund:Handler=async(request,env,params)=>{
   const id=crypto.randomUUID();await env.DB.batch([
    env.DB.prepare('INSERT INTO invoice_refunds(id,account_id,invoice_id,amount_usd,request_id,reference,note,recorded_by_user_id) VALUES(?,?,?,?,?,?,?,?)').bind(id,ctx.accountId,params.id,amount,key,body.reference??null,body.note??null,ctx.userId),
    env.DB.prepare('UPDATE invoices SET refund_required=? WHERE id=? AND account_id=? AND fulfillment_claim_token=?').bind(totals.refund_due_usd-amount>0.01?1:0,params.id,ctx.accountId,lease.claimToken),
-   buildActivityLog(env,'INVOICE_REFUNDED',`Refund of ${amount.toFixed(2)} USD recorded`,ctx.email,'invoice',params.id,ctx.accountId),
+   buildActivityLog(env,'INVOICE_REFUNDED',`Refund of ${local ? formatRupiah(local.paid_idr) : amount.toFixed(2) + ' USD'} recorded`,ctx.email,'invoice',params.id,ctx.accountId),
   ]);return json({id,...await invoiceRefundTotals(env,ctx.accountId,params.id)},201);
  }finally{await releaseInvoiceLinkLease(env,ctx.accountId,params.id,lease.claimToken);}
 };
@@ -7879,7 +8019,8 @@ const handleShipInvoice: Handler = async (request, env) => {
   } else if (!invoice.inventory_deducted) {
     return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
   }
-  const tracking = body.tracking_number == null ? null : body.tracking_number.trim();
+  if (body.tracking_number != null && typeof body.tracking_number !== 'string') return restError(400, 'Enter the tracking reference as text.', 'invalid_tracking_number');
+  const tracking = body.tracking_number?.trim() || null;
   if (tracking && tracking.length > 500) return restError(400, 'Tracking number is too long', 'invalid_tracking_number');
   const shippedAt = new Date().toISOString();
   const shipment=env.DB.prepare(
@@ -8032,6 +8173,7 @@ const handleSplitInvoice: Handler = async (request, env) => {
   const invoice = await env.DB.prepare('SELECT * FROM invoices WHERE id = ? AND account_id = ?')
     .bind(invoice_id, accountId).first() as Record<string, any> | null;
   if (!invoice || invoice.deleted_at) return json({ error: 'Invoice not found' }, 404);
+  if (invoice.bali_method) return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
   if (invoice.status !== 'Pending') return json({ error: 'Only Pending invoices can be split' }, 400);
 
   if (!Array.isArray(line_item_ids) || line_item_ids.length === 0 || new Set(line_item_ids).size !== line_item_ids.length) {
@@ -8292,6 +8434,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
     FROM invoices i WHERE i.id = ? AND i.account_id = ?`)
     .bind(params.id, accountId).first() as Record<string, any> | null;
   if (!invoice) return json({ error: 'Invoice not found' }, 404);
+  if (invoice.bali_method) return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
   if (invoice.quote_before_payment && updateKeys.includes('shipping_cost_usd')) {
     return restError(409, 'Save the quote in Shipping before accepting this order.', 'shipping_quote_required');
   }
@@ -8517,9 +8660,10 @@ const handleUpdateInvoiceDetails: Handler = async (request, env, params) => {
     return invalidInvoiceResponse(error);
   }
   const invoice = await env.DB.prepare(
-    'SELECT invoice_number, customer_name, customer_id, notes, created_at, status FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL'
+    'SELECT invoice_number, customer_name, customer_id, notes, created_at, status, bali_method FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL'
   ).bind(params.id, accountId).first<Record<string, any>>();
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (invoice.bali_method && Object.keys(body).some(key => key !== 'notes')) return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
   const plan = planInvoiceDetailsEdit(invoice, body);
   if (!plan.ok) return restError(400, plan.message, plan.error);
   if (plan.sets.length === 0) return json({ success: true, changed: [] });
@@ -8574,6 +8718,10 @@ const handleLinkLineItem: Handler = async (request, env) => {
     return json({ error: 'Invoice lifecycle change is already in progress' }, 409);
   }
   const { claimToken: linkClaim, invoice } = claimed;
+  if (invoice.bali_method) {
+    await releaseInvoiceLinkLease(env, accountId, invoice_id, linkClaim);
+    return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
+  }
 
   let lineItem: Record<string, any> | null;
   let product: Record<string, any> | null;
@@ -9659,7 +9807,7 @@ function contributorHostStatements(env: Env, accountId: string, contributorId: s
   return statements;
 }
 
-async function contributorJson(request: Request): Promise<Record<string, unknown> | Response> {
+async function jsonObjectBody(request: Request): Promise<Record<string, unknown> | Response> {
   try {
     const body = await request.json();
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'A JSON object is required' }, 400);
@@ -9696,7 +9844,7 @@ function contributorDatabaseError(error: unknown): Response {
 const handleCreateAdminContributor: Handler = async (request, env) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const body = bodyResult;
   const id = typeof body.id === 'string' ? body.id.trim() : typeof body.slug === 'string' ? body.slug.trim() : '';
@@ -9784,7 +9932,7 @@ const handleUpdateAdminContributor: Handler = async (request, env, params) => {
   if (!existing) {
     return json({ error: 'Contributor not found' }, 404);
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const body = bodyResult;
   const parsed = parseContributorWrite(body);
@@ -10252,7 +10400,7 @@ const handlePutMyProfileCollection: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
   const { contributor, ctx } = owned;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   if (bodyResult.title !== null && bodyResult.title !== undefined && typeof bodyResult.title !== 'string') {
     return json({ error: 'title must be a string or null' }, 400);
@@ -10306,7 +10454,7 @@ const handlePutMyProfileCollection: Handler = async (request, env) => {
 const handlePutMyPublicProfile: Handler = async (request, env) => {
   const ctx = await requireAuthenticatedUser(request, env);
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const safeBody = Object.fromEntries(Object.entries(bodyResult).filter(([field]) => SELF_CONTRIBUTOR_WRITE_FIELDS.has(field)));
   const parsed = parseContributorWrite(safeBody);
@@ -10378,7 +10526,7 @@ const handlePutMyProfileGalleryImages: Handler = async (request, env) => {
   if ('error' in ctx) return ctx.error;
   const contributor = await contributorForUser(env, ctx.userId);
   if (!contributor) return json({ error: 'Profile not found', code: 'profile_not_found' }, 404);
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parseGalleryImages((bodyResult as Record<string, unknown>).gallery_images);
   if (parsed.error) return json({ error: parsed.error }, 400);
@@ -10432,7 +10580,7 @@ const handleGetContributorAccounts: Handler = async (request, env, params) => {
 const handlePutContributorAccounts: Handler = async (request, env, params) => {
   const authorized = await requireContributorSteward(request, env, params.id);
   if ('error' in authorized) return authorized.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const rows = Array.isArray(bodyResult.accounts) ? bodyResult.accounts : null;
   if (!rows) return json({ error: 'accounts must be an array' }, 400);
@@ -10511,7 +10659,7 @@ const handlePutContributorGalleryImages: Handler = async (request, env, params) 
   if ('error' in ctx) return ctx.error;
   const existing = await env.DB.prepare('SELECT id FROM contributors WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
   if (!existing) return json({ error: 'Contributor not found' }, 404);
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parseGalleryImages((bodyResult as Record<string, unknown>).gallery_images);
   if (parsed.error) return json({ error: parsed.error }, 400);
@@ -10522,7 +10670,7 @@ const handlePutContributorGalleryImages: Handler = async (request, env, params) 
 const handleRequestContributorChanges: Handler = async (request, env, params) => {
   const authorized = await requireContributorEditorialSteward(request, env, params.id);
   if ('error' in authorized) return authorized.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const note = typeof bodyResult.note === 'string' ? bodyResult.note.trim() : '';
   if (!note || note.length > 1000) {
@@ -10670,7 +10818,7 @@ async function validateFavoriteSelection(env: Env, input: {
 const handleCreateMyProfileFavorite: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const teaProfileId = typeof bodyResult.tea_profile_id === 'string' ? bodyResult.tea_profile_id.trim() : '';
   if (!teaProfileId) return json({ error: 'tea_profile_id is required' }, 400);
@@ -10706,7 +10854,7 @@ const handleCreateMyProfileFavorite: Handler = async (request, env) => {
 const handleUpdateMyProfileFavorite: Handler = async (request, env, params) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const fields: string[] = [];
   const values: unknown[] = [];
@@ -10743,7 +10891,7 @@ const handleDeleteMyProfileFavorite: Handler = async (request, env, params) => {
 const handleOrderMyProfileFavorites: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const ids = Array.isArray(bodyResult.tea_profile_ids) ? bodyResult.tea_profile_ids : null;
   if (!ids || ids.some(id => typeof id !== 'string') || new Set(ids).size !== ids.length) {
@@ -10876,7 +11024,7 @@ const handleCreateMyPaymentMethod: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
   if (!familyPageAllowsPay(familyPageTierOf(owned.contributor.page_tier))) return restError(403, 'Pay is for hosts.', 'pay_not_for_this_page');
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parsePaymentMethodWrite(bodyResult);
   if ('error' in parsed) return parsed.error;
@@ -10913,7 +11061,7 @@ const handleCreateMyPaymentMethod: Handler = async (request, env) => {
 const handleUpdateMyPaymentMethod: Handler = async (request, env, params) => {
   const owned = await requireOwnContributor(request, env);
   if ('error' in owned) return owned.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const parsed = parsePaymentMethodWrite(bodyResult, true);
   if ('error' in parsed) return parsed.error;
@@ -11059,7 +11207,7 @@ const handleGetAdminWisdomRelations: Handler = async (request, env) => {
 const handleCreateAdminWisdomRelation: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'publish');
   if ('error' in ctx) return ctx.error;
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const input = {
     node_type: typeof bodyResult.node_type === 'string' ? bodyResult.node_type.trim() : '',
@@ -11102,7 +11250,7 @@ const handleUpdateAdminWisdomRelation: Handler = async (request, env, params) =>
     const authError = await requirePlatformAdmin(request, env);
     if (authError) return authError;
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const nextStatus = typeof bodyResult.review_status === 'string' ? bodyResult.review_status : existing.review_status;
   if (existing.account_id !== null && nextStatus !== existing.review_status && nextStatus !== 'proposed') {
@@ -11150,7 +11298,7 @@ const handlePutAdminWisdomNode: Handler = async (request, env, params) => {
   if (!wisdomNodeExists(params.nodeType, params.nodeId)) {
     return restError(404, 'Wisdom node not found', 'wisdom_node_not_found');
   }
-  const bodyResult = await contributorJson(request);
+  const bodyResult = await jsonObjectBody(request);
   if (bodyResult instanceof Response) return bodyResult;
   const editorialStatus = typeof bodyResult.editorial_status === 'string' ? bodyResult.editorial_status : 'draft';
   const publicState = typeof bodyResult.public_state === 'string' ? bodyResult.public_state : 'inherit';
@@ -16793,7 +16941,7 @@ async function savedInvoiceContents(env: Env, accountId: string, invoiceId: stri
   const [invoice_items, fulfillment] = await Promise.all([
     currentInvoiceItems(env, accountId, invoiceId),
     // A retry must agree with the payment page, including partial stock holds.
-    env.DB.prepare(`SELECT i.status, fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
+    env.DB.prepare(`SELECT i.status, i.payment_status, ${BALI_COLUMNS}, fulfillment_method, shipping_quote_status, checkout_shipping_grams, shipping_cost_usd,
         ${US_PRIVATE_QUOTE_SQL} AS quote_before_payment,
         CASE WHEN i.status='Pending' AND i.inventory_deducted=0 AND i.deleted_at IS NULL
           THEN ${CHECKOUT_HOLD_DEADLINE_SQL} END AS deadline
@@ -16808,6 +16956,7 @@ async function savedInvoiceContents(env: Env, accountId: string, invoiceId: stri
   const manualQuote = fulfillment?.fulfillment_method === 'us_shipping' && fulfillment.shipping_quote_status === 'confirmed';
   return {
     invoice_items,
+    bali: fulfillment ? baliOrder({ ...fulfillment, active_deadline: fulfillment.deadline }) : undefined,
     ...(fulfillment?.status !== 'Void' && (waiting || fulfillment?.shipping_quote_status === 'requested') ? { shipping_quote_requested: true } : {}),
     ...(!waiting && fulfillment?.shipping_quote_status === 'confirmed' && fulfillment.checkout_shipping_grams != null ? {
       shipping_quote: { packed_grams: fulfillment.checkout_shipping_grams, shipping_usd: fulfillment.shipping_cost_usd },
@@ -16823,6 +16972,27 @@ async function savedInvoiceContents(env: Env, accountId: string, invoiceId: stri
     } : checkout?.deadline && fulfillment?.fulfillment_method === 'bali_pickup' ? { pickup_payment_deadline: checkout.deadline } : {}),
   };
 }
+
+// The only buyer edits are to an unpaid request, with its private tracking token.
+const handleBaliChoice: Handler = async (request, env, params) => {
+  const limited = await enforceDurableLimit(env.INQUIRY_LIMITER, 'INQUIRY_LIMITER',
+    'bali-choice:' + (request.headers.get('CF-Connecting-IP') || 'unknown'));
+  if (limited) return limited;
+  if (!isValidTrackingToken(params.ref)) return json({ error: 'Order not found' }, 404);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  if (!body || (body.action !== 'pickup' && body.action !== 'retry') ||
+      typeof body.revision !== 'number' || !Number.isSafeInteger(body.revision) || body.revision < 0) {
+    return restError(400, 'Choose pickup or request another check.', 'invalid_bali_action');
+  }
+  const order = await env.DB.prepare(`SELECT q.account_id,i.id FROM inquiries q
+    JOIN invoices i ON i.account_id=q.account_id AND i.id=q.converted_invoice_id AND i.source_inquiry_id=q.id
+    WHERE q.tracking_token_hash=? AND q.source='website' AND i.deleted_at IS NULL AND i.bali_method IS NOT NULL`)
+    .bind(await sha256Hex(params.ref)).first<{ account_id: string; id: string }>();
+  if (!order) return json({ error: 'Order not found' }, 404);
+  const changed = await changeBaliRequest(env.DB, { accountId: order.account_id, invoiceId: order.id,
+    action: body.action, revision: body.revision, customer: true });
+  return changed ? json({ success: true }) : restError(409, BALI_STALE, 'shipping_quote_changed');
+};
 
 const handleClaimInquiry:Handler=async(request,env,params)=>{
  const user=await optionalAuthenticatedUser(request,env);if(!user)return json({error:'Sign in to keep this order'},401);
@@ -16995,7 +17165,9 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
   const preReadError = validateContentLength(request, INQUIRY_MAX_REQUEST_BYTES, 0);
   if (preReadError) return preReadError;
 
-  const body = await request.json() as Record<string, any>;
+  const input = await jsonObjectBody(request);
+  if (input instanceof Response) return input;
+  const body: Record<string, any> = input;
   const source = typeof body.source === 'string' && body.source.trim() ? body.source.trim().slice(0, 50) : 'cart';
   const nameValue = body.customer_name || body.name;
   const contactValue = body.customer_contact || body.email;
@@ -17091,7 +17263,14 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     const locationError = inquiryFieldTooLong('Location', location, INQUIRY_MAX_LOCATION);
     if (locationError) return json({ error: locationError }, 400);
     if (source === 'website' && !location) return json({ error: 'Approximate delivery location is required' }, 400);
-    const pickupRequested = source === 'website' && body.pickup === true;
+    const baliMethod = body.bali_method as BaliMethod | undefined;
+    const pickupRequested = source === 'website' && (baliMethod === 'pickup' || body.pickup === true);
+    if (baliMethod !== undefined && (
+      !['gosend', 'pickup'].includes(baliMethod) || source !== 'website' || personalSeller ||
+      normalized.value.storeSlug !== 'teajia-bali' || normalized.value.currency !== 'IDR' ||
+      (body.pickup !== undefined && body.pickup !== (baliMethod === 'pickup')) || body.delivery_country ||
+      body.us_shipping_postcode || body.delivery_city || body.delivery_state
+    )) return restError(400, 'Choose GoSend or pickup in Bali and pay in rupiah.', 'invalid_bali_delivery');
     if (pickupRequested && normalized.value.storeSlug !== 'teajia-bali') {
       return json({ error: 'In-person pickup is available in Bali only.' }, 400);
     }
@@ -17114,6 +17293,10 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       state: typeof body.delivery_state === 'string' ? body.delivery_state.trim().toUpperCase() : '',
       postcode: usShippingPostcode,
     };
+    if (baliMethod === 'gosend' && (deliveryAddress.length < 3 || /[\u0000-\u0008\u000b-\u001f]/.test(deliveryAddress))) {
+      return restError(400, 'Enter your Bali address or map pin.', 'bali_address_required');
+    }
+    if (baliMethod === 'pickup' && deliveryAddress) return restError(400, 'Pickup does not need a delivery address.', 'invalid_bali_delivery');
     // Canonical lines are also sent to PayPal. Older saved requests retain their
     // original address fingerprint so their private-link retries keep working.
     if (source === 'website' && normalized.value.storeSlug === 'teajia-bali' && !pickupRequested &&
@@ -17135,6 +17318,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       location,
       deliveryAddress,
       pickupRequested,
+      baliMethod,
       usShippingPostcode,
       deliveryCountry: usShippingRequested ? 'US' : undefined,
       notes,
@@ -17185,7 +17369,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         const gap = await personalSellerPayabilityGap(env, accountId, personalSeller);
         if (gap) return restError(409, 'This seller cannot accept payment right now.', STORE_PAYABILITY_REFUSALS[gap].code);
       }
-      if (normalized.value.storeSlug === 'teajia-bali' && !pickupRequested) {
+      if (normalized.value.storeSlug === 'teajia-bali' && !pickupRequested && !baliMethod) {
         if (body.delivery_country !== 'US') return json({ error: 'Shipping is currently available to the United States only.' }, 400);
         const addressErrors = validateUsShippingAddress(usAddress);
         if (Object.keys(addressErrors).length) return json({ error: Object.values(addressErrors)[0], fields: addressErrors }, 400);
@@ -17207,6 +17391,26 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         return json({ error: error instanceof Error ? error.message : 'Could not price this request' }, 400);
       }
       const serverSubtotalUsd = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
+      let bali: BaliOrder | undefined;
+      if (baliMethod) {
+        if (lines.some(line => !line.product_id || !(line.price_at_sale > 0) ||
+          (baliMethod === 'gosend' && line.quantity_unit !== 'g'))) {
+          return restError(400, baliMethod === 'gosend' ? 'GoSend is for tea. Choose pickup for teaware.' : 'Choose priced items from the shop.', 'invalid_bali_items');
+        }
+        const rates = await env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all<{ currency: string; rate_to_usd: number }>();
+        const rate = lookupRateToUsd(new Map(rates.results.map(row => [row.currency, row.rate_to_usd])), 'IDR');
+        const subtotal = rate ? baliShelfTotal(lines, rate) : NaN;
+        if (!rate || !Number.isSafeInteger(subtotal) || subtotal <= 0) {
+          return restError(503, 'The rupiah price is unavailable. Try again shortly.', 'idr_rate_unavailable');
+        }
+        // A replay already returned its saved quote above. For new orders, a
+        // changed catalogue or rate must be shown before the buyer submits.
+        if (body.expected_subtotal_idr !== undefined && body.expected_subtotal_idr !== subtotal) {
+          return restError(409, 'The price changed. Review the new total before sending your request.', 'bali_price_changed');
+        }
+        bali = { method: baliMethod, rate, subtotal_idr: subtotal, state: 'requested', fare_idr: null,
+          total_idr: null, paid_idr: 0, revision: 0, deadline: null };
+      }
       // The saved request, its order page and its emails show the shop's prices, not the basket's.
       const pricedItemsJson = JSON.stringify(serverPricedItems(normalized.value.items as Array<Record<string, unknown>>, lines));
       const buyerItemsJson = JSON.stringify(catalogueItemsOnly(normalized.value.items as Array<Record<string, unknown>>, lines));
@@ -17219,7 +17423,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const payableTea = livePayPal && (usShippingRequested || pickupRequested);
       let checkout: { ownerId: string; lines: Awaited<ReturnType<typeof authorizeInvoiceLines>> } | null = null;
       // Unpriced, unknown-stock and mixed-owner baskets go through review.
-      if (!quoteFirst && (pickup || shipping || payableTea) &&
+      if (!bali && !quoteFirst && (pickup || shipping || payableTea) &&
           lines.length > 0 && lines.every(line => line.product_id && line.price_at_sale > 0)) {
         const owner = await env.DB.prepare(`SELECT a.owner_user_id FROM accounts a
           JOIN account_members m ON m.account_id=a.id AND m.user_id=a.owner_user_id
@@ -17275,14 +17479,16 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
             `INSERT INTO invoices
              (id,account_id,invoice_number,customer_name,customer_whatsapp,display_currency,customer_id,customer_library_account_id,
               shipping_cost_usd,shipping_destination,delivery_address,checkout_shipping_grams,source_inquiry_id,status,inventory_deducted,notes,payment_status,
-              sold_by_user_id,payment_recipient_user_id,fulfillment_method,shipping_quote_status,order_payment_deadline)
-             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,'unpaid',?,?,?,?,?)`
+              sold_by_user_id,payment_recipient_user_id,fulfillment_method,shipping_quote_status,order_payment_deadline,
+              bali_method,bali_rate,bali_subtotal_idr)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,'unpaid',?,?,?,?,?,?,?,?)`
           ).bind(invoiceId, accountId, invoiceNumber, name, customerPhone, normalized.value.currency,buyerId,buyerLibrary,
-            shipping ? shipping.usd : 0, checkout && pickup ? PICKUP_DESTINATION : location || null,
-            deliveryAddress || null, shipping?.packedGrams ?? null, requestId, checkout ? 'Pending' : 'Draft', `From order request ${normalized.value.refNumber}. Reply to: ${contact}. ${notes ? `Customer note: ${notes}. ` : ''}${checkout ? livePayPal ? 'Awaiting PayPal payment. Shipping quoted separately where applicable.' : 'Awaiting bank transfer.' : 'Review prices and availability before sending.'}`,
+            shipping ? shipping.usd : 0, bali ? (pickupRequested ? 'Pickup in Ubud, Bali' : 'GoSend from Ubud, Bali') : checkout && pickup ? PICKUP_DESTINATION : location || null,
+            deliveryAddress || null, shipping?.packedGrams ?? null, requestId, checkout ? 'Pending' : 'Draft', `From order request ${normalized.value.refNumber}. Reply to: ${contact}. ${notes ? `Customer note: ${notes}. ` : ''}${bali ? '' : checkout ? livePayPal ? 'Awaiting PayPal payment. Shipping quoted separately where applicable.' : 'Awaiting bank transfer.' : 'Review prices and availability before sending.'}`.trim(),
             personalSeller || checkout?.ownerId || null, personalSeller || checkout?.ownerId || null,
             pickupRequested ? 'bali_pickup' : usShippingRequested ? 'us_shipping' : null,
-            pickupRequested ? null : 'requested', paymentDeadline),
+            pickupRequested && !bali ? null : 'requested', paymentDeadline,
+            bali?.method ?? null, bali?.rate ?? null, bali?.subtotal_idr ?? null),
           ...lines.map(line => env.DB.prepare(
             `INSERT INTO invoice_line_items
              (id,account_id,invoice_id,product_id,custom_name,quantity,price_at_sale,quantity_unit,stock_owner_user_id)
@@ -17303,7 +17509,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
           ...(whatsappRecipient && !checkout ? [buildCustomerOrderNotificationInsert(env.DB, {
             accountId, invoiceId, orderRef: normalized.value.refNumber, customerName: name,
             customerContact: contact, deliveryLocation: location || null,
-            orderSummary: `${lines.map(line => line.quantity_unit === 'unit' ? line.custom_name : `${line.custom_name}, ${line.quantity} g`).join('; ')} · tea subtotal USD ${serverSubtotalUsd.toFixed(2)} (shipping pending)`,
+            orderSummary: bali ? `${bali.method === 'gosend' ? 'GoSend from Ubud' : 'Pickup in Ubud'} · ${formatRupiah(bali.subtotal_idr)} · Nothing due now` : `${lines.map(line => line.quantity_unit === 'unit' ? line.custom_name : `${line.custom_name}, ${line.quantity} g`).join('; ')} · tea subtotal USD ${serverSubtotalUsd.toFixed(2)} (shipping pending)`,
             invoiceUrl: `${appOrigin(env)}/order/${encodeURIComponent(normalized.value.trackingToken)}`,
             recipientNumber: whatsappRecipient, consentAt: new Date().toISOString(),
           })] : []),
@@ -17346,7 +17552,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         else await notification;
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
-          accountId, source, quoteFirst, customerName: name, contact, phone: customerPhone,
+          accountId, source, quoteFirst, bali, customerName: name, contact, phone: customerPhone,
           location: location || null, itemsJson: pricedItemsJson, customerItemsJson: buyerItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
@@ -17498,7 +17704,8 @@ const handleGetInquiries: Handler = async (request, env) => {
     ? env.DB.prepare(query).bind(accountId, status, limit)
     : env.DB.prepare(query).bind(accountId, limit);
   const { results } = await stmt.all();
-  const parsed = (results || []).map((r: any) => ({ ...r, items: JSON.parse(r.items || '[]') }));
+  const local = await loadBaliOrders(env.DB, (results || []).map(r => r.converted_invoice_id as string).filter(Boolean), accountId);
+  const parsed = (results || []).map((r: any) => ({ ...r, bali: local.get(r.converted_invoice_id), items: JSON.parse(r.items || '[]') }));
   return json({ inquiries: parsed });
 };
 
@@ -17558,7 +17765,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   // is how this page came to say "inquiry received" about a parcel in the post.
   // The request is already in hand here, so no second query finds it.
   let journeyInvoice: JourneyInvoice | null = null;
-  let order: Record<string, unknown> | null = null;
+  let order: (Record<string, unknown> & { bali?: BaliOrder }) | null = null;
   let invoiceItems: Awaited<ReturnType<typeof currentInvoiceItems>> = [];let refundTotals:Record<string,unknown>={};
   if (selectedInvoiceId) {
     const invoice = await env.DB.prepare(
@@ -17601,6 +17808,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
         invoice_id: invoice.id, invoice_number: invoice.invoice_number,
         status: invoice.status, payment_status: invoice.payment_status,
         fulfillment_method: invoice.fulfillment_method,
+        bali: payment.bali,
         shipping_quote_status: invoice.quote_before_payment ? 'requested' : invoice.shipping_quote_status,
         ...(invoice.quote_before_payment ? { quote_before_payment: true } : {}),
         ...(payment.payment_deadline ? { order_payment_deadline: payment.payment_deadline } : {}),
@@ -17622,6 +17830,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   if (order?.quote_before_payment) {
     payment = null;
     journey = unacceptedUsJourney(order.status === 'Void', row.created_at);
+    if (order.bali) journey = { ...journey, detail: baliAwaitingMessage(order.bali) };
   } else if (row.source === 'website' && order?.status === 'Draft') {
     journey = {
       stage: 'received', label: 'Request received',
@@ -25191,17 +25400,18 @@ function orderRequestLines(itemsJson: string): OrderRequestLine[] {
   });
 }
 
-function orderRequestRows(lines: OrderRequestLine[], rate: number, currency: string): string {
+function orderRequestRows(lines: OrderRequestLine[], rate: number, currency: string, bali?: BaliOrder): string {
   return lines.map(line =>
     `<tr><td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#3a2e24">${emailEscape(line.name)}` +
     (line.quantity ? ` <span style="color:#9a8672">${emailEscape(line.quantity)}</span>` : '') + `</td>` +
-    `<td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#7a6a56;text-align:right">${emailEscape(formatMoney(line.amountUsd * rate, currency))}</td></tr>`
+    `<td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#7a6a56;text-align:right">${emailEscape(bali ? formatRupiah(baliPriceIdr(line.amountUsd, bali.rate)) : formatMoney(line.amountUsd * rate, currency))}</td></tr>`
   ).join('');
 }
 
 // To the store: everything needed to answer without opening the admin, and a
 // link straight to the requests tab when they want to act on it.
 function inquiryNotificationEmailHtml(input: {
+  bali?: BaliOrder;
   storeName: string;
   customerName: string;
   contactLines: Array<{ label: string; value: string }>;
@@ -25213,10 +25423,10 @@ function inquiryNotificationEmailHtml(input: {
   reference: string;
   adminUrl: string;
 }): string {
-  const rows = orderRequestRows(input.lines, input.rate, input.currency);
+  const rows = orderRequestRows(input.lines, input.rate, input.currency, input.bali);
   const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
-    `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>` +
-    (input.currency === 'USD' ? '' :
+    `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(input.bali ? formatRupiah(input.bali.subtotal_idr) : formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>` +
+    (input.bali || input.currency === 'USD' ? '' :
       `<tr><td style="padding:2px 0 0;font-size:12px;color:#9a8672">In USD</td>` +
       `<td style="padding:2px 0 0;font-size:12px;color:#9a8672;text-align:right">${emailEscape(formatMoney(input.totalUsd, 'USD'))}</td></tr>`);
   const contact = input.contactLines.map(line =>
@@ -25253,6 +25463,7 @@ function inquiryNotificationEmailHtml(input: {
 // To the customer: we have it, here is what you asked for, here is where to
 // watch it. No payment promises: there is no invoice yet at this point.
 function orderAcknowledgementEmailHtml(input: {
+  bali?: BaliOrder;
   storeName: string;
   customerName: string;
   lines: OrderRequestLine[];
@@ -25263,9 +25474,9 @@ function orderAcknowledgementEmailHtml(input: {
   trackingUrl: string | null;
   quoteFirst?: boolean;
 }): string {
-  const rows = orderRequestRows(input.lines, input.rate, input.currency);
-  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">${input.quoteFirst ? 'Estimated subtotal' : 'Total'}</td>` +
-    `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
+  const rows = orderRequestRows(input.lines, input.rate, input.currency, input.bali);
+  const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">${input.bali ? 'Subtotal' : input.quoteFirst ? 'Estimated subtotal' : 'Total'}</td>` +
+    `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(input.bali ? formatRupiah(input.bali.subtotal_idr) : formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
   // No table when there is no line the shop itself priced: nothing of the caller's is repeated.
   const table = input.lines.length
     ? `<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
@@ -25287,7 +25498,7 @@ function orderAcknowledgementEmailHtml(input: {
   <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order received</p>
   <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(emailGreetingName(input.customerName))},</p>
   <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
-    ${input.quoteFirst
+    ${input.bali ? 'Nothing is due yet. ' + baliAwaitingMessage(input.bali) : input.quoteFirst
       ? 'Nothing is due yet. We’ll check availability and shipping. Follow your order below for the full total and payment deadline. Once we accept your order, we’ll reserve it for 24 hours.'
       : 'Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.'}
   </p>
@@ -25306,6 +25517,7 @@ function orderAcknowledgementEmailHtml(input: {
 // Awaited before responding so both delivery attempts can finish. A failed
 // email never undoes a saved request; the result describes the customer receipt.
 async function sendOrderRequestEmails(env: Env, input: {
+  bali?: BaliOrder;
   accountId: string;
   source: string;
   quoteFirst?: boolean;
@@ -25366,9 +25578,9 @@ async function sendOrderRequestEmails(env: Env, input: {
     if (input.phone) contactLines.push({ label: 'WhatsApp or phone', value: input.phone });
     if (input.location) contactLines.push({ label: 'Location', value: input.location });
 
-    const subject = `${storeName}: order request from ${input.customerName.replace(/\s+/g, ' ')}, ${formatMoney(input.totalUsd * rate, displayCurrency)}`;
+    const subject = `${storeName}: order request from ${input.customerName.replace(/\s+/g, ' ')}, ${input.bali ? formatRupiah(input.bali.subtotal_idr) : formatMoney(input.totalUsd * rate, displayCurrency)}`;
     storeDelivery = sendEmail(env, ownerRecipient, subject, inquiryNotificationEmailHtml({
-      storeName,
+      storeName, bali: input.bali,
       customerName: input.customerName,
       contactLines,
       lines,
@@ -25384,7 +25596,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   if (contactIsEmail) {
     const customerLines = orderRequestLines(input.customerItemsJson);
     customerDelivery = sendEmail(env, input.contact, `${storeName}: we have your order ${input.reference}`, orderAcknowledgementEmailHtml({
-      storeName, quoteFirst: input.quoteFirst,
+      storeName, quoteFirst: input.quoteFirst, bali: input.bali,
       customerName: input.customerName,
       lines: customerLines,
       rate,
@@ -25408,6 +25620,7 @@ async function sendOrderRequestEmails(env: Env, input: {
 // and look at the bank, then one button that lands on the order to confirm it.
 // A report is not a payment, and no wording here pretends otherwise.
 function paymentClaimEmailHtml(input: {
+  bali?: BaliOrder;
   storeName: string;
   customerName: string;
   contact: string | null;
@@ -25440,8 +25653,8 @@ function paymentClaimEmailHtml(input: {
     Nothing has changed on the order. Check the transfer arrived, then confirm it.
   </p>
   <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:8px">
-    ${detail('They say they sent', formatMoney(input.amountUsd, 'USD'))}
-    ${detail('Balance on the order', formatMoney(input.outstandingUsd, 'USD'))}
+    ${detail('They say they sent', input.bali?.total_idr ? formatRupiah(input.bali.total_idr) : formatMoney(input.amountUsd, 'USD'))}
+    ${detail('Balance on the order', input.bali?.total_idr ? formatRupiah(input.bali.total_idr) : formatMoney(input.outstandingUsd, 'USD'))}
     ${detail('Method', input.method)}
     ${detail('Their reference', input.reference)}
     ${detail('Contact', input.contact)}
@@ -25460,6 +25673,7 @@ function paymentClaimEmailHtml(input: {
 // Finished through finishAfterResponse by the claim handlers. A mail failure
 // must not fail a report that is already saved.
 async function sendPaymentClaimEmail(env: Env, input: {
+  bali?: BaliOrder;
   accountId: string;
   invoiceNumber: string | null;
   customerName: string;
@@ -25488,7 +25702,7 @@ async function sendPaymentClaimEmail(env: Env, input: {
   await sendEmail(
     env,
     recipient,
-    `${storeName}: ${input.customerName} reports paying ${formatMoney(input.amountUsd, 'USD')}`
+    `${storeName}: ${input.customerName} reports paying ${input.bali?.total_idr ? formatRupiah(input.bali.total_idr) : formatMoney(input.amountUsd, 'USD')}`
       + (input.invoiceNumber ? ` on ${input.invoiceNumber}` : ''),
     paymentClaimEmailHtml({ ...input, storeName, adminUrl }),
   );
@@ -25499,6 +25713,7 @@ async function sendPaymentClaimEmail(env: Env, input: {
 // shipped. This is the one message that closes that silence, and it says three
 // things and no more: what was received, what is still owing, what happens next.
 function paymentConfirmedEmailHtml(input: {
+  bali?: BaliOrder;
   storeName: string;
   customerName: string;
   invoiceNumber: string | null;
@@ -25530,7 +25745,7 @@ function paymentConfirmedEmailHtml(input: {
     <strong style="color:#3a2e24">${emailEscape(input.invoiceNumber || '')}</strong>. Thank you.
   </p>
   <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
-    ${detail('Received', formatMoney(input.amountUsd, 'USD'))}
+    ${detail('Received', input.bali?.total_idr ? formatRupiah(input.bali.total_idr) : formatMoney(input.amountUsd, 'USD'))}
     ${detail('Method', input.method)}
     ${detail('Still owing', settled ? 'Nothing' : formatMoney(input.outstandingUsd, 'USD'))}
   </table>
@@ -25585,7 +25800,7 @@ async function sendPaymentConfirmedEmail(env: Env, input: {
     to,
     `${storeName}: payment received${input.invoice.invoice_number ? ` for ${input.invoice.invoice_number}` : ''}`,
     paymentConfirmedEmailHtml({
-      storeName,
+      storeName, bali: input.invoice.bali,
       customerName,
       invoiceNumber: input.invoice.invoice_number,
       amountUsd: input.amountUsd,
@@ -27507,6 +27722,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     currency: (r.display_currency as string) || 'USD',
     created_at: r.created_at as string,
     line_items_count: Number(r.line_count || 0),
+    bali: payments.get(r.id as string)?.bali,
     payment: r.quote_before_payment ? null : payments.get(r.id as string) ?? null,
     journey: journeys.get(r.id as string) ?? null,
     refunded_usd:refundMap.get(r.id)||0,refund_due_usd:r.status==='Void'?Math.max(0,roundUsd(Number(payments.get(r.id)?.paid_usd||0)+(latePayPal.get(r.id)||0)-(refundMap.get(r.id)||0))):0,refund_required:Boolean(r.refund_required),cancelled_at:r.cancelled_at,shipping_destination:r.shipping_destination,tracking_number:r.tracking_number,
@@ -27612,6 +27828,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   return noStoreJson({
     id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
+    bali: payment?.bali,
     payment: invoice.quote_before_payment ? null : payment,
     journey: journeys.get(invoice.id as string) ?? null,
     status: invoice.status,
@@ -30356,7 +30573,10 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
       contributor: publicPayContributor(contributor),
     }, 403);
   }
-  const body = await openPaymentMethods(env, contributor, url);
+  const local = access.link?.invoice_id
+    ? (await loadBaliOrders(env.DB, [access.link.invoice_id], access.link.account_id)).get(access.link.invoice_id)
+    : undefined;
+  const body = await openPaymentMethods(env, contributor, url, local);
   return body ? json(body) : json({ error: 'Store is not available for this profile' }, 404);
 };
 
@@ -30364,8 +30584,10 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
  * What the open sheet shows: the ways to pay, for a viewer resolvePayAccess has
  * already let in. Null when the store named in the link is not this person's.
  */
-async function openPaymentMethods(env: Env, contributor: Record<string, any>, url: URL): Promise<Record<string, unknown> | null> {
-  const accountSlug = url.searchParams.get('account')?.trim() || url.searchParams.get('store')?.trim() || null;
+async function openPaymentMethods(env: Env, contributor: Record<string, any>, url: URL, bali?: BaliOrder): Promise<Record<string, unknown> | null> {
+  // A local invoice chooses the recipient and currency. A modified URL must not
+  // switch the buyer to a different account or change the amount they send.
+  const accountSlug = bali ? 'teajia-bali' : url.searchParams.get('account')?.trim() || url.searchParams.get('store')?.trim() || null;
   let account: Record<string, any> | null = null;
   if (accountSlug) {
     account = await env.DB.prepare(
@@ -30373,7 +30595,7 @@ async function openPaymentMethods(env: Env, contributor: Record<string, any>, ur
          FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
         WHERE ca.contributor_id = ? AND a.slug = ? AND a.public_enabled = 1 AND a.status = 'active'`
     ).bind(contributor.id, accountSlug).first<Record<string, any>>();
-    if (!account) return null;
+    if (!account && !bali) return null;
   }
   const [rows, paymentAvailability] = await Promise.all([
     env.DB.prepare(
@@ -30385,20 +30607,22 @@ async function openPaymentMethods(env: Env, contributor: Record<string, any>, ur
     publicPaymentAvailability(env, contributor.id),
   ]);
   const selectedPaymentRows = resolvePublishedPaymentMethods(rows.results as unknown as PaymentMethodRow[], account?.id ?? null);
-  const methods = selectedPaymentRows.map(projectPublicPaymentMethod);
-  const context = parsePublicPaymentContext(url.searchParams);
+  const methods = (bali ? selectedPaymentRows.filter(row => bali.state === 'quoted' && baliBank(row)) : selectedPaymentRows)
+    .map(projectPublicPaymentMethod);
+  const context = bali ? { amount: bali.state === 'quoted' ? String(bali.total_idr) : null,
+    currency: 'IDR', reference: null, errors: [] } : parsePublicPaymentContext(url.searchParams);
   // `display` rides on the pay link beside `currency`, and is deliberately NOT
   // parsed by parsePublicPaymentContext: that function decides what is OWED,
   // and this is only what the same money looks like in the payer's own.
-  const local = await resolveLocalPaymentAmount(
+  const local = bali ? null : await resolveLocalPaymentAmount(
     env, context.amount, url.searchParams.get('display'),
   );
   return {
     contributor: { id: contributor.id, display_name: contributor.display_name, portrait_url: contributor.portrait_url || contributor.avatar_url || null },
     store: account ? { slug: account.slug, name: account.name } : null,
     resolution: account && selectedPaymentRows.some(method => method.account_id === account!.id) ? 'account' : 'default',
-    has_any_method: paymentAvailability.hasAnyMethod,
-    available_accounts: paymentAvailability.accounts,
+    has_any_method: bali ? methods.length > 0 : paymentAvailability.hasAnyMethod,
+    available_accounts: bali ? [] : paymentAvailability.accounts,
     payment_methods: methods,
     context: { ...context, display_only: true, local },
   };
@@ -30461,9 +30685,13 @@ async function resolvePayAccess(
   // the link says so, and no longer hands out transfer details or an amount.
   let cancelled = false;
   if (link?.invoice_id) {
-    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
-      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    const state = await env.DB.prepare('SELECT status, deleted_at, bali_method, payment_recipient_user_id FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null; bali_method: string | null; payment_recipient_user_id: string | null }>();
     cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
+    if (state?.bali_method && (!state.payment_recipient_user_id || state.payment_recipient_user_id !== contributor.user_id)) {
+      return { decision: decidePayAccess({ isOwner:false, hasApprovedGrant:false, hasValidLink:false }), link: null, grant: null,
+        refusal: { error: 'Check the payment recipient with the shop.', code: 'bali_recipient_changed' } };
+    }
   }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
@@ -30504,7 +30732,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; received_at: string | null; paid_at: string | null; words: Record<string, string>; contact: { whatsapp: string | null; email: string | null }; outstanding_usd: number; paid: boolean;
+  let invoice: { bali?: BaliOrder; invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; received_at: string | null; paid_at: string | null; words: Record<string, string>; contact: { whatsapp: string | null; email: string | null }; outstanding_usd: number; paid: boolean;
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
@@ -30560,7 +30788,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
             WHERE i.id = ? AND i.account_id = ?`
         ).bind(ledgerInvoice.id, link.account_id).first<{ title: string; slug: string }>();
         invoice = {
-          invoice_number: ledgerInvoice.invoice_number,
+          invoice_number: ledgerInvoice.invoice_number, bali: ledgerInvoice.bali,
           shop_slug: written?.shop_slug ?? null,
           shop_name: written?.shop_name ?? null,
           // Who it is to (first name only) and the day it was written; only this invoice's own link reaches here.
@@ -30583,12 +30811,12 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           collection: collection ? { title: collection.title, path: `/c/${collection.slug}` } : null,
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,
-          discount_editable: yoursToSend && Boolean(discount?.editable),
+          discount_editable: !ledgerInvoice.bali && yoursToSend && Boolean(discount?.editable),
           // The shop's own view: which invoice, and whether it can still be deleted
           // (nothing paid or reported, not filled), the same rule as Everything sent.
           ...(yoursToSend ? {
             id: ledgerInvoice.id,
-            deletable: !['Void', 'Filled'].includes(String(ledgerInvoice.status || ''))
+            deletable: !ledgerInvoice.bali && !['Void', 'Filled'].includes(String(ledgerInvoice.status || ''))
               && String(ledgerInvoice.payment_status || 'unpaid') === 'unpaid'
               && !(ledger.get(ledgerInvoice.id)?.paid_usd) && !(ledger.get(ledgerInvoice.id)?.claims_pending),
           } : {}),
@@ -30600,7 +30828,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   // `with=payment`: the open sheet's ways to pay come in this answer, so the
   // page waits on one trip, not two. The gate never carries them.
   const payment = decision.access === 'open' && url.searchParams.get('with') === 'payment' && familyPageAllowsPay(familyPageTierOf(contributor.page_tier))
-    ? await openPaymentMethods(env, contributor, url)
+    ? await openPaymentMethods(env, contributor, url, invoice?.bali)
     : null;
 
   return json({
@@ -30677,10 +30905,12 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params, executio
   }
   const contributor = await loadPayContributor(env, params.slug);
   if (!contributor) return json({ error: 'Not found' }, 404);
-  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const body = await jsonObjectBody(request);
+  if (body instanceof Response) return body;
   const token = typeof body.token === 'string' ? body.token : null;
   const viewer = await optionalAuthenticatedUser(request, env);
-  const { link } = await resolvePayAccess(env, contributor, viewer, token);
+  const { link, refusal } = await resolvePayAccess(env, contributor, viewer, token);
+  if (refusal) return json(refusal, 409);
   if (!link?.invoice_id) return json({ error: 'Not found' }, 404);
   // The shop that sent it records money it sees arrive from Sales, not here.
   if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
@@ -30690,7 +30920,7 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params, executio
   if (!invoice) return json({ error: 'Not found' }, 404);
   const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
   if ((ledger.get(invoice.id)?.claims_pending ?? 0) > 0) return json({ already: true, claims_pending: ledger.get(invoice.id)?.claims_pending ?? 1 });
-  return createCustomerPaymentClaim(env, invoice, {}, {
+  return createCustomerPaymentClaim(env, invoice, invoice.bali ? body : {}, {
     name: viewer?.name || invoice.customer_name,
     contact: viewer?.email ?? null,
   }, executionCtx);
@@ -30773,8 +31003,9 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   }
   const percent = discountPercent(body.percent);
   if (percent === null) return json({ error: 'Give a percent from 0 to 99.9' }, 400);
-  const invoice = await env.DB.prepare('SELECT status FROM invoices WHERE id = ? AND account_id = ?')
-    .bind(link.invoice_id, link.account_id).first<{ status: string }>();
+  const invoice = await env.DB.prepare('SELECT status, bali_method FROM invoices WHERE id = ? AND account_id = ?')
+    .bind(link.invoice_id, link.account_id).first<{ status: string; bali_method: string | null }>();
+  if (invoice?.bali_method) return restError(409, BALI_ORDER_LOCK, 'bali_order_locked');
   const written = await writeInvoiceDiscount(env, link.account_id, link.invoice_id, percent, String(invoice?.status ?? ''));
   if (!written.ok) return json({ error: written.error === 'invoice_not_editable' ? 'This invoice can no longer change' : 'This invoice just changed. Reload and try again.' }, 409);
   await logPlatformAction(env, 'pay_invoice.discount', auth.userId, auth.email, 'invoice', link.invoice_id,
@@ -36402,6 +36633,7 @@ const routes: [string, string, Handler][] = [
   // Cart Inquiries
   ['POST', '/api/inquiries', handleCreateInquiry],
   ['POST','/api/inquiries/:ref/claim',handleClaimInquiry],
+  ['POST', '/api/inquiries/:ref/bali', handleBaliChoice],
   ['GET', '/api/inquiries/:ref', handleGetInquiryByRef],
   ['POST', '/api/orders/:ref/payment-claim', handleCreateOrderPaymentClaim],
   ['GET', '/api/orders/:ref/paypal', handlePayPalLive],

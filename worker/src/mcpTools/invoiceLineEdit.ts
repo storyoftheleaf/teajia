@@ -29,6 +29,7 @@ import { resolvePaymentRecipientUserId } from '../teaMasterSales';
 import { discountAmount, discountLinePercent, isDiscountLine } from '../invoiceDiscount';
 import { discountLineName } from '../../../shared/invoiceDiscountLine';
 import { agentName, str } from './curateIntake';
+import { invoiceForEdit } from './invoiceForEdit';
 import { authorizeDraftLines, readDraftLines, type DraftLine } from './priceLinks';
 import type { ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
@@ -52,16 +53,6 @@ type StockCheck = { id: string; unit: 'g' | 'unit'; before: number };
 const lineVersion = `json_array(li.rowid, li.id, li.product_id, li.custom_name, li.quantity,
   li.price_at_sale, li.quantity_unit, li.stock_owner_user_id, li.sales_grant_id,
   li.owner_share_type, li.owner_share_value, li.stock_place_id)`;
-
-async function findInvoice(env: ToolEnv, accountId: string, args: any): Promise<Row | null> {
-  const id = str(args?.invoice_id, 100);
-  const number = str(args?.invoice_number, 100);
-  if (!id && !number) return null;
-  return env.DB.prepare(
-    `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token, sold_by_user_id, shipping_cost_usd
-       FROM invoices WHERE account_id = ? AND deleted_at IS NULL AND ${id ? 'id = ?' : 'invoice_number = ?'}`,
-  ).bind(accountId, id ?? number).first<Row>();
-}
 
 async function refusal(env: ToolEnv, accountId: string, invoice: Row): Promise<string | null> {
   if (invoice.status !== 'Draft') return 'Only a Draft invoice. A Pending one is edited in Sales (Edit invoice).';
@@ -201,8 +192,9 @@ function describe(lines: DraftLine[], names: Map<string, Row>) {
 const lineSum = (lines: DraftLine[]) => lines.reduce((sum, line) => sum + line.grams * line.pricePerGramUsd, 0);
 
 const editInvoiceLines: ToolHandler = async (env, auth, args) => {
-  const invoice = await findInvoice(env, auth.accountId, args);
-  if (!invoice) return { error: 'invoice_not_found', note: 'Give invoice_id or invoice_number.' };
+  const found = await invoiceForEdit(env, auth.accountId, args);
+  if ('error' in found) return found;
+  const { invoice } = found;
   const refused = await refusal(env, auth.accountId, invoice);
   if (refused) return { error: 'invoice_not_editable', note: refused };
 
@@ -274,7 +266,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   // share one D1 transaction, so a concurrent change cannot split them.
   const statements = [env.DB.prepare(
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
-       WHERE id = ? AND account_id = ? AND status = 'Draft' AND deleted_at IS NULL AND inventory_deducted = ?
+       WHERE id = ? AND account_id = ? AND status = 'Draft' AND deleted_at IS NULL AND bali_method IS NULL AND inventory_deducted = ?
          AND fulfillment_claim_token IS NULL AND COALESCE(payment_status, '') != 'paid'
          AND sold_by_user_id IS ? AND COALESCE(shipping_cost_usd, 0) = ?
          AND (SELECT COALESCE(SUM(amount_usd), 0) FROM invoice_payments

@@ -1,4 +1,5 @@
 import { ID_LIST, idList } from './idList';
+import { BALI_COLUMNS, baliOrder } from './baliCheckout';
 import { US_QUOTE_DRAFT_SQL } from './usCheckoutShipping';
 import { isDiscountLine } from './invoiceDiscount';
 import { canonicalCurrency } from './teaMasterSales';
@@ -170,6 +171,7 @@ export interface InvoiceMoney {
 }
 
 export interface LedgerInvoice {
+  bali?: import('../../src/lib/baliOrder').BaliOrder;
   quote_before_payment?: boolean;
   id: string;
   account_id: string;
@@ -297,7 +299,7 @@ export async function loadLedgerInvoice(
   const row = await env.DB.prepare(
     `SELECT i.id, i.account_id, i.invoice_number, i.status, i.payment_status,
             i.payment_date, i.payment_method, i.customer_name, i.customer_id,
-            i.shipping_cost_usd, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
+            i.shipping_cost_usd, ${BALI_COLUMNS}, ${US_QUOTE_DRAFT_SQL} AS quote_before_payment,
             COALESCE((SELECT SUM(quantity * price_at_sale)
                         FROM invoice_line_items WHERE invoice_id = i.id), 0) AS line_total
        FROM invoices i
@@ -308,6 +310,7 @@ export async function loadLedgerInvoice(
   return {
     id: row.id as string,
     quote_before_payment: Boolean(row.quote_before_payment),
+    bali: baliOrder(row),
     account_id: row.account_id as string,
     invoice_number: (row.invoice_number as string | null) ?? null,
     status: (row.status as string | null) ?? null,

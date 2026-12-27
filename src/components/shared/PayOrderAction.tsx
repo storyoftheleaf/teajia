@@ -22,6 +22,8 @@ export type OrderPayment = InvoicePayment;
 export interface PayOrderActionProps {
   /** The `payment` object off the order. Null before an inquiry has been priced. */
   payment?: OrderPayment | null;
+  /** The buyer agrees to the saved rupiah quote before opening the transfer details. */
+  confirmTotal?: boolean;
   /** Quoted beside the button when the pay link carries no reference of its own. */
   reference?: string | null;
   /** A confirmed reservation still has a deadline when the shop only offers PayPal. */
@@ -58,14 +60,14 @@ function PayUntil({ deadlineMs, children }: { deadlineMs: number; children: Reac
  * an incoming bank transfer back to an order. A customer may need to read it,
  * and may need to type it into a banking app.
  */
-export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken }) => {
+export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, reservationDeadline, className, trackingToken, confirmTotal }) => {
   const payUrl = sameOriginPayUrl(payment?.pay_url);
   const deadline = payment?.payment_deadline ?? reservationDeadline;
   const deadlineMs = deadline ? Date.parse(deadline) : NaN;
   if (payment?.hold_expired) return null;
   if (!payUrl && (!reservationDeadline || !Number.isFinite(deadlineMs) || !payment || payment.outstanding_usd <= 0)) return null;
   const recipient = payment?.recipient_name?.trim();
-  const label = recipient ? `Pay ${recipient}` : 'Pay for this order';
+  const label = confirmTotal ? 'Confirm total' : recipient ? `Pay ${recipient}` : 'Pay for this order';
   // Keyed on the reference the payment page will read out of its own address,
   // not on the one displayed here: those are the invoice number and the order
   // number, and they are different strings. Keying on the wrong one would hand
@@ -92,7 +94,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
         }}
         data-testid="order-pay-link"
         // Once they have said they paid, paying again is no longer the page's main step.
-        className={`${pendingClaimCount(payment) > 0 ? 'btn-secondary' : 'btn-primary'} btn-words`}
+        className={confirmTotal ? 'btn-primary w-full' : `${pendingClaimCount(payment) > 0 ? 'btn-secondary' : 'btn-primary'} btn-words`}
       >
         {label}
       </a>}
@@ -103,7 +105,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
           }).format(deadlineMs)}</time>.
         </p>
       )}
-      {payUrl && transferReference && (
+      {!confirmTotal && payUrl && transferReference && (
         <p className="text-ui-12 text-tea-text-sec min-w-0">
           Transfer reference{' '}
           <span className="inline-block max-w-full font-mono text-tea-text break-words">{transferReference}</span>

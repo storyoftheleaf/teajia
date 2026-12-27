@@ -138,6 +138,7 @@ export async function inquiryRequestFingerprint(input: {
   location: string;
   deliveryAddress?: string;
   pickupRequested?: boolean;
+  baliMethod?: 'gosend' | 'pickup';
   usShippingPostcode?: string;
   deliveryCountry?: 'US';
   notes: string;
@@ -155,6 +156,7 @@ export async function inquiryRequestFingerprint(input: {
     ...(input.deliveryCountry ? { deliveryCountry: input.deliveryCountry } : {}),
     ...(input.usShippingPostcode ? { usShippingPostcode: input.usShippingPostcode } : {}),
     ...(input.pickupRequested ? { pickupRequested: true } : {}),
+    ...(input.baliMethod ? { baliMethod: input.baliMethod } : {}),
     ...(input.deliveryAddress ? { deliveryAddress: input.deliveryAddress } : {}),
     notes: input.notes.trim(),
     items: JSON.parse(input.itemsJson),

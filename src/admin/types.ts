@@ -1,4 +1,5 @@
 import type { FreightSourceKind } from '../lib/freightSource';
+import type { BaliOrder } from '../lib/baliOrder';
 import type { TeawareDetails } from '../types';
 import type { TeaType, TeaForm as WisdomTeaForm } from '../wisdom';
 
@@ -248,6 +249,8 @@ export interface Invoice {
   website_order_reference?: string | null;
   /** The email they left with a website order, when they chose email. */
   buyer_email?: string | null;
+  /** Only a local checkout with a locked rupiah price carries this. */
+  bali?: BaliOrder;
   fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
   /** The shop must save shipping separately before accepting this website draft. */
   quote_before_payment?: boolean;

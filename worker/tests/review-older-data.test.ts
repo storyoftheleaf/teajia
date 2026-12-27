@@ -16,6 +16,10 @@ it('preserves every original row and cell at every migration boundary and leaves
   let originalChangeCount: number;
   const { db } = oldShop((sqlite, version) => {
     versions.push(version);
+    if (version === '0212') {
+      const changed = sqlite.prepare('SELECT count(*) AS n FROM invoices WHERE bali_method IS NOT NULL OR bali_rate IS NOT NULL OR bali_subtotal_idr IS NOT NULL OR bali_fare_idr IS NOT NULL OR bali_unavailable <> 0').get();
+      expect(changed).toEqual({ n: 0 });
+    }
     if (version === '0168') {
       const oldPour = sqlite.prepare("SELECT pour_action_id FROM event_tea_menu WHERE id = 'old-pour'").get();
       expect(oldPour).toEqual({ pour_action_id: null });
@@ -43,7 +47,7 @@ it('preserves every original row and cell at every migration boundary and leaves
   // clears mood and experience only on twelve live teas this old shop does not hold;
   // 0210 fills the piece count only on 75 live teaware rows, not here either.
   expect(versions).toEqual(['0127', '0128', '0129', '0130', '0131', '0132', '0133', '0134',
-    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159', '0160', '0161', '0162', '0163', '0164', '0165', '0166', '0167', '0168', '0169', '0170', '0171', '0172', '0173', '0174', '0175', '0176', '0177', '0178', '0179', '0180', '0181', '0182', '0183', '0184', '0185', '0186', '0187', '0188', '0189', '0190', '0191', '0192', '0193', '0194', '0195', '0196', '0197', '0198', '0199', '0200', '0201', '0202', '0203', '0204', '0205', '0206', '0207', '0208', '0209', '0210', '0211']);
+    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159', '0160', '0161', '0162', '0163', '0164', '0165', '0166', '0167', '0168', '0169', '0170', '0171', '0172', '0173', '0174', '0175', '0176', '0177', '0178', '0179', '0180', '0181', '0182', '0183', '0184', '0185', '0186', '0187', '0188', '0189', '0190', '0191', '0192', '0193', '0194', '0195', '0196', '0197', '0198', '0199', '0200', '0201', '0202', '0203', '0204', '0205', '0206', '0207', '0208', '0209', '0210', '0211', '0212']);
 });
 
 describe.each([false, true])('older Tea Chest, switches open = %s', open => {

@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -27,8 +28,8 @@ const item = { id: 'tea', name: 'Spring oolong', category: 'tea', storeSlug: 'sh
 describe('WhatsApp order updates at checkout', () => {
   it('opens with the WhatsApp updates box ticked', () => {
     storage({ name: 'Mei', contact: '+14155550100' });
-    const html = renderToStaticMarkup(<MemoryRouter><PublicCart storeSlug="shop" storeName="Shop" cart={[item]} isOpen whatsappNumber="+6281339712339"
-      onRemoveItem={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} onAddItem={() => {}} /></MemoryRouter>);
+    const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><MemoryRouter><PublicCart storeSlug="shop" storeName="Shop" cart={[item]} isOpen whatsappNumber="+6281339712339"
+      onRemoveItem={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} onAddItem={() => {}} /></MemoryRouter></QueryClientProvider>);
     const box = html.slice(html.indexOf('data-testid="whatsapp-updates-consent"'));
     expect(box).toMatch(/<input type="checkbox"[^>]*checked=""/);
     expect(box).not.toContain('checkout-update-email');
@@ -41,5 +42,12 @@ describe('WhatsApp order updates at checkout', () => {
     expect(updateEmailForRequest(true, 'mei@example.test')).toBeUndefined();
     expect(updateEmailError(false, 'not-an-email')).toMatch(/Enter an email address/);
     expect(updateEmailError(false, '')).toBeNull();
+  });
+
+  it('keeps the email option for local orders without promising separate shipping payments', () => {
+    const html = renderToStaticMarkup(<WhatsAppUpdatesConsent storeName="Shop" localOrder consent={false} onConsent={() => {}} email="" onEmail={() => {}} />);
+    expect(html).toContain('Send me order and payment updates from Shop on WhatsApp');
+    expect(html).toContain('Email for order updates (optional)');
+    expect(html).not.toContain('shipping');
   });
 });

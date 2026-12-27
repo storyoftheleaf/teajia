@@ -14,12 +14,13 @@ export const PayInvoicePaid: React.FC<{
   slug: string; token: string; seller: string; amountLabel: string | null;
   /** The buyer already said so and the seller has not answered: the page waits, and does not ask again. */
   pending?: boolean;
-}> = ({ slug, token, seller, amountLabel, pending = false }) => {
+  bali?: import('../../lib/baliOrder').BaliOrder;
+}> = ({ slug, token, seller, amountLabel, bali, pending = false }) => {
   const [state, setState] = React.useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const send = async () => {
     setState('sending');
     try {
-      await api.people.reportPaidFromLink(slug, token);
+      await api.people.reportPaidFromLink(slug, token, bali);
       setState('sent');
     } catch {
       setState('error');

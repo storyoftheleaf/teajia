@@ -1,5 +1,6 @@
 import type { AgreedOrderItem } from './orderTrackingDomain';
 import type { InvoicePayment, OrderJourney } from './api';
+import type { BaliOrder } from './baliOrder';
 
 /** The private order receipt, shared by tracking and sandbox checkout. */
 export interface TrackedOrder {
@@ -12,6 +13,7 @@ export interface TrackedOrder {
         invoice_number: string;
         status: string;
         fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
+        bali?: BaliOrder;
         /** An unaccepted US request, including a cancellation before the shop confirmed it. */
         quote_before_payment?: boolean;
         order_payment_deadline?: string | null;
@@ -49,6 +51,7 @@ export interface TrackedOrder {
 
 export interface CustomerOrderDetail {
   id: string;
+  bali?: BaliOrder;
   invoice_number: string;
   /** The shop the order was placed with, so a tea opens in that shop. */
   shop_slug?: string | null;

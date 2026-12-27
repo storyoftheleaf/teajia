@@ -16,6 +16,9 @@ import type { PayLinkTeaLine } from './types';
 import { invoiceKeepTeas } from './PayInvoiceGuide';
 import { InvoiceParcel, type InvoiceParcelProps } from './InvoiceParcel';
 import { invoiceSumLines, type InvoiceSums } from './payInvoiceSums';
+import type { BaliOrder } from '../../lib/baliOrder';
+import { baliLinePrice } from '../../lib/baliReceipt';
+import { BaliOrderTotals } from '../shared/BaliOrderTotals';
 
 // The tea's own page and the tasting come after the invoice is on the screen:
 // they are most of its code, and nobody has asked for them yet.
@@ -31,7 +34,8 @@ const ListTasting = lazyPreload(() => import('../shop/ListTasting').then(m => ({
  * sell carries none. Shown only to a
  * holder of the invoice's own link; the worker decides that before it sends a line.
  */
-export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin, sellerSlug, parcel }: {
+export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin, sellerSlug, parcel, bali }: {
+  bali?: BaliOrder | null;
   /** The order was sent: the teas are drawn as the buyer's own page for them, not as the invoice. */
   parcel?: Omit<InvoiceParcelProps, 'rows' | 'formatPrice' | 'onOpen' | 'onTaste'>;
   lines: readonly PayLinkTeaLine[];
@@ -102,11 +106,12 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
       const amount: WeighOption = {
         grams: line.quantity,
         totalUsd: Math.round(line.line_total_usd * 100) / 100,
+        price: bali ? baliLinePrice(line.line_total_usd, bali) : undefined,
         label: line.unit === 'g' ? undefined : `${line.quantity} ${line.quantity === 1 ? 'piece' : 'pieces'}`,
       };
       return { id, line, shop, product: card, card: { ...card, id } as InventoryItem, amount };
     });
-  }, [lines, listed]);
+  }, [lines, listed, bali]);
   const sumLines = invoiceSumLines({
     linesUsd: lines.reduce((sum, line) => sum + line.line_total_usd, 0),
     discountUsd: discount?.amount_usd ?? 0, outstandingUsd, sums,
@@ -173,6 +178,9 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
         productIdFor={card => byId.get(card.id)?.line.product_id}
         onTaste={onJoin ? card => { if (byId.get(card.id)?.line.product_id) openTasting(card.id); } : undefined}
       />
+      {bali ? (
+        <div className="px-4 py-3 md:px-6"><BaliOrderTotals bali={bali} /></div>
+      ) : <>
       {(discountEditor || (discount && discount.amount_usd > 0)) && (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-discount">
           {discountEditor ?? <span className="label-caps text-tea-gold">{discount?.percent}% off</span>}
@@ -212,6 +220,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           <span className="font-display text-ui-22 tabular-nums text-tea-text">{exact(sumLines.toPayUsd)}</span>
         </div>
       )}
+      </>}
       </>}
       {tastingRow?.line.product_id && onJoin && (
         <Suspense fallback={null}><ListTasting item={{ ...tastingRow.product, id: tastingRow.line.product_id }} signedIn={signedIn} teas={joinTeas}

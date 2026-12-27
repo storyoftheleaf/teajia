@@ -19,8 +19,9 @@ export function updateEmailForRequest(consent: boolean, email: string): string |
   return !consent && value && !updateEmailError(consent, value) ? value : undefined;
 }
 
-export function WhatsAppUpdatesConsent({ storeName, quoteBeforePayment, consent, onConsent, email, onEmail, error }: {
+export function WhatsAppUpdatesConsent({ storeName, localOrder, quoteBeforePayment, consent, onConsent, email, onEmail, error }: {
   storeName: string;
+  localOrder?: boolean;
   quoteBeforePayment?: boolean;
   consent: boolean;
   onConsent: (value: boolean) => void;
@@ -32,11 +33,11 @@ export function WhatsAppUpdatesConsent({ storeName, quoteBeforePayment, consent,
     <div className="space-y-1" data-testid="whatsapp-updates-consent">
       <label className="checkout-channel font-body text-ui-13 text-tea-text">
         <input type="checkbox" checked={consent} onChange={event => onConsent(event.target.checked)} style={{ accentColor: 'rgb(var(--tea-gold-rgb))' }} />
-        {quoteBeforePayment ? 'Send me order and payment updates' : 'Send me order and shipping payment updates'} from {storeName} on WhatsApp
+        {localOrder || quoteBeforePayment ? 'Send me order and payment updates' : 'Send me order and shipping payment updates'} from {storeName} on WhatsApp
       </label>
-      <p className={`${T.bodyLight} text-tea-text-sec`}>{quoteBeforePayment
+      {!localOrder && <p className={`${T.bodyLight} text-tea-text-sec`}>{quoteBeforePayment
         ? 'I agree to receive the shipping quote, payment link and replies about this order at this number.'
-        : 'I agree to receive confirmation, shipping payment links and replies about this order at this number.'} Automatic messages depend on availability. Your order is saved even if a message does not arrive.</p>
+        : 'I agree to receive confirmation, shipping payment links and replies about this order at this number.'} Automatic messages depend on availability. Your order is saved even if a message does not arrive.</p>}
       {!consent && (
         <div className="space-y-1 pt-2">
           <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-update-email">Email for order updates (optional)</label>

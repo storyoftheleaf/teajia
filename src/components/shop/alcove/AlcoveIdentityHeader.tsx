@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { hasOwnGivenName } from '../../../../shared/catalog/teaIdentity';
+import { hasOwnGivenName, sameTeaName } from '../../../../shared/catalog/teaIdentity';
 import { LabelStockFilter } from '../../shared/LabelStockFilter';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../../shared/teaPlate';
 import type { InventoryItem } from '../../../types';
@@ -82,7 +82,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   // the plaque.
   // Folio (Adrian, 2026-12-16): a tea's plate carries its name, the name read
   // aloud, its characters and its one line, all upright, set to the left.
-  const plateKind = title === productName || (onProductPlate && item.category === 'tea') ? '' : productName.trim();
+  const plateKind = sameTeaName(title, productName) || (onProductPlate && item.category === 'tea') ? '' : productName.trim();
 
   return (
     <header
@@ -113,7 +113,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
           {plateKind}
         </p>
       )}
-      {onProductPlate && pinyin && <p className="tea-plate__pinyin plate-ink-sec" data-testid="plate-pinyin">{pinyin}</p>}
+      {onProductPlate && pinyin && !sameTeaName(pinyin, title) && <p className="tea-plate__pinyin plate-ink-sec" data-testid="plate-pinyin">{pinyin}</p>}
       {onProductPlate && chineseCharacters && (
         <p lang="zh" className="tea-plate__han plate-ink-han font-calligraphy"
           style={{ '--han-n': Array.from(chineseCharacters.replace(/\s/g, '')).length } as React.CSSProperties}>

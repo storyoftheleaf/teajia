@@ -3,6 +3,7 @@
 // its own. Pure, so the sorting and its words are tested without the page.
 // Every name here is a PLACEHOLDER until Adrian names them.
 import type { AttentionItem } from '../../../lib/attentionTypes';
+import { formatRupiah } from '../../../lib/baliOrder';
 import { serverStampDate } from '../../../lib/serverStamp';
 import { formatUsd } from '../../shared/paymentClaimDomain';
 import { firstName as givenName } from '../../people/profileFormat';
@@ -98,13 +99,18 @@ export function pileWords(pile: PileId, { orders, count, seats = 0, nextTable = 
   if (pile === 'money') {
     const claims = orders.filter(item => item.kind === 'claim');
     const refunds = orders.length - claims.length;
-    const said = sumWords(totalUsd(claims));
+    const dollars = claims.filter(item => !item.bali);
+    const transfers = claims.flatMap(item => item.bali?.total_idr == null ? [] : [item.bali.total_idr]);
+    const said = [
+      dollars.length ? sumWords(totalUsd(dollars)) : '',
+      transfers.length ? formatRupiah(transfers.reduce((sum, amount) => sum + amount, 0)) : '',
+    ].filter(Boolean).join(' · ');
     return {
       words: [
-        claims.length ? `${claims.length} ${claims.length === 1 ? 'says it is paid' : 'say they have paid'}, ${said}` : '',
+        claims.length ? `${claims.length} ${claims.length === 1 ? 'says it is paid' : 'say they have paid'}${said && `, ${said}`}` : '',
         refunds ? `${refunds} ${refunds === 1 ? 'refund' : 'refunds'}` : '',
       ].filter(Boolean).join(' · '),
-      short: claims.length ? `${said} said paid` : refunds === 1 ? 'a refund' : refunds > 1 ? 'refunds' : 'still to come',
+      short: claims.length ? `${said || claims.length} said paid` : refunds === 1 ? 'a refund' : refunds > 1 ? 'refunds' : 'still to come',
     };
   }
   if (pile === 'parcels') return { words: `${count} paid and waiting to go`, short: 'to pack' };
