@@ -1,31 +1,37 @@
 /**
  * The plants a tea type is picked from, near the top of its page: the ones a person is likely to meet,
- * widest made first, each name opening its story in place; then the rarer ones and every name on
- * record, folded under them. Each opens with the leaf, shown whole, then what is known of its taste and its old tree, then the story; a much bigger story
- * opens on its beginning, with Read more for the rest. The lists live in data/tea-wisdom-source/
+ * widest made first, as names to zoom into (`NamesZoom`), with the rarer ones added on a tap and every
+ * name on record folded under them. Each page opens with the leaf, then what is known of its taste and
+ * its old tree, then the story and the trees its story touches. The same can be read as a plain list,
+ * where a much bigger story opens on its beginning, with Read more for the rest. The lists live in data/tea-wisdom-source/
  * (*-stories.json, and dancong-names.json); a type without one shows nothing. A bush with its own
  * page links to it.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
+import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
 import { Fact, SectionHead } from './wisdomShared';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
 /** `leaf` is what is unique about the plant itself; `facts` are [label, words] pairs, such as what people taste; `factsFrom` is where both come from. */
-interface StrainStory extends StrainName { leaf?: string; facts?: string[][]; factsFrom?: string; story: string; source: string }
+interface StrainStory extends StrainName { teaser?: string; metres?: number; leaf?: string; facts?: string[][]; factsFrom?: string; story: string; source: string }
+/** Trees whose stories touch, why, and what each one's part in it is. */
+interface StrainThread { name: string; why: string; names: Record<string, string> }
 /** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
-interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
+interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[]; threads?: StrainThread[]; Mountain?: React.ComponentType<{ name: string; metres: number }> }
 
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
-    const [stories, names] = await Promise.all([
+    const [stories, names, threads, mountain] = await Promise.all([
       import('../../../data/tea-wisdom-source/dancong-stories.json'),
       import('../../../data/tea-wisdom-source/dancong-names.json'),
+      import('../../../data/tea-wisdom-source/dancong-threads.json'),
+      import('./PhoenixMountain'),
     ]);
-    return { word: 'trees', ...stories.default, groups: names.default };
+    return { word: 'trees', ...stories.default, groups: names.default, threads: threads.default as unknown as StrainThread[], Mountain: mountain.default };
   },
   yancha: async () => ({ word: 'bushes', ...(await import('../../../data/tea-wisdom-source/yancha-stories.json')).default }),
   'fujian-white': async () => ({ word: 'bushes', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.common }),
@@ -112,31 +118,77 @@ const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
   );
 };
 
+const idOf = (entry: StrainName) => entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const firstSentence = (words: string) => words.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? words;
+
+/** One bush's whole page inside the zoom: the leaf and the plant on the left, the story and its ties beside them. */
+const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => void): [React.ReactNode, React.ReactNode] => {
+  const { metres } = entry, { Mountain } = lists, all = [...lists.common, ...(lists.rarer ?? [])];
+  const ties = (lists.threads ?? []).filter(thread => entry.name in thread.names);
+  return [
+    <>
+      <p className={`${FACT} text-tea-text m-0`}>{entry.teaser ?? firstSentence(entry.story)}</p>
+      {entry.leaf && <p className={`${FACT} m-0 mt-3`}>{entry.leaf}</p>}
+      {entry.facts?.map(([label, words], index) => <div key={label} className={index ? undefined : 'mt-3'}><Fact label={label}>{words}</Fact></div>)}
+      {Mountain && metres && <Mountain name={entry.name} metres={metres} />}
+    </>,
+    <>
+      <h3 className="font-display text-ui-26 font-normal text-tea-text m-0 mb-2 max-lg:mt-6">The story</h3>
+      {entry.story.split('\n\n').map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
+      <p className={`${CELL_CLASS} text-tea-text-dim m-0 mt-3`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</p>
+      {entry.plant && <Link to={`/wisdom/cultivar/${entry.plant}`} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap inline-flex items-center`}>{entry.name}, the plant</Link>}
+      {ties.map(thread => (
+        <div key={thread.name} className="break-inside-avoid mt-3">
+          <h4 className={`${NAME_CLASS} text-tea-text m-0`}>{thread.name}</h4>
+          <p className={`${CELL_CLASS} text-tea-text-sec m-0`}>
+            {entry.name}, {thread.names[entry.name]}.{' '}
+            {Object.entries(thread.names).filter(([name]) => name !== entry.name).map(([name, part]) => {
+              const other = all.find(one => one.name === name);
+              return other && <React.Fragment key={name}><button type="button" className="names-zoom-tie" onClick={() => go(idOf(other))}>{name}</button>, {part}. </React.Fragment>;
+            })}
+          </p>
+        </div>
+      ))}
+    </>,
+  ];
+};
+
 const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
   const [lists, setLists] = useState<StrainLists | null>(null);
+  const [withRarer, setWithRarer] = useState(false);
+  const [asList, setAsList] = useState(false);
   useEffect(() => {
     let live = true;
-    setLists(null);
+    setLists(null); setWithRarer(false);
     LISTS[typeId]?.().then(found => { if (live) setLists(found); }).catch(() => {});
     return () => { live = false; };
   }, [typeId]);
+  const shown = useMemo(() => (lists ? [...lists.common, ...(withRarer ? lists.rarer ?? [] : [])] : []), [lists, withRarer]);
+  const items = useMemo<ZoomName[]>(() => shown.map(entry => ({ id: idOf(entry), name: entry.name, native: entry.native, meaning: entry.meaning })), [shown]);
+  const kin = useCallback((id: string) => {
+    const name = shown.find(entry => idOf(entry) === id)?.name;
+    return name ? (lists?.threads ?? []).filter(thread => name in thread.names).flatMap(thread => Object.keys(thread.names)).filter(other => other !== name).map(other => idOf({ name: other })) : [];
+  }, [lists, shown]);
   if (!lists) return null;
   const { word, heading, common, rarer = [], groups = [] } = lists;
 
   return (
     <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
       <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
-      <StoryFolds entries={common} />
-      {rarer.length > 0 && (
-        <details id="rarer-bushes" className={`${RULE_FULL} group/more mt-6`}>
-          <summary className={FOLD}>
-            <span className={FOLD_NAME}>Rarer {word}, if you find them</span>
-            <span className={`${CELL_CLASS} text-tea-text-sec figures-tab ml-auto`}>{rarer.length}</span>
-            <FoldMark className="group-open/more:rotate-180" />
-          </summary>
-          <div className="lg:pl-6 pb-4"><StoryFolds entries={rarer} /></div>
-        </details>
+      {asList ? <StoryFolds entries={shown} /> : (
+        <NamesZoom items={items} kin={kin} label={heading ?? `The ${word} you will meet`} onMissing={() => { if (rarer.length) setWithRarer(true); }}
+          page={(id, go) => strainPage(shown.find(entry => idOf(entry) === id) ?? shown[0], lists, go)} />
       )}
+      <div className={`${RULE_FULL} flex flex-wrap items-center gap-x-6`}>
+        {rarer.length > 0 && (
+          <button type="button" id="rarer-bushes" aria-expanded={withRarer} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap`} onClick={() => setWithRarer(value => !value)}>
+            {withRarer ? `Hide the rarer ${word}` : `Show ${rarer.length} rarer ${word}`}
+          </button>
+        )}
+        <button type="button" aria-pressed={asList} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap`} onClick={() => setAsList(value => !value)}>
+          {asList ? 'Zoom into them' : 'Read them as a list'}
+        </button>
+      </div>
       {groups.length > 0 && (
         <details id="names" className={`${RULE_FULL} group/more`}>
           <summary className={FOLD}>

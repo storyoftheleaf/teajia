@@ -1,0 +1,43 @@
+/* The zooming names (NamesZoom). At rest it is a list in the page; open, it is the window. */
+.names-zoom { position: absolute; inset: 0; overflow: hidden; background: var(--tea-bg); color: var(--tea-text); font-family: var(--font-display); font-size: var(--fs-ui-17); }
+.names-zoom[data-in] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; max-width: none; max-height: none; z-index: 60; overscroll-behavior: contain; }
+.names-zoom-row { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; border-top: 1px solid var(--tea-border); cursor: pointer; will-change: transform, height; }
+.names-zoom-row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--tea-gold-rgb) / 0.12), rgb(var(--tea-gold-rgb) / 0.02)); opacity: calc(var(--zoom-lit, 0) * (1 - 0.8 * var(--zoom-deep, 0))); pointer-events: none; }
+.names-zoom[data-deep] .names-zoom-row { cursor: auto; border-color: transparent; }
+.names-zoom-head { position: absolute; left: var(--zoom-side); right: calc(var(--zoom-side) + 52px * var(--zoom-deep, 0)); height: 44px; display: flex; align-items: baseline; gap: 0.7em; padding: 0; text-align: left; line-height: 44px; white-space: nowrap; color: var(--tea-text); }
+.names-zoom-head > span { flex: none; }
+.names-zoom-head .zh { color: var(--tea-text-dim); }
+.names-zoom-head .said { flex: 0 1 auto; margin-left: auto; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-sans); font-size: 0.76em; color: var(--tea-text-sec); }
+.names-zoom-row[data-kin] .names-zoom-head > span:first-child { color: var(--tea-readgold); }
+.names-zoom-head:focus-visible { outline: 1px solid var(--tea-gold); outline-offset: -3px; }
+.names-zoom { --zoom-side: var(--space-3); }
+.names-zoom-body { position: absolute; left: var(--zoom-side); right: 0; bottom: 0; overflow: hidden; visibility: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px * var(--zoom-edge, 1)), transparent); mask-image: linear-gradient(#000 calc(100% - 28px * var(--zoom-edge, 1)), transparent); }
+.names-zoom-page { display: flex; gap: 48px; text-align: left; }
+.names-zoom-page > :first-child { flex: 0 0 38%; max-width: 600px; height: 100%; display: flex; flex-direction: column; }
+.names-zoom-page > :last-child { flex: 1 1 0; min-width: 0; height: 100%; columns: 2; column-gap: 44px; column-fill: auto; }
+.names-zoom-page p { break-inside: auto; orphans: 2; widows: 2; }
+.names-zoom-hint { position: absolute; right: var(--zoom-side); bottom: var(--space-3); opacity: var(--zoom-hint, 0); pointer-events: none; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.names-zoom-close { position: absolute; top: 18px; right: 14px; z-index: 2; opacity: calc((var(--zoom-deep, 0) - 0.75) * 4); visibility: hidden; }
+.names-zoom[data-in] .names-zoom-close { visibility: visible; }
+.names-zoom-row[data-open] .said { font-size: var(--fs-ui-14); }
+.names-zoom-tie { display: inline; padding: 0; text-align: left; color: var(--tea-readgold); text-decoration: underline; text-decoration-color: rgb(var(--tea-gold-rgb) / 0.4); text-underline-offset: 4px; }
+.names-zoom-tie:hover { color: var(--tea-gold-lt); }
+
+.phoenix-mountain { flex: 1 1 0; min-height: 120px; max-height: 260px; }
+.phoenix-mountain svg { display: block; width: 100%; height: 100%; }
+.phoenix-mountain text { font-family: var(--font-sans); font-size: var(--fs-ui-12); fill: var(--tea-text-dim); }
+.phoenix-mountain .here { font-size: var(--fs-ui-15); fill: var(--tea-text); }
+.phoenix-mountain .far { stop-color: color-mix(in srgb, var(--tea-gold) 46%, var(--tea-bg)); }
+.phoenix-mountain .near { stop-color: color-mix(in srgb, var(--tea-gold) 13%, var(--tea-bg)); }
+.phoenix-mountain .foot { stop-color: var(--tea-bg); }
+
+@media (max-width: 819px) {
+  .names-zoom-hint { display: none; }
+  .names-zoom { --zoom-side: var(--space-4); }
+  .names-zoom:not([data-in]) { --zoom-side: 0px; }
+  .names-zoom-page { display: block; padding-bottom: var(--space-12); }
+  .names-zoom-page > * { max-width: none !important; height: auto !important; columns: auto !important; }
+  .names-zoom[data-deep] .names-zoom-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .names-zoom[data-in] .names-zoom-head .said { opacity: calc(1 - var(--zoom-deep, 0)); }
+  .phoenix-mountain { height: 200px; max-height: none; margin: var(--space-4) 0; }
+}
