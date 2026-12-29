@@ -5,6 +5,55 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jian-ou-city-fujian:beiyuan-history",
+    "pageId": "jian-ou-city-fujian",
+    "sectionKey": "beiyuan-history",
+    "label": "North Park, the Song tribute gardens",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park"
+      },
+      {
+        "original": "凤凰山",
+        "pinyin": "Feng Huang Shan",
+        "gloss": "Phoenix Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
+    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
+        "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 55 opened: 933, tribute source, 1107 treatise",
+        "evidenceIds": [
+          "EVIDENCE-90AFE00F1EF33EA049773BF9",
+          "EVIDENCE-42B196F2958088FC6D9C8FCB",
+          "EVIDENCE-CFFF6CFDE734F1D376AFFE2C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jian-ou-city-fujian:end-of-cakes-history",
     "pageId": "jian-ou-city-fujian",
     "sectionKey": "end-of-cakes-history",
@@ -895,59 +944,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Origin and buds cited; unproven reason for the word gold cut",
         "evidenceIds": [
           "EVIDENCE-3BD033E8746E97CD7C9A5A07"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-jun-mei:history",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "history",
-    "label": "A tea with a birth year",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江元勋",
-        "pinyin": "Jiang Yuanxun",
-        "gloss": "Tongmu tea maker"
-      },
-      {
-        "original": "梁骏德",
-        "pinyin": "Liang Junde",
-        "gloss": "tea maker credited with the first batches"
-      }
-    ],
-    "rev": 1,
-    "scope": "Creation in 2005",
-    "text": "Few Chinese teas can be dated so closely. In 2005 guests from Beijing staying in Tongmu suggested making the highest grade of Xiaozhong from buds alone. The Tongmu tea maker Jiang Yuanxun and his team worked it out that year, with the maker Liang Junde credited for the first batches. It sold at prices red tea had not seen at home and set off a wave of Chinese interest in unsmoked red tea, with bud red teas soon made in many other provinces.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Creation in 2005",
-        "text": "Few Chinese teas can be dated so closely. In 2005 guests from Beijing staying in Tongmu suggested making the highest grade of Xiaozhong from buds alone. The Tongmu tea maker Jiang Yuanxun and his team worked it out that year, with the maker Liang Junde credited for the first batches. It sold at prices red tea had not seen at home and set off a wave of Chinese interest in unsmoked red tea, with bud red teas soon made in many other provinces.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year and people checked on the Chinese page; company reference removed",
-        "evidenceIds": [
-          "EVIDENCE-666056D3728D060076947861"
         ]
       }
     ],

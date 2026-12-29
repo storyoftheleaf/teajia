@@ -5,6 +5,54 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "huang-jin-gui-history",
+    "label": "Where Huang Jin Gui began",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends of the cultivar.",
+    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin legends of the cultivar.",
+        "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both legends opened; agrees with the live Huang Jin Gui page",
+        "evidenceIds": [
+          "EVIDENCE-0D289A5CEA28FBE3D01C7518",
+          "EVIDENCE-7645DEDFD3648A4904405295"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huqiu-township-anxi:one-garden-why",
     "pageId": "huqiu-township-anxi",
     "sectionKey": "one-garden-why",
@@ -912,55 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Widely known product, 3 places; uncited",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:beiyuan-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "beiyuan-history",
-    "label": "North Park, the Song tribute gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park"
-      },
-      {
-        "original": "凤凰山",
-        "pinyin": "Feng Huang Shan",
-        "gloss": "Phoenix Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-        "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 55 opened: 933, tribute source, 1107 treatise",
-        "evidenceIds": [
-          "EVIDENCE-90AFE00F1EF33EA049773BF9",
-          "EVIDENCE-42B196F2958088FC6D9C8FCB",
-          "EVIDENCE-CFFF6CFDE734F1D376AFFE2C"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,89 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "fo-shou:lookalikes",
+    "pageId": "fo-shou",
+    "sectionKey": "lookalikes",
+    "label": "The fruit that is also called tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [
+      {
+        "original": "佛手柑",
+        "pinyin": "fo shou gan",
+        "gloss": "Buddha's hand citron"
+      }
+    ],
+    "rev": 1,
+    "scope": "The citron fruit preparation",
+    "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
+    "sourceIds": [
+      "doaj-foshou-fruit-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The citron fruit preparation",
+        "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Title of the 2026 study opened; three places agree",
+        "evidenceIds": [
+          "EVIDENCE-F19E006421E29DCEAF8EE70B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fo-shou:making",
+    "pageId": "fo-shou",
+    "sectionKey": "making",
+    "label": "Two homes, two shapes of tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fo-shou"
+    },
+    "terms": [
+      {
+        "original": "坪林",
+        "pinyin": "Pinglin",
+        "gloss": "a tea district in the hills of northern Taiwan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Regional makings",
+    "text": "In Yongchun the leaf is made into an oolong under a protected place name. In Taiwan it is grown around Pinglin, where one winter tea of 2014 was roasted for sixty hours to bring out its nutty, fruity and lasting floral notes. Wuyi growers make it as a twisted rock oolong. The same bush therefore reaches the cup in quite different forms, and the place and the roast are worth reading along with the name.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p3",
+      "zheng-foshou-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Regional makings",
+        "text": "In Yongchun the leaf is made into an oolong under a protected place name. In Taiwan it is grown around Pinglin, where one winter tea of 2014 was roasted for sixty hours to bring out its nutty, fruity and lasting floral notes. Wuyi growers make it as a twisted rock oolong. The same bush therefore reaches the cup in quite different forms, and the place and the roast are worth reading along with the name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Yongchun and Pinglin opened; Wuyi agreed in several places",
+        "evidenceIds": [
+          "EVIDENCE-4385D02B24D9488B19D73115",
+          "EVIDENCE-CB7D4ACA81723E8B27F39285",
+          "EVIDENCE-1BEAA83CCF52C59651CC4DC5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fo-shou:notice",
     "pageId": "fo-shou",
     "sectionKey": "notice",
@@ -867,90 +950,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-25DDFB2FFF069792EF05FC74",
           "EVIDENCE-3AC856F5DF7BC1B3F4170823"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fuding-da-hao:story",
-    "pageId": "fuding-da-hao",
-    "sectionKey": "story",
-    "label": "Big, or downy",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-hao"
-    },
-    "terms": [
-      {
-        "original": "福鼎大毫茶",
-        "pinyin": "fúdǐng dà háo chá",
-        "gloss": "the big down of Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the name story, legends told as legends.",
-        "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fuding:inside-fuding",
-    "pageId": "fuding",
-    "sectionKey": "inside-fuding",
-    "label": "Taimu, Bailin and the other districts",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
-      },
-      {
-        "original": "白琳",
-        "pinyin": "báilín",
-        "gloss": "Bailin, a growing district in Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named districts within Fuding; no agreed difference between them is claimed",
-    "text": "Taimu Mountain and Bailin are the two places inside Fuding that the trade names most. Taimu is tied to the first famous bud tea and to the mother tree of the Fuding bush. Bailin is tied to an early bud tea of its own, known as white down tea. Diantou, Panxi and Guanyang are also named as main growing districts. Sellers say tea from higher and cooler ground is lighter and cleaner, and that each district differs in scent, body and sweetness, but too few places agree on how to tell them apart to treat any of that as settled. The year and the maker change the cup as much as the district does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Named districts within Fuding; no agreed difference between them is claimed",
-        "text": "Taimu Mountain and Bailin are the two places inside Fuding that the trade names most. Taimu is tied to the first famous bud tea and to the mother tree of the Fuding bush. Bailin is tied to an early bud tea of its own, known as white down tea. Diantou, Panxi and Guanyang are also named as main growing districts. Sellers say tea from higher and cooler ground is lighter and cleaner, and that each district differs in scent, body and sweetness, but too few places agree on how to tell them apart to treat any of that as settled. The year and the maker change the cup as much as the district does.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

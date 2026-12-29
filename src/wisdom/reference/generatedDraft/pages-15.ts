@@ -5,6 +5,77 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tieguanyin",
+    "slug": "tieguanyin",
+    "kind": "tea_type",
+    "label": "Tieguanyin",
+    "visibility": "public",
+    "nativeName": "铁观音",
+    "parentId": "oolong",
+    "madeIn": [
+      "anxi"
+    ],
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Tieguanyin is",
+        "sourceIds": []
+      },
+      {
+        "key": "guanyin-rhyme",
+        "label": "Guanyin rhyme",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Tieguanyin is made",
+        "sourceIds": []
+      },
+      {
+        "key": "styles",
+        "label": "Light, roasted and aged",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "Grades",
+        "sourceIds": []
+      },
+      {
+        "key": "osmanthus",
+        "label": "Osmanthus Tieguanyin",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Tieguanyin began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Tieguanyin",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Tieguanyin",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Tieguanyin",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tong-tian-xiang",
     "slug": "tong-tian-xiang",
     "kind": "cultivar",
@@ -898,71 +969,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "hu-tea-germplasm-2014",
           "lee-its2-2017"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wudong-mountain-chaozhou",
-    "slug": "wudong-mountain-chaozhou",
-    "kind": "tea_area",
-    "label": "Wudong",
-    "visibility": "public",
-    "nativeName": "乌岽山",
-    "parentId": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-gardens-2025",
-      "global-tea-hut-2022-06-p11",
-      "global-tea-hut-2022-06-p18",
-      "phoenix-mountain-wiki",
-      "wang-lingtou-2022",
-      "wikipedia-zh-ya-shi-xiang"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A peak inside Phoenix Mountain",
-        "sourceIds": [
-          "phoenix-mountain-wiki"
-        ]
-      },
-      {
-        "key": "weather",
-        "label": "Cloud, rain and frost",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p18"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Refuge and replanting",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p11"
-        ]
-      },
-      {
-        "key": "trees",
-        "label": "Old trees and young terraces",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p11",
-          "wikipedia-zh-ya-shi-xiang"
-        ]
-      },
-      {
-        "key": "neighbours",
-        "label": "Against its neighbours",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p11",
-          "global-tea-hut-2022-06-p18"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "What height does, and does not do",
-        "sourceIds": [
-          "dancong-gardens-2025",
-          "wang-lingtou-2022"
         ]
       }
     ]

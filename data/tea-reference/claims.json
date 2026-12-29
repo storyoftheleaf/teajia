@@ -351,7 +351,7 @@
     },
     {
       "claim_id": "banzhang:history",
-      "basis": "trade_knowledge",
+      "basis": "sourced",
       "axis": "maker_history",
       "listing_eligible": false,
       "applies_when": {
@@ -362,7 +362,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -372,6 +372,18 @@
           "approved_at": "2026-11-26",
           "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
           "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-2963FC56E6A0B89AD0760C13",
+            "EVIDENCE-C3140C41E10BCED1C28CA332"
+          ]
         }
       ],
       "withdrawn": null
@@ -1906,7 +1918,7 @@
     },
     {
       "claim_id": "dian-hong:history",
-      "basis": "trade_knowledge",
+      "basis": "sourced",
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
@@ -1920,9 +1932,20 @@
         ]
       },
       "attribution": null,
-      "terms": [],
+      "terms": [
+        {
+          "original": "冯绍裘",
+          "pinyin": "féng shàoqiú",
+          "gloss": "Feng Shaoqiu"
+        },
+        {
+          "original": "云红",
+          "pinyin": "yún hóng",
+          "gloss": "Yun Hong, cloud red"
+        }
+      ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -1932,6 +1955,20 @@
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
           "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-915887832555801D46D244A5",
+            "EVIDENCE-D263BE5D5B4DE46982180E0E",
+            "EVIDENCE-4F4D9FB9895C7C127993FBDB",
+            "EVIDENCE-3C53F3267AF1F0EE15D7A064"
+          ]
         }
       ],
       "withdrawn": null
@@ -3269,7 +3306,7 @@
     },
     {
       "claim_id": "lapsang:history",
-      "basis": "trade_knowledge",
+      "basis": "sourced",
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
@@ -3290,10 +3327,15 @@
           "original": "金骏眉",
           "pinyin": "jīn jùn méi",
           "gloss": "Jin Jun Mei"
+        },
+        {
+          "original": "星村",
+          "pinyin": "xīngcūn",
+          "gloss": "Xingcun"
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -3303,6 +3345,18 @@
           "approved_at": "2026-11-24",
           "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
           "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.\n\nA reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain.\n\nThe tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-2DAF9F4145439D89BFC9615F",
+            "EVIDENCE-2A4D7EE87F88A9029CCB9059"
+          ]
         }
       ],
       "withdrawn": null
@@ -9166,7 +9220,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -9175,6 +9229,15 @@
           "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
           "approved_at": "2026-11-26",
           "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
           "evidence_ids": []
         }
       ],
@@ -17880,7 +17943,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -17889,6 +17952,17 @@
           "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
           "approved_at": "2026-12-16",
           "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-F812DDAC3174A78AF144321F"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Smoke by accident",
+          "text": "By another account, homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+          "approved_at": "2026-12-29",
+          "reason": "Agrees with the story now beside it, 2026-12-29; same facts and sources.",
           "evidence_ids": [
             "EVIDENCE-F812DDAC3174A78AF144321F"
           ]
@@ -18008,7 +18082,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 2,
+      "current_rev": 3,
       "revisions": [
         {
           "rev": 1,
@@ -18028,6 +18102,18 @@
           "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. Dian Hong is a young style from a very old tea region.",
           "approved_at": "2026-12-25",
           "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+          "evidence_ids": [
+            "EVIDENCE-08615F010F08D6430BF7ADA4",
+            "EVIDENCE-BA75397157F66FF00CFEBAA1"
+          ]
+        },
+        {
+          "rev": 3,
+          "origin": "approved",
+          "scope": "The first batch to London",
+          "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+          "approved_at": "2026-12-29",
+          "reason": "Agrees with the story now beside it, 2026-12-29; same facts and sources.",
           "evidence_ids": [
             "EVIDENCE-08615F010F08D6430BF7ADA4",
             "EVIDENCE-BA75397157F66FF00CFEBAA1"
@@ -18795,7 +18881,7 @@
     },
     {
       "claim_id": "bingdao:old-trees",
-      "basis": "trade_knowledge",
+      "basis": "sourced",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
@@ -18817,7 +18903,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -18827,6 +18913,18 @@
           "approved_at": "2026-12-23",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
           "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-5CBE3C09BEB2C44E0E07DC8E",
+            "EVIDENCE-B0773CC95B40EA9E60EAA9A3"
+          ]
         }
       ],
       "withdrawn": null
@@ -36188,7 +36286,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -36199,6 +36297,19 @@
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year and people checked on the Chinese page; company reference removed",
           "evidence_ids": [
             "EVIDENCE-666056D3728D060076947861"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "In 1997 Jiang Yuanxun ran the village tea factory in Tongmu. He asked the export company to pay one yuan more for a kilo of tea, 23 instead of 22. They refused, and he resigned. The next year he opened his own factory, and found out how hard red tea was to sell. People were letting their fresh leaf go to be made into rock tea, the oolong of the Wuyi cliffs. He tried that too, and in 2001 he had 25 tons of it unsold in his warehouse and no money for wages.\n\nHe still had the red tea his family had made for generations. In 2005 guests from Beijing suggested making it from buds alone. He and his team worked it out that year, with the maker Liang Junde credited for the first batches, and they left out the pine smoke. It sold at prices red tea had not seen at home, and bud red teas were soon made in many other provinces.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-666056D3728D060076947861",
+            "EVIDENCE-AD86A77C661B8D42425D9281",
+            "EVIDENCE-368D19C763423B74A9F5A721"
           ]
         }
       ],
@@ -36474,10 +36585,20 @@
           "original": "池州",
           "pinyin": "Chizhou",
           "gloss": "a neighbouring city of southern Anhui"
+        },
+        {
+          "original": "胡元龙",
+          "pinyin": "hú yuánlóng",
+          "gloss": "Hu Yuanlong"
+        },
+        {
+          "original": "余干臣",
+          "pinyin": "yú gānchén",
+          "gloss": "Yu Ganchen"
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -36489,6 +36610,20 @@
           "evidence_ids": [
             "EVIDENCE-E68C0CFC16B87B8621EDCA36",
             "EVIDENCE-074C6A1535CAA15E42A3D9D9"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-E68C0CFC16B87B8621EDCA36",
+            "EVIDENCE-074C6A1535CAA15E42A3D9D9",
+            "EVIDENCE-E1F3AE0E8DEA92474A0D853F",
+            "EVIDENCE-37AAF03A3168C8123DEB5F27"
           ]
         }
       ],
@@ -57758,6 +57893,540 @@
           "approved_at": "2026-12-29",
           "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
           "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lapsang:leaf",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野茶",
+          "pinyin": "yě chá",
+          "gloss": "wild tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-D3677E14FED08E2C7D8A76A4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lapsang:pine",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The village’s own trees are protected, and wood from outside has been tightly controlled to keep out a disease that kills pines. In 2019 people in Tongmu were worried the smoked tea would not last.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-357394DEDB59AB9906FE05DB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "keemun:leaf",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "qimen"
+        ],
+        "name_any": [
+          "keemun",
+          "qimen",
+          "qihong",
+          "hong",
+          "congou"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-893BB53AC35240851CBA0E92"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red-oolong:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "taiwan"
+        ],
+        "name_includes": [
+          "red",
+          "oolong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "紅烏龍",
+          "pinyin": "hóng wūlóng",
+          "gloss": "red oolong"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-17F68B0F138E38483309A505",
+            "EVIDENCE-3610DA244AB5E159E21282B3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red-oolong:history",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "taiwan"
+        ],
+        "name_includes": [
+          "red",
+          "oolong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "鹿野",
+          "pinyin": "lùyě",
+          "gloss": "Luye"
+        },
+        {
+          "original": "吳聲舜",
+          "pinyin": "wú shēngshùn",
+          "gloss": "Wu Shengshun"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-B7A9BE4664BADFA18DF57096",
+            "EVIDENCE-14C851A9F2CAA361C1C1E1A6"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red-oolong:patent",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "taiwan"
+        ],
+        "name_includes": [
+          "red",
+          "oolong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Twelve years after it was invented, farmers in Luye found that someone in China had applied for a patent on how to make it. Taiwan’s agriculture ministry prepared an objection.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-B5829C5D99EAB91F6CC46209"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red-oolong:common-impressions",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "taiwan"
+        ],
+        "name_includes": [
+          "red",
+          "oolong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "People often notice ripe fruit and honey, a full, round, sweet cup, and a clear orange-red liquor.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-2629946626F7147C51C87D3D",
+            "EVIDENCE-30FCA743B2D3B3EDDE21FA6D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingmai:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "jingmai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-162236B0BE55E1174DED2D88"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingmai:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "jingmai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "布朗族",
+          "pinyin": "bùlǎng zú",
+          "gloss": "Bulang people"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
+            "EVIDENCE-A22CE43AB4C049CE1810735D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingmai:nearly-lost",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "jingmai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "苏国文",
+          "pinyin": "sū guówén",
+          "gloss": "Su Guowen"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-98877FFBDD48CE86F555E7A3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "bingdao:village-move",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "bingdao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "As the price rose, houses crowded in among the trees. In 2020 the county decided to move the whole old village out, to protect the trees, it said. Some villagers doubted that was the reason. A reporter who went there in 2021 found diggers at work among houses waiting to come down, and sixteen of the sixty-three families had refused to sign.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-AFA529B826D3DA2299A69B4E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mahei:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "mahei"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-2033B00AE6D879BFFA25E760"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mahei:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "mahei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "石屏",
+          "pinyin": "shípíng",
+          "gloss": "Shiping"
+        },
+        {
+          "original": "何金成",
+          "pinyin": "hé jīnchéng",
+          "gloss": "He Jincheng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-9BDBBBC9789DF4401B8141AA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "banzhang:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "banzhang"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "At Lao Banzhang the buds are fat and strong. Some thirty patches of old trees lie along a road that loops about eight kilometres round the village. In 2008 the village and a tea factory spent nearly a month counting, and put the trees with trunks over thirty centimetres around at more than 110,000.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-0ED24108B895685A9E8B3C1F",
+            "EVIDENCE-E3C0BB0B77B8D33052D3CA1A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "banzhang:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "banzhang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "老曼峨",
+          "pinyin": "lǎo màn é",
+          "gloss": "Lao Man’e"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+          "evidence_ids": [
+            "EVIDENCE-FECA06249D223249EC624001"
+          ]
         }
       ],
       "withdrawn": null

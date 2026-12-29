@@ -3,6 +3,102 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huangshan-maofeng:aroma-why",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "aroma-why",
+    "label": "What rises with the grade",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "对映体",
+        "pinyin": "dui ying ti",
+        "gloss": "mirror image molecules"
+      }
+    ],
+    "rev": 1,
+    "scope": "Volatile compounds in the samples of one study",
+    "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf.",
+    "sourceIds": [
+      "hsmf-volatiles-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan-maofeng:common-impressions",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a clean, fresh smell with a light flowery or nutty side, a clear pale liquor and a sweet, mellow taste that lingers.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "hsmf-volatiles-2025",
+      "wikipedia-huangshan-maofeng-zh-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan-maofeng:definition",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "definition",
+    "label": "What Huangshan Maofeng is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛峰",
+        "pinyin": "mao feng",
+        "gloss": "downy peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tea as a type",
+    "text": "Huangshan Maofeng is a baked green tea from the Yellow Mountain country of southern Anhui. Its name joins the fine down on the young shoot with the point of the leaf, which people also read as a mountain peak. The finished leaf is slender, a little flattened and curved, downy and sharp tipped, made from a spring bud with the young leaf beside it.",
+    "sourceIds": [
+      "wikipedia-huangshan-maofeng-en",
+      "wikipedia-huangshan-maofeng-zh-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huangshan-maofeng:history",
     "pageId": "huangshan-maofeng",
     "sectionKey": "history",
@@ -861,110 +957,6 @@ export const PART: readonly PublicClaim[] = [
       "wikipedia-en-tea-in-japan-2026",
       "wikipedia-tencha-en"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:definition",
-    "pageId": "jasmine-tea",
-    "sectionKey": "definition",
-    "label": "Tea that has slept with flowers",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "茉莉花茶",
-        "pinyin": "mo li hua cha",
-        "gloss": "jasmine flower tea"
-      },
-      {
-        "original": "香片",
-        "pinyin": "xiang pian",
-        "gloss": "fragrant slices, a northern name"
-      }
-    ],
-    "rev": 1,
-    "scope": "What it is, its base teas and names",
-    "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
-    "sourceIds": [
-      "wikipedia-en-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:history",
-    "pageId": "jasmine-tea",
-    "sectionKey": "history",
-    "label": "From a sealed jar to Fuzhou",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "福州",
-        "pinyin": "Fuzhou",
-        "gloss": "capital of Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of the plant, Ming recipe, Qing spread, listings",
-    "text": "Jasmine is a southern plant, believed to have reached China by way of India. A sixteenth century Ming tea manual lists it among the flowers to layer with tea, starting from three parts tea to one of blossom, picked before fully open. Jasmine tea became widespread only under the Qing, and Fuzhou grew into its great centre. The city's jasmine and tea system was named a Globally Important Agricultural Heritage System in 2014. Its scenting craft is part of the Chinese tea making traditions that UNESCO listed in 2022.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "jasmine-rounds-2023",
-      "wikipedia-en-jasmine-tea-2026",
-      "wikipedia-zh-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:night-why",
-    "pageId": "jasmine-tea",
-    "sectionKey": "night-why",
-    "label": "Why the work is done at night",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "含苞",
-        "pinyin": "han bao",
-        "gloss": "still in bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Flower opening and emission in one jasmine cultivar",
-    "text": "A jasmine flower opens once, usually between 6 and 8 in the evening, and lasts less than a day. Pickers gather closed buds in daylight and judge which will open that same night. A bud that has opened already is no use, and neither is one that never opens. A 2017 study in Fujian's most planted jasmine shows why. Closed buds gave off very little. As the petals began to move, linalool, a fresh floral compound also found in tea, jumped more than tenfold. Then, with the flower open, alpha farnesene and benzyl acetate reached their height, and by the time the petals faded all three had dropped. The scent is made as the flower opens and is not stored in the bud, so the tea has to be waiting when it happens.",
-    "sourceIds": [
-      "jasmine-stages-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:notice",
-    "pageId": "jasmine-tea",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

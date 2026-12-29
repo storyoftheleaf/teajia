@@ -5,6 +5,94 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sichuan-dark",
+    "slug": "sichuan-dark",
+    "kind": "tea_type",
+    "label": "Sichuan border tea",
+    "visibility": "public",
+    "nativeName": "南路边茶",
+    "parentId": "dark",
+    "madeIn": [
+      "ya-an"
+    ],
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sichuan border tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Sichuan border tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "kangzhuan-jinjian",
+        "label": "Kangzhuan and Jinjian",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-horse-road",
+        "label": "The Tea Horse Road",
+        "sourceIds": []
+      },
+      {
+        "key": "packing",
+        "label": "Strip packs and yak hide",
+        "sourceIds": []
+      },
+      {
+        "key": "butter-tea",
+        "label": "Butter tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Sichuan border tea kept for years",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "single-bush",
+    "slug": "single-bush",
+    "kind": "leaf_grade",
+    "label": "Single bush",
+    "visibility": "public",
+    "nativeName": "单株",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What single bush means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why one bush stands apart",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "small-yellow-mark",
     "slug": "small-yellow-mark",
     "kind": "leaf_grade",
@@ -885,77 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2019-09-p45"
         ]
-      }
-    ]
-  },
-  {
-    "id": "tieguanyin",
-    "slug": "tieguanyin",
-    "kind": "tea_type",
-    "label": "Tieguanyin",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "parentId": "oolong",
-    "madeIn": [
-      "anxi"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tieguanyin is",
-        "sourceIds": []
-      },
-      {
-        "key": "guanyin-rhyme",
-        "label": "Guanyin rhyme",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Tieguanyin is made",
-        "sourceIds": []
-      },
-      {
-        "key": "styles",
-        "label": "Light, roasted and aged",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "osmanthus",
-        "label": "Osmanthus Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Tieguanyin",
-        "sourceIds": []
       }
     ]
   }

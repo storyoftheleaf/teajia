@@ -53,9 +53,9 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "banzhang:history",
     "pageId": "banzhang",
     "sectionKey": "history",
-    "label": "A price that rose fast",
+    "label": "From 8 yuan to 12,000",
     "axis": "maker_history",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
@@ -63,10 +63,13 @@ export const PART: readonly PublicClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Prices for fresh leaf and finished tea rose steeply from the early 2000s, and the village became one of the best known names in pu’er.",
-    "sourceIds": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
     "reviewState": "approved"
   },
   {
@@ -107,6 +110,29 @@ export const PART: readonly PublicClaim[] = [
     "scope": "banzhang",
     "text": "Banzhang is known for raw pu’er from old trees. The trade describes it as strong and bitter at first, then quickly sweet, with a long aftertaste and a heavy body. It is one of the most expensive named villages in pu’er, and Lao Banzhang is often called the king of raw pu’er.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:leaf",
+    "pageId": "banzhang",
+    "sectionKey": "leaf",
+    "label": "Trees along the village road",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "At Lao Banzhang the buds are fat and strong. Some thirty patches of old trees lie along a road that loops about eight kilometres round the village. In 2008 the village and a tea factory spent nearly a month counting, and put the trees with trunks over thirty centimetres around at more than 110,000.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
     "reviewState": "approved"
   },
   {
@@ -174,6 +200,34 @@ export const PART: readonly PublicClaim[] = [
     "scope": "banzhang",
     "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:story",
+    "pageId": "banzhang",
+    "sectionKey": "story",
+    "label": "Land that was given",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "lǎo màn é",
+        "gloss": "Lao Man’e"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17"
+    ],
     "reviewState": "approved"
   },
   {
@@ -892,66 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "lei-biluochun-gwas-2023"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:bushes-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "bushes-why",
-    "label": "The bushes are a crowd",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体小叶种",
-        "pinyin": "qunti xiaoye zhong",
-        "gloss": "mixed small leaf population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Resequencing of 95 Dongting plants",
-    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun:common-impressions",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dongting style",
-    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

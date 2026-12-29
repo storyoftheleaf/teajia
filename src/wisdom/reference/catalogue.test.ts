@@ -395,6 +395,7 @@ describe('sellable Tea Reference catalogue', () => {
       'qing-zhuan',
       'que-she',
       'red',
+      'red-oolong',
       'red-seal',
       'rou-gui',
       'rou-gui-xiang',

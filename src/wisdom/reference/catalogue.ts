@@ -1,3 +1,4 @@
+import { repeatsParagraph } from './depths';
 import type { PublicProduct } from '../../types';
 import { normalizeTeaType, TEA_TYPES } from '../vocabulary';
 import type {
@@ -428,7 +429,7 @@ export function buildGeneratedTeaReferenceFacts(
   const sourcesById = new Map<string, PublicTeaReferenceSource>(
     sources.map(source => [source.sourceId, source]),
   );
-  return page.sections.map(section => {
+  return page.sections.filter(section => !repeatsParagraph(section.key, page.sections)).map(section => {
     const citations = [...new Set(section.sourceIds)].sort(codePointCompare).map(sourceId => {
       const source = sourcesById.get(sourceId);
       if (!source) throw new Error(`${page.id}#${section.key} cites missing public source ${sourceId}`);

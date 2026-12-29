@@ -50,6 +50,11 @@ export function depthBase(sectionKey: string): string {
   return sectionKey.replace(SUFFIX, '');
 }
 
+/** A one-line version is for tea pages: on its own page, the paragraph beside it already says it. */
+export function repeatsParagraph(sectionKey: string, sections: readonly { key: string }[]): boolean {
+  return depthOf(sectionKey) === 'line' && sections.some(section => section.key === depthBase(sectionKey));
+}
+
 /** A line, why, thought or Chinese medicine note is part of another section, never a passage of its own. */
 export function isExtraDepth(sectionKey: string): boolean {
   return depthOf(sectionKey) !== 'paragraph';

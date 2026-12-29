@@ -7,6 +7,7 @@
 import React, { useCallback, useMemo } from 'react';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { DraftClaim, DraftReferencePage, PublicClaim, PublicTeaReferenceSource } from '../../wisdom/reference/claims';
+import { repeatsParagraph } from '../../wisdom/reference/depths';
 import { FOOTNOTE, LABEL, MEASURE, QUIET_LINK } from './wisdomShared';
 import type { WisdomPilotData } from './wisdomPilotData';
 
@@ -70,7 +71,7 @@ export function usePageStatements(page: DraftReferencePage | undefined, data: Wi
     // Keep the Markdown page's section order.
     const order = new Map(page.sections.map((section, index) => [section.key, index]));
     return data.claims
-      .filter(claim => claim.pageId === page.id && claim.reviewState !== 'withdrawn' && claim.rev !== null)
+      .filter(claim => claim.pageId === page.id && !repeatsParagraph(claim.sectionKey, page.sections) && claim.reviewState !== 'withdrawn' && claim.rev !== null)
       .sort((left, right) => (order.get(left.sectionKey) ?? 99) - (order.get(right.sectionKey) ?? 99));
   }, [data, page]);
   const claimById = useMemo(() => new Map(claims.map(claim => [claim.claimId, claim])), [claims]);

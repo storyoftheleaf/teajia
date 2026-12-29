@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wang-2021-huangdan-genome",
+    "publisher": "Horticulture Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
+    "author": "Pengjie Wang et al.",
+    "publishedDate": "2021-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
+  },
+  {
+    "sourceId": "wang-altitude-2024",
+    "publisher": "MDPI Agronomy",
+    "publisherRoleLabel": "Original research",
+    "title": "Widely Targeted Metabolomics Analysis Reveals the Effect of Cultivation Altitude on Tea Metabolites",
+    "author": "",
+    "publishedDate": "2024-04",
+    "url": "https://www.mdpi.com/2073-4395/14/4/812"
+  },
+  {
+    "sourceId": "wang-anxi-six-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Systematic Comparison of Aroma Profiles and Tea Polysaccharide In Vitro Antioxidant Activities Among Six Anxi Oolong Tea Cultivars",
+    "author": "Wang and others",
+    "publishedDate": "2026-09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664580/"
+  },
+  {
+    "sourceId": "wang-guangdong-black-2023",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of the Aroma Profiles of Guangdong Black Teas Using Non-Targeted Metabolomics",
+    "author": "Qiushuang Wang, Dandan Qin, Xiaohui Jiang",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10094627/"
+  },
+  {
+    "sourceId": "wang-jingmai-epiphytes-2017",
+    "publisher": "Global Ecology and Conservation",
+    "publisherRoleLabel": "Original research",
+    "title": "Tree size predicts vascular epiphytic richness of traditional cultivated tea plantations in Southwestern China",
+    "author": "Qing Wang and colleagues",
+    "publishedDate": "2017-04",
+    "url": "https://doaj.org/article/569625ebbd574e059c80c3542bd7f145"
+  },
+  {
+    "sourceId": "wang-lingtou-2022",
+    "publisher": "Metabolites",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of Key Odorants in Lingtou Dancong Oolong Tea and Their Differences Induced by Environmental Conditions from Different Altitudes",
+    "author": "Miao Wang et al.",
+    "publishedDate": "2022-11",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9695488/"
+  },
+  {
+    "sourceId": "wang-qianjiazhai-genes-2023",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic diversity of the wild ancient tea tree (Camellia taliensis) populations at different altitudes in Qianjiazhai",
+    "author": "F. Wang, X. Cheng and colleagues",
+    "publishedDate": "2023",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283189"
+  },
+  {
+    "sourceId": "wang-snp-pedigree-2022",
+    "publisher": "Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Development of SNP Markers for Original Analysis and Germplasm Identification in Camellia sinensis",
+    "author": "Wang and others",
+    "publishedDate": "2022-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9824298/"
+  },
+  {
+    "sourceId": "wang-ssr-2016",
+    "publisher": "SpringerPlus",
+    "publisherRoleLabel": "Original research",
+    "title": "An efficient identification strategy of clonal tea cultivars using long-core motif SSR markers",
+    "author": "Wang Rang Jian et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958088/"
+  },
+  {
+    "sourceId": "wang-tree-age-2026",
+    "publisher": "Journal of Food Quality",
+    "publisherRoleLabel": "Original research",
+    "title": "The Fragrance of Time and Terroir: How Tree Age and Cultivar Shape the Aroma Profile of Phoenix Dancong Tea",
+    "author": "Yanjun Wang et al.",
+    "publishedDate": "2026",
+    "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
+  },
+  {
+    "sourceId": "wang-xishuangbanna-metabolomics-2026",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomic Characterization of Sun-Dried Green Tea from Different Regions of Xishuangbanna",
+    "author": "Longhao Wang and others",
+    "publishedDate": "2026-07",
+    "url": "https://www.mdpi.com/2304-8158/15/14/2503"
+  },
+  {
+    "sourceId": "white2tea-ripe-puer",
+    "publisher": "white2tea",
+    "publisherRoleLabel": "Tea producer",
+    "title": "Ripe Puer Tea: A Beginner's Guide to Appreciating Shou",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
+  },
+  {
     "sourceId": "wiki-anji-county-en",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
-  },
-  {
-    "sourceId": "wikipedia-nuwara-eliya",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Nuwara Eliya",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Nuwara_Eliya"
-  },
-  {
-    "sourceId": "wikipedia-puer",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Pu%27er_tea"
-  },
-  {
-    "sourceId": "wikipedia-qilan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qilan tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Qilan_tea"
-  },
-  {
-    "sourceId": "wikipedia-qing-xin",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qing Xin oolong (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%BF%83%E7%83%8F%E9%BE%8D"
-  },
-  {
-    "sourceId": "wikipedia-santikhiri",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Santikhiri",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Santikhiri"
-  },
-  {
-    "sourceId": "wikipedia-sencha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sencha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Sencha"
-  },
-  {
-    "sourceId": "wikipedia-son-la",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sơn La province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/S%C6%A1n_La_province"
-  },
-  {
-    "sourceId": "wikipedia-taiping-houkui-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiping houkui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiping_houkui"
-  },
-  {
-    "sourceId": "wikipedia-taiping-houkui-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiping Houkui",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81"
-  },
-  {
-    "sourceId": "wikipedia-tea-sri-lanka",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tea production in Sri Lanka",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Tea_production_in_Sri_Lanka"
-  },
-  {
-    "sourceId": "wikipedia-tencha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tencha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Tencha"
-  },
-  {
-    "sourceId": "wikipedia-tieluohan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tieluohan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Tieluohan_tea"
   }
 ];

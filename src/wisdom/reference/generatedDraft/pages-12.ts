@@ -565,6 +565,56 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "red-oolong",
+    "slug": "red-oolong",
+    "kind": "tea_type",
+    "label": "Red oolong",
+    "visibility": "public",
+    "nativeName": "紅烏龍",
+    "parentId": "oolong",
+    "madeIn": [
+      "taiwan"
+    ],
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "business-weekly-red-oolong",
+      "moa-red-oolong-2012",
+      "pts-red-oolong-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What red oolong is",
+        "sourceIds": [
+          "moa-red-oolong-2012"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A tea made to save a district",
+        "sourceIds": [
+          "business-weekly-red-oolong",
+          "moa-red-oolong-2012"
+        ]
+      },
+      {
+        "key": "patent",
+        "label": "A claim from across the water",
+        "sourceIds": [
+          "pts-red-oolong-2021"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "business-weekly-red-oolong",
+          "moa-red-oolong-2012"
+        ]
+      }
+    ]
+  },
+  {
     "id": "red-seal",
     "slug": "red-seal",
     "kind": "leaf_grade",
@@ -922,58 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "san-he-liu-bao",
-    "slug": "san-he-liu-bao",
-    "kind": "named_tea",
-    "label": "San He Liu Bao",
-    "visibility": "public",
-    "nativeName": "三鹤六堡茶",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "china-coop-san-he-baskets",
-      "cns-wuzhou-aging-warehouse",
-      "guangxi-archives-liubao",
-      "mofcom-three-cranes"
-    ],
-    "sections": [
-      {
-        "key": "three-cranes",
-        "label": "The three cranes",
-        "sourceIds": [
-          "mofcom-three-cranes"
-        ]
-      },
-      {
-        "key": "export-buyers",
-        "label": "What buyers wanted from the leaf",
-        "sourceIds": [
-          "guangxi-archives-liubao"
-        ]
-      },
-      {
-        "key": "cold-water-piling",
-        "label": "Water and the Wuzhou pile",
-        "sourceIds": [
-          "mofcom-three-cranes"
-        ]
-      },
-      {
-        "key": "basket-weavers",
-        "label": "The basket makers",
-        "sourceIds": [
-          "china-coop-san-he-baskets"
-        ]
-      },
-      {
-        "key": "aging-warehouse",
-        "label": "A warehouse built for aging",
-        "sourceIds": [
-          "cns-wuzhou-aging-warehouse"
-        ]
       }
     ]
   }
