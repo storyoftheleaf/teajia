@@ -5,6 +5,51 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bai-mu-dan:notice",
+    "pageId": "bai-mu-dan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "peony",
+        "baimudan",
+        "mudan",
+        "mu"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the kind",
+    "text": "In White Peony people often notice a mild floral scent, a very pale green to golden liquor, a fruity taste, and more body than Silver Needle without the strength of Shou Mei.",
+    "sourceIds": [
+      "wikipedia-en-baimudan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the kind",
+        "text": "In White Peony people often notice a mild floral scent, a very pale green to golden liquor, a fruity taste, and more body than Silver Needle without the strength of Shou Mei.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each note is in the opened entry; matches live white page",
+        "evidenceIds": [
+          "EVIDENCE-EBB414687319D231A25BD0A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bai-wen:definition",
     "pageId": "bai-wen",
     "sectionKey": "definition",
@@ -917,48 +962,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-4914C66AA6FEA2D79B1CFF40",
           "EVIDENCE-F6AB4666403DF4530220CB32",
           "EVIDENCE-7AE65D6775C328D44BF10E14"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bei-dou:definition",
-    "pageId": "bei-dou",
-    "sectionKey": "definition",
-    "label": "What Bei Dou is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bei-dou"
-    },
-    "terms": [
-      {
-        "original": "北斗一號",
-        "pinyin": "bei dou yi hao",
-        "gloss": "Northern Dipper Number 1"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and link to Da Hong Pao.",
-    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and link to Da Hong Pao.",
-        "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles opened; agrees with live Da Hong Pao page",
-        "evidenceIds": [
-          "EVIDENCE-EB03AB69FE671920DDAE5BE4",
-          "EVIDENCE-EF4F56F76EED33B1126ADCC8"
         ]
       }
     ],

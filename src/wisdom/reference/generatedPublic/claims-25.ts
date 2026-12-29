@@ -847,6 +847,30 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "mi-lan-xiang:sweet-potato-tree",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "sweet-potato-tree",
+    "label": "The sweet potato tree",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "香番薯",
+        "pinyin": "xiang fan shu",
+        "gloss": "fragrant sweet potato"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story of one old tree, told as a story",
+    "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "miaoli-county:history",
     "pageId": "miaoli-county",
     "sectionKey": "history",
@@ -930,28 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-09-p17",
       "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "miaoli-county:where-it-is",
-    "pageId": "miaoli-county",
-    "sectionKey": "where-it-is",
-    "label": "Hills between range and strait",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Miaoli County geography",
-    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
-    "sourceIds": [
-      "wikipedia-zh-miaoli"
     ],
     "reviewState": "approved"
   }

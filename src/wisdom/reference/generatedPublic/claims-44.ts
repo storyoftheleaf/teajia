@@ -176,6 +176,30 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "ye-lai-xiang:story",
+    "pageId": "ye-lai-xiang",
+    "sectionKey": "story",
+    "label": "Why the night",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ye-lai-xiang"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuo qing",
+        "gloss": "shaking and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two name stories, both told as stories",
+    "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yellow-label:definition",
     "pageId": "yellow-label",
     "sectionKey": "definition",
@@ -939,26 +963,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Planting and development of Yiwu tea gardens",
     "text": "The first tea gardens at Yiwu are credited to the Pu people, by tradition as early as the Tang, though that date rests on the telling and not on measured trees. In the Qing, settlers from Shiping developed the district, replanting old gardens and opening tea houses whose cakes are still collected. When the trade later failed, many gardens went back to forest, and the tea trees spread and grew on among the others.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yiwu-da-ye-zhong:mixture",
-    "pageId": "yiwu-da-ye-zhong",
-    "sectionKey": "mixture",
-    "label": "Not one plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yiwu-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Variety mix in Yiwu gardens",
-    "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
     "sourceIds": [
       "global-tea-hut-2018-06-p19"
     ],

@@ -5,6 +5,60 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bi-luo-chun:definition",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "definition",
+    "label": "What Bi Luo Chun is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碧螺春",
+        "pinyin": "bi luo chun",
+        "gloss": "green snail spring"
+      },
+      {
+        "original": "洞庭山",
+        "pinyin": "Dongting shan",
+        "gloss": "the Dongting hills of Lake Tai"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and its home",
+    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The type and its home",
+        "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Narrow and broad senses both on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-78F089A4F300FE7F9C023702",
+          "EVIDENCE-F19F313D365A8D5A1306F6A4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bi-luo-chun:down-why",
     "pageId": "bi-luo-chun",
     "sectionKey": "down-why",
@@ -896,53 +950,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:known-for-why",
-    "pageId": "bulang-mountain",
-    "sectionKey": "known-for-why",
-    "label": "Bitterness differs from village to village",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Bitter and sweet, measured",
-    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
-    "sourceIds": [
-      "bulang-sun-dried-puer-jzus-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bitter and sweet, measured",
-        "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had the most polyphenols, 102.1 mg/g, and the least caffeine, 27.3 mg/g. Laobanzhang ran the other way, with 88.0 mg/g of polyphenols and 38.1 mg/g of caffeine. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Zhejiang University Science B 2019-07).",
-        "evidenceIds": [
-          "EVIDENCE-F5CE84937D82C1B1048C5DD3"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Bitter and sweet, measured",
-        "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-F5CE84937D82C1B1048C5DD3"
-        ]
       }
     ],
     "pageVisibility": "public"

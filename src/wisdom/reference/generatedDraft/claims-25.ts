@@ -5,6 +5,52 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "inzatsu-131:aroma-why",
+    "pageId": "inzatsu-131",
+    "sectionKey": "aroma-why",
+    "label": "The grape note",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "inzatsu-131"
+    },
+    "terms": [
+      {
+        "original": "そうふう",
+        "pinyin": "Sofu",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma compound and inheritance to Sofu",
+    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
+    "sourceIds": [
+      "japan-volatiles-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma compound and inheritance to Sofu",
+        "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 paper opened and quoted; 2004 abstract read in search with the same finding",
+        "evidenceIds": [
+          "EVIDENCE-49783D3C76E35CCA7CD84AD3",
+          "EVIDENCE-B144ACAA1D15282C8E4FB1E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "inzatsu-131:definition",
     "pageId": "inzatsu-131",
     "sectionKey": "definition",
@@ -919,43 +965,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-F7192786A1489BC3385CC0AF",
           "EVIDENCE-8AA95C7FD4C8240222B7BD29",
           "EVIDENCE-EC59778205DA0D11C57CA7F3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:places-why",
-    "pageId": "jiangcheng",
-    "sectionKey": "places-why",
-    "label": "How much can a county explain?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-        "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Full study opened; all figures checked",
-        "evidenceIds": [
-          "EVIDENCE-E05F78F6300C8A6A10533524",
-          "EVIDENCE-91671E6930A4677CBE40C6F2"
         ]
       }
     ],

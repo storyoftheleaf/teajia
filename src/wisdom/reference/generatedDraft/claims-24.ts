@@ -5,6 +5,53 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huangshan-maofeng:making",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "making",
+    "label": "Dried over heat, left in its own shape",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "烘青",
+        "pinyin": "hong qing",
+        "gloss": "baked green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hand making as recorded in one village, and the general baked green method",
+    "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hand making as recorded in one village, and the general baked green method",
+        "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read in full; fixing and first drying are one step there, corrected",
+        "evidenceIds": [
+          "EVIDENCE-60DFA37187E74EC473CA6514"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huangshan-qunti-zhong:decline",
     "pageId": "huangshan-qunti-zhong",
     "sectionKey": "decline",
@@ -918,52 +965,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: States and Tea Board read in the history article",
         "evidenceIds": [
           "EVIDENCE-7634D4D96DC15BBEC1D2DF05"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "inzatsu-131:aroma-why",
-    "pageId": "inzatsu-131",
-    "sectionKey": "aroma-why",
-    "label": "The grape note",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compound and inheritance to Sofu",
-    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
-    "sourceIds": [
-      "japan-volatiles-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma compound and inheritance to Sofu",
-        "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 paper opened and quoted; 2004 abstract read in search with the same finding",
-        "evidenceIds": [
-          "EVIDENCE-49783D3C76E35CCA7CD84AD3",
-          "EVIDENCE-B144ACAA1D15282C8E4FB1E6"
         ]
       }
     ],

@@ -3,6 +3,37 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "phoenix-mountain:people",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "people",
+    "label": "The people of the mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "畲族",
+        "pinyin": "Shēzú",
+        "gloss": "She people"
+      },
+      {
+        "original": "潮州工夫茶",
+        "pinyin": "Cháozhōu gōngfū chá",
+        "gloss": "Chaozhou gongfu tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "phoenix-mountain:where-it-is",
     "pageId": "phoenix-mountain",
     "sectionKey": "where-it-is",
@@ -924,27 +955,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-lan:notice",
-    "pageId": "qi-lan",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-qilan"
     ],
     "reviewState": "approved"
   }

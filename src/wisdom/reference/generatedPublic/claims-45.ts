@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yiwu-da-ye-zhong:mixture",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "mixture",
+    "label": "Not one plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Variety mix in Yiwu gardens",
+    "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yiwu-da-ye-zhong:notice",
     "pageId": "yiwu-da-ye-zhong",
     "sectionKey": "notice",

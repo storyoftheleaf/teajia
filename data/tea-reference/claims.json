@@ -56102,7 +56102,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -56111,6 +56111,15 @@
           "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
           "approved_at": "2026-12-29",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Name and what is not agreed",
+          "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
           "evidence_ids": []
         }
       ],
@@ -56317,7 +56326,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -56326,6 +56335,15 @@
           "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
           "approved_at": "2026-12-29",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Name, scent family and the mother tree",
+          "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
           "evidence_ids": []
         }
       ],
@@ -56375,7 +56393,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -56384,6 +56402,15 @@
           "text": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
           "approved_at": "2026-12-29",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the lightning; both scent placings are given because lists differ",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Name story and scent family",
+          "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: accounts say the struck tree withered and was saved by cuttings; none says it lived",
           "evidence_ids": []
         }
       ],
@@ -57034,6 +57061,166 @@
           "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
           "approved_at": "2026-12-29",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; lists differ on the scent family and the page says so",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ba-xian:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ba-xian"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "八仙过海",
+          "pinyin": "ba xian guo hai",
+          "gloss": "eight immortals crossing the sea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The name story, told as a story; accounts differ",
+          "text": "The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: told as a story; 1898, eight cuttings and 1958 agree across accounts",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tong-tian-xiang:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "tong-tian-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "姜母香",
+          "pinyin": "jiang mu xiang",
+          "gloss": "ginger root scent"
+        },
+        {
+          "original": "通天香",
+          "pinyin": "tong tian xiang",
+          "gloss": "the scent that reaches the sky"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The name story, told as a story",
+          "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader so the two names stay an open question",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ye-lai-xiang:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ye-lai-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "做青",
+          "pinyin": "zuo qing",
+          "gloss": "shaking and resting the leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Two name stories, both told as stories",
+          "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: both reasons given as told, in line with the page",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ling-tou-dancong:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ling-tou-dancong"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "岭头",
+          "pinyin": "ling tou",
+          "gloss": "the village of Ling Tou"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The selection story; accounts differ on the finder",
+          "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader; finder left open",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mi-lan-xiang:sweet-potato-tree",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "mi-lan-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "香番薯",
+          "pinyin": "xiang fan shu",
+          "gloss": "fragrant sweet potato"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The name story of one old tree, told as a story",
+          "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: the old name and its smell found again by the reader; renaming told as a story",
           "evidence_ids": []
         }
       ],

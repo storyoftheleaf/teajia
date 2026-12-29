@@ -26,6 +26,10 @@ Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than 
 
 The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use. [cite:global-tea-hut-2022-06-p23] [cite:global-tea-hut-2018-07-p4]
 
+## The sweet potato tree {#sweet-potato-tree}
+
+One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.
+
 ## A vigorous bush with a weak spot {#plant}
 
 Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used. [cite:ma-rootstock-2026] [cite:wang-lingtou-2022] [cite:li-anthracnose-2026]

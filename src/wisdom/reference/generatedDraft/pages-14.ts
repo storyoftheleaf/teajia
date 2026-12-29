@@ -753,6 +753,11 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "story",
+        "label": "A scent that goes up",
+        "sourceIds": []
+      },
+      {
         "key": "lookalikes",
         "label": "Jiang Mu Xiang, its near namesake",
         "sourceIds": [

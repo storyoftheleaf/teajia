@@ -651,6 +651,11 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "story",
+        "label": "Eight cuttings that lived",
+        "sourceIds": []
+      },
+      {
         "key": "plant",
         "label": "One name, many bushes",
         "sourceIds": [

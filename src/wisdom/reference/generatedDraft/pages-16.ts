@@ -954,6 +954,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
         ]
+      },
+      {
+        "key": "story",
+        "label": "Why the night",
+        "sourceIds": []
       }
     ]
   }

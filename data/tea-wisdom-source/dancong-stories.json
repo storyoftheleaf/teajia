@@ -1,0 +1,283 @@
+{
+ "common": [
+  {
+   "name": "Mi Lan Xiang",
+   "native": "蜜兰香",
+   "meaning": "honey orchid",
+   "named": "scent",
+   "story": "Often named as a good first Dancong, and one of the most widely made. A scholar of the mountain spells it with the character for rice, not honey, which turns it into the name of a small yellow flower. The honey spelling is the one that stayed.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "mi-lan-xiang"
+  },
+  {
+   "name": "Ya Shi Xiang",
+   "native": "鸭屎香",
+   "meaning": "duck dung",
+   "named": "story",
+   "story": "The story goes that a grower had a bush so fragrant he feared for it. Asked what it was, he said it only grew in duck dung soil, the local name for a yellow earth. The ugly name was meant to keep people away. It spread all the same.",
+   "source": "Chinese Wikipedia",
+   "plant": "ya-shi-xiang"
+  },
+  {
+   "name": "Ling Tou",
+   "native": "岭头",
+   "meaning": "the village of Ling Tou",
+   "named": "place",
+   "story": "Also called Bai Ye, white leaf, for its pale, yellow green leaf. It was picked out at Ling Tou village around 1961, and accounts differ on who first found it. Much of the honey orchid tea people drink comes from this bush.",
+   "source": "several Chinese accounts",
+   "plant": "ling-tou-dancong"
+  },
+  {
+   "name": "Zhi Lan Xiang",
+   "native": "芝兰香",
+   "meaning": "orchid",
+   "named": "scent",
+   "story": "A scent shared by several bushes. When the bush is known, its name goes first, as in Ba Xian Zhi Lan Xiang or Jilong Kan Zhi Lan Xiang.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "zhi-lan-xiang"
+  },
+  {
+   "name": "Huang Zhi Xiang",
+   "native": "黄枝香",
+   "meaning": "gardenia",
+   "named": "scent",
+   "story": "The largest family on the mountain, and the scent of many of the old Song trees. Written down it reads as yellow sprig. Said aloud it is the local name for gardenia.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "huang-zhi-xiang"
+  },
+  {
+   "name": "Da Wu Ye",
+   "native": "大乌叶",
+   "meaning": "big dark leaf",
+   "named": "leaf",
+   "story": "An everyday bush with a broad dark leaf. In the story of the Eight Immortals, the eight cuttings came from a tree of this name.",
+   "source": "several Chinese accounts",
+   "plant": "da-wu-ye"
+  },
+  {
+   "name": "Ba Xian",
+   "native": "八仙",
+   "meaning": "eight immortals",
+   "named": "story",
+   "story": "In 1898, the story goes, a grower from Li Zai Ping took cuttings from an old dark leafed tree, and eight lived. Planted in different places, each grew its own shape, yet all made the same good tea. Visitors in 1958 were reminded of the eight immortals who cross the sea, each in their own way.",
+   "source": "several Chinese accounts",
+   "plant": "ba-xian"
+  },
+  {
+   "name": "Xing Ren Xiang",
+   "native": "杏仁香",
+   "meaning": "almond",
+   "named": "scent",
+   "story": "The almond here is the kernel of the apricot, sweet and nutty. The bush most often behind it is Ju Duo Zai, the little saw.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "xing-ren-xiang"
+  },
+  {
+   "name": "Ju Duo Zai",
+   "native": "锯朵仔",
+   "meaning": "little saw",
+   "named": "leaf",
+   "story": "The edge of the leaf explains the name. Its teeth are small, deep and sharp, like the blade of a saw.",
+   "source": "several Chinese accounts",
+   "plant": "ju-duo-zai"
+  },
+  {
+   "name": "Gui Hua Xiang",
+   "native": "桂花香",
+   "meaning": "osmanthus",
+   "named": "scent",
+   "story": "Named for the small gold flower that scents southern China in autumn. No flower goes near the leaf.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "gui-hua-xiang"
+  },
+  {
+   "name": "Song Zhong",
+   "native": "宋种",
+   "meaning": "of the Song",
+   "named": "story",
+   "story": "The story goes that a boy emperor fleeing the Mongols in 1278 came over the mountain thirsty, and a phoenix brought him tea. It is a legend, since the records put him at sea with his fleet. The oldest trees still carry the name of his dynasty.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "song-zhong"
+  },
+  {
+   "name": "Yu Lan Xiang",
+   "native": "玉兰香",
+   "meaning": "magnolia",
+   "named": "scent",
+   "story": "The flower is the white magnolia grown beside houses and temples in the south. It is a small family, and the bush named most often is Guan Mu Shi, after the place its old tree stood.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "yu-lan-xiang"
+  },
+  {
+   "name": "Jiang Hua Xiang",
+   "native": "姜花香",
+   "meaning": "ginger flower",
+   "named": "scent",
+   "story": "Named for the flower of the white ginger lily, not the root in the kitchen.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "jiang-hua-xiang"
+  },
+  {
+   "name": "Tong Tian Xiang",
+   "native": "通天香",
+   "meaning": "the scent that reaches the sky",
+   "named": "story",
+   "story": "Some accounts also call it Jiang Mu Xiang, ginger root, for a light warmth in the cup, and others keep the two apart. The grander name is said to come from the scent that rises while the tea is being made, strong enough to reach the sky.",
+   "source": "several Chinese accounts",
+   "plant": "tong-tian-xiang"
+  },
+  {
+   "name": "Ye Lai Xiang",
+   "native": "夜来香",
+   "meaning": "the scent that comes at night",
+   "named": "scent",
+   "story": "Two stories are told. One is that it smells of a flower that opens after dark. The other is that the leaf is shaken through the night, and its scent grows stronger with every hour until it goes to the fire.",
+   "source": "several Chinese accounts",
+   "plant": "ye-lai-xiang"
+  },
+  {
+   "name": "Rou Gui Xiang",
+   "native": "肉桂香",
+   "meaning": "cinnamon",
+   "named": "scent",
+   "story": "Named for the warmth of cassia bark. It is not the Rou Gui of the Wuyi cliffs, which is another plant from another province.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "rou-gui-xiang"
+  },
+  {
+   "name": "Mo Li Xiang",
+   "native": "茉莉香",
+   "meaning": "jasmine",
+   "named": "scent",
+   "story": "Jasmine tea takes its scent from fresh flowers laid in the leaf. This tea never meets a flower, and its leaf recalls jasmine by itself.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "mo-li-xiang-dancong"
+  }
+ ],
+ "rarer": [
+  {
+   "name": "Lao Xian Weng",
+   "native": "老仙翁",
+   "meaning": "the old immortal",
+   "named": "tree",
+   "story": "The name honours the great age of the mother tree, and some say people saw an old man in its shape. Accounts differ on whether that tree still stands. The tea on sale comes from its descendants.",
+   "source": "several Chinese accounts",
+   "plant": "lao-xian-weng"
+  },
+  {
+   "name": "Dong Fang Hong",
+   "native": "东方红",
+   "meaning": "the East is Red",
+   "named": "story",
+   "story": "An old Song tree, renamed after a song in praise of Mao. By the mountain's account it was damaged with an axe in the 1980s, nursed behind a fence for some thirty years, and died in 2016. Younger bushes carry it on.",
+   "source": "several Chinese accounts",
+   "plant": "dong-fang-hong"
+  },
+  {
+   "name": "Zong Suo Xie",
+   "native": "棕蓑挟",
+   "meaning": "carried under a rain cape",
+   "named": "story",
+   "story": "The story is of a young woman picking tea when the sky opened. She wrapped the leaf in her palm fibre rain cape and hurried home with it. The tea came out so well that the tree was named for that day.",
+   "source": "several Chinese accounts",
+   "plant": "zong-suo-xie"
+  },
+  {
+   "name": "Jilong Kan",
+   "native": "鸡笼刊",
+   "meaning": "chicken coop",
+   "named": "tree",
+   "story": "The old tree is said to spread low and round, like the basket coop in a farmyard.",
+   "source": "several Chinese accounts",
+   "plant": "jilong-kan"
+  },
+  {
+   "name": "Lei Kou Chai",
+   "native": "雷扣柴",
+   "meaning": "wood struck by lightning",
+   "named": "story",
+   "story": "Lightning struck the mother tree, the story goes, and it slowly died. Growers had taken cuttings in time, and those bushes are the tea we have now.",
+   "source": "several Chinese accounts",
+   "plant": "lei-kou-chai"
+  },
+  {
+   "name": "Xiong Di Zai",
+   "native": "兄弟仔",
+   "meaning": "the brothers",
+   "named": "story",
+   "story": "Two trees grew close together at Li Zai Ping, with leaves so alike that they were picked and made as one tea. People came to call the pair the brothers. One of them has since died.",
+   "source": "several Chinese accounts",
+   "plant": "xiong-di-zai"
+  },
+  {
+   "name": "Hai Di Lao Zhen",
+   "native": "海底捞针",
+   "meaning": "a needle from the sea",
+   "named": "story",
+   "story": "Drop a very little of this leaf into another tea, the story goes, and its scent can still be picked out, like a needle fished from the bottom of the sea.",
+   "source": "several Chinese accounts",
+   "plant": "hai-di-lao-zhen"
+  },
+  {
+   "name": "Tuo Fu Hou",
+   "native": "托富后",
+   "meaning": "behind the hollow",
+   "named": "place",
+   "story": "The mother tree stood behind a hollow in the ground near Dan Hu village. As people grew fond of the tea, the word for hollow was swapped for one that sounds alike and means wealth.",
+   "source": "several Chinese accounts",
+   "plant": "tuo-fu-hou"
+  },
+  {
+   "name": "Ha Gu Lao",
+   "native": "蛤古捞",
+   "meaning": "the toad",
+   "named": "leaf",
+   "story": "A homely name in the spirit of duck dung. Some say the leaf is blistered like a toad's back, others that the old tree sat like one.",
+   "source": "several Chinese accounts",
+   "plant": "ha-gu-lao"
+  },
+  {
+   "name": "Po Tou",
+   "native": "陂头",
+   "meaning": "a place name",
+   "named": "place",
+   "story": "Named, as many bushes are, for a place, though accounts differ on where that is. It is the one most often made into Ye Lai Xiang.",
+   "source": "several Chinese accounts",
+   "plant": "po-tou"
+  },
+  {
+   "name": "Xiang Fan Shu",
+   "native": "香番薯",
+   "meaning": "fragrant sweet potato",
+   "named": "scent",
+   "story": "An old tree at Shi Tou Jiao, high on Wudong, whose tea smelled of baked sweet potato, so that is what growers called it. It was later given a more formal name, Song Zhong Mi Lan Xiang.",
+   "source": "several Chinese accounts"
+  },
+  {
+   "name": "Niang Zai San",
+   "native": "娘仔伞",
+   "meaning": "a young woman's parasol",
+   "named": "tree",
+   "story": "The tree opens at the top like an umbrella. Some say a young woman is holding it, others that it is the parasol carried for a bride.",
+   "source": "several Chinese accounts"
+  },
+  {
+   "name": "Zhu Ye",
+   "native": "竹叶",
+   "meaning": "bamboo leaf",
+   "named": "leaf",
+   "story": "Named for its long, narrow leaf. Its tea is most often an orchid one.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "zhu-ye-dancong"
+  },
+  {
+   "name": "Shan Qie Ye",
+   "native": "山茄叶",
+   "meaning": "wild eggplant leaf",
+   "named": "leaf",
+   "story": "Growers thought its leaf looked like that of a wild eggplant. The name fixes the leaf and leaves the scent open: some lists put it with cinnamon, others with ginger flower.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
+   "plant": "shan-qie-ye"
+  }
+ ]
+}
