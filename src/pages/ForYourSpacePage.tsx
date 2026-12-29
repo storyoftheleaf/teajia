@@ -7,6 +7,7 @@ import { buildWhatsAppUrl } from '../lib/whatsapp';
 import {
   ActionBand, BandDrawing, BandLine, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
+import { TeajiaWorkBands } from '../components/teaSpace/TeaSpaceRooms';
 import { KettleDrawing, TeaTableDrawing } from '../components/teaSpace/drawings';
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
@@ -228,6 +229,7 @@ export const ForYourSpacePage: React.FC = () => {
             <BandLine>{uc.desc}</BandLine>
           </SplitBand>
         ))}
+        <TeajiaWorkBands bare />
         <SplitBand title="How it starts" level={2} media={<BandDrawing small><KettleDrawing /></BandDrawing>}>
           <BandList items={PROCESS_STEPS} numbered />
         </SplitBand>
