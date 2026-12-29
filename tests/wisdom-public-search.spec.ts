@@ -141,7 +141,8 @@ for (const path of ['/wisdom', '/wisdom/cultivars']) {
 test('search withholds unverified matches and honors hidden entries when access recovers', async ({ page }) => {
   let ready = false;
   await page.route('**/api/public/wisdom/states', route => ready
-    ? route.fulfill({ json: { states: [{ node_type: 'cultivar', node_id: 'rou-gui', public_state: 'hidden', is_public: false }] } })
+    // Rou Gui Xiang, the Dancong, answers to the same words, so both are hidden.
+    ? route.fulfill({ json: { states: ['rou-gui', 'rou-gui-xiang'].map(node_id => ({ node_type: 'cultivar', node_id, public_state: 'hidden', is_public: false })) } })
     : route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.goto('/wisdom?q=Rou%20Gui');
   const retry = page.getByRole('button', { name: 'Try again' });
